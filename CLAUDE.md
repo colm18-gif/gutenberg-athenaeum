@@ -289,6 +289,12 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   north wall, four on its south either side of the arch), plain panelling until a room is ready, a painted window at
   each end (the corridor's own far window moved there) and one lamp of its own. New rooms go there once the corridor's
   own bays are full; `allowed` lets the reader between the two only through the arch.
+  The empty bays are works in progress (29 November 2026, the owner's wish; `buildWorks` in long-corridor.js): timber
+  scaffolding with rope lashings against the branch's north wall and its south-west bay, bays stripped back to their
+  laths, dust sheets, ladders, trestles, bricks, a lime tub, lanterns with no light, and the clerk of works' notice
+  (WORKS IN PROGRESS) on an easel seen through the arch; the corridor's own last empty bay (west, sixth) has steps and a
+  sheet. Poles, boards and bricks are InstancedMeshes; everything stands against the walls and is solid (`WORKS`), so
+  the centre of the branch stays clear (a test walks it). When a room takes a bay, clear that bay's works first.
   Kept light (28 November 2026, after readers felt it stutter): its fixed boxes are merged into one mesh a material as
   it is built (`mergeStatic`; anything marked stays separate), the plan is 1024 pixels and redrawn only when the rooms
   found change, and game.js's `libraryMayBuild` refuses to build rooms ahead while the reader walks along the corridor
@@ -1032,6 +1038,10 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   THE ROOF GARDEN hung under the gallery's edge facing the rug, a sign on a post at the gallery stair's foot, lanterns on
   the newels of both flights, the roof garden's wisteria trailing over the gallery rail and down beside the arch, and a
   pale night sky with stars in the arch at the top of the roof stair, fading as the reader climbs into it. No lights.
+- The two return-and-discovery tables either side of the rug are 4.6 m long, centred at z 2 (`RETURN_TABLE` in game.js:
+  shortened from 7 m and moved 3 m north on 29 November 2026, and the private study carrel east of the rug taken out, at
+  the owner's wish, so the gallery stair shows from the entrance). What stands on and beside them (the lamp, stamp and
+  slips, the reading stand, the collection display, the invented return histories and the two chairs) is placed from it.
 - The Grand Hall has no columns (all sixteen were taken out on 14 November 2026, at the owner's wish: they cluttered the
   floor and half blocked the Gastronomic Athenaeum's door). Don't put them back; hang things on the walls instead.
 - Doors come from the shared kit in `library-doors.js`. A room behind a door is given `doorKit` and hangs both sides of

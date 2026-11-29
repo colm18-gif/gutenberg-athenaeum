@@ -79,7 +79,9 @@ test('Rocket Hall is spacious, astronomical and uses its spacecraft instrument o
 
 test('return-and-discovery table is communal and preserves left-at-desk behavior',()=>{
   assert.match(game,/return-and-discovery-table/);
-  assert.match(game,/BoxGeometry\(7,\.34,3\.2\)/);
+  // Shortened to 4.6 m on 29 November 2026 (the owner's wish), so the gallery stair shows from the entrance.
+  assert.match(game,/const RETURN_TABLE=\{len:4\.6,z:2\}/);assert.match(game,/BoxGeometry\(RETURN_TABLE\.len,\.34,3\.2\)/);
+  assert.doesNotMatch(game,/writingDesk\(8,14,true\)/,'the private study carrel is gone');
   assert.match(game,/WoodenTable_01\/WoodenTable_01_1k\.gltf/);
   assert.match(game,/for\(const group of returnDeskGroups\)/);
   assert.match(game,/The date stamp/);

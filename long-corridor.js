@@ -2,8 +2,8 @@
 // Night Conservatory's stained-glass door and The Long Road East), with Miss Havisham's stopped clock hung over the door.
 // The hall's own walls are full, so rooms that come after it open off this corridor instead: its bays are hung with doors
 // as rooms are built (and its east wall's third bay with Boullée's drawing, the way into boullee-library.js; Emily Dickinson's door, dickinson-room.js, in the west wall's fourth bay; the Indian room's, india-room.js, in its fifth; the Library of Celsus's, celsus-room.js, in the east wall's fifth; Scrooge's chambers', scrooge-room.js, in the east wall's second; and the shelf of ships in bottles, ships-in-bottles.js, in the east wall's fourth, each bottle opening on an island). The first is the Gastronomic Athenaeum's (food-history-wing.js, handed `corridor`), whose door stood
-// squeezed between the Horologist's and the Kipling case on the west wall until 14 November 2026. The empty bays are plain
-// panelling, not doors that open on nothing. Like the other rooms behind doors it is built as the reader comes near and
+// squeezed between the Horologist's and the Kipling case on the west wall until 14 November 2026. The empty bays are works in
+// progress (scaffolding, dust sheets, laths: buildWorks), not doors that open on nothing. Like the other rooms behind doors it is built as the reader comes near and
 // freed ~25 s after they leave; the hall side of its door stays. Two lamps of its own, marked freed with the room.
 (function(){
   'use strict';
@@ -113,6 +113,7 @@
         c.fillStyle='#7a2a20';for(let y=80;y<H-60;y+=120){c.beginPath();c.moveTo(W/2,y);c.lineTo(W/2+40,y+40);c.lineTo(W/2,y+80);c.lineTo(W/2-40,y+40);c.closePath();c.fill()}},160,1280));
       add(own(new THREE.PlaneGeometry(1.8,d-1.6)),own(new THREE.MeshStandardMaterial({map:runner,roughness:.95})),cx,.005,cz,root).rotation.x=-Math.PI/2;
       buildBranch(plaster,panel,ceiling,brass,glow);
+      buildWorks(x0);
       buildPlan(x0,panel,brass);
       // The card by the door, on the east wall's first bay.
       const card=own(canvasTexture((c,W,H)=>{c.fillStyle='#efe4cc';c.fillRect(0,0,W,H);c.strokeStyle='#6b4d22';c.lineWidth=6;c.strokeRect(8,8,W-16,H-16);c.fillStyle='#2b1d0e';c.textAlign='center';
@@ -130,6 +131,91 @@
       mergeStatic();scene.add(root);
     }
 
+
+    // ---------- the works ----------
+    // The bays still waiting for a room are being got ready (29 November 2026, the owner's wish: show the corridor is still
+    // being built). Timber scaffolding against the walls, bays stripped back to their laths, dust sheets, ladders,
+    // trestles and the builders' things, a notice from the clerk of works, and lanterns with no light of their own. All of
+    // it stands against the walls (`WORKS`, solid to the reader), so the way along the branch and through the arch is
+    // as clear as it was. Still no doors: a bay gets one when its room is ready.
+    const WORKS=[],LIFTS=[1.9,3.8];
+    const works=(x,z,w,d)=>WORKS.push({x,z,w,d});
+    function buildWorks(mainX0){
+      WORKS.length=0;
+      const {cx,cz,w,d}=BRANCH,x0=cx-w/2,x1=cx+w/2,z0=cz-d/2,z1=cz+d/2;
+      const timber=own(new THREE.MeshStandardMaterial({color:0x4f3e2c,roughness:.95})),board=own(new THREE.MeshStandardMaterial({color:0x5f4a33,roughness:.95}));
+      const sheet=own(new THREE.MeshStandardMaterial({color:0x8f877a,roughness:1,side:THREE.DoubleSide})),rope=own(new THREE.MeshStandardMaterial({color:0x8a7650,roughness:1}));
+      const tin=own(new THREE.MeshStandardMaterial({color:0x6d6a62,roughness:.6,metalness:.4})),brick=own(new THREE.MeshStandardMaterial({color:0x8e4a33,roughness:.95}));
+      const lath=own(canvasTexture((c,W,H)=>{c.fillStyle='#21180f';c.fillRect(0,0,W,H);for(let y=4;y<H;y+=14){c.fillStyle=y%28?'#5a4430':'#4e3a28';c.fillRect(0,y,W,9)}
+        // Keys of old plaster squeezed through the gaps, and the first coat still on along the bottom.
+        for(let i=0;i<120;i++){c.fillStyle='rgba(150,140,122,.75)';c.fillRect((i*53)%W,4+((i*37)%18)*14+9,5+(i%4)*3,4)}
+        c.fillStyle='#7d7465';c.beginPath();c.moveTo(0,H*.8);for(let x=0;x<=W;x+=8)c.lineTo(x,H*.8+((x*7)%11)-5);c.lineTo(W,H);c.lineTo(0,H);c.fill()},256,256));
+      const stripped=own(new THREE.MeshStandardMaterial({map:lath,roughness:.95}));
+      // Unit pieces, scaled: a pole (a timber standard or ledger) and a box (boards, trestles, everything square).
+      const POLE=own(new THREE.CylinderGeometry(.05,.05,1,8)),poles=[],boxes=[];
+      const pole=(x,y,z,len,axis)=>poles.push({x,y,z,len,axis}),plank=(x,y,z,sx,sy,sz)=>boxes.push({x,y,z,sx,sy,sz});
+      // A run of scaffolding against a wall: standards in two rows, ledgers along each lift, putlogs into the wall,
+      // boards on each lift, a brace, and rope lashings where the poles cross.
+      const lashes=[];
+      function scaffold(xa,xb,wallZ,dir,lifts=LIFTS){
+        const near=wallZ+dir*.3,far=wallZ+dir*1.15,top=lifts.at(-1)+1.1,n=Math.max(2,Math.round((xb-xa)/2.2)+1);
+        for(let i=0;i<n;i++){const x=xa+(xb-xa)*i/(n-1);for(const z of [near,far])pole(x,top/2,z,top,'y');for(const y of lifts){pole(x,y-.06,(near+far)/2,far-near+.3,'z');lashes.push([x,y,near],[x,y,far])}}
+        for(const y of lifts){for(const z of [near,far])pole((xa+xb)/2,y,z,xb-xa+.3,'x');plank((xa+xb)/2,y+.08,(near+far)/2,xb-xa+.2,.05,.86);pole((xa+xb)/2,y+.95,far,xb-xa,'x')}
+        // A diagonal brace on the face.
+        const len=Math.hypot(xb-xa,top-.4);braces.push({x:(xa+xb)/2,y:top/2,z:far+dir*.06,len,angle:Math.atan2(top-.4,xb-xa)});
+        works((xa+xb)/2,(wallZ+far+dir*.2)/2,xb-xa+.4,Math.abs(far-wallZ)+.3);
+      }
+      const braces=[];
+      // The north wall, its second and third bays (x 1692–1700), up two lifts; the south wall's west bay, one lift.
+      scaffold(x0+3.2,x0+11,z0,1);
+      scaffold(x0+.6,x0+3.6,z1,-1,[1.9]);
+      // Stripped bays: laths showing through, behind the scaffolding and in the main corridor's last empty bay.
+      for(const x of [x0+6,x0+10])add(own(new THREE.PlaneGeometry(2.4,2)),stripped,x,2.5,z0+.23,root);
+      add(own(new THREE.PlaneGeometry(2.4,2)),stripped,x0+2,2.5,z1-.23,root).rotation.y=Math.PI;
+      const mainBay=bayZ(5);add(own(new THREE.PlaneGeometry(2.4,2)),stripped,mainX0+.23,2.5,mainBay,root).rotation.y=Math.PI/2;
+      // Dust sheets hung over two bays further east, slack and creased.
+      const drape=(x,z,yaw)=>{const g=own(new THREE.PlaneGeometry(2.7,3.4,14,10)),pos=g.attributes.position;for(let i=0;i<pos.count;i++){const px=pos.getX(i),py=pos.getY(i);pos.setZ(i,Math.sin(px*4.1+py*.7)*.05+Math.max(0,-py-1)*.12)}g.computeVertexNormals();
+        const m=add(g,sheet,x,2.2,z,root);m.rotation.y=yaw;return m};
+      drape(x0+18,z0+.3,0);drape(x0+22,z0+.3,0);drape(x1-2,z1-.3,Math.PI);
+      // A ladder up to the first lift.
+      {const x=x0+11.6,z=z0+1.25,tilt=.28;for(const dx of [-.22,.22]){const r=add(POLE,timber,x+dx,1.15,z,root);r.scale.set(.9,2.4,.9);r.rotation.x=-tilt}
+        for(let i=0;i<8;i++){const y=.25+i*.27;plank(x,y,z+Math.sin(tilt)*(1.15-y)+.02,.46,.035,.04)}works(x,z+.2,.7,.6)}
+      // At the east end: two trestles with planks across, a heap of bricks, a tub of lime, buckets and a toolbox.
+      const ex=x1-1.3,ez=z0+1.1;
+      for(const dx of [-.8,.8]){plank(ex+dx,.42,ez,.08,.08,.9);for(const s of [-1,1])plank(ex+dx,.21,ez+s*.38,.06,.42,.06)}
+      for(let i=0;i<3;i++)plank(ex,.5+i*.05,ez-.2+i*.2,2.2,.04,.22);
+      for(let i=0;i<14;i++)boxes.push({x:x1-.9+(i%4)*.24-(Math.floor(i/4)%2)*.12,y:.04+Math.floor(i/4)*.075,z:z1-.9,sx:.22,sy:.07,sz:.11,mat:'brick'});
+      works(ex,ez,2.4,1.2);works(x1-.6,z1-.9,1.2,.6);
+      const tub=add(own(new THREE.CylinderGeometry(.32,.27,.5,16)),timber,x1-2.4,.25,z1-.8,root);works(x1-2.4,z1-.8,.7,.7);
+      add(own(new THREE.CircleGeometry(.3,16)),own(new THREE.MeshStandardMaterial({color:0xa8a294,roughness:1})),x1-2.4,.49,z1-.8,root).rotation.x=-Math.PI/2;
+      for(const [bx,bz] of [[x0+12.3,z0+.55],[x1-3.3,z1-.55],[mainX0+.6,mainBay+1.1]])add(own(new THREE.CylinderGeometry(.16,.13,.32,12)),tin,bx,.16,bz,root);
+      plank(x0+4.2,.12,z0+.6,.6,.24,.28);// a toolbox under the scaffold
+      // The main corridor's last empty bay: a pair of steps, a sheet over something on the floor, and a bucket.
+      {const x=mainX0+.55,z=mainBay-.9;for(const s of [-1,1]){const leg=add(POLE,timber,x,.9,z+s*.25,root);leg.scale.set(.8,1.8,.8);leg.rotation.x=s*.12}
+        for(let i=0;i<5;i++)plank(x,.3+i*.32,z,.28,.03,.46);works(x,z,.8,.9)}
+      {const g=own(new THREE.SphereGeometry(.6,14,8,0,Math.PI*2,0,Math.PI/2));const heap=add(g,sheet,mainX0+.75,0,mainBay+.4,root);heap.scale.set(.85,.75,1.4);works(mainX0+.75,mainBay+.4,1.2,1.7)}
+      // Lanterns hung on the scaffold and left on the trestle: lit glass, no light.
+      const lantern=own(new THREE.MeshStandardMaterial({color:0xffd9a0,emissive:0xffb35c,emissiveIntensity:2,roughness:.4}));
+      for(const [lx,ly,lz] of [[x0+5,LIFTS[0]+.55,z0+1.2],[x0+9.5,LIFTS[1]+.55,z0+1.2],[ex+.5,.66,ez]]){add(own(new THREE.BoxGeometry(.16,.22,.16)),lantern,lx,ly,lz,root);box(.2,.04,.2,tin,lx,ly+.13,lz,root)}
+      // Everything square, and every pole, drawn as two InstancedMeshes (and the bricks as a third).
+      const m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),p=new THREE.Vector3(),sc=new THREE.Vector3();
+      const list=[...poles.map(o=>({...o,kind:'pole'})),...braces.map(o=>({...o,kind:'brace'}))];
+      const poleMesh=new THREE.InstancedMesh(POLE,timber,list.length);
+      list.forEach((o,i)=>{if(o.kind==='brace')e.set(0,0,o.angle-Math.PI/2);else e.set(o.axis==='z'?Math.PI/2:0,0,o.axis==='x'?Math.PI/2:0);q.setFromEuler(e);m.compose(p.set(o.x,o.y,o.z),q,sc.set(1,o.len,1));poleMesh.setMatrixAt(i,m)});
+      const square=boxes.filter(b=>!b.mat),bricks=boxes.filter(b=>b.mat==='brick'),UNIT=own(new THREE.BoxGeometry(1,1,1));
+      const boardMesh=new THREE.InstancedMesh(UNIT,board,square.length),brickMesh=new THREE.InstancedMesh(UNIT,brick,bricks.length);
+      q.identity();square.forEach((b,i)=>{m.compose(p.set(b.x,b.y,b.z),q,sc.set(b.sx,b.sy,b.sz));boardMesh.setMatrixAt(i,m)});bricks.forEach((b,i)=>{m.compose(p.set(b.x,b.y,b.z),q,sc.set(b.sx,b.sy,b.sz));brickMesh.setMatrixAt(i,m)});
+      const knot=new THREE.InstancedMesh(own(new THREE.SphereGeometry(.075,6,5)),rope,lashes.length);lashes.forEach(([x,y,z],i)=>{m.compose(p.set(x,y,z),q,sc.set(1,1,1));knot.setMatrixAt(i,m)});
+      for(const mesh of [poleMesh,boardMesh,brickMesh,knot]){mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();root.add(mesh)}
+      // The clerk of works' notice, on an easel against the north wall, seen straight ahead through the arch.
+      const notice=own(canvasTexture((c,W,H)=>{c.fillStyle='#e9dfc6';c.fillRect(0,0,W,H);c.strokeStyle='#2b1d0e';c.lineWidth=8;c.strokeRect(12,12,W-24,H-24);c.fillStyle='#2b1d0e';c.textAlign='center';
+        c.font='bold 46px Georgia';c.fillText('WORKS IN PROGRESS',W/2,82);c.font='italic 26px Georgia';
+        ['New rooms are being made','along this branch.','','Mind the scaffolding.','','By order of the Librarian'].forEach((l,i)=>c.fillText(l,W/2,140+i*38))},512,400));
+      const nx=cx+1.9,nz=z0+1.15,data={type:'corridor-card',title:'Works in progress',author:'New rooms are being made along this branch, a bay at a time: the walls stripped back to their laths, the scaffolding up, the dust sheets over what is done. A bay gets its door when its room is ready, and not before; no door in the library opens on nothing.',action:'READ'};
+      for(const [dx,dz] of [[-.4,.25],[.4,.25],[0,-.3]]){const leg=add(POLE,timber,nx+dx,.8,nz+dz,root);leg.scale.set(.6,1.7,.6);leg.rotation.x=dz>0?.18:-.3}
+      const face=add(own(new THREE.PlaneGeometry(1,.78)),own(new THREE.MeshStandardMaterial({map:notice,roughness:.85})),nx,1.25,nz-.12,root);face.rotation.x=-.18;mark(face,data);works(nx,nz,1.1,.8);
+    }
+    const blockedByWorks=(x,z,r)=>WORKS.some(b=>Math.abs(x-b.x)<b.w/2+r&&Math.abs(z-b.z)<b.d/2+r);
 
     // ---------- the north branch ----------
     // A painted night through a window: the library's roofs and a garden under the moon (no light).
@@ -164,7 +250,7 @@
       const rm=add(own(new THREE.PlaneGeometry(1.8,w-1.6)),own(new THREE.MeshStandardMaterial({map:runner,roughness:.95})),cx,.005,cz,root);rm.rotation.x=-Math.PI/2;rm.rotation.z=Math.PI/2;
       const name=own(canvasTexture((c,W,H)=>{c.fillStyle='#24170d';c.fillRect(0,0,W,H);c.strokeStyle='#c9a24a';c.lineWidth=5;c.strokeRect(6,6,W-12,H-12);c.fillStyle='#e6c675';c.textAlign='center';c.textBaseline='middle';
         c.font='bold 38px Georgia';c.fillText('THE NORTH BRANCH',W/2,H/2-12);c.font='italic 22px Georgia';c.fillText('for the rooms still to come',W/2,H/2+24)},512,110));
-      const data={type:'corridor-card',title:'The north branch',author:'The corridor turns here, east and west, for the rooms still to come. Its bays are plain panelling until a room is ready to open from one of them: no door in the library opens on nothing.',action:'READ'};
+      const data={type:'corridor-card',title:'The north branch',author:'The corridor turns here, east and west, for the rooms still to come. Its bays are being got ready, behind scaffolding and dust sheets, and each gets its door only when its room is ready: no door in the library opens on nothing.',action:'READ'};
       box(2.5,.56,.06,panel,cx,3.95,z0+.33,root);mark(add(own(new THREE.PlaneGeometry(2.3,.5)),own(new THREE.MeshStandardMaterial({map:name,roughness:.5,emissive:0x2a1a0c,emissiveIntensity:.5})),cx,3.95,z0+.37,root),data);
       // One lamp of its own, in the middle of the branch.
       const l=new THREE.PointLight(0xffc98a,5,15,2);l.position.set(cx,h-.7,cz);root.add(l);lights.push(l);
@@ -243,6 +329,7 @@
     function allowed(x,z){
       const r=player.radius||.42,m=.45,arch=Math.abs(x-ROOM.cx)+r<ARCH.w/2;
       // Between the corridor and its north branch, only through the arch.
+      if(blockedByWorks(x,z,r*.8))return false;
       if(inMain(x,z))return !(x-r<ROOM.cx-ROOM.w/2+m||x+r>ROOM.cx+ROOM.w/2-m||z+r>ROOM.cz+ROOM.d/2-m||z-r<ROOM.cz-ROOM.d/2+m&&!arch);
       if(inBranch(x,z))return !(Math.abs(x-BRANCH.cx)+r>BRANCH.w/2-m||z-r<BRANCH.cz-BRANCH.d/2+m||z+r>BRANCH.cz+BRANCH.d/2-m&&!arch);
       return false;
