@@ -1038,6 +1038,10 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   THE ROOF GARDEN hung under the gallery's edge facing the rug, a sign on a post at the gallery stair's foot, lanterns on
   the newels of both flights, the roof garden's wisteria trailing over the gallery rail and down beside the arch, and a
   pale night sky with stars in the arch at the top of the roof stair, fading as the reader climbs into it. No lights.
+- The two return-and-discovery tables either side of the rug are 4.6 m long, centred at z 2 (`RETURN_TABLE` in game.js:
+  shortened from 7 m and moved 3 m north on 29 November 2026, and the private study carrel east of the rug taken out, at
+  the owner's wish, so the gallery stair shows from the entrance). What stands on and beside them (the lamp, stamp and
+  slips, the reading stand, the collection display, the invented return histories and the two chairs) is placed from it.
 - The Grand Hall has no columns (all sixteen were taken out on 14 November 2026, at the owner's wish: they cluttered the
   floor and half blocked the Gastronomic Athenaeum's door). Don't put them back; hang things on the walls instead.
 - Doors come from the shared kit in `library-doors.js`. A room behind a door is given `doorKit` and hangs both sides of
