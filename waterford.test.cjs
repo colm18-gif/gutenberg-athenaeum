@@ -84,3 +84,15 @@ test('its cards keep to what is attested and quote nobody',()=>{
   assert.match(r.cards.flag[1],/some historians now doubt it was the first/,'the first tricolour is contested, and the card says so');
   assert.match(r.cards.strongbow[1],/not a record/,'Maclise’s wedding is an imagining');
 });
+
+test('a plate of blaas on the table, with a card that keeps to what is attested',()=>{
+  const fs=require('fs'),src=fs.readFileSync('waterford-room.js','utf8');
+  assert.match(src,/type:'waterford-blaa'/);assert.match(src,/data\.type==='waterford-blaa'/);
+  const {r}=room();assert.match(r.cards.blaa[1],/19 November 2013/);assert.match(r.cards.blaa[1],/Protected Geographical Indication/);
+});
+
+test('a blaa can be eaten, and one is always left for the next reader',()=>{
+  const h=room();h.r.enter();const plate=h.interactables.filter(o=>o.userData?.type==='waterford-blaa');assert.ok(plate.length>=3,'the plate and two rolls');
+  assert.ok(h.r.interact(plate[0]));assert.match(h.notices.at(-1),/still warm/);
+  assert.ok(h.r.interact(h.interactables.find(o=>o.userData?.type==='waterford-blaa')));assert.match(h.notices.at(-1),/next reader/);
+});
