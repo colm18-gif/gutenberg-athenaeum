@@ -7,7 +7,8 @@
   "artist": "Gerardus Mercator",
   "date": "2012-03-19",
   "licence": "Public domain",
-  "description": "Mercator 1569 world map composite of all 18 sheets"
+  "description": "Mercator 1569 world map composite of all 18 sheets",
+  "credit": "Basel copy of the 1569 world map photographed by Wilhelm Krucken . He holds the copyright for the high definition photographs but he permits use of these medium resolution scans."
  },
  "waldseemuller": {
   "file": "Waldseemuller map 2.jpg",
@@ -17,7 +18,8 @@
   "artist": "Martin Waldseemüller",
   "date": "1507",
   "licence": "Public domain",
-  "description": "Waldseemüller map from 1507 is the first map to include the name \"America\" and the first to depict the Americas as separate from Asia. There is only one surviving copy of the map, which was purchased by the Library of Congress in 2001 for $10 million."
+  "description": "Waldseemüller map from 1507 is the first map to include the name \"America\" and the first to depict the Americas as separate from Asia. There is only one surviving copy of the map, which was purchased by the Library of Congress in 2001 for $10 million.",
+  "credit": "https://www.loc.gov/resource/g3200.ct000725"
  },
  "ortelius": {
   "file": "OrteliusWorldMap1570.jpg",
@@ -27,7 +29,8 @@
   "artist": "Abraham Ortelius",
   "date": "1570",
   "licence": "Public domain",
-  "description": "Ortelius World Map Typvs Orbis Terrarvm , 1570."
+  "description": "Ortelius World Map Typvs Orbis Terrarvm , 1570.",
+  "credit": "The Library of Congress"
  },
  "hereford": {
   "file": "Hereford-Karte.jpg",
@@ -37,7 +40,8 @@
   "artist": "Unknown author Unknown author",
   "date": "13 th century date QS:P,+1250-00-00T00:00:00Z/7",
   "licence": "Public domain",
-  "description": "Hereford Mappa Mundi (world map), displayed at the Hereford Cathedral , England."
+  "description": "Hereford Mappa Mundi (world map), displayed at the Hereford Cathedral , England.",
+  "credit": "unesco.org.uk"
  },
  "piri-reis": {
   "file": "Piri reis world map 01.jpg",
@@ -47,7 +51,8 @@
   "artist": "Piri Reis",
   "date": "1513",
   "licence": "Public domain",
-  "description": "Map of the world by Ottoman admiral Piri Reis, drawn in 1513. Only part of the original map survives and is held at the Topkapi Museum in Istanbul. The map synthesizes information from many maps, including one drawn by Christopher Columbus of the Caribbean."
+  "description": "Map of the world by Ottoman admiral Piri Reis, drawn in 1513. Only part of the original map survives and is held at the Topkapi Museum in Istanbul. The map synthesizes information from many maps, including one drawn by Christopher Columbus of the Caribbean.",
+  "credit": "Library of Topkapi Palace Museum, No. H 1824 Bilkent University (lo res) , erisi.com (hi res)"
  },
  "idrisi": {
   "file": "TabulaRogeriana.jpg",
@@ -57,7 +62,8 @@
   "artist": "Konrad Miller (copy and transliteration)",
   "date": "1929",
   "licence": "Public domain",
-  "description": "Copy of Al Idrisi Tabula Rogeriana with arabic names transliterated into the roman alphabet. The original has north at the bottom, so it appears \"upside down\". Please do not rotate it to have north at the top, as we seek to preserve the original."
+  "description": "Copy of Al Idrisi Tabula Rogeriana with arabic names transliterated into the roman alphabet. The original has north at the bottom, so it appears \"upside down\". Please do not rotate it to have north at the top, as we seek to preserve the original.",
+  "credit": "Konrad Miller's collage of the Bodleian MS. Pococke 375 or possibly another based on the French National Library's MS. Arabe 2221"
  },
  "hondius": {
   "file": "Nova totius Terrarum Orbis geographica ac hydrographica tabula (Hendrik Hondius) balanced.jpg",
@@ -67,7 +73,8 @@
   "artist": "Henricus Hondius II",
   "date": "The original map was executed in 1630, and published in 1631.",
   "licence": "Public domain",
-  "description": "This is an image of Nova totius Terrarum Orbis geographica ac hydrographica tabula , a map of the world created by Hendrik Hondius in 1630, and published the following year in the atlas Atlantis Maioris Appendix . Among its claims to notability is the fact that it was the first dated map published in an atlas, and therefore the first widely available map, to show any part of Australia , the only p"
+  "description": "This is an image of Nova totius Terrarum Orbis geographica ac hydrographica tabula , a map of the world created by Hendrik Hondius in 1630, and published the following year in the atlas Atlantis Maioris Appendix . Among its claims to notability is the fact that it was the first dated map published in an atlas, and therefore the first widely available map, to show any part of Australia , the only p",
+  "credit": "This is a scan of the copy belonging to the State Library of New South Wales. Access to it is available at http://image.sl.nsw.gov.au/cgi-bin/ebindshow.pl?doc=heritage/a1439;seq=13 . The graphical user interface provided does not support downloading the full image at full resolution, but the back end can be cajoled to do so by manually editing the CGI arguments in the url, to http://image.sl.nsw.g"
  },
  "snow": {
   "file": "Snow-cholera-map-1.jpg",
@@ -77,7 +84,8 @@
   "artist": "John Snow",
   "date": "1854",
   "licence": "Public domain",
-  "description": "Original map made by John Snow in 1854. Cholera cases are highlighted in black, showing the clusters of cholera cases (indicated by stacked rectangles) in the London epidemic of 1854. The map was created in order to better understand the pattern of cholera spread in the 1854 Broad Street cholera outbreak, which Snow would use as an example of how cholera spread via the fecal-oral route through wat"
+  "description": "Original map made by John Snow in 1854. Cholera cases are highlighted in black, showing the clusters of cholera cases (indicated by stacked rectangles) in the London epidemic of 1854. The map was created in order to better understand the pattern of cholera spread in the 1854 Broad Street cholera outbreak, which Snow would use as an example of how cholera spread via the fecal-oral route through wat",
+  "credit": "Map of the book \"On the Mode of Communication of Cholera\" by John Snow, originally published in 1854 by C.F. Cheffins, Lith, Southhampton Buildings, London, England. The uploaded images is a digitally enhanced version found on the UCLA Department of Epidemiology website ."
  },
  "cellarius": {
   "file": "Cellarius Harmonia Macrocosmica - Planisphaerium Copernicanum.jpg",
@@ -87,7 +95,8 @@
   "artist": "Andreas Cellarius",
   "date": "1661 date QS:P571,+1661-00-00T00:00:00Z/9",
   "licence": "Public domain",
-  "description": "Andreas Cellarius: Harmonia macrocosmica seu atlas universalis et novus, totius universi creati cosmographiam generalem, et novam exhibens . Plate 4. PLANISPHÆRIVM COPERNICANVM Sive Systema VNIVERSI TOTIVS CREATI EX HYPOTHESI COPERNICANA IN PLANO EXHIBITVM - The planisphere of Copernicus, or the system of the entire created universe according to the hypothesis of Copernicus exhibited in a planar v"
+  "description": "Andreas Cellarius: Harmonia macrocosmica seu atlas universalis et novus, totius universi creati cosmographiam generalem, et novam exhibens . Plate 4. PLANISPHÆRIVM COPERNICANVM Sive Systema VNIVERSI TOTIVS CREATI EX HYPOTHESI COPERNICANA IN PLANO EXHIBITVM - The planisphere of Copernicus, or the system of the entire created universe according to the hypothesis of Copernicus exhibited in a planar v",
+  "credit": "http://www.phys.uu.nl/~vgent/cellarius/cellarius_plates.htm"
  },
  "treasure-island": {
   "file": "Treasure-island-map.jpg",
@@ -97,7 +106,8 @@
   "artist": "Robert Louis Stevenson",
   "date": "1883. Copy from the 1885 edition",
   "licence": "Public domain",
-  "description": "Map of Treasure Island from the 1883 edition by Cassel. \"I sent in my manuscript, and the map along with it, to Messrs. Cassell. The proofs came, they were corrected, but I heard nothing of the map. I wrote and asked; was told it had never been received, and sat aghast. It is one thing to draw a map at random, set a scale in one corner of it at a venture, and write up a story to the measurements. "
+  "description": "Map of Treasure Island from the 1883 edition by Cassel. \"I sent in my manuscript, and the map along with it, to Messrs. Cassell. The proofs came, they were corrected, but I heard nothing of the map. I wrote and asked; was told it had never been received, and sat aghast. It is one thing to draw a map at random, set a scale in one corner of it at a venture, and write up a story to the measurements. ",
+  "credit": "Original source: Beidecke Library Transferred from cs.wikipedia to Commons by Sevela.p using CommonsHelper ."
  },
  "snark": {
   "file": null,
@@ -118,7 +128,8 @@
   "artist": "attributed to Abraham Cresques",
   "date": "1375 date QS:P571,+1375-00-00T00:00:00Z/9",
   "licence": "Public domain",
-  "description": "Sheet 6 out of 12. This is the lower portion of the sheet and shows the Western Sahara. The Atlas Mountains are at the top and the River Niger at the bottom. Mansa Musa is shown sitting on a throne and holding a gold coin."
+  "description": "Sheet 6 out of 12. This is the lower portion of the sheet and shows the Western Sahara. The Atlas Mountains are at the top and the River Niger at the bottom. Mansa Musa is shown sitting on a throne and holding a gold coin.",
+  "credit": "This file comes from Gallica Digital Library and is available under the digital ID btv1b55002481n"
  },
  "ricci": {
   "file": "Kunyu Wanguo Quantu (坤輿萬國全圖).jpg",
@@ -128,7 +139,8 @@
   "artist": "Matteo Ricci",
   "date": "17 th century date QS:P,+1650-00-00T00:00:00Z/7",
   "licence": "Public domain",
-  "description": "Unattributed, very detailed, two page colored edition (1604?), copy of the 1602 map Kunyu Wanguo Quantu by Matteo Ricci at the request of the Wanli Emperor . This digitalization of the map is of a Japanese export copy of the original Chinese version, with phonetic annotations in Katakana for foreign place names outside of the Sinic world, predominantly around Europe, Russia and the Near East. Note"
+  "description": "Unattributed, very detailed, two page colored edition (1604?), copy of the 1602 map Kunyu Wanguo Quantu by Matteo Ricci at the request of the Wanli Emperor . This digitalization of the map is of a Japanese export copy of the original Chinese version, with phonetic annotations in Katakana for foreign place names outside of the Sinic world, predominantly around Europe, Russia and the Near East. Note",
+  "credit": "Image Database of the Kano Collection, Tohoku University Library [1]"
  },
  "pacific": {
   "file": "Ortelius - Maris Pacifici 1589.jpg",
@@ -138,7 +150,8 @@
   "artist": "Abraham Ortelius",
   "date": "1589",
   "licence": "Public domain",
-  "description": "Maris Pacifici by Abraham Ortelius . This map was published in 1589 in his Theatrum Orbis Terrarum . It was not only the first printed map of the Pacific, but it also showed the Americas for the first time."
+  "description": "Maris Pacifici by Abraham Ortelius . This map was published in 1589 in his Theatrum Orbis Terrarum . It was not only the first printed map of the Pacific, but it also showed the Americas for the first time.",
+  "credit": "Helmink Antique Maps"
  },
  "mars": {
   "file": "Schiaparelli Mars Map.jpeg",
@@ -148,7 +161,8 @@
   "artist": "J.V. Schiaparelli",
   "date": "2013-01-03 12:18:39",
   "licence": "Public domain",
-  "description": "Schiaparelli Mars Map, 1877"
+  "description": "Schiaparelli Mars Map, 1877",
+  "credit": "Unknown source Unknown source"
  },
  "smith": {
   "file": "Geological map Britain William Smith 1815.jpg",
@@ -158,7 +172,8 @@
   "artist": "William Smith (1769-1839)",
   "date": "1815",
   "licence": "Public domain",
-  "description": "A delineation of the strata of England and Wales with part of Scotland. (The first geological map of Britain, published by William Smith in 1815)"
+  "description": "A delineation of the strata of England and Wales with part of Scotland. (The first geological map of Britain, published by William Smith in 1815)",
+  "credit": "خريطةُ وليام سميث الجيولوجية لإنجلترا وويلز وجنوب اسكتلندا، والتي تم الانتهاء منها في عام 1815م، وتُعتبر ثاني خريطة جيولوجيّة على النطاق الوطني، وكانت أدقَّ خريطةٍ في وقتها"
  },
  "speed-ireland": {
   "file": "The Kingdome of Irland (BM 1870,0514.2830.+).jpg",
@@ -168,7 +183,8 @@
   "artist": "Print made by: Jodocus Hondius Published by: John Sudbury and George Humble",
   "date": "1610 date QS:P571,+1610-00-00T00:00:00Z/9",
   "licence": "Public domain",
-  "description": "Map of Ireland, with Irish Sea to the right, ships and beast represented on the ocean, title on top left with two angels holding a harp above, coat of arms on top right; published in John Speed's 'The Theatre of the Empire of Great Britaine' (1611-1612); figures on the left of the image cut. Engraving and etching"
+  "description": "Map of Ireland, with Irish Sea to the right, ships and beast represented on the ocean, title on top left with two angels holding a harp above, coat of arms on top right; published in John Speed's 'The Theatre of the Empire of Great Britaine' (1611-1612); figures on the left of the image cut. Engraving and etching",
+  "credit": "https://www.britishmuseum.org/collection/object/P_1870-0514-2830-"
  },
  "ptolemy": {
   "file": "Claudius Ptolemy- The World.jpg",
@@ -178,7 +194,8 @@
   "artist": "Lord Nicolas the German (Donnus Nicholas Germanus), cartographer Johann the Blockcutter of Armsheim (Johannes Schnitzer or Johannes de Armssheim), engraver",
   "date": "1482 date QS:P571,+1482-00-00T00:00:00Z/9",
   "licence": "Public domain",
-  "description": "The world map from Leinhart Holle 's 1482 edition of Nicolaus Germanus 's emendations to Jacobus Angelus 's 1406 Latin translation of Maximus Planudes 's late-13th century rediscovered Greek manuscripts of Ptolemy 's 2nd-century Geography ."
+  "description": "The world map from Leinhart Holle 's 1482 edition of Nicolaus Germanus 's emendations to Jacobus Angelus 's 1406 Latin translation of Maximus Planudes 's late-13th century rediscovered Greek manuscripts of Ptolemy 's 2nd-century Geography .",
+  "credit": "Decorative Maps by Roderick Barron - ISBN 1851702989"
  },
  "riccioli": {
   "file": "Riccioli1651MoonMap.jpg",
@@ -188,7 +205,8 @@
   "artist": "G. B. Riccioli",
   "date": "1651",
   "licence": "Public domain",
-  "description": "Map of the Moon from G. B. Riccioli's 1651 Almagestum Novum."
+  "description": "Map of the Moon from G. B. Riccioli's 1651 Almagestum Novum.",
+  "credit": "Almagestum Novum"
  },
  "de-la-cosa": {
   "file": "1500 map by Juan de la Cosa.jpg",
@@ -198,6 +216,7 @@
   "artist": "Juan de la Cosa",
   "date": "1500 date QS:P571,+1500-00-00T00:00:00Z/9",
   "licence": "Public domain",
-  "description": ""
+  "description": "",
+  "credit": "http://tonova.typepad.com/thesuddencurve/historical_blogs/"
  }
 }
