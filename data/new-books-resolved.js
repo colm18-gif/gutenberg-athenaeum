@@ -1,7 +1,7 @@
 // Written by scripts/new-books.mjs (the "New books" workflow): the checked Gutenberg number and word count of
 // each book in data/new-books.js, keyed by title. Books listed as missing could not be found. Do not edit by hand.
 window.ATHENAEUM_NEW_BOOKS_RESOLVED={
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "books": {
   "The Moonstone": {
    "id": 155,
@@ -3657,6 +3657,12 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 18600,
    "words": 715
   },
+  "María [es]": {
+   "id": 965731,
+   "words": 88484,
+   "source": "wikisource",
+   "page": "https://es.wikisource.org/wiki/Mar%C3%ADa_(Isaacs)"
+  },
   "Cuentos de poeta [es]": {
    "id": 60376,
    "words": 24003
@@ -5110,7 +5116,6 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "Annals and Antiquities of Rajast’han",
   "Alberuni’s India",
   "Bagh O Bahar",
-  "María [es]",
   "Poesías [es]"
  ]
 };
