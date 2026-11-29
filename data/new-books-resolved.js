@@ -3659,7 +3659,7 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   },
   "María [es]": {
    "id": 965731,
-   "words": 88484,
+   "words": 88483,
    "source": "wikisource",
    "page": "https://es.wikisource.org/wiki/Mar%C3%ADa_(Isaacs)"
   },
