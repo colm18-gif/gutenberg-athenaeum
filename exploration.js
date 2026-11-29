@@ -13,7 +13,6 @@
 //   The real sky             the moonlight follows tonight's moon; the Antipodes skylight turns with the southern sky
 //   Stopped clocks           three clocks on the hall's walls stopped at the hours books stopped them
 //   The explorers' anteroom  through the kit locker in the Map Room's corner: kit on pegs, a sledge, a ledger of departures
-//   The book trolley         a trolley met somewhere new each visit, with three books and their return slips
 //
 // Every quotation is checked against the bundled texts by exploration.test.cjs.
 (function(){
@@ -69,10 +68,6 @@
   const SHELF_PLACES=[[/^irish-/,'irish-room'],[/^burns-(works|lives|scotland)$/,'burns-room'],[/^canada-(stories|north|poets)$/,'canada-room'],[/^waterford-(deise|lismore|people|history)$/,'waterford-room'],[/^lilliput-(swift|small)$/,'lilliput'],[/^brob-/,'brobdingnag'],[/^austen-(writings|lives|read|novels)$/,'austen-room'],
     [/^nature-(origin|collectors|observers)$/,'naturalist-room'],[/^medicine-/,'medicine-room'],[/^map-/,'map-room'],[/^walden-(thoreau|concord)$/,'walden'],[/^nights-(tales|poets|echoes)$/,'nights-courtyard'],
     [/^african-/,'african-courtyard'],[/^within-/,'within-room'],[/^contested$/,'contested'],[/^set-texts$/,'set-texts-room'],[/^lost-property$/,'lost-property'],[/^(antipodes|australian|new-zealand)$/,'antipodes'],[/^mountain-valley$/,'mountain']];
-  // The shelves the book trolley takes from: books on their way back to their rooms.
-  const TROLLEY_SHELVES=['irish-myth','irish-revival','irish-writers','burns-works','burns-lives','burns-scotland','canada-stories','canada-north','canada-poets','lilliput-swift','lilliput-small','brob-giants','brob-seeing','brob-swift','austen-writings','austen-lives','austen-read',
-    'nature-collectors','nature-observers','medicine-physic','medicine-discovery','medicine-healers','map-voyages','map-makers','map-lands','walden-thoreau','walden-concord','nights-tales','nights-poets','nights-echoes',
-    'african-ancient','african-voices','african-tales','within-read','contested','mountain-valley'];
   // Pencilled notes: a book by one of these, picked up anywhere, may point to the room kept for them.
   const MARGINS=[[/Jane Austen/,'austen-room','There is a whole room of her. West wall of the Grand Hall.'],[/Robert Burns/,'burns-room','Burns has a cottage. Through the Irish Room, past the harp.'],
     [/Thoreau/,'walden','The pond is real. Out through the Naturalist’s garden door.'],[/Charles Darwin|Russel Wallace/,'naturalist-room','His study is kept, beetles and all. Through the Medicine Room.'],
@@ -86,7 +81,7 @@
   const TREASURES={kells:{seen:'athenaeum-kells-seen',room:'irish-room',slip:'The Book of Kells lies open under glass in the middle of the Irish Room, at Christ enthroned. The green door in the Grand Hall’s south wall.',
     margin:[/Kells|Durrow|Colum ?Cille|Columba|Celtic|Patricii|Saint Patrick|W\. ?B\. Yeats|Lady Gregory|J\. ?M\. Synge/i,'The Book of Kells is open under glass in the Irish Room. Green door, south wall.']}};
   // Where a mystery is: dust drifts towards the ones not yet recorded (positions as Clio leads to them).
-  const DRAUGHTS={'folded-note':[5.2,.95,3.6],'book-under-table':[7,.44,6.4],'book-mantel':[-13,5.6,-27.25],'book-balcony':[15,5.5,25],'roof-book':[-13.2,10.44,41.15],
+  const DRAUGHTS={'folded-note':[5.2,.95,3.6],'book-under-table':[7,.44,6.4],'book-mantel':[-13,5.6,-27.25],'roof-book':[-13.2,10.44,41.15],
     'west-shelf':[-36.3,1.6,-3],'tunnel':[-51.8,1.5,-3],'below-catalogue':[-7,.1,-25.8]};
 
   // ---------- Three stopped clocks, on the walls of the Grand Hall (bare stretches, clear of doors and pictures) ----------
@@ -253,10 +248,9 @@
       const key=options[Math.floor(Math.random()*options.length)];
       if(!key){showNotice('A slip from the stacks: “All is in order here. — The Stacks”',6);return}despatch.given.add(key);showNotice(`A slip from the stacks: “${HINTS[key][0]}”`,9)}
 
-    // ---------- 7. Marginalia, and the trolley's return slips ----------
+    // ---------- 7. Marginalia ----------
     const noted=new Set();let lastNote=-1e9;
     function onSelect(bm){const d=bm?.userData,book=d?.book;if(!book)return;
-      if(d.trolleySlip){setTimeout(()=>showNotice(`A return slip, in the librarian’s hand: ${d.trolleySlip}`,8),900);return}
       const now=performance.now()/1000;if(now-lastNote<120||Math.random()>.45)return;const who=`${book.title} ${book.author}`,rule=MARGINS.find(([re,place])=>re.test(who)&&!placeKnown(place)&&!noted.has(place)&&currentPlace()!==place)
         ||Object.keys(TREASURES).filter(k=>TREASURES[k].margin[0].test(who)&&unseen(k)&&currentPlace()!==TREASURES[k].room&&!noted.has('treasure:'+k)).map(k=>[,'treasure:'+k,TREASURES[k].margin[1]])[0];if(!rule)return;
       noted.add(rule[1]);lastNote=now;setTimeout(()=>showNotice(`Pencilled on the flyleaf: “${rule[2]}”`,8),1200)}
@@ -353,32 +347,11 @@
     function leaveAnteroom(){playSample('doorOpen',.6,.8);enterMapRoom();move(LOCKER.x+1.3,LOCKER.z+.2,-Math.PI/2);showNotice('Back through the oilskins, into the Map Room.',4)}
     const blocks=(x,z)=>Math.abs(x-LOCKER.x)<.78&&Math.abs(z-LOCKER.z)<.95;
 
-    // ---------- 12. The book trolley ----------
-    let trolleyBuilt=false;
-    function placeFor(book){const r=book.room||'';for(const [re,place] of SHELF_PLACES)if(re.test(r))return place;return null}
-    function buildTrolley(){if(trolleyBuilt)return;trolleyBuilt=true;
-      const spots=[[-13.5,20.5,0],[13.5,-1,Math.PI/2],[-28,-6,0],[30,-6,0],[-4,-14.4,0],[6,12,Math.PI/2],[-14,-1,Math.PI/2]].filter(([x,z,yaw])=>{const hw=Math.abs(Math.cos(yaw))*.75+Math.abs(Math.sin(yaw))*.45,hd=Math.abs(Math.sin(yaw))*.75+Math.abs(Math.cos(yaw))*.45;return [[x-hw,z-hd],[x+hw,z-hd],[x-hw,z+hd],[x+hw,z+hd],[x,z]].every(([a,b])=>allowedAt(a,b))});
-      if(!spots.length)return;const [x,z,yaw]=spots[Math.floor(Math.random()*spots.length)];
-      // The books come from the rooms' own shelves (their arrivals in data/new-books.js), one per room.
-      const pool=[];for(const shelf of TROLLEY_SHELVES){const place=placeFor({room:shelf});for(const id of arrivalIds(shelf)){const book=findBook(id);if(book)pool.push({book,place})}}
-      const unknown=pool.filter(e=>!placeKnown(e.place)),from=(new Set(unknown.map(e=>e.place)).size>=3?unknown:pool).sort(()=>Math.random()-.5),chosen=[];
-      for(const e of from){if(chosen.length>=3)break;if(!chosen.some(c=>c.place===e.place))chosen.push(e)}
-      const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=yaw;scene.add(g);const wood=new THREE.MeshStandardMaterial({color:0x6a4a2c,roughness:.7,map:MAT.darkWood.map||null});
-      for(const y of [.35,.82])add(g,new THREE.BoxGeometry(1.4,.04,.7),wood,0,y,0);for(const [sx,sz] of [[-1,-1],[1,-1],[-1,1],[1,1]]){add(g,new THREE.BoxGeometry(.05,.95,.05),wood,sx*.67,.5,sz*.32);add(g,new THREE.CylinderGeometry(.06,.06,.04,10),MAT.black||dark,sx*.6,.06,sz*.32).rotation.x=Math.PI/2}
-      add(g,new THREE.CylinderGeometry(.02,.02,.7,6),brass,-.78,1.0,0).rotation.x=Math.PI/2;for(const sz of [-.32,.32])add(g,new THREE.BoxGeometry(.14,.04,.03),brass,-.72,1.0,sz);
-      const slipMat=new THREE.MeshStandardMaterial({color:0xf0e8d0,roughness:.9}),geometry=new THREE.BoxGeometry(1.05,1.2,.16);
-      const AS_ROOM={'nights-courtyard':'nights-room','african-courtyard':'african-room'};
-      chosen.forEach(({book,place},i)=>{const slip=`Return to ${placeLabel(AS_ROOM[place]||place).replace(/^The /,'the ')}. ${HINTS[place]?.[0]||''}`.trim();
-        const bm=add(g,geometry,bookMaterial(book),-.45+i*.45,.884,(i-1)*.04);bm.scale.setScalar(.42);bm.rotation.set(-Math.PI/2,0,(i-1)*.14);
-        bm.userData={type:'book',book,loaded:false,trolleySlip:slip,home:{position:bm.position.clone(),quaternion:bm.quaternion.clone(),parent:g}};interactables.push(bm);
-        const tab=add(g,new THREE.BoxGeometry(.09,.006,.16),slipMat,-.45+i*.45+.1,.9,(i-1)*.04-.28);tab.rotation.y=(i-1)*.14});
-      const plaqueInfo={type:'object',title:'A book trolley',author:'Three books on their way back to their rooms, each with a return slip. The trolley is never in the same place twice.',action:'LOOK'};
-      for(const m of g.children.slice(0,2))mark(m,plaqueInfo);
-      collider(x,z,Math.abs(Math.cos(yaw))*1.5+Math.abs(Math.sin(yaw))*.8,Math.abs(Math.sin(yaw))*1.5+Math.abs(Math.cos(yaw))*.8)}
+    // The book trolley (12) was taken out on 29 November 2026, at the owner's wish.
 
     // ---------- the frame ----------
     let started=0,nowT=0;
-    function update(t,dt){nowT=t;if(!started)started=t;if(!trolleyBuilt&&t-started>3)buildTrolley();
+    function update(t,dt){nowT=t;if(!started)started=t;
       updatePorter(t,dt);updateRoute(t);updateDraught(t,dt);updatePrints();updateDespatch(t);updateLight(t,dt)}
     function interact(object){const d=object?.userData;if(!d)return false;
       if(d.type==='despatch-capsule'){openCapsule();return true}
@@ -390,7 +363,7 @@
     const timeTitle=()=>`Tonight, ${moonName()}.`;
     return {update,interact,onSelect,doorLeak,planOverlay,blocks,timeTitle,dimFor,moonPhase,moonName,
       anteroom:{contains:anteContains,allowed:anteAllowed,floorAt:(x,z)=>anteContains(x,z)?0:null,enter:enterAnteroom,leave:leaveAnteroom,build:buildAnteroom,room:ANTE,locker:LOCKER,get built(){return !!ante}},
-      doors:DOORS,hints:HINTS,margins:MARGINS,clocks:CLOCKS,departures:DEPARTURES,draughts:DRAUGHTS,tube:TUBE,get route(){return route.slice()},get porter(){return {...walk,group:porter}},get floorGrid(){return floorGrid},grid:GRID,startPorter:()=>startPorter(0),capsule,buildTrolley,openCapsule,mapLocker};
+      doors:DOORS,hints:HINTS,margins:MARGINS,clocks:CLOCKS,departures:DEPARTURES,draughts:DRAUGHTS,tube:TUBE,get route(){return route.slice()},get porter(){return {...walk,group:porter}},get floorGrid(){return floorGrid},grid:GRID,startPorter:()=>startPorter(0),capsule,openCapsule,mapLocker};
   };
-  Object.assign(window.createExploration,{gridPath,smoothPath,TROLLEY_SHELVES,SHELF_PLACES,CLOCKS,CONRAD,DOORS,HINTS,MARGINS,TREASURES,DEPARTURES,DRAUGHTS,dimFor,moonPhase});
+  Object.assign(window.createExploration,{gridPath,smoothPath,SHELF_PLACES,CLOCKS,CONRAD,DOORS,HINTS,MARGINS,TREASURES,DEPARTURES,DRAUGHTS,dimFor,moonPhase});
 })();

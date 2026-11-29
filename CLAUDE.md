@@ -989,8 +989,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   midnight; quotations checked against the texts) are found for good (`athenaeum-stopped-clocks`). The explorers'
   anteroom (x 1320, z 320, freed like the basement; `?room=explorers`) is through the kit locker in the Map Room's
   north-west corner: kit on its pegs, a sledge, a chart left blank (Conrad, checked against pg219), the map-voyages shelf,
-  a camp chair, and a ledger of departures the reader can sign (`DEPARTURES`, `athenaeum-departures`). A book trolley stands
-  somewhere new on each visit with three books from rooms not yet found, each with a return slip.
+  a camp chair, and a ledger of departures the reader can sign (`DEPARTURES`, `athenaeum-departures`). 
 - The Arctic Room (`arctic-room.js`, x 1320, z 262; `?room=arctic`, `franklin`, `north-west-passage`, `victory-point`,
   `erebus`): the great cabin of a ship wintering in the ice, through a planked door at the east end of the explorers'
   anteroom's north wall, past the kit pegs (hung only while the anteroom is built; `exploration.anteroom.build` builds it
@@ -1038,9 +1037,11 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   THE ROOF GARDEN hung under the gallery's edge facing the rug, a sign on a post at the gallery stair's foot, lanterns on
   the newels of both flights, the roof garden's wisteria trailing over the gallery rail and down beside the arch, and a
   pale night sky with stars in the arch at the top of the roof stair, fading as the reader climbs into it. No lights.
-- The two return-and-discovery tables either side of the rug are 4.6 m long, centred at z 2 (`RETURN_TABLE` in game.js:
-  shortened from 7 m and moved 3 m north on 29 November 2026, and the private study carrel east of the rug taken out, at
-  the owner's wish, so the gallery stair shows from the entrance). What stands on and beside them (the lamp, stamp and
+- The two return-and-discovery tables either side of the rug are 4.6 m long, centred at z 5.4 (`RETURN_TABLE` in game.js:
+  shortened from 7 m on 29 November 2026, and the private study carrel east of the rug taken out, at the owner's wish, so
+  the gallery stair shows from the entrance; moved 3 m north that day, they blocked the way to the wing doors, so they
+  went back south). Also taken out that day: the book trolley, the wandering Wendigo, and the gallery's book outside the
+  portrait door (the mystery `book-balcony`, so the hall has ten). What stands on and beside them (the lamp, stamp and
   slips, the reading stand, the collection display, the invented return histories and the two chairs) is placed from it.
 - The Grand Hall has no columns (all sixteen were taken out on 14 November 2026, at the owner's wish: they cluttered the
   floor and half blocked the Gastronomic Athenaeum's door). Don't put them back; hang things on the walls instead.
