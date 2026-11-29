@@ -346,3 +346,7 @@ body.mobile-started:has(#correspondence:not(.hidden)) #rotateDevice{display:none
 /* The welcome screen scrolls rather than cutting off its buttons, and is compact on a phone held sideways. */
 #veil{overflow-y:auto}
 @media (max-height:540px){#veil{place-items:start center;padding:10px 0}.crest{margin:auto;padding:16px 22px}.crest h1{font-size:clamp(22px,4.2vw,34px)}.crest .rule{margin:10px auto}.crest p{margin:5px auto;font-size:14px;line-height:1.45}.resume-place{margin-top:7px}}
+
+/* Keys & controls (29 November 2026): the card shares the settings card's look. A controller's focus is drawn plainly. */
+#controls{position:fixed;inset:0;z-index:46;display:grid;place-items:center;background:rgba(5,4,3,.78);backdrop-filter:blur(8px);padding:24px}#controls.hidden{display:none}.controls-card h3{font-weight:400;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#795c37;margin:22px 0 8px}.controls-list{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:7px 16px;margin:0;line-height:1.45}.controls-list dt{font-weight:600}.controls-list dd{margin:0}.controls-card kbd{display:inline-block;min-width:1.6em;padding:1px 5px;border:1px solid rgba(79,57,31,.45);border-bottom-width:2px;border-radius:4px;background:#f4ecda;font:13px/1.4 Georgia,serif;text-align:center}@media (max-width:560px){.controls-list{grid-template-columns:1fr;gap:2px}.controls-list dd{margin-bottom:8px}}
+.pad-focus{outline:3px solid #e2bd6e!important;outline-offset:2px}

@@ -1,7 +1,5 @@
-# Parloa's Appledore Cook Book and Abby Fisher's book, not on Gutenberg: are they on English Wikisource?
-ws?@en What Mrs. Fisher Knows About Old Southern Cooking
-ws?@en Abby Fisher cooking 1881
-ws@en Author:Abby Fisher
-ws?@en Appledore Cook Book Parloa
-ws@en Author:Maria Parloa
-ws?@en American Frugal Housewife Child
+# Silva's Poesías on Spanish Wikisource (29 November 2026): are the poems subpages of Poesías escogidas, or pages of
+# their own? And who wrote its Prólogo?
+ws!@es Poesías escogidas (Silva)
+ws@es Poesías escogidas (Silva)/Prólogo
+ws?@es Poesías Silva 1908 Unamuno

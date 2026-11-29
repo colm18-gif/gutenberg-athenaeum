@@ -19,7 +19,7 @@
 #   ws-survey@<lang>  its size, its namespaces, every author page with the number of texts it links to (most first), its
 #                   index pages (whole proofread books), and the templates and categories on a few texts, to learn how it
 #                   marks a text as public domain (for a Hindi or Urdu room, 27 November 2026)
-import csv, io, json, re, sys, urllib.parse, urllib.request
+import csv, io, json, re, sys, time, urllib.error, urllib.parse, urllib.request
 # gutenberg.org sometimes refuses GitHub's runners (503) for a while; its mirrors carry the same file.
 def fetch_catalogue():
     for url in ['https://www.gutenberg.org/cache/epub/feeds/pg_catalog.csv', 'https://gutenberg.pglaf.org/cache/epub/feeds/pg_catalog.csv',
@@ -32,7 +32,15 @@ def api(host, **params):
     params.update(format='json', formatversion='2')
     # Sent as a POST: fifty long Cyrillic page names are too long for an address (414).
     req = urllib.request.Request(f'https://{host}/w/api.php', data=urllib.parse.urlencode(params).encode(), headers=UA)
-    return json.loads(urllib.request.urlopen(req, timeout=60).read().decode('utf-8'))
+    # Wikimedia answers a runner that asks too fast with 429 (29 November 2026): pace the calls, and when told to wait,
+    # wait as long as it says (or longer each time) before asking again.
+    for attempt in range(6):
+        time.sleep(1)
+        try: return json.loads(urllib.request.urlopen(req, timeout=60).read().decode('utf-8'))
+        except urllib.error.HTTPError as error:
+            if error.code not in (429, 503) or attempt == 5: raise
+            wait = error.headers.get('Retry-After', '')
+            time.sleep(min(120, int(wait) if wait.isdigit() else 10 * 2 ** attempt))
 def category_title(arg):
     arg = arg.strip()
     if arg.startswith('http'):
@@ -152,7 +160,11 @@ def commons(line):
         info = (p.get('imageinfo') or [{}])[0]; meta = info.get('extmetadata', {})
         lic = meta.get('LicenseShortName', {}).get('value', '?'); date = re.sub('<[^>]+>', '', meta.get('DateTimeOriginal', {}).get('value', ''))[:30]
         print(f"  {p['title']}  |  {info.get('width')}x{info.get('height')}  |  {lic}  |  {date}")
-raw = fetch_catalogue()
+# Only Gutenberg's own lines need the catalogue: a list of Wikisource and Commons lines alone runs without it, so a day
+# when gutenberg.org refuses the runners (29 November 2026) does not stop them.
+QUERIES = [l.strip() for l in open('scripts/catalog-queries.txt', encoding='utf-8') if l.strip() and not l.strip().startswith('#')]
+needs_catalogue = any(not (q.startswith('commons? ') or WS.match(q)) for q in QUERIES)
+raw = fetch_catalogue() if needs_catalogue else 'Text#,Type,Title,Authors,Language\n'
 every = list(csv.DictReader(io.StringIO(raw)))
 rows = [r for r in every if r.get('Type') == 'Text']
 by_number = {r['Text#']: r for r in every}
