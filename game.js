@@ -973,6 +973,46 @@ const verneEngraving=plateTexture('assets/plates/verne-nautilus-window.jpg',vern
     // rooftop observatory reached by the upper balcony stair
     for(let i=0;i<13;i++){const y=5.18+i*.4,z=27+i*.8;box(5.6,.38,.86,MAT.wood,14.2,y,z);trim(11.35,6+i*.4,z,.16,1.35,.16);trim(17.05,6+i*.4,z,.16,1.35,.16)}
     trim(11.35,8.2,31.8,.18,.18,10.4);trim(17.05,8.2,31.8,.18,.18,10.4);
+    // The way up announces itself (29 November 2026, the owner's wish: new readers arrive facing north and never saw the
+    // stairs, off to their right under the gallery). Nothing moves: a lit sign at the stair's foot and a board hung under
+    // the gallery's edge, lanterns up both flights, the roof garden's wisteria trailing over the gallery rail, and the
+    // night sky showing through the arch at the top of the roof stair. Drawn, with no light of their own.
+    const roofWay=(()=>{
+      const signTexture=(lines,w=768,h=256)=>canvasTexture((c,W,H)=>{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2c1c11');g.addColorStop(1,'#1a100a');c.fillStyle=g;c.fillRect(0,0,W,H);c.strokeStyle='#c9a45a';c.lineWidth=6;c.strokeRect(10,10,W-20,H-20);c.lineWidth=1.5;c.strokeRect(22,22,W-44,H-44);
+        c.textAlign='center';c.fillStyle='#e9c879';lines.forEach(([text,size,y])=>{c.font=`${size}px Georgia, serif`;c.fillText(text,W/2,H*y)})},w,h);
+      const signMat=lines=>new THREE.MeshBasicMaterial({map:signTexture(lines),toneMapped:false});
+      // Under the gallery's edge, facing the rug where readers arrive.
+      const board=mesh(new THREE.PlaneGeometry(3.6,1.2),signMat([['THE ROOF GARDEN',62,.42],['↑  by the gallery stair  ↑',40,.75]]),11.2,4.05,21.5,false);board.rotation.y=-Math.PI/2;
+      for(const dz of [-1.5,1.5])cylinder(.02,.02,.5,6,MAT.brass,11.22,4.86,21.5+dz);
+      board.userData={type:'object',title:'THE ROOF GARDEN',author:'Up the stair at the north end of this aisle to the gallery, then on up the second stair at its far end, under the arch, to the roof garden: the town, the stars, a telescope and a bench.'};interactables.push(board);
+      // At the foot of the gallery stair, on a post.
+      cylinder(.06,.08,1.7,10,MAT.darkWood,11.15,.85,6.2);const foot=mesh(new THREE.PlaneGeometry(1.6,.62),signMat([['THE GALLERY',58,.45],['& THE ROOF GARDEN  ↑',44,.8]],640,256),11.15,1.86,6.2,false);foot.rotation.y=-Math.PI/2;
+      const footBack=mesh(new THREE.PlaneGeometry(1.6,.62),foot.material,11.15,1.86,6.2,false);footBack.rotation.y=Math.PI/2;
+      foot.userData=footBack.userData={type:'object',title:'THE GALLERY & THE ROOF GARDEN',author:'Up these steps to the gallery; the roof stair rises from its far end.'};interactables.push(foot,footBack);
+      // Lanterns on the newels of both flights: a dark frame with a lit pane, and a soft glow.
+      const LANTERNS=[[11.8,1.95,7],[18.2,1.95,7],[11.8,5.95,15.6],[11.35,7.1,27.2],[17.05,7.1,27.2],[11.92,9.9,30.6],[16.58,9.9,30.6]];
+      const frame=new THREE.InstancedMesh(new THREE.BoxGeometry(.26,.38,.26),MAT.darkWood,LANTERNS.length),pane=new THREE.InstancedMesh(new THREE.BoxGeometry(.2,.28,.2),new THREE.MeshBasicMaterial({color:0xffc56e,toneMapped:false}),LANTERNS.length);
+      const glow=new THREE.InstancedMesh(new THREE.PlaneGeometry(1.1,1.1),new THREE.MeshBasicMaterial({map:softParticleTexture(),color:0xffb35c,transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending}),LANTERNS.length);
+      const m=new THREE.Matrix4();LANTERNS.forEach(([x,y,z],i)=>{m.makeTranslation(x,y,z);frame.setMatrixAt(i,m);pane.setMatrixAt(i,m);glow.setMatrixAt(i,m)});
+      for(const part of [frame,pane,glow]){part.instanceMatrix.needsUpdate=true;part.computeBoundingSphere();scene.add(part)}
+      // Wisteria and ivy from the roof garden, trailing over the gallery rail and down beside the roof stair.
+      const leaves=[],racemes=[],rand=(()=>{let seed=7;return()=>(seed=(seed*16807)%2147483647)/2147483647})();
+      const strand=(x,z,top,len)=>{const n=Math.round(len/.1);for(let i=0;i<n;i++)leaves.push([x+(rand()-.5)*.16+Math.sin(i*.9)*.04,top-i*.1-rand()*.05,z+(rand()-.5)*.22,rand()]);if(rand()<.55)racemes.push([x+(rand()-.5)*.2,top-.2-rand()*Math.min(.9,len*.5),z+(rand()-.5)*.25])};
+      /* in clumps, with bare rail between */for(let z=16.2;z<=28.6;z+=.3+rand()*.5)if(Math.sin(z*1.7)+rand()>.35)strand(11.32,z,6.95,.3+rand()*rand()*2.2);
+      for(let i=0;i<14;i++)strand(11.6+rand()*.4,30.6+rand()*.4-.2,8.85,.5+rand()*1.6),strand(16.4+rand()*.4,30.6+rand()*.4-.2,8.85,.5+rand()*1.6);
+      const leafMesh=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.065,0),new THREE.MeshStandardMaterial({roughness:.95}),leaves.length),bloom=new THREE.InstancedMesh(new THREE.ConeGeometry(.06,.34,6),new THREE.MeshStandardMaterial({color:0x7d6599,roughness:.85}),racemes.length);
+      const q=new THREE.Quaternion(),e=new THREE.Euler(),sc=new THREE.Vector3(),pos=new THREE.Vector3(),col=new THREE.Color();
+      leaves.forEach(([x,y,z,r],i)=>{e.set(r*3,r*7,r*5);q.setFromEuler(e);sc.set(1+r*.6,.45+r*.3,1.3);m.compose(pos.set(x,y,z),q,sc);leafMesh.setMatrixAt(i,m);leafMesh.setColorAt(i,col.setHSL(.26+r*.07,.38,.07+r*.07))});
+      racemes.forEach(([x,y,z],i)=>{q.setFromEuler(e.set(Math.PI,0,0));m.compose(pos.set(x,y,z),q,sc.set(1,1,1));bloom.setMatrixAt(i,m)});
+      for(const part of [leafMesh,bloom]){part.instanceMatrix.needsUpdate=true;if(part.instanceColor)part.instanceColor.needsUpdate=true;part.computeBoundingSphere();scene.add(part)}
+      // The night through the arch at the top of the roof stair: a pale sky with a few stars, fading as the reader climbs
+      // into it.
+      const skyMat=new THREE.MeshBasicMaterial({map:canvasTexture((c,W,H)=>{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(150,185,225,.95)');g.addColorStop(.7,'rgba(70,98,140,.6)');g.addColorStop(1,'rgba(40,55,85,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+        let seed=3;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;for(let i=0;i<70;i++){c.fillStyle=`rgba(255,255,255,${.4+r()*.6})`;c.beginPath();c.arc(r()*W,r()*H*.7,.6+r()*1.6,0,Math.PI*2);c.fill()}},256,256),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,opacity:.42});
+      const sky=mesh(new THREE.PlaneGeometry(4.6,3.4),skyMat,14.25,7.2,31.45,false);sky.rotation.y=Math.PI;
+      return {update(){const d=Math.hypot(player.pos.x-14.25,player.pos.z-30.5),up=player.pos.y>4;const f=up?THREE.MathUtils.clamp((d-1.5)/4,0,1):1;skyMat.opacity=.42*f;sky.visible=f>.01}};
+    })();
+    {const preRoofWayWorld=updateWorld;updateWorld=function(t,dt){preRoofWayWorld(t,dt);if(Math.abs(player.pos.x-14)<24&&Math.abs(player.pos.z-22)<24)roofWay.update()}}
     let roofBuilt=false,vaneArrow=null;const windChimes=[];
     function buildRoofGarden(){if(roofBuilt)return;roofBuilt=true;const existing=new Set(scene.children),freeMark=beginFreeable('roof');addBox(34,.45,24,MAT.stone,0,9.78,49,false);rug(0,49,15,9,0x33424b).position.y=10.021;
     addBox(28.4,.9,.55,MAT.stone,-2.8,10.35,37,false);collider(-2.8,37,28.4,.55,'roof parapet',9,13);

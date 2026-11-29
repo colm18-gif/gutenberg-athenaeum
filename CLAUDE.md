@@ -1027,6 +1027,11 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   corner is the cupboard under the stairs (`stairCupboard` in game.js): a walnut door that opens on brooms, a candle stub and
   The Circular Staircase. A door at ground level needs open hall floor in front of it (the Austen Room's test checks its own
   approach against `floorHeight`).
+- The way up to the roof garden is signed (29 November 2026, the owner's wish: readers arrive facing north and never
+  saw the stairs, off to their right under the gallery). The stairs stay where they are (`roofWay` in game.js): a board
+  THE ROOF GARDEN hung under the gallery's edge facing the rug, a sign on a post at the gallery stair's foot, lanterns on
+  the newels of both flights, the roof garden's wisteria trailing over the gallery rail and down beside the arch, and a
+  pale night sky with stars in the arch at the top of the roof stair, fading as the reader climbs into it. No lights.
 - The Grand Hall has no columns (all sixteen were taken out on 14 November 2026, at the owner's wish: they cluttered the
   floor and half blocked the Gastronomic Athenaeum's door). Don't put them back; hang things on the walls instead.
 - Doors come from the shared kit in `library-doors.js`. A room behind a door is given `doorKit` and hangs both sides of
