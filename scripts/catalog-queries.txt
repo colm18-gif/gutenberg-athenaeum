@@ -1,5 +1,18 @@
-# Silva's Poesías on Spanish Wikisource (29 November 2026): are the poems subpages of Poesías escogidas, or pages of
-# their own? And who wrote its Prólogo?
-ws!@es Poesías escogidas (Silva)
-ws@es Poesías escogidas (Silva)/Prólogo
-ws?@es Poesías Silva 1908 Unamuno
+# The Galápagos room (29 November 2026): anything by Ainslie or Frances Conway (Floreana, The Enchanted Islands 1948,
+# Return to the Island 1952)? And the out-of-copyright books about the islands that did not resolve before.
+; Conway ;
+Enchanted Isl ; ;
+Return to the Island ; ;
+Journal of a Cruise ; Porter ;
+; Porter, David ;
+Galapagos ; ;
+Gal[aá]pagos ; Beebe ;
+; Beebe, William ;
+Voyage to the South Atlantic ; Colnett ;
+; Colnett ;
+Cruise of the .Cachalot ; Bullen ;
+; Bullen, Frank ;
+subject? Gal[aá]pagos
+ws?@en Galapagos Islands Porter Journal of a Cruise
+ws?@en Colnett Voyage South Atlantic Galapagos
+ws?@en Beebe Galapagos World's End
