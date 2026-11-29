@@ -113,3 +113,11 @@ test('the porter’s lantern goes round bookcases, not through them',()=>{
   const src=fs.readFileSync('exploration.js','utf8');
   assert.match(src,/survey\.cells\[survey\.k\]=allowedAt\(x,z\)\?1:0/);assert.match(src,/const target=walk\.path\[walk\.seg\+1\]/);
 });
+
+test('every name the module hands back is defined in it (a removed part must go from the list too)',()=>{
+  const src=fs.readFileSync('exploration.js','utf8'),from=src.lastIndexOf('\n',src.indexOf('doors:DOORS')),line=src.slice(from,src.indexOf('\n',from+1));
+  // Shorthand entries (a bare name between commas) must each be a function, const, let or var in the file.
+  const bare=[...line.matchAll(/[,{]\s*([A-Za-z_$][\w$]*)\s*(?=[,}])/g)].map(m=>m[1]);
+  assert.ok(bare.includes('capsule')&&bare.includes('mapLocker'),'the list is found');
+  for(const name of bare)assert.match(src,new RegExp(`(function\\s+${name}\\b|(const|let|var)\\s+(\\[[^\\]]*\\b|\\{[^}]*\\b)?${name}\\b|,\\s*${name}\\s*=)`),`${name} is defined`);
+});
