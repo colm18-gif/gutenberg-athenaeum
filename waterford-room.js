@@ -40,6 +40,7 @@
     glass:['Old Waterford glass','George and William Penrose opened their glassworks on the quay at Waterford in 1783, and its cut decanters and glasses became famous. The works closed in 1851. The name was made again in the city from 1947.'],
     flag:['A tricolour, folded','Green, white and orange. Waterford remembers 7 March 1848 as the day Thomas Francis Meagher flew a tricolour from the Wolfe Tone Confederate Club at 33 The Mall, and a plaque there says so; some historians now doubt it was the first. That April he brought one home from Paris and presented it in Dublin. It has been the flag of Ireland since 1937.'],
     fire:['The fire','A coal fire in a white marble chimneypiece, of the kind the Georgian houses of the Mall were built with.'],
+    blaa:['A blaa','A soft, floury white bread roll, Waterford’s own, eaten at breakfast and at any hour with butter or a rasher.'],
     bell:['A small iron bell','A hand-bell of the kind the early Irish saints carried, square-sided, of riveted iron. The library cannot say whose it is.'],
     bellFound:['Declan’s bell','His Life says a little black bell was sent him from heaven, and that coming home from St David’s in Wales his people left it on a rock by the shore; the rock floated after them over the sea with the bell on it. St Declan’s Stone lies on the beach below Ardmore still, and at his pattern people crawl under it. The bell itself has been lost for centuries.']
   };
@@ -51,7 +52,7 @@
     const ROOM={cx:3000,cz:900,w:14,d:11,h:4.6};
     const KEEP=25;
     const wasFound=()=>{try{return storage?.getItem(FOUND_KEY)==='1'||/[?&]ardmore\b/.test(search)}catch(e){return false}};
-    let root=null,time=0,lastNeeded=-1e9,win=null,fire=null,bell=null,chandelier=null;
+    let root=null,time=0,lastNeeded=-1e9,win=null,fire=null,bell=null,chandelier=null,blaas=null;
     const owned=[],ours=[],books=[],blockers=[],seatIds=[];
     const own=thing=>{owned.push(thing);return thing};
     const std=params=>own(new THREE.MeshStandardMaterial(params));
@@ -207,6 +208,14 @@
       if(towerBook){book=add(own(new THREE.BoxGeometry(.4,.06,.56)),own(bookMaterial(towerBook)),x+.1,.85,z+.25,root);book.rotation.y=-.3;book.visible=false;
         book.userData={type:'book',book:towerBook,loaded:false,waterford:true,shelf:'tower',home:{position:book.position.clone(),quaternion:book.quaternion.clone(),parent:root}}}
       bell={group:b,data:bd,book,found:false};
+      // A plate of blaas at the back of the table (29 November 2026, after a Waterford reader said the room was only half
+      // finished without one): two soft, square, floury rolls. One can be eaten; the plate is full again next visit.
+      {const plate=add(own(new THREE.CylinderGeometry(.21,.17,.025,24)),std({color:0xf2efe8,roughness:.35}),x-.02,.835,z-.33,root);
+        const dough=std({color:0xe9d9b6,roughness:1}),geo=own(new THREE.SphereGeometry(.085,14,10)),dust=std({color:0xfbf8f0,roughness:1}),dustGeo=own(new THREE.CircleGeometry(.07,14));
+        const data={type:'waterford-blaa',title:CARDS.blaa[0],author:CARDS.blaa[1],action:'EAT ONE'};mark(plate,data);
+        blaas=[[-.08,.08],[.085,-.06]].map(([dx,ry])=>{const g=new THREE.Group();g.position.set(x-.02+dx,.88,z-.33);g.rotation.y=ry;root.add(g);
+          const roll=add(geo,dough,0,0,0,g);roll.scale.set(1.05,.62,.95);mark(roll,data);
+          const top=add(dustGeo,dust,0,.054,0,g);top.rotation.x=-Math.PI/2;top.scale.set(1,.9,1);mark(top,data);return g})}
       for(const side of [-1,1]){
         const cp=new THREE.Group();cp.position.set(x+side*1.75,0,z);cp.rotation.y=side*Math.PI/2;root.add(cp);
         const seat=box(.5,.06,.48,mahogany,0,.46,0,cp),back=box(.5,.62,.05,mahogany,0,.8,.22,cp);for(const lx of [-.21,.21])for(const lz of [-.2,.2])box(.04,.44,.04,mahogany,lx,.22,lz,cp);
@@ -264,6 +273,9 @@
     function interact(object){
       const data=object?.userData;if(!data||typeof data.type!=='string'||!data.type.startsWith('waterford-'))return false;
       if(data.type==='waterford-bell'){ringBell();return true}
+      if(data.type==='waterford-blaa'){const left=(blaas||[]).filter(g=>g.visible);
+        if(left.length>1){left[0].visible=false;for(const m of left[0].children){const i=interactables.indexOf(m);if(i>=0)interactables.splice(i,1)}showNotice(`${data.title}: ${data.author} You take one, and it is still warm.`,12)}
+        else showNotice(`${data.title}: ${data.author} One is left on the plate, for the next reader.`,12);return true}
       if(data.type==='waterford-picture'){const p=PICTURES[data.picture];if(showPicture)showPicture({kicker:'THE WATERFORD ROOM',title:data.title,src:`${pictures}${p.file}.jpg`,caption:data.author,credit:p.credit});else showNotice(`${data.title}: ${data.author}`,12);return true}
       if(data.type==='waterford-card'){showNotice(`${data.title}: ${data.author}`,data.author.length>240?15:10);return true}
       return false;
@@ -272,7 +284,7 @@
     // ---------- lifecycle ----------
     function activate(){if(!root)buildRoom();lastNeeded=time}
     function unload(){
-      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;win=null;fire=null;bell=null;chandelier=null;
+      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;win=null;fire=null;bell=null;chandelier=null;blaas=null;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;books.length=0;blockers.length=0;
     }
