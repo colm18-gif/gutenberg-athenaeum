@@ -41,6 +41,49 @@
     riccioli:['The Moon','Giovanni Battista Riccioli and Francesco Maria Grimaldi, Bologna, 1651','Two Jesuit astronomers at Bologna drew this map of the Moon for Riccioli’s Almagestum Novum, and named its craters after astronomers and philosophers and its dark plains after the weather. Most of their names are still in use. Apollo 11 came down in their Sea of Tranquillity.'],
     cellarius:['The Copernican system','Andreas Cellarius, Harmonia Macrocosmica, Amsterdam, 1660–61','Andreas Cellarius, a schoolmaster in Hoorn, made the most beautiful celestial atlas of his age. This plate shows the Sun at the centre with the planets around it, as Copernicus had argued; other plates in the same book put the Earth at the centre, so readers could take their pick. It is a map of the heavens, the one map nobody has finished.']
   };
+  // Each map's real size, in centimetres across and down as it is shown, from the holding libraries' catalogues and the
+  // standard accounts, so that the viewer can show how small Snow's map is and how large Smith's. `part` marks a
+  // picture of only part of the thing measured (the lineup then draws the whole as a plain sheet). A map with no
+  // well-attested size is left out rather than guessed.
+  const SIZES={
+    mercator:[202,124,'its eighteen sheets together, with the border'],
+    waldseemuller:[233,128,'its twelve sheets together'],
+    hondius:[54,38,'the sheet, about'],
+    ortelius:[49,34,'the printed map, about'],
+    ptolemy:[56,40,'the sheet, about'],
+    hereford:[133,158,'a single calf skin, about'],
+    'piri-reis':[63,87,'the surviving fragment, about'],
+    catalan:[300,65,'its six leaves laid side by side, about; the picture is part of one',true],
+    ricci:[365,182,'the six panels of the 1602 printing together, about; the copy shown is a later one',true],
+    pacific:[49,34,'the printed map, about'],
+    'de-la-cosa':[186,96,'the parchment at its widest, about'],
+    snow:[39,37,'the map folded out of Snow’s book, about'],
+    smith:[183,259,'its fifteen sheets together: more than six feet by eight'],
+    'speed-ireland':[51,39,'the sheet, about'],
+    'treasure-island':[12.5,19,'no larger than a page of the first edition, which is 19 by 12.5 cm'],
+    cellarius:[53,44,'the plate, about']
+  };
+  // Who holds the original (for a map of which there is only one) or the copy photographed, from each file's own Source
+  // on Wikimedia Commons (kept in maps.json as `credit`). A link only where the address is the institution's own.
+  const HOLDERS={
+    mercator:['This copy: the University Library, Basel'],
+    waldseemuller:['The only surviving copy: the Library of Congress, Washington','https://www.loc.gov/resource/g3200.ct000725'],
+    ortelius:['This copy: the Library of Congress, Washington','https://www.loc.gov/maps/'],
+    hereford:['The original: Hereford Cathedral','https://www.themappamundi.co.uk/','Explore it on the Mappa Mundi Trust’s own site'],
+    'piri-reis':['The original: the Topkapı Palace Museum Library, Istanbul (H. 1824)'],
+    idrisi:['Konrad Miller’s assembly of the sectional maps in al-Idrisi’s book, from a manuscript in Oxford (Bodleian, MS. Pococke 375) or Paris (BnF, MS. Arabe 2221)'],
+    hondius:['This copy: the State Library of New South Wales, Sydney','https://www.sl.nsw.gov.au/'],
+    snow:['This copy: as restored for the John Snow site of UCLA’s Department of Epidemiology','https://www.ph.ucla.edu/epi/snow.html'],
+    cellarius:['This copy: from Robert van Gent’s pages on the atlas, Utrecht University','https://webspace.science.uu.nl/~gent0113/cellarius/cellarius_plates.htm'],
+    'treasure-island':['This copy: the Beinecke Rare Book and Manuscript Library, Yale','https://beinecke.library.yale.edu/'],
+    catalan:['The original: the Bibliothèque nationale de France, Paris','https://gallica.bnf.fr/ark:/12148/btv1b55002481n'],
+    ricci:['This copy: the Kano Collection, Tohoku University Library','https://www.library.tohoku.ac.jp/en/'],
+    'speed-ireland':['This copy: the British Museum, London','https://www.britishmuseum.org/collection/object/P_1870-0514-2830-'],
+    'de-la-cosa':['The original: the Museo Naval, Madrid']
+  };
+  const READER=170;   // the reader drawn beside each map, in centimetres
+  // A reader standing, as a path 170 units tall (feet at y 170), for the drawings to scale.
+  const FIGURE='M50 0a12 12 0 1 1 0 24a12 12 0 1 1 0-24M38 29h24l8 60h-8l-5-38v119h-10v-70h-2v70h-10V51l-5 38h-8z';
   const CARDS={
     sign:['The Map Room','Maps of the world as it was known, and as it was imagined, from the Middle Ages to the age of the surveyors. Look at any map and it will come down for you to read closely.'],
     glass:['A reading glass','For the small print at the edges of old maps, where the sea monsters live. Any map on these walls can be looked at closely: just look at it.'],
@@ -68,7 +111,7 @@
   // A page over the library: the map as large as the screen allows, to be zoomed (wheel, pinch, + and −, a double
   // click) and dragged, with its card beside it and arrows to walk round the room's other maps.
   function createViewer({base,manifest,onOpen,onClose,onView}){
-    let root=null,img=null,stage=null,caption=null,index=0,open=false,scale=1,x=0,y=0,fitScale=1;
+    let root=null,img=null,stage=null,caption=null,index=0,open=false,scale=1,x=0,y=0,fitScale=1,lining=false;
     const pointers=new Map();let pinch=null,drag=null;
     function style(){
       if(document.getElementById('mapViewerStyle'))return;const s=document.createElement('style');s.id='mapViewerStyle';
@@ -81,6 +124,13 @@
 #mapViewer .mv-maker{font-style:italic;color:#cbb58c;margin:0 0 14px}#mapViewer .mv-note{line-height:1.55;margin:0 0 16px}#mapViewer .mv-credit{font-size:13px;color:#a8987a;line-height:1.45}
 #mapViewer .mv-credit a{color:#d9b97a}#mapViewer .mv-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 #mapViewer button{font:inherit;font-size:15px;color:#f0dfbd;background:#2c2014;border:1px solid #9a7a48;border-radius:3px;padding:7px 12px;cursor:pointer}#mapViewer button:hover,#mapViewer button:focus-visible{background:#4a3520;outline:none}
+#mapViewer .mv-size{font-size:14px;line-height:1.45;color:#d6c6a4;margin:0 0 12px}#mapViewer .mv-size svg{display:block;margin:8px 0 2px;overflow:visible}
+#mapViewer .mv-lineup{position:absolute;inset:0;overflow:auto;padding:22px 26px 40px;display:flex;flex-wrap:wrap;align-items:flex-end;align-content:flex-start;gap:26px 22px;cursor:default;touch-action:pan-x pan-y}
+#mapViewer .mv-lineup>p{flex:1 0 100%;margin:0;font-style:italic;color:#cbb58c;line-height:1.45}
+#mapViewer .mv-lineup button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:0;background:none;border:0;color:#cbb58c;font-size:12px;max-width:none}
+#mapViewer .mv-lineup button>span:last-child{max-width:150px;text-align:center;line-height:1.3}#mapViewer .mv-lineup button:hover,#mapViewer .mv-lineup button:focus-visible{background:none;color:#f3e3bf}#mapViewer .mv-lineup button:focus-visible .mv-sheet{outline:2px solid #d9b97a}
+#mapViewer .mv-sheet{display:block;background:#b79a6a center/100% 100% no-repeat;box-shadow:0 6px 24px #000;border:1px solid #6b5432}#mapViewer .mv-sheet.part{background-image:none;background-color:#bba277}
+#mapViewer .mv-lineup .mv-reader{display:flex;flex-direction:column;align-items:center;gap:6px;color:#8f826a;font-size:12px}
 #mapViewer .mv-close{position:absolute;top:10px;right:12px}#mapViewer .mv-hint{font-size:13px;color:#8f826a;margin-top:14px;font-style:italic}
 @media (max-height:520px) and (min-width:761px){#mapViewer{grid-template-columns:1fr minmax(220px,36vw)}#mapViewer aside{padding:14px 16px}#mapViewer h2{font-size:19px;margin-top:4px}#mapViewer .mv-note{font-size:14px;line-height:1.45}#mapViewer .mv-hint{display:none}}
 @media (max-width:760px){#mapViewer{grid-template-columns:1fr;grid-template-rows:1fr auto}#mapViewer aside{max-height:42vh;border-left:0;border-top:1px solid #5a4528;padding:16px 16px 14px}#mapViewer h2{font-size:20px;margin-top:6px}#mapViewer .mv-close{top:auto;bottom:calc(42vh + 10px)}}`;
@@ -88,19 +138,19 @@
     }
     function build(){
       style();root=document.createElement('div');root.id='mapViewer';root.className='hidden';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-labelledby','mvTitle');
-      root.innerHTML=`<div class="mv-stage" aria-label="The map. Drag to move it, scroll or pinch to zoom."><img alt=""><div class="mv-missing hidden">This map has not arrived yet. Its card is beside it.</div></div>
-        <aside><small>THE MAP ROOM</small><h2 id="mvTitle"></h2><p class="mv-maker"></p><p class="mv-note"></p><p class="mv-credit"></p>
+      root.innerHTML=`<div class="mv-stage" aria-label="The map. Drag to move it, scroll or pinch to zoom."><img alt=""><div class="mv-missing hidden">This map has not arrived yet. Its card is beside it.</div><div class="mv-lineup hidden" role="list" aria-label="The maps to one scale"></div></div>
+        <aside><small>THE MAP ROOM</small><h2 id="mvTitle"></h2><p class="mv-maker"></p><p class="mv-note"></p><div class="mv-size"></div><p class="mv-credit"></p>
         <div class="mv-tools"><button type="button" data-act="prev" aria-label="The previous map">← Previous</button><button type="button" data-act="next" aria-label="The next map">Next →</button>
-        <button type="button" data-act="out" aria-label="Zoom out">−</button><button type="button" data-act="in" aria-label="Zoom in">+</button><button type="button" data-act="fit">Whole map</button></div>
+        <button type="button" data-act="out" aria-label="Zoom out">−</button><button type="button" data-act="in" aria-label="Zoom in">+</button><button type="button" data-act="fit">Whole map</button><button type="button" data-act="scale" aria-pressed="false">All to scale</button></div>
         <p class="mv-hint">Drag to move the map; scroll, pinch or double-click to look closer. Escape puts it back.</p></aside>
         <button type="button" class="mv-close" data-act="close">Back to the room</button>`;
       document.body.appendChild(root);stage=root.querySelector('.mv-stage');img=root.querySelector('img');caption=root.querySelector('aside');
-      root.addEventListener('click',e=>{const act=e.target.closest('[data-act]')?.dataset.act;if(!act)return;if(act==='close')close();else if(act==='prev')show(index-1);else if(act==='next')show(index+1);else if(act==='in')zoom(1.6);else if(act==='out')zoom(1/1.6);else if(act==='fit')fit()});
+      root.addEventListener('click',e=>{const act=e.target.closest('[data-act]')?.dataset.act;if(!act)return;if(act==='close')close();else if(act==='prev')show(index-1);else if(act==='next')show(index+1);else if(act==='in')zoom(1.6);else if(act==='out')zoom(1/1.6);else if(act==='fit'){lineup(false);fit()}else if(act==='scale')lineup(!lining);else if(act==='pick')show(ORDER.indexOf(e.target.closest('[data-key]').dataset.key))});
       img.addEventListener('load',()=>{root.querySelector('.mv-missing').classList.add('hidden');fit()});
       img.addEventListener('error',()=>{root.querySelector('.mv-missing').classList.remove('hidden');img.style.visibility='hidden'});
-      stage.addEventListener('wheel',e=>{e.preventDefault();const r=stage.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
-      stage.addEventListener('dblclick',e=>{const r=stage.getBoundingClientRect();if(scale>fitScale*1.5)fit();else zoom(2.5,e.clientX-r.left,e.clientY-r.top)});
-      stage.addEventListener('pointerdown',e=>{stage.setPointerCapture?.(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1)drag={x:e.clientX-x,y:e.clientY-y};else if(pointers.size===2){const [a,b]=[...pointers.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),scale};drag=null}stage.classList.add('dragging')});
+      stage.addEventListener('wheel',e=>{if(lining)return;e.preventDefault();const r=stage.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+      stage.addEventListener('dblclick',e=>{if(lining)return;const r=stage.getBoundingClientRect();if(scale>fitScale*1.5)fit();else zoom(2.5,e.clientX-r.left,e.clientY-r.top)});
+      stage.addEventListener('pointerdown',e=>{if(lining)return;stage.setPointerCapture?.(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1)drag={x:e.clientX-x,y:e.clientY-y};else if(pointers.size===2){const [a,b]=[...pointers.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),scale};drag=null}stage.classList.add('dragging')});
       stage.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
         if(pinch&&pointers.size===2){const [a,b]=[...pointers.values()],r=stage.getBoundingClientRect(),d=Math.hypot(a.x-b.x,a.y-b.y);zoomTo(pinch.scale*d/pinch.d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top)}
         else if(drag){x=e.clientX-drag.x;y=e.clientY-drag.y;apply()}});
@@ -122,15 +172,55 @@
     function show(i){
       index=(i+ORDER.length)%ORDER.length;const key=ORDER[index],[title,maker,note]=MAPS[key],info=manifest()[key];
       caption.querySelector('h2').textContent=title;caption.querySelector('.mv-maker').textContent=maker;caption.querySelector('.mv-note').textContent=note;
+      lineup(false);caption.querySelector('.mv-size').replaceChildren(...sizeParts(key));
       const credit=caption.querySelector('.mv-credit');credit.replaceChildren();
-      if(info?.drawn)credit.textContent='Drawn for the library after the poem; the chart itself is in the public domain.';
+      const held=HOLDERS[key];
+      if(held){if(held[1]&&!held[2]){const a=link(held[1],held[0]);credit.append(a,'. ')}else credit.append(held[0]+'. ');if(held[2]){credit.append(link(held[1],held[2]),'. ')}}
+      if(info?.drawn)credit.append('Drawn for the library after the poem; the chart itself is in the public domain.');
       else if(info){credit.append('Image: ');const a=document.createElement('a');a.href=info.page;a.target='_blank';a.rel='noopener';a.textContent='Wikimedia Commons';credit.append(a,`, ${/public domain|^pd/i.test(info.licence)?'in the public domain':info.licence}.`)}
       img.style.visibility='visible';root.querySelector('.mv-missing').classList.add('hidden');img.removeAttribute('src');img.alt=`${title}, ${maker}`;
       if(info)img.src=`${base}${key}.jpg`;else{img.style.visibility='hidden';root.querySelector('.mv-missing').classList.remove('hidden')}
       const trailText=onView?.(key);let slip=caption.querySelector('.mv-trail');if(trailText){if(!slip){slip=document.createElement('p');slip.className='mv-note mv-trail';caption.querySelector('.mv-note').after(slip)}slip.textContent='A loose slip — '+trailText+' (Kept in your journal.)'}else slip?.remove();
     }
+    function link(href,text){const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.textContent=text;return a}
+    // Its real size, and a drawing of it beside a reader 1.7 m tall, at the one scale every map is drawn to (so Snow's
+    // map is a postcard by the reader's knee and Smith's stands a metre over their head).
+    function sizeParts(key){
+      const size=SIZES[key];if(!size){const p=document.createElement('span');p.textContent='Its real size is not given here.';return [p]}
+      const [w,h,how]=size,k=.42,fw=60*k,gap=10,W=fw+gap+w*k,H=Math.max(READER,h)*k,NS='http://www.w3.org/2000/svg';
+      const fmt=n=>n>=100?`${(n/100).toFixed(n%100?2:0).replace(/0$/,'')} m`:`${n} cm`;
+      const text=document.createElement('span');text.textContent=`Real size: ${fmt(w)} across, ${fmt(h)} down (${how}).`;
+      const svg=document.createElementNS(NS,'svg');svg.setAttribute('width',String(Math.ceil(W)));svg.setAttribute('height',String(Math.ceil(H)+1));
+      svg.setAttribute('viewBox',`0 0 ${W} ${H+1}`);svg.setAttribute('role','img');svg.setAttribute('aria-label',`The map drawn to scale beside a reader 1.7 metres tall`);
+      const fig=document.createElementNS(NS,'path');fig.setAttribute('d',FIGURE);fig.setAttribute('fill','#8f826a');fig.setAttribute('transform',`translate(${-20*k} ${H-READER*k}) scale(${k})`);
+      const sheet=document.createElementNS(NS,'rect');sheet.setAttribute('x',String(fw+gap));sheet.setAttribute('y',String(H-h*k));sheet.setAttribute('width',String(w*k));sheet.setAttribute('height',String(h*k));
+      sheet.setAttribute('fill','#c9a46b');sheet.setAttribute('fill-opacity','.55');sheet.setAttribute('stroke','#e2c690');sheet.setAttribute('stroke-width','1');
+      const floor=document.createElementNS(NS,'line');floor.setAttribute('x1','0');floor.setAttribute('x2',String(W));floor.setAttribute('y1',String(H+.5));floor.setAttribute('y2',String(H+.5));floor.setAttribute('stroke','#5a4528');
+      svg.append(floor,fig,sheet);return [text,svg];
+    }
+    // Every map with a known size, side by side at one scale with a reader among them; choosing one opens it.
+    function lineup(on){
+      if(!root)return;lining=on;const box=root.querySelector('.mv-lineup');box.classList.toggle('hidden',!on);
+      root.querySelector('[data-act="scale"]').setAttribute('aria-pressed',String(on));
+      img.style.visibility=on?'hidden':(img.getAttribute('src')?'visible':'hidden');
+      if(!on)return;
+      const r=stage.getBoundingClientRect(),keys=ORDER.filter(key=>SIZES[key]);
+      // Big enough to tell them apart, small enough that the widest and the tallest fit the screen.
+      const k=Math.max(.12,Math.min((r.width-60)/Math.max(...keys.map(key=>SIZES[key][0])),(r.height*.38)/Math.max(...keys.map(key=>SIZES[key][1]))));
+      box.replaceChildren();const intro=document.createElement('p');intro.textContent='The maps to one scale, beside a reader 1.7 metres tall. Choose one to look at it.';box.append(intro);
+      const reader=document.createElement('span');reader.className='mv-reader';reader.setAttribute('role','listitem');
+      reader.innerHTML=`<svg width="${Math.ceil(60*k)}" height="${Math.ceil(READER*k)}" viewBox="20 0 60 170" aria-hidden="true"><path d="${FIGURE}" fill="#8f826a"/></svg>A reader`;box.append(reader);
+      for(const key of keys){
+        const [w,h,,part]=SIZES[key],b=document.createElement('button');b.type='button';b.dataset.act='pick';b.dataset.key=key;b.setAttribute('role','listitem');
+        const sheet=document.createElement('span');sheet.className='mv-sheet'+(part?' part':'');sheet.style.width=`${Math.max(4,w*k)}px`;sheet.style.height=`${Math.max(4,h*k)}px`;
+        if(!part&&manifest()[key])sheet.style.backgroundImage=`url("${base}${key}-wall.jpg")`;
+        const label=document.createElement('span');label.textContent=MAPS[key][0]+(part?' (the whole of it, not pictured)':'');b.setAttribute('aria-label',`${MAPS[key][0]}: ${w} by ${h} centimetres`);
+        b.append(sheet,label);box.append(b);
+      }
+      box.scrollTop=0;
+    }
     function openAt(key){if(!root)build();open=true;root.classList.remove('hidden');onOpen?.();show(Math.max(0,ORDER.indexOf(key)));setTimeout(()=>root.querySelector('.mv-close').focus(),30)}
-    function close(){if(!open)return;open=false;root.classList.add('hidden');img.removeAttribute('src');onClose?.()}
+    function close(){if(!open)return;lineup(false);open=false;root.classList.add('hidden');img.removeAttribute('src');onClose?.()}
     return {open:openAt,close,get isOpen(){return open},get current(){return ORDER[index]}};
   }
 
@@ -314,7 +404,7 @@
       else if(root&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==root))unload();
     }
     buildDoor();
-    return {contains,floorAt,allowed,interact,update,enter,unload,catalogue,viewer,door:DOOR,room:ROOM,eastShelf:EAST_SHELF,groups:GROUPS,records:RECORDS,maps:MAPS,hang:HANG,table:TABLE,
+    return {contains,floorAt,allowed,interact,update,enter,unload,catalogue,viewer,door:DOOR,room:ROOM,eastShelf:EAST_SHELF,groups:GROUPS,records:RECORDS,maps:MAPS,sizes:SIZES,holders:HOLDERS,hang:HANG,table:TABLE,
       get built(){return !!root},get books(){return books.slice()},get frames(){return frames.slice()},get manifest(){return manifest},zoneAt:(x,z)=>contains(x,z)?'map-room':null};
   };
 })();

@@ -225,7 +225,18 @@ async function fetchAll(MAPS, dir, manifestName, what) {
   for (const map of MAPS) {
     const full = path.join(OUT, `${map.key}.jpg`), wall = path.join(OUT, `${map.key}-wall.jpg`);
     const large = path.join(OUT, `${map.key}-large.jpg`);
-    if (manifest[map.key] && await exists(full) && await exists(wall) && (!map.large || (await exists(large) && manifest[map.key].large >= Math.min(map.large, manifest[map.key].original || Infinity)))) { console.log(`${map.key}: kept (${manifest[map.key].file})`); continue }
+    if (manifest[map.key] && await exists(full) && await exists(wall) && (!map.large || (await exists(large) && manifest[map.key].large >= Math.min(map.large, manifest[map.key].original || Infinity)))) {
+      // The Source field of a file kept from before this was recorded: where the photograph came from, which is how the
+      // room credits the institution that holds the original. Read once and kept.
+      if (manifest[map.key].file && manifest[map.key].credit === undefined) {
+        try {
+          const meta = (await api({ prop: 'imageinfo', iiprop: 'extmetadata', titles: `File:${manifest[map.key].file}` })).query?.pages?.[0]?.imageinfo?.[0]?.extmetadata || {};
+          manifest[map.key].credit = strip(meta.Credit?.value).slice(0, 400);
+          console.log(`${map.key}: source recorded: ${manifest[map.key].credit}`);
+        } catch (error) { console.log(`${map.key}: source not read (${error.message})`) }
+      }
+      console.log(`${map.key}: kept (${manifest[map.key].file})`); continue
+    }
     try {
       if (map.drawn) { manifest[map.key] = await drawSnark(full, wall); console.log(`${map.key}: drawn after the poem`); continue }
       const page = await choose(map);
@@ -258,6 +269,7 @@ async function fetchAll(MAPS, dir, manifestName, what) {
         artist: strip(meta.Artist?.value).slice(0, 160), date: strip(meta.DateTimeOriginal?.value).slice(0, 80),
         licence: strip(meta.LicenseShortName?.value) || 'Public domain',
         description: strip(meta.ImageDescription?.value).slice(0, 400),
+        credit: strip(meta.Credit?.value).slice(0, 400),
         ...(largeWidth ? { large: largeWidth, original: originalWidth } : {})
       };
       console.log(`${map.key}: ${page.title} -> ${big.info.width}x${big.info.height}, ${Math.round(big.data.length / 1024)} KB (wall ${Math.round(small.length / 1024)} KB) · ${manifest[map.key].licence} · ${manifest[map.key].artist} · ${manifest[map.key].date}`);

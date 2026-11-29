@@ -84,3 +84,24 @@ test('a map on the wall can be taken down into the viewer, which loads the large
   assert.equal(frame.userData.action,'LOOK CLOSELY');assert.match(game,/onViewerOpen:\(\)=>\{dragging=false;for\(const k in keys\)keys\[k\]=false/);
   assert.equal(typeof r.viewer.open,'function');assert.equal(r.viewer.isOpen,false);assert.equal(viewed.length,0);
 });
+
+test('the viewer gives each map its real size and the holder of the copy shown, as a visiting curator suggested',()=>{
+  const {r}=room();
+  for(const [key,[w,h,how,part]] of Object.entries(r.sizes)){
+    assert(r.maps[key],`${key} is a map in the room`);
+    assert(w>5&&w<400&&h>5&&h<400,`${key}'s size is in centimetres`);assert(how.length>5,`${key} says what was measured`);
+    // The size is the thing as pictured: a whole sheet should have the photograph's shape, near enough.
+    if(!part&&manifest[key]&&key!=='treasure-island'){const a=w/h,b=manifest[key].width/manifest[key].height;assert(Math.abs(a/b-1)<.12,`${key}: ${w}×${h} is the shape of its picture`)}
+  }
+  // Snow's map is small and Smith's is huge: the point of it.
+  assert(r.sizes.snow[0]<50&&r.sizes.smith[1]>250);
+  for(const [key,[text,url,extra]] of Object.entries(r.holders)){
+    assert(r.maps[key],`${key} is a map in the room`);assert(/^(This copy|The original|The only surviving copy|Konrad Miller)/.test(text),text);
+    if(url)assert.match(url,/^https:\/\//);if(extra)assert(url,'a second line needs a link');
+  }
+  assert.match(r.holders.hereford[1],/themappamundi\.co\.uk/);
+  // Each holder agrees with the Source Commons gives for the file.
+  for(const [key,pattern] of [['waldseemuller',/loc\.gov/],['hondius',/New South Wales/],['catalan',/Gallica/],['ricci',/Tohoku/],['speed-ireland',/britishmuseum/],['treasure-island',/Bei[dn]ecke/],['mercator',/Basel/],['piri-reis',/Topkapi/]])
+    assert.match(manifest[key].credit,pattern,key);
+  assert.match(source,/data-act="scale"/);assert.match(source,/function lineup\(/);assert.match(source,/function sizeParts\(/);
+});

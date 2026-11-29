@@ -7,7 +7,8 @@
   "artist": "Taras Shevchenko",
   "date": "1842",
   "licence": "Public domain",
-  "description": "Т. Г. Шевченко. «Катерина». 1842. Холст, масло. 93 × 72,3 см. Национальный музей Тараса Шевченко, Киев, Украина."
+  "description": "Т. Г. Шевченко. «Катерина». 1842. Холст, масло. 93 × 72,3 см. Национальный музей Тараса Шевченко, Киев, Украина.",
+  "credit": "https://ontology.inhost.com.ua/index.php?graph_uid=105&item_name=Катерина"
  },
  "shevchenko-1848": {
   "file": "1848 - 201 - Self-portrait at the Syr Darya bank. Rayim, June 1848, Taras Shevchenko.jpg",
@@ -17,7 +18,8 @@
   "artist": "Taras Shevchenko",
   "date": "June 1848 date QS:P571,+1848-06-00T00:00:00Z/10",
   "licence": "Public domain",
-  "description": "Малюнок виконано під час будівництва шкуни «Костянтин». Вдалині на горі — укріплення Раїм та могила батира. Запис у «Щоденнику» Олексія Бутаковаː 20 числа скінчив перевезити на берег Сирдар’ї всіх частин і спорядження нової шкуни, а 21 почав її складати. Раїм – укріплення на річці Сирдар’ї, засноване 1847 р. за наказом командира Окремого оренбурзького корпусу В. Обручова"
+  "description": "Малюнок виконано під час будівництва шкуни «Костянтин». Вдалині на горі — укріплення Раїм та могила батира. Запис у «Щоденнику» Олексія Бутаковаː 20 числа скінчив перевезити на берег Сирдар’ї всіх частин і спорядження нової шкуни, а 21 почав її складати. Раїм – укріплення на річці Сирдар’ї, засноване 1847 р. за наказом командира Окремого оренбурзького корпусу В. Обручова",
+  "credit": "http://kobzar.ua/item/show/2657"
  },
  "pymonenko-night": {
   "file": "Mykola Pymonenko-Ukrayinska nich.jpg",
@@ -27,7 +29,8 @@
   "artist": "Mykola Pymonenko",
   "date": "1905 date QS:P571,+1905-00-00T00:00:00Z/9",
   "licence": "Public domain",
-  "description": ""
+  "description": "",
+  "credit": "[1]"
  },
  "ua-ostroh-bible-1581": {
   "file": "Ostrog Bible, title page, 1581.jpg",
@@ -37,7 +40,8 @@
   "artist": "Ivan Fyodorov",
   "date": "1581",
   "licence": "Public domain",
-  "description": "First page of the Book of Genesis in the Ostrog Bible, published in 1581 in Ostroh, Grand Duchy of Lithuania (modern-day Ukraine). It was the first complete printed publication of the Bible in Church Slavonic."
+  "description": "First page of the Book of Genesis in the Ostrog Bible, published in 1581 in Ostroh, Grand Duchy of Lithuania (modern-day Ukraine). It was the first complete printed publication of the Bible in Church Slavonic.",
+  "credit": "Harvard Library: https://iiif.lib.harvard.edu/manifests/view/drs:46705963$3i"
  },
  "ua-orlyk-1710": {
   "file": "Philipp Orlik Constitution Original Front Page.jpg",
@@ -47,7 +51,8 @@
   "artist": "Philipp Orlik",
   "date": "2011-06-29",
   "licence": "Public domain",
-  "description": "The front page of the original version of the Philipp Orlik's Constitution written in Old Ruthenian language in Bendery in April 1710. Russian State Archive of Ancient Acts (RGADA), f. 124, op. 2, d. 12, l. 2."
+  "description": "The front page of the original version of the Philipp Orlik's Constitution written in Old Ruthenian language in Bendery in April 1710. Russian State Archive of Ancient Acts (RGADA), f. 124, op. 2, d. 12, l. 2.",
+  "credit": "Russian State Archive of Ancient Acts (RGADA), f. 124, op. 2, d. 12, l. 3."
  },
  "ua-valuev-1863": {
   "file": "Валуєвський циркуляр. Valuev Circular.jpg",
@@ -57,7 +62,8 @@
   "artist": "Петро Валуєв.",
   "date": "1863",
   "licence": "Public domain",
-  "description": "Валуєвський циркуляр."
+  "description": "Валуєвський циркуляр.",
+  "credit": "Мирослав Попович. Культура: ілюстрована енциклопедія України. Київ: Балтія-Друк, 2009. ISBN 978-966-8137-61-7"
  },
  "ua-universal-1918": {
   "file": "IV Універсал УЦР.jpg",
@@ -67,7 +73,8 @@
   "artist": "Українська Центральна Рада (Central Council of Ukraine)",
   "date": "22 січна 1918 р. (January 22, 1918) [O.S. 9 January]",
   "licence": "Public domain",
-  "description": "Четвертий універсал Української Центральної Ради (якісний примірник)"
+  "description": "Четвертий універсал Української Центральної Ради (якісний примірник)",
+  "credit": "ЦДАВО України (Central State Archive of Ukraine)"
  },
  "ua-independence-1991": {
   "file": "Declaration of Independence of Ukraine, 1991.jpg",
@@ -77,7 +84,8 @@
   "artist": "Верховна Рада УРСР",
   "date": "1991-08-24",
   "licence": "Public domain",
-  "description": "The Act of Declaration of Independence of Ukraine, 1991"
+  "description": "The Act of Declaration of Independence of Ukraine, 1991",
+  "credit": "Central State Archives of Higher Authorities and Governance of Ukraine"
  },
  "ua-pectoral": {
   "file": "Pektoral111.JPG",
@@ -87,7 +95,8 @@
   "artist": "Terminator",
   "date": "2006-08-18",
   "licence": "Public domain",
-  "description": "A gold Scythian neckpiece"
+  "description": "A gold Scythian neckpiece",
+  "credit": "Own work"
  },
  "ua-beauplan-1648": {
   "file": "Delineatio generalis Camporum Desertorum vulgo Ukraina - cum adjacentibus provinciis LOC 80692351.jpg",
@@ -99,7 +108,8 @@
   "licence": "Public domain",
   "description": "Scale ca. 1:1,750,000. Relief shown pictorially. Oriented with north to the bottom. Available also through the Library of Congress Web site as a raster image. Includes text in Latin and French and ill. Vault AACR2",
   "large": 6000,
-  "original": 6688
+  "original": 6688,
+  "credit": "https://www.loc.gov/item/80692351/"
  },
  "kids-pan-kotsky-1922": {
   "file": "Ukraynishe Folkmayses 11.jpg",
@@ -109,7 +119,8 @@
   "artist": "El Lissitzky",
   "date": "1922",
   "licence": "Public domain",
-  "description": "Ukraynishe Folkmayses"
+  "description": "Ukraynishe Folkmayses",
+  "credit": "http://ju.org.ua/ru/media/934.html"
  },
  "kids-narbut-a": {
   "file": "Нарбут Г.І. Літера А 1919 р.jpg",
@@ -119,7 +130,8 @@
   "artist": "Heorhii Narbut",
   "date": "1919",
   "licence": "Public domain",
-  "description": "Українська абетка, літера А, Київ, 1919"
+  "description": "Українська абетка, літера А, Київ, 1919",
+  "credit": "http://www.istpravda.com.ua/articles/2011/08/26/53367/"
  },
  "kids-narbut-z": {
   "file": "Г.Нарбут літера З Українська абетка.jpg",
@@ -129,7 +141,8 @@
   "artist": "Heorhii Narbut",
   "date": "1919",
   "licence": "Public domain",
-  "description": "Українська абетка, літера З, Київ, 1919"
+  "description": "Українська абетка, літера З, Київ, 1919",
+  "credit": "Scan from the original work"
  },
  "kids-narbut-y": {
   "file": "Azbuka Narbuta - И.jpg",
@@ -139,7 +152,8 @@
   "artist": "Heorhii Narbut",
   "date": "1920",
   "licence": "Public domain",
-  "description": "H. I. Narbut. An illustration \"Ukrainian alphabet\""
+  "description": "H. I. Narbut. An illustration \"Ukrainian alphabet\"",
+  "credit": "http://www.sumyrk.org.ua/?do=news&id=349&rid=345"
  },
  "dickinson-daguerreotype": {
   "file": "Black-white photograph of Emily Dickinson2.jpg",
@@ -149,7 +163,8 @@
   "artist": "Unknown author Unknown author",
   "date": "between 1846 and 1847 date QS:P,+1846-00-00T00:00:00Z/8,P1319,+1846-00-00T00:00:",
   "licence": "Public domain",
-  "description": "Black and white daguerrotype of Emily Dickinson , c. early 1847"
+  "description": "Black and white daguerrotype of Emily Dickinson , c. early 1847",
+  "credit": "http://www2.english.uiuc.edu/baym/255/dickensn.jpg"
  },
  "dickinson-alabaster": {
   "file": "Emily Dickinson, Amherst, Mass., autograph manuscript poem, Safe in their Alabaster Chamber, 1862, from the Digital Commonwealth - 1 commonwealth kh04mv67t.jpg",
@@ -159,7 +174,8 @@
   "artist": "Emily Dickinson",
   "date": "1862",
   "licence": "Public domain",
-  "description": "Emily Dickinson, Amherst, Mass., autograph manuscript poem, Safe in their Alabaster Chamber, 1862, from the Digital Commonwealth - 1 commonwealth kh04mv67t."
+  "description": "Emily Dickinson, Amherst, Mass., autograph manuscript poem, Safe in their Alabaster Chamber, 1862, from the Digital Commonwealth - 1 commonwealth kh04mv67t.",
+  "credit": "Digital Commonwealth: https://www.digitalcommonwealth.org/search/commonwealth:kh04mv67t"
  },
  "dickinson-wild-nights": {
   "file": "Emily Dickinson \"Wild nights\" manuscript.jpg",
@@ -169,7 +185,8 @@
   "artist": "",
   "date": "",
   "licence": "Public domain",
-  "description": ""
+  "description": "",
+  "credit": ""
  },
  "dickinson-liquor": {
   "file": "Emily Dickinson- I taste a liquor never brewed - Houghton Library (72a), J214, Fr207.jpg",
@@ -179,7 +196,8 @@
   "artist": "Emily Dickinson",
   "date": "1861",
   "licence": "Public domain",
-  "description": "Manuscript copy of Emily Dickinson poem I taste a liquor never brewed . The source image was straightened and cropped of its black border."
+  "description": "Manuscript copy of Emily Dickinson poem I taste a liquor never brewed . The source image was straightened and cropped of its black border.",
+  "credit": "Houghton Library, Harvard University, Cambridge, MA"
  },
  "kotyku-score": {
   "file": "Котику сіренький.GIF",
@@ -189,7 +207,8 @@
   "artist": "український народ",
   "date": "",
   "licence": "Public domain",
-  "description": "Ukrainian people's song \"котику сіренький\""
+  "description": "Ukrainian people's song \"котику сіренький\"",
+  "credit": "власний набір"
  },
  "montserrat-chart": {
   "file": "Admiralty Chart No 254 Montserrat, Published 1869.jpg",
@@ -199,7 +218,8 @@
   "artist": "United Kingdom Hydrographic Office",
   "date": "1869-02-01",
   "licence": "Public domain",
-  "description": "Nautical chart of Montserrat, at a scale of 1:36,400. Surveyed by Staff Commander J. Parsons, assisted by Navg. Lieuts H.R. Harris and G. Stanley, 1867. Not current - not to be used for navigation!"
+  "description": "Nautical chart of Montserrat, at a scale of 1:36,400. Surveyed by Staff Commander J. Parsons, assisted by Navg. Lieuts H.R. Harris and G. Stanley, 1867. Not current - not to be used for navigation!",
+  "credit": "Scan of original Admiralty Chart"
  },
  "montserrat-stamp": {
   "file": "Stamp Montserrat 1929 1p.jpg",
@@ -209,7 +229,8 @@
   "artist": "",
   "date": "1929",
   "licence": "Public domain",
-  "description": "Montserrat 1-penny stamp of 1929"
+  "description": "Montserrat 1-penny stamp of 1929",
+  "credit": "scanned August 2005 by User:Stan Shebs"
  },
  "montserrat-oriole": {
   "file": "IcterusOberiKeulemans.jpg",
@@ -219,7 +240,8 @@
   "artist": "John Gerrard Keulemans",
   "date": "1882",
   "licence": "Public domain",
-  "description": "« Icterus oberi » = Icterus oberi ( Montserrat oriole )"
+  "description": "« Icterus oberi » = Icterus oberi ( Montserrat oriole )",
+  "credit": "The Ibis, ser. 4, vol. 6"
  },
  "montserrat-frog": {
   "file": "Leptodactylus fallax (1).jpg",
@@ -229,7 +251,8 @@
   "artist": "TimVickers",
   "date": "2008-08-23",
   "licence": "Public domain",
-  "description": "Giant Ditch Frog ( Leptodactylus fallax )"
+  "description": "Giant Ditch Frog ( Leptodactylus fallax )",
+  "credit": "Own work"
  },
  "montserrat-volcano": {
   "file": "Soufriere Hills.jpg",
@@ -239,7 +262,8 @@
   "artist": "CommonismNow",
   "date": "16 June 2007 (original upload date)",
   "licence": "Public domain",
-  "description": "Soufrière Hills volcano on Caribbean Island Montserrat"
+  "description": "Soufrière Hills volcano on Caribbean Island Montserrat",
+  "credit": "Own work"
  },
  "pitcairn-adrift": {
   "file": "The Mutineers turning Lieut Bligh and part of the Officers and Crew adrift from His Majesty's Ship the Bounty ( 29 April 1789) RMG S0713.jpg",
@@ -249,7 +273,8 @@
   "artist": "Dodd, Robert (artist and engraver); Evans, B B (publisher)",
   "date": "2 October 1790 date QS:P571,+1790-10-02T00:00:00Z/11",
   "licence": "Public domain",
-  "description": "The Mutineers turning Lieut Bligh and part of the Officers and Crew adrift from His Majesty's Ship the Bounty [ 29 April 1789] HM sloop 'Bounty' was a small West Indiaman of 250 tons, previously called 'Bethia', and purchased by the Admiralty on the Thames for the voyage to the Pacific to obtain breadfruit for Britain's slave colonies in the Caribbean. She was the smallest of several candidates fo"
+  "description": "The Mutineers turning Lieut Bligh and part of the Officers and Crew adrift from His Majesty's Ship the Bounty [ 29 April 1789] HM sloop 'Bounty' was a small West Indiaman of 250 tons, previously called 'Bethia', and purchased by the Admiralty on the Thames for the voyage to the Pacific to obtain breadfruit for Britain's slave colonies in the Caribbean. She was the smallest of several candidates fo",
+  "credit": "http://collections.rmg.co.uk/collections/objects/149152"
  },
  "pitcairn-chart": {
   "file": "Admiralty Chart No 1113 Pitcairn Island, Published 1829.jpg",
@@ -259,7 +284,8 @@
   "artist": "United Kingdom Hydrographic Office",
   "date": "1829-12-15",
   "licence": "Public domain",
-  "description": "Nautical chart of Pitcairn Island. Surveyed by Captn. F.W. Beechey, R.N. F.R.S.Not current - not to be used for navigation!"
+  "description": "Nautical chart of Pitcairn Island. Surveyed by Captn. F.W. Beechey, R.N. F.R.S.Not current - not to be used for navigation!",
+  "credit": "https://nla.gov.au/nla.obj-231287530"
  },
  "pitcairn-draught": {
   "file": "Admiralty Sheer Draught Ship Plans - HMS Bounty RMG J2028.png",
@@ -269,7 +295,8 @@
   "artist": "Unknown author Unknown author",
   "date": "1787 date QS:P571,+1787-00-00T00:00:00Z/9",
   "licence": "Public domain",
-  "description": "Admiralty Sheer Draught Ship Plans - HMS Bounty lines & profile"
+  "description": "Admiralty Sheer Draught Ship Plans - HMS Bounty lines & profile",
+  "credit": "http://collections.rmg.co.uk/collections/objects/86456"
  },
  "pitcairn-thursday": {
   "file": "Thursday (Friday) Fletcher October Christian.jpg",
@@ -279,7 +306,8 @@
   "artist": "J. Shillibeer",
   "date": "1814",
   "licence": "Public domain",
-  "description": "Thursday [Friday] Fletcher October Christian, 1814, J. Shillibeer, State Library of New South Wales DL Pd 701"
+  "description": "Thursday [Friday] Fletcher October Christian, 1814, J. Shillibeer, State Library of New South Wales DL Pd 701",
+  "credit": "State Library of New South Wales DL Pd 701"
  },
  "pitcairn-adams": {
   "file": "John Adams (BM 1861,1109.519).jpg",
@@ -289,7 +317,8 @@
   "artist": "Print made by: John Alfred Vinter After: Captain Richard Beechey Printed by: Day & Co",
   "date": "1829 date QS:P571,+1829-00-00T00:00:00Z/9",
   "licence": "Public domain",
-  "description": "Portrait of John Adams, half-length, seated in three-quarter profile to the left with arms folded, his left foerarm resting on a table; wearing shirt with neckerchief tied in knot; after Beechey. 1829 Lithograph on chine collé"
+  "description": "Portrait of John Adams, half-length, seated in three-quarter profile to the left with arms folded, his left foerarm resting on a table; wearing shirt with neckerchief tied in knot; after Beechey. 1829 Lithograph on chine collé",
+  "credit": "https://www.britishmuseum.org/collection/object/P_1861-1109-519"
  },
  "pitcairn-house": {
   "file": "Edward Gennys Fanshawe, John Adams house and grave Pitcairn's Island, Augt 12th 1849.jpg",
@@ -299,7 +328,8 @@
   "artist": "Admiral Edward Gennys Fanshawe (27 November 1814 – 21 October 1906).",
   "date": "1849-08-12",
   "licence": "Public domain",
-  "description": "'John Adams' house and grave Pitcairn's Island, Augt 12th 1849'."
+  "description": "'John Adams' house and grave Pitcairn's Island, Augt 12th 1849'.",
+  "credit": "http://collections.rmg.co.uk/collections/objects/154554.html"
  },
  "pitcairn-bay": {
   "file": "Bounty Bay mutineersofbount00belcuoft 0006.jpg",
@@ -309,7 +339,8 @@
   "artist": "Book author: Lady Belcher (Diana Jolliffe Belcher) 1803-1890",
   "date": "1871-12-31",
   "licence": "Public domain",
-  "description": "Bounty Bay, Pitcairn Island. Illustration from: The mutineers of the Bounty and their descendants in Pitcairn and Norfolk Islands . Published in London 1870, this illustration from the US edition 1871."
+  "description": "Bounty Bay, Pitcairn Island. Illustration from: The mutineers of the Bounty and their descendants in Pitcairn and Norfolk Islands . Published in London 1870, this illustration from the US edition 1871.",
+  "credit": "https://archive.org/details/mutineersofbount00belcuoft"
  },
  "pitcairn-stamp-3": {
   "file": "Pitcairn 1940 03.jpg",
@@ -319,7 +350,8 @@
   "artist": "Pitcairn Post",
   "date": "1940-01-01",
   "licence": "Public domain",
-  "description": "Pitcairn 1940 03"
+  "description": "Pitcairn 1940 03",
+  "credit": "My Collection"
  },
  "tristan-solitude": {
   "file": "Augustus Earle, (Self Portrait) Solitude, Tristan da Cunha, 1824.jpg",
@@ -329,7 +361,8 @@
   "artist": "",
   "date": "",
   "licence": "Public domain",
-  "description": "Augustus Earle, Solitude, watching the horizon at sun set, in the hopes of seeing a vessel, Tristan de Acunha (i.e. da Cunha) in the South Atlantic, 1824: 1 watercolour ; 17.5 x 25.7 cm, http://nla.gov.au/nla.pic-an2818137-v"
+  "description": "Augustus Earle, Solitude, watching the horizon at sun set, in the hopes of seeing a vessel, Tristan de Acunha (i.e. da Cunha) in the South Atlantic, 1824: 1 watercolour ; 17.5 x 25.7 cm, http://nla.gov.au/nla.pic-an2818137-v",
+  "credit": "see above"
  },
  "tristan-glass": {
   "file": "William Glass Tristan da Cunha.jpg",
@@ -339,7 +372,8 @@
   "artist": "Augustus Earle",
   "date": "1818",
   "licence": "Public domain",
-  "description": "William Glass outside his house at Tristan da Cunha"
+  "description": "William Glass outside his house at Tristan da Cunha",
+  "credit": "https://www.tristandc.com/history1817-1853.php"
  },
  "tristan-thrush": {
   "file": "Nesocichla eremita Smit.jpg",
@@ -349,7 +383,8 @@
   "artist": "Joseph Smit",
   "date": "1881",
   "licence": "Public domain",
-  "description": "« Nesocichla eremita » = Nesocichla eremita ( Tristan Thrush )"
+  "description": "« Nesocichla eremita » = Nesocichla eremita ( Tristan Thrush )",
+  "credit": "Report on the scientific results of the voyage of H.M.S. Challenger during the years 1873-76"
  },
  "tristan-bunting": {
   "file": "Nesospiza acunhae.jpg",
@@ -359,7 +394,8 @@
   "artist": "Joseph Smit",
   "date": "1881",
   "licence": "Public domain",
-  "description": "« Nesospiza acunhae » = Nesospiza acunhae ( Inaccessible Island Finch )"
+  "description": "« Nesospiza acunhae » = Nesospiza acunhae ( Inaccessible Island Finch )",
+  "credit": "Report on the scientific results of the voyage of H.M.S. Challenger during the years 1873-76"
  },
  "tristan-space": {
   "file": "ISS-34 Tristan da Cunha.jpg",
@@ -369,7 +405,8 @@
   "artist": "NASA",
   "date": "2013-02-06",
   "licence": "Public domain",
-  "description": "Tristan da Cunha is featured in this image photographed by an Expedition 34 crew member on the International Space Station. The island is located in the southern Atlantic Ocean; more than 3,700 kilometers from the northern coastline of Antarctica, approximately 2,800 kilometers to the southern tip of Africa, and more than 3,000 kilometers from the eastern coastline of South America. The island for"
+  "description": "Tristan da Cunha is featured in this image photographed by an Expedition 34 crew member on the International Space Station. The island is located in the southern Atlantic Ocean; more than 3,700 kilometers from the northern coastline of Antarctica, approximately 2,800 kilometers to the southern tip of Africa, and more than 3,000 kilometers from the eastern coastline of South America. The island for",
+  "credit": "http://spaceflight.nasa.gov/gallery/images/station/crew-34/html/iss034e041528.html"
  },
  "tristan-stamp": {
   "file": "Tristan da Cunha 1952 5 shilling stamp.jpg",
@@ -379,7 +416,8 @@
   "artist": "British Government.",
   "date": "1952",
   "licence": "Public domain",
-  "description": "1952 overprint on stamps of St Helena for Tristan da Cunha."
+  "description": "1952 overprint on stamps of St Helena for Tristan da Cunha.",
+  "credit": "Scan of original."
  },
  "sthelena-jonathan": {
   "file": "Jonathan and another tortoise, St Helena.png",
@@ -389,7 +427,8 @@
   "artist": "Unknown photographer",
   "date": "1886",
   "licence": "Public domain",
-  "description": "Two giant tortoises photographed in the grounds of Government House, St. Helena. The tortoise on the left is ' Jonathan ', estimated to have hatched in 1832 and still living as of 2019. [1]"
+  "description": "Two giant tortoises photographed in the grounds of Government House, St. Helena. The tortoise on the left is ' Jonathan ', estimated to have hatched in 1832 and still living as of 2019. [1]",
+  "credit": "https://www.bbc.co.uk/programmes/p03v1kys/p03v1h5t"
  },
  "sthelena-governor": {
   "file": "Thomas Daniell, View of the Governor's House in St. Helena, 1794, NGA 69395.jpg",
@@ -399,7 +438,8 @@
   "artist": "Thomas Daniell",
   "date": "1794 date QS:P571,+1794-00-00T00:00:00Z/9",
   "licence": "CC0",
-  "description": ""
+  "description": "",
+  "credit": "This file was donated to Wikimedia Commons as part of a project by the National Gallery of Art . Please see the Gallery's Open Access Policy ."
  },
  "sthelena-ladder": {
   "file": "Jamestown Jacobs Ladder.jpg",
@@ -409,7 +449,8 @@
   "artist": "Deusdixital",
   "date": "",
   "licence": "Public domain",
-  "description": "Jacob's Ladder escaleira de man de 699 escalos sita na cidade de Jamestown en St. Helena"
+  "description": "Jacob's Ladder escaleira de man de 699 escalos sita na cidade de Jamestown en St. Helena",
+  "credit": "Own work"
  },
  "sthelena-longwood": {
   "file": "Louis-Joseph Marchand (1791-1876) Longwood op Sint-Helena (aquarel).jpg",
@@ -419,7 +460,8 @@
   "artist": "Creator:Louis Joseph Marchand",
   "date": "2021-07-05 10:39:21",
   "licence": "Public domain",
-  "description": "Louis-Joseph Marchand (1791-1876) Longwood op Sint-Helena (aquarel)"
+  "description": "Louis-Joseph Marchand (1791-1876) Longwood op Sint-Helena (aquarel)",
+  "credit": "picture taken and uploaded by Paul Hermans"
  },
  "sthelena-dwelling": {
   "file": "Napoleons boning på St Helena.jpg",
@@ -429,7 +471,8 @@
   "artist": "Johan Gustaf Thun",
   "date": "1830s date QS:P,+1830-00-00T00:00:00Z/8 ?",
   "licence": "Public domain",
-  "description": "Laverad tuschteckning av de byggnader där Napoleon hölls fängslad på ön S:ta Helena, utan datering Under bilden finns beskrivningen: (1 Bilj. Sal, 2 Matsal, 3 Stud. & Sofrum, 4 Las Cases boning), vilka syftar på numreringen på husen ovan Källa: Stifts- och landsbiblioteket i Skara: MS Geografi Västergötland 1, bild 25"
+  "description": "Laverad tuschteckning av de byggnader där Napoleon hölls fängslad på ön S:ta Helena, utan datering Under bilden finns beskrivningen: (1 Bilj. Sal, 2 Matsal, 3 Stud. & Sofrum, 4 Las Cases boning), vilka syftar på numreringen på husen ovan Källa: Stifts- och landsbiblioteket i Skara: MS Geografi Västergötland 1, bild 25",
+  "credit": "https://www.flickr.com/photos/63794459@N07/sets/72157630051444931 För ro skull"
  },
  "sthelena-space": {
   "file": "ISS019E014918 Saint Helena Island.jpg",
@@ -439,7 +482,8 @@
   "artist": "ISS Crew Expedition 19 Image Science & Analysis Laboratory, NASA Johnson Space Center Derivative work including removal of noise, grading.: Julian Herzog",
   "date": "2009-05-07 08:37:05",
   "licence": "Public domain",
-  "description": "This astronaut photograph shows the island’s sharp peaks and deep ravines; the rugged topography results from erosion of the volcanic rocks that make up the island. The change in elevation from the coast to the interior creates a climate gradient. The higher, wetter centre is covered with green vegetation, whereas the lower coastal areas are drier and hotter, with little vegetation cover."
+  "description": "This astronaut photograph shows the island’s sharp peaks and deep ravines; the rugged topography results from erosion of the volcanic rocks that make up the island. The change in elevation from the coast to the interior creates a climate gradient. The higher, wetter centre is covered with green vegetation, whereas the lower coastal areas are drier and hotter, with little vegetation cover.",
+  "credit": "ISS Crew Earth Observations: ISS019-E-14918"
  },
  "norfolk-sirius": {
   "file": "The melancholy loss of HMS Sirius off Norfolk Island March 19th 1790 - George Raper.jpg",
@@ -449,7 +493,8 @@
   "artist": "George Raper",
   "date": "27 January 2012, 10:48:07",
   "licence": "Public domain",
-  "description": "The melancholy loss of HMS Sirius off Norfolk Island March 19th 1790 - George Raper, National Library of Australia, Canberra, Australia. George Raper, 1769-1796"
+  "description": "The melancholy loss of HMS Sirius off Norfolk Island March 19th 1790 - George Raper, National Library of Australia, Canberra, Australia. George Raper, 1769-1796",
+  "credit": "Own work , National Library of Australia collection record: http://nla.gov.au/nla.pic-an21511971"
  },
  "norfolk-convicts": {
   "file": "Convict Establishment Norfolk Island 1848.jpg",
@@ -459,7 +504,8 @@
   "artist": "Unknown author Unknown author",
   "date": "1848-01-01",
   "licence": "Public domain",
-  "description": "Painting - Norfolk Island - Kingston convict establishment 1848 (Beattie copy)"
+  "description": "Painting - Norfolk Island - Kingston convict establishment 1848 (Beattie copy)",
+  "credit": "https://stors.tas.gov.au/PH30-1-5602"
  },
  "norfolk-government": {
   "file": "Government House, Norfolk Island Wilson AUTAS001125294850.jpg",
@@ -469,7 +515,8 @@
   "artist": "James Glen Wilson (1827-1863)",
   "date": "1855-12-31",
   "licence": "Public domain",
-  "description": "Government House, Norfolk Island"
+  "description": "Government House, Norfolk Island",
+  "credit": "https://trove.nla.gov.au/work/248818340"
  },
  "norfolk-kingston": {
   "file": "Kingston, Norfolk Island (9014731556).jpg",
@@ -479,7 +526,8 @@
   "artist": "Powerhouse Museum from Sydney, Australia",
   "date": "1898",
   "licence": "Public domain",
-  "description": "Format: Glass plate negative. Rights Info: No known restrictions on publication. Repository: Tyrrell Photographic Collection, Powerhouse Museum www.powerhousemuseum.com/collection/database/collection=Tyrrell_Photographic Part Of: Powerhouse Museum Collection General information about the Powerhouse Museum Collection is available at www.powerhousemuseum.com/collection/database Persistent URL: www.p"
+  "description": "Format: Glass plate negative. Rights Info: No known restrictions on publication. Repository: Tyrrell Photographic Collection, Powerhouse Museum www.powerhousemuseum.com/collection/database/collection=Tyrrell_Photographic Part Of: Powerhouse Museum Collection General information about the Powerhouse Museum Collection is available at www.powerhousemuseum.com/collection/database Persistent URL: www.p",
+  "credit": "Kingston, Norfolk Island Uploaded by palnatoke"
  },
  "norfolk-beach": {
   "file": "The Beach, Kingston, Norfolk Island (9014730082).jpg",
@@ -489,7 +537,8 @@
   "artist": "Powerhouse Museum from Sydney, Australia",
   "date": "1898",
   "licence": "Public domain",
-  "description": "Format: Glass plate negative. Rights Info: No known restrictions on publication. Repository: Tyrrell Photographic Collection, Powerhouse Museum www.powerhousemuseum.com/collection/database/collection=Tyrrell_Photographic Part Of: Powerhouse Museum Collection General information about the Powerhouse Museum Collection is available at www.powerhousemuseum.com/collection/database Persistent URL: www.p"
+  "description": "Format: Glass plate negative. Rights Info: No known restrictions on publication. Repository: Tyrrell Photographic Collection, Powerhouse Museum www.powerhousemuseum.com/collection/database/collection=Tyrrell_Photographic Part Of: Powerhouse Museum Collection General information about the Powerhouse Museum Collection is available at www.powerhousemuseum.com/collection/database Persistent URL: www.p",
+  "credit": "The Beach, Kingston, Norfolk Island Uploaded by palnatoke"
  },
  "norfolk-gaol": {
   "file": "The Old Gaol, Kingston, Norfolk Island (9013543011).jpg",
@@ -499,7 +548,8 @@
   "artist": "Powerhouse Museum from Sydney, Australia",
   "date": "1898",
   "licence": "Public domain",
-  "description": "Format: Glass plate negative. Rights Info: No known restrictions on publication. Repository: Tyrrell Photographic Collection, Powerhouse Museum www.powerhousemuseum.com/collection/database/collection=Tyrrell_Photographic Part Of: Powerhouse Museum Collection General information about the Powerhouse Museum Collection is available at www.powerhousemuseum.com/collection/database Persistent URL: www.p"
+  "description": "Format: Glass plate negative. Rights Info: No known restrictions on publication. Repository: Tyrrell Photographic Collection, Powerhouse Museum www.powerhousemuseum.com/collection/database/collection=Tyrrell_Photographic Part Of: Powerhouse Museum Collection General information about the Powerhouse Museum Collection is available at www.powerhousemuseum.com/collection/database Persistent URL: www.p",
+  "credit": "The Old Gaol, Kingston, Norfolk Island Uploaded by palnatoke"
  },
  "faroe-roykstova": {
   "file": "Røgstue i Skibenæs i Færøerne (DNT-118887).jpg",
@@ -509,7 +559,8 @@
   "artist": "Johannes Klein",
   "date": "1898",
   "licence": "Public domain",
-  "description": "Fyrsted i røgstuen i hus fra Skibenæs. Vandkedlen hænger over tørvebålet i en skerdingur af træ. Konen til venstre bager drylar i emmerne; to brød ligger i den varme aske. Døren står åben til glasstuen."
+  "description": "Fyrsted i røgstuen i hus fra Skibenæs. Vandkedlen hænger over tørvebålet i en skerdingur af træ. Konen til venstre bager drylar i emmerne; to brød ligger i den varme aske. Døren står åben til glasstuen.",
+  "credit": "Nationalmuseet"
  },
  "faroe-thorshavn": {
   "file": "FARÖE(1898) THORSHAVN FROM THE HARBOUR.jpg",
@@ -519,7 +570,8 @@
   "artist": "",
   "date": "1898 date QS:P571,+1898-00-00T00:00:00Z/9",
   "licence": "Public domain",
-  "description": ""
+  "description": "",
+  "credit": "This file is from the Mechanical Curator collection , a set of over 1 million images scanned from out-of-copyright books and released to Flickr Commons by the British Library in London, England. View image on Flickr View all images from book View catalogue entry for book ."
  },
  "faroe-milkmaids": {
   "file": "Malkepiger (neytakonur) ved Haraldsund i Færøerne, 1898 (DNT-25802).jpg",
@@ -529,7 +581,8 @@
   "artist": "Johannes Klein",
   "date": "1898",
   "licence": "Public domain",
-  "description": "Malkepiger på vej til malkepladsen i udmarken. Spandene bæres i uldne brystbånd og støttes forneden af en udstoppet tøjvalk, der hviler på lænden."
+  "description": "Malkepiger på vej til malkepladsen i udmarken. Spandene bæres i uldne brystbånd og støttes forneden af en udstoppet tøjvalk, der hviler på lænden.",
+  "credit": "Nationalmuseet"
  },
  "faroe-fishermen": {
   "file": "Færøske fiskere. 1898.jpg",
@@ -539,7 +592,8 @@
   "artist": "Johannes Klein",
   "date": "1898",
   "licence": "Public domain",
-  "description": "Fishermen in the Faroe Islands. 1898."
+  "description": "Fishermen in the Faroe Islands. 1898.",
+  "credit": "https://samlinger.natmus.dk/dnt/asset/118152"
  },
  "faroe-dance": {
   "file": "Kædedans på Færøerne (ES-164677).jpg",
@@ -549,7 +603,8 @@
   "artist": "Sophie Petersen",
   "date": "circa 1930 date QS:P,+1930-00-00T00:00:00Z/9,P1480,Q5727902",
   "licence": "Public domain",
-  "description": "Fotografiet sidder i et fotoalbum lavet af Sophie Petersen med titlen \"Færøerne\". Fotoalbummet har nummer F5, og indgår i Det Kongelige Danske Geografiske Selskabs arkiv som af resultat af samarbejde mellem Etnografisk Samling og selskabet siden 2010 har været opstillet på Nationalmuseet som et selvstændigt arkiv. Arkivet er administreret af Etnografisk Samling. Det Kongelige Danske Geografiske Se"
+  "description": "Fotografiet sidder i et fotoalbum lavet af Sophie Petersen med titlen \"Færøerne\". Fotoalbummet har nummer F5, og indgår i Det Kongelige Danske Geografiske Selskabs arkiv som af resultat af samarbejde mellem Etnografisk Samling og selskabet siden 2010 har været opstillet på Nationalmuseet som et selvstændigt arkiv. Arkivet er administreret af Etnografisk Samling. Det Kongelige Danske Geografiske Se",
+  "credit": "Nationalmuseet/Det Kongelige Danske Geografiske Selskab"
  },
  "faroe-map": {
   "file": "Faroe map 1673 by lucas debes.png",
@@ -559,7 +614,8 @@
   "artist": "",
   "date": "",
   "licence": "Public domain",
-  "description": ""
+  "description": "",
+  "credit": ""
  },
  "waterford-strongbow": {
   "file": "Marriage of strongbow and aoife.jpg",
@@ -569,7 +625,8 @@
   "artist": "User:Am1ki",
   "date": "",
   "licence": "Public domain",
-  "description": ""
+  "description": "",
+  "credit": "Own work photograph"
  },
  "waterford-meagher": {
   "file": "Thomas F. Meagher LCCN90712292.jpg",
@@ -579,7 +636,8 @@
   "artist": "N. Currier (Firm)",
   "date": "1848",
   "licence": "Public domain",
-  "description": "Title: Thomas F. Meagher Abstract/medium: 1 print : lithograph, hand-colored."
+  "description": "Title: Thomas F. Meagher Abstract/medium: 1 print : lithograph, hand-colored.",
+  "credit": "Library of Congress Catalog: http://lccn.loc.gov/90712292 Image download: http://cdn.loc.gov/service/pnp/pga/09900/09955v.jpg Original url: https://www.loc.gov/pictures/item/90712292/"
  },
  "waterford-boyle": {
   "file": "The Shannon Portrait of the Hon Robert Boyle.jpg",
@@ -589,7 +647,8 @@
   "artist": "Johann Kerseboom",
   "date": "1689",
   "licence": "Public domain",
-  "description": "Robert Boyle (1627–1691), an Irish-born English scientist, was an early supporter of the scientific method and founder of modern chemistry. Boyle is known for his pioneering experiments on the physical properties of gases, his authorship of the Sceptical Chymist , his role in creating the Royal Society of London , and his philanthropy in the American colonies. In the painting, Boyle is shown in lo"
+  "description": "Robert Boyle (1627–1691), an Irish-born English scientist, was an early supporter of the scientific method and founder of modern chemistry. Boyle is known for his pioneering experiments on the physical properties of gases, his authorship of the Sceptical Chymist , his role in creating the Royal Society of London , and his philanthropy in the American colonies. In the painting, Boyle is shown in lo",
+  "credit": "https://digital.sciencehistory.org/works/3r074v879"
  },
  "waterford-power": {
   "file": "Tyrone Power 1832.jpg",
@@ -599,7 +658,8 @@
   "artist": "",
   "date": "",
   "licence": "Public domain",
-  "description": ""
+  "description": "",
+  "credit": ""
  },
  "waterford-airpump": {
   "file": "New Experiments Physico-Mechanicall, Touching the Spring of the Air, and its Effects (Made, for the Most Part, in a New Pneumatical Engine) - DPLA - ddc00871edee1017033532e70a06d130 (page 2).jpg",
@@ -609,7 +669,8 @@
   "artist": "Boyle, Robert, 1627-1691",
   "date": "1660 date QS:P571,+1660-00-00T00:00:00Z/9",
   "licence": "Public domain",
-  "description": "Forty-three experiments are detailed within this work, including the physical and chemical properties of air proving it has weight along with determining that a vacuum restricts the transmission of sound as well as the discovery on the permanent elasticity of air, which is necessary for supporting life and combustion. The experiments outlined in this work eventually led to the discovery of Boyle's"
+  "description": "Forty-three experiments are detailed within this work, including the physical and chemical properties of air proving it has weight along with determining that a vacuum restricts the transmission of sound as well as the discovery on the permanent elasticity of air, which is necessary for supporting life and combustion. The experiments outlined in this work eventually led to the discovery of Boyle's",
+  "credit": "This file was contributed to Wikimedia Commons by Science History Institute as part of a cooperation project. The donation was facilitated by the Digital Public Library of America , via its partner PA Digital . Record in source catalog DPLA identifier: ddc00871edee1017033532e70a06d130 Science History Institute identifier: padig:SHI-j3860811k"
  },
  "galapagos-chart": {
   "file": "Admiralty Chart No 1375 Galapagos Islands, Published 1841.jpg",
@@ -619,7 +680,8 @@
   "artist": "United Kingdom Hydrographic Office",
   "date": "1841-01-25",
   "licence": "Public domain",
-  "description": "Nautical chart of the Galapagos Islands. Surveyed by Captn. Robt. Fitz Roy R.N. and the officers of H.M.S. Beagle 1836. No current - not to be used for navigation!"
+  "description": "Nautical chart of the Galapagos Islands. Surveyed by Captn. Robt. Fitz Roy R.N. and the officers of H.M.S. Beagle 1836. No current - not to be used for navigation!",
+  "credit": "jpg version of File:Admiralty Chart No 1375 Pacific Ocean - Galapagos Islands surveyed by Captn. Robt. Fitz Roy R.N. and the officers of H.M.S. Beagle 1836. RMG F0279, Published 1841.tiff"
  },
  "galapagos-finches": {
   "file": "Darwin's finches by Gould.jpg",
@@ -629,7 +691,8 @@
   "artist": "John Gould (14.Sep.1804 - 3.Feb.1881)",
   "date": "before 1882 date QS:P,+1882-00-00T00:00:00Z/7,P1326,+1882-00-00T00:00:00Z/9",
   "licence": "Public domain",
-  "description": "Darwin's finches or Galapagos finches. Darwin, 1845. Journal of researches into the natural history and geology of the countries visited during the voyage of H.M.S. Beagle round the world, under the Command of Capt. Fitz Roy, R.N. 2d edition. 1. ( category ) Geospiza magnirostris 2. ( category ) Geospiza fortis 3. Geospiza parvula , now ( category ) Camarhynchus parvulus 4. ( category ) Certhidea "
+  "description": "Darwin's finches or Galapagos finches. Darwin, 1845. Journal of researches into the natural history and geology of the countries visited during the voyage of H.M.S. Beagle round the world, under the Command of Capt. Fitz Roy, R.N. 2d edition. 1. ( category ) Geospiza magnirostris 2. ( category ) Geospiza fortis 3. Geospiza parvula , now ( category ) Camarhynchus parvulus 4. ( category ) Certhidea ",
+  "credit": "From \"Voyage of the Beagle\" as found on https://darwin-online.org.uk/converted/published/1845_Beagle_F14/1845_Beagle_F14_fig07.jpg ]; also online through Biodiversity Heritage Library at https://www.biodiversitylibrary.org/page/2010582 ."
  },
  "galapagos-tortoise": {
   "file": "Cassel's Natural History - Gigantic Land Tortoises from the Galapagos Islands.jpg",
@@ -639,7 +702,8 @@
   "artist": "Duncan, P. M.; Engraving by J. Berjeau",
   "date": "1878",
   "licence": "Public domain",
-  "description": "Gigantic Land Tortoises from the Galapagos Islands. (1) Testudo Ephippium; (2) Testudo Microphyes; (3) Testudo Abingdoni. Illustration from \"Cassell's Natural History\" (published 1878)"
+  "description": "Gigantic Land Tortoises from the Galapagos Islands. (1) Testudo Ephippium; (2) Testudo Microphyes; (3) Testudo Abingdoni. Illustration from \"Cassell's Natural History\" (published 1878)",
+  "credit": "Scanned page from \"Cassell’s Natural History\" Vol. 4; Cassell, Petter, Galpin & Co, London, United Kingdom."
  },
  "galapagos-1794": {
   "file": "Galapagos or Inchanted Islands.jpg",
@@ -649,6 +713,7 @@
   "artist": "Jean Baptiste Bourguignon d'Anville",
   "date": "1794 date QS:P571,+1794-00-00T00:00:00Z/9",
   "licence": "Public domain",
-  "description": "A detail from Thomas Kitchin's \"A Map of South America Containing Terra-Firma, Guayana, New Granada[,] Amazonia, Brasil, Peru, Paraguay, Chaco, Tucuman, Chili and Patagonia from Mr. d'Anville with Several Improvements and Additions, and the Newest Discoveries\", an English map of South America based on the earlier French map(s) of J.B. d'Anville, showing the Galapagos Archipelago."
+  "description": "A detail from Thomas Kitchin's \"A Map of South America Containing Terra-Firma, Guayana, New Granada[,] Amazonia, Brasil, Peru, Paraguay, Chaco, Tucuman, Chili and Patagonia from Mr. d'Anville with Several Improvements and Additions, and the Newest Discoveries\", an English map of South America based on the earlier French map(s) of J.B. d'Anville, showing the Galapagos Archipelago.",
+  "credit": "This file was provided to Wikimedia Commons by Geographicus Rare Antique Maps , a specialist dealer in rare maps and other cartography of the 15th, 16th, 17th, 18th and 19th centuries, as part of a cooperation project ."
  }
 }
