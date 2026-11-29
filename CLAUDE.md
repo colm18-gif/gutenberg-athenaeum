@@ -825,7 +825,13 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
 - The Map Room (`map-room.js`, x −420, z −60) is behind a door in the west wing's north wall (x −21.4; `?room=maps`): twenty
   old maps hung edge to edge (Mercator, Waldseemüller, the Hereford Mappa Mundi, Piri Reis, the Catalan Atlas, Ricci,
   John Snow's cholera map and William Smith's on the map table…), each with a card in `MAPS`. Looking at one opens the
-  map viewer (zoom, drag, pinch; arrows walk round the room's maps; Escape puts it back). The images are public-domain
+  map viewer (zoom, drag, pinch; arrows walk round the room's maps; Escape puts it back). The viewer gives each map its real
+  size (`SIZES`, centimetres across and down, from the holders' catalogues and standard accounts; a map with no
+  well-attested size is left out) with a drawing of it beside a reader 1.7 m tall, and All to scale lays every sized map
+  out at one scale (a picture of only part of a thing, `part`, is a plain sheet there). Its credit names who holds the
+  original or the copy photographed (`HOLDERS`, from each file's Source on Commons, which `scripts/fetch-maps.mjs` now
+  keeps in `maps.json` as `credit`), and the Hereford Mappa Mundi's points to the Mappa Mundi Trust's own site
+  (29 November 2026, suggested by a map curator). The images are public-domain
   files from Wikimedia Commons, fetched by `scripts/fetch-maps.mjs` (Map images workflow) into `assets/maps`
   (`<key>.jpg` for the viewer, `<key>-wall.jpg` for the frame, `maps.json` for the credits); the Bellman's blank chart
   from the Snark is drawn there instead. New maps: add them to the script, then to `MAPS` and `HANG`. Shelves
