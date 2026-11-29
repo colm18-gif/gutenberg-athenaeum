@@ -1,5 +1,18 @@
-# Silva's Poesías on Spanish Wikisource (29 November 2026): are the poems subpages of Poesías escogidas, or pages of
-# their own? And who wrote its Prólogo?
-ws!@es Poesías escogidas (Silva)
-ws@es Poesías escogidas (Silva)/Prólogo
-ws?@es Poesías Silva 1908 Unamuno
+# The Galápagos room (29 November 2026), second try: Gutenberg refused the catalogue on the first.
+; Conway ;
+Enchanted Isl ; ;
+Return to the Island ; ;
+Journal of a Cruise ; Porter ;
+; Porter, David ;
+Gal[aá]pagos ; ;
+; Beebe, William ;
+; Colnett ;
+Cruise of the .Cachalot ; Bullen ;
+; Bullen, Frank ;
+subject? Gal[aá]pagos
+# Colnett's Voyage is on English Wikisource: how is it laid out (chapters, or an index of scanned pages)?
+ws!@en A Voyage to the South Atlantic and round Cape Horn into the Pacific Ocean, etc.
+ws@en Author:James Colnett
+# The Conways of Floreana, for the room's card.
+wp? Ainslie Conway Floreana
+wp? "Enchanted Islands" Conway Floreana 1947

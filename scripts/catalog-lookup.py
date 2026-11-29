@@ -9,6 +9,7 @@
 #   ws? <words>     a search of Ukrainian Wikisource's texts
 #   ws! <page>      every link on a Ukrainian Wikisource page, in every namespace (author pages too), and its categories
 #   commons? <words>  a search of Wikimedia Commons's files, with each file's size and licence
+#   wp <title>      a Wikipedia article's text (wp@<lang> for another Wikipedia), to check what a card says
 #   ws-index <category or link>  every page in a Ukrainian Wikisource category (a w.wiki short link is followed): for
 #                   an index (Індекс:…, one physical book, proofread or validated by Wikisource's volunteers) the page
 #                   where its text is read and its author; for a version page, the editions it lists. A book the
@@ -26,7 +27,9 @@ def fetch_catalogue():
                 'https://aleph.gutenberg.org/cache/epub/feeds/pg_catalog.csv']:
         try: return urllib.request.urlopen(url, timeout=120).read().decode('utf-8')
         except Exception as error: print(f'{url}: {error}')
-    sys.exit('The catalogue could not be fetched from gutenberg.org or its mirrors.')
+    # Not fatal: the Wikisource, Commons and Wikipedia lines still run, and Gutenberg's lines say they found nothing.
+    print('The catalogue could not be fetched from gutenberg.org or its mirrors; its lines below find nothing this run.')
+    return 'Text#,Type,Title,Authors,Language\n'
 UA = {'User-Agent': 'LibraryAfterDark/1.0 (https://libraryafterdark.space; catalogue lookup)'}
 def api(host, **params):
     params.update(format='json', formatversion='2')
@@ -151,6 +154,28 @@ def wikimedia(line):
             print(f'\n== {line}  ({len(links)} linked texts)')
             for t in links: print(f'  {t}')
     except Exception as error: print(f'\n== {line}  failed: {error}')
+# wp <title>: a Wikipedia article's plain text (English, or wp@<lang>), with the sentences that name a year or a person
+# on their own lines, for checking the facts on a room's card (Wikipedia is not reachable from the cloud sessions).
+WP = re.compile(r'^wp(\?)?(?:@([a-z-]+))?\s+(.+)$')
+def wikipedia(line):
+    search, lang, title = WP.match(line).groups()
+    try:
+        if search:
+            # wp? <words>: the articles whose text mentions them, with a snippet of each
+            j = api(f'{lang or "en"}.wikipedia.org', action='query', list='search', srsearch=title, srlimit='15')
+            hits = j.get('query', {}).get('search', [])
+            print(f'\n== {line}  ({len(hits)})')
+            for h in hits: print(f"  {h['title']}  |  {re.sub('<[^>]+>', '', h.get('snippet', ''))}")
+            return
+        j = api(f'{lang or "en"}.wikipedia.org', action='query', prop='extracts', explaintext='1', redirects='1', titles=title)
+        pages = j.get('query', {}).get('pages', [])
+        page = pages[0] if pages else {}
+        if page.get('missing'): print(f'\n== {line}  (no such article)'); return
+        text = page.get('extract', '')
+        print(f"\n== {line}  ({page.get('title')}, {len(text)} characters)")
+        for para in text.split('\n'):
+            if para.strip(): print('  ' + para.strip())
+    except Exception as error: print(f'\n== {line}  failed: {error}')
 def commons(line):
     data = api('commons.wikimedia.org', action='query', generator='search', gsrsearch=line[9:], gsrnamespace=6, gsrlimit=20,
                prop='imageinfo', iiprop='size|extmetadata', iiextmetadatafilter='LicenseShortName|Artist|DateTimeOriginal')
@@ -163,7 +188,7 @@ def commons(line):
 # Only Gutenberg's own lines need the catalogue: a list of Wikisource and Commons lines alone runs without it, so a day
 # when gutenberg.org refuses the runners (29 November 2026) does not stop them.
 QUERIES = [l.strip() for l in open('scripts/catalog-queries.txt', encoding='utf-8') if l.strip() and not l.strip().startswith('#')]
-needs_catalogue = any(not (q.startswith('commons? ') or WS.match(q)) for q in QUERIES)
+needs_catalogue = any(not (q.startswith('commons? ') or WS.match(q) or WP.match(q)) for q in QUERIES)
 raw = fetch_catalogue() if needs_catalogue else 'Text#,Type,Title,Authors,Language\n'
 every = list(csv.DictReader(io.StringIO(raw)))
 rows = [r for r in every if r.get('Type') == 'Text']
@@ -172,6 +197,7 @@ print(f'{len(rows)} texts in the catalogue')
 for line in open('scripts/catalog-queries.txt', encoding='utf-8'):
     line = line.strip()
     if not line or line.startswith('#'): continue
+    if WP.match(line): wikipedia(line); continue
     if line.startswith('commons? ') or WS.match(line): wikimedia(line); continue
     if line.startswith('subject? '):
         # Gutenberg's own subject headings and bookshelves, for books about a place whose titles don't name it
