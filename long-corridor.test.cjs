@@ -124,3 +124,18 @@ test('the corridor stays light: its fixed parts merged when built, and its plan 
   assert.match(source,/const PLAN=\{w:2\.9,h:1\.8,W:1024,H:636\}/,'a 1024-pixel plan, not 2048');
   assert.match(source,/if\(sig===planSig\)return;/,'redrawn only when the rooms found have changed');
 });
+
+test('the works: scaffolding and dust sheets in the empty bays, solid, and the way along the branch still clear',()=>{
+  const fs=require('fs'),src=fs.readFileSync('long-corridor.js','utf8'),block=src.slice(src.indexOf('function buildWorks'),src.indexOf('const blockedByWorks'));
+  assert.ok(block.length>2000,'the works are built');
+  assert.match(src,/buildWorks\(x0\);/,'with the corridor');
+  assert.doesNotMatch(block,/PointLight|SpotLight/,'no light of their own');
+  assert.match(block,/new THREE\.InstancedMesh\(POLE/,'the poles are one InstancedMesh');
+  assert.match(block,/WORKS IN PROGRESS/);
+  assert.doesNotMatch(block,/doorKit\.hang|type:'corridor-door'/,'no doors that open on nothing');
+  // Built, the corridor still lets a reader up it, through the arch and from end to end of the branch (the test above
+  // walks it), and the scaffolding itself is solid.
+  const {c}=corridor();c.activate();const B=c.branch;
+  for(let x=B.cx-B.w/2+1;x<B.cx+B.w/2-1;x+=.5)assert.ok(c.allowed(x,B.cz),`along the branch at x ${x}`);
+  assert.ok(!c.allowed(B.cx-B.w/2+7,B.cz-B.d/2+.9),'not into the scaffolding');
+});

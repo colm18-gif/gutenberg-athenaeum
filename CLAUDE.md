@@ -289,6 +289,12 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   north wall, four on its south either side of the arch), plain panelling until a room is ready, a painted window at
   each end (the corridor's own far window moved there) and one lamp of its own. New rooms go there once the corridor's
   own bays are full; `allowed` lets the reader between the two only through the arch.
+  The empty bays are works in progress (29 November 2026, the owner's wish; `buildWorks` in long-corridor.js): timber
+  scaffolding with rope lashings against the branch's north wall and its south-west bay, bays stripped back to their
+  laths, dust sheets, ladders, trestles, bricks, a lime tub, lanterns with no light, and the clerk of works' notice
+  (WORKS IN PROGRESS) on an easel seen through the arch; the corridor's own last empty bay (west, sixth) has steps and a
+  sheet. Poles, boards and bricks are InstancedMeshes; everything stands against the walls and is solid (`WORKS`), so
+  the centre of the branch stays clear (a test walks it). When a room takes a bay, clear that bay's works first.
   Kept light (28 November 2026, after readers felt it stutter): its fixed boxes are merged into one mesh a material as
   it is built (`mergeStatic`; anything marked stays separate), the plan is 1024 pixels and redrawn only when the rooms
   found change, and game.js's `libraryMayBuild` refuses to build rooms ahead while the reader walks along the corridor
