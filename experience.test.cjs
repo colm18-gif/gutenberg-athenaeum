@@ -58,6 +58,22 @@ test('entry offers comfort settings and a recoverable WebGL failure',()=>{
   assert.match(html,/reloadOnRetry/);
 });
 
+test('Three.js is served from the site, with the CDNs only as fallbacks',()=>{
+  const fs=require('fs'),path=require('path'),game=fs.readFileSync(path.join(__dirname,'game.js'),'utf8');
+  const sources=html.match(/THREE_SOURCES=\[([^\]]*)\]/)[1];
+  assert.match(sources,/^'vendor\/three@0\.160\.1\/build\/three\.min\.js'/);
+  const V=path.join(__dirname,'vendor/three@0.160.1');
+  for(const f of ['build/three.min.js','three-global.js','examples/jsm/loaders/GLTFLoader.js','examples/jsm/loaders/KTX2Loader.js','examples/jsm/utils/BufferGeometryUtils.js','examples/jsm/utils/WorkerPool.js','examples/jsm/libs/ktx-parse.module.js','examples/jsm/libs/zstddec.module.js','examples/jsm/libs/basis/basis_transcoder.js','examples/jsm/libs/basis/basis_transcoder.wasm'])assert.ok(fs.existsSync(path.join(V,f)),f);
+  // Every relative import in the vendored add-ons must resolve, and none may ask for a bare 'three'.
+  const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
+  for(const f of walk(path.join(V,'examples')).filter(f=>f.endsWith('.js')&&!f.includes('basis_transcoder'))){
+    const src=fs.readFileSync(f,'utf8');assert.doesNotMatch(src,/from ['"]three['"]/,f);
+    for(const [,spec] of src.matchAll(/from ['"](\.[^'"]+)['"]/g))assert.ok(fs.existsSync(path.resolve(path.dirname(f),spec)),f+' imports '+spec);
+  }
+  assert.match(game,/THREE_LOCAL=new URL\('vendor\/three@0\.160\.1\/examples\/jsm\/'/);
+  assert.doesNotMatch(game,/import\('https:\/\/cdn\.jsdelivr/);
+});
+
 test('exploration remains prompted and discovery-led',()=>{
   assert.match(html,/id="exploreNudge"/);
   assert.match(game,/athenaeum-exploration-prompt-seen/);
