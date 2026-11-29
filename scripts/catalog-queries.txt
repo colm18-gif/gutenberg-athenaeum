@@ -1,7 +1,14 @@
-# Parloa's Appledore Cook Book and Abby Fisher's book, not on Gutenberg: are they on English Wikisource?
-ws?@en What Mrs. Fisher Knows About Old Southern Cooking
-ws?@en Abby Fisher cooking 1881
-ws@en Author:Abby Fisher
-ws?@en Appledore Cook Book Parloa
-ws@en Author:Maria Parloa
-ws?@en American Frugal Housewife Child
+# Spanish and Bengali Wikisource (29 November 2026): the Spanish room's María and Silva's poems, and Tagore in Bengali
+# for the Indian room. Learn how each Wikisource names its author pages and marks its editors' matter.
+ws-survey@es
+ws-survey@bn
+ws@es Autor:Jorge Isaacs
+ws?@es María Jorge Isaacs novela
+ws@es María (Isaacs)
+ws@es Autor:José Asunción Silva
+ws?@es Silva Poesías Nocturno
+ws!@es María (Isaacs)
+ws@bn লেখক:রবীন্দ্রনাথ ঠাকুর
+ws?@bn গীতাঞ্জলি রবীন্দ্রনাথ
+ws?@bn গল্পগুচ্ছ
+ws!@bn গীতাঞ্জলি
