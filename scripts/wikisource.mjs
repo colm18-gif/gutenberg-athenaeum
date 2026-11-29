@@ -17,7 +17,7 @@ export const WIKISOURCE_LANGUAGES={uk:{name:'Ukrainian',host:'uk.wikisource.org'
     editorial:/^(Notes|Endnotes|Footnotes|Contents|Table of Contents|Index|Editor's (preface|introduction|note)|Transcriber's note)$/i},
   // Spanish Wikisource, for the Spanish Reading Room's books Gutenberg lacks (Isaacs's María, Silva's poems).
   es:{name:'Spanish',host:'es.wikisource.org',author:'Autor',credit:'Texto de Wikisource (es.wikisource.org), de dominio público.',
-    editorial:/^(Notas|Índice|Indice|Contenido|Tabla de contenido|Nota del editor|Nota de los editores|Advertencia del editor|Estudio preliminar|Bibliografía)$/i,
+    editorial:/^(Notas|Índice|Indice|Contenido|Tabla de contenido|Nota del editor|Nota de los editores|Advertencia del editor|Estudio preliminar|Bibliografía|Juicio crítico)$/i,
     licence:/^(Esta obra|Este texto) .*(dominio público|derechos de autor)/i},
   // Bengali Wikisource (উইকিসংকলন), for the Indian room's books in Bengali (Gutenberg has none).
   bn:{name:'Bengali',host:'bn.wikisource.org',author:'লেখক',credit:'উইকিসংকলন (bn.wikisource.org) থেকে নেওয়া পাঠ, পাবলিক ডোমেইনে।',

@@ -1,13 +1,5 @@
-# Spanish and Bengali Wikisource (29 November 2026): the Spanish room's María and Silva's poems, and Tagore in Bengali
-# for the Indian room. Learn how each Wikisource names its author pages and marks its editors' matter.
-ws-survey@bn
-ws@es Autor:Jorge Isaacs
-ws?@es María Jorge Isaacs novela
-ws@es María (Isaacs)
-ws@es Autor:José Asunción Silva
-ws?@es Silva Poesías Nocturno
-ws!@es María (Isaacs)
-ws@bn লেখক:রবীন্দ্রনাথ ঠাকুর
-ws?@bn গীতাঞ্জলি রবীন্দ্রনাথ
-ws?@bn গল্পগুচ্ছ
-ws!@bn গীতাঞ্জলি
+# Silva's Poesías on Spanish Wikisource (29 November 2026): are the poems subpages of Poesías escogidas, or pages of
+# their own? And who wrote its Prólogo?
+ws!@es Poesías escogidas (Silva)
+ws@es Poesías escogidas (Silva)/Prólogo
+ws?@es Poesías Silva 1908 Unamuno
