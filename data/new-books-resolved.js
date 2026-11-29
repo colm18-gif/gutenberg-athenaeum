@@ -2683,6 +2683,10 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 13493,
    "words": 45105
   },
+  "Miss Parloa’s New Cook Book": {
+   "id": 6745,
+   "words": 119287
+  },
   "The Art of Preserving All Kinds of Animal and Vegetable Substances": {
    "id": 52551,
    "words": 23477
@@ -5112,7 +5116,6 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "Benito Cereno",
   "History of the Expedition under the Command of Captains Lewis and Clark, Vol. 1.",
   "The Necessity of Atheism",
-  "Miss Parloa’s New Cook Book",
   "The Mahabharata of Krishna-Dwaipayana Vyasa",
   "Maha-bharata: The Epic of India",
   "Shakuntala, and Other Writings",
