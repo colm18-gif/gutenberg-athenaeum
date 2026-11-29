@@ -12,7 +12,7 @@
 // With --strict it exits 1 when any room has a page error, did not arrive, stands where walking is refused, or
 // shows a blank picture. Dark rooms are flagged but never fail: some rooms are meant to be dim.
 //
-// Three.js comes from jsDelivr. With no network (the cloud sessions), pass --three with an unpacked three@0.160.1
+// Three.js is served from vendor/ now; --three still answers any CDN fallback request. With no network (the cloud sessions), pass --three with an unpacked three@0.160.1
 // package (`npm pack three@0.160.1`) and the CDN requests are answered from it.
 // Uses the pre-installed Playwright and Chromium (in Actions: `npx playwright install --with-deps chromium`).
 import {createServer} from 'node:http';

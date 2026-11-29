@@ -1039,7 +1039,10 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   stays drawn on its own until its batch is merged.
 - To check things visually, serve the repo (`python3 -m http.server 8765`) and drive it with Playwright using
   `/opt/pw-browsers` Chromium with `--use-angle=swiftshader`; `index.html?debug&noktx2` exposes `window.__athenaeum`
-  (teleport, placeAt, rooms, books…). Three.js loads from a CDN, so route it to a local copy.
+  (teleport, placeAt, rooms, books…). Three.js r160 is served from the site, `vendor/three@0.160.1` (29 November 2026:
+  jsDelivr is unreliable in mainland China, and a CDN outage stopped the whole library); jsDelivr and unpkg are only
+  fallbacks. Its add-ons (GLTFLoader, KTX2Loader and their imports, the basis transcoder) import `three-global.js`,
+  which hands them the page's own `THREE`, so one copy runs; a new add-on is copied in with its `from 'three'` pointed there.
 - The room walkthrough (`scripts/room-walkthrough.mjs`, Room walkthrough workflow: by hand, and weekly) visits every room
   `roomLink` knows (its list is read from game.js), photographs each and writes a contact sheet (`walkthrough/index.html`,
   kept as the run's artifact). It fails a room that throws, is never reached, stands the reader where `allowed` refuses,
@@ -1174,7 +1177,6 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   and only a handful in Irish (four are on the Irish Room's shelf); CELT (celt.ucc.ie) needs permission to republish.
 - The Spanish room's *María* (Jorge Isaacs) and Silva's *Poesías* are not on Gutenberg: es.wikisource would need
   `scripts/wikisource.mjs` to read Spanish Wikisource.
-- For mainland Chinese readers, host Three.js on the site: jsDelivr is unreliable there.
 - Keep the walk from the Grand Hall through the globe to the Antipodes working: it may be shown live in a talk.
 
 ## Outreach and correspondence
