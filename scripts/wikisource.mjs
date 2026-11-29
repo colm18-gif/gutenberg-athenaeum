@@ -76,9 +76,12 @@ export function htmlToText(html){
 
 export async function api(params,lang){
   const url=`https://${WIKISOURCE_LANGUAGES[lang].host}/w/api.php?`+new URLSearchParams({format:'json',formatversion:'2',...params});
-  for(let attempt=0;attempt<3;attempt++){
-    try{await sleep(400);const r=await fetch(url,{headers:{'User-Agent':USER_AGENT},signal:AbortSignal.timeout(60000)});if(r.ok)return await r.json()}catch(error){}
-    await sleep(2000*(attempt+1));
+  for(let attempt=0;attempt<5;attempt++){
+    // Wikimedia answers a client that asks too fast with 429: wait as long as it says before asking again.
+    let wait=2000*(attempt+1);
+    try{await sleep(400);const r=await fetch(url,{headers:{'User-Agent':USER_AGENT},signal:AbortSignal.timeout(60000)});if(r.ok)return await r.json();
+      if(r.status===429||r.status===503){const after=Number(r.headers.get('retry-after'));wait=Math.min(120000,after>0?after*1000:10000*2**attempt)}}catch(error){}
+    await sleep(wait);
   }
   return null;
 }
