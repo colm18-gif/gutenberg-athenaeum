@@ -1012,6 +1012,12 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   hit them (a test keeps the width). Covers, endpapers, page and edges are drawn once and shared; spine bands are instanced.
 - Plain text: `read.html?book=ID` shows any book as one readable page (linked from every book page and the reader). Reading
   cards (`reading-card.js`, `/card` on the visitors' book worker) carry bookmarks between devices by a four-word code.
+- Keys & controls (29 November 2026): a card (`#controls` in `index.html`, `openControls` in game.js) lists every key, the
+  touch controls and a controller's buttons, opened from the pause menu, from Settings, with ? or a controller's Select;
+  on a phone the touch section comes first. A new key or button goes on it too (`controls.test.cjs` checks every key it
+  names is handled). Full screen is the pause menu's button and F (hidden where the browser cannot). Controllers use the
+  Gamepad API's standard layout, polled only while one is connected: `padMoveX`/`padMoveY` walk as the touch stick
+  does, the right stick looks, and when the reader is not walking the d-pad and A steer the topmost open panel (`PANELS`).
 - Every chair, sofa and bench is one of the library's seats: build it with `chair()`/`sofa()`/`bench()` in game.js, or
   pass `registerSeat` into a room module and call it (with `bookIds`, an array of that room's books' numbers, not a function; push the parts
   onto the room's list so they are freed with it). `?debug` exposes `__athenaeum.seats`.
