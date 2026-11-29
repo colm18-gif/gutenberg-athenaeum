@@ -3481,6 +3481,12 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 79041,
    "words": 19973
   },
+  "A Voyage to the South Atlantic and round Cape Horn into the Pacific Ocean": {
+   "id": 965125,
+   "words": 41827,
+   "source": "wikisource",
+   "page": "https://en.wikisource.org/wiki/A_Voyage_to_the_South_Atlantic_and_round_Cape_Horn_into_the_Pacific_Ocean%2C_etc."
+  },
   "Narrative of the Most Extraordinary and Distressing Shipwreck of the Whale-Ship Essex": {
    "id": 61931,
    "words": 26420
