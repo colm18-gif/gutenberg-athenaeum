@@ -156,10 +156,17 @@ def wikimedia(line):
     except Exception as error: print(f'\n== {line}  failed: {error}')
 # wp <title>: a Wikipedia article's plain text (English, or wp@<lang>), with the sentences that name a year or a person
 # on their own lines, for checking the facts on a room's card (Wikipedia is not reachable from the cloud sessions).
-WP = re.compile(r'^wp(?:@([a-z-]+))?\s+(.+)$')
+WP = re.compile(r'^wp(\?)?(?:@([a-z-]+))?\s+(.+)$')
 def wikipedia(line):
-    lang, title = WP.match(line).groups()
+    search, lang, title = WP.match(line).groups()
     try:
+        if search:
+            # wp? <words>: the articles whose text mentions them, with a snippet of each
+            j = api(f'{lang or "en"}.wikipedia.org', action='query', list='search', srsearch=title, srlimit='15')
+            hits = j.get('query', {}).get('search', [])
+            print(f'\n== {line}  ({len(hits)})')
+            for h in hits: print(f"  {h['title']}  |  {re.sub('<[^>]+>', '', h.get('snippet', ''))}")
+            return
         j = api(f'{lang or "en"}.wikipedia.org', action='query', prop='extracts', explaintext='1', redirects='1', titles=title)
         pages = j.get('query', {}).get('pages', [])
         page = pages[0] if pages else {}
