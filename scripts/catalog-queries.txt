@@ -16,3 +16,8 @@ subject? Gal[aá]pagos
 ws?@en Galapagos Islands Porter Journal of a Cruise
 ws?@en Colnett Voyage South Atlantic Galapagos
 ws?@en Beebe Galapagos World's End
+# The Conways of Floreana, for the room's card: what Wikipedia says.
+wp Floreana Island
+wp Galápagos affair
+wp Ainslie Conway
+wp The Enchanted Islands
