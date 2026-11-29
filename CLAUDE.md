@@ -147,7 +147,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   chimneypiece, and the plate of Boyle's air pump (1660) behind the model on its pedestal; LOOK CLOSELY opens each large.
   A case of old Waterford glass, the tricolour folded on the table (its card says the Waterford date of 7 March 1848 is
   remembered there and doubted by some historians), an armchair by the fire and two chairs at the table (seats), a
-  crystal chandelier (one InstancedMesh of drops; the room's one light). The secret is the iron bell on the table:
+  crystal chandelier (one InstancedMesh of drops; the room's one light). On the table, a plate of two blaas (29 November
+  2026, after a Waterford reader said the room was half finished without one; `waterford-blaa`): one can be eaten, one
+  is always left, and the card keeps to Wikipedia's article (PGI, 19 November 2013; the Huguenot story doubted). The secret is the iron bell on the table:
   rung, the window shows Ardmore by night for a moment, and O'Brien's Round Towers of Ireland (`waterford-tower`, wrong
   about all of them, as its note says) is left on the table, found for good (`athenaeum-waterford-ardmore`;
   `?ardmore`). Cards say only what is well attested and quote nobody (`waterford.test.cjs`). Not on Gutenberg or
