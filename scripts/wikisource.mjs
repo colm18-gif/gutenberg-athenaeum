@@ -1,4 +1,5 @@
-// Books from Wikisource, for the rooms whose language Project Gutenberg barely has (the Ukrainian Reading Room).
+// Books from Wikisource, for the rooms whose language Project Gutenberg barely has (the Ukrainian Reading Room; the
+// Spanish room's books Gutenberg lacks; the Indian room's in Bengali, 29 November 2026).
 //
 // A book in data/new-books-wing.js may be given as 'ws:<page title>' instead of a Gutenberg number. Its text is
 // read through Wikisource's own API: the page itself and, when the page is a table of contents, each of its chapter
@@ -8,14 +9,27 @@
 // its own (from 950000, well clear of Gutenberg's) so the reader and the book pages can treat it as any other book.
 import {setTimeout as sleep} from 'node:timers/promises';
 
-export const WIKISOURCE_LANGUAGES={uk:{name:'Ukrainian',host:'uk.wikisource.org',author:'Автор',credit:'Текст з Вікіджерел (uk.wikisource.org), суспільне надбання.'},
+export const WIKISOURCE_LANGUAGES={uk:{name:'Ukrainian',host:'uk.wikisource.org',author:'Автор',credit:'Текст з Вікіджерел (uk.wikisource.org), суспільне надбання.',
+    editorial:/^(Примітки|Пояснення|Вступне слово|Від редакції|Від видавництва|Передмова редактора|Література|Зміст|Словничок|Словник|Коментарі|Додатки|Біографія|Життєпис)$|аналіз|вступна стаття|критичн/i,
+    licence:/^(Ця робота|Цей твір|Робота|Автор помер) .*(суспільному надбанні|авторське право)|\(дата URAA\)/},
   // English Wikisource, for the poems of the anthology (scripts/anthology.mjs).
-  en:{name:'English',host:'en.wikisource.org',author:'Author',credit:'Texts from Wikisource (en.wikisource.org), in the public domain.'}};
+  en:{name:'English',host:'en.wikisource.org',author:'Author',credit:'Texts from Wikisource (en.wikisource.org), in the public domain.',
+    editorial:/^(Notes|Endnotes|Footnotes|Contents|Table of Contents|Index|Editor's (preface|introduction|note)|Transcriber's note)$/i},
+  // Spanish Wikisource, for the Spanish Reading Room's books Gutenberg lacks (Isaacs's María, Silva's poems).
+  es:{name:'Spanish',host:'es.wikisource.org',author:'Autor',credit:'Texto de Wikisource (es.wikisource.org), de dominio público.',
+    editorial:/^(Notas|Índice|Indice|Contenido|Tabla de contenido|Nota del editor|Nota de los editores|Advertencia del editor|Estudio preliminar|Bibliografía)$/i,
+    licence:/^(Esta obra|Este texto) .*(dominio público|derechos de autor)/i},
+  // Bengali Wikisource (উইকিসংকলন), for the Indian room's books in Bengali (Gutenberg has none).
+  bn:{name:'Bengali',host:'bn.wikisource.org',author:'লেখক',credit:'উইকিসংকলন (bn.wikisource.org) থেকে নেওয়া পাঠ, পাবলিক ডোমেইনে।',
+    editorial:/^(সূচিপত্র|সূচী|সূচি|টীকা|টীকা ও টিপ্পনী|পাদটীকা|গ্রন্থপরিচয়|সম্পাদকের নিবেদন|প্রকাশকের নিবেদন)$/,
+    licence:/(পাবলিক ডোমেইন|সর্বজনীন অধিকারভুক্ত|কপিরাইট).*(এই কর্ম|এই রচনা|লেখক)|(এই কর্ম|এই রচনা).*(পাবলিক ডোমেইন|কপিরাইট)/}};
 const USER_AGENT='LibraryAfterDark/1.0 (https://libraryafterdark.space; free public-domain library)';
-// Subpages that are the edition's editors speaking, not the book.
-const EDITORIAL=/^(Примітки|Пояснення|Вступне слово|Від редакції|Від видавництва|Передмова редактора|Література|Зміст|Словничок|Словник|Коментарі|Додатки|Біографія|Життєпис)$|аналіз|вступна стаття|критичн/i;
-// Wikisource's own licence notices, repeated on every chapter page, are not the book.
-const LICENCE=/^(Ця робота|Цей твір|Робота|Автор помер) .*(суспільному надбанні|авторське право)|\(дата URAA\)/;
+// Subpages that are the edition's editors speaking, not the book: each Wikisource's own words for them.
+const editorialFor=lang=>WIKISOURCE_LANGUAGES[lang]?.editorial||/^$/;
+// Wikisource's own licence notices, repeated on every chapter page, are not the book (any language's: they never
+// match a line of a book).
+const LICENCES=Object.values(WIKISOURCE_LANGUAGES).map(l=>l.licence).filter(Boolean);
+const isLicence=line=>LICENCES.some(re=>re.test(line));
 
 export const isWikisource=id=>typeof id==='string'&&id.startsWith('ws:');
 export const wikisourcePage=id=>id.slice(3);
@@ -56,7 +70,7 @@ export function htmlToText(html){
     const nav=NAV_CLASS.test(cls)||id==='headertemplate';stack.push({tag,skip,nav});if(skip)skipDepth++;if(nav)navDepth++;
     if(!skipDepth&&BLOCK.test(tag))out.push(/^h/.test(tag)||tag==='p'?'\n\n':'\n');
   }
-  const text=out.join('').split('\n').map(line=>line.replace(/\s+/g,' ').trim()).filter(line=>!LICENCE.test(line)).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+  const text=out.join('').split('\n').map(line=>line.replace(/\s+/g,' ').trim()).filter(line=>!isLicence(line)).join('\n').replace(/\n{3,}/g,'\n\n').trim();
   return {text,links};
 }
 
@@ -111,7 +125,7 @@ export async function fetchWikisource(page,author,lang='uk',say=()=>{}){
     // A page's own subpages, wherever it links them (a table of contents, or the header's "next"); `direct` keeps
     // only its immediate chapters, not theirs.
     const take=(links,prefix,direct=false)=>{const found=[];for(const l of links){if(!l.title.startsWith(prefix+'/')||seen.has(l.title))continue;const rest=l.title.slice(prefix.length+1);
-      if(direct&&rest.includes('/')||EDITORIAL.test(rest.split('/').pop()))continue;seen.add(l.title);found.push(l.title)}return found};
+      if(direct&&rest.includes('/')||editorialFor(lang).test(rest.split('/').pop()))continue;seen.add(l.title);found.push(l.title)}return found};
     async function collect(prefix,{text,links},depth){
       const kids=depth<2?take(links,prefix):[];
       // A table of contents or a title page is mostly links; a chapter is mostly text. A printed contents' dot leaders
