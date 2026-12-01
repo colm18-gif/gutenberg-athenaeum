@@ -1,63 +1,8 @@
 // Written by scripts/daily-room.mjs (the nightly "Room of the Day" workflow): the checked book lists for the
 // days around today, keyed by the schedule date in data/daily-rooms.js. Do not edit by hand.
 window.ATHENAEUM_DAILY_RESOLVED={
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "days": {
-  "2026-10-08": {
-   "books": [
-    {
-     "id": 21,
-     "title": "Aesop's Fables",
-     "author": "Aesop"
-    },
-    {
-     "id": 50316,
-     "title": "The Fables of La Fontaine",
-     "author": "Jean de La Fontaine"
-    },
-    {
-     "id": 2781,
-     "title": "Just So Stories",
-     "author": "Rudyard Kipling"
-    },
-    {
-     "id": 6438,
-     "title": "Fables for the Frivolous",
-     "author": "Guy Wetmore Carryl"
-    },
-    {
-     "id": 58585,
-     "title": "The Prophet",
-     "author": "Kahlil Gibran"
-    },
-    {
-     "id": 1597,
-     "title": "Hans Andersen's Fairy Tales",
-     "author": "H. C. Andersen"
-    },
-    {
-     "id": 25322,
-     "title": "Fables in Slang",
-     "author": "George Ade"
-    },
-    {
-     "id": 2591,
-     "title": "Grimms' Fairy Tales",
-     "author": "Jacob Grimm"
-    },
-    {
-     "id": 374,
-     "title": "Fantastic Fables",
-     "author": "Ambrose Bierce"
-    },
-    {
-     "id": 5616,
-     "title": "The Madman: His Parables and Poems",
-     "author": "Kahlil Gibran"
-    }
-   ],
-   "missing": []
-  },
   "2026-10-09": {
    "books": [
     {
@@ -756,6 +701,11 @@ window.ATHENAEUM_DAILY_RESOLVED={
      "author": "T. F. Thiselton-Dyer"
     },
     {
+     "id": 44638,
+     "title": "Plant Lore, Legends, and Lyrics",
+     "author": "Richard Folkard"
+    },
+    {
      "id": 12,
      "title": "Through the Looking-Glass",
      "author": "Lewis Carroll"
@@ -766,12 +716,15 @@ window.ATHENAEUM_DAILY_RESOLVED={
      "author": "Louisa May Alcott"
     }
    ],
-   "missing": [
-    "Plant Lore, Legends, and Lyrics"
-   ]
+   "missing": []
   },
   "2026-10-22": {
    "books": [
+    {
+     "id": 3623,
+     "title": "The Golden Bough",
+     "author": "James George Frazer"
+    },
     {
      "id": 51568,
      "title": "Some Haunted Houses of England & Wales",
@@ -783,24 +736,42 @@ window.ATHENAEUM_DAILY_RESOLVED={
      "author": "Joseph Jacobs"
     },
     {
+     "id": 34853,
+     "title": "The Fairy-Faith in Celtic Countries",
+     "author": "W. Y. Evans-Wentz"
+    },
+    {
+     "id": 33887,
+     "title": "Fairy and Folk Tales of the Irish Peasantry",
+     "author": "W. B. Yeats"
+    },
+    {
      "id": 10897,
      "title": "The Wendigo",
      "author": "Algernon Blackwood"
     },
     {
+     "id": 58894,
+     "title": "Witchcraft & Second Sight in the Highlands & Islands of Scotland",
+     "author": "John Gregorson Campbell"
+    },
+    {
      "id": 1279,
      "title": "Poems and Songs of Robert Burns",
      "author": "Robert Burns"
+    },
+    {
+     "id": 14461,
+     "title": "Letters on Demonology and Witchcraft",
+     "author": "Walter Scott"
+    },
+    {
+     "id": 7439,
+     "title": "English Fairy Tales",
+     "author": "Joseph Jacobs"
     }
    ],
-   "missing": [
-    "The Golden Bough",
-    "The Fairy-Faith in Celtic Countries",
-    "Fairy and Folk Tales of the Irish Peasantry",
-    "Witchcraft & Second Sight in the Highlands & Islands of Scotland",
-    "Letters on Demonology and Witchcraft",
-    "English Fairy Tales"
-   ]
+   "missing": []
   },
   "2026-10-23": {
    "books": [
@@ -830,17 +801,87 @@ window.ATHENAEUM_DAILY_RESOLVED={
      "author": "Niccolò Machiavelli"
     },
     {
+     "id": 32188,
+     "title": "Eikon Basilike",
+     "author": "Charles I"
+    },
+    {
      "id": 36462,
      "title": "King Arthur and the Knights of the Round Table",
      "author": "Sir Thomas Malory"
+    },
+    {
+     "id": 703,
+     "title": "Lucasta",
+     "author": "Richard Lovelace"
+    },
+    {
+     "id": 9785,
+     "title": "Woodstock",
+     "author": "Walter Scott"
+    },
+    {
+     "id": 21558,
+     "title": "The Children of the New Forest",
+     "author": "Frederick Marryat"
     }
    ],
-   "missing": [
-    "Eikon Basilike",
-    "Lucasta",
-    "Woodstock",
-    "The Children of the New Forest"
-   ]
+   "missing": []
+  },
+  "2026-10-24": {
+   "books": [
+    {
+     "id": 1026,
+     "title": "The Diary of a Nobody",
+     "author": "George Grossmith and Weedon Grossmith"
+    },
+    {
+     "id": 13650,
+     "title": "Nonsense Books",
+     "author": "Edward Lear"
+    },
+    {
+     "id": 6340,
+     "title": "Literary Lapses",
+     "author": "Stephen Leacock"
+    },
+    {
+     "id": 651,
+     "title": "Phantasmagoria and Other Poems",
+     "author": "Lewis Carroll"
+    },
+    {
+     "id": 4682,
+     "title": "Nonsense Novels",
+     "author": "Stephen Leacock"
+    },
+    {
+     "id": 22537,
+     "title": "Mr. Dooley in Peace and in War",
+     "author": "Finley Peter Dunne"
+    },
+    {
+     "id": 849,
+     "title": "The Idle Thoughts of an Idle Fellow",
+     "author": "Jerome K. Jerome"
+    },
+    {
+     "id": 972,
+     "title": "The Devil's Dictionary",
+     "author": "Ambrose Bierce"
+    },
+    {
+     "id": 3250,
+     "title": "How to Tell a Story and Other Essays",
+     "author": "Mark Twain"
+    },
+    {
+     "id": 13,
+     "title": "The Hunting of the Snark",
+     "author": "Lewis Carroll"
+    }
+   ],
+   "missing": []
   }
  }
 };
