@@ -1,118 +1,8 @@
 // Written by scripts/daily-room.mjs (the nightly "Room of the Day" workflow): the checked book lists for the
 // days around today, keyed by the schedule date in data/daily-rooms.js. Do not edit by hand.
 window.ATHENAEUM_DAILY_RESOLVED={
- "updated": "2026-12-01",
+ "updated": "2026-12-03",
  "days": {
-  "2026-10-09": {
-   "books": [
-    {
-     "id": 205,
-     "title": "Walden, and On The Duty Of Civil Disobedience",
-     "author": "Henry David Thoreau"
-    },
-    {
-     "id": 2944,
-     "title": "Essays — First Series",
-     "author": "Ralph Waldo Emerson"
-    },
-    {
-     "id": 29433,
-     "title": "Nature",
-     "author": "Ralph Waldo Emerson"
-    },
-    {
-     "id": 33,
-     "title": "The Scarlet Letter",
-     "author": "Nathaniel Hawthorne"
-    },
-    {
-     "id": 1322,
-     "title": "Leaves of Grass",
-     "author": "Walt Whitman"
-    },
-    {
-     "id": 2945,
-     "title": "Essays — Second Series",
-     "author": "Ralph Waldo Emerson"
-    },
-    {
-     "id": 514,
-     "title": "Little Women",
-     "author": "Louisa May Alcott"
-    },
-    {
-     "id": 46209,
-     "title": "Concord Days",
-     "author": "Amos Bronson Alcott"
-    },
-    {
-     "id": 42500,
-     "title": "The Maine Woods",
-     "author": "Henry David Thoreau"
-    },
-    {
-     "id": 6312,
-     "title": "Representative Men",
-     "author": "Ralph Waldo Emerson"
-    }
-   ],
-   "missing": []
-  },
-  "2026-10-10": {
-   "books": [
-    {
-     "id": 580,
-     "title": "The Pickwick Papers",
-     "author": "Charles Dickens"
-    },
-    {
-     "id": 720,
-     "title": "Almayer's Folly",
-     "author": "Joseph Conrad"
-    },
-    {
-     "id": 863,
-     "title": "The Mysterious Affair at Styles",
-     "author": "Agatha Christie"
-    },
-    {
-     "id": 805,
-     "title": "This Side of Paradise",
-     "author": "F. Scott Fitzgerald"
-    },
-    {
-     "id": 144,
-     "title": "The Voyage Out",
-     "author": "Virginia Woolf"
-    },
-    {
-     "id": 3044,
-     "title": "Desperate Remedies",
-     "author": "Thomas Hardy"
-    },
-    {
-     "id": 161,
-     "title": "Sense and Sensibility",
-     "author": "Jane Austen"
-    },
-    {
-     "id": 5998,
-     "title": "Waverley",
-     "author": "Walter Scott"
-    },
-    {
-     "id": 62,
-     "title": "A Princess of Mars",
-     "author": "Edgar Rice Burroughs"
-    },
-    {
-     "id": 1900,
-     "title": "Typee",
-     "author": "Herman Melville"
-    }
-   ],
-   "missing": []
-  },
   "2026-10-11": {
    "books": [
     {
@@ -879,6 +769,116 @@ window.ATHENAEUM_DAILY_RESOLVED={
      "id": 13,
      "title": "The Hunting of the Snark",
      "author": "Lewis Carroll"
+    }
+   ],
+   "missing": []
+  },
+  "2026-10-25": {
+   "books": [
+    {
+     "id": 107,
+     "title": "Far from the Madding Crowd",
+     "author": "Thomas Hardy"
+    },
+    {
+     "id": 143,
+     "title": "The Mayor of Casterbridge",
+     "author": "Thomas Hardy"
+    },
+    {
+     "id": 122,
+     "title": "The Return of the Native",
+     "author": "Thomas Hardy"
+    },
+    {
+     "id": 110,
+     "title": "Tess of the d'Urbervilles",
+     "author": "Thomas Hardy"
+    },
+    {
+     "id": 153,
+     "title": "Jude the Obscure",
+     "author": "Thomas Hardy"
+    },
+    {
+     "id": 482,
+     "title": "The Woodlanders",
+     "author": "Thomas Hardy"
+    },
+    {
+     "id": 2662,
+     "title": "Under the Greenwood Tree",
+     "author": "Thomas Hardy"
+    },
+    {
+     "id": 3056,
+     "title": "Wessex Tales",
+     "author": "Thomas Hardy"
+    },
+    {
+     "id": 224,
+     "title": "A Pair of Blue Eyes",
+     "author": "Thomas Hardy"
+    },
+    {
+     "id": 3044,
+     "title": "Desperate Remedies",
+     "author": "Thomas Hardy"
+    }
+   ],
+   "missing": []
+  },
+  "2026-10-26": {
+   "books": [
+    {
+     "id": 11,
+     "title": "Alice's Adventures in Wonderland",
+     "author": "Lewis Carroll"
+    },
+    {
+     "id": 14838,
+     "title": "The Tale of Peter Rabbit",
+     "author": "Beatrix Potter"
+    },
+    {
+     "id": 1154,
+     "title": "The Voyages of Doctor Dolittle",
+     "author": "Hugh Lofting"
+    },
+    {
+     "id": 28299,
+     "title": "Orbis Pictus",
+     "author": "John Amos Comenius"
+    },
+    {
+     "id": 1018,
+     "title": "The Water-Babies",
+     "author": "Charles Kingsley"
+    },
+    {
+     "id": 1480,
+     "title": "Tom Brown's School Days",
+     "author": "Thomas Hughes"
+    },
+    {
+     "id": 55,
+     "title": "The Wonderful Wizard of Oz",
+     "author": "L. Frank Baum"
+    },
+    {
+     "id": 12116,
+     "title": "Struwwelpeter",
+     "author": "Heinrich Hoffmann"
+    },
+    {
+     "id": 10607,
+     "title": "The Real Mother Goose",
+     "author": "Anonymous"
+    },
+    {
+     "id": 3836,
+     "title": "The Swiss Family Robinson",
+     "author": "Johann David Wyss"
     }
    ],
    "missing": []
