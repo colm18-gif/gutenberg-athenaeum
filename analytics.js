@@ -38,7 +38,7 @@ const CLOUDFLARE_BEACON_TOKEN = '10c90b1abbfe4fe9a38a09f48adbfc7b';
     'Journey Taken', 'Stair Slide', 'Librarian Talked To', 'Cat Petted', 'Cat Treat', 'Clio Chases Rabbit', 'Rabbit Door Entered',
     'Quote Opened', 'Quote Shared', 'Audiobook Played', 'Audiobook Link Opened',
     'Engaged 5 Minutes', 'Engaged 10 Minutes', 'Support Box Opened', 'Stripe Support Opened',
-    'Visitors Book Signed', 'Librarian Written To', 'Map Viewed', 'Whole Book Opened', 'Advent Door Opened'];
+    'Visitors Book Signed', 'Librarian Written To', 'Map Viewed', 'Whole Book Opened', 'Advent Door Opened', 'First Book Opened'];
   const rooms = new Set(['main-library', 'upper-floor', 'roof-garden', 'west-wing', 'east-wing',
     'restricted-stacks', 'below-catalogue', 'portrait-room', 'tunnel', 'archive',
     'rabbit-room', 'returning', 'quiet', 'unread', 'repository', 'gothic', 'inquiry',
@@ -48,7 +48,8 @@ const CLOUDFLARE_BEACON_TOKEN = '10c90b1abbfe4fe9a38a09f48adbfc7b';
     room: value => label(value) && rooms.has(value),
     journey: label,
     secret: label,
-    how: value => ['copy', 'download', 'share'].includes(value),
+    how: value => ['copy', 'download', 'share', 'fallen', 'found'].includes(value),
+    when: value => ['under-30s', 'under-1m', 'under-2m', 'under-5m', 'later'].includes(value),
     map: label,
     whole: label,
     book: value => Number.isInteger(value) && value > 0 && value < 1e6

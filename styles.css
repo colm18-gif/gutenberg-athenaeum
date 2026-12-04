@@ -193,6 +193,7 @@ body.in-flight #exploreNudge,body.in-flight #hint{opacity:0!important}
 .tour.hidden{display:none}
 .tour-step{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#c49a5a;margin-bottom:4px}
 .tour p{margin:0 0 6px}
+.tour .tour-aside{display:inline-block;margin-bottom:6px;color:#e6cf9f;font-style:italic}
 .tour-skip{border:0;background:transparent;color:#a8987a;font:12px Georgia,serif;text-decoration:underline;cursor:pointer;padding:4px 8px}
 @media (hover:none) and (pointer:coarse){.tour{bottom:calc(150px + env(safe-area-inset-bottom,0px));width:min(460px,70vw)}}
 
