@@ -689,7 +689,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   that spot on 20 November 2026; the owner wanted it kept, so on 21 November it went into the cuttings); five cuttings in one frame on the
   east wall south of Raim, between the Prosvita sheet and the Vernadsky postcard (moved from beside the west window on 22 November 2026), three over two (`RETOLD`: Ukrinform, TyKyiv, Shotam, Inkorr in English, Foro3D in Spanish; November 2026, mostly retelling Chytomo,
   added at the owner's wish; Foro3D's headline is shown without the owner's name); and NATE's blog piece,
-  A library made for exploration (29 October 2026; `NATE` in `set-texts-room.js`), on the Set Texts Room's east wall north
+  A library made for exploration (29 October 2026; `NATE` in `set-texts-room.js`); and The Experiment's interview, An Irish librarian opens a digital door to Ukrainian literature (4 December 2026; `EXPERIMENT`), framed at the south end of the Ukrainian Reading Room's east wall past the postcard, on the Set Texts Room's east wall north
   of the board for teachers. Each card opens its article in game.js's `openLinkCard` (`intl-link`, `settexts-nate`). Cards
   name the publication, never the journalist (a correspondent). PROSVITA DIGITAL (`PROSVITA`, prosvita.digital, which
   carries on the Prosvita society's work and keeps the Slovo Prosvity archive) links to the room, and the room links back
