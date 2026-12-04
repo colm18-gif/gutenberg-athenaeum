@@ -1,7 +1,7 @@
 // Written by scripts/new-books.mjs (the "New books" workflow): the checked Gutenberg number and word count of
 // each book in data/new-books.js, keyed by title. Books listed as missing could not be found. Do not edit by hand.
 window.ATHENAEUM_NEW_BOOKS_RESOLVED={
- "updated": "2026-11-29",
+ "updated": "2026-12-04",
  "books": {
   "The Moonstone": {
    "id": 155,
@@ -3498,6 +3498,86 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "The Piazza Tales": {
    "id": 15859,
    "words": 80576
+  },
+  "Old Christmas": {
+   "id": 1850,
+   "words": 18658
+  },
+  "Twas the Night before Christmas": {
+   "id": 17135,
+   "words": 1118
+  },
+  "The Life and Adventures of Santa Claus": {
+   "id": 520,
+   "words": 30154
+  },
+  "Some Christmas Stories": {
+   "id": 1467,
+   "words": 21190
+  },
+  "The Holly-Tree": {
+   "id": 1394,
+   "words": 13911
+  },
+  "Under the Greenwood Tree": {
+   "id": 2662,
+   "words": 59006
+  },
+  "Christmas at Thompson Hall": {
+   "id": 58558,
+   "words": 16485
+  },
+  "The Birds’ Christmas Carol": {
+   "id": 721,
+   "words": 12155
+  },
+  "The Story of the Other Wise Man": {
+   "id": 10679,
+   "words": 9016
+  },
+  "The First Christmas Tree": {
+   "id": 16134,
+   "words": 7598
+  },
+  "Christmas Every Day and Other Stories": {
+   "id": 22519,
+   "words": 18716
+  },
+  "Christmas Eve": {
+   "id": 6670,
+   "words": 9539
+  },
+  "Round the Yule-Log": {
+   "id": 31993,
+   "words": 5459
+  },
+  "Yule-Tide in Many Lands": {
+   "id": 18570,
+   "words": 25551
+  },
+  "More Ghost Stories": {
+   "id": 9629,
+   "words": 48419
+  },
+  "The Turn of the Screw": {
+   "id": 209,
+   "words": 42866
+  },
+  "Told After Supper": {
+   "id": 1993,
+   "words": 10913
+  },
+  "The Abbot’s Ghost": {
+   "id": 8694,
+   "words": 26071
+  },
+  "The Christmas Banquet": {
+   "id": 9228,
+   "words": 7126
+  },
+  "The Serapion Brethren": {
+   "id": 31820,
+   "words": 211682
   },
   "Don Quijote [es]": {
    "id": 2000,
