@@ -1065,6 +1065,13 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   corner is the cupboard under the stairs (`stairCupboard` in game.js): a walnut door that opens on brooms, a candle stub and
   The Circular Staircase. A door at ground level needs open hall floor in front of it (the Austen Room's test checks its own
   approach against `floorHeight`).
+- The fallen book (`fallenBook` in game.js, 4 December 2026): a new reader's first seconds begin with something
+  happening, not instructions. As the first-visit tour starts, a book (one of `LURES`: Alice, Pride and Prejudice, The
+  Celtic Twilight, an Arabian Nights) falls through the lamplight onto the entrance rug ahead (`AT`, clear of the tour
+  box and of Clio's path), with a thump, a breath of dust and a soft pool of light (no light of its own); Clio goes and
+  sits beyond it, and the tour's first step is "Something fell. Go and see". Its cover holds a pencilled line to a room
+  off this hall, shown in the tour's own box (`tour.aside`), so the first book hands the reader a first door. The
+  marginalia leave it alone (`pencilled`). Plausible counts `First Book Opened` once a reader (`when`, `how`).
 - The way up to the roof garden is signed (29 November 2026, the owner's wish: readers arrive facing north and never
   saw the stairs, off to their right under the gallery). The stairs stay where they are (`roofWay` in game.js): a board
   THE ROOF GARDEN hung under the gallery's edge facing the rug, a sign on a post at the gallery stair's foot, lanterns on

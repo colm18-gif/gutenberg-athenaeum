@@ -250,7 +250,7 @@
 
     // ---------- 7. Marginalia ----------
     const noted=new Set();let lastNote=-1e9;
-    function onSelect(bm){const d=bm?.userData,book=d?.book;if(!book)return;
+    function onSelect(bm){const d=bm?.userData,book=d?.book;if(!book||d.pencilled)return;/* the fallen book carries its own note */
       const now=performance.now()/1000;if(now-lastNote<120||Math.random()>.45)return;const who=`${book.title} ${book.author}`,rule=MARGINS.find(([re,place])=>re.test(who)&&!placeKnown(place)&&!noted.has(place)&&currentPlace()!==place)
         ||Object.keys(TREASURES).filter(k=>TREASURES[k].margin[0].test(who)&&unseen(k)&&currentPlace()!==TREASURES[k].room&&!noted.has('treasure:'+k)).map(k=>[,'treasure:'+k,TREASURES[k].margin[1]])[0];if(!rule)return;
       noted.add(rule[1]);lastNote=now;setTimeout(()=>showNotice(`Pencilled on the flyleaf: “${rule[2]}”`,8),1200)}
