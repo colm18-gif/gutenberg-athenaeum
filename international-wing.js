@@ -91,6 +91,11 @@
   const ZAMOK={title:'«Ірландець за тисячі кілометрів від України відчинив двері в Українську читальню»',date:'18.11.2026',
     card:'Львівська газета «Високий Замок» написала про цю читальню 18 листопада 2026 року. (Vysokyi Zamok, the Lviv newspaper, wrote about this room on 18 November 2026: “An Irishman thousands of kilometres from Ukraine has opened the door to a Ukrainian Reading Room”.)',
     url:'https://wz.lviv.ua/statti/562164-irlandets-za-tysiachi-kilometriv-vid-ukrainy-vidchynyv-dveri-v-ukrainsku-chytalniu'};
+  // The Experiment (md-eksperiment.org) published an interview with the room's maker on 4 December 2026, its own piece:
+  // framed on the east wall at the south end, past the Antarctic postcard. The headline is the article's English one.
+  const EXPERIMENT={title:'An Irish librarian opens a digital door to Ukrainian literature',date:'04.12.2026',
+    card:'Видання The Experiment опублікувало 4 грудня 2026 року розмову з бібліотекарем, який створив цю читальню: як він відкрив для себе українську літературу і куди читальня піде далі. (The Experiment published an interview with the librarian who made this room on 4 December 2026: how he came to Ukrainian literature, and where the room goes next. “An Irish librarian opens a digital door to Ukrainian literature”.)',
+    url:'https://md-eksperiment.org/en/post/20261204-an-irish-librarian-opens-a-digital-door-to-ukrainian-literature'};
   // Five more told the story in November 2026, mostly retelling Chytomo's: smaller cuttings framed on the west wall,
   // north of the window, as PROSVITA's sheet is south of it. Ukrinform's framed on its own across the arch until 20
   // November 2026; the owner wanted it kept, so it heads the cuttings (21 November). Their exact dates could not be read
@@ -1156,6 +1161,8 @@
         framed(clipping('Читомо','ЕКСКЛЮЗИВ · '+CHYTOMO.date,CHYTOMO.title),AZ-3.25,link)}
       {const link={type:'intl-link',title:ZAMOK.title,author:ZAMOK.card,url:ZAMOK.url,kicker:'УКРАЇНСЬКА ЧИТАЛЬНЯ · THE UKRAINIAN READING ROOM',label:'Читати у «Високому Замку» · Read it in Vysokyi Zamok',action:'READ'};
         framed(clipping('Високий Замок','ЛЬВІВ · '+ZAMOK.date,ZAMOK.title),AZ+3.25,link)}
+      {const link={type:'intl-link',title:EXPERIMENT.title,author:EXPERIMENT.card,url:EXPERIMENT.url,kicker:'УКРАЇНСЬКА ЧИТАЛЬНЯ · THE UKRAINIAN READING ROOM',label:'Read it in The Experiment · Читати в The Experiment',action:'READ'};
+        framed(clipping('The Experiment','ІНТЕРВ’Ю · INTERVIEW · '+EXPERIMENT.date,EXPERIMENT.title),AZ+11.3,link)}
       // The press, the Prosvita sheet and the postcard hang on the east wall south of the drawing of Raim (until 22 November
       // 2026 they were either side of the window, where the Wikisource cases now stand): PROSVITA DIGITAL's sheet first.
       {const WW=EX,py=2.35,pz=AZ+7,link={type:'intl-link',title:PROSVITA.title,author:PROSVITA.card,url:PROSVITA.url,also:PROSVITA.en,kicker:'УКРАЇНСЬКА ЧИТАЛЬНЯ · THE UKRAINIAN READING ROOM',label:'Відвідати · Visit prosvita.digital',action:'VISIT'};
