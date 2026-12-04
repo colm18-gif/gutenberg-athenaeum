@@ -1,2 +1,31 @@
-# The Waterford room: a blaa on the table (29 November 2026). What is attested?
-wp Blaa
+# The Christmas parlour (4 December 2026): the Nutcracker, and Christmas books for its shelves.
+Nut.?cracker ; ;
+; Hoffmann, E. T. A. ;
+Old Christmas ; Irving ;
+Christmas ; Irving, Washington ;
+Visit from St.? Nicholas ; ;
+Night Before Christmas ; ;
+; Moore, Clement ;
+Santa Claus ; Baum ;
+Christmas ; Alcott ;
+Christmas ; Trollope ;
+Christmas ; Wiggin ;
+Christmas Stories ; Dickens ;
+Christmas ; Gaskell ;
+Old Nurse ; Gaskell ;
+Christmas Tree ; ;
+Christmas ; Andersen ;
+Fairy Tales ; Andersen ;
+Christmas Books ; ;
+Christmas ; Hawthorne ;
+Christmas ; Rossetti ;
+Christmas ; Stowe ;
+Christmas ; Dyke ;
+Other Wise Man ; ;
+Christmas Every Day ; Howells ;
+Yule ; ;
+Christmas ; Hale ;
+Christmas Carols ; ;
+Kinder-M[aä]rchen ; ;
+subject? Christmas
+wp The Nutcracker and the Mouse King
