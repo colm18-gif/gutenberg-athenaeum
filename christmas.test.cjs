@@ -49,3 +49,11 @@ test('the tree and calendar are wired into the hall, Clio climbs the tree, and ?
   for(const [x,z] of [tree,cal]){assert.ok(Math.abs(x)<17&&Math.abs(z)<29);assert.ok(Math.hypot(x+7,z-22)>2.5,'clear of the support box');assert.ok(z>8.5,'south of the return tables')}
   assert.ok(Math.hypot(tree[0]-cal[0],tree[1]-cal[1])>2.6,'the tree and the calendar do not touch');
 });
+
+test('a door’s passage is read whole in a card, and the gold plate stands clear of its brass mount',()=>{
+  const src=fs.readFileSync('christmas.js','utf8'),game=fs.readFileSync('game.js','utf8');
+  assert.match(game,/showCard:openLinkCard/);assert.match(game,/function openLinkCard\(\{[^}]*go=null/);
+  assert.match(src,/function showPassage\(a\)\{[\s\S]*?showCard\(\{[\s\S]*?text:a\.passage/,'the passage goes in the card');
+  const plate=src.match(/PlaneGeometry\(\.92,\.215\)[^;]*?h-\.12,front\+([\d.]+)/),mount=src.match(/BoxGeometry\(\.98,\.26,(\.\d+)\),brass,0,h-\.12,front\+([\d.]+)/);
+  assert.ok(Number(plate[1])>Number(mount[2])+Number(mount[1])/2+.005,'the plate is in front of the mount’s face, not on it');
+});
