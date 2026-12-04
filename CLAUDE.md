@@ -1099,7 +1099,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
 - A book may stand on several shelves: every room shows its own copy (the single-copy register that hid all but one
   copy of a title was removed on 27 October 2026, at the owner's wish).
 - The catalogue: the core list in `game.js`, plus `data/*` catalogues and the new arrivals. `scripts/book-pages.mjs`
-  rebuilds the same list (1,288 books on 18 October 2026, the International Wing's included).
+  rebuilds the same list (1,775 books on 4 December 2026, the International Wing's included).
+  That is the library's public figure: the catalogue page derives it, so quote 1,775, not the journal's
+  running total, which counts only the books loaded so far (the wing's are fetched near its door).
 - **New books**: add `[id or null, title, author, category, room, note]` to `data/new-books.js` (rooms are listed at
   the top of that file and in `ROOMS` in `scripts/new-books.mjs`); the International Wing's rooms go in
   `data/new-books-wing.js`, which the library fetches only within 9 m of the wing door, at one of its doors, or at
