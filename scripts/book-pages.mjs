@@ -176,6 +176,7 @@ function layout({title,description:desc,canonical,body,head='',type='website',wo
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
 <title>${escape(title)}</title>
 <meta name="description" content="${escape(desc)}">
 <link rel="canonical" href="${canonical}">
