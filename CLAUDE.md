@@ -929,6 +929,20 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   passage against the bundled text. Doors opened are kept for the season (`athenaeum-advent-<year>`, December's year);
   all twenty-four light the cabinet's star (`athenaeum-advent-complete`). A door's passage, and the tree's note, show in game.js's link card (`showCard`, `openLinkCard` with `go`: its button opens the book at the page), not a notice, which cut long passages off. Clio's errands then include `tree` (up on a low
   branch, batting the gilt walnut on its thread) and `skirt` (asleep on the tree skirt, her throne).
+- The Christmas parlour (`christmas-parlour.js`, x 3600, z 0; `?room=christmas-parlour`, `nutcracker`, `stahlbaum`,
+  `mouse-king`, `christmas-room`; 4 December 2026, the owner's wish): the Stahlbaums' parlour on Christmas Eve in
+  Hoffmann's Nutcracker and the King of Mice. In season (as `christmas.js`, or `?christmas`) a glass-fronted toy cupboard
+  stands beside the hall's tree (`HALL`, x −11.6, z 23.4, out from the wall so the Horologist's round door shows): the
+  nutcracker on its shelf bows, the doors open and the reader steps through; in the room, Marie's cupboard on the south
+  wall (THE GRAND HALL) leads back. Inside: striped paper, a tall tree hung with gold and silver apples, sugared almonds
+  and tapers (instanced; the story's tree stood on a table, and the card says so), a fire (flickering) and a candle
+  chandelier (the two lights), the wall clock with the gilt owl, a window on a snowy street, the table of presents (the
+  castle, the hussars, the doll, the nutcracker in his violet jacket, who cracks a nut), an armchair by the fire and
+  Marie's little chair (seats). Shelves `christmas-books` (north wall) and `christmas-fireside` (west, ghost stories) in
+  `data/new-books.js`. The secret: something scratches behind the skirting by the window; looking at the mouse-hole there
+  shows the Mouse King's seven crowns and leaves Ewing's Serapion Brethren (`christmas-crowns`, 31820, which holds the
+  tale; Gutenberg has no English Nutcracker on its own) on the hearth, found for good (`athenaeum-christmas-mouse-crowns`;
+  `?crowns`); its card's button opens the book at the tale. Every quotation (`QUOTES`) is checked against pg31820 by a test.
 - Now and then (every five to ten minutes, with the reader in the hall and within 16 m of her) the White Rabbit runs
   close by Clio and she chases it (`CHASE` in Clio's errands, kind `rabbit`), the rabbit through the west wing door to
   its little door, Clio only as far as the threshold (`CHASE_STOP`), where she sits with her tail lashing. She never
@@ -1172,7 +1186,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   is often slow; Project Gutenberg's `cache/epub/feeds/pg_catalog.csv` (fetched in a workflow) is the reliable way
   to find a book's number in a given language.
 - `/?book=ID` opens a book in the reader; `/?room=mars` (international-wing or es, portuguese-room or pt, chinese-room or zh, french-room or fr, latin-room or la, italian-room or it, ukrainian-room or uk, evening-room, periodicals-room, learners-room, subway, boathouse,
-  daily-room, long-corridor, bindery, camera-obscura, arctic, ships-in-bottles, montserrat, pitcairn, tristan, st-helena, norfolk, faroe, galapagos, boullee, dickinson, scrooge, poe, irish, maps, medicine, naturalist, walden, mountain, austen, burns, canada, nemo, forest, carpathians, within, set-texts, voynich, chance, uncatalogued, antipodes, australia, nz, africa, moon, rocket-hall, consulting-room, time-laboratory, lost-kingdoms, verne-rooms, kipling, forest-song, attic, waterford, christmas) goes to a room.
+  daily-room, long-corridor, bindery, camera-obscura, arctic, ships-in-bottles, montserrat, pitcairn, tristan, st-helena, norfolk, faroe, galapagos, boullee, dickinson, scrooge, poe, irish, maps, medicine, naturalist, walden, mountain, austen, burns, canada, nemo, forest, carpathians, within, set-texts, voynich, chance, uncatalogued, antipodes, australia, nz, africa, moon, rocket-hall, consulting-room, time-laboratory, lost-kingdoms, verne-rooms, kipling, forest-song, attic, waterford, christmas, christmas-parlour) goes to a room.
 - `scripts/repair-texts.mjs` (weekly Repair texts workflow) replaces any damaged bundled text, then bundles any catalogue
   book from Gutenberg that has no text of its own (`--missing` lists them). A book without one is fetched live from
   gutenberg.org in the reader's browser, and when that fails the reader gets an "offline shelf copy": keep them bundled.
