@@ -1059,7 +1059,10 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
 - The two return-and-discovery tables either side of the rug are 4.6 m long, centred at z 5.4 (`RETURN_TABLE` in game.js:
   shortened from 7 m on 29 November 2026, and the private study carrel east of the rug taken out, at the owner's wish, so
   the gallery stair shows from the entrance; moved 3 m north that day, they blocked the way to the wing doors, so they
-  went back south). Also taken out that day: the book trolley, the wandering Wendigo, and the gallery's book outside the
+  went back south). Their model table is stretched to the full 3.2 m depth everything on them was placed for (it had
+  shown 1.9 m, so the return slips hung off the west edge), and the two armchairs are drawn up to the tables' outer sides
+  (`RETURN_CHAIR_X`), clear of the gallery sign's post (4 December 2026: the east chair stood a metre off its table, the post
+  through its back). Also taken out that day: the book trolley, the wandering Wendigo, and the gallery's book outside the
   portrait door (the mystery `book-balcony`, so the hall has ten). What stands on and beside them (the lamp, stamp and
   slips, the reading stand, the collection display, the invented return histories and the two chairs) is placed from it.
 - The Grand Hall has no columns (all sixteen were taken out on 14 November 2026, at the owner's wish: they cluttered the
