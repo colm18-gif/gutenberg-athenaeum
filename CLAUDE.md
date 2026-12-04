@@ -1233,6 +1233,11 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
 
 ## Open to-dos
 
+- The Irish texts survey workflow (`scripts/ia-irish-survey.mjs`, 4 December 2026, after Foras na Gaeilge pointed to the
+  Internet Archive's books in Irish) ranks the Archive's texts in Irish from 1929 or earlier by how much of each scan's
+  text is Irish and how cleanly it was read, to choose books for the shelf in Irish (`irish-gaeilge`); its report is the
+  run's artifact. It settles no copyright: check each author's death date. Foras na Gaeilge also pointed to a
+  standardised Foras Feasa ar Éirinn on cadhan.com, asked about (not yet answered).
 - Gutenberg has no Hindi, Urdu or Bengali texts (Wikisource would be the source, now that `scripts/wikisource.mjs` exists; Urdu needs right-to-left reading)
   and only a handful in Irish (four are on the Irish Room's shelf); CELT (celt.ucc.ie) needs permission to republish.
 - The Spanish room's *María* (Jorge Isaacs) and Silva's *Poesías* are not on Gutenberg: es.wikisource would need
