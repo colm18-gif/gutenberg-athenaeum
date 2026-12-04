@@ -918,6 +918,17 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   trots over and curls up against her (`meet` on Marmalade and on `internationalWing.kitten`) and Clio washes its ears.
   Her lines show outside the hall only while she is asleep in the reader's room (`clioCorner.away`; otherwise
   `showNotice` keeps her news to the hall).
+- Christmas (`christmas.js`, 4 December 2026, the owner's wish): from 1 December to Twelfth Night (6 January), or any
+  day with `?christmas` (`?room=christmas`, `advent`, `christmas-tree`, `advent-calendar`), in the open floor of the Grand
+  Hall's south-west quarter, left of a reader coming in. A tree dressed as in the 1840s after the Illustrated London
+  News's Windsor engraving of December 1848 (drawn candles whose flames flicker, gilt walnuts, apples, paper cornucopias,
+  little books, all InstancedMeshes; a star; parcels; a red baize skirt; no light); a second look offers Andersen's The
+  Fir Tree. Beside it the Advent calendar: twenty-four doors (`ADVENT`), each opening from its own day (`?advent=N` acts as
+  N December) on a picture drawn by the library and a Christmas passage from a book always on the shelves; again, and
+  game.js's `openBookAt` (shared with the Room of Books Within Books) opens the book at the page. A test checks every
+  passage against the bundled text. Doors opened are kept for the season (`athenaeum-advent-<year>`, December's year);
+  all twenty-four light the cabinet's star (`athenaeum-advent-complete`). Clio's errands then include `tree` (up on a low
+  branch, batting the gilt walnut on its thread) and `skirt` (asleep on the tree skirt, her throne).
 - Now and then (every five to ten minutes, with the reader in the hall and within 16 m of her) the White Rabbit runs
   close by Clio and she chases it (`CHASE` in Clio's errands, kind `rabbit`), the rabbit through the west wing door to
   its little door, Clio only as far as the threshold (`CHASE_STOP`), where she sits with her tail lashing. She never
@@ -1158,7 +1169,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   is often slow; Project Gutenberg's `cache/epub/feeds/pg_catalog.csv` (fetched in a workflow) is the reliable way
   to find a book's number in a given language.
 - `/?book=ID` opens a book in the reader; `/?room=mars` (international-wing or es, portuguese-room or pt, chinese-room or zh, french-room or fr, latin-room or la, italian-room or it, ukrainian-room or uk, evening-room, periodicals-room, learners-room, subway, boathouse,
-  daily-room, long-corridor, bindery, camera-obscura, arctic, ships-in-bottles, montserrat, pitcairn, tristan, st-helena, norfolk, faroe, galapagos, boullee, dickinson, scrooge, poe, irish, maps, medicine, naturalist, walden, mountain, austen, burns, canada, nemo, forest, carpathians, within, set-texts, voynich, chance, uncatalogued, antipodes, australia, nz, africa, moon, rocket-hall, consulting-room, time-laboratory, lost-kingdoms, verne-rooms, kipling, forest-song, attic, waterford) goes to a room.
+  daily-room, long-corridor, bindery, camera-obscura, arctic, ships-in-bottles, montserrat, pitcairn, tristan, st-helena, norfolk, faroe, galapagos, boullee, dickinson, scrooge, poe, irish, maps, medicine, naturalist, walden, mountain, austen, burns, canada, nemo, forest, carpathians, within, set-texts, voynich, chance, uncatalogued, antipodes, australia, nz, africa, moon, rocket-hall, consulting-room, time-laboratory, lost-kingdoms, verne-rooms, kipling, forest-song, attic, waterford, christmas) goes to a room.
 - `scripts/repair-texts.mjs` (weekly Repair texts workflow) replaces any damaged bundled text, then bundles any catalogue
   book from Gutenberg that has no text of its own (`--missing` lists them). A book without one is fetched live from
   gutenberg.org in the reader's browser, and when that fails the reader gets an "offline shelf copy": keep them bundled.
