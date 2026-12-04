@@ -84,7 +84,7 @@
   window.christmasSeason={inSeason,seasonYear,doorsDue};
 
   window.createChristmas=function(options){
-    const {THREE,scene,MAT,interactables,canvasTexture,showNotice,collider,player,openBook=null,tone=null,playSample=null,analytics=null,
+    const {THREE,scene,MAT,interactables,canvasTexture,showNotice,showCard=null,collider,player,openBook=null,tone=null,playSample=null,analytics=null,
       storage=window.localStorage,search=location.search,now=()=>new Date(),catState=()=>null}=options;
     const query=new URLSearchParams(search),date=now(),forced=query.has('christmas')||query.has('advent')||['christmas','advent','christmas-tree','advent-calendar'].includes((query.get('room')||'').toLowerCase());
     if(!forced&&!inSeason(date))return null;
@@ -189,7 +189,8 @@
       add(new THREE.ExtrudeGeometry(ped,{depth:.08,bevelEnabled:false}),wood,0,h+.07,-.02,cal);
       const plate=own(canvasTexture((c,W,H)=>{c.fillStyle='#c79d4e';c.fillRect(0,0,W,H);c.strokeStyle='#5d4318';c.lineWidth=6;c.strokeRect(7,7,W-14,H-14);c.fillStyle='#2b1d0e';c.textAlign='center';
         c.font='bold 46px Georgia';c.fillText('ADVENT',W/2,62);c.font='italic 22px Georgia';c.fillText('a door a day until Christmas Eve',W/2,98)},512,120));
-      mark(add(new THREE.PlaneGeometry(.92,.215),std({map:plate,roughness:.45,metalness:.35}),0,h-.12,front+.012,cal),CARD);
+      // The plate stands clear of its brass mount: laid on the mount's own face, the two flickered.
+      mark(add(new THREE.PlaneGeometry(.92,.215),std({map:plate,roughness:.45,metalness:.35}),0,h-.12,front+.03,cal),CARD);
       add(new THREE.BoxGeometry(.98,.26,.02),brass,0,h-.12,front+.002,cal);
       const leaf=std({color:0x1d4a24,roughness:.5,side:THREE.DoubleSide}),berry=std({color:0xb01818,roughness:.35});
       for(const [x,rz] of [[-.11,.5],[.11,-.5],[0,0]]){const l=add(new THREE.CircleGeometry(.07,5),leaf,x,h+.2,.07,cal);l.scale.set(1.6,.7,1);l.rotation.z=rz}
@@ -242,10 +243,15 @@
 
     function chime(){if(!tone)return;[[1047,0],[1319,.14],[1568,.28],[2093,.46]].forEach(([f,at])=>tone(f,at,.9,.035,'piano'))}
     function passageNotice(a){return `${a.day} December. ${a.title}, ${a.author}: ${a.passage}${openBook?' (Again, to open the book at the page.)':''}`}
+    // A door's passage is read in a card, whole, with a button to the page: too long for a notice, which cut it off.
+    function showPassage(a){
+      if(!showCard||!openBook){showNotice(passageNotice(a),16);return}
+      showCard({kicker:`THE ADVENT CALENDAR · ${a.day} DECEMBER`,title:a.title,text:a.passage,note:`${a.author}.`,
+        label:'Open the book at the page',go:()=>{armed=null;relabel();if(!openBook(a.id,a.passage))showNotice(`The library cannot find ${a.title} on its shelves just now.`,5)}})}
     function openDoor(a){
       opened.add(a.day);save();const e=doors.get(a.day);e.target=-1.85;armed=a.day;relabel();chime();playSample?.('pageTurn',.25,1.5);
       analytics?.track?.('Advent Door Opened',{day:a.day});
-      showNotice(passageNotice(a),16);
+      showPassage(a);
       if(complete()){shine();let years=read(DONE,[]);if(!Array.isArray(years))years=[];if(!years.includes(year)){years.push(year);try{storage?.setItem(DONE,JSON.stringify(years))}catch(e){}}
         setTimeout(()=>showNotice('All twenty-four doors stand open, and the little star on top of the calendar has lit. A happy Christmas from the library.',9),16500)}}
 
@@ -256,6 +262,7 @@
         if(clio==='tree')showNotice('Clio is in the tree, among the gilt walnuts, looking out as though it had been put up for her. Which, she would say, it was.',7);
         else if(clio==='skirt')showNotice('Clio is asleep on the tree skirt, on the red baize, with a parcel for a pillow. Every princess needs a throne.',7);
         else if(data.armed&&openBook){data.armed=false;data.action='LOOK';if(openBook(1597,FIR_TREE))return true}
+        else if(showCard&&openBook)showCard({kicker:'THE CHRISTMAS TREE',title:data.title,text:`${data.author} ${TREE_TEXT}`,note:'Andersen’s The Fir Tree, 1844, is on the shelves.',label:'Read The Fir Tree',go:()=>openBook(1597,FIR_TREE)});
         else{showNotice(`${data.title}. ${data.author} ${TREE_TEXT}${openBook?' (Again, for Andersen’s The Fir Tree, 1844.)':''}`,18);if(openBook){data.armed=true;data.action='READ THE FIR TREE'}}
         return true}
       if(data.type==='christmas-parcels'){showNotice(`${data.title}. ${data.author}`,5);return true}
@@ -267,7 +274,7 @@
         if(a.day>due){showNotice(`Door ${a.day} is shut fast. Not until the ${ordinal(a.day)} of December${due?`: today’s is ${due}`:''}.`,5);return true}
         openDoor(a);return true}
       if(armed===a.day&&openBook){armed=null;relabel();if(openBook(a.id,a.passage))return true;showNotice(`The library cannot find ${a.title} on its shelves just now.`,5);return true}
-      armed=a.day;relabel();showNotice(passageNotice(a),16);return true}
+      armed=a.day;relabel();showPassage(a);return true}
 
     // ---------- every frame, near the hall's south-west quarter ----------
     const near=()=>Math.abs(player.pos.x-TREE.x)<22&&Math.abs(player.pos.z-TREE.z)<26&&player.pos.y>-.5&&player.pos.y<4;

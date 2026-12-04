@@ -927,7 +927,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   N December) on a picture drawn by the library and a Christmas passage from a book always on the shelves; again, and
   game.js's `openBookAt` (shared with the Room of Books Within Books) opens the book at the page. A test checks every
   passage against the bundled text. Doors opened are kept for the season (`athenaeum-advent-<year>`, December's year);
-  all twenty-four light the cabinet's star (`athenaeum-advent-complete`). Clio's errands then include `tree` (up on a low
+  all twenty-four light the cabinet's star (`athenaeum-advent-complete`). A door's passage, and the tree's note, show in game.js's link card (`showCard`, `openLinkCard` with `go`: its button opens the book at the page), not a notice, which cut long passages off. Clio's errands then include `tree` (up on a low
   branch, batting the gilt walnut on its thread) and `skirt` (asleep on the tree skirt, her throne).
 - Now and then (every five to ten minutes, with the reader in the hall and within 16 m of her) the White Rabbit runs
   close by Clio and she chases it (`CHASE` in Clio's errands, kind `rabbit`), the rabbit through the west wing door to

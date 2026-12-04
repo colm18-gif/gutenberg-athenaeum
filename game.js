@@ -1409,15 +1409,18 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
     function closeJourneyPicker(){chatOpen=false;$('#journeyPicker').classList.add('hidden');ui.pause.classList.add('hidden');requestLookLock()}
     function closeChat(){chatOpen=false;$('#conversation').classList.add('hidden');ui.pause.classList.add('hidden');requestLookLock()}
     function openSupport(){supportOpen=true;dragging=false;for(const k in keys)keys[k]=false;player.vel.set(0,0,0);$('#support').classList.remove('hidden');document.exitPointerLock?.();window.libraryAnalytics?.track('Support Box Opened');$('#supportStripe').focus()}
-    function closeSupport(){supportOpen=false;supportDialog='#support';$('#support').classList.add('hidden');$('#linkCard').classList.add('hidden');ui.pause.classList.add('hidden');requestLookLock()}
+    function closeSupport(){supportOpen=false;linkCardAction=null;supportDialog='#support';$('#support').classList.add('hidden');$('#linkCard').classList.add('hidden');ui.pause.classList.add('hidden');requestLookLock()}
     // A card that leads to a page elsewhere: its words and a real link, so the browser opens the new tab from the reader's
     // own click on it (a tab opened from the game loop, after the walk up to the card, is often blocked). Shares the
     // support dialog's look and its open, Escape and Tab handling.
     let supportDialog='#support';
-    function openLinkCard({kicker='',title='',text='',url,label='Read more',note='Opens in a new tab.',also=null}){if(!url)return;supportOpen=true;supportDialog='#linkCard';dragging=false;for(const k in keys)keys[k]=false;player.vel.set(0,0,0);
-      $('#linkCardKicker').textContent=kicker;$('#linkCardTitle').textContent=title;$('#linkCardText').textContent=text;$('#linkCardGo').href=url;$('#linkCardGo').textContent=label;const also$=$('#linkCardAlso');also$.classList.toggle('hidden',!also?.url);if(also?.url){also$.href=also.url;also$.textContent=also.label||'Read more'}$('#linkCardNote').textContent=note;
+    let linkCardAction=null;
+    // With go instead of url, the card's button does something in the library (the Advent calendar opens a book at the page).
+    function openLinkCard({kicker='',title='',text='',url,go=null,label='Read more',note='Opens in a new tab.',also=null}){if(!url&&!go)return;linkCardAction=go;supportOpen=true;supportDialog='#linkCard';dragging=false;for(const k in keys)keys[k]=false;player.vel.set(0,0,0);
+      $('#linkCardKicker').textContent=kicker;$('#linkCardTitle').textContent=title;$('#linkCardText').textContent=text;const go$=$('#linkCardGo');if(go){go$.href='#';go$.removeAttribute('target')}else{go$.href=url;go$.target='_blank'}$('#linkCardGo').textContent=label;const also$=$('#linkCardAlso');also$.classList.toggle('hidden',!also?.url);if(also?.url){also$.href=also.url;also$.textContent=also.label||'Read more'}$('#linkCardNote').textContent=note;
       $('#linkCard').classList.remove('hidden');document.exitPointerLock?.();$('#linkCardGo').focus()}
     $('#closeLinkCard').addEventListener('click',closeSupport);
+    $('#linkCardGo').addEventListener('click',event=>{if(!linkCardAction)return;event.preventDefault();const go=linkCardAction;linkCardAction=null;closeSupport();go()});
     $('#supportStripe').href=SUPPORT_URL;$('#supportStripe').addEventListener('click',()=>window.libraryAnalytics?.track('Stripe Support Opened'));$('#closeSupport').addEventListener('click',closeSupport);
     function refreshChatTopics(){const options=$('#chatOptions');options.replaceChildren();const personal=libraryMemory.conversations(exploredRooms).map(item=>[item.label,()=>item.text]);for(const [label,reply] of [...personal,...chatTopics]){const button=document.createElement('button');button.textContent=label;button.onclick=()=>{$('#chatReply').textContent=reply();ui.notice.style.opacity=0};options.append(button)}}
     refreshChatTopics();
@@ -2789,7 +2792,7 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
     // Christmas (christmas.js), from 1 December to Twelfth Night or with ?christmas: a tree dressed as in the 1840s and an
     // Advent calendar of twenty-four doors, in the open floor of the hall's south-west quarter. Each door opens from its
     // own day on a Christmas passage, and again opens the book at the page. Clio climbs the tree (her errands, below).
-    var christmas=window.createChristmas?.({THREE,scene,MAT,interactables,canvasTexture,showNotice,collider,player,openBook:openBookAt,tone:pianoTone,playSample,
+    var christmas=window.createChristmas?.({THREE,scene,MAT,interactables,canvasTexture,showNotice,showCard:openLinkCard,collider,player,openBook:openBookAt,tone:pianoTone,playSample,
       analytics:window.libraryAnalytics,storage:localStorage,search:location.search,
       catState:()=>{const e=clioCorner.errand;return e?.at&&(e.kind==='tree'||e.kind==='skirt')?e.kind:null}})||null;
     if(christmas){
