@@ -1,9 +1,4 @@
 # The Basque Room's card on Irish handball and Basque pelota (5 December 2026): the sources, read before anything is written.
 page https://www.hoganstand.com/county/handball/article/index/62586
-page https://www.irishexaminer.com/sport/gaa/arid-10098860.html
 page https://www.ushandball.org/about/history-of-handball/
-page https://eirball.world/category/handball-pelota/
-page https://etonfives.com/miscellaneous-items/1629-fives-in-wales-and-ireland
-page https://etonfives.com/miscellaneous-items/2293-1995-european-handball-championships
-page https://www.dib.ie/index.php/biography/lawlor-john-a4719
-page https://www.rte.ie/culture/2022/0226/1282099-100-buildings-a-monaghan-handball-alley-an-unsung-monument/
+page https://www.dib.ie/biography/lawlor-john-a4719

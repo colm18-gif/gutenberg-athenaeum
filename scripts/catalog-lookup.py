@@ -206,7 +206,7 @@ def webpage(line):
         for a, b in [('&nbsp;', ' '), ('&amp;', '&'), ('&quot;', '"'), ('&#39;', "'"), ('&rsquo;', '’'), ('&lsquo;', '‘'), ('&ldquo;', '“'), ('&rdquo;', '”'), ('&ndash;', '–'), ('&mdash;', '—')]: text = text.replace(a, b)
         lines = [re.sub(r'[ \t]+', ' ', l).strip() for l in text.split('\n')]
         lines = [l for l in lines if len(l) > 2]
-        for l in lines[:400]: print(f'  {l[:600]}')
+        for l in lines[:400]: print(f'  {l[:4000]}')
     except Exception as error: print(f'  failed: {error}')
 # Only Gutenberg's own lines need the catalogue: a list of Wikisource and Commons lines alone runs without it, so a day
 # when gutenberg.org refuses the runners (29 November 2026) does not stop them.
