@@ -1,0 +1,276 @@
+{
+ "id": 48320,
+ "title": "The Project Gutenberg eBook of Adventures of Sherlock Holmes, by A. Conan Doyle",
+ "pictures": [
+  {
+   "n": 1,
+   "src": "images/cover.jpg",
+   "alt": "",
+   "caption": "“THE GENTLEMAN IN THE PEW HANDED IT UP TO HER”",
+   "width": 504,
+   "height": 800,
+   "bytes": 100962
+  },
+  {
+   "n": 2,
+   "src": "images/frontispiece.jpg",
+   "alt": "Frontispiece",
+   "caption": "“THE GENTLEMAN IN THE PEW HANDED IT UP TO HER”",
+   "width": 392,
+   "height": 576,
+   "bytes": 77337
+  },
+  {
+   "n": 3,
+   "src": "images/logo.jpg",
+   "alt": "Logo",
+   "caption": "",
+   "width": 120,
+   "height": 139,
+   "bytes": 8942
+  },
+  {
+   "n": 4,
+   "src": "images/drop_t.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 100,
+   "height": 101,
+   "bytes": 8357
+  },
+  {
+   "n": 5,
+   "src": "images/illus008a.jpg",
+   "alt": "",
+   "caption": "“A MAN ENTERED”",
+   "width": 296,
+   "height": 600,
+   "bytes": 86374
+  },
+  {
+   "n": 6,
+   "src": "images/drop_i.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 100,
+   "height": 99,
+   "bytes": 7998
+  },
+  {
+   "n": 7,
+   "src": "images/illus040a.jpg",
+   "alt": "",
+   "caption": "“THE DOOR WAS SHUT AND LOCKED”",
+   "width": 400,
+   "height": 621,
+   "bytes": 92608
+  },
+  {
+   "n": 8,
+   "src": "images/illus046a.jpg",
+   "alt": "",
+   "caption": "“ALL AFTERNOON HE SAT IN THE STALLS”",
+   "width": 384,
+   "height": 600,
+   "bytes": 87825
+  },
+  {
+   "n": 9,
+   "src": "images/drop_m.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 100,
+   "height": 99,
+   "bytes": 8370
+  },
+  {
+   "n": 10,
+   "src": "images/illus060a.jpg",
+   "alt": "",
+   "caption": "“SHERLOCK HOLMES WELCOMED HER”",
+   "width": 450,
+   "height": 533,
+   "bytes": 101535
+  },
+  {
+   "n": 11,
+   "src": "images/illus072a.jpg",
+   "alt": "",
+   "caption": "“GLANCING ABOUT HIM LIKE A RAT IN A TRAP”",
+   "width": 400,
+   "height": 492,
+   "bytes": 95887
+  },
+  {
+   "n": 12,
+   "src": "images/drop_w.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 100,
+   "height": 102,
+   "bytes": 9027
+  },
+  {
+   "n": 13,
+   "src": "images/illus080a.jpg",
+   "alt": "",
+   "caption": "“THEY FOUND THE BODY”",
+   "width": 400,
+   "height": 654,
+   "bytes": 93120
+  },
+  {
+   "n": 14,
+   "src": "images/illus092a.jpg",
+   "alt": "",
+   "caption": "“THE MAID SHOWED US THE BOOTS.”",
+   "width": 449,
+   "height": 400,
+   "bytes": 79588
+  },
+  {
+   "n": 15,
+   "src": "images/drop_w.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 100,
+   "height": 102,
+   "bytes": 9027
+  },
+  {
+   "n": 16,
+   "src": "images/illus122a.jpg",
+   "alt": "",
+   "caption": "“‘HOLMES,’ I CRIED, ‘YOU ARE TOO LATE’”",
+   "width": 439,
+   "height": 400,
+   "bytes": 81069
+  },
+  {
+   "n": 17,
+   "src": "images/drop_i.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 100,
+   "height": 99,
+   "bytes": 7998
+  },
+  {
+   "n": 18,
+   "src": "images/illus134a.jpg",
+   "alt": "",
+   "caption": "“AT THE FOOT OF THE STAIRS SHE MET THIS LASCAR SCOUNDREL.”",
+   "width": 335,
+   "height": 600,
+   "bytes": 93837
+  },
+  {
+   "n": 19,
+   "src": "images/drop_i.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 100,
+   "height": 99,
+   "bytes": 7998
+  },
+  {
+   "n": 20,
+   "src": "images/illus172a.jpg",
+   "alt": "",
+   "caption": "“‘HAVE MERCY!’ HE SHRIEKED”",
+   "width": 400,
+   "height": 502,
+   "bytes": 97438
+  },
+  {
+   "n": 21,
+   "src": "images/drop_o.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 100,
+   "height": 98,
+   "bytes": 8074
+  },
+  {
+   "n": 22,
+   "src": "images/illus196a.jpg",
+   "alt": "",
+   "caption": "“‘GOOD-BYE, AND BE BRAVE’”",
+   "width": 379,
+   "height": 600,
+   "bytes": 87167
+  },
+  {
+   "n": 23,
+   "src": "images/drop_o.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 100,
+   "height": 98,
+   "bytes": 8074
+  },
+  {
+   "n": 24,
+   "src": "images/illus214a.jpg",
+   "alt": "",
+   "caption": "“‘NOT A WORD TO A SOUL’”",
+   "width": 400,
+   "height": 557,
+   "bytes": 93988
+  },
+  {
+   "n": 25,
+   "src": "images/drop_t.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 100,
+   "height": 101,
+   "bytes": 8357
+  },
+  {
+   "n": 26,
+   "src": "images/illus250a.jpg",
+   "alt": "",
+   "caption": "“‘I WILL WISH YOU ALL A VERY GOOD NIGHT.’”",
+   "width": 504,
+   "height": 400,
+   "bytes": 74672
+  },
+  {
+   "n": 27,
+   "src": "images/drop_h.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 100,
+   "height": 100,
+   "bytes": 8340
+  },
+  {
+   "n": 28,
+   "src": "images/illus278a.jpg",
+   "alt": "",
+   "caption": "“I CLAPPED A PISTOL TO HIS HEAD”",
+   "width": 400,
+   "height": 540,
+   "bytes": 96191
+  },
+  {
+   "n": 29,
+   "src": "images/drop_t.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 100,
+   "height": 101,
+   "bytes": 8357
+  },
+  {
+   "n": 30,
+   "src": "images/illus292a.jpg",
+   "alt": "",
+   "caption": "“‘I AM SO DELIGHTED THAT YOU HAVE COME’”",
+   "width": 400,
+   "height": 456,
+   "bytes": 91009
+  }
+ ]
+}

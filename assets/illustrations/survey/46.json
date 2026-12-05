@@ -1,0 +1,96 @@
+{
+ "id": 46,
+ "title": "The Project Gutenberg eBook of A Christmas Carol, by Charles Dickens",
+ "pictures": [
+  {
+   "n": 1,
+   "src": "images/bookcover.jpg",
+   "alt": "Cover of 1843 First Edition",
+   "caption": "",
+   "width": 660,
+   "height": 990,
+   "bytes": 56698
+  },
+  {
+   "n": 2,
+   "src": "images/titlepage.jpg",
+   "alt": "Title Page of 1843 First Edition",
+   "caption": "",
+   "width": 514,
+   "height": 930,
+   "bytes": 41613
+  },
+  {
+   "n": 3,
+   "src": "images/01.jpg",
+   "alt": "Marley’s Ghost",
+   "caption": "",
+   "width": 517,
+   "height": 712,
+   "bytes": 49333
+  },
+  {
+   "n": 4,
+   "src": "images/02.jpg",
+   "alt": "Ghosts of Departed Usurers",
+   "caption": "",
+   "width": 408,
+   "height": 583,
+   "bytes": 37152
+  },
+  {
+   "n": 5,
+   "src": "images/03.jpg",
+   "alt": "Mr. Fezziwig’s Ball",
+   "caption": "",
+   "width": 529,
+   "height": 692,
+   "bytes": 52969
+  },
+  {
+   "n": 6,
+   "src": "images/04.jpg",
+   "alt": "Scrooge Extinguishes the First of the Three Spirits",
+   "caption": "",
+   "width": 321,
+   "height": 408,
+   "bytes": 25055
+  },
+  {
+   "n": 7,
+   "src": "images/05.jpg",
+   "alt": "Scrooge’s Third Visitor",
+   "caption": "",
+   "width": 504,
+   "height": 822,
+   "bytes": 68443
+  },
+  {
+   "n": 8,
+   "src": "images/06.jpg",
+   "alt": "Ignorance and Want",
+   "caption": "",
+   "width": 420,
+   "height": 525,
+   "bytes": 42766
+  },
+  {
+   "n": 9,
+   "src": "images/07.jpg",
+   "alt": "The Last of the Spirits",
+   "caption": "",
+   "width": 498,
+   "height": 708,
+   "bytes": 53742
+  },
+  {
+   "n": 10,
+   "src": "images/08.jpg",
+   "alt": "Scrooge and Bob Cratchit",
+   "caption": "",
+   "width": 415,
+   "height": 478,
+   "bytes": 38238
+  }
+ ]
+}

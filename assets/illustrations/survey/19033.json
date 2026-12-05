@@ -1,0 +1,258 @@
+{
+ "id": 19033,
+ "title": "Alice's Adventures in Wonderland | Project Gutenberg",
+ "pictures": [
+  {
+   "n": 1,
+   "src": "images/cover_th.jpg",
+   "alt": "Frontispiece",
+   "caption": "",
+   "width": 300,
+   "height": 413,
+   "bytes": 36192
+  },
+  {
+   "n": 2,
+   "src": "images/title.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 66,
+   "height": 66,
+   "bytes": 1667
+  },
+  {
+   "n": 3,
+   "src": "images/plate01_th.jpg",
+   "alt": "Alice in the Room of the Duchess.",
+   "caption": "Alice in the Room of the Duchess.",
+   "width": 300,
+   "height": 410,
+   "bytes": 42546
+  },
+  {
+   "n": 4,
+   "src": "images/i001_th.jpg",
+   "alt": "Illo1",
+   "caption": "",
+   "width": 160,
+   "height": 193,
+   "bytes": 7606
+  },
+  {
+   "n": 5,
+   "src": "images/i002_th.jpg",
+   "alt": "Illo2",
+   "caption": "",
+   "width": 200,
+   "height": 150,
+   "bytes": 6100
+  },
+  {
+   "n": 6,
+   "src": "images/i003_th.jpg",
+   "alt": "Illo3",
+   "caption": "",
+   "width": 180,
+   "height": 257,
+   "bytes": 13746
+  },
+  {
+   "n": 7,
+   "src": "images/i004_th.jpg",
+   "alt": "Illo4",
+   "caption": "",
+   "width": 200,
+   "height": 166,
+   "bytes": 11550
+  },
+  {
+   "n": 8,
+   "src": "images/i005_th.jpg",
+   "alt": "Illo5",
+   "caption": "",
+   "width": 230,
+   "height": 229,
+   "bytes": 15846
+  },
+  {
+   "n": 9,
+   "src": "images/i006_th.jpg",
+   "alt": "Illo6",
+   "caption": "",
+   "width": 350,
+   "height": 220,
+   "bytes": 18305
+  },
+  {
+   "n": 10,
+   "src": "images/plate02_th.jpg",
+   "alt": "Alice at the Mad Tea Party.",
+   "caption": "Alice at the Mad Tea Party.",
+   "width": 300,
+   "height": 415,
+   "bytes": 42694
+  },
+  {
+   "n": 11,
+   "src": "images/i007_th.jpg",
+   "alt": "Illo7",
+   "caption": "",
+   "width": 200,
+   "height": 135,
+   "bytes": 6636
+  },
+  {
+   "n": 12,
+   "src": "images/i008_th.jpg",
+   "alt": "Illo8",
+   "caption": "",
+   "width": 350,
+   "height": 209,
+   "bytes": 14681
+  },
+  {
+   "n": 13,
+   "src": "images/i009_th.jpg",
+   "alt": "Illo9",
+   "caption": "",
+   "width": 350,
+   "height": 211,
+   "bytes": 21200
+  },
+  {
+   "n": 14,
+   "src": "images/i010_th.jpg",
+   "alt": "Illo10",
+   "caption": "",
+   "width": 100,
+   "height": 105,
+   "bytes": 3448
+  },
+  {
+   "n": 15,
+   "src": "images/i011_th.jpg",
+   "alt": "Illo11",
+   "caption": "",
+   "width": 350,
+   "height": 208,
+   "bytes": 17046
+  },
+  {
+   "n": 16,
+   "src": "images/i012_th.jpg",
+   "alt": "Illo12",
+   "caption": "",
+   "width": 250,
+   "height": 301,
+   "bytes": 19514
+  },
+  {
+   "n": 17,
+   "src": "images/plate03_th.jpg",
+   "alt": "The Duchess tucked her arm affectionately into Alice",
+   "caption": "\"The Duchess tucked her arm affectionately into Alice's.\"",
+   "width": 300,
+   "height": 406,
+   "bytes": 42230
+  },
+  {
+   "n": 18,
+   "src": "images/i013_th.jpg",
+   "alt": "Illo13",
+   "caption": "",
+   "width": 250,
+   "height": 170,
+   "bytes": 17064
+  },
+  {
+   "n": 19,
+   "src": "images/i014_th.jpg",
+   "alt": "Illo14",
+   "caption": "",
+   "width": 350,
+   "height": 244,
+   "bytes": 15247
+  },
+  {
+   "n": 20,
+   "src": "images/i015_th.jpg",
+   "alt": "Illo15",
+   "caption": "",
+   "width": 200,
+   "height": 207,
+   "bytes": 14489
+  },
+  {
+   "n": 21,
+   "src": "images/i016_th.jpg",
+   "alt": "Illo16",
+   "caption": "",
+   "width": 300,
+   "height": 254,
+   "bytes": 14909
+  },
+  {
+   "n": 22,
+   "src": "images/i017_th.jpg",
+   "alt": "Illo17",
+   "caption": "",
+   "width": 250,
+   "height": 236,
+   "bytes": 18503
+  },
+  {
+   "n": 23,
+   "src": "images/plate04_th.jpg",
+   "alt": "The Trial of the Knave of Hearts.",
+   "caption": "The Trial of the Knave of Hearts.",
+   "width": 300,
+   "height": 408,
+   "bytes": 44618
+  },
+  {
+   "n": 24,
+   "src": "images/i018_th.jpg",
+   "alt": "Illo18",
+   "caption": "",
+   "width": 200,
+   "height": 208,
+   "bytes": 14143
+  },
+  {
+   "n": 25,
+   "src": "images/i019_th.jpg",
+   "alt": "Illo19",
+   "caption": "",
+   "width": 150,
+   "height": 156,
+   "bytes": 7215
+  },
+  {
+   "n": 26,
+   "src": "images/i020_th.jpg",
+   "alt": "Illo20",
+   "caption": "",
+   "width": 200,
+   "height": 239,
+   "bytes": 13649
+  },
+  {
+   "n": 27,
+   "src": "images/i021_th.jpg",
+   "alt": "Illo21",
+   "caption": "",
+   "width": 150,
+   "height": 220,
+   "bytes": 10233
+  },
+  {
+   "n": 28,
+   "src": "images/i022_th.jpg",
+   "alt": "Illo22",
+   "caption": "",
+   "width": 200,
+   "height": 231,
+   "bytes": 14295
+  }
+ ]
+}

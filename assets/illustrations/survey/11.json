@@ -1,0 +1,15 @@
+{
+ "id": 11,
+ "title": "Alice’s Adventures in Wonderland | Project Gutenberg",
+ "pictures": [
+  {
+   "n": 1,
+   "src": "images/cover.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 800,
+   "height": 1104,
+   "bytes": 102933
+  }
+ ]
+}

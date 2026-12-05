@@ -1,0 +1,897 @@
+{
+ "id": 23625,
+ "title": "The Project Gutenberg eBook of the Magic Pudding, by Norman Lindsay.",
+ "pictures": [
+  {
+   "n": 1,
+   "src": "images/gs002.jpg",
+   "alt": "",
+   "caption": "DOVER PUBLICATIONS, INC. Mineola, New York Bibliographical Note This Dover edition, first published in 2006, is an unabridged republication of the work published by Angus and Robertson, Ltd., Sydney, Australia, in 1918. International Standard Book Number: 0-486-45281-6 Manufactured in the United Sta",
+   "width": 362,
+   "height": 248,
+   "bytes": 29624
+  },
+  {
+   "n": 2,
+   "src": "images/gs004.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 530,
+   "height": 550,
+   "bytes": 52000
+  },
+  {
+   "n": 3,
+   "src": "images/gs005.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 400,
+   "height": 332,
+   "bytes": 19666
+  },
+  {
+   "n": 4,
+   "src": "images/gs005b.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 400,
+   "height": 326,
+   "bytes": 21446
+  },
+  {
+   "n": 5,
+   "src": "images/gs006.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 433,
+   "height": 500,
+   "bytes": 34606
+  },
+  {
+   "n": 6,
+   "src": "images/gs007.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 400,
+   "height": 340,
+   "bytes": 24915
+  },
+  {
+   "n": 7,
+   "src": "images/gs008.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 467,
+   "height": 500,
+   "bytes": 36336
+  },
+  {
+   "n": 8,
+   "src": "images/gs009.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 455,
+   "bytes": 42217
+  },
+  {
+   "n": 9,
+   "src": "images/gs010.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 436,
+   "bytes": 42414
+  },
+  {
+   "n": 10,
+   "src": "images/gs011.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 432,
+   "height": 500,
+   "bytes": 33102
+  },
+  {
+   "n": 11,
+   "src": "images/gs012.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 480,
+   "height": 367,
+   "bytes": 23717
+  },
+  {
+   "n": 12,
+   "src": "images/gs014.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 380,
+   "height": 500,
+   "bytes": 27102
+  },
+  {
+   "n": 13,
+   "src": "images/gs015.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 303,
+   "bytes": 27151
+  },
+  {
+   "n": 14,
+   "src": "images/gs017.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 322,
+   "bytes": 23583
+  },
+  {
+   "n": 15,
+   "src": "images/gs018.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 395,
+   "bytes": 17131
+  },
+  {
+   "n": 16,
+   "src": "images/gs019.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 474,
+   "height": 550,
+   "bytes": 54796
+  },
+  {
+   "n": 17,
+   "src": "images/gs020.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 350,
+   "height": 347,
+   "bytes": 35717
+  },
+  {
+   "n": 18,
+   "src": "images/gs021full.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 428,
+   "bytes": 40427
+  },
+  {
+   "n": 19,
+   "src": "images/gs023.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 415,
+   "bytes": 33840
+  },
+  {
+   "n": 20,
+   "src": "images/gs024.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 404,
+   "height": 500,
+   "bytes": 26345
+  },
+  {
+   "n": 21,
+   "src": "images/gs025.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 408,
+   "bytes": 30694
+  },
+  {
+   "n": 22,
+   "src": "images/gs026.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 377,
+   "bytes": 25204
+  },
+  {
+   "n": 23,
+   "src": "images/gs027.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 453,
+   "bytes": 35229
+  },
+  {
+   "n": 24,
+   "src": "images/gs028.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 415,
+   "bytes": 54897
+  },
+  {
+   "n": 25,
+   "src": "images/gs029.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 299,
+   "height": 400,
+   "bytes": 13274
+  },
+  {
+   "n": 26,
+   "src": "images/gs030.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 396,
+   "bytes": 27254
+  },
+  {
+   "n": 27,
+   "src": "images/gs031.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 327,
+   "bytes": 19631
+  },
+  {
+   "n": 28,
+   "src": "images/gs032.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 407,
+   "height": 500,
+   "bytes": 25455
+  },
+  {
+   "n": 29,
+   "src": "images/gs035.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 432,
+   "bytes": 30654
+  },
+  {
+   "n": 30,
+   "src": "images/gs037.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 402,
+   "bytes": 27762
+  },
+  {
+   "n": 31,
+   "src": "images/gs038.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 374,
+   "bytes": 27377
+  },
+  {
+   "n": 32,
+   "src": "images/gs040.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 323,
+   "bytes": 22302
+  },
+  {
+   "n": 33,
+   "src": "images/gs041.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 398,
+   "height": 500,
+   "bytes": 28064
+  },
+  {
+   "n": 34,
+   "src": "images/gs042.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 458,
+   "height": 500,
+   "bytes": 32766
+  },
+  {
+   "n": 35,
+   "src": "images/gs043.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 456,
+   "bytes": 65494
+  },
+  {
+   "n": 36,
+   "src": "images/gs044.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 476,
+   "bytes": 48469
+  },
+  {
+   "n": 37,
+   "src": "images/gs045.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 447,
+   "height": 500,
+   "bytes": 66302
+  },
+  {
+   "n": 38,
+   "src": "images/gs046.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 476,
+   "height": 500,
+   "bytes": 73378
+  },
+  {
+   "n": 39,
+   "src": "images/gs047.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 371,
+   "bytes": 24589
+  },
+  {
+   "n": 40,
+   "src": "images/gs049.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 419,
+   "bytes": 65463
+  },
+  {
+   "n": 41,
+   "src": "images/gs050.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 426,
+   "height": 500,
+   "bytes": 57649
+  },
+  {
+   "n": 42,
+   "src": "images/gs052.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 504,
+   "bytes": 29682
+  },
+  {
+   "n": 43,
+   "src": "images/gs053.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 461,
+   "height": 500,
+   "bytes": 32118
+  },
+  {
+   "n": 44,
+   "src": "images/gs054.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 476,
+   "height": 500,
+   "bytes": 39553
+  },
+  {
+   "n": 45,
+   "src": "images/gs056.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 483,
+   "height": 500,
+   "bytes": 39931
+  },
+  {
+   "n": 46,
+   "src": "images/gs058.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 413,
+   "height": 500,
+   "bytes": 29498
+  },
+  {
+   "n": 47,
+   "src": "images/gs059.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 383,
+   "height": 500,
+   "bytes": 30017
+  },
+  {
+   "n": 48,
+   "src": "images/gs061.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 429,
+   "height": 500,
+   "bytes": 36972
+  },
+  {
+   "n": 49,
+   "src": "images/gs063.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 450,
+   "height": 244,
+   "bytes": 11993
+  },
+  {
+   "n": 50,
+   "src": "images/gs064.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 320,
+   "bytes": 18009
+  },
+  {
+   "n": 51,
+   "src": "images/gs065.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 400,
+   "height": 378,
+   "bytes": 16756
+  },
+  {
+   "n": 52,
+   "src": "images/gs065b.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 450,
+   "height": 309,
+   "bytes": 21959
+  },
+  {
+   "n": 53,
+   "src": "images/gs066.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 450,
+   "height": 446,
+   "bytes": 25970
+  },
+  {
+   "n": 54,
+   "src": "images/gs069.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 432,
+   "height": 500,
+   "bytes": 23507
+  },
+  {
+   "n": 55,
+   "src": "images/gs071.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 386,
+   "bytes": 26992
+  },
+  {
+   "n": 56,
+   "src": "images/gs072.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 478,
+   "bytes": 41342
+  },
+  {
+   "n": 57,
+   "src": "images/gs073.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 442,
+   "height": 550,
+   "bytes": 34439
+  },
+  {
+   "n": 58,
+   "src": "images/gs074.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 402,
+   "height": 500,
+   "bytes": 34024
+  },
+  {
+   "n": 59,
+   "src": "images/gs077.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 419,
+   "height": 500,
+   "bytes": 31130
+  },
+  {
+   "n": 60,
+   "src": "images/gs078.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 504,
+   "bytes": 38108
+  },
+  {
+   "n": 61,
+   "src": "images/gs079.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 419,
+   "bytes": 31485
+  },
+  {
+   "n": 62,
+   "src": "images/gs080.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 550,
+   "height": 340,
+   "bytes": 32787
+  },
+  {
+   "n": 63,
+   "src": "images/gs081.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 550,
+   "height": 423,
+   "bytes": 27005
+  },
+  {
+   "n": 64,
+   "src": "images/gs082.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 335,
+   "height": 500,
+   "bytes": 17773
+  },
+  {
+   "n": 65,
+   "src": "images/gs083.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 470,
+   "bytes": 34013
+  },
+  {
+   "n": 66,
+   "src": "images/gs085.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 498,
+   "height": 500,
+   "bytes": 35389
+  },
+  {
+   "n": 67,
+   "src": "images/gs087.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 521,
+   "height": 550,
+   "bytes": 45100
+  },
+  {
+   "n": 68,
+   "src": "images/gs088.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 390,
+   "height": 550,
+   "bytes": 27496
+  },
+  {
+   "n": 69,
+   "src": "images/gs089.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 383,
+   "height": 550,
+   "bytes": 29203
+  },
+  {
+   "n": 70,
+   "src": "images/gs090.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 360,
+   "bytes": 33234
+  },
+  {
+   "n": 71,
+   "src": "images/gs094.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 386,
+   "bytes": 31711
+  },
+  {
+   "n": 72,
+   "src": "images/gs095.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 461,
+   "height": 500,
+   "bytes": 32733
+  },
+  {
+   "n": 73,
+   "src": "images/gs096.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 400,
+   "height": 269,
+   "bytes": 14745
+  },
+  {
+   "n": 74,
+   "src": "images/gs096b.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 400,
+   "height": 328,
+   "bytes": 15093
+  },
+  {
+   "n": 75,
+   "src": "images/gs097.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 330,
+   "bytes": 43533
+  },
+  {
+   "n": 76,
+   "src": "images/gs098.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 480,
+   "bytes": 26285
+  },
+  {
+   "n": 77,
+   "src": "images/gs099.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 428,
+   "height": 450,
+   "bytes": 32255
+  },
+  {
+   "n": 78,
+   "src": "images/gs103.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 359,
+   "bytes": 20040
+  },
+  {
+   "n": 79,
+   "src": "images/gs104.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 328,
+   "bytes": 23115
+  },
+  {
+   "n": 80,
+   "src": "images/gs105.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 388,
+   "bytes": 37628
+  },
+  {
+   "n": 81,
+   "src": "images/gs108.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 422,
+   "bytes": 34336
+  },
+  {
+   "n": 82,
+   "src": "images/gs110.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 346,
+   "bytes": 33239
+  },
+  {
+   "n": 83,
+   "src": "images/gs111.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 525,
+   "bytes": 34250
+  },
+  {
+   "n": 84,
+   "src": "images/gs112.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 290,
+   "bytes": 24085
+  },
+  {
+   "n": 85,
+   "src": "images/gs113.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 459,
+   "bytes": 29370
+  },
+  {
+   "n": 86,
+   "src": "images/gs114.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 408,
+   "bytes": 32613
+  },
+  {
+   "n": 87,
+   "src": "images/gs115.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 423,
+   "bytes": 40834
+  },
+  {
+   "n": 88,
+   "src": "images/gs117.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 422,
+   "bytes": 38443
+  },
+  {
+   "n": 89,
+   "src": "images/gs120.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 439,
+   "height": 500,
+   "bytes": 19278
+  },
+  {
+   "n": 90,
+   "src": "images/gs121.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 481,
+   "bytes": 54210
+  },
+  {
+   "n": 91,
+   "src": "images/gs122.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 550,
+   "height": 456,
+   "bytes": 37514
+  },
+  {
+   "n": 92,
+   "src": "images/gs124.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 416,
+   "height": 500,
+   "bytes": 37504
+  },
+  {
+   "n": 93,
+   "src": "images/gs125.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 440,
+   "height": 550,
+   "bytes": 32790
+  },
+  {
+   "n": 94,
+   "src": "images/gs126.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 312,
+   "height": 450,
+   "bytes": 13603
+  },
+  {
+   "n": 95,
+   "src": "images/gs127.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 391,
+   "bytes": 17672
+  },
+  {
+   "n": 96,
+   "src": "images/gs128.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 296,
+   "height": 500,
+   "bytes": 28025
+  },
+  {
+   "n": 97,
+   "src": "images/gs129.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 500,
+   "height": 447,
+   "bytes": 44854
+  },
+  {
+   "n": 98,
+   "src": "images/gs131.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 471,
+   "height": 550,
+   "bytes": 45770
+  },
+  {
+   "n": 99,
+   "src": "images/gs135.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 556,
+   "height": 650,
+   "bytes": 65514
+  }
+ ]
+}

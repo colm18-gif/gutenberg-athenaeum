@@ -1,0 +1,384 @@
+{
+ "id": 28885,
+ "title": "The Project Gutenberg eBook of Alice's Adventures in Wonderland, by By Lewis Carroll.",
+ "pictures": [
+  {
+   "n": 1,
+   "src": "images/cover.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 350,
+   "height": 500,
+   "bytes": 53530
+  },
+  {
+   "n": 2,
+   "src": "images/endpapers.jpg",
+   "alt": "Endpapers",
+   "caption": "",
+   "width": 600,
+   "height": 401,
+   "bytes": 36401
+  },
+  {
+   "n": 3,
+   "src": "images/f0002-image.jpg",
+   "alt": "",
+   "caption": "",
+   "width": 256,
+   "height": 500,
+   "bytes": 41361
+  },
+  {
+   "n": 4,
+   "src": "images/title.png",
+   "alt": "Title page",
+   "caption": "",
+   "width": 373,
+   "height": 500,
+   "bytes": 32935
+  },
+  {
+   "n": 5,
+   "src": "images/spine.jpg",
+   "alt": "Book spine",
+   "caption": "PAGE I. Down the Rabbit-hole",
+   "width": 65,
+   "height": 500,
+   "bytes": 9558
+  },
+  {
+   "n": 6,
+   "src": "images/a.png",
+   "alt": "A",
+   "caption": "",
+   "width": 71,
+   "height": 75,
+   "bytes": 1976
+  },
+  {
+   "n": 7,
+   "src": "images/c-quote.png",
+   "alt": "",
+   "caption": "",
+   "width": 80,
+   "height": 75,
+   "bytes": 2023
+  },
+  {
+   "n": 8,
+   "src": "images/p0015-image.png",
+   "alt": "Curiouser and Curiouser",
+   "caption": "Curiouser and Curiouser",
+   "width": 183,
+   "height": 450,
+   "bytes": 14129
+  },
+  {
+   "n": 9,
+   "src": "images/p0022-insert2.jpg",
+   "alt": "The Pool of Tears",
+   "caption": "",
+   "width": 373,
+   "height": 500,
+   "bytes": 68883
+  },
+  {
+   "n": 10,
+   "src": "images/t.png",
+   "alt": "T",
+   "caption": "",
+   "width": 75,
+   "height": 75,
+   "bytes": 2287
+  },
+  {
+   "n": 11,
+   "src": "images/p0028-insert2.jpg",
+   "alt": "They all crowded round it panting and asking,",
+   "caption": "",
+   "width": 359,
+   "height": 500,
+   "bytes": 68713
+  },
+  {
+   "n": 12,
+   "src": "images/p0030-dormouse.png",
+   "alt": "Alice and the Dormouse",
+   "caption": "",
+   "width": 450,
+   "height": 300,
+   "bytes": 14964
+  },
+  {
+   "n": 13,
+   "src": "images/i.png",
+   "alt": "I",
+   "caption": "",
+   "width": 73,
+   "height": 75,
+   "bytes": 2108
+  },
+  {
+   "n": 14,
+   "src": "images/p0036-insert2.jpg",
+   "alt": "Why, Mary Ann, what are you doing out here?",
+   "caption": "",
+   "width": 353,
+   "height": 500,
+   "bytes": 52425
+  },
+  {
+   "n": 15,
+   "src": "images/t.png",
+   "alt": "T",
+   "caption": "",
+   "width": 75,
+   "height": 75,
+   "bytes": 2287
+  },
+  {
+   "n": 16,
+   "src": "images/p0050-insert2.jpg",
+   "alt": "Advice from a Caterpillar",
+   "caption": "",
+   "width": 337,
+   "height": 500,
+   "bytes": 72562
+  },
+  {
+   "n": 17,
+   "src": "images/p0056-image.png",
+   "alt": "She was frightened",
+   "caption": "",
+   "width": 400,
+   "height": 279,
+   "bytes": 16649
+  },
+  {
+   "n": 18,
+   "src": "images/p0059-image.png",
+   "alt": "As a tree",
+   "caption": "",
+   "width": 332,
+   "height": 500,
+   "bytes": 70814
+  },
+  {
+   "n": 19,
+   "src": "images/f.png",
+   "alt": "F",
+   "caption": "",
+   "width": 74,
+   "height": 75,
+   "bytes": 2110
+  },
+  {
+   "n": 20,
+   "src": "images/p0067-image.png",
+   "alt": "The Footman and Alice",
+   "caption": "",
+   "width": 351,
+   "height": 400,
+   "bytes": 23700
+  },
+  {
+   "n": 21,
+   "src": "images/p0070-insert2.jpg",
+   "alt": "An unusually large saucepan flew close by it, and very nearly carried it off",
+   "caption": "Chorus",
+   "width": 384,
+   "height": 500,
+   "bytes": 81028
+  },
+  {
+   "n": 22,
+   "src": "images/p0074-insert2.jpg",
+   "alt": "It grunted again so violently that she looked down into its face in some alarm",
+   "caption": "",
+   "width": 357,
+   "height": 500,
+   "bytes": 64101
+  },
+  {
+   "n": 23,
+   "src": "images/p0075-image.png",
+   "alt": "Cheshire cat in a tree",
+   "caption": "",
+   "width": 400,
+   "height": 258,
+   "bytes": 18538
+  },
+  {
+   "n": 24,
+   "src": "images/p0079-image.png",
+   "alt": "Cheshire cat again",
+   "caption": "",
+   "width": 372,
+   "height": 500,
+   "bytes": 42697
+  },
+  {
+   "n": 25,
+   "src": "images/t.png",
+   "alt": "T",
+   "caption": "",
+   "width": 75,
+   "height": 75,
+   "bytes": 2287
+  },
+  {
+   "n": 26,
+   "src": "images/p0084-insert2.jpg",
+   "alt": "A Mad Tea Party",
+   "caption": "",
+   "width": 359,
+   "height": 500,
+   "bytes": 67273
+  },
+  {
+   "n": 27,
+   "src": "images/a.png",
+   "alt": "A",
+   "caption": "",
+   "width": 71,
+   "height": 75,
+   "bytes": 1976
+  },
+  {
+   "n": 28,
+   "src": "images/p0100-insert2.jpg",
+   "alt": "The Queen turned angrily away from him and said to the Knave,",
+   "caption": "",
+   "width": 364,
+   "height": 500,
+   "bytes": 72600
+  },
+  {
+   "n": 29,
+   "src": "images/p0103-image.png",
+   "alt": "Playing croquet",
+   "caption": "",
+   "width": 300,
+   "height": 400,
+   "bytes": 17042
+  },
+  {
+   "n": 30,
+   "src": "images/p0106-image.png",
+   "alt": "The cat",
+   "caption": "",
+   "width": 380,
+   "height": 179,
+   "bytes": 8540
+  },
+  {
+   "n": 31,
+   "src": "images/p0109-image.png",
+   "alt": "The Executioner",
+   "caption": "",
+   "width": 286,
+   "height": 300,
+   "bytes": 9905
+  },
+  {
+   "n": 32,
+   "src": "images/y-quote.png",
+   "alt": "",
+   "caption": "",
+   "width": 86,
+   "height": 75,
+   "bytes": 2270
+  },
+  {
+   "n": 33,
+   "src": "images/p0116-insert2.jpg",
+   "alt": "The Queen never left off quarrelling with the other players, and shouting",
+   "caption": "",
+   "width": 364,
+   "height": 500,
+   "bytes": 61661
+  },
+  {
+   "n": 34,
+   "src": "images/p0119-image.png",
+   "alt": "Gryphon",
+   "caption": "",
+   "width": 355,
+   "height": 500,
+   "bytes": 31860
+  },
+  {
+   "n": 35,
+   "src": "images/t.png",
+   "alt": "T",
+   "caption": "",
+   "width": 75,
+   "height": 75,
+   "bytes": 2287
+  },
+  {
+   "n": 36,
+   "src": "images/p0132-insert2.jpg",
+   "alt": "The Mock Turtle drew a long breath and said, \"That",
+   "caption": "",
+   "width": 372,
+   "height": 500,
+   "bytes": 67405
+  },
+  {
+   "n": 37,
+   "src": "images/p0136-image.png",
+   "alt": "Mock turtle",
+   "caption": "",
+   "width": 192,
+   "height": 300,
+   "bytes": 8059
+  },
+  {
+   "n": 38,
+   "src": "images/t.png",
+   "alt": "T",
+   "caption": "",
+   "width": 75,
+   "height": 75,
+   "bytes": 2287
+  },
+  {
+   "n": 39,
+   "src": "images/p0140-insert2.jpg",
+   "alt": "Who stole the tarts?",
+   "caption": "",
+   "width": 359,
+   "height": 500,
+   "bytes": 76505
+  },
+  {
+   "n": 40,
+   "src": "images/p0149-image.jpg",
+   "alt": "Cook",
+   "caption": "",
+   "width": 176,
+   "height": 250,
+   "bytes": 9712
+  },
+  {
+   "n": 41,
+   "src": "images/h-quote.png",
+   "alt": "",
+   "caption": "",
+   "width": 85,
+   "height": 75,
+   "bytes": 1775
+  },
+  {
+   "n": 42,
+   "src": "images/p0158-insert2.jpg",
+   "alt": "At this the whole pack rose up into the air, and came flying down upon her",
+   "caption": "",
+   "width": 356,
+   "height": 500,
+   "bytes": 70329
+  }
+ ]
+}
