@@ -669,7 +669,13 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   PILOTA, on the south wall west of the door; the fronton at Saint-Jean-de-Luz and the match either side of the west
   shelf; the fronton at Neuilly in the Games of 1900 (pelota's only Games as an official sport) on the east wall over the
   txalaparta. LOOK CLOSELY opens each in the picture card (`showRoomPicture`). Left out: Agence Rol's 1906 Chiquito (the
-  plate is half broken away), Tardets (only the stands), and the Kutxa Fototeka's photographs (CC BY-SA). Its 1545 scan (`Linguae Vasconum primitiae (1545).djvu`) is public domain,
+  plate is half broken away), Tardets (only the stands), and the Kutxa Fototeka's photographs (CC BY-SA). Beside them,
+  on the east wall north of the window, a drawn panel, ÉIRE · EUSKADI (`IRELAND`, `buildIreland`; 5 December 2026): Irish
+  handball and Basque pelota from 1932 (Aramendi and Urcelay in Dublin) through the 2002 delegation to Azkoitia 2004,
+  Roscommon 2005 and Segura 2006, dedicated to Tom O'Connor, the owner's father, International Officer of Irish handball on
+  that delegation; its card (game.js's `openLinkCard`) opens his history of handball on US Handball's site. Every fact on
+  it was read in its source through the Catalogue lookup's `page <url>` line (HoganStand 20 June 2006, the Irish Examiner
+  29 September 2004, the Eirball archive, his essay); it quotes nobody. Add to it only what a source read that way says. Its 1545 scan (`Linguae Vasconum primitiae (1545).djvu`) is public domain,
   for a fine book one day.
 - The Lost Property Office (`book-lift.js`, x 500, z 220) is reached by a book lift, not a door: a dumbwaiter hatch in the
   west wing's south wall (x −33.9, set in the wainscot between the hidden passage and the STAFF · SORTING door). Ring the
@@ -1204,7 +1210,8 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   language`, patterns are regexes) and push to a `claude/` branch: the Catalogue lookup workflow prints the matches from
   Gutenberg's own catalogue in its log. A line `ws-try@<lang> <page> ; <author>` (`scripts/wikisource-trial.mjs`, run by the
   same workflow) reads a Wikisource book as the New books workflow would, without shelving it: the author check, its
-  length, opening, middle and end. The workflow can also be dispatched on the working branch itself.
+  length, opening, middle and end. A line `page <url>` prints a web page's readable text, to check a card against a
+  source this session cannot reach. The workflow can also be dispatched on the working branch itself.
 - Walls in the hall and reading rooms are Poly Haven sandstone laid out in metres, with contact shadows in the shader
   (`wall-finish.js`; build walls with `addBox` and a `photoWall` material). New Poly Haven models or materials: add
   them to `scripts/fetch-polyhaven-assets.mjs`; the Poly Haven assets workflow downloads, compresses and commits them.

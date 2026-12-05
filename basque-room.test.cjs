@@ -26,7 +26,7 @@ const THREE=new Proxy({},{get:()=>function(){return thing()}});
 const listed=room=>arrivals.filter(e=>e[4]===room).map((e,i)=>typeof e[0]==='number'?e[0]:90000+arrivals.indexOf(e));
 const BRANCH={cx:1700,cz:-14.5,w:24,d:5};
 const KEYS=['basque-euskara','basque-country','basque-erdaraz','basque-frantsesez','basque-etxepare'];
-function room({stored=[],search='',showPicture=null}={}){
+function room({stored=[],search='',showPicture=null,openLink=null}={}){
   const context={window:{},Math,Object,Array,Number,String,Set,Date,setTimeout:()=>0};vm.runInNewContext(source,context);
   const player={pos:new V(),radius:.42},interactables=[],notices=[],seats=[],scene=thing(),store=new Map(stored.map(k=>[k,'1'])),tracked=[],moves=[];
   const door={x:1706,z:-16.83,yaw:0};
@@ -34,7 +34,7 @@ function room({stored=[],search='',showPicture=null}={}){
   const r=context.window.createBasqueRoom({THREE,scene,MAT:new Proxy({},{get:()=>thing()}),player,interactables,canvasTexture:()=>thing(),showNotice:t=>notices.push(t),playSample(){},sound(){},
     move:(x,z,yaw)=>{player.pos.set(x,0,z);moves.push(yaw)},corridor,bookMaterial:()=>thing(),findBook:id=>({id,title:'Book '+id}),registerSeat:(parts,group,at,yaw,data)=>seats.push({...data,yaw}),
     arrivals:Object.fromEntries(KEYS.map(k=>[k,listed(k)])),analytics:{track:(e,p)=>tracked.push([e,p])},
-    storage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},search,showPicture});
+    storage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},search,showPicture,openLink});
   return {r,player,interactables,notices,seats,store,tracked,door,moves};
 }
 
@@ -120,4 +120,15 @@ test('the pelota pictures are public domain, fetched and kept, hang on free wall
   }
   for(const m of fs.readFileSync('basque-room.js','utf8').matchAll(/basque-[a-z-]+(?=-wall\.jpg|\.jpg|')/g))if(/^basque-(chistera|arruty|partie|saint-jean|neuilly)$/.test(m[0]))assert.ok(manifest[m[0]],m[0]);
   assert.ok(game.includes('showPicture:showRoomPicture,pictures:\'assets/pictures/\''),'game.js hands over the picture card');
+});
+
+test('Éire · Euskadi: the panel on the east wall tells handball and pelota from 1932 to 2006 and opens Tom O’Connor’s history',()=>{
+  const opened=[],{r,interactables}=room({openLink:p=>opened.push(p)});r.activate();
+  const panel=interactables.find(o=>o.userData.type==='basque-link');assert.ok(panel,'the panel is hung');
+  const {cx,cz,w}=r.room;assert.ok(Math.abs(panel.parent.position.x-(cx+w/2-.17))<.01,'on the east wall');
+  const z=panel.parent.position.z-cz;assert.ok(z+.4<-1.7-1.35&&z-.4>-4.5+.4,'between the corner post and the window’s shutter');
+  r.interact(panel);assert.equal(opened.at(-1).url,'https://www.ushandball.org/about/history-of-handball/');assert.equal(opened.at(-1).text,r.ireland.text,'the card tells the whole story');assert.ok(panel.userData.author.length<120,'a short line while looked at');
+  const text=r.ireland.text;for(const fact of ['1932','José Aramendi','Manuel Urcelay','2002','International Officer, Tom O’Connor','Azkoitia in 2004','Roscommon in 2005','Segura in 2006','1527'])assert.ok(text.includes(fact),fact);
+  assert.ok(!/[“”"]/.test(text),'it quotes nobody');
+  assert.ok(game.includes('openLink:openLinkCard,'),'game.js hands over the link card');
 });
