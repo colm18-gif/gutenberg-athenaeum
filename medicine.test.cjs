@@ -97,7 +97,7 @@ test('its books each have a note of three sentences',()=>{
 });
 
 test('the case and the walls show small copies of the pages, made by the Book images workflow, not the full pages',()=>{
-  for(const [dir,keys] of [['assets/vesalius',['title','portrait','p164','p165']],['assets/kells',['032v','033r']]]){
+  for(const [dir,keys] of [['assets/vesalius',['title','portrait','p164','p165']],['assets/kells',['032v','033r','034r']]]){
     const block=fetcher.slice(fetcher.indexOf(dir==='assets/kells'?'kells: {':'vesalius: {'));assert.match(block.slice(0,600),new RegExp(`display: \\[${keys.map(k=>`'${k}'`).join(', ')}\\]`),`${dir}: the workflow makes them`);
     for(const key of keys){const file=`${dir}/${key}-case.jpg`;if(!fs.existsSync(`${dir}/${key}.jpg`))continue;assert(fs.existsSync(file),`${file} has been made`);assert(fs.statSync(file).size<200e3,`${file} is small`)}
   }

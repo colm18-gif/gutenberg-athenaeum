@@ -30,7 +30,7 @@ export const folioPattern = key => { const n = Number(key.slice(0, 3)), side = k
 export const BOOKS = {
   kells: {
     dir: 'assets/kells', manifest: 'kells.json', width: 1290, height: 1700, paper: '#e6d6b4',
-    categories: ['Category:Book of Kells'], must: /kells/i, pattern: folioPattern, display: ['032v', '033r'],
+    categories: ['Category:Book of Kells'], must: /kells/i, pattern: folioPattern, display: ['032v', '033r', '034r'],
     search: key => `Book of Kells folio ${Number(key.slice(0, 3))}${key[3]}`,
     pages: [
   { key: '005r', files: ['KellsFol005rCanonTable.jpg', 'KellsFol005rCanon.jpg'] },

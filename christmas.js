@@ -19,6 +19,10 @@
 
   const TREE={x:-14,z:26.4,tub:.62,foot:.66,height:4.3,radius:1.65};
   const CALENDAR={x:-11.2,z:30.2,yaw:Math.PI,w:1.34,h:2.36,d:.38,cols:4,rows:6};
+  // Clio's stocking, on the chimney breast west of the hall's fire (its stone face is at z −28.2, the opening x −15.4 to −10.6),
+  // and the four tall windows of the hall's north wall (game.js: x −12, −4, 4 and 12, glass at z −30.62, 5 m by 5.8 m).
+  const STOCKING={x:-16.25,y:1.45,z:-28.16};
+  const HALL_WINDOWS={xs:[-12,-4,4,12],y:5.2,z:-30.5,w:4.86,h:5.66};
 
   // One passage a day. `id` is a book always on the shelves (game.js's core list, data/new-books.js or the curious
   // rooms); `passage` is copied from its text (whitespace aside); `motif` is the little picture behind the door.
@@ -85,7 +89,7 @@
 
   window.createChristmas=function(options){
     const {THREE,scene,MAT,interactables,canvasTexture,showNotice,showCard=null,collider,player,openBook=null,tone=null,playSample=null,analytics=null,
-      storage=window.localStorage,search=location.search,now=()=>new Date(),catState=()=>null}=options;
+      storage=window.localStorage,search=location.search,now=()=>new Date(),catState=()=>null,callCat=null}=options;
     const query=new URLSearchParams(search),date=now(),forced=query.has('christmas')||query.has('advent')||['christmas','advent','christmas-tree','advent-calendar'].includes((query.get('room')||'').toLowerCase());
     if(!forced&&!inSeason(date))return null;
     const year=seasonYear(inSeason(date)?date:new Date(date.getFullYear(),11,1));
@@ -266,6 +270,9 @@
         else{showNotice(`${data.title}. ${data.author} ${TREE_TEXT}${openBook?' (Again, for Andersen’s The Fir Tree, 1844.)':''}`,18);if(openBook){data.armed=true;data.action='READ THE FIR TREE'}}
         return true}
       if(data.type==='christmas-parcels'){showNotice(`${data.title}. ${data.author}`,5);return true}
+      if(data.type==='christmas-stocking'){relabelStocking();
+        if(waiting()&&callCat?.()){showNotice('You give the stocking a little shake. Somewhere in the hall a black cat with white socks stops what she is doing.',6);return true}
+        showNotice(`${data.title}. ${data.author}`,8);return true}
       if(data.type==='advent-card'){const n=opened.size;
         showNotice(`${CARD.title}. ${CARD.author} A door opens from its own day, and a second look opens the book at the page. ${n?`You have opened ${n} of the twenty-four this year.`:'None opened yet this year.'}${complete()?' Every door is open: the star on top has lit.':''}`,14);return true}
       if(data.type!=='advent-door')return false;
@@ -275,6 +282,70 @@
         openDoor(a);return true}
       if(armed===a.day&&openBook){armed=null;relabel();if(openBook(a.id,a.passage))return true;showNotice(`The library cannot find ${a.title} on its shelves just now.`,5);return true}
       armed=a.day;relabel();showPassage(a);return true}
+
+    // ---------- Clio's stocking ----------
+    // Hung low on the chimney breast west of the hall's fire, where a cat can reach it, with CLIO stitched on the cuff. From
+    // Christmas morning to Twelfth Night (or ?stocking) there is a twist of treats in its toe, once a season: Clio goes and
+    // gets it herself (game.js, Clio's errands, `stocking`), or comes when a reader points it out. Kept for the season.
+    const STOCKING_KEY=`athenaeum-clio-stocking-${year}`,fullFrom=d=>d.getMonth()===11&&d.getDate()>=25||d.getMonth()===0&&d.getDate()<=6;
+    const full=query.has('stocking')||fullFrom(date);let given=read(STOCKING_KEY,false)===true;
+    const stockingGroup=new THREE.Group();stockingGroup.name='clio-stocking';stockingGroup.position.set(STOCKING.x,STOCKING.y,STOCKING.z);scene.add(stockingGroup);
+    const STOCKING_CARD={type:'christmas-stocking',title:'Clio’s stocking',action:'LOOK'};
+    const stockingParts=[],parcel=new THREE.Group();
+    {
+      const felt=std({color:0x8e1f24,roughness:.95}),cream=std({color:0xeee3c8,roughness:.95}),hook=MAT.brass||std({color:0xb08d3a,metalness:.6,roughness:.4});
+      const cuffMap=own(canvasTexture((c,W,H)=>{c.fillStyle='#eee3c8';c.fillRect(0,0,W,H);c.strokeStyle='rgba(120,100,70,.35)';c.lineWidth=2;for(let x=6;x<W;x+=12){c.beginPath();c.moveTo(x,0);c.lineTo(x+6,H);c.stroke()}
+        c.fillStyle='#a1222a';c.textAlign='center';c.font='bold 54px Georgia';c.fillText('CLIO',W/2,H/2+19);c.strokeStyle='#a1222a';c.setLineDash([6,6]);c.lineWidth=3;c.strokeRect(10,10,W-20,H-20)},256,96));
+      add(new THREE.CylinderGeometry(.02,.02,.1,8),hook,0,.06,-.03,stockingGroup).rotation.x=Math.PI/2;
+      add(new THREE.TorusGeometry(.04,.008,6,14),std({color:0xa1222a,roughness:.9}),0,.0,.03,stockingGroup);
+      stockingParts.push(add(new THREE.BoxGeometry(.34,.13,.08),cream,0,-.08,.04,stockingGroup),add(new THREE.PlaneGeometry(.34,.125),std({map:cuffMap,roughness:.95}),0,-.08,.081,stockingGroup));
+      const leg=add(new THREE.BoxGeometry(.28,.5,.07),felt,0,-.39,.04,stockingGroup),foot=add(new THREE.BoxGeometry(.3,.17,.07),felt,-.09,-.66,.04,stockingGroup),toe=add(new THREE.CylinderGeometry(.085,.085,.07,14),felt,-.24,-.66,.04,stockingGroup);
+      toe.rotation.x=Math.PI/2;stockingParts.push(leg,foot,toe);
+      if(full){leg.scale.set(1.08,1,1.5);foot.scale.set(1,1.1,1.6);toe.scale.set(1.1,1.6,1.1)}// filled out a little
+      // The twist of treats, peeping out of the top: brown paper and red thread.
+      parcel.position.set(.05,-.02,.05);stockingGroup.add(parcel);parcel.visible=full&&!given;
+      const twist=add(new THREE.ConeGeometry(.05,.13,8),std({color:0xa07a4c,roughness:.95}),0,0,0,parcel);twist.rotation.z=-.25;add(new THREE.TorusGeometry(.03,.006,5,12),std({color:0xa1222a,roughness:.8}),.01,.035,0,parcel).rotation.x=Math.PI/2;
+      stockingParts.push(twist);for(const part of stockingParts)mark(part,STOCKING_CARD);
+    }
+    const waiting=()=>full&&!given;
+    function stockingText(){
+      if(waiting())return ['Something is in the toe of Clio’s stocking: a little twist of brown paper tied with red thread. It smells, faintly and unmistakably, of fish.','CALL CLIO'];
+      if(full)return ['Clio’s stocking, empty again. She had the twist of treats out of it herself, and the paper is somewhere under the tree.','LOOK'];
+      return ['A stocking of red felt with CLIO stitched on its cuff, hung low on the chimney breast where a cat can reach it. It is empty until Christmas morning. Clio has inspected it twice to make sure.','LOOK']}
+    function relabelStocking(){const [text,action]=stockingText();STOCKING_CARD.author=text;STOCKING_CARD.action=action}
+    relabelStocking();
+    const stocking={x:STOCKING.x,z:STOCKING.z,
+      cat:new THREE.Vector3(STOCKING.x,0,STOCKING.z+1.75),catYaw:Math.PI/2,// on the hearth's edge, facing it
+      get full(){return full},get waiting(){return waiting()},
+      // Clio has it out of the toe: the parcel goes, for the season.
+      give(){if(!waiting())return false;given=true;parcel.visible=false;try{storage?.setItem(STOCKING_KEY,'true')}catch(e){}relabelStocking();return true}};
+
+    // ---------- frost on the hall's windows ----------
+    // Through December, frost ferns grow in from the edges of the four tall windows in the hall's north wall, a little more
+    // each day, until Christmas, and stay till Twelfth Night (?advent=N shows N December's). Drawn once, one texture; no light.
+    const frostDay=Number.isFinite(asked)?Math.max(1,asked):date.getMonth()===11?date.getDate():date.getMonth()===0?31:12;
+    const frostAmount=Math.min(1,.18+.82*Math.min(1,(frostDay-1)/24));
+    const frostMap=own(canvasTexture((g,W,H)=>{g.clearRect(0,0,W,H);let k=17;const r=()=>(k=(k*16807)%2147483647)/2147483647;
+      const fern=(x,y,a,len,depth,width)=>{if(len<4)return;const steps=Math.max(2,Math.round(len/7));let px=x,py=y,ang=a;g.lineWidth=width;g.beginPath();g.moveTo(px,py);
+        const points=[];for(let i=0;i<steps;i++){ang+=(r()-.5)*.35;px+=Math.cos(ang)*len/steps;py+=Math.sin(ang)*len/steps;g.lineTo(px,py);points.push([px,py,ang])}g.stroke();
+        if(depth>0)for(let i=1;i<points.length;i++){const [bx,by,ba]=points[i],l=len*(.42-.3*i/points.length)*(0.7+r()*.5);for(const side of [-1,1])fern(bx,by,ba+side*(.9+r()*.3),l,depth-1,Math.max(.6,width*.6))}};
+      // Four panes, each its own frame of frost; the mullions are the hall's.
+      const panes=[[0,0],[W/2,0],[0,H/2],[W/2,H/2]],pw=W/2,ph=H/2;
+      for(const [ox,oy] of panes){
+        const haze=(x0,y0,x1,y1)=>{const grad=g.createLinearGradient(x0,y0,x1,y1);grad.addColorStop(0,`rgba(225,236,248,${.22*frostAmount})`);grad.addColorStop(1,'rgba(225,236,248,0)');return grad};
+        const reach=pw*(.1+.2*frostAmount);
+        g.fillStyle=haze(ox,oy+ph,ox,oy+ph-reach*1.3);g.fillRect(ox,oy,pw,ph);g.fillStyle=haze(ox,oy,ox+reach*.8,oy);g.fillRect(ox,oy,pw,ph);g.fillStyle=haze(ox+pw,oy,ox+pw-reach*.8,oy);g.fillRect(ox,oy,pw,ph);
+        g.strokeStyle='rgba(238,245,252,.62)';g.lineCap='round';
+        const seeds=34,pane=ox/pw+2*oy/ph;for(let i=0;i<seeds;i++){k=1+pane*977+i*7919;r();// each fern its own seed, so a day's frost is the day before's and more
+          const rank=r(),edge=r(),t=r(),len=reach*(.45+r()*.7);if(rank>frostAmount)continue;
+          // Thicker along the bottom (where the cold settles) and in the corners.
+          if(edge<.5)fern(ox+t*pw,oy+ph-1,-Math.PI/2+(r()-.5)*.9,len*1.1,2,1.6);
+          else if(edge<.75)fern(ox+1,oy+ph*(1-t*t),(r()-.5)*.9-.25,len,2,1.4);
+          else fern(ox+pw-1,oy+ph*(1-t*t),Math.PI+(r()-.5)*.9+.25,len,2,1.4)}}
+    },512,600));
+    const frostMat=own(new THREE.MeshBasicMaterial({map:frostMap,color:0xaebccc,transparent:true,opacity:.85,depthWrite:false}));
+    const frostGeometry=own(new THREE.PlaneGeometry(HALL_WINDOWS.w,HALL_WINDOWS.h)),frost=[];
+    for(const x of HALL_WINDOWS.xs){const pane=new THREE.Mesh(frostGeometry,frostMat);pane.name='window-frost';pane.position.set(x,HALL_WINDOWS.y,HALL_WINDOWS.z);pane.raycast=()=>{};pane.renderOrder=1;scene.add(pane);frost.push(pane)}
 
     // ---------- every frame, near the hall's south-west quarter ----------
     const near=()=>Math.abs(player.pos.x-TREE.x)<22&&Math.abs(player.pos.z-TREE.z)<26&&player.pos.y>-.5&&player.pos.y<4;
@@ -287,7 +358,7 @@
       if(swingAmp>.002){swingT+=dt;swingAmp*=Math.exp(-dt*.9);swing.rotation.z=Math.sin(swingT*5.5)*swingAmp;swing.rotation.x=Math.sin(swingT*4.1)*swingAmp*.4}else if(swing.rotation.z){swing.rotation.set(0,0,0)}}
     function bat(){swingT=0;swingAmp=.55}
 
-    return {interact,update,season:true,year,due,tree,calendar:cal,doors,
+    return {interact,update,season:true,year,due,tree,calendar:cal,doors,stocking,frost:{panes:frost,amount:frostAmount,day:frostDay},
       cat:{foot:catFoot,branch:catBranch,skirt:catSkirt,yaw:catYaw,bat},
       get opened(){return [...opened].sort((a,b)=>a-b)},
       // Where a reader stands to look at each (for ?room=christmas and the walkthrough).

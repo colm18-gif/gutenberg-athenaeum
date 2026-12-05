@@ -29,7 +29,9 @@
     sign:['Seomra na hÉireann','The Irish Room: the old stories, the writers of the Revival and the novelists, and a small shelf of books in Irish. Fáilte romhat, you are welcome.']};
 
   window.createIrishRoom=function(options){
-    const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,openLink=null,registerSeat=null,doorKit=null,kells=null,durrow=null,storage=window.localStorage}=options;
+    const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,openLink=null,registerSeat=null,doorKit=null,kells=null,durrow=null,storage=window.localStorage,search='',now=()=>new Date()}=options;
+    // The twelve days of Christmas (25 December to Twelfth Night), or ?chirho: the Book of Kells lies open at the Chi Rho.
+    const chiRho=()=>{const d=now(),m=d.getMonth(),day=d.getDate();return m===11&&day>=25||m===0&&day<=6||/[?&]chirho\b/i.test(search)};
     // In the Grand Hall's south wall, between the Boathouse door and the pillar.
     const DOOR={x:-8.3,z:30.45,yaw:Math.PI};
     const ROOM={cx:-330,cz:-205,w:16,d:14,h:5};
@@ -144,20 +146,27 @@
       scene.add(root);
     }
     // The Book of Kells on show in the middle of the room: a glass case on a plinth, the facsimile lying open in a cradle at
-    // a real opening of the manuscript, folio 32v (Christ enthroned) facing 33r (the carpet page), lit from within.
+    // a real opening of the manuscript, folio 32v (Christ enthroned) facing 33r (the carpet page), lit from within. For the
+    // twelve days of Christmas it is turned to the next opening, 33v facing the Chi Rho (34r), where Matthew's account of the
+    // Nativity begins. Commons has no photograph of 33v on its own, so that page is image 67 of Trinity's whole scan
+    // (`CHI_RHO_LEFT`, as the whole book numbers it: 33r is 66, 34r is 68), fetched from Commons only then; plain vellum until it comes.
+    const CHI_RHO_LEFT=()=>{const w=window.KELLS_BOOK?.whole;if(!w)return null;const name=encodeURIComponent(w.file.replace(/ /g,'_'));
+      return `https://upload.wikimedia.org/wikipedia/commons/thumb/${w.hash}/${name}/page${w.pageFor('033v')}-960px-${name}.jpg`};
     function buildShowcase(x,z){
       const g=new THREE.Group();g.position.set(x,0,z);root.add(g);
       const brass=MAT.brass||own(new THREE.MeshStandardMaterial({color:0xb08a3e,metalness:.7,roughness:.35}));
       const leaves=kells.folios?Object.keys(kells.folios).length:0;
-      const data={type:'irish-kells',title:'The Book of Kells, in facsimile',author:`Leabhar Cheanannais, open at Christ enthroned (folio 32v) facing the carpet page (folio 33r).${leaves?` ${leaves} of its pages, on board leaves.`:''}`,action:'OPEN'};
+      const christmas=chiRho(),opening=christmas?'For Christmas, open at folio 33v facing the Chi Rho (folio 34r): XPI, the first letters of Christ’s name in Greek, where Matthew’s account of the Nativity begins.':'Open at Christ enthroned (folio 32v) facing the carpet page (folio 33r).';
+      const data={type:'irish-kells',title:'The Book of Kells, in facsimile',author:`Leabhar Cheanannais. ${opening}${leaves?` ${leaves} of its pages, on board leaves.`:''}`,action:'OPEN',chiRho:christmas};
       const plinth=box(1.5,.95,1,MAT.darkWood,0,.475,0,g);box(1.6,.06,1.1,MAT.darkWood,0,.97,0,g);box(1.6,.08,1.1,MAT.darkWood,0,.04,0,g);
       // The open book: two pages in a cradle, each sloping down from the spine.
       const loader=THREE.TextureLoader?new THREE.TextureLoader():null,pageW=.52,pageH=.68;
-      const page=(key,side)=>{const map=loader?own(loader.load(`assets/kells/${key}-case.jpg`)):null;if(map&&THREE.SRGBColorSpace)map.colorSpace=THREE.SRGBColorSpace;
-        const mat=own(new THREE.MeshStandardMaterial({color:0xd6cdbb,map,emissive:0xffffff,emissiveMap:map,emissiveIntensity:.1,roughness:.9}));
+      const page=(key,side)=>{const url=key==='033v'?CHI_RHO_LEFT():`assets/kells/${key}-case.jpg`,mat=own(new THREE.MeshStandardMaterial({color:0xd6cdbb,emissive:0xffffff,emissiveIntensity:.1,roughness:.9}));
+        // Shown once it has loaded: until then (or if Commons cannot be reached) the page is plain vellum.
+        if(loader&&url)loader.load(url,map=>{own(map);if(THREE.SRGBColorSpace)map.colorSpace=THREE.SRGBColorSpace;mat.map=mat.emissiveMap=map;mat.needsUpdate=true});
         const hinge=new THREE.Group();hinge.position.set(side*.01,1.09,0);hinge.rotation.z=side*-.16;g.add(hinge);
         const m=add(own(new THREE.PlaneGeometry(pageW,pageH)),mat,side*pageW/2,0,0,hinge);m.rotation.x=-Math.PI/2;return m};
-      const left=page('032v',-1),right=page('033r',1);
+      const [l,r]=christmas?['033v','034r']:['032v','033r'],left=page(l,-1),right=page(r,1);
       for(const side of [-1,1]){const wedge=box(.56,.08,.7,MAT.darkWood,side*.28,.95,0,g);wedge.rotation.z=side*-.16}
       // The glass, with brass at its edges.
       const glass=own(new THREE.MeshStandardMaterial({color:0xdfeee8,transparent:true,opacity:.045,roughness:.05,depthWrite:false}));

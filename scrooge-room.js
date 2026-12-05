@@ -51,7 +51,14 @@
     flame:'the dying flame leaped up,',
     oyster:'secret, and self-contained, and solitary as an oyster.',
     idea:'to raise the Ghost of an Idea, which shall not put my readers out of humour with themselves, with each other, with the season, or with me.',
-    tim:'God bless us every one!'
+    tim:'God bless us every one!',
+    // Christmas morning: the window, the bells, the boy.
+    clear:'No fog, no mist; clear, bright, jovial, stirring, cold;',
+    peals:'Clash, clang, hammer; ding, dong, bell. Bell, dong, ding; hammer, clang, clash! Oh, glorious, glorious!',
+    boy:'a boy in Sunday clothes, who perhaps had loitered in to look about him.',
+    ask:'What’s to-day, my fine fellow?',
+    today:'To-day!',
+    christmasDay:'Why, CHRISTMAS DAY.'
   };
   const q=key=>`“${QUOTES[key]}”`;
   const CARDS={
@@ -67,7 +74,9 @@
     window:['The window on the yard','A yard so dark and foggy, Dickens says, that even Scrooge, who knew its every stone, had to grope his way with his hands. The lamp in it does not help much.'],
     candle:['Scrooge’s dip','A tallow candle in a tin stick, the cheapest light there was. Scrooge went up his stairs by it.'],
     preface:['The preface',`Dickens wrote the Carol in six weeks in the autumn of 1843, and it was published on the nineteenth of December. His preface hopes ${q('idea')}`],
-    bellStill:['The disused bell',`${q('bell')} It hangs still now. ${q('cease')}`]
+    bellStill:['The disused bell',`${q('bell')} It hangs still now. ${q('cease')}`],
+    morning:['The window, on Christmas morning',`${q('clear')} On Christmas morning Scrooge ran to his window, opened it and put out his head, and called down to ${q('boy')}`],
+    morningAfter:['The window, on Christmas morning',`${q('clear')} The boy is still in the yard. Scrooge sent him to the Poulterer’s in the next street but one for the prize turkey: not the little prize turkey, the big one. ${q('tim')}`]
   };
   const FOUND_KEY='athenaeum-scrooge-chimes';
 
@@ -82,7 +91,9 @@
     const through=(data,go)=>doorKit&&data.kit?doorKit.pass(data.kit,data,go):go();
     const wasFound=()=>{try{return storage?.getItem(FOUND_KEY)==='1'||/[?&](chimes|marley)\b/.test(search)}catch(e){return false}};
     const snowy=()=>{const m=now().getMonth();return m===11||m===0};
-    let root=null,time=0,lastNeeded=-1e9,fire=null,tiles=null,bell=null,table=null,knocker=null;
+    // Christmas Day (or ?christmas-morning): the fog has gone from the window, and there is a boy in the yard.
+    const christmasMorning=()=>{const d=now();return d.getMonth()===11&&d.getDate()===25||/[?&](christmas-morning|whatstoday)\b/.test(search)};
+    let root=null,time=0,lastNeeded=-1e9,fire=null,tiles=null,bell=null,table=null,knocker=null,sash=null;
     const owned=[],ours=[],books=[],blockers=[],seatIds=[];
     const own=thing=>{owned.push(thing);return thing};
     const std=params=>own(new THREE.MeshStandardMaterial(params));
@@ -268,6 +279,7 @@
     }
     // The window on the yard: fog, a lamp, the wet stones; snow in December and January. Painted; no light of its own.
     function buildWindow(x,z){
+      if(christmasMorning())return buildMorningWindow(x,z);
       const snow=snowy(),view=own(canvasTexture((c,W,H)=>{c.fillStyle='#1c2226';c.fillRect(0,0,W,H);
         c.fillStyle='#0f1214';c.fillRect(0,H*.08,W*.36,H*.8);c.fillRect(W*.7,H*.15,W*.3,H*.75);c.fillStyle='rgba(255,200,120,.55)';for(const [wx,wy] of [[.1,.3],[.2,.55],[.8,.4]])c.fillRect(W*wx,H*wy,14,20);
         const lamp=c.createRadialGradient(W*.55,H*.42,2,W*.55,H*.42,W*.35);lamp.addColorStop(0,'rgba(255,214,140,.95)');lamp.addColorStop(.2,'rgba(230,180,110,.35)');lamp.addColorStop(1,'rgba(120,120,110,0)');c.fillStyle=lamp;c.fillRect(0,0,W,H);
@@ -278,6 +290,48 @@
       mark(add(own(new THREE.PlaneGeometry(1.1,1.7)),std({map:view,emissive:0xffffff,emissiveMap:view,emissiveIntensity:.45,roughness:.4}),0,0,0,g),card('window'));
       const frame=MAT.darkWood||std({color:0x2a1a10});for(const sx of [-.58,0,.58])box(sx?.08:.04,1.86,.06,frame,sx,0,.03,g);for(const sy of [-.89,0,.89])box(1.24,sy?.08:.04,.06,frame,0,sy,.03,g);
     }
+    // Christmas morning: the same window, but no fog, no mist; golden sunlight on the snow, a heavenly sky, and a boy in
+    // Sunday clothes in the yard below. Opening it brings the bells and the boy's answer. Painted; no light of its own.
+    function buildMorningWindow(x,z){
+      const view=own(canvasTexture((c,W,H)=>{
+        const sky=c.createLinearGradient(0,0,0,H*.7);sky.addColorStop(0,'#6f9cc9');sky.addColorStop(1,'#d9e6ef');c.fillStyle=sky;c.fillRect(0,0,W,H);
+        // The houses round the yard, their west faces in the sun; smoke going straight up; a church tower beyond.
+        c.fillStyle='#5b5048';c.fillRect(W*.42,H*.1,W*.1,H*.2);c.beginPath();c.moveTo(W*.42,H*.1);c.lineTo(W*.47,H*.03);c.lineTo(W*.52,H*.1);c.fill();
+        c.fillStyle='#4a3f38';c.fillRect(0,H*.08,W*.36,H*.84);c.fillRect(W*.68,H*.15,W*.32,H*.77);
+        c.fillStyle='rgba(255,214,140,.55)';c.fillRect(W*.3,H*.08,W*.06,H*.84);c.fillRect(W*.68,H*.15,W*.04,H*.77);
+        c.fillStyle='#e8eef2';c.fillRect(0,H*.07,W*.37,H*.025);c.fillRect(W*.67,H*.14,W*.33,H*.025);// snow on the coping
+        for(const [wx,wy] of [[.08,.25],[.2,.25],[.08,.5],[.2,.5],[.76,.32],[.88,.32],[.76,.56],[.88,.56]]){c.fillStyle='#2a2522';c.fillRect(W*wx,H*wy,W*.08,H*.11);c.fillStyle='rgba(200,220,235,.6)';c.fillRect(W*wx+2,H*wy+2,W*.08-4,H*.05)}
+        c.strokeStyle='rgba(235,235,240,.7)';c.lineWidth=3;for(const sx of [.14,.84]){c.beginPath();c.moveTo(W*sx,H*.07);c.bezierCurveTo(W*(sx+.02),0,W*(sx-.02),-H*.05,W*sx,-H*.1);c.stroke()}
+        // The yard, all snow, with long shadows; the lamp put out.
+        c.fillStyle='#eef2f4';c.fillRect(0,H*.78,W,H*.22);c.fillStyle='rgba(120,140,170,.35)';c.fillRect(0,H*.78,W*.36,H*.04);
+        c.strokeStyle='#1a1a1a';c.lineWidth=4;c.beginPath();c.moveTo(W*.55,H*.46);c.lineTo(W*.55,H*.95);c.stroke();c.fillStyle='#1a1a1a';c.fillRect(W*.53,H*.42,W*.04,H*.05);
+        const sun=c.createRadialGradient(W*.15,H*.05,4,W*.15,H*.05,W*.9);sun.addColorStop(0,'rgba(255,226,150,.55)');sun.addColorStop(1,'rgba(255,226,150,0)');c.fillStyle=sun;c.fillRect(0,0,W,H);
+        // The boy, small below: Sunday clothes, a cap, looking up.
+        const bx=W*.44,by=H*.9;c.fillStyle='rgba(90,100,120,.35)';c.beginPath();c.ellipse(bx+12,by+3,16,4,0,0,7);c.fill();
+        c.fillStyle='#22283a';c.fillRect(bx-7,by-26,14,18);c.fillStyle='#3a3226';c.fillRect(bx-6,by-8,5,9);c.fillRect(bx+1,by-8,5,9);
+        c.fillStyle='#f0d2b4';c.beginPath();c.arc(bx,by-32,6,0,7);c.fill();c.fillStyle='#2a2a2a';c.fillRect(bx-7,by-39,14,4);c.fillStyle='#b8202a';c.fillRect(bx-9,by-26,18,3)},256,384));
+      const g=new THREE.Group();g.position.set(x,1.8,z);g.rotation.y=-Math.PI/2;root.add(g);
+      const data={type:'scrooge-window',title:CARDS.morning[0],author:CARDS.morning[1],action:'OPEN THE WINDOW'};
+      mark(add(own(new THREE.PlaneGeometry(1.1,1.7)),std({map:view,emissive:0xffffff,emissiveMap:view,emissiveIntensity:.6,roughness:.4}),0,0,0,g),data);
+      // The lower sash slides up when it is opened.
+      const frame=MAT.darkWood||std({color:0x2a1a10});for(const sx of [-.58,.58])box(.08,1.86,.06,frame,sx,0,.03,g);box(1.24,.08,.06,frame,0,.89,.03,g);box(1.24,.08,.06,frame,0,-.89,.03,g);
+      const lower=new THREE.Group();g.add(lower);box(.04,.86,.05,frame,0,-.44,.06,lower);box(1.16,.04,.05,frame,0,0,.06,lower);
+      sash={lower,data,t:-1,opened:false};
+    }
+    // The bells, the boy and his answer, second by second, once the window is opened.
+    const MORNING=[
+      [0,()=>{playSample?.('doorOpen',.5,1.5);showNotice(`You put up the sash and look out, as Scrooge did. ${q('clear')} And every church in the City is ringing: ${q('peals')}`,10)}],
+      [5.5,()=>showNotice(`Down in the yard there is ${QUOTES.boy.replace(/\.$/,'')}. You call down, as Scrooge did: ${q('ask')}`,8)],
+      [10,()=>{showNotice(`${q('today')} replies the boy. ${q('christmasDay')}`,9);if(sash){sash.opened=true;sash.data.title=CARDS.morningAfter[0];sash.data.author=CARDS.morningAfter[1];sash.data.action='LOOK'}}]
+    ];
+    // Rounds on eight bells, then the changes: a peal from the towers round about.
+    const BELLS=[784,698,659,587,523,494,440,392],ROWS=[[0,1,2,3,4,5,6,7],[1,0,3,2,5,4,7,6],[1,3,0,5,2,7,4,6],[3,1,5,0,7,2,6,4],[3,5,1,7,0,6,2,4],[5,3,7,1,6,0,4,2],[0,1,2,3,4,5,6,7]];
+    function peal(){let at=.2;for(const row of ROWS){for(const i of row){tone?.(BELLS[i],at,1.6,.022);at+=.23}at+=.23}}
+    function morning(dt){
+      if(!sash||sash.t<0)return;const before=sash.t;sash.t+=dt;const t=sash.t;
+      for(const [at,run] of MORNING)if(before<at&&t>=at)run();
+      sash.lower.position.y=Math.min(.84,t*1.4);if(t>14)sash.t=-1}
+
     // The closet: a narrow painted door in the panelling, with nobody in it.
     function buildCloset(x,z,panel){
       const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=Math.PI;root.add(g);
@@ -296,7 +350,7 @@
     // ---------- doing things ----------
     function enter(){
       activate();move(ROOM.cx,ROOM.cz+ROOM.d/2-1.4,0);playSample?.('doorOpen',.8,.8);
-      showNotice(`Scrooge’s chambers. A very low fire in an old Dutch fireplace, an armchair drawn up to it, the gruel on the hob. Dickens’s Christmas books are on your right. ${q('darkness')}`,11);
+      showNotice(`Scrooge’s chambers. A very low fire in an old Dutch fireplace, an armchair drawn up to it, the gruel on the hob. Dickens’s Christmas books are on your right. ${christmasMorning()?'And the fog has gone from the window: it is Christmas morning.':q('darkness')}`,11);
       analytics?.track('Room Explored',{room:'scrooge-room'})}
     function leave(){const p=corridor?.standBefore?.(DOOR,2.2)||{x:DOOR.x-2.2,z:DOOR.z,yaw:Math.PI/2};move(p.x,p.z,p.yaw);playSample?.('doorOpen',.8,.85);showNotice('The Long Corridor again.',3)}
     // The bell: what happens, second by second, once the reader has looked at it.
@@ -328,13 +382,14 @@
       if(data.type==='scrooge-bell'){
         if(bell?.found){showNotice(`${data.title}: ${data.author}`,11);return true}
         if(bell&&bell.t<0){bell.t=0;STEPS[0][1]()}return true}
+      if(data.type==='scrooge-window'){if(sash&&!sash.opened&&sash.t<0){sash.t=0;peal();MORNING[0][1]();}else if(sash?.t<0)showNotice(`${data.title}: ${data.author}`,11);return true}
       if(data.type==='scrooge-card'){showNotice(`${data.title}: ${data.author}`,data.author.length>260?17:data.author.length>130?12:9);return true}
       return false}
 
     // ---------- lifecycle ----------
     function activate(){if(!root)buildRoom();lastNeeded=time}
     function unload(){
-      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;fire=null;bell=null;table=null;
+      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;fire=null;bell=null;table=null;sash=null;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;books.length=0;blockers.length=0}
     function update(t){
@@ -347,14 +402,14 @@
         if(knocker.t>=0){knocker.t+=dt;const k=knocker.t,o=k<.7?k/.7:k<3?1:Math.max(0,1-(k-3)/.9);knocker.faceMat.opacity=o*.92;knocker.ring.visible=knocker.boss.visible=o<.45;
           if(k>3.9){knocker.t=-1;knocker.face.visible=false;knocker.ring.visible=knocker.boss.visible=true}}}
       if(!inside||!fire)return;
-      ringOut(dt);
+      ringOut(dt);morning(dt);
       // The fire: a handful of coals, flickering; it leaps once when the time comes.
       fire.flare=Math.max(0,fire.flare-dt*.7);const flick=.85+Math.sin(t*7.3)*.08+Math.sin(t*13.1)*.05;
       fire.light.intensity=4.2*flick+fire.flare*9;fire.flame.scale.set?.(1+fire.flare,(.6+flick*.4)*(1+fire.flare*3),1+fire.flare);fire.flameMat.opacity=.55+fire.flare*.4;
       if(fire.heads>0){fire.heads-=dt;if(fire.tileMat.map!==fire.marley){fire.tileMat.map=fire.marley;fire.tileMat.needsUpdate=true}}
       else if(fire.tileMat.map!==fire.plain){fire.tileMat.map=fire.plain;fire.tileMat.needsUpdate=true}}
     buildDoor();
-    return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,catalogue,door:DOOR,room:ROOM,groups:GROUPS,own:OWN,quotes:QUOTES,cards:CARDS,snowy,seatBooks:seatIds,
+    return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,catalogue,door:DOOR,room:ROOM,groups:GROUPS,own:OWN,quotes:QUOTES,cards:CARDS,snowy,christmasMorning,get morningOpened(){return !!sash?.opened},seatBooks:seatIds,
       get built(){return !!root},get books(){return books.slice()},get found(){return !!bell?.found||wasFound()},get faceSeen(){return !!knocker?.seen},get ringing(){return !!bell&&bell.t>=0},
       zoneAt:(x,z)=>contains(x,z)?'scrooge-room':null};
   };

@@ -64,3 +64,51 @@ test('a door’s passage is read whole in a card, and the gold plate stands clea
   const plate=src.match(/PlaneGeometry\(\.92,\.215\)[^;]*?h-\.12,front\+([\d.]+)/),mount=src.match(/BoxGeometry\(\.98,\.26,(\.\d+)\),brass,0,h-\.12,front\+([\d.]+)/);
   assert.ok(Number(plate[1])>Number(mount[2])+Number(mount[1])/2+.005,'the plate is in front of the mount’s face, not on it');
 });
+
+// Built for real with a stand-in for Three.js, on a given day.
+function build({date,search='',stored={},callCat=null}){
+  const any=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:any,apply:()=>any,construct:()=>any});
+  const thing=()=>{const o={children:[],position:{x:0,y:0,z:0,set(x,y,z){Object.assign(this,{x,y,z})}},rotation:{x:0,y:0,z:0,set(){}},scale:{set(){}},userData:{},visible:true,add(...c){o.children.push(...c)}};
+    return new Proxy(o,{get:(t,k)=>k in t?t[k]:typeof k==='symbol'?undefined:any,set:(t,k,v)=>{t[k]=v;return true}})};
+  const THREE=new Proxy({},{get:(t,k)=>k==='Vector3'?class{constructor(x=0,y=0,z=0){Object.assign(this,{x,y,z})}clone(){return {...this}}}:k==='Vector2'?class{constructor(x,y){this.x=x;this.y=y}normalize(){const l=Math.hypot(this.x,this.y);this.x/=l;this.y/=l;return this}}:function(){return thing()}});
+  const window={};vm.runInNewContext(fs.readFileSync('christmas.js','utf8'),{window,location:{search:''},URLSearchParams,Math,Date,JSON,Set,Map,Number,String,Array,Object});
+  const interactables=[],notices=[],store={...stored},scene=thing();
+  const c=window.createChristmas({THREE,scene,MAT:{},interactables,canvasTexture:()=>thing(),showNotice:t=>notices.push(t),collider(){},player:{pos:{x:0,y:0,z:0}},
+    storage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=v}},search,now:()=>date,callCat});
+  return {c,interactables,notices,store};
+}
+
+test('Clio’s stocking hangs on the chimney breast all season, and on Christmas morning there are treats in its toe, once',()=>{
+  const game=fs.readFileSync('game.js','utf8'),src=fs.readFileSync('christmas.js','utf8');
+  // Beside the hall's fire, on its stone face, clear of the opening, low enough for a cat.
+  assert.match(game,/addBox\(8,5,1\.2,MAT\.stone,-13,2\.5,-28\.8\);box\(4\.8,3\.1,1\.25,MAT\.black,-13,1\.65,-28\.1\)/,'the fireplace is where the stocking expects it');
+  const [x,y,z]=src.match(/const STOCKING=\{x:(-?[\d.]+),y:(-?[\d.]+),z:(-?[\d.]+)\}/).slice(1).map(Number);
+  assert.ok(x<-15.4-.2&&x>-17+.2,'on the stone, west of the opening');assert.ok(Math.abs(z-(-28.2))<.08,'against the stone face');assert.ok(y<1.6,'low enough for Clio');
+  const early=build({date:new Date(2026,11,5)});assert.ok(!early.c.stocking.full&&!early.c.stocking.waiting,'empty until Christmas morning');
+  const part=h=>h.interactables.find(o=>o.userData.type==='christmas-stocking');assert.ok(part(early));
+  early.c.interact(part(early));assert.match(early.notices.at(-1),/empty until Christmas morning/);
+  let called=0;const day=build({date:new Date(2026,11,25),callCat:()=>++called});assert.ok(day.c.stocking.waiting);
+  assert.equal(part(day).userData.action,'CALL CLIO');day.c.interact(part(day));assert.equal(called,1,'shaking it calls Clio');
+  assert.ok(day.c.stocking.give());assert.ok(!day.c.stocking.waiting);assert.ok(!day.c.stocking.give(),'once');assert.equal(day.store['athenaeum-clio-stocking-2026'],'true');
+  assert.ok(!build({date:new Date(2027,0,3),stored:day.store}).c.stocking.waiting,'kept for the season');
+  assert.ok(build({date:new Date(2027,0,3)}).c.stocking.waiting,'still waiting till Twelfth Night if she has not had it');
+  assert.ok(build({date:new Date(2026,11,5),search:'?christmas&stocking'}).c.stocking.waiting,'?stocking fills it');
+  // Clio's errand to it, and its treats.
+  assert.match(game,/kind==='stocking'\?christmas\?\.stocking&&start\(kind,christmas\.stocking\.cat\.clone\(\)/);
+  assert.match(game,/christmas\?\.stocking\?\.waiting&&Math\.random\(\)<\.6\?'stocking'/,'she goes for it herself');
+  assert.match(game,/if\(christmas\.stocking\.give\(\)\)/);assert.match(game,/callCat:\(\)=>\{/);
+  // Where she sits for it is open floor in front of the hearth, not in the fire's collider (x −17 to −9, z −29 to −27).
+  const s=day.c.stocking.cat;assert.ok(s.z>-27+.35&&Math.abs(s.x-x)<.01);
+});
+
+test('frost grows in from the edges of the hall’s north windows through December, and stays till Twelfth Night',()=>{
+  const game=fs.readFileSync('game.js','utf8'),src=fs.readFileSync('christmas.js','utf8');
+  assert.match(game,/for\(const x of \[-12,-4,4,12\]\)\{const frame=box\(5,5\.8,\.18,MAT\.glass,x,5\.2,-30\.62,false\)/,'the windows are where the frost expects them');
+  assert.match(src,/HALL_WINDOWS=\{xs:\[-12,-4,4,12\],y:5\.2,z:-30\.5,/);
+  const amount=date=>build({date}).c.frost.amount;
+  const d1=amount(new Date(2026,11,1)),d12=amount(new Date(2026,11,12)),d25=amount(new Date(2026,11,25));
+  assert.ok(d1>0&&d1<d12&&d12<d25,'a little more each day');assert.equal(d25,1);assert.equal(amount(new Date(2027,0,5)),1);
+  assert.equal(build({date:new Date(2026,11,25),search:'?advent=3'}).c.frost.day,3,'?advent=N shows N December’s');
+  assert.equal(build({date:new Date(2026,11,5)}).c.frost.panes.length,4);
+  assert.match(src,/pane\.raycast=\(\)=>\{\}/,'it is never in the way of anything');
+});
