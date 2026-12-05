@@ -3728,6 +3728,60 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 1289,
    "words": 21302
   },
+  "Gero [eu]": {
+   "id": 968719,
+   "words": 77390,
+   "source": "wikisource",
+   "page": "https://eu.wikisource.org/wiki/Gero"
+  },
+  "Garoa [eu]": {
+   "id": 993233,
+   "words": 48430,
+   "source": "wikisource",
+   "page": "https://eu.wikisource.org/wiki/Garoa"
+  },
+  "Linguae vasconum primitiae [eu]": {
+   "id": 981574,
+   "words": 7010,
+   "source": "wikisource",
+   "page": "https://eu.wikisource.org/wiki/Linguae_vasconum_primitiae"
+  },
+  "Basque Legends": {
+   "id": 34902,
+   "words": 96607
+  },
+  "Ramuntcho": {
+   "id": 9616,
+   "words": 54397
+  },
+  "A Book of the Pyrenees": {
+   "id": 52061,
+   "words": 92604
+  },
+  "A Tour Through the Pyrenees": {
+   "id": 44429,
+   "words": 75860
+  },
+  "Alma vasca [es]": {
+   "id": 61874,
+   "words": 25434
+  },
+  "El intruso [es]": {
+   "id": 24466,
+   "words": 96726
+  },
+  "Niebla [es]": {
+   "id": 49836,
+   "words": 57342
+  },
+  "Les Robinsons basques [fr]": {
+   "id": 64582,
+   "words": 24273
+  },
+  "Cloches pour deux mariages [fr]": {
+   "id": 65118,
+   "words": 27924
+  },
   "Don Quijote [es]": {
    "id": 2000,
    "words": 383633
@@ -3767,10 +3821,6 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "Fortunata y Jacinta [es]": {
    "id": 17013,
    "words": 394686
-  },
-  "Niebla [es]": {
-   "id": 49836,
-   "words": 57342
   },
   "Abel Sánchez [es]": {
    "id": 44512,
@@ -5354,6 +5404,7 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "Annals and Antiquities of Rajast’han",
   "Alberuni’s India",
   "Bagh O Bahar",
+  "Castles and Chateaux of Old Navarre and the Basque Provinces",
   "Poesías [es]"
  ]
 };
