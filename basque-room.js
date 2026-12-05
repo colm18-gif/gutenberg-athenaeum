@@ -20,6 +20,11 @@
 // first book ever printed in Basque, Etxepare's Linguae vasconum primitiae (Bordeaux, 1545; `basque-etxepare`), found
 // once, found for good (athenaeum-basque-etxepare; ?etxepare shows it). Every quotation (`QUOTES`) is checked against
 // the bundled text by a test. Cards keep to what is well attested.
+//
+// Pelota (5 December 2026, the owner's wish): five photographs and postcards of about 1900 to 1906, public domain, fetched
+// by scripts/fetch-maps.mjs into assets/pictures (basque-*) and looked at: Chiquito de Cambo fitting his chistera and his
+// match with Héguy at the Fronton du Brun, Arruty at Neuilly in 1904, the fronton at Neuilly in the Games of 1900, and the
+// fronton at Saint-Jean-de-Luz. LOOK CLOSELY opens each large in the picture card (game.js's `showRoomPicture`).
 (function(){
   'use strict';
 
@@ -54,13 +59,29 @@
     lamp:['The lamp','An oil lamp hung on a chain over the table.'],
     found:['Linguae vasconum primitiae',`The first book ever printed in Basque, at Bordeaux in 1545: the poems of Bernart Etxepare, a priest of Lower Navarre, of love and of faith, and at the end, of the Basque language itself, now that it is printed: ${q('out')}, Basque, go out; ${q('square')}, go out into the square; ${q('dance')}, Basque is out in the world, and let us all go to the dance. Its Latin title means the first fruits of the Basque tongue.`]
   };
+  // The pelota pictures: where each hangs (wall, distance along it from the room's centre, width) and its card.
+  const PICTURES={
+    chistera:{file:'basque-chistera',aspect:1.59,wall:'south',along:-4.5,width:.66,credit:'Biarritz: Chiquito de Cambo ajustant sa chistera, a postcard of the early twentieth century (Édition du Magasin Au Souvenir, Biarritz). Bibliothèque nationale de France. Public domain, from Wikimedia Commons.'},
+    arruty:{file:'basque-arruty',aspect:.73,wall:'south',along:-3.1,width:1.1,credit:'Arruty, joueur de pelote basque, a press photograph by Agence Rol, 1904. Bibliothèque nationale de France. Public domain, from Wikimedia Commons.'},
+    partie:{file:'basque-partie',aspect:.65,wall:'west',along:3.15,width:1.3,credit:'Environs de Biarritz: Fronton du Brun, partie de pelote, Chiquito et Héguy, a postcard of the early twentieth century (Édition du Magasin Au Souvenir, Biarritz). Bibliothèque nationale de France. Public domain, from Wikimedia Commons.'},
+    saintjean:{file:'basque-saint-jean',aspect:.62,wall:'west',along:-3.15,width:1.3,credit:'Saint-Jean-de-Luz: le Fronton, a postcard by Marcel Delboy, about 1900 to 1905. Public domain, from Wikimedia Commons.'},
+    neuilly:{file:'basque-neuilly',aspect:.59,wall:'east',along:3.4,width:1,credit:'Le Fronton de Neuilly during the Paris Games of 1900, from Le Sport universel illustré. Public domain, from Wikimedia Commons.'}
+  };
+  const PICTURE_CARDS={
+    plate:['Pilota','Pelota, in Basque pilota: a ball struck against a wall, by hand or with a bat or a basket. Basque villages have their frontón, and the first were usually the wall of the church. These photographs and postcards are of about 1900, when the great players, Chiquito de Cambo among them, were the best-paid sportsmen of their time.'],
+    chistera:['Chiquito de Cambo fits his chistera','Joseph Apesteguy of Cambo-les-Bains, born in 1881 and called Chiquito de Cambo, the most famous player of his day, at Biarritz. The chistera is the long basket of wicker strapped to the hand, to catch the ball and throw it at the wall; it came into the game about the middle of the nineteenth century. A postcard of the early twentieth century.'],
+    arruty:['Arruty','A pelotari with his chistera, before the stand at Neuilly-sur-Seine, outside Paris, in 1904: a press photograph by Agence Rol. The advertisements behind him are for bicycles, tyres and sports goods.'],
+    partie:['A match at the Fronton du Brun','Near Biarritz: Chiquito de Cambo and Héguy play, in white with sashes, before a full stand. A postcard of the early twentieth century.'],
+    saintjean:['The fronton at Saint-Jean-de-Luz','A single wall to play against, with a curved top: the fronton of the French Basque Country, with the crowd along its sides. A postcard of about 1900 to 1905.'],
+    neuilly:['The fronton at Neuilly, 1900','The court at Neuilly-sur-Seine where pelota was played at the Paris Games of 1900, the only Olympic Games at which it has been an official sport. Chiquito de Cambo played at Neuilly that June. From Le Sport universel illustré.']
+  };
   const FOUND_KEY='athenaeum-basque-etxepare';
   // Two players answering each other: each beat a pair of strokes, the second player's falling between the first's.
   const RHYTHM=[[0,0],[.21,1],[.42,0],[.52,0],[.63,1],[.84,0],[1.05,1],[1.15,1],[1.26,0],[1.47,1],[1.68,0],[1.78,0],[1.89,1],[2.1,0],[2.31,1],[2.41,1],[2.52,0],[2.73,1]];
 
   window.createBasqueRoom=function(options){
     const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,sound=null,move,analytics,isHolding=()=>false,
-      registerSeat=null,doorKit=null,corridor=null,storage=null,search='',isReduced=()=>false}=options;
+      registerSeat=null,doorKit=null,corridor=null,storage=null,search='',isReduced=()=>false,showPicture=null,pictures='assets/pictures/'}=options;
     const DOOR=corridor?.basqueDoor||{x:1706,z:-16.83,yaw:0};
     const ROOM={cx:4200,cz:-300,w:11,d:9,h:3.6};
     const PRELOAD=6,KEEP=25;
@@ -127,6 +148,9 @@
       buildWindow(x1,cz-1.7,oak);
       buildLamp(cx,h,cz+.5,iron,brass);
       buildTitlePage(cx-1.7,1.75,z1-.17);
+      // The pelota pictures, and a plate naming them over the two on the south wall.
+      for(const key of Object.keys(PICTURES))hang(key);
+      {const plate=label('PILOTA','Pelota, about 1900',1.3,.28);plate.position.set(cx-3.85,2.45,z1-.17);plate.rotation.y=Math.PI;root.add(plate);mark(plate,{type:'basque-card',title:PICTURE_CARDS.plate[0],author:PICTURE_CARDS.plate[1],action:'READ'})}
       // The makila and the txapela on their pegs, by the door.
       {const px=cx+1.05,pz=z1-.2;for(const dx of [0,.35])cyl(.02,.02,.14,oak,px+dx,1.75,pz-.07,root,6).rotation.x=Math.PI/2;
         const stick=cyl(.016,.02,.95,std({color:0x6a4a2a,roughness:.6}),px,1.3,pz-.1,root,8);stick.rotation.z=.08;cyl(.022,.022,.1,brass,px+.03,1.72,pz-.1,root,8);
@@ -153,6 +177,19 @@
       const exit={type:'basque-exit',title:'Back to the Long Corridor',author:'Out into the corridor’s north branch, by the scaffolding.',action:'RETURN'};
       if(!doorKit?.hang(root,{data:exit,mark,x:cx,z:z1-.2,yaw:Math.PI,label:'THE LONG CORRIDOR',onward:'towards the Grand Hall',own,...DOOR_LOOK}))mark(box(1.4,2.6,.14,green,cx,1.3,z1-.2,root),exit);
       scene.add(root);
+    }
+    // A photograph in a dark oak frame, opening large in the picture card; its texture is the 768-pixel copy.
+    function hang(key){
+      const p=PICTURES[key],{cx,cz,w,d}=ROOM,g=new THREE.Group(),y=key==='arruty'||key==='chistera'?1.65:1.7;
+      if(p.wall==='south'){g.position.set(cx+p.along,y,cz+d/2-.17);g.rotation.y=Math.PI}
+      else if(p.wall==='west'){g.position.set(cx-w/2+.17,y,cz+p.along);g.rotation.y=Math.PI/2}
+      else{g.position.set(cx+w/2-.17,y,cz+p.along);g.rotation.y=-Math.PI/2}
+      root.add(g);const width=p.width,height=width*p.aspect;
+      const data={type:'basque-picture',picture:key,title:PICTURE_CARDS[key][0],author:PICTURE_CARDS[key][1],action:'LOOK CLOSELY'};
+      const frame=mark(box(width+.12,height+.12,.04,std({color:0x2a180a,roughness:.6}),0,0,0,g),data);
+      const mat=std({color:0x7a7468,roughness:.9}),sheet=mark(add(own(new THREE.PlaneGeometry(width,height)),mat,0,0,.025,g),data);
+      try{new THREE.TextureLoader().load(`${pictures}${p.file}-wall.jpg`,texture=>{if(!root)return texture.dispose?.();texture.colorSpace=THREE.SRGBColorSpace;own(texture);mat.map=texture;mat.color?.set?.(0xd8d2c4);mat.needsUpdate=true;
+        const image=texture.image;if(image?.width&&image?.height){const k=(image.height/image.width)/(height/width);sheet.scale.y=k;frame.scale.y=(height*k+.12)/(height+.12)}})}catch(e){}
     }
     function shelfSpot(group,offset,inset=.28){
       const {cx,cz,w,d}=ROOM;
@@ -283,6 +320,7 @@
       if(data.type==='basque-exit'){through(data,leave);return true}
       if(data.key==='kutxa'){tryChest();return true}
       if(data.key==='txalaparta'){play();return true}
+      if(data.type==='basque-picture'){const p=PICTURES[data.picture];if(showPicture)showPicture({kicker:'THE BASQUE ROOM',title:data.title,src:`${pictures}${p.file}.jpg`,caption:data.author,credit:p.credit});else showNotice(`${data.title}: ${data.author}`,12);return true}
       if(data.type==='basque-card'){showNotice(`${data.title}: ${data.author}`,data.author.length>300?17:data.author.length>140?12:9);return true}
       return false}
 
@@ -301,7 +339,7 @@
       if(chest&&chest.open!==chest.target){chest.open=isReduced()?chest.target:Math.min(chest.target,chest.open+dt*1.2);chest.hinge.rotation.x=-chest.open*1.25}
       if(fire)fire.glowMat.emissiveIntensity=1.15+Math.sin(t*4.1)*.18+Math.sin(t*11.3)*.08}
     buildDoor();
-    return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,catalogue,door:DOOR,room:ROOM,groups:GROUPS,quotes:QUOTES,cards:CARDS,seatBooks:seatIds,
+    return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,catalogue,door:DOOR,room:ROOM,groups:GROUPS,quotes:QUOTES,cards:CARDS,pictures:PICTURES,pictureCards:PICTURE_CARDS,seatBooks:seatIds,
       get built(){return !!root},get books(){return books.slice()},get found(){return !!chest?.found||wasFound()},get tries(){return tries},
       zoneAt:(x,z)=>contains(x,z)?'basque-room':null};
   };
