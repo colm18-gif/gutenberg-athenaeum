@@ -33,6 +33,6 @@
     document.getElementById('letterCopy').addEventListener('click',async()=>{const draft=letter();copyText.value='To: '+address+'\nSubject: '+draft.heading+'\n\n'+draft.body;try{await navigator.clipboard.writeText(copyText.value);status.textContent='Letter copied. Paste it into an email to '+address+'.'}catch(error){copyText.classList.remove('hidden');copyText.focus();copyText.select();status.textContent='Select and copy the letter below, then paste it into your email.'}});
     document.getElementById('closeLetter').addEventListener('click',close);
     window.addEventListener('keydown',event=>{if(dialog.classList.contains('hidden'))return;event.stopImmediatePropagation();if(event.code==='Escape'){event.preventDefault();close();return}if(event.code==='Tab'){const fields=[...dialog.querySelectorAll('input,textarea,button,a')].filter(el=>!el.classList.contains('hidden'));const first=fields[0],last=fields.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}}},true);
-    return {open,close,interact(object){if(object?.userData?.type!==data.type)return false;open();return true},get isOpen(){return !dialog.classList.contains('hidden')}};
+    return {pen:{pen,feather},open,close,interact(object){if(object?.userData?.type!==data.type)return false;open();return true},get isOpen(){return !dialog.classList.contains('hidden')}};
   };
 })();
