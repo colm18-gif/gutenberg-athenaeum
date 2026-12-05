@@ -1,33 +1,13 @@
-# A railway room (5 December 2026): what railway books does Gutenberg hold?
-subject? railroad
-subject? railway
-subject? locomotive
-Stephenson ; Smiles ;
-Thrilling Stories of the Railway ; ;
-Railway Adventures ; ;
-Our Iron Roads ; ;
-Railways of England ; Acworth ;
-Railroad Builders ; ;
-Story of the Railroad ; Warman ;
-Tales of an Engineer ; Warman ;
-Short Rails ; Warman ;
-; Packard ; en
-Octopus ; Norris ;
-Locomotive ; ;
-Railway ; ; en
-Railroad ; ; en
-Across the Plains ; Stevenson ;
-Amateur Emigrant ; Stevenson ;
-Round the Fire ; Doyle ;
-Brunel ; ;
-Trevithick ; ;
-Iron Horse ; ;
-Dombey ; Dickens ;
-Day's Work ; Kipling ;
-Claudius Bombarnac ; ;
-Steam.Engine ; ;
-Train ; ; en
-Signal ; ; en
-Bradshaw ; ;
-Swindon ; ;
-Mechanics' Institut ; ;
+# A railway room (5 December 2026): what do the cards say?
+wp Mechanics' Institute, Swindon
+wp Rainhill trials
+wp Railway time
+wp Bradshaw's Guide
+wp Dublin and Kingstown Railway
+wp Edmondson railway ticket
+wp Liverpool and Manchester Railway
+wp Stockton and Darlington Railway
+wp The Signal-Man
+wp Railway Mission
+wp Railway preservation
+wp Talyllyn Railway
