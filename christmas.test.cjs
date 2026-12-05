@@ -46,8 +46,15 @@ test('the tree and calendar are wired into the hall, Clio climbs the tree, and ?
   assert.doesNotMatch(src,/new THREE\.(Point|Spot|Directional)Light/,'no lights of its own');
   // Clear of the return table, the support box and the Kipling case, and inside the hall.
   const tree=src.match(/const TREE=\{x:(-?[\d.]+),z:(-?[\d.]+)/).slice(1).map(Number),cal=src.match(/const CALENDAR=\{x:(-?[\d.]+),z:(-?[\d.]+)/).slice(1).map(Number);
-  for(const [x,z] of [tree,cal]){assert.ok(Math.abs(x)<17&&Math.abs(z)<29);assert.ok(Math.hypot(x+7,z-22)>2.5,'clear of the support box');assert.ok(z>8.5,'south of the return tables')}
+  for(const [x,z] of [tree,cal]){assert.ok(Math.abs(x)<17&&z<30.3,'inside the hall');assert.ok(Math.hypot(x+7,z-22)>2.5,'clear of the support box');assert.ok(z>8.5,'south of the return tables')}
   assert.ok(Math.hypot(tree[0]-cal[0],tree[1]-cal[1])>2.6,'the tree and the calendar do not touch');
+  // Spread out, not bunched (5 December 2026): the calendar stands against the south wall between the Time Machine's
+  // door and the Irish Room's, and from the arrival on the rug the tree hides neither the botanist's portrait nor the
+  // round door. (The hall's west wall is at x -18.75; the portrait spans z 17.3 to 20.8, the round door 21.1 to 24.7.)
+  assert.ok(cal[1]>29.9&&cal[0]>-12&&cal[0]<-10.4,'the calendar is against the south wall, between the two doors');
+  const az=(x,z)=>Math.atan2(24-z,-x),half=1.65/Math.hypot(tree[0],tree[1]-24),t=az(...tree);
+  for(const [name,z0,z1] of [['portrait',17.3,20.8],['round door',21.1,24.7]]){const a0=az(-18.75,z1),a1=az(-18.75,z0);
+    assert.ok(t+half<a0||t-half>a1,`from the rug the tree stands clear of the ${name}`)}
 });
 
 test('a door’s passage is read whole in a card, and the gold plate stands clear of its brass mount',()=>{

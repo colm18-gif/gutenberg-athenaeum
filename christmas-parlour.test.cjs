@@ -11,12 +11,13 @@ test('the Christmas parlour is wired like the other rooms',()=>{
   assert.match(src,/if\(inside\|\|near&&\(root\|\|window\.libraryMayBuild\?\.\(\)!==false\)\)activate\(\)/);
   assert.match(src,/signTexture\('THE GRAND HALL'\)/,'its way out names the hall');
 });
-test('the toy cupboard stands in the hall only in season, beside the tree and clear of the round door',()=>{
+test('the toy cupboard stands in the hall only in season, against the west wall under the stopped clock',()=>{
   assert.match(src,/const season=forced\|\|inSeason\(now\(\)\)/);
   const [,x,z]=src.match(/const HALL=\{x:(-?[\d.]+),z:(-?[\d.]+)/).map(Number);
-  const tree=fs.readFileSync('christmas.js','utf8').match(/const TREE=\{x:(-?[\d.]+),z:(-?[\d.]+)/).slice(1).map(Number);
-  assert(Math.hypot(x-tree[0],z-tree[1])<5,'beside the tree');
-  assert(x>-14,'out from the west wall, so the Horologist’s round door is not hidden');
+  // Against the wall (5 December 2026: standing out in the floor beside the tree, it crowded the corner), between the
+  // Austen Room's door (z to 14.3) and the botanist's portrait (from z 17.3), under Hatter's clock; 1.4 m wide.
+  assert(x<-18.3,'against the west wall');
+  assert(z-.7>14.4&&z+.7<17.3,'clear of the Austen door and under the clock, not the portrait');
 });
 test('the room stands far from every other place',()=>{
   const [,cx,cz]=src.match(/const ROOM=\{cx:(-?\d+),cz:(-?\d+)/).map(Number);

@@ -919,8 +919,10 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Her lines show outside the hall only while she is asleep in the reader's room (`clioCorner.away`; otherwise
   `showNotice` keeps her news to the hall).
 - Christmas (`christmas.js`, 4 December 2026, the owner's wish): from 1 December to Twelfth Night (6 January), or any
-  day with `?christmas` (`?room=christmas`, `advent`, `christmas-tree`, `advent-calendar`), in the open floor of the Grand
-  Hall's south-west quarter, left of a reader coming in. A tree dressed as in the 1840s after the Illustrated London
+  day with `?christmas` (`?room=christmas`, `advent`, `christmas-tree`, `advent-calendar`), in the Grand Hall's
+  south-west quarter, left of a reader coming in: the tree in the floor south of the round door (from the rug it hides
+  neither the botanist's portrait nor that door), the calendar against the south wall between the Time Machine's and
+  the Irish Room's doors (spread out on 5 December 2026: bunched in the floor with the toy cupboard, they looked cramped). A tree dressed as in the 1840s after the Illustrated London
   News's Windsor engraving of December 1848 (drawn candles whose flames flicker, gilt walnuts, apples, paper cornucopias,
   little books, all InstancedMeshes; a star; parcels; a red baize skirt; no light); a second look offers Andersen's The
   Fir Tree. Beside it the Advent calendar: twenty-four doors (`ADVENT`), each opening from its own day (`?advent=N` acts as
@@ -932,7 +934,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
 - The Christmas parlour (`christmas-parlour.js`, x 3600, z 0; `?room=christmas-parlour`, `nutcracker`, `stahlbaum`,
   `mouse-king`, `christmas-room`; 4 December 2026, the owner's wish): the Stahlbaums' parlour on Christmas Eve in
   Hoffmann's Nutcracker and the King of Mice. In season (as `christmas.js`, or `?christmas`) a glass-fronted toy cupboard
-  stands beside the hall's tree (`HALL`, x −11.6, z 23.4, out from the wall so the Horologist's round door shows): the
+  stands beside the hall's tree (`HALL`, against the west wall under the Hatter's stopped clock, between the Austen door and the botanist's portrait): the
   nutcracker on its shelf bows, the doors open and the reader steps through; in the room, Marie's cupboard on the south
   wall (THE GRAND HALL) leads back. Inside: striped paper, a tall tree hung with gold and silver apples, sugared almonds
   and tapers (instanced; the story's tree stood on a table, and the card says so), a fire (flickering) and a candle
@@ -1053,7 +1055,8 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
 - Keys & controls (29 November 2026): a card (`#controls` in `index.html`, `openControls` in game.js) lists every key, the
   touch controls and a controller's buttons, opened from the pause menu, from Settings, with ? or a controller's Select;
   on a phone the touch section comes first. A new key or button goes on it too (`controls.test.cjs` checks every key it
-  names is handled). Full screen is the pause menu's button and F (hidden where the browser cannot). Controllers use the
+  names is handled). On a phone held sideways (`max-height:480px`) the touch controls are smaller and spaced further apart (5 December
+  2026). Full screen is the pause menu's button and F (hidden where the browser cannot). Controllers use the
   Gamepad API's standard layout, polled only while one is connected: `padMoveX`/`padMoveY` walk as the touch stick
   does, the right stick looks, and when the reader is not walking the d-pad and A steer the topmost open panel (`PANELS`).
 - Every chair, sofa and bench is one of the library's seats: build it with `chair()`/`sofa()`/`bench()` in game.js, or
