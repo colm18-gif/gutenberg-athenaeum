@@ -1,13 +1,11 @@
-# A Basque room (5 December 2026): Basque Wikisource (Wikiteka) read as the New books workflow would. The author pages
-# each book links to, the page names of Agirre's novels and Etxepare, then a trial of each.
-ws!@eu Gero
-ws?@eu Kresala
-ws?@eu Garoa
-ws?@eu Linguae Vasconum Primitiae
-ws?@eu Iparraguirre Gernikako arbola
-ws?@eu Xabiertxo
-ws-try@eu Gero ; Axular
-ws-try@eu Kresala ; Txomin Agirre
-ws-try@eu Garoa ; Txomin Agirre
-ws-try@eu Linguae Vasconum Primitiae ; Bernat Etxepare
-ws-try@eu Xabiertxo ; Ixaka Lopez Mendizabal
+# A Basque room (5 December 2026), second round: how Garoa's chapters are reached, Kresala's index (is the rest of the
+# novel there?), the authors' pages, and trials of Etxepare under its page's own name and Mogel's Peru Abarka.
+ws!@eu Garoa
+ws!@eu Garoa/Irakurleari
+ws!@eu Egilea:Txomin Agirre
+ws!@eu Aurkibide:Kresala (1906).djvu
+ws!@eu Linguae vasconum primitiae
+ws!@eu Peru Abarka
+ws-try@eu Linguae vasconum primitiae ; Bernat Etxepare
+ws-try@eu Peru Abarka ; Juan Antonio Mogel
+ws-try@eu Garoa/Irakurleari ; Txomin Agirre
