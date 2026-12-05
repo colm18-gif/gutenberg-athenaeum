@@ -128,7 +128,7 @@
       const northSpots=count=>{const out=[];for(let i=0;i<count;i++){const half=i%2,k=Math.floor(i/2),row=k<3?0:1,col=k%3;out.push({x:(half?cx+2.6:cx-2.6)+(half?1:-1)*col*1.3,z:cz-d/2+.3,y:row?3.05:1.65,yaw:0})}return out};
       // Three a tier since December 2026 (two books in Irish from the Internet Archive's scans joined Gutenberg's four).
       const doorSpots=count=>{const out=[];for(let i=0;i<count;i++)out.push({x:cx-2.16-(i%3)*.84,z:cz+d/2-.3,y:i<3?1.65:2.95,yaw:Math.PI});return out};
-      const spots={myth:wallSpots(-1,10),revival:wallSpots(1,10),writers:northSpots(12),gaeilge:doorSpots(4)};
+      const spots={myth:wallSpots(-1,10),revival:wallSpots(1,10),writers:northSpots(12),gaeilge:doorSpots(ROOM_FOR.gaeilge)};
       for(const group of groups){
         group.books.forEach((book,i)=>placeBook(book,spots[group.key][i],geometry,group.key));
         if(group.key==='myth'||group.key==='revival'){const s=spots[group.key][0];for(const y of [1.55,2.85])box(.34,.05,9.6,MAT.darkWood,s.x,y-.5,cz-.6,root);const label=sign(root,group.name,group.sub,2.9,.52,s.x+(group.key==='myth'?.08:-.08),4.05,cz-.6);label.rotation.y=s.yaw;mark(label,{type:'irish-card',title:group.name,author:group.sub+'.',action:'READ'});block(s.x,cz-.6,.7,10)}
