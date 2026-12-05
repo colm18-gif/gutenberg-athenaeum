@@ -43,7 +43,7 @@
     sign:['The Railway Room','The waiting room of a country junction on a winter night, with the fire made up and the gas lit. The library keeps its railway books here: stories either side of the fire, the lines and the people who worked them on the west wall, and the engineers by the door.'],
     rocket:['Stephenson’s Rocket','A model of the Rocket, built by George and Robert Stephenson for the Rainhill trials, held from 6 to 14 October 1829 to decide whether locomotives should work the nearly finished Liverpool and Manchester Railway. Ten engines were entered and five were able to run; the Rocket was the only one to complete the trials, and was declared the winner. The directors accepted that locomotives should work the line, and the Stephensons were given the contract to build them.'],
     clock:['Railway time','The station clock keeps the reader’s own time. Before the railways every town kept its own, a few minutes ahead of or behind London’s. The Great Western Railway was the first to run on London time, in November 1840, and the other companies in Great Britain followed over the next seven years; Parliament made a single standard time the law on 2 August 1880. Ireland kept Dublin time, twenty-five minutes behind London’s, until October 1916.'],
-    bradshaw:['Bradshaw','George Bradshaw’s company in Manchester published the first collected railway timetables on 19 October 1839, a cloth-bound book for sixpence. Guides under his name went on long after his death in 1853, for Great Britain and Ireland and for Continental Europe, India and further afield, and “Bradshaw” became the word for a railway guide.'],
+    bradshaw:['Bradshaw','George Bradshaw’s company in Manchester published the first collected railway timetables on 19 October 1839, a cloth-bound book for sixpence. Guides under his name went on long after his death in 1853, for Great Britain and Ireland and for Continental Europe, India and further afield, and a Bradshaw became the word for any railway guide.'],
     ticket:['An Edmondson ticket','A little card ticket, printed and numbered in advance, of the kind Thomas Edmondson devised in the 1830s while he was a station master on the Newcastle and Carlisle Railway. Before them, clerks wrote each ticket out by hand; numbered tickets were quicker to issue, and the takings could be checked against the numbers left unsold. British Rail issued the last of them in 1990.'],
     rainhill:['Rainhill, 1829','A poster for the trials at Rainhill in Lancashire, in October 1829: a level mile of the Liverpool and Manchester Railway, and a prize of five hundred pounds for the best locomotive. Drawn for the library.'],
     kingstown:['Dublin and Kingstown, 1834','A poster for the Dublin and Kingstown Railway, Ireland’s first passenger railway, opened in 1834 between Westland Row in Dublin and the harbour at Kingstown, now Dún Laoghaire. It has been called the world’s first commuter railway. Drawn for the library.'],
@@ -67,7 +67,7 @@
     const DOOR_LOOK={style:'painted',color:0x1f4a35,frame:null,glazed:true,fanlight:false,cornice:false,pediment:false,width:1.2,height:2.4};
     const through=(data,go)=>doorKit&&data.kit?doorKit.pass(data.kit,data,go):go();
     const wasFound=()=>{try{return storage?.getItem(FOUND_KEY)==='1'||/[?&](signalman|signal-man)\b/.test(search)}catch(e){return false}};
-    let root=null,time=0,lastNeeded=-1e9,lastInside=-1e9,fire=null,clock=null,bell=null,spectre=null,bench=null,door=null,nextRing=0,ringUntil=-1,heardRing=false;
+    let root=null,time=0,lastNeeded=-1e9,lastInside=-1e9,fire=null,clock=null,bell=null,spectre=null,bench=null,door=null,nextRing=0,ringUntil=-1e9,heardRing=false;
     const owned=[],ours=[],books=[],blockers=[],seatIds=[];
     const own=thing=>{owned.push(thing);return thing};
     const std=params=>own(new THREE.MeshStandardMaterial(params));
@@ -297,11 +297,11 @@
     function look(){
       if(!spectre)return;
       if(spectre.found||!(ringing()||time-ringUntil<10)){showNotice(`${CARDS.window[0]}: ${CARDS.window[1]}`,11);return}
-      if(spectre.t>=0)return;spectre.t=0;spectre.body.visible=spectre.shoulder.visible=true;ringUntil=-1;
+      if(spectre.t>=0)return;spectre.t=0;spectre.body.visible=spectre.shoulder.visible=true;ringUntil=-1e9;
       showNotice(`By the red light at the tunnel’s mouth someone is standing. A voice comes up the cutting, hoarse with shouting: ${q('halloa')}`,7)}
     const STEPS=[[5,()=>showNotice(`${q('lookout')} The left arm is across the face; the right arm waves, violently.`,7)],
-      [11,()=>showNotice(`It is the action of an arm gesticulating with the utmost passion: ${q('clear')}`,8)],
-      [18,()=>{reveal(true);try{storage?.setItem(FOUND_KEY,'1')}catch(e){}analytics?.track('Mystery Solved',{mystery:'railway-signalman'});
+      [11,()=>showNotice(`It is the action of an arm gesticulating with the utmost passion and vehemence: ${q('clear')}`,8)],
+      [18,()=>{reveal(true);try{storage?.setItem(FOUND_KEY,'1')}catch(e){}analytics?.track('Secret Found',{secret:'railway-signalman'});
         showNotice(spectre.book?`There is nobody by the red light now. On the bench under the window lies a book that was not there before: ${spectre.book.title}, which holds Dickens’s story of the Signal-Man.`:'There is nobody by the red light now.',12)}]];
     function haunt(dt){
       if(!spectre||spectre.t<0)return;const before=spectre.t;spectre.t+=dt;for(const [at,run] of STEPS)if(before<at&&spectre.t>=at)run();

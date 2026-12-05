@@ -14,7 +14,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   (`styles.css?v=` in `index.html`): bump it whenever the stylesheet changes, or readers keep the old one from their cache.
 - Rooms behind doors (`evening-room.js`, `learners-room.js`, `periodicals-room.js`, `international-wing.js`,
   `crusoe-island.js`, `mars.js`, `poe-room.js`, `irish-room.js`, `map-room.js`, `medicine-room.js`, `set-texts-room.js`,
-  `austen-room.js`, `burns-room.js`, `canada-room.js`, `long-corridor.js`, `dickinson-room.js`, `gulliver-room.js`, `nemo-room.js`, `within-room.js`, `naturalist-room.js`, `forest.js`, `walden.js`, `uncatalogued-room.js`, `bindery-room.js`, `camera-obscura.js`)
+  `austen-room.js`, `burns-room.js`, `canada-room.js`, `long-corridor.js`, `dickinson-room.js`, `gulliver-room.js`, `nemo-room.js`, `within-room.js`, `naturalist-room.js`, `forest.js`, `walden.js`, `uncatalogued-room.js`, `bindery-room.js`, `camera-obscura.js`, `railway-room.js`)
   are built only when the reader approaches and freed ~25 s after they leave. So are the Room of Chance (its portrait
   stays), the Lost Property Office (its hatch stays) and the high staircase, Rocket Hall, Moon and rocket cabin (`high-staircase.js`: only its door in the west wing
   is built at startup; a stair book carried away keeps it). The basement and the roof garden, built in `game.js` on a first visit, are
@@ -623,6 +623,25 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   on the platform's south wall (hung in the platform's group once the railway is built) leads back. The long way beyond
   the Repository stays. Footsteps in the subway are stone; on the platforms and in the train they are the library's
   ordinary ones (`footstepSurface` gives the railway no surface of its own, at the owner's wish). `?room=subway` (`station`, `trains`, `railway`, `night-train`).
+- The Railway Room (`railway-room.js`, x 3900, z −300, 12 m by 9 m; `?room=railway-room`, `railways`, `railway-books`,
+  `waiting-room`, `signalman`; 5 December 2026, the owner's wish, for railway societies): the waiting room of a country
+  junction on a winter night, through a green glazed door marked WAITING ROOM, under a double-faced enamel sign on a
+  bracket, in the Station Subway's east wall (x 1261.8, z −614, between the ticket machine and the Collections Depot
+  poster). The door is hung in the subway's group (`stationSubway.root`) whenever the subway is built, so it goes when
+  the subway is freed; the way out is THE STATION SUBWAY, `onward` towards the Grand Hall, and `leave` builds the subway
+  first. Inside: green matchboard and cream paint, a coal fire (its glow flickers), a station clock keeping the reader's
+  time, the Rocket under glass, a table with a Bradshaw and an Edmondson ticket, posters of Rainhill (1829) and the Dublin
+  and Kingstown (1834), a noticeboard for the railway societies (the Talyllyn, built 1865, saved by volunteers in 1951),
+  a single-needle telegraph instrument with its bell, a window on a deep cutting with a tunnel and a red light, two
+  slatted benches (seats), one gas lamp (the room's one light). Shelves `railway-stories` either side of the fire (after
+  the library's own Railway Children, Mugby Junction, Across the Plains, The Iron Horse, The Man in Lower Ten, The Day's
+  Work, The Octopus, Claudius Bombarnac and Round the Fire Stories, `OWN`), `railway-lines` on the west wall and
+  `railway-engineers` either side of the door, in `data/new-books.js`. The secret is the Signal-Man's: now and then the
+  bell on the instrument quivers and makes no sound; looking out of the window while it does (or within 10 s) shows a
+  figure by the red light, the left arm across the face and the right arm waving, with his cries, and then Dickens's
+  Three Ghost Stories (`railway-signalman`) is on the bench under the window, found for good (`athenaeum-railway-signalman`;
+  `?signalman`). Every word given to the Signal-Man (`QUOTES`) is checked against `texts/pg27924.txt` by a test, and
+  every “quotation” on a card must be one of them. Cards keep to what is well attested.
 - The Lost Property Office (`book-lift.js`, x 500, z 220) is reached by a book lift, not a door: a dumbwaiter hatch in the
   west wing's south wall (x −33.9, set in the wainscot between the hidden passage and the STAFF · SORTING door). Ring the
   bell and the shutter rolls up; the reader rides the car down a shaft (floors painted on its wall: WEST WING, BASEMENT,
@@ -1229,7 +1248,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   is often slow; Project Gutenberg's `cache/epub/feeds/pg_catalog.csv` (fetched in a workflow) is the reliable way
   to find a book's number in a given language.
 - `/?book=ID` opens a book in the reader; `/?room=mars` (international-wing or es, portuguese-room or pt, chinese-room or zh, french-room or fr, latin-room or la, italian-room or it, ukrainian-room or uk, evening-room, periodicals-room, learners-room, subway, boathouse,
-  daily-room, long-corridor, bindery, camera-obscura, arctic, ships-in-bottles, montserrat, pitcairn, tristan, st-helena, norfolk, faroe, galapagos, boullee, dickinson, scrooge, poe, irish, maps, medicine, naturalist, walden, mountain, austen, burns, canada, nemo, forest, carpathians, within, set-texts, voynich, chance, uncatalogued, antipodes, australia, nz, africa, moon, rocket-hall, consulting-room, time-laboratory, lost-kingdoms, verne-rooms, kipling, forest-song, attic, waterford, christmas, christmas-parlour) goes to a room.
+  daily-room, long-corridor, bindery, camera-obscura, arctic, ships-in-bottles, montserrat, pitcairn, tristan, st-helena, norfolk, faroe, galapagos, boullee, dickinson, scrooge, poe, irish, maps, medicine, naturalist, walden, mountain, austen, burns, canada, nemo, forest, carpathians, within, set-texts, voynich, chance, uncatalogued, antipodes, australia, nz, africa, moon, rocket-hall, consulting-room, time-laboratory, lost-kingdoms, verne-rooms, kipling, forest-song, attic, waterford, christmas, christmas-parlour, railway-room) goes to a room.
 - `scripts/repair-texts.mjs` (weekly Repair texts workflow) replaces any damaged bundled text, then bundles any catalogue
   book from Gutenberg that has no text of its own (`--missing` lists them). A book without one is fetched live from
   gutenberg.org in the reader's browser, and when that fails the reader gets an "offline shelf copy": keep them bundled.
