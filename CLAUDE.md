@@ -934,7 +934,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
 - The Christmas parlour (`christmas-parlour.js`, x 3600, z 0; `?room=christmas-parlour`, `nutcracker`, `stahlbaum`,
   `mouse-king`, `christmas-room`; 4 December 2026, the owner's wish): the Stahlbaums' parlour on Christmas Eve in
   Hoffmann's Nutcracker and the King of Mice. In season (as `christmas.js`, or `?christmas`) a glass-fronted toy cupboard
-  stands beside the hall's tree (`HALL`, against the west wall under the Hatter's stopped clock, between the Austen door and the botanist's portrait): the
+  stands in the hall (`HALL`, against the west wall under the Hatter's stopped clock, between the Austen door and the botanist's portrait): the
   nutcracker on its shelf bows, the doors open and the reader steps through; in the room, Marie's cupboard on the south
   wall (THE GRAND HALL) leads back. Inside: striped paper, a tall tree hung with gold and silver apples, sugared almonds
   and tapers (instanced; the story's tree stood on a table, and the card says so), a fire (flickering) and a candle
