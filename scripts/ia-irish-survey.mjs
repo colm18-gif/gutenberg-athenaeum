@@ -13,14 +13,19 @@
 // earlier is public domain in the United States, but in Ireland a book is in copyright until 70 years after its
 // author's death, so each candidate's author must still be checked by hand.
 //
-// node scripts/ia-irish-survey.mjs [--max 200] [--from 1500] [--to 1929]
+// node scripts/ia-irish-survey.mjs [--max 200] [--from 1500] [--to 1929] [--lang irish|basque]
+//
+// --lang basque (5 December 2026, for a Basque room) does the same for books in Basque (Euskara): its common words
+// (eta, da, ez, zen…, in the old spellings too: cen, eguin, Jaincoa…) against English, Spanish and French ones, since
+// Basque books were often printed facing Spanish or French. Spain keeps a book in copyright for 80 years after its
+// author's death if they died before 1987, France for 70: check each author by hand there too.
 
 import {writeFileSync,mkdirSync} from 'node:fs';
 
 const arg=(name,d)=>{const i=process.argv.indexOf('--'+name);return i>0?process.argv[i+1]:d};
-const MAX=+arg('max',200),FROM=+arg('from',1500),TO=+arg('to',1929);
+const MAX=+arg('max',200),FROM=+arg('from',1500),TO=+arg('to',1929),LANG=arg('lang','irish');
 const UA={'User-Agent':'library-after-dark-survey/1.0 (public-domain texts survey)'};
-const LANGS=['Irish','irish','gle','ga','Gaelic','gaelic','Irish Gaelic','English/Irish','Irish/English','Irish: Seanchló Nua','Irish; English','English; Irish'];
+const IRISH_LANGS=['Irish','irish','gle','ga','Gaelic','gaelic','Irish Gaelic','English/Irish','Irish/English','Irish: Seanchló Nua','Irish; English','English; Irish'];
 
 const IRISH=new Set(('agus an na ar do go is le sé sí siad bhí tá níl ag ann ach gan nach mar ó óna ina sin seo iad '+
   'mé tú sinn sibh é í dhó dhe air uirthi orthu leis léi leo dhom dhuit fé faoi chun ní níor gur gurb cad cé conas '+
@@ -31,6 +36,26 @@ const IRISH=new Set(('agus an na ar do go is le sé sí siad bhí tá níl ag an
 const ENGLISH=new Set('the and of to in that it was he for with his as on be at by this had not are but from or have which'.split(' '));
 const SCOTS=new Set('gu tha bha anns air ach cha chan agam thu iad dhomh orm'.split(' '));
 const SCOTS_ONLY=new Set(['gu','tha','bha','anns','cha','chan']);
+
+const BASQUE=new Set(('eta da ez du zen bat ere baina ba bere dira zuen dute hau hori hura nik zuk gu ni zu bai edo nola '+
+  'zer non noiz zein beti orain gero oso ongi ondo bezala baino arte gabe gaur egun jauna jainkoa jaungoikoa euskara '+
+  'eskuara euskera euskal eskual etxe etxea aita ama haur zuten dut dugu izan egin ditu zituen baitzen zela dela baita '+
+  'gure zure haren beren dago zegoen ziren dute duela zuela behar nahi ezin ezta hemen han hor orduan bada beraz '+
+  'cen cela ceren baitcen guciac gucia guztiz guztiak eguin eguiten eguin jaincoa jaungoicoa cer non noiz nola eche '+
+  'echea etche etchea aitac amac çuen çuten çan çala cegoen gueroz guero ceruan lurrean').split(/\s+/).filter(Boolean));
+const OTHERS=new Set(('the and of to in that it was he for with his as on be at by this had not are but from or have which '+
+  'el la los las del que en por con para una uno sus pero como más fue era sobre este esta '+
+  'le les des du et est une dans pour qui pas sur ce il elle au aux ont été').split(/\s+/).filter(Boolean));
+// What each language's survey reads: the Archive's names for it, its common words, the words of the languages it is
+// printed beside, one-letter words that are its own, and the name its verdicts and report go under.
+const PROFILES={
+  irish:{name:'Irish',report:'irish-archive',langs:IRISH_LANGS,own:IRISH,other:ENGLISH,singles:['a','i','ó','é','í','á'],scots:true,
+    listed:'in Irish or Gaelic',beside:'English'},
+  basque:{name:'Basque',report:'basque-archive',own:BASQUE,other:OTHERS,singles:['a','e','o'],scots:false,
+    langs:['Basque','basque','baq','eus','eu','Euskara','euskara','Euskera','Basque; Spanish','Spanish; Basque','Basque; French','French; Basque','Spanish/Basque','Basque/Spanish'],
+    listed:'in Basque',beside:'English, Spanish or French'}};
+const P=PROFILES[LANG];if(!P)throw new Error(`--lang ${LANG}: one of ${Object.keys(PROFILES).join(', ')}`);
+const LANGS=P.langs;
 
 async function get(url,opts={},tries=3){
   for(let t=0;t<tries;t++){
@@ -69,10 +94,10 @@ async function sample(id){
 function measure(text){
   const words=(text.toLowerCase().normalize('NFC').match(/\p{L}+/gu)||[]);
   const n=words.length||1;
-  const irish=words.filter(w=>IRISH.has(w)).length/n;
-  const english=words.filter(w=>ENGLISH.has(w)).length/n;
-  const scotsOnly=words.filter(w=>SCOTS_ONLY.has(w)).length/n;
-  const singles=words.filter(w=>w.length===1&&!['a','i','ó','é','í','á'].includes(w)).length/n;
+  const irish=words.filter(w=>P.own.has(w)).length/n;
+  const english=words.filter(w=>P.other.has(w)).length/n;
+  const scotsOnly=P.scots?words.filter(w=>SCOTS_ONLY.has(w)).length/n:0;
+  const singles=words.filter(w=>w.length===1&&!P.singles.includes(w)).length/n;
   const chars=[...text.replace(/\s/g,'')];
   const odd=chars.filter(c=>!/[\p{L}0-9.,;:!?'"’‘“”()\-–—]/u.test(c)).length/(chars.length||1);
   const dotted=(text.match(/[ḃċḋḟġṁṗṡṫ]/gi)||[]).length;
@@ -80,12 +105,12 @@ function measure(text){
   let verdict;
   if(words.length<300)verdict='too little text';
   else if(scotsOnly>0.01&&scotsOnly*3>irish)verdict='Scottish Gaelic?';
-  else if(irish<0.06&&english>0.1)verdict='mostly English';
-  else if(irish<0.06)verdict='not readable as Irish';
-  else if(noise>0.12)verdict='Irish, badly read';
-  else if(english>0.06)verdict='Irish with English';
-  else if(noise>0.06)verdict='Irish, fair reading';
-  else verdict='Irish, clean reading';
+  else if(irish<0.06&&english>0.1)verdict=P.scots?'mostly English':'mostly '+P.beside;
+  else if(irish<0.06)verdict=`not readable as ${P.name}`;
+  else if(noise>0.12)verdict=`${P.name}, badly read`;
+  else if(english>0.06)verdict=`${P.name} with ${P.beside}`;
+  else if(noise>0.06)verdict=`${P.name}, fair reading`;
+  else verdict=`${P.name}, clean reading`;
   const score=words.length<300?0:irish*(1-Math.min(1,noise*4))*(english>0.06?0.6:1);
   const mid=text.slice(Math.floor(text.length/2)).replace(/\s+/g,' ').trim().slice(0,220);
   return {words:words.length,irish,english,scotsOnly,singles,odd,noise,dotted,verdict,score,mid}}
@@ -97,7 +122,7 @@ const pct=x=>(100*x).toFixed(1)+'%';
 const cell=s=>String(s).replace(/\|/g,'/').replace(/\s+/g,' ').trim();
 
 const found=await search();
-console.log(`The Archive lists ${found.length} texts in Irish or Gaelic from ${FROM} to ${TO}; sampling the ${Math.min(MAX,found.length)} most downloaded.`);
+console.log(`The Archive lists ${found.length} texts ${P.listed} from ${FROM} to ${TO}; sampling the ${Math.min(MAX,found.length)} most downloaded.`);
 const chosen=found.slice(0,MAX);
 const rows=await pool(chosen,4,async(d,k)=>{
   const s=await sample(d.identifier);
@@ -111,15 +136,15 @@ rows.sort((a,b)=>b.score-a.score);
 
 const counts={};for(const r of rows)counts[r.verdict]=(counts[r.verdict]||0)+1;
 const lines=[];
-lines.push(`# Irish texts on the Internet Archive, ${FROM}–${TO}`,'',
+lines.push(`# ${P.name} texts on the Internet Archive, ${FROM}–${TO}`,'',
   `Listed: ${found.length}. Sampled: ${rows.length} (the most downloaded). Run ${new Date().toISOString().slice(0,10)}.`,'',
   'Verdicts: '+Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${k} ${v}`).join(', ')+'.','',
-  'Copyright is not settled here: check each author\'s death date (Ireland: life plus 70 years).','',
-  '| # | verdict | Irish | English | noise | words | year | title | author | identifier | sample |',
+  'Copyright is not settled here: check each author\'s death date ('+(P.scots?'Ireland: life plus 70 years':'Spain: life plus 80 for authors who died before 1987; France: life plus 70')+').','',
+  `| # | verdict | ${P.name} | ${P.scots?'English':'Other'} | noise | words | year | title | author | identifier | sample |`,
   '|---|---|---|---|---|---|---|---|---|---|---|');
 rows.forEach((r,i)=>lines.push(`| ${i+1} | ${r.verdict} | ${r.irish!=null?pct(r.irish):''} | ${r.english!=null?pct(r.english):''} | ${r.noise!=null?pct(r.noise):''} | ${r.words??''} | ${cell(r.year)} | ${cell(r.title).slice(0,90)} | ${cell(r.creator).slice(0,50)} | ${r.id} | ${cell(r.mid||'').slice(0,160)} |`));
 const report=lines.join('\n')+'\n';
 mkdirSync('survey',{recursive:true});
-writeFileSync('survey/irish-archive.md',report);
-writeFileSync('survey/irish-archive.json',JSON.stringify(rows,null,1));
+writeFileSync(`survey/${P.report}.md`,report);
+writeFileSync(`survey/${P.report}.json`,JSON.stringify(rows,null,1));
 console.log('\n'+report);

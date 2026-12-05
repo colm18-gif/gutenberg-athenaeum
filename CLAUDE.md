@@ -1177,7 +1177,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
 - Gutenberg and most external sites are blocked from the cloud sessions; GitHub Actions has the network. Anything that
   needs to fetch texts runs as a workflow. To find books' numbers, add lines to `scripts/catalog-queries.txt` (`title ; author ;
   language`, patterns are regexes) and push to a `claude/` branch: the Catalogue lookup workflow prints the matches from
-  Gutenberg's own catalogue in its log.
+  Gutenberg's own catalogue in its log. A line `ws-try@<lang> <page> ; <author>` (`scripts/wikisource-trial.mjs`, run by the
+  same workflow) reads a Wikisource book as the New books workflow would, without shelving it: the author check, its
+  length, opening, middle and end. The workflow can also be dispatched on the working branch itself.
 - Walls in the hall and reading rooms are Poly Haven sandstone laid out in metres, with contact shadows in the shader
   (`wall-finish.js`; build walls with `addBox` and a `photoWall` material). New Poly Haven models or materials: add
   them to `scripts/fetch-polyhaven-assets.mjs`; the Poly Haven assets workflow downloads, compresses and commits them.
@@ -1310,11 +1312,20 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
 - The Irish texts survey workflow (`scripts/ia-irish-survey.mjs`, 4 December 2026, after Foras na Gaeilge pointed to the
   Internet Archive's books in Irish) ranks the Archive's texts in Irish from 1929 or earlier by how much of each scan's
   text is Irish and how cleanly it was read, to choose books for the shelf in Irish (`irish-gaeilge`); its report is the
-  run's artifact. It settles no copyright: check each author's death date. Two are on the shelf from it (5 December
+  run's artifact. It settles no copyright: check each author's death date. Run by hand with `lang` `basque`
+  (5 December 2026), it surveys the Archive's books in Basque the same way, for a possible Basque room. Two are on the shelf from it (5 December
   2026): Hyde's An Sgéaluidhe Gaedhealach and Caoineadh Airt Uí Laoghaire; the shelf holds six. Foras na Gaeilge also pointed to a
   standardised Foras Feasa ar Éirinn on cadhan.com, asked about (not yet answered).
 - Gutenberg has no Hindi, Urdu or Bengali texts (Wikisource would be the source, now that `scripts/wikisource.mjs` exists; Urdu needs right-to-left reading)
   and only a handful in Irish (four are on the Irish Room's shelf, beside two from the Internet Archive); CELT (celt.ucc.ie) needs permission to republish.
+- A Basque room (looked into 5 December 2026, not built): Gutenberg has no books in Basque, but `scripts/wikisource.mjs`
+  now reads Basque Wikisource (Wikiteka, `eu`, author pages `Egilea:`, chapters linked as "Garoa - …"). Tried and read
+  whole: Axular's Gero (1643, author page Egilea:Pedro Agerre Axular), Agirre's Garoa (1912, all twenty chapters) and
+  Etxepare's Linguae vasconum primitiae (1545, page name in that case; Egilea:Bernart Etxepare). Kresala is only partly
+  transcribed there; Peru Abarka has no author page to check against; Xabiertxo's author died in 1977 (not public
+  domain in Spain). About the Basques on Gutenberg: Webster's Basque Legends (34902), Loti's Ramuntcho (9616), Mansfield's
+  Old Navarre (43609), Baring-Gould's Pyrenees (52061); Unamuno (died 1936) in Spanish; Baroja died in 1956 (public domain
+  in the US, not in Spain until 2037). Commons: Etxepare's 1545 book complete, pelota at San Sebastián 1915–1924.
 - The Spanish room's *María* (Jorge Isaacs) and Silva's *Poesías* are not on Gutenberg: es.wikisource would need
   `scripts/wikisource.mjs` to read Spanish Wikisource.
 - Keep the walk from the Grand Hall through the globe to the Antipodes working: it may be shown live in a talk.
