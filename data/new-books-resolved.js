@@ -3652,6 +3652,14 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 40975,
    "words": 103970
   },
+  "Th’ History o’ Haworth Railway": {
+   "id": 27849,
+   "words": 7449
+  },
+  "Handbook to the Severn Valley Railway": {
+   "id": 17612,
+   "words": 14412
+  },
   "Railway Adventures and Anecdotes": {
    "id": 31395,
    "words": 108353
