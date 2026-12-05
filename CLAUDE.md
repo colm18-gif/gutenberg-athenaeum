@@ -1072,6 +1072,11 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   sits beyond it, and the tour's first step is "Something fell. Go and see". Its cover holds a pencilled line to a room
   off this hall, shown in the tour's own box (`tour.aside`), so the first book hands the reader a first door. The
   marginalia leave it alone (`pencilled`). Plausible counts `First Book Opened` once a reader (`when`, `how`).
+- The room welcome (`WELCOME` in game.js's tour, 5 December 2026): a first-time reader who arrives by a `?room=` link
+  (how most letters bring people in) gets three steps in the tour's box (how to move, that things have cards and rooms
+  keep secrets, that the way out leads on and R goes to the Grand Hall), done for good (`athenaeum-room-welcome-done`);
+  the full tour, with the fallen book, then waits for their first time at the hall's entrance. Skipping the welcome
+  skips the tour too. Its second step counts a use through an `interact` wrapper kept outermost (`room-welcome.test.cjs`).
 - The way up to the roof garden is signed (29 November 2026, the owner's wish: readers arrive facing north and never
   saw the stairs, off to their right under the gallery). The stairs stay where they are (`roofWay` in game.js): a board
   THE ROOF GARDEN hung under the gallery's edge facing the rug, a sign on a post at the gallery stair's foot, lanterns on
