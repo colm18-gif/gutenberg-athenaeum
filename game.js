@@ -2501,19 +2501,22 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
       const preForestTheme=buildThemeRooms;buildThemeRooms=function(destination){preForestTheme(destination);if(destination==='garden')forest.hangGardenWindow()};
       if(themeRoomsBuilt.has('garden'))forest.hangGardenWindow();
       // In the reader, the Grimm alone offers a way into its woodcut.
-      // Pictures from old public-domain editions, for books that have them (the children's room's): a button in the reader
-      // opens each with its caption and credit. Listed in international-wing.js (BOOK_PICTURES), by title.
-      {const pictures=()=>window.createInternationalWing?.BOOK_PICTURES||{};let list=[],at=0,open=false;
-        const show=()=>{const p=list[at];$('#pictureCardKicker').textContent=p.kicker||'';$('#pictureCardTitle').textContent=p.title;const img=$('#pictureCardImg');img.src=p.src;img.dataset.large=p.large||'';img.alt=p.title;
-          $('#pictureCardCaption').textContent=p.caption;$('#pictureCardCredit').textContent=p.credit;$('#pictureCardNext').classList.toggle('hidden',list.length<2)};
+      // Pictures from old public-domain editions, for books that have them: a button in the reader opens each with its
+      // caption and credit. Listed in data/book-pictures.js by book number (the pictures printed in the edition, from
+      // Gutenberg's illustrated HTML), and in international-wing.js (BOOK_PICTURES) by title for the children's room.
+      {const pictures=book=>window.ATHENAEUM_BOOK_PICTURES?.[book?.id]||window.createInternationalWing?.BOOK_PICTURES?.[book?.title]||[];let list=[],at=0,open=false,uk=false;
+        const show=()=>{const p=list[at];$('#pictureCardKicker').textContent=[p.kicker,list.length>1&&`${at+1} of ${list.length}`].filter(Boolean).join(' · ');$('#pictureCardTitle').textContent=p.title;const img=$('#pictureCardImg');img.src=p.src;img.dataset.large=p.large||'';img.alt=p.title;
+          $('#pictureCardCaption').textContent=p.caption;$('#pictureCardCredit').textContent=p.credit;$('#pictureCardNext').classList.toggle('hidden',list.length<2);
+          window.pictureCardLabels?.(uk);$('#pictureCard .picture-card').scrollTop=0};
         const close=()=>{open=false;$('#pictureCard').classList.add('hidden')};
         const button=document.createElement('button');button.id='bookPictures';button.type='button';button.className='ghost book-pictures hidden';button.textContent='Малюнки · Pictures';
-        button.addEventListener('click',()=>{if(!list.length)return;at=0;open=true;show();$('#pictureCard').classList.remove('hidden');$('#closePictureCard').focus()});
+        button.addEventListener('click',()=>{if(!list.length)return;at=0;open=true;show();$('#pictureCard').classList.remove('hidden');$('#closePictureCard').focus({preventScroll:true})});
         $('#pictureCardNext').addEventListener('click',()=>{at=(at+1)%list.length;show()});$('#closePictureCard').addEventListener('click',close);
         // Escape puts the picture away and leaves the book open.
         document.addEventListener('keydown',e=>{if(open&&e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();close()}},true);
         $('#listenBook')?.after(button);
-        const prePicturesRender=renderReader;renderReader=function(book){list=pictures()[book?.title]||[];button.classList.toggle('hidden',!list.length);if(!list.length)close();return prePicturesRender(book)}}
+        const prePicturesRender=renderReader;renderReader=function(book){list=pictures(book);uk=book?.language==='uk';button.classList.toggle('hidden',!list.length);if(!list.length)close();
+          button.textContent=book?.language==='uk'?'Малюнки · Pictures':`Pictures (${list.length})`;return prePicturesRender(book)}}
       const intoWood=document.createElement('button');intoWood.id='intoWood';intoWood.type='button';intoWood.className='ghost into-wood hidden';intoWood.textContent='Step into the woodcut';
       $('#listenBook')?.after(intoWood);
       const preForestRender=renderReader;renderReader=function(book){intoWood.classList.toggle('hidden',book?.id!==2591);return preForestRender(book)};
@@ -2539,8 +2542,12 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
     }
     // Emily Dickinson's room (dickinson-room.js): her bedroom in Amherst, through a white door in the Long Corridor.
     // A picture looked at closely (her daguerreotype, a poem in her hand) opens in the picture card.
-    const showRoomPicture=p=>{document.exitPointerLock?.();$('#pictureCardKicker').textContent=p.kicker||'';$('#pictureCardTitle').textContent=p.title;const img=$('#pictureCardImg');img.src=p.src;img.dataset.large=p.large||'';img.alt=p.title;
-      $('#pictureCardCaption').textContent=p.caption;$('#pictureCardCredit').textContent=p.credit;$('#pictureCardNext').classList.add('hidden');$('#pictureCard').classList.remove('hidden');$('#closePictureCard').focus()};
+    // The picture card's buttons speak the picture's language: Ukrainian and English for the Ukrainian rooms' pictures
+    // and books, English for the rest.
+    window.pictureCardLabels=uk=>{$('#pictureCardNext').textContent=uk?'Наступний малюнок · Next picture':'Next picture';
+      $('#closePictureCard').textContent=uk?'Назад · Back · Esc':'Back · Esc';const zoom=$('#pictureCardZoom');if(zoom)zoom.textContent=uk?'Роздивитися ближче · Look closer':'Look closer'};
+    const showRoomPicture=p=>{document.exitPointerLock?.();window.pictureCardLabels(/[А-Яа-яІіЇїЄєҐґ]/.test(`${p.kicker||''}${p.title}${p.caption}`));$('#pictureCardKicker').textContent=p.kicker||'';$('#pictureCardTitle').textContent=p.title;const img=$('#pictureCardImg');img.src=p.src;img.dataset.large=p.large||'';img.alt=p.title;
+      $('#pictureCardCaption').textContent=p.caption;$('#pictureCardCredit').textContent=p.credit;$('#pictureCardNext').classList.add('hidden');$('#pictureCard').classList.remove('hidden');$('#pictureCard .picture-card').scrollTop=0;$('#closePictureCard').focus({preventScroll:true})};
     document.addEventListener('keydown',e=>{if(e.code==='Escape'&&!$('#pictureCard').classList.contains('hidden')){e.preventDefault();e.stopImmediatePropagation();$('#pictureCard').classList.add('hidden')}},true);
     // Looking closer: the picture card's picture opens over the whole screen, to be zoomed (wheel, pinch, + and −, a double
     // click or tap) and dragged; Escape or the button puts it back to the card. For Beauplan's map and every other picture

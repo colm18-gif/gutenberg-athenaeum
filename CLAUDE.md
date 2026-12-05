@@ -1059,6 +1059,18 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   leaf of a double door, its first leaves fanning after it (marbled endpapers inside). A cover is half the doorway wide
   (3.68 m), so its swing clears the reading tables at x ±28 and the doors on the wings' walls: a single 7.8 m cover would
   hit them (a test keeps the width). Covers, endpapers, page and edges are drawn once and shared; spine bands are instanced.
+- Pictures in books (5 December 2026, the owner's wish): a book listed in `data/book-pictures.js` (by number) shows a
+  Pictures (n) button in the reader that opens the picture card on each picture printed in an old edition, with the
+  library's caption and a credit. They come from Gutenberg's own illustrated HTML editions, by
+  `scripts/fetch-book-illustrations.mjs` (Book illustrations workflow, into `assets/illustrations/<id>`): list a Gutenberg
+  number in `SURVEY` to get numbered contact sheets, look at them, put the chosen `src`s in `CHOSEN` (`from` names
+  another edition), then remove the sheets. First four: Leech's Carol (46, its own edition), Rackham's Alice (11, from
+  28885), Rhead's Treasure Island (120, its own) and Paget's Holmes (1661, from 48320; the Twisted Lip's "Lascar" picture
+  left out). `book-pictures.test.cjs` checks every quotation in a caption against the book's text and every printed
+  caption against the edition's survey. The card's buttons are in English, or Ukrainian and English for the Ukrainian
+  rooms (`pictureCardLabels`); on a phone held sideways the picture sits beside its caption. Not yet chosen: Tenniel
+  (Gutenberg's HTML has none; Commons would be the source), Tom Sawyer, Huckleberry Finn, the Jungle Book (its 1908
+  Detmold plates are not public domain everywhere).
 - Plain text: `read.html?book=ID` shows any book as one readable page (linked from every book page and the reader). Reading
   cards (`reading-card.js`, `/card` on the visitors' book worker) carry bookmarks between devices by a four-word code.
 - Keys & controls (29 November 2026): a card (`#controls` in `index.html`, `openControls` in game.js) lists every key, the

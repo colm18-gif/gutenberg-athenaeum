@@ -194,7 +194,7 @@ test('pictures from old public-domain editions: Lissitzky’s Pan Kotsky in the 
   for(const key of ['kids-pan-kotsky-1922','kids-narbut-z','kids-narbut-y'])assert.equal(shown[key]?.licence,'Public domain',key);
   assert.equal(shown['kids-pan-kotsky-1922'].artist,'El Lissitzky');assert.equal(shown['kids-narbut-z'].artist,'Heorhii Narbut');
   assert.match(source,/picture\('kids-narbut-z',/);assert.match(source,/picture\('kids-narbut-y',/);assert.doesNotMatch(source,/picture\('kids-narbut-a',/,'Narbut’s А was left out');
-  assert.match(game,/button\.textContent='Малюнки · Pictures'/);assert.match(game,/list=pictures\(\)\[book\?\.title\]\|\|\[\];button\.classList\.toggle\('hidden',!list\.length\)/);
+  assert.match(game,/button\.textContent=book\?\.language==='uk'\?'Малюнки · Pictures'/);assert.match(game,/createInternationalWing\?\.BOOK_PICTURES\?\.\[book\?\.title\]/);assert.match(game,/list=pictures\(book\);uk=book\?\.language==='uk';button\.classList\.toggle\('hidden',!list\.length\)/);
   assert.match(fs.readFileSync('index.html','utf8'),/<div id="pictureCard" class="hidden" role="dialog"/);
 });
 

@@ -15,8 +15,12 @@ const OUT = path.join(root, 'assets/illustrations');
 const HEADERS = { 'User-Agent': 'LibraryAfterDark/1.0 (https://libraryafterdark.space; illustrations for a public-domain library)' };
 const FULL = 1400, THUMB = 220;
 
-// Gutenberg numbers to survey: the library's own copies, and illustrated editions of the same books to compare.
-export const SURVEY = [114, 11, 12, 46, 1661, 2852, 120, 236, 55, 74, 76, 829, 16, 2591, 113, 48320, 19337, 28885, 19033, 23625];
+// Gutenberg numbers to survey (list one, push, look at the sheets the workflow commits, choose, then remove the sheets).
+// Surveyed in December 2026 and found with no illustrations worth having in their HTML: 11 and 12 (the library's Alices),
+// 1661, 2852, 55, 829, 16, 2591, 113, 114 (no illustrated HTML). With pictures, not yet chosen from: 236 (the Jungle
+// Book: the 1894 drawings mixed with the Detmolds' plates of 1908, and Edward Detmold died in 1957), 74 and 76 (True
+// Williams's Tom Sawyer and Kemble's Huckleberry Finn), 19033 and 19337.
+export const SURVEY = [];
 
 // Chosen pictures, by the library's book number: `from` is the Gutenberg number whose HTML they are in (the book's own
 // unless said), and `images` their src as the HTML gives it.
