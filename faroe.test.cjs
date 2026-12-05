@@ -69,7 +69,8 @@ test('the shelves hold the islands, the sagas and the neighbours, every book res
   for(const g of groups){assert.ok(g.books.length>=3,g.key);assert.ok(g.books.length<=g.max,`${g.key} fits its shelf`)}
   for(const id of Object.values(h.r.own).flat())assert.ok(game.includes(`[${id},`)||arrivals.some(e=>e[0]===id),`${id} is always loaded`);
   const mine=arrivals.filter(e=>String(e[4]).startsWith('faroe-'));assert.ok(mine.length>=7);
-  for(const e of mine){assert.ok(resolved[e[1]]?.id===e[0],`${e[1]} resolved`);assert.ok(fs.existsSync(`texts/bundled-gzip/pg${e[0]}.txt.gz`),`${e[1]} bundled`);assert.ok(e[5].split(/[.!?]”?\s/).length>=3,`${e[1]} has a note`)}
+  // A book from an Internet Archive scan ('ia:…') has a number of its own (scripts/internet-archive.mjs).
+  for(const e of mine){const id=typeof e[0]==='number'?e[0]:resolved[e[1]]?.source==='archive'&&resolved[e[1]].id;assert.ok(id&&resolved[e[1]]?.id===id,`${e[1]} resolved`);assert.ok(fs.existsSync(`texts/bundled-gzip/pg${id}.txt.gz`),`${e[1]} bundled`);assert.ok(e[5].split(/[.!?]”?\s/).length>=3,`${e[1]} has a note`)}
   assert.equal(h.seats.length,3,'two chairs at the table and the bench in the yard');
   const {cx,cz,d,w}=h.r.room,z1=cz+d/2;
   for(const [x,z,why] of [[cx,cz+1.6,'arrival'],[cx-2.8,cz,'before the islands'],[cx+2.8,cz-1.3,'before the sagas'],[cx+2.8,cz+1.3,'before the neighbours'],[cx-2.6,cz-d/2+1.4,'before the chest'],

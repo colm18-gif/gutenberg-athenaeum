@@ -11,7 +11,8 @@
 // page, page numbers and running heads are taken out; words broken at the end of a line are joined.
 //
 // An identifier may be followed by '#' and a phrase: the text then starts at the first line that begins with it
-// (to leave out a long English preface, say). The text is kept like a Gutenberg one, with a short header naming the
+// (to leave out a long English preface, say); '#start|end' also stops it at the first later line that begins with
+// the second (to leave out a glossary bound in with the texts). The text is kept like a Gutenberg one, with a short header naming the
 // Archive, under a stable number of its own from 930000, clear of Gutenberg's, Wikisource's (950000) and the
 // library's own (900000, 940000).
 import {setTimeout as sleep} from 'node:timers/promises';
@@ -29,7 +30,8 @@ export const isArchive=id=>typeof id==='string'&&id.startsWith('ia:');
 const parts=id=>id.slice(3).match(/^(?:([a-z]{2}):)?([^#]+)(?:#(.*))?$/)||[];
 export const archiveLanguage=id=>parts(id)[1]||'';
 export const archiveIdentifier=id=>(parts(id)[2]||'').trim();
-export const archiveStart=id=>(parts(id)[3]||'').trim();
+export const archiveStart=id=>(parts(id)[3]||'').split('|')[0].trim();
+export const archiveEnd=id=>(parts(id)[3]||'').split('|')[1]?.trim()||'';
 // A stable number for an identifier: the same scan always gets the same number.
 export function archiveId(identifier){let h=2166136261;for(const ch of identifier){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0}return 930000+h%9999}
 export const archiveUrl=identifier=>`https://archive.org/details/${encodeURIComponent(identifier)}`;
@@ -49,7 +51,7 @@ const norm=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
 const lastWord=author=>norm(author.replace(/\s*\(.*\)\s*$/,'')).split(/[\s.]+/).filter(Boolean).pop()||'';
 
 // The scan's text, cleaned. Exported for the test.
-export function cleanScanText(raw,start=''){
+export function cleanScanText(raw,start='',end=''){
   let text=String(raw||'').replace(/\r/g,'').replace(/\f/g,'\n');
   // Google's notice at the front of its scans (in English, and sometimes again in German), up to its last address.
   const head=text.slice(0,12000),notice=[...head.matchAll(/books\s*\.\s*google\s*\.\s*(com|de)\s*\S*/gi)].pop();
@@ -67,7 +69,10 @@ export function cleanScanText(raw,start=''){
   // A word broken at the end of a line is one word.
   // (Not Irish's emphatic endings, which keep their hyphen: mbeinn-se, mo leabhar-sa.)
   text=text.replace(/(\p{L})[-¬]\n[ \t]*(\p{Ll}+)/gu,(m,a,b)=>/^(se|sa|san|sean|si|ne|na|sin|so)$/.test(b)?`${a}-${b}`:a+b);
+  // The numbers an edition prints beside every fifth line of verse are not the poem's.
+  text=text.replace(/^[ \t]*(\d{1,4})[ \t]+(?=\p{L})/gmu,(m,n)=>+n%5===0?'':m).replace(/(?<=[\p{L},.;:!?'’])[ \t]+(\d{1,4})[ \t]*$/gmu,(m,n)=>+n%5===0?'':m);
   if(start){const at=text.split('\n').findIndex(line=>line.trim().startsWith(start));if(at>0)text=text.split('\n').slice(at).join('\n')}
+  if(end){const lines=text.split('\n'),at=lines.findIndex((line,i)=>i>0&&line.trim().startsWith(end));if(at>0)text=lines.slice(0,at).join('\n')}
   return text.replace(/[ \t]+\n/g,'\n').replace(/\n{4,}/g,'\n\n\n').trim();
 }
 
@@ -95,7 +100,7 @@ export async function fetchArchive(id,{title,author,language},log=console.log){
   const raw=await t.text();
   const who=lastWord(author);
   if(!norm(flat(m.creator)).includes(who)&&!norm(raw.slice(0,30000)).includes(who)){log(`  ${identifier}: ${author} is named neither in the record nor on the opening pages`);return null}
-  const body=cleanScanText(raw,archiveStart(id)),n=noise(body);
+  const body=cleanScanText(raw,archiveStart(id),archiveEnd(id)),n=noise(body);
   log(`  ${identifier}: ${body.length} characters; ${(n.odd*100).toFixed(1)}% odd characters, ${(n.short*100).toFixed(1)}% short fragments`);
   log(`  sample: ${body.slice(Math.floor(body.length/2),Math.floor(body.length/2)+400).replace(/\s+/g,' ')}`);
   return {identifier,year,body,noise:n,recordTitle:flat(m.title)};

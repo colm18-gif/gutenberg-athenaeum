@@ -42,3 +42,10 @@ test('the Irish Room’s shelf in Irish holds six',()=>{
   const room=fs.readFileSync('irish-room.js','utf8');
   assert.match(room,/gaeilge:6\}/);assert.ok(c.window.ATHENAEUM_NEW_BOOKS.filter(e=>e[4]==='irish-gaeilge').length<=6);
 });
+
+test('verse numbers go, and a book can be cut to its texts',async()=>{
+  const {cleanScanText,archiveStart,archiveEnd}=await import('./scripts/internet-archive.mjs');
+  const text=cleanScanText('Preface in English.\nKVÆÐI\nNá bróg er hrácht mo vuíng,\nNá srian les a láir nuíng, 330\n335 As rayd anún har tuíng,\nin 1773 he died.\nORÐASAMLING\nglossary','KVÆÐI','ORÐASAMLING');
+  assert.equal(text,'KVÆÐI\nNá bróg er hrácht mo vuíng,\nNá srian les a láir nuíng,\nAs rayd anún har tuíng,\nin 1773 he died.');
+  assert.equal(archiveStart('ia:fo:x#A b|C d'),'A b');assert.equal(archiveEnd('ia:fo:x#A b|C d'),'C d');assert.equal(archiveEnd('ia:x#A'),'');
+});
