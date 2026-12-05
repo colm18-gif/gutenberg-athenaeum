@@ -17,8 +17,8 @@
 (function(){
   'use strict';
 
-  const TREE={x:-12.6,z:19.6,tub:.62,foot:.66,height:4.3,radius:1.65};
-  const CALENDAR={x:-9.6,z:17.4,yaw:1.0,w:1.34,h:2.36,d:.38,cols:4,rows:6};
+  const TREE={x:-14,z:26.4,tub:.62,foot:.66,height:4.3,radius:1.65};
+  const CALENDAR={x:-11.2,z:30.2,yaw:Math.PI,w:1.34,h:2.36,d:.38,cols:4,rows:6};
 
   // One passage a day. `id` is a book always on the shelves (game.js's core list, data/new-books.js or the curious
   // rooms); `passage` is copied from its text (whitespace aside); `motif` is the little picture behind the door.

@@ -21,7 +21,7 @@
 
   const ROOM={cx:3600,cz:0,w:12,d:10,h:5.6};
   // The toy cabinet in the Grand Hall: south-west of the tree, its glass front to the east, towards a reader on the rug.
-  const HALL={x:-11.6,z:23.4,yaw:Math.PI/2};
+  const HALL={x:-18.42,z:15.65,yaw:Math.PI/2};
   const KEEP=25,PRELOAD=6;
   const FOUND_KEY='athenaeum-christmas-mouse-crowns';
   const BOOK_ID=31820,PASSAGE='NUTCRACKER AND THE KING OF MICE';
