@@ -106,3 +106,16 @@ test('the secret: the disused bell rings with every bell in the house, and leave
   // Snow in the yard in December and January only.
   assert.ok(room({date:new Date(2026,11,24)}).r.snowy());assert.ok(room({date:new Date(2027,0,5)}).r.snowy());assert.ok(!room({date:new Date(2026,10,17)}).r.snowy());
 });
+
+test('on Christmas morning the fog has gone from the window, and opening it brings the bells and the boy’s answer',()=>{
+  const h=room({date:new Date(2026,11,25)});assert.ok(h.r.christmasMorning());h.r.enter();
+  const win=()=>h.interactables.find(o=>o.userData.type==='scrooge-window');assert.ok(win(),'the window can be opened');
+  assert.equal(win().userData.action,'OPEN THE WINDOW');assert.ok(!h.interactables.some(o=>o.userData.title==='The window on the yard'),'not the foggy one');
+  const tones=h.tones.length;h.r.interact(win());assert.ok(h.tones.length-tones>=40,'the bells ring out');
+  for(let t=0;t<16;t+=.05)h.r.update(t);
+  const said=h.notices.join(' ');for(const words of ['No fog, no mist','Clash, clang','Sunday clothes','What’s to-day, my fine fellow?','Why, CHRISTMAS DAY.'])assert.ok(said.includes(words),words);
+  assert.ok(h.r.morningOpened);assert.equal(win().userData.action,'LOOK');
+  // Every other day, the fog; ?christmas-morning shows it on any day.
+  for(const date of [new Date(2026,11,24),new Date(2026,11,26)]){const o=room({date});assert.ok(!o.r.christmasMorning());o.r.enter();assert.ok(!o.interactables.some(x=>x.userData.type==='scrooge-window'))}
+  assert.ok(room({search:'?room=scrooge&christmas-morning'}).r.christmasMorning());
+});

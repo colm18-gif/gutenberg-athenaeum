@@ -59,7 +59,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   upload.wikimedia.org as the reader turns, never kept in the repository. Commons serves only standard widths (960 and 1280
   work; 640 is refused) and is slow the first time a page is drawn. Pages are numbered as in the scan; marked places and
   `pageFor` were checked by eye (Kells's scan runs two ahead of the folios from somewhere between folios 34 and 114). A room that shows pages in a glass case or a frame lists them as `display`, and loads the
-  768-pixel `<key>-case.jpg` copies the workflow writes, never the full pages. Commons has no large copies of Kells 124r, 129v, 285r, 290v or 291v. The Periodicals Room's secret is the Kelmscott Chaucer: pull the bar of the
+  768-pixel `<key>-case.jpg` copies the workflow writes, never the full pages. Commons has no large copies of Kells 124r, 129v, 285r, 290v or 291v. For the twelve days of Christmas (25 December to 6 January, or `?chirho`) the case lies
+  open at 33v facing the Chi Rho (34r, its `-case.jpg` in `display`); Commons has no photograph of 33v on its own, so the case
+  takes it from Trinity's whole scan (image 67, as `pageFor` numbers it) at 960 wide, plain vellum until it loads. The Periodicals Room's secret is the Kelmscott Chaucer: pull the bar of the
   Albion hand press by the door and it prints the Chaucer's first page and gives up the book (`?kelmscott` shows it). Its
   pages are the woodcut title and seven facing openings from the Internet Archive's scan (a page's number is its place in
   the scan less twelve).
@@ -368,7 +370,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   is dragged over the casks below (`sound`), the cellar door booms, the dying flame leaps up and there is a copy of old
   Marley's head on every tile; then The Chimes (`scrooge-chimes`) lies on the table, found for good
   (`athenaeum-scrooge-chimes`; `?chimes`). Every word of Dickens (`QUOTES`) is checked against `texts/pg46.txt` by a test,
-  and every “quotation” on a card must be one of them. Eerie, not frightening: Marley is never seen, only his face.
+  and every “quotation” on a card must be one of them. Eerie, not frightening: Marley is never seen, only his face. On Christmas Day (or `?christmas-morning`) the window is clear,
+  bright and cold, with a boy in Sunday clothes in the yard; opened, the City's bells ring a peal (`tone`) and the boy
+  answers “Why, CHRISTMAS DAY.” (`QUOTES`, checked like the rest).
 - Ships in bottles (`ships-in-bottles.js`; `?room=ships-in-bottles`, `bottles`): a mahogany shelf in the Long Corridor's
   fourth east bay (`corridor.bottleBay`, between Boullée's drawing and Celsus), built at startup and kept, under a brass
   plate, SHIPS IN BOTTLES. Each bottle lies in a cradle with a ship under sail for an island; looking in goes to that
@@ -960,6 +964,11 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   passage against the bundled text. Doors opened are kept for the season (`athenaeum-advent-<year>`, December's year);
   all twenty-four light the cabinet's star (`athenaeum-advent-complete`). A door's passage, and the tree's note, show in game.js's link card (`showCard`, `openLinkCard` with `go`: its button opens the book at the page), not a notice, which cut long passages off. Clio's errands then include `tree` (up on a low
   branch, batting the gilt walnut on its thread) and `skirt` (asleep on the tree skirt, her throne).
+  Clio's stocking (`STOCKING`, 5 December 2026, the owner's wish) hangs low on the chimney breast west of the hall's fire,
+  CLIO on its cuff; from Christmas morning to Twelfth Night (or `?stocking`) a twist of treats is in its toe, once a season
+  (`athenaeum-clio-stocking-<year>`): Clio fetches it herself (errand `stocking`), or comes when a reader shakes it
+  (`callCat`). Frost (`HALL_WINDOWS`) grows in from the edges of the hall's four north windows a little more each day of
+  December (one drawn texture, no light; `?advent=N` shows N December's) and stays to Twelfth Night.
 - The Christmas parlour (`christmas-parlour.js`, x 3600, z 0; `?room=christmas-parlour`, `nutcracker`, `stahlbaum`,
   `mouse-king`, `christmas-room`; 4 December 2026, the owner's wish): the Stahlbaums' parlour on Christmas Eve in
   Hoffmann's Nutcracker and the King of Mice. In season (as `christmas.js`, or `?christmas`) a glass-fronted toy cupboard

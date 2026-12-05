@@ -13,13 +13,13 @@ class O{constructor(){this.children=[];this.parent=null;this.position=new V();th
 class Mesh extends O{constructor(g,m){super();this.geometry=g;this.material=m}}
 const G=class{dispose(){}},M=class{constructor(p){Object.assign(this,p)}dispose(){}};
 const THREE={Group:O,Mesh,Vector3:V,BoxGeometry:G,CylinderGeometry:G,SphereGeometry:G,PlaneGeometry:G,ConeGeometry:G,TorusGeometry:G,MeshStandardMaterial:M,MeshBasicMaterial:M,DoubleSide:2,RepeatWrapping:1,PointLight:class extends O{}};
-function irishRoom(stored={}){
+function irishRoom(stored={},extra={}){
   const context={window:{},Math};vm.runInNewContext(room,context);
   const scene=new O(),interactables=[],notices=[],tracked=[],opened=[],player={pos:new V(),radius:.42},storage={getItem:k=>stored[k]??null,setItem:(k,v)=>{stored[k]=v}};
   const closedBook=()=>{const parts=[new Mesh(new G(),new M({})),new Mesh(new G(),new M({}))];const group=new O();group.add(...parts);return {group,parts,dispose(){}}};
   const kells={open:()=>opened.push('kells'),closedBook,folios:book.folios},durrow={open:()=>opened.push('durrow'),closedBook};
   const r=context.window.createIrishRoom({THREE,scene,MAT:{wood:new M({}),darkWood:new M({}),brass:new M({})},player,interactables,canvasTexture:()=>({dispose(){},repeat:{set(){}}}),bookMaterial:()=>new M({}),
-    findBook:id=>({id,title:'Book '+id,author:'A'}),arrivals:{},showNotice:t=>notices.push(t),playSample:()=>{},move:(x,z)=>player.pos.set(x,0,z),analytics:{track:(n,p)=>tracked.push([n,p])},kells,durrow,storage});
+    findBook:id=>({id,title:'Book '+id,author:'A'}),arrivals:{},showNotice:t=>notices.push(t),playSample:()=>{},move:(x,z)=>player.pos.set(x,0,z),analytics:{track:(n,p)=>tracked.push([n,p])},kells,durrow,storage,now:()=>new Date(2026,6,1),...extra});
   return {r,interactables,notices,tracked,opened,stored,player};
 }
 
@@ -62,8 +62,21 @@ test('the Book of Kells is on show in the middle of the Irish Room, open in a li
   // A correction that came back: give the folio numbers beside the page descriptions (27 November 2026).
   assert.match(shown[0].userData.author,/Christ enthroned \(folio 32v\) facing the carpet page \(folio 33r\)/,'the card names the folios as well as the pages');
   a.r.interact(shown[0]);assert.deepEqual(a.opened,['kells']);
-  assert.match(room,/page\('032v',-1\),right=page\('033r',1\)/,'it lies open at a real opening of the manuscript');
+  assert.match(room,/christmas\?\['033v','034r'\]:\['032v','033r'\],left=page\(l,-1\),right=page\(r,1\)/,'it lies open at a real opening of the manuscript');
   for(const key of ['032v','033r'])assert(fs.existsSync(`assets/kells/${key}.jpg`));
+});
+
+test('for the twelve days of Christmas the Book of Kells lies open at the Chi Rho, facing folio 33v',()=>{
+  const card=extra=>{const a=irishRoom({},extra);a.r.enter();return a.interactables.find(o=>o.userData.type==='irish-kells').userData};
+  for(const day of [new Date(2026,11,25),new Date(2026,11,31),new Date(2027,0,6)])assert.ok(card({now:()=>day}).chiRho,day.toDateString());
+  for(const day of [new Date(2026,11,24),new Date(2027,0,7),new Date(2026,6,1)])assert.ok(!card({now:()=>day}).chiRho,day.toDateString());
+  assert.ok(card({search:'?room=irish&chirho'}).chiRho,'?chirho shows it on any day');
+  assert.match(card({now:()=>new Date(2026,11,25)}).author,/folio 33v facing the Chi Rho \(folio 34r\)/);
+  // The right-hand page is the facsimile's own small copy; the left is 33v from Trinity's whole scan, numbered as the whole book numbers it.
+  assert(fs.existsSync('assets/kells/034r-case.jpg'));assert.match(fetcher,/display: \['032v', '033r', '034r'\]/,'the Book images workflow keeps the small copy');
+  const context={window:{},Math,setTimeout};vm.runInNewContext(fs.readFileSync('fine-books.js','utf8'),context);vm.runInNewContext(source,context);
+  const whole=context.window.KELLS_BOOK.whole;assert.equal(whole.pageFor('033r'),66);assert.equal(whole.pageFor('033v'),67);assert.equal(whole.pageFor('034r'),68);
+  assert.match(room,/page\$\{w\.pageFor\('033v'\)\}-960px-/,'fetched from Commons at a width it serves');
 });
 
 test('the Book of Durrow lies hidden under a sod by the hearth until the sod is lifted, and then stays found',()=>{
