@@ -76,7 +76,7 @@ test('the International Wing is a room behind its own door, built only when need
 });
 
 test('Spanish books are known to be Spanish: word help steps aside, and their pages are in Spanish',()=>{
-  assert.match(game,/ROOM_LANGUAGES=\{spanish:'es',portuguese:'pt'[,}]/);assert.match(game,/if\(ROOM_LANGUAGES\[room\]\)book\.language=ROOM_LANGUAGES\[room\]/);
+  assert.match(game,/ROOM_LANGUAGES=\{spanish:'es',portuguese:'pt'[,}]/);assert.match(game,/if\(ROOM_LANGUAGES\[room\]\|\|found\.language&&found\.language!=='en'\)book\.language=ROOM_LANGUAGES\[room\]\|\|found\.language/);
   const help=fs.readFileSync('word-help.js','utf8');
   assert.match(help,/function enabled\(\)\{return !foreign&&/);assert.match(help,/foreign=!!book\?\.language&&book\.language!=='en'/);
   const out=fs.mkdtempSync(path.join(os.tmpdir(),'intl-pages-'));
@@ -270,7 +270,7 @@ test('the Ukrainian Reading Room: classics from Wikisource behind a blue door wi
   const kept=ws.wikisourceText({title:'Лісова пісня',author:'Леся Українка',page:'Лісова пісня',url:ws.wikisourceUrl('Лісова пісня'),body:'Мавка.'});
   assert.ok(ws.isWikisourceText(kept,'Лісова пісня'));assert.match(kept,/^Language: Ukrainian$/m);assert.match(kept,/Текст з Вікіджерел/);
   // The reader and the word count read a Wikisource text as they read a Gutenberg one.
-  assert.match(game,/START OF \(THE\|THIS\) \(PROJECT GUTENBERG EBOOK\|WIKISOURCE TEXT\)/);
+  assert.match(game,/START OF \(THE\|THIS\) \(PROJECT GUTENBERG EBOOK\|WIKISOURCE TEXT\|INTERNET ARCHIVE TEXT\)/);
   const {countWords}=await import('./scripts/new-books.mjs');assert.equal(countWords(kept),1,'the credit line is not counted');
   // The room: at the far end of the wing, reached through the Spanish room's south wall, and signed in Ukrainian.
   assert.match(wing,/ukrainian:\{cx:-530,cz:102\.5,w:24,d:20,h:6,language:'uk',sign:'УКРАЇНСЬКА ЧИТАЛЬНЯ'/);

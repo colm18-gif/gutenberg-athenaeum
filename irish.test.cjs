@@ -31,8 +31,8 @@ test('the Irish Room loads before the game, is wired in, and its books in Irish 
 
 test('every book on its shelves has a note of three sentences, and each shelf fits',()=>{
   const irish=arrivals.filter(e=>/^irish-/.test(e[4]));assert(irish.length>=25);
-  for(const [id,title,,,shelf,note] of irish){assert(Number.isInteger(id),`${title}: a Gutenberg number`);assert.equal(note.split(/(?<=[a-z0-9”’)I][.!?])\s+(?=[A-ZÁÉÍÓÚŒ“])/).length,3,`${title}: three sentences`)}
-  assert(byRoom('irish-myth').length<=10&&byRoom('irish-revival').length<=10&&byRoom('irish-gaeilge').length<=4);
+  for(const [id,title,,,shelf,note] of irish){assert(Number.isInteger(id)||/^ia:[a-z0-9]+$/.test(id),`${title}: a Gutenberg number, or an Internet Archive scan`);assert.equal(note.split(/(?<=[a-z0-9”’)I][.!?])\s+(?=[A-ZÁÉÍÓÚŒ“])/).length,3,`${title}: three sentences`)}
+  assert(byRoom('irish-myth').length<=10&&byRoom('irish-revival').length<=10&&byRoom('irish-gaeilge').length<=6);
   const {r}=room(),writers=r.groups.find(g=>g.key==='writers');assert(writers.ids.length+byRoom('irish-writers').length<=12);
   for(const id of writers.ids)assert(fs.readdirSync('book').some(f=>f.startsWith(id+'-')),`${id} is already in the library`);
 });
