@@ -25,6 +25,11 @@
 // by scripts/fetch-maps.mjs into assets/pictures (basque-*) and looked at: Chiquito de Cambo fitting his chistera and his
 // match with Héguy at the Fronton du Brun, Arruty at Neuilly in 1904, the fronton at Neuilly in the Games of 1900, and the
 // fronton at Saint-Jean-de-Luz. LOOK CLOSELY opens each large in the picture card (game.js's `showRoomPicture`).
+// Beside them, on the east wall north of the window, a drawn panel, ÉIRE · EUSKADI: Irish handball and Basque pelota from
+// 1932 to 2006, and Tom O'Connor, International Officer of Irish handball on the delegation of 2002, to whom the librarian
+// dedicates the corner. Its card (`IRELAND`) says only what HoganStand (20 June 2006), the Irish Examiner (29 September
+// 2004), the Eirball archive and his own history of handball (kept by US Handball, which its button opens, game.js's
+// `openLinkCard`) say, each read through the Catalogue lookup's `page` line.
 (function(){
   'use strict';
 
@@ -75,13 +80,15 @@
     saintjean:['The fronton at Saint-Jean-de-Luz','A single wall to play against, with a curved top: the fronton of the French Basque Country, with the crowd along its sides. A postcard of about 1900 to 1905.'],
     neuilly:['The fronton at Neuilly, 1900','The court at Neuilly-sur-Seine where pelota was played at the Paris Games of 1900, the only Olympic Games at which it has been an official sport. Chiquito de Cambo played at Neuilly that June. From Le Sport universel illustré.']
   };
+  const IRELAND={title:'Éire · Euskadi: handball and pelota',url:'https://www.ushandball.org/about/history-of-handball/',
+    text:'Irish handball and Basque pelota are cousins, both played with the hand against a wall. In June 1932 two Basque players, José Aramendi and Manuel Urcelay, came to Dublin and played Irish handballers in the Garda depot court in the Phoenix Park; Paddy Perry beat Aramendi. Seventy years later, in 2002, an Irish delegation went to the Basque Country to take up the link again: four players with Tony Hayes, a former president of Irish handball, and the International Officer, Tom O’Connor. Ireland and Euskadi played each other at Azkoitia in 2004, in Roscommon in 2005 and at Segura in 2006, the games in the Basque Country under compromise rules that joined Irish hardball and mano pelota. Tom O’Connor’s history of handball finds the earliest mention of wall play in Ireland in the statutes of Galway of 1527, notes that Galway traded with the Basque regions where pelota mano was played, and leaves open which taught the other. The librarian dedicates this corner of pelota to him.'};
   const FOUND_KEY='athenaeum-basque-etxepare';
   // Two players answering each other: each beat a pair of strokes, the second player's falling between the first's.
   const RHYTHM=[[0,0],[.21,1],[.42,0],[.52,0],[.63,1],[.84,0],[1.05,1],[1.15,1],[1.26,0],[1.47,1],[1.68,0],[1.78,0],[1.89,1],[2.1,0],[2.31,1],[2.41,1],[2.52,0],[2.73,1]];
 
   window.createBasqueRoom=function(options){
     const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,sound=null,move,analytics,isHolding=()=>false,
-      registerSeat=null,doorKit=null,corridor=null,storage=null,search='',isReduced=()=>false,showPicture=null,pictures='assets/pictures/'}=options;
+      registerSeat=null,doorKit=null,corridor=null,storage=null,search='',isReduced=()=>false,showPicture=null,pictures='assets/pictures/',openLink=null}=options;
     const DOOR=corridor?.basqueDoor||{x:1706,z:-16.83,yaw:0};
     const ROOM={cx:4200,cz:-300,w:11,d:9,h:3.6};
     const PRELOAD=6,KEEP=25;
@@ -150,6 +157,7 @@
       buildTitlePage(cx-1.7,1.75,z1-.17);
       // The pelota pictures, and a plate naming them over the two on the south wall.
       for(const key of Object.keys(PICTURES))hang(key);
+      buildIreland(x1,cz-3.65);
       {const plate=label('PILOTA','Pelota, about 1900',1.3,.28);plate.position.set(cx-3.85,2.45,z1-.17);plate.rotation.y=Math.PI;root.add(plate);mark(plate,{type:'basque-card',title:PICTURE_CARDS.plate[0],author:PICTURE_CARDS.plate[1],action:'READ'})}
       // The makila and the txapela on their pegs, by the door.
       {const px=cx+1.05,pz=z1-.2;for(const dx of [0,.35])cyl(.02,.02,.14,oak,px+dx,1.75,pz-.07,root,6).rotation.x=Math.PI/2;
@@ -191,6 +199,17 @@
       try{new THREE.TextureLoader().load(`${pictures}${p.file}-wall.jpg`,texture=>{if(!root)return texture.dispose?.();texture.colorSpace=THREE.SRGBColorSpace;own(texture);mat.map=texture;mat.color?.set?.(0xd8d2c4);mat.needsUpdate=true;
         const image=texture.image;if(image?.width&&image?.height){const k=(image.height/image.width)/(height/width);sheet.scale.y=k;frame.scale.y=(height*k+.12)/(height+.12)}})}catch(e){}
     }
+    // Éire · Euskadi: a drawn panel, the two games' years down it, its card opening Tom O'Connor's history of handball.
+    function buildIreland(x,z){
+      const map=own(canvasTexture((c,W,H)=>{c.fillStyle='#efe6cc';c.fillRect(0,0,W,H);c.strokeStyle='#1f5a32';c.lineWidth=10;c.strokeRect(10,10,W-20,H-20);c.strokeStyle='#8a2a1e';c.lineWidth=3;c.strokeRect(26,26,W-52,H-52);
+        c.textAlign='center';c.fillStyle='#1f3a26';c.font='bold 44px Georgia';c.fillText('ÉIRE · EUSKADI',W/2,92);c.font='italic 24px Georgia';c.fillStyle='#5a2a1a';c.fillText('handball and pelota',W/2,128);
+        lauburu(c,W/2,184,46,'#8a2a1e');
+        const years=[['1527','the statutes of Galway'],['1932','Aramendi and Urcelay in Dublin'],['2002','the link taken up again'],['2004','Azkoitia'],['2005','Roscommon'],['2006','Segura']];
+        years.forEach(([y,t],i)=>{const ty=262+i*62;c.fillStyle='#1f3a26';c.font='bold 30px Georgia';c.textAlign='right';c.fillText(y,W*.36,ty);c.textAlign='left';c.font='22px Georgia';c.fillStyle='#2a1a0a';c.fillText(t,W*.41,ty)});
+        c.textAlign='center';c.font='italic 21px Georgia';c.fillStyle='#5a2a1a';c.fillText('For Tom O’Connor,',W/2,H-86);c.fillText('International Officer of Irish handball',W/2,H-56)},512,700));
+      const data={type:'basque-link',title:IRELAND.title,author:'Irish handball and Basque pelota, 1932 to 2006, and Tom O’Connor, who went to the Basque Country in 2002.',text:IRELAND.text,url:IRELAND.url,action:'READ'};
+      const g=new THREE.Group();g.position.set(x-.17,1.68,z);g.rotation.y=-Math.PI/2;root.add(g);
+      mark(box(.8,1.07,.04,std({color:0x2a180a,roughness:.6}),0,0,0,g),data);mark(add(own(new THREE.PlaneGeometry(.7,.96)),std({map,roughness:.85,emissive:0x2a2418,emissiveIntensity:.25}),0,0,.025,g),data)}
     function shelfSpot(group,offset,inset=.28){
       const {cx,cz,w,d}=ROOM;
       if(group.wall==='south')return {x:cx+group.along-offset,z:cz+d/2-inset,yaw:Math.PI};
@@ -320,6 +339,7 @@
       if(data.type==='basque-exit'){through(data,leave);return true}
       if(data.key==='kutxa'){tryChest();return true}
       if(data.key==='txalaparta'){play();return true}
+      if(data.type==='basque-link'){if(openLink)openLink({kicker:'THE BASQUE ROOM',title:data.title,text:data.text,url:data.url,label:'Read his history of handball',note:'Opens US Handball’s page in a new tab.'});else showNotice(`${data.title}: ${data.text}`,20);return true}
       if(data.type==='basque-picture'){const p=PICTURES[data.picture];if(showPicture)showPicture({kicker:'THE BASQUE ROOM',title:data.title,src:`${pictures}${p.file}.jpg`,caption:data.author,credit:p.credit});else showNotice(`${data.title}: ${data.author}`,12);return true}
       if(data.type==='basque-card'){showNotice(`${data.title}: ${data.author}`,data.author.length>300?17:data.author.length>140?12:9);return true}
       return false}
@@ -339,7 +359,7 @@
       if(chest&&chest.open!==chest.target){chest.open=isReduced()?chest.target:Math.min(chest.target,chest.open+dt*1.2);chest.hinge.rotation.x=-chest.open*1.25}
       if(fire)fire.glowMat.emissiveIntensity=1.15+Math.sin(t*4.1)*.18+Math.sin(t*11.3)*.08}
     buildDoor();
-    return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,catalogue,door:DOOR,room:ROOM,groups:GROUPS,quotes:QUOTES,cards:CARDS,pictures:PICTURES,pictureCards:PICTURE_CARDS,seatBooks:seatIds,
+    return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,catalogue,door:DOOR,room:ROOM,groups:GROUPS,quotes:QUOTES,cards:CARDS,pictures:PICTURES,pictureCards:PICTURE_CARDS,ireland:IRELAND,seatBooks:seatIds,
       get built(){return !!root},get books(){return books.slice()},get found(){return !!chest?.found||wasFound()},get tries(){return tries},
       zoneAt:(x,z)=>contains(x,z)?'basque-room':null};
   };
