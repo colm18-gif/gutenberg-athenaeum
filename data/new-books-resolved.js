@@ -3684,6 +3684,10 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 46229,
    "words": 184065
   },
+  "Lives of the Engineers": {
+   "id": 27710,
+   "words": 134207
+  },
   "“Puffing Billy” and the Prize “Rocket”": {
    "id": 39926,
    "words": 26958
@@ -5342,7 +5346,6 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "Annals and Antiquities of Rajast’han",
   "Alberuni’s India",
   "Bagh O Bahar",
-  "Lives of the Engineers: The Locomotive",
   "Poesías [es]"
  ]
 };
