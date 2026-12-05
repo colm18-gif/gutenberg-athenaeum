@@ -3754,6 +3754,10 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 9616,
    "words": 54397
   },
+  "Castles and Chateaux of Old Navarre and the Basque Provinces": {
+   "id": 43609,
+   "words": 88828
+  },
   "A Book of the Pyrenees": {
    "id": 52061,
    "words": 92604
@@ -5404,7 +5408,6 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "Annals and Antiquities of Rajast’han",
   "Alberuni’s India",
   "Bagh O Bahar",
-  "Castles and Chateaux of Old Navarre and the Basque Provinces",
   "Poesías [es]"
  ]
 };
