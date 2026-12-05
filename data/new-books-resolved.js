@@ -465,14 +465,14 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   },
   "An Sgéaluidhe Gaedhealach [ga]": {
    "id": 934544,
-   "words": 187209,
+   "words": 151874,
    "source": "archive",
    "page": "https://archive.org/details/ansgealuidhegae00hydegoog",
    "language": "ga"
   },
   "Caoineadh Airt Uí Laoghaire [ga]": {
    "id": 936369,
-   "words": 5549,
+   "words": 5056,
    "source": "archive",
    "page": "https://archive.org/details/cuneartlaereeil00cugoog",
    "language": "ga"
@@ -3131,7 +3131,7 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   },
   "Færøsk Anthologi": {
    "id": 935503,
-   "words": 276439,
+   "words": 76764,
    "source": "archive",
    "page": "https://archive.org/details/frskanthologivo00denmgoog",
    "language": "fo"
