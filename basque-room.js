@@ -90,15 +90,16 @@
     // Hung in the scene at startup and kept, as the corridor's other doors are.
     function buildDoor(){
       const g=new THREE.Group();g.name='basque-door';g.position.set(DOOR.x,0,DOOR.z);g.rotation.y=DOOR.yaw;scene.add(g);
-      const data={type:'basque-door',title:'The Basque Room',author:'A green planked door under a carved lintel: the kitchen of a Basque farmhouse on a winter night, with the library’s books in Basque and about the Basques.',action:'ENTER'};
+      const data={type:'basque-door',title:'The Basque Room',author:'A door under a carved oak lintel, 1545 and EUSKARA either side of a lauburu: the kitchen of a Basque farmhouse on a winter night, with the library’s books in Basque and about the Basques.',action:'ENTER'};
       const markDoor=(object,d)=>{object.userData=d;interactables.push(object);return object};
       if(!doorKit?.hang(g,{data,mark:markDoor,...DOOR_LOOK,...doorKit.readingRoom?.('THE BASQUE ROOM','Euskal gela · Axular · Etxepare')}))
         markDoor(add(new THREE.BoxGeometry(1.4,2.6,.12),new THREE.MeshStandardMaterial({color:DOOR_LOOK.color,roughness:.7}),0,1.3,.06,g),data);
       // A carved oak lintel over it, with a lauburu in the middle and the year the first Basque book was printed.
       const lintel=canvasTexture((c,W,H)=>{c.fillStyle='#5a3a20';c.fillRect(0,0,W,H);c.strokeStyle='#3a2410';c.lineWidth=4;c.strokeRect(6,6,W-12,H-12);
         lauburu(c,W/2,H/2,H*.62,'#2a180a');c.fillStyle='#2a180a';c.font=`bold ${Math.round(H*.36)}px Georgia`;c.textAlign='center';c.textBaseline='middle';c.fillText('1545',W*.2,H/2+2);c.fillText('EUSKARA',W*.78,H/2+2)},512,96);
-      const beam=new THREE.Mesh(new THREE.BoxGeometry(2.2,.36,.18),[0,1,2,3].map(()=>new THREE.MeshStandardMaterial({color:0x5a3a20,roughness:.8})).concat([new THREE.MeshStandardMaterial({map:lintel,roughness:.8}),new THREE.MeshStandardMaterial({color:0x5a3a20,roughness:.8})]));
-      beam.position.set(0,3.75,.16);// above the walnut door's cornice (3.1 m high) on the corridor sideg.add(beam);markDoor(beam,data);
+      const beam=new THREE.Mesh(new THREE.BoxGeometry(2.2,.36,.18),new THREE.MeshStandardMaterial({color:0x5a3a20,roughness:.8}));
+      const face=new THREE.Mesh(new THREE.PlaneGeometry(2.1,.3),new THREE.MeshStandardMaterial({map:lintel,roughness:.8}));face.position.set(0,0,.091);beam.add(face);
+      beam.position.set(0,3.5,.36);g.add(beam);markDoor(beam,data);// above the walnut door's cornice (3.1 m high) on the corridor side
     }
 
     // ---------- the room ----------
@@ -188,7 +189,7 @@
       block(x,z,1.2,.65);chest={g,hinge,data,open:0,target:0,book:null,copy:null,found:false};
     }
     function openChest(announce=true){
-      if(!chest||chest.found)return;chest.found=true;chest.target=1;if(!announce)chest.open=1;
+      if(!chest||chest.found)return;chest.found=true;chest.target=1;if(!announce){chest.open=1;chest.hinge.rotation.x=-1.25}
       if(chest.book&&!chest.copy){const geometry=own(new THREE.BoxGeometry(.5,.7,.1));chest.copy=placeBook(chest.book,{x:0,y:.56,z:.02,yaw:0,tilt:-Math.PI/2},geometry,'basque-etxepare',chest.g);chest.copy.scale.set(.6,.6,.6)}
       chest.data.title=CARDS.found[0];chest.data.author=CARDS.found[1];
       if(announce)playSample?.('pageTurn',.6,.8)}
