@@ -1,14 +1,8 @@
-# The Basque Room's pictures (5 December 2026): public-domain photographs of pelota, its players and its frontóns.
-commons? Chiquito de Cambo
-commons? pelote basque Agence Rol
-commons? pelote basque joueurs
-commons? pelotari
-commons? jeu de pelote basque
-commons? partie de pelote
-commons? jai alai 1900
-commons? cesta punta
-commons? pelota vasca 1910
-commons? frontón Beti Jai
-commons? Saint-Jean-de-Luz fronton
-commons? Biarritz pelote
-commons? Hendaye pelote
+# The Basque Room's pelota pictures (5 December 2026): facts for their cards.
+wp Chiquito de Cambo
+wp Basque pelota at the 1900 Summer Olympics
+wp Basque pelota
+wp Fronton (court)
+wp Agence Rol
+wp@fr Chiquito de Cambo
+wp@fr Fronton du Brun
