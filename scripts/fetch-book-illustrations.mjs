@@ -25,6 +25,9 @@ export const CHOSEN = {
   46: { images: ['images/titlepage.jpg', 'images/01.jpg', 'images/02.jpg', 'images/03.jpg', 'images/04.jpg', 'images/05.jpg', 'images/06.jpg', 'images/07.jpg', 'images/08.jpg'] },
   // The Adventures of Sherlock Holmes: Sidney Paget's drawings for the Strand, from the illustrated edition (48320), one
   // for each story but The Man with the Twisted Lip (its one picture is of a "Lascar scoundrel", left out).
+  // Alice's Adventures in Wonderland: Arthur Rackham's thirteen colour plates of 1907 (Heinemann), from the illustrated
+  // edition (28885). Tenniel's are not in any of Gutenberg's illustrated HTML editions surveyed.
+  11: { from: 28885, images: ['images/f0002-image.jpg', 'images/p0022-insert2.jpg', 'images/p0028-insert2.jpg', 'images/p0036-insert2.jpg', 'images/p0050-insert2.jpg', 'images/p0070-insert2.jpg', 'images/p0074-insert2.jpg', 'images/p0084-insert2.jpg', 'images/p0100-insert2.jpg', 'images/p0116-insert2.jpg', 'images/p0132-insert2.jpg', 'images/p0140-insert2.jpg', 'images/p0158-insert2.jpg'] },
   1661: { from: 48320, images: ['images/frontispiece.jpg', 'images/illus040a.jpg', 'images/illus060a.jpg', 'images/illus080a.jpg', 'images/illus122a.jpg', 'images/illus172a.jpg', 'images/illus196a.jpg', 'images/illus214a.jpg', 'images/illus250a.jpg', 'images/illus278a.jpg', 'images/illus292a.jpg'] },
 };
 
@@ -86,13 +89,16 @@ async function survey(id) {
   }
   await writeFile(path.join(dir, `${id}.json`), JSON.stringify({ id, title, pictures: list }, null, 1) + '\n');
   if (!tiles.length) return;
-  // A numbered contact sheet, eight across, sixty at most (a long book's first sixty).
-  const shown = tiles.slice(0, 60), cols = 8, cell = THUMB + 30, rows = Math.ceil(shown.length / cols);
-  const labels = shown.map((t, i) => `<text x="${(i % cols) * cell + 6}" y="${Math.floor(i / cols) * cell + THUMB + 22}" font-size="20" font-family="DejaVu Sans" fill="#000">${t.n}</text>`).join('');
-  const sheet = sharp({ create: { width: cols * cell, height: rows * cell, channels: 3, background: '#dddddd' } })
-    .composite([...shown.map((t, i) => ({ input: t.buf, left: (i % cols) * cell, top: Math.floor(i / cols) * cell })),
-      { input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${cols * cell}" height="${rows * cell}">${labels}</svg>`), left: 0, top: 0 }]);
-  await writeFile(path.join(dir, `${id}.jpg`), await sheet.jpeg({ quality: 70 }).toBuffer());
+  // Numbered contact sheets, eight across and six down: <id>.jpg, then <id>-2.jpg and on for a long book.
+  const cols = 8, cell = THUMB + 30, per = 48;
+  for (let page = 0; page * per < tiles.length; page++) {
+    const shown = tiles.slice(page * per, page * per + per), rows = Math.ceil(shown.length / cols);
+    const labels = shown.map((t, i) => `<text x="${(i % cols) * cell + 6}" y="${Math.floor(i / cols) * cell + THUMB + 22}" font-size="20" font-family="DejaVu Sans" fill="#000">${t.n}</text>`).join('');
+    const sheet = sharp({ create: { width: cols * cell, height: rows * cell, channels: 3, background: '#dddddd' } })
+      .composite([...shown.map((t, i) => ({ input: t.buf, left: (i % cols) * cell, top: Math.floor(i / cols) * cell })),
+        { input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${cols * cell}" height="${rows * cell}">${labels}</svg>`), left: 0, top: 0 }]);
+    await writeFile(path.join(dir, page ? `${id}-${page + 1}.jpg` : `${id}.jpg`), await sheet.jpeg({ quality: 70 }).toBuffer());
+  }
 }
 
 // What the edition says of its pictures: every line of its front matter and list of illustrations that names an
