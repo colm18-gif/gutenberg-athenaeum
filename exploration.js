@@ -62,7 +62,8 @@
     'set-texts-room':['The blue door in the English Reading Room’s east wall.','learners-room'],
     'crusoe-island':['Through the Boathouse, and out to sea.','boathouse'],
     'explorers-anteroom':['The kit locker in the Map Room’s north-west corner. Push past the oilskins.','map-room'],
-    'arctic-room':['At the end of the kit pegs in the explorers’ anteroom, a planked door with the cold coming under it.','explorers-anteroom']
+    'arctic-room':['At the end of the kit pegs in the explorers’ anteroom, a planked door with the cold coming under it.','explorers-anteroom'],
+    'railway-room':['Down the steps to the trains, and halfway along the tiled subway: a green door marked WAITING ROOM, with firelight behind its glass.','station-subway']
   };
   // A book’s shelf (its `room` in data/new-books.js), and the room it stands in.
   const SHELF_PLACES=[[/^irish-/,'irish-room'],[/^burns-(works|lives|scotland)$/,'burns-room'],[/^canada-(stories|north|poets)$/,'canada-room'],[/^waterford-(deise|lismore|people|history)$/,'waterford-room'],[/^lilliput-(swift|small)$/,'lilliput'],[/^brob-/,'brobdingnag'],[/^austen-(writings|lives|read|novels)$/,'austen-room'],

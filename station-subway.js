@@ -291,6 +291,6 @@
       const lamp=built.lamp,k=t<rumbleUntil&&!isReduced()?1-.18*Math.abs(Math.sin(t*23)):1;lamp.intensity=7*k;
     }
     return {contains,inWell,floorAt,allowed,interact,update,enter,free,build,well:WELL,subway:SUB,arrive:ARRIVE,posters:POSTERS,
-      get built(){return !!built},get platformExit(){return platformExit},zoneAt:(x,z)=>contains(x,z)?'station-subway':null};
+      get built(){return !!built},get root(){return built?.root||null},get platformExit(){return platformExit},zoneAt:(x,z)=>contains(x,z)?'station-subway':null};
   };
 })();
