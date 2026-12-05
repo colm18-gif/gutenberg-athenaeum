@@ -1,13 +1,2 @@
-# A railway room (5 December 2026): what do the cards say?
-wp Mechanics' Institute, Swindon
-wp Rainhill trials
-wp Railway time
-wp Bradshaw's Guide
-wp Dublin and Kingstown Railway
-wp Edmondson railway ticket
-wp Liverpool and Manchester Railway
-wp Stockton and Darlington Railway
-wp The Signal-Man
-wp Railway Mission
-wp Railway preservation
-wp Talyllyn Railway
+# The Waterford room: a blaa on the table (29 November 2026). What is attested?
+wp Blaa
