@@ -1,11 +1,10 @@
-# A Basque room (5 December 2026), second round: how Garoa's chapters are reached, Kresala's index (is the rest of the
-# novel there?), the authors' pages, and trials of Etxepare under its page's own name and Mogel's Peru Abarka.
-ws!@eu Garoa
-ws!@eu Garoa/Irakurleari
-ws!@eu Egilea:Txomin Agirre
-ws!@eu Aurkibide:Kresala (1906).djvu
-ws!@eu Linguae vasconum primitiae
-ws!@eu Peru Abarka
-ws-try@eu Linguae vasconum primitiae ; Bernat Etxepare
+# A Basque room (5 December 2026), third round: Garoa's chapters linked as "Garoa - …" are now followed; the author
+# pages for Etxepare and Mogel, as Wikiteka spells them.
+ws?@eu Egilea Etxepare
+ws?@eu Egilea Mogel
+ws!@eu Egilea:Bernart Etxepare
+ws!@eu Egilea:Juan Antonio Mogel
+ws!@eu Egilea:Pedro Agerre Axular
+ws-try@eu Garoa ; Txomin Agirre
+ws-try@eu Linguae vasconum primitiae ; Bernart Etxepare
 ws-try@eu Peru Abarka ; Juan Antonio Mogel
-ws-try@eu Garoa/Irakurleari ; Txomin Agirre

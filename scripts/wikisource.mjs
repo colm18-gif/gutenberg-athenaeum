@@ -22,7 +22,9 @@ export const WIKISOURCE_LANGUAGES={uk:{name:'Ukrainian',host:'uk.wikisource.org'
   // Basque Wikisource (Wikiteka), for a Basque room (5 December 2026): Gutenberg has no books in Basque. Its author pages
   // are Egilea:…, and its classics (Etxepare, Axular, Agirre's novels) are whole books proofread page by page.
   eu:{name:'Basque',host:'eu.wikisource.org',author:'Egilea',credit:'Testua Wikitekatik (eu.wikisource.org), jabari publikoan.',
-    editorial:/^(Oharrak|Aurkibidea|Edukiak|Edukia|Bibliografia|Argitaratzailearen oharra)$/i},
+    editorial:/^(Oharrak|Aurkibidea|Edukiak|Edukia|Bibliografia|Argitaratzailearen oharra)$/i,
+    // Its contents pages may link a chapter as "Garoa - Agerpenak", a redirect to the subpage "Garoa/Agerpenak".
+    chapterLinks:[' - ']},
   // Bengali Wikisource (উইকিসংকলন), for the Indian room's books in Bengali (Gutenberg has none).
   bn:{name:'Bengali',host:'bn.wikisource.org',author:'লেখক',credit:'উইকিসংকলন (bn.wikisource.org) থেকে নেওয়া পাঠ, পাবলিক ডোমেইনে।',
     editorial:/^(সূচিপত্র|সূচী|সূচি|টীকা|টীকা ও টিপ্পনী|পাদটীকা|গ্রন্থপরিচয়|সম্পাদকের নিবেদন|প্রকাশকের নিবেদন)$/,
@@ -131,7 +133,8 @@ export async function fetchWikisource(page,author,lang='uk',say=()=>{}){
     const parts=[],seen=new Set([title]);
     // A page's own subpages, wherever it links them (a table of contents, or the header's "next"); `direct` keeps
     // only its immediate chapters, not theirs.
-    const take=(links,prefix,direct=false)=>{const found=[];for(const l of links){if(!l.title.startsWith(prefix+'/')||seen.has(l.title))continue;const rest=l.title.slice(prefix.length+1);
+    const seps=['/',...(WIKISOURCE_LANGUAGES[lang]?.chapterLinks||[])];
+    const take=(links,prefix,direct=false)=>{const found=[];for(const l of links){const sep=seps.find(x=>l.title.startsWith(prefix+x));if(!sep||seen.has(l.title)||seen.has(prefix+'/'+l.title.slice(prefix.length+sep.length)))continue;const rest=l.title.slice(prefix.length+sep.length);
       if(direct&&rest.includes('/')||editorialFor(lang).test(rest.split('/').pop()))continue;seen.add(l.title);found.push(l.title)}return found};
     async function collect(prefix,{text,links},depth){
       const kids=depth<2?take(links,prefix):[];
@@ -144,7 +147,7 @@ export async function fetchWikisource(page,author,lang='uk',say=()=>{}){
         while(queue.length&&parts.length<600){const kid=queue.shift(),p=await parse(kid,lang);if(!p)continue;const g=htmlToText(p.html);
           // Chapters that link only to the next one are read in that order.
           queue.unshift(...take(g.links,prefix,true));
-          const heading=kid.split('/').pop(),mark=parts.length;parts.push(heading);await collect(p.title,g,depth+1);
+          seen.add(p.title);const heading=p.title.split('/').pop(),mark=parts.length;parts.push(heading);await collect(p.title,g,depth+1);
           // No heading of ours where there is nothing under it, or where the chapter opens with its own ("I" before "I.").
           const own=(parts[mark+1]||'').split('\n')[0],bare=t=>norm(t).replace(/[^\p{L}\p{N}]+/gu,'');if(parts.length===mark+1||bare(own).startsWith(bare(heading)))parts.splice(mark,1)}
         return}
