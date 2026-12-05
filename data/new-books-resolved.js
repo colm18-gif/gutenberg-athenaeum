@@ -465,7 +465,7 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   },
   "An Sgéaluidhe Gaedhealach [ga]": {
    "id": 934544,
-   "words": 151874,
+   "words": 94246,
    "source": "archive",
    "page": "https://archive.org/details/ansgealuidhegae00hydegoog",
    "language": "ga"
@@ -3131,7 +3131,7 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   },
   "Færøsk Anthologi": {
    "id": 935503,
-   "words": 76764,
+   "words": 76748,
    "source": "archive",
    "page": "https://archive.org/details/frskanthologivo00denmgoog",
    "language": "fo"
