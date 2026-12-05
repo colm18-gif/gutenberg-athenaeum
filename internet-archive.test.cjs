@@ -49,3 +49,13 @@ test('verse numbers go, and a book can be cut to its texts',async()=>{
   assert.equal(text,'KVÆÐI\nNá bróg er hrácht mo vuíng,\nNá srian les a láir nuíng,\nAs rayd anún har tuíng,\nin 1773 he died.');
   assert.equal(archiveStart('ia:fo:x#A b|C d'),'A b');assert.equal(archiveEnd('ia:fo:x#A b|C d'),'C d');assert.equal(archiveEnd('ia:x#A'),'');
 });
+
+test('a book printed facing a translation keeps only its own pages',async()=>{
+  const {cleanScanText}=await import('./scripts/internet-archive.mjs');
+  const ga='Bhí fear ann fadó agus is é do bhí bocht, agus ní raibh aige acht aon bhó amháin, agus dubhairt sé go rachadh sé chum an aonaigh leis an mbó sin, agus do chuaidh sé ann, agus nuair do bhí sé ag teacht a-bhaile do chonnaic sé an sagart.';
+  const fr='Il y avait une fois un homme qui était pauvre, et il ne possédait qu’une vache, et il dit qu’il irait à la foire avec la vache, et il y alla, et quand il revint à la maison il vit le prêtre sur la route de la ville.';
+  const raw=[ga,fr,ga,fr].map((p,i)=>`${i+2}\n${p}\nDigitized by Google\n`).join('\n');
+  const text=cleanScanText(raw,'','',{language:'ga',only:true});
+  assert.equal((text.match(/Bhí fear ann/g)||[]).length,2);assert.doesNotMatch(text,/Il y avait/);
+  assert.match(cleanScanText(raw,'','',{language:'ga'}),/Il y avait/,'without only, every page stays');
+});
