@@ -298,7 +298,8 @@ test('visual repair pass keeps library materials and wayfinding legible',()=>{
   assert.match(game,/roofStairUnderwall=box\(5\.65,6\.55,\.72,MAT\.stone,14\.25,3\.275,31\.08/);
   assert.match(game,/for\(let i=0;i<14;i\+\+\)[^\n]+27\.15\+i\*\.72/);
   assert.match(game,/galleryPicture\(-51\.68,3\.5,-7\.15/);
-  assert.match(game,/supportBox\.rotation\.y\+=Math\.PI/);
+  assert.match(game,/supportBox\.rotation\.y=Math\.atan2\(7,2\)/,'the donation box faces the rug');
+  assert.match(game,/\[\[-\.38,\.26,true\],\[0,\.2,true\],\[\.38,\.24,false\]\]/,'two candles burning on it and one not');
   assert.match(game,/const whiteVolumeTex=canvasTexture/);
   assert.match(game,/fillText\('THE WHITE'/);
   assert.match(game,/whiteVolumeGroup\.position\.y=THREE\.MathUtils\.damp/);
