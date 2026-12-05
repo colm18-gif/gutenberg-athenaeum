@@ -3600,6 +3600,122 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 31820,
    "words": 211682
   },
+  "The Night Operator": {
+   "id": 33634,
+   "words": 92807
+  },
+  "The Nerve of Foley": {
+   "id": 33947,
+   "words": 39081
+  },
+  "Held for Orders": {
+   "id": 34365,
+   "words": 59104
+  },
+  "The Last Spike": {
+   "id": 17572,
+   "words": 46202
+  },
+  "The Depot Master": {
+   "id": 2307,
+   "words": 87184
+  },
+  "The Sleeping-Car": {
+   "id": 2506,
+   "words": 8471
+  },
+  "Rides on Railways": {
+   "id": 13271,
+   "words": 98053
+  },
+  "Stokers and Pokers": {
+   "id": 74809,
+   "words": 65954
+  },
+  "Drake’s Road Book of the Grand Junction Railway": {
+   "id": 43367,
+   "words": 43244
+  },
+  "Fifty Years of Railway Life in England, Scotland and Ireland": {
+   "id": 17299,
+   "words": 79764
+  },
+  "The Sunny Side of Ireland": {
+   "id": 19329,
+   "words": 55428
+  },
+  "The Story of the Cambrian": {
+   "id": 20074,
+   "words": 44951
+  },
+  "Life in a Railway Factory": {
+   "id": 40975,
+   "words": 103970
+  },
+  "Railway Adventures and Anecdotes": {
+   "id": 31395,
+   "words": 108353
+  },
+  "Mr. Punch’s Railway Book": {
+   "id": 35027,
+   "words": 18401
+  },
+  "The Railroad Builders": {
+   "id": 3036,
+   "words": 48318
+  },
+  "The Railway Builders": {
+   "id": 30509,
+   "words": 50144
+  },
+  "The Romance of the Canadian Pacific Railway": {
+   "id": 69588,
+   "words": 67950
+  },
+  "The Man-Eaters of Tsavo": {
+   "id": 3810,
+   "words": 67839
+  },
+  "Confessions of a Railroad Signalman": {
+   "id": 63374,
+   "words": 41537
+  },
+  "The Life of George Stephenson and of his Son Robert Stephenson": {
+   "id": 46229,
+   "words": 184065
+  },
+  "“Puffing Billy” and the Prize “Rocket”": {
+   "id": 39926,
+   "words": 26958
+  },
+  "The Life of Isambard Kingdom Brunel": {
+   "id": 41210,
+   "words": 205916
+  },
+  "Life of Richard Trevithick, with an Account of His Inventions": {
+   "id": 46634,
+   "words": 131926
+  },
+  "The Evolution of the Steam Locomotive": {
+   "id": 73518,
+   "words": 101704
+  },
+  "A History of the Growth of the Steam-Engine": {
+   "id": 35916,
+   "words": 139471
+  },
+  "The Steam Engine Explained and Illustrated": {
+   "id": 42602,
+   "words": 184388
+  },
+  "Locomotive Engine Running and Management": {
+   "id": 62609,
+   "words": 100784
+  },
+  "Three Ghost Stories": {
+   "id": 1289,
+   "words": 21302
+  },
   "Don Quijote [es]": {
    "id": 2000,
    "words": 383633
@@ -5226,6 +5342,7 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "Annals and Antiquities of Rajast’han",
   "Alberuni’s India",
   "Bagh O Bahar",
+  "Lives of the Engineers: The Locomotive",
   "Poesías [es]"
  ]
 };
