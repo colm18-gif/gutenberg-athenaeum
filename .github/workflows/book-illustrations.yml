@@ -1,0 +1,41 @@
+name: Book illustrations
+
+# Downloads the pictures printed in some of the library's books (scripts/fetch-book-illustrations.mjs) from Project
+# Gutenberg's illustrated HTML editions, resizes them and commits anything new to assets/illustrations. Books not yet
+# chosen from are surveyed: a numbered contact sheet each, in assets/illustrations/survey. Cloud sessions cannot reach
+# Gutenberg, so this runs whenever the script changes, on main or on a working branch, or by hand.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['scripts/fetch-book-illustrations.mjs', '.github/workflows/book-illustrations.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: book-illustrations-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  illustrations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download
+        run: |
+          npm i --no-save sharp
+          node scripts/fetch-book-illustrations.mjs
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p assets/illustrations
+          git add assets/illustrations
+          git diff --cached --quiet -- assets/illustrations && { echo "No new illustrations."; exit 0; }
+          git commit -m "Book illustrations: download from Project Gutenberg"
+          for attempt in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 10; done
+          exit 1
