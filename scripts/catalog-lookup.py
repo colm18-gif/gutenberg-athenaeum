@@ -9,6 +9,8 @@
 #   ws? <words>     a search of Ukrainian Wikisource's texts
 #   ws! <page>      every link on a Ukrainian Wikisource page, in every namespace (author pages too), and its categories
 #   commons? <words>  a search of Wikimedia Commons's files, with each file's size and licence
+#   page <url>      the readable text of a web page (or a PDF's address, noted only), to check what a card says against
+#                   a source the cloud sessions cannot reach (5 December 2026, for the Basque Room's handball card)
 #   wp <title>      a Wikipedia article's text (wp@<lang> for another Wikipedia), to check what a card says
 #   ws-index <category or link>  every page in a Ukrainian Wikisource category (a w.wiki short link is followed): for
 #                   an index (Індекс:…, one physical book, proofread or validated by Wikisource's volunteers) the page
@@ -187,10 +189,29 @@ def commons(line):
         info = (p.get('imageinfo') or [{}])[0]; meta = info.get('extmetadata', {})
         lic = meta.get('LicenseShortName', {}).get('value', '?'); date = re.sub('<[^>]+>', '', meta.get('DateTimeOriginal', {}).get('value', ''))[:30]
         print(f"  {p['title']}  |  {info.get('width')}x{info.get('height')}  |  {lic}  |  {date}")
+def webpage(line):
+    url = line[5:].strip()
+    print(f'\n== {line}')
+    try:
+        req = urllib.request.Request(url, headers={**UA, 'User-Agent': 'Mozilla/5.0 (compatible; LibraryAfterDark/1.0; +https://libraryafterdark.space)'})
+        res = urllib.request.urlopen(req, timeout=60); kind = res.headers.get('Content-Type', ''); body = res.read()
+        print(f'  {res.status} {kind} {len(body)} bytes, from {res.geturl()}')
+        if 'html' not in kind and 'text' not in kind: print('  (not a web page; not printed)'); return
+        html = body.decode('utf-8', 'replace')
+        html = re.sub(r'(?is)<(script|style|noscript|svg|nav|footer|header)[^>]*>.*?</\1>', ' ', html)
+        title = re.search(r'(?is)<title[^>]*>(.*?)</title>', html)
+        if title: print(f'  title: {re.sub(r"\s+", " ", title.group(1)).strip()}')
+        text = re.sub(r'(?i)<(br|/p|/h[1-6]|/li|/div|/tr)[^>]*>', '\n', html)
+        text = re.sub(r'<[^>]+>', ' ', text)
+        for a, b in [('&nbsp;', ' '), ('&amp;', '&'), ('&quot;', '"'), ('&#39;', "'"), ('&rsquo;', '’'), ('&lsquo;', '‘'), ('&ldquo;', '“'), ('&rdquo;', '”'), ('&ndash;', '–'), ('&mdash;', '—')]: text = text.replace(a, b)
+        lines = [re.sub(r'[ \t]+', ' ', l).strip() for l in text.split('\n')]
+        lines = [l for l in lines if len(l) > 2]
+        for l in lines[:400]: print(f'  {l[:600]}')
+    except Exception as error: print(f'  failed: {error}')
 # Only Gutenberg's own lines need the catalogue: a list of Wikisource and Commons lines alone runs without it, so a day
 # when gutenberg.org refuses the runners (29 November 2026) does not stop them.
 QUERIES = [l.strip() for l in open('scripts/catalog-queries.txt', encoding='utf-8') if l.strip() and not l.strip().startswith('#')]
-needs_catalogue = any(not (q.startswith('commons? ') or WS.match(q) or WP.match(q)) for q in QUERIES)
+needs_catalogue = any(not (q.startswith('commons? ') or q.startswith('page ') or WS.match(q) or WP.match(q)) for q in QUERIES)
 raw = fetch_catalogue() if needs_catalogue else 'Text#,Type,Title,Authors,Language\n'
 every = list(csv.DictReader(io.StringIO(raw)))
 rows = [r for r in every if r.get('Type') == 'Text']
@@ -199,6 +220,7 @@ print(f'{len(rows)} texts in the catalogue')
 for line in open('scripts/catalog-queries.txt', encoding='utf-8'):
     line = line.strip()
     if not line or line.startswith('#') or line.startswith('ws-try'): continue
+    if line.startswith('page '): webpage(line); continue
     if WP.match(line): wikipedia(line); continue
     if line.startswith('commons? ') or WS.match(line): wikimedia(line); continue
     if line.startswith('subject? '):
