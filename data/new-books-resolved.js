@@ -1,7 +1,7 @@
 // Written by scripts/new-books.mjs (the "New books" workflow): the checked Gutenberg number and word count of
 // each book in data/new-books.js, keyed by title. Books listed as missing could not be found. Do not edit by hand.
 window.ATHENAEUM_NEW_BOOKS_RESOLVED={
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "books": {
   "The Moonstone": {
    "id": 155,
@@ -462,6 +462,20 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "Maidean i mBéarra agus dánta eile [ga]": {
    "id": 78815,
    "words": 4486
+  },
+  "An Sgéaluidhe Gaedhealach [ga]": {
+   "id": 934544,
+   "words": 94055,
+   "source": "archive",
+   "page": "https://archive.org/details/ansgealuidhegae00hydegoog",
+   "language": "ga"
+  },
+  "Caoineadh Airt Uí Laoghaire [ga]": {
+   "id": 936369,
+   "words": 5056,
+   "source": "archive",
+   "page": "https://archive.org/details/cuneartlaereeil00cugoog",
+   "language": "ga"
   },
   "Dubliners": {
    "id": 2814,
@@ -3114,6 +3128,13 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "Across Iceland": {
    "id": 46772,
    "words": 61741
+  },
+  "Færøsk Anthologi": {
+   "id": 935503,
+   "words": 76748,
+   "source": "archive",
+   "page": "https://archive.org/details/frskanthologivo00denmgoog",
+   "language": "fo"
   },
   "The Sagas of Olaf Tryggvason and of Harald the Tyrant": {
    "id": 22093,

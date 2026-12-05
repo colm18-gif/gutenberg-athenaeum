@@ -9,6 +9,8 @@
 //
 // A book in a room Gutenberg barely has (the Ukrainian Reading Room) may instead be 'ws:<page>' on Wikisource
 // (scripts/wikisource.mjs): it is read from there, checked against its author's page, and kept the same way.
+// A book in a language neither has (the Irish Room's books in Irish, the Faroese anthology) may be 'ia:<identifier>',
+// the text the Internet Archive read from its scan (scripts/internet-archive.mjs).
 //
 //   node scripts/new-books.mjs              check, bundle and write
 //   node scripts/new-books.mjs --validate   check the list only (no network)
@@ -17,6 +19,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import {loadScript,resolve,textMatches} from './daily-room.mjs';
 import {isWikisource,wikisourcePage,wikisourceId,fetchWikisource,wikisourceText,isWikisourceText,WIKISOURCE_LANGUAGES} from './wikisource.mjs';
+import {isArchive,archiveIdentifier,archiveLanguage,archiveId,fetchArchive,archiveText,isArchiveText,archiveUrl,ARCHIVE_LANGUAGES} from './internet-archive.mjs';
 
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const LIST=path.join(root,'data/new-books.js'),WING=path.join(root,'data/new-books-wing.js'),RESOLVED=path.join(root,'data/new-books-resolved.js'),TRACKED=path.join(root,'data/daily-room-texts.json');
@@ -37,7 +40,8 @@ export function validate(list){
     if(!Array.isArray(entry)||entry.length!==6){errors.push(`${where}: must be [id or null, title, author, category, room, note]`);return}
     const [id,title,author,category,room,note]=entry;
     if(isWikisource(id)){if(!wikisourcePage(id).trim())errors.push(`${where}: name the Wikisource page after ws:`);if(!WIKISOURCE_LANGUAGES[ROOM_LANGUAGES[room]||'en'])errors.push(`${where}: Wikisource books are only read for ${Object.keys(WIKISOURCE_LANGUAGES).join(', ')} rooms`)}
-    else if(!(id===null||Number.isInteger(id)&&id>0))errors.push(`${where}: the id must be a Gutenberg number, 'ws:<Wikisource page>' or null`);
+    else if(isArchive(id)){if(!/^[A-Za-z0-9._-]+$/.test(archiveIdentifier(id)))errors.push(`${where}: name the Internet Archive identifier after ia:`);const lang=archiveLanguage(id)||ROOM_LANGUAGES[room]||'en';if(!ARCHIVE_LANGUAGES[lang])errors.push(`${where}: Internet Archive books are only read in ${Object.values(ARCHIVE_LANGUAGES).join(', ')}`);if(!/read by machine|scan/i.test(note||''))errors.push(`${where}: a book read from a scan needs a note that says so`)}
+    else if(!(id===null||Number.isInteger(id)&&id>0))errors.push(`${where}: the id must be a Gutenberg number, 'ws:<Wikisource page>', 'ia:<Internet Archive identifier>' or null`);
     for(const [field,value] of [['title',title],['author',author],['category',category]])if(typeof value!=='string'||!value.trim())errors.push(`${where}: missing ${field}`);
     if(!ROOMS.includes(room))errors.push(`${where}: unknown room ${room}`);
     if(note)notes.set(title,note);
@@ -46,6 +50,7 @@ export function validate(list){
   for(const [,title] of list)if(!notes.has(title))errors.push(`${title}: needs a librarian's note`);
   // Two Wikisource pages must not share a number.
   const numbers=new Map();for(const [id,title] of list)if(isWikisource(id)){const n=wikisourceId(wikisourcePage(id)),other=numbers.get(n);if(other&&other!==wikisourcePage(id))errors.push(`${title}: its Wikisource number ${n} is taken; list the page under another name`);numbers.set(n,wikisourcePage(id))}
+  const scans=new Map();for(const [id,title] of list)if(isArchive(id)){const n=archiveId(archiveIdentifier(id)),other=scans.get(n);if(other&&other!==archiveIdentifier(id))errors.push(`${title}: its Internet Archive number ${n} is taken by ${other}`);scans.set(n,archiveIdentifier(id))}
   const seen=new Map();for(const [,title,,,room] of list){const key=title+'|'+room;if(seen.has(key))errors.push(`${title}: listed twice in ${room}`);seen.set(key,true)}
   // Books are resolved by title (resolvedKey), so two different books with the same title would share one text.
   const byKey=new Map();for(const [,title,author,,room] of list){const key=resolvedKey(title,room),other=byKey.get(key);if(other&&other!==author)errors.push(`${title}: ${author}'s book has the same title as ${other}'s; give one its fuller title`);if(!other)byKey.set(key,author)}
@@ -54,7 +59,7 @@ export function validate(list){
 
 // Words in the story itself, not the Project Gutenberg header and licence (as scripts/build-learner-data.mjs).
 export function countWords(text){
-  const start=text.search(/\*\*\*\s*START OF (THE|THIS) (PROJECT GUTENBERG|WIKISOURCE)/i),end=text.search(/\*\*\*\s*END OF (THE|THIS) (PROJECT GUTENBERG|WIKISOURCE)/i);
+  const start=text.search(/\*\*\*\s*START OF (THE|THIS) (PROJECT GUTENBERG|WIKISOURCE|INTERNET ARCHIVE)/i),end=text.search(/\*\*\*\s*END OF (THE|THIS) (PROJECT GUTENBERG|WIKISOURCE|INTERNET ARCHIVE)/i);
   let body=text.slice(start>=0?text.indexOf('\n',start)+1:0,end>start?end:text.length);
   // Wikisource's credit line is not part of the book.
   for(const {credit} of Object.values(WIKISOURCE_LANGUAGES))body=body.replace(credit,'');
@@ -87,6 +92,14 @@ async function main(){
         text=wikisourceText({title,author,lang:language,...found});fs.writeFileSync(path.join(BUNDLED,`pg${number}.txt.gz`),zlib.gzipSync(text,{level:9}));console.log(`  + ${number} ${title} (Wikisource: ${found.page})`)}
       else console.log(`  = ${number} ${title} (Wikisource)`);
       books[key]={id:number,words:countWords(text),source:'wikisource',page:text.match(/^Source: Wikisource, (\S+)/m)?.[1]||''};save();continue;
+    }
+    if(isArchive(id)){
+      // From the Internet Archive's scan: kept for good once read; read again only if it has gone.
+      const identifier=archiveIdentifier(id),number=archiveId(identifier),language=archiveLanguage(id)||ROOM_LANGUAGES[room]||'en';let text=localText(number);
+      if(!text||!isArchiveText(text,title)){const found=await fetchArchive(id,{title,author,language},console.log);if(!found){missing.push(key);console.log(`  missing: ${title} (${author}), Internet Archive ${identifier}`);continue}
+        text=archiveText({title,author,language,...found});fs.writeFileSync(path.join(BUNDLED,`pg${number}.txt.gz`),zlib.gzipSync(text,{level:9}));console.log(`  + ${number} ${title} (Internet Archive: ${identifier})`)}
+      else console.log(`  = ${number} ${title} (Internet Archive)`);
+      books[key]={id:number,words:countWords(text),source:'archive',page:archiveUrl(identifier),language};save();continue;
     }
     // A book checked on an earlier run is not looked up again while its text is still here and still matches.
     const known=previous[key],knownText=known&&localText(known.id);

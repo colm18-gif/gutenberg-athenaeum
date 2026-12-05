@@ -94,8 +94,8 @@
   const field=(text,name)=>(text.slice(0,4000).match(new RegExp('^'+name+':\\s*(.+)$','m'))||[])[1]?.trim()||'';
   const LANGS={English:'en',Spanish:'es',Portuguese:'pt',French:'fr',Latin:'la',Chinese:'zh-Hant',Ukrainian:'uk',German:'de',Italian:'it'};
   function body(text){
-    const start=text.search(/\*\*\* ?START OF (THE|THIS) (PROJECT GUTENBERG EBOOK|WIKISOURCE TEXT)/i);if(start>=0)text=text.slice(text.indexOf('\n',start)+1);
-    const end=text.search(/\*\*\* ?END OF (THE|THIS) (PROJECT GUTENBERG EBOOK|WIKISOURCE TEXT)/i);if(end>1000)text=text.slice(0,end);
+    const start=text.search(/\*\*\* ?START OF (THE|THIS) (PROJECT GUTENBERG EBOOK|WIKISOURCE TEXT|INTERNET ARCHIVE TEXT)/i);if(start>=0)text=text.slice(text.indexOf('\n',start)+1);
+    const end=text.search(/\*\*\* ?END OF (THE|THIS) (PROJECT GUTENBERG EBOOK|WIKISOURCE TEXT|INTERNET ARCHIVE TEXT)/i);if(end>1000)text=text.slice(0,end);
     return text.replace(/\r/g,'').trim();
   }
   // Books that are all poems keep every line as it is set, however long (Exposure's are too long for the test below).

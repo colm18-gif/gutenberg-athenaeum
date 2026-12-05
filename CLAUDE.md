@@ -475,7 +475,8 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   bench (a seat) and Merkið on its pole, and a painted ring of the fjord, Hestur and Koltur, Sandoy, the roofless cathedral of
   St Magnus and St Olaf's church. Two lights: the fire (it breathes) and the pale night. Shelves `islands` (the library's
   Nansen, for Dicuil's hermits, Verne and Markham, then `faroe-islands`: Symington's Pen and Pencil Sketches of 1862, the one
-  English book of the century with the islands at length, and Bisiker), `sagas` (Heimskringla, then `faroe-sagas`: Olaf
+  English book of the century with the islands at length, Bisiker, and Hammershaimb's Færøsk Anthologi in Faroese,
+  read from an Internet Archive scan at the National Library of the Faroe Islands' suggestion, with Kópakonan in it), `sagas` (Heimskringla, then `faroe-sagas`: Olaf
   Tryggvason, Chadwick's Faroese ballads) and `neighbours` (`faroe-neighbours`: the Orkneyinga saga, Johnston, Dixon's sea-birds).
   Six pictures (looked at): Klein's roykstova at Skipanes, milkmaids at Haraldsund and fishermen (1898), Tórshavn from the
   harbour (1898), Sophie Petersen's chain dance (about 1930), Debes's map of 1673. Cards keep to what is attested (Dicuil
@@ -1166,6 +1167,12 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   rebuilds the same list (1,775 books on 4 December 2026, the International Wing's included).
   That is the library's public figure: the catalogue page derives it, so quote 1,775, not the journal's
   running total, which counts only the books loaded so far (the wing's are fetched near its door).
+- **Books from Internet Archive scans** (`scripts/internet-archive.mjs`, 5 December 2026): an entry's id may be
+  `ia:<identifier>` or `ia:<lang>:<identifier>` (the language given when the record's own is wrong or missing), with
+  `#start|end` markers (and `|only` to keep only paragraphs in the book's language, for a book printed facing a
+  translation). The New books workflow fetches the Archive's machine-read text (year 1929 or earlier, author checked),
+  strips Google's notices, page numbers and running heads, and bundles it under a stable number from 930000 with an
+  INTERNET ARCHIVE TEXT header. Its note must say it was read by machine from a scan and not proofread (a test checks).
 - **New books**: add `[id or null, title, author, category, room, note]` to `data/new-books.js` (rooms are listed at
   the top of that file and in `ROOMS` in `scripts/new-books.mjs`); the International Wing's rooms go in
   `data/new-books-wing.js`, which the library fetches only within 9 m of the wing door, at one of its doors, or at
@@ -1272,10 +1279,11 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
 - The Irish texts survey workflow (`scripts/ia-irish-survey.mjs`, 4 December 2026, after Foras na Gaeilge pointed to the
   Internet Archive's books in Irish) ranks the Archive's texts in Irish from 1929 or earlier by how much of each scan's
   text is Irish and how cleanly it was read, to choose books for the shelf in Irish (`irish-gaeilge`); its report is the
-  run's artifact. It settles no copyright: check each author's death date. Foras na Gaeilge also pointed to a
+  run's artifact. It settles no copyright: check each author's death date. Two are on the shelf from it (5 December
+  2026): Hyde's An Sgéaluidhe Gaedhealach and Caoineadh Airt Uí Laoghaire; the shelf holds six. Foras na Gaeilge also pointed to a
   standardised Foras Feasa ar Éirinn on cadhan.com, asked about (not yet answered).
 - Gutenberg has no Hindi, Urdu or Bengali texts (Wikisource would be the source, now that `scripts/wikisource.mjs` exists; Urdu needs right-to-left reading)
-  and only a handful in Irish (four are on the Irish Room's shelf); CELT (celt.ucc.ie) needs permission to republish.
+  and only a handful in Irish (four are on the Irish Room's shelf, beside two from the Internet Archive); CELT (celt.ucc.ie) needs permission to republish.
 - The Spanish room's *María* (Jorge Isaacs) and Silva's *Poesías* are not on Gutenberg: es.wikisource would need
   `scripts/wikisource.mjs` to read Spanish Wikisource.
 - Keep the walk from the Grand Hall through the globe to the Antipodes working: it may be shown live in a talk.
