@@ -1,2 +1,33 @@
-# The Waterford room: a blaa on the table (29 November 2026). What is attested?
-wp Blaa
+# A railway room (5 December 2026): what railway books does Gutenberg hold?
+subject? railroad
+subject? railway
+subject? locomotive
+Stephenson ; Smiles ;
+Thrilling Stories of the Railway ; ;
+Railway Adventures ; ;
+Our Iron Roads ; ;
+Railways of England ; Acworth ;
+Railroad Builders ; ;
+Story of the Railroad ; Warman ;
+Tales of an Engineer ; Warman ;
+Short Rails ; Warman ;
+; Packard ; en
+Octopus ; Norris ;
+Locomotive ; ;
+Railway ; ; en
+Railroad ; ; en
+Across the Plains ; Stevenson ;
+Amateur Emigrant ; Stevenson ;
+Round the Fire ; Doyle ;
+Brunel ; ;
+Trevithick ; ;
+Iron Horse ; ;
+Dombey ; Dickens ;
+Day's Work ; Kipling ;
+Claudius Bombarnac ; ;
+Steam.Engine ; ;
+Train ; ; en
+Signal ; ; en
+Bradshaw ; ;
+Swindon ; ;
+Mechanics' Institut ; ;
