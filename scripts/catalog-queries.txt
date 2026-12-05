@@ -1,2 +1,9 @@
-# The Waterford room: a blaa on the table (29 November 2026). What is attested?
-wp Blaa
+# The Railway Room has no Australian railway book (5 December 2026): the letters to Australian railway societies asked.
+subject? Railroads.*Australia
+subject? Australia.*Railroads
+subject? Railroads.*New South Wales|Railroads.*Victoria|Railroads.*Queensland
+subject? Railroads.*New Zealand
+rail ; ; en
+railway ; ; en
+locomotive ; ; en
+overland telegraph|iron horse|steam ; ; en
