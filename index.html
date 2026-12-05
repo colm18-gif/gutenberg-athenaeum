@@ -29,7 +29,32 @@
       <div class="sigil">☙</div>
       <h1>THE LIBRARY<br>AFTER DARK</h1>
       <div class="rule"></div>
-      <p>A library of books that have outlived their first readers.</p>
+      <p id="tagline">A library of books that have outlived their first readers.</p>
+      <script>
+        // The cover's line under the title changes while the reader looks at it (5 December 2026, the owner's wish):
+        // a line at random to begin, then the next every few seconds, faded, until the library is entered. Every line
+        // says only what is so of the library. A reader who asks for less motion gets the change without the fade.
+        (()=>{
+          const LINES=['A library of books that have outlived their first readers.','The lamps are lit. The doors are not locked.',
+            'Every room keeps a secret. Some keep two.','Some rooms are behind doors. Some are behind books.',
+            'A sleeping cat, a night porter and a great many doors.','Read anything. Get a little lost.',
+            'Open after hours, for readers who wander.','Every book on these shelves can be opened and read.',
+            'Further in than the building ought to go.','The books stay up late. So may you.'];
+          const line=document.getElementById('tagline'),veil=document.getElementById('veil');if(!line||!veil)return;
+          let i=Math.floor(Math.random()*LINES.length);line.textContent=LINES[i];
+          // Room for two lines where a line may wrap, so the card does not jump as they change.
+          if(matchMedia('(max-width:520px)').matches)line.style.minHeight='3.2em';
+          const still=()=>document.body.classList.contains('reduced-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+          line.style.transition='opacity .6s ease';
+          const timer=setInterval(()=>{
+            if(veil.classList.contains('leaving')||veil.classList.contains('hidden')){clearInterval(timer);return}
+            if(document.hidden)return;
+            i=(i+1)%LINES.length;
+            if(still()){line.textContent=LINES[i];return}
+            line.style.opacity='0';setTimeout(()=>{line.textContent=LINES[i];line.style.opacity=''},600);
+          },6500);
+        })();
+      </script>
       <details id="entryOptions" class="entry-options">
         <summary>Comfort &amp; performance</summary>
         <div class="entry-options-grid">
@@ -174,7 +199,7 @@
     const applyEntryAppearance=()=>{document.body.classList.toggle('reduced-motion',document.getElementById('entryReducedMotion').checked);document.body.classList.toggle('high-contrast',document.getElementById('entryHighContrast').checked);document.body.classList.toggle('large-text',document.getElementById('entryLargeText').checked)};
     for(const [kind,[id,key]] of Object.entries(preferences)){const input=document.getElementById(id),saved=localStorage.getItem(key);if(kind==='volume')input.value=saved??13;else input.checked=saved==='1';input.addEventListener('input',()=>{localStorage.setItem(key,kind==='volume'?input.value:input.checked?'1':'0');applyEntryAppearance()})}applyEntryAppearance();
     const webglAvailable=()=>{try{const canvas=document.createElement('canvas');return !!(canvas.getContext('webgl2')||canvas.getContext('webgl'))}catch(error){return false}};
-    const BUILD='20261205-railway-room';
+    const BUILD='20261205-taglines';
     // Files the jobs rewrite without a new BUILD (new Room of the Day books, new recordings, new arrivals): their address
     // changes every hour, so a browser holding an older copy picks up the new one within the hour.
     const LIVE_DATA=new Set(['data/daily-rooms-resolved.js','data/audiobooks.js','data/visitors-book-config.js','data/new-books-resolved.js']);

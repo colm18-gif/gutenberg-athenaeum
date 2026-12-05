@@ -1116,6 +1116,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   sits beyond it, and the tour's first step is "Something fell. Go and see". Its cover holds a pencilled line to a room
   off this hall, shown in the tour's own box (`tour.aside`), so the first book hands the reader a first door. The
   marginalia leave it alone (`pencilled`). Plausible counts `First Book Opened` once a reader (`when`, `how`).
+- The cover's line (`#tagline` in `index.html`, 5 December 2026, the owner's wish): under the title, one of `LINES` at
+  random, then the next every 6.5 s, faded (no fade for a reader who asks for less motion), until the library is
+  entered. Every line says only what is so of the library; keep them short enough for a phone (`taglines.test.cjs`).
 - The room welcome (`WELCOME` in game.js's tour, 5 December 2026): a first-time reader who arrives by a `?room=` link
   (how most letters bring people in) gets three steps in the tour's box (how to move, that things have cards and rooms
   keep secrets, that the way out leads on and R goes to the Grand Hall), done for good (`athenaeum-room-welcome-done`);
