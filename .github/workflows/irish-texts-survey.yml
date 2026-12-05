@@ -2,13 +2,17 @@ name: Irish texts survey
 
 # Surveys the Internet Archive's books in Irish printed in 1929 or earlier: how much of each scan's text is Irish and
 # how cleanly it was read (scripts/ia-irish-survey.mjs), to choose books for the Irish Room's shelf in Irish. It prints
-# a ranked report and keeps it as the run's artifact; it changes nothing in the repository.
+# a ranked report and keeps it as the run's artifact; it changes nothing in the repository. Run by hand with lang
+# basque, it surveys books in Basque instead, for a Basque room.
 on:
   workflow_dispatch:
     inputs:
       max:
         description: 'How many of the most downloaded books to sample'
         default: '200'
+      lang:
+        description: 'Which language to survey (irish or basque)'
+        default: 'irish'
   push:
     branches: ['claude/**']
     paths: ['scripts/ia-irish-survey.mjs']
@@ -25,9 +29,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node scripts/ia-irish-survey.mjs --max "${{ github.event.inputs.max || '200' }}"
+      - run: node scripts/ia-irish-survey.mjs --max "${{ github.event.inputs.max || '200' }}" --lang "${{ github.event.inputs.lang || 'irish' }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: irish-archive-survey
+          name: ${{ github.event.inputs.lang || 'irish' }}-archive-survey
           path: survey/

@@ -1310,7 +1310,8 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
 - The Irish texts survey workflow (`scripts/ia-irish-survey.mjs`, 4 December 2026, after Foras na Gaeilge pointed to the
   Internet Archive's books in Irish) ranks the Archive's texts in Irish from 1929 or earlier by how much of each scan's
   text is Irish and how cleanly it was read, to choose books for the shelf in Irish (`irish-gaeilge`); its report is the
-  run's artifact. It settles no copyright: check each author's death date. Two are on the shelf from it (5 December
+  run's artifact. It settles no copyright: check each author's death date. Run by hand with `lang` `basque`
+  (5 December 2026), it surveys the Archive's books in Basque the same way, for a possible Basque room. Two are on the shelf from it (5 December
   2026): Hyde's An Sgéaluidhe Gaedhealach and Caoineadh Airt Uí Laoghaire; the shelf holds six. Foras na Gaeilge also pointed to a
   standardised Foras Feasa ar Éirinn on cadhan.com, asked about (not yet answered).
 - Gutenberg has no Hindi, Urdu or Bengali texts (Wikisource would be the source, now that `scripts/wikisource.mjs` exists; Urdu needs right-to-left reading)

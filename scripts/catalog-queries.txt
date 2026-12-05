@@ -1,2 +1,42 @@
-# The Waterford room: a blaa on the table (29 November 2026). What is attested?
-wp Blaa
+# A Basque room (5 December 2026): what is there to read? Everything Gutenberg holds in Basque first.
+; ; eu
+subject? [Bb]asque
+subject? Pyrenees
+subject? Biscay|Vizcaya|Navarr|Guip[uú]zcoa|Gipuzkoa|[AÁ]lava|Bilbao|San Sebasti|Donostia|Bayonne|Labourd|Soule
+[Bb]asque ; ;
+Vasco|Vascongad|Euskal|Eskual|Euscal|Escual ; ;
+# Books about the Basques and their country, in English and French.
+Basque Legends ; Webster ;
+; Webster, Wentworth ;
+Ramuntcho ; Loti ;
+Pyr[eé]n ; ;
+; Bonaparte, Louis[- ]Lucien ;
+Bible in Spain ; Borrow ;
+Zincali|Gypsies of Spain ; Borrow ;
+; Humboldt, Wilhelm ;
+# Basque writers in Spanish and French (death dates to be checked: Spain is life plus 80 for those who died before 1987).
+; Unamuno ;
+; Baroja, P[ií]o ;
+; Iparraguirre ;
+; Larramendi ;
+; Trueba, Antonio ;
+; Navarro Villoslada ;
+Amaya ; ;
+; Arana[ -]Goiri ;
+; Echegaray ;
+# Whalers and the sea: Basques off Labrador and Iceland, cod.
+[Ww]hal ; ;
+subject? Whaling.*(Labrador|Iceland|Spain|France)
+# Basque Wikisource: is there one, and what does it hold?
+ws-survey@eu
+ws?@eu Axular Gero
+ws?@eu Etxepare
+ws?@eu Txomin Agirre Garoa
+ws?@es Peru Abarca
+ws?@es Unamuno Paz en la guerra
+ws?@fr Basques légendes
+# Pictures on Commons, to see what a room could hang.
+commons? Basque whalers Red Bay
+commons? Gernikako arbola tree of Guernica 19th century
+commons? Basque pelota fronton old photograph
+commons? Linguae Vasconum Primitiae 1545
