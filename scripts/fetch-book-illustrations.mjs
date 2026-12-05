@@ -28,6 +28,9 @@ export const CHOSEN = {
   // Alice's Adventures in Wonderland: Arthur Rackham's thirteen colour plates of 1907 (Heinemann), from the illustrated
   // edition (28885). Tenniel's are not in any of Gutenberg's illustrated HTML editions surveyed.
   11: { from: 28885, images: ['images/f0002-image.jpg', 'images/p0022-insert2.jpg', 'images/p0028-insert2.jpg', 'images/p0036-insert2.jpg', 'images/p0050-insert2.jpg', 'images/p0070-insert2.jpg', 'images/p0074-insert2.jpg', 'images/p0084-insert2.jpg', 'images/p0100-insert2.jpg', 'images/p0116-insert2.jpg', 'images/p0132-insert2.jpg', 'images/p0140-insert2.jpg', 'images/p0158-insert2.jpg'] },
+  // Treasure Island: Louis Rhead's drawings, in the library's own edition (120; its front matter names him, no year): the
+  // map, two of the colour plates, chapter heads and full pages. A page drawing's larger copy is named without the m.
+  120: { images: ['images/0028.jpg', 'images/0041a.jpg', 'images/0114m.jpg', 'images/0153.jpg', 'images/0201.jpg', 'images/0219.jpg', 'images/0226m.jpg', 'images/0251m.jpg', 'images/0301.jpg', 'images/0317.jpg'] },
   1661: { from: 48320, images: ['images/frontispiece.jpg', 'images/illus040a.jpg', 'images/illus060a.jpg', 'images/illus080a.jpg', 'images/illus122a.jpg', 'images/illus172a.jpg', 'images/illus196a.jpg', 'images/illus214a.jpg', 'images/illus250a.jpg', 'images/illus278a.jpg', 'images/illus292a.jpg'] },
 };
 
@@ -56,7 +59,7 @@ export function pictures(html) {
     const tag = m[0], src = tag.match(/\bsrc\s*=\s*["']([^"']+)["']/i)?.[1];
     if (!src || /^data:/.test(src)) continue;
     const before = html.slice(Math.max(0, m.index - 400), m.index);
-    const href = before.match(/<a\b[^>]*\bhref\s*=\s*["']([^"'#]+\.(?:jpe?g|png|gif))["'][^>]*>\s*(?:<[^a][^>]*>\s*)*$/i)?.[1] || null;
+    const href = before.match(/<a\b[^>]*\bhref\s*=\s*["']([^"'#]+\.(?:jpe?g|png|gif))["'][^>]*>\s*(?:<(?!\/?a\b)[^>]*>\s*)*$/i)?.[1] || null;
     const alt = decode(tag.match(/\balt\s*=\s*["']([^"']*)["']/i)?.[1]);
     const after = html.slice(re.lastIndex, re.lastIndex + 1500);
     const caption = decode(after.match(/^[\s\S]*?(?:<figcaption[^>]*>([\s\S]*?)<\/figcaption>|<(?:p|div|span)[^>]*class="[^"]*(?:caption|illo|figcenter|center)[^"]*"[^>]*>([\s\S]*?)<\/(?:p|div|span)>)/i)?.slice(1).find(Boolean) || '').slice(0, 300);
