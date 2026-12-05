@@ -1,5 +1,5 @@
 // Books from Wikisource, for the rooms whose language Project Gutenberg barely has (the Ukrainian Reading Room; the
-// Spanish room's books Gutenberg lacks; the Indian room's in Bengali, 29 November 2026).
+// Spanish room's books Gutenberg lacks; the Indian room's in Bengali, 29 November 2026; Basque, 5 December 2026).
 //
 // A book in data/new-books-wing.js may be given as 'ws:<page title>' instead of a Gutenberg number. Its text is
 // read through Wikisource's own API: the page itself and, when the page is a table of contents, each of its chapter
@@ -19,6 +19,10 @@ export const WIKISOURCE_LANGUAGES={uk:{name:'Ukrainian',host:'uk.wikisource.org'
   es:{name:'Spanish',host:'es.wikisource.org',author:'Autor',credit:'Texto de Wikisource (es.wikisource.org), de dominio público.',
     editorial:/^(Notas|Índice|Indice|Contenido|Tabla de contenido|Nota del editor|Nota de los editores|Advertencia del editor|Estudio preliminar|Bibliografía|Juicio crítico)$/i,
     licence:/^(Esta obra|Este texto) .*(dominio público|derechos de autor)/i},
+  // Basque Wikisource (Wikiteka), for a Basque room (5 December 2026): Gutenberg has no books in Basque. Its author pages
+  // are Egilea:…, and its classics (Etxepare, Axular, Agirre's novels) are whole books proofread page by page.
+  eu:{name:'Basque',host:'eu.wikisource.org',author:'Egilea',credit:'Testua Wikitekatik (eu.wikisource.org), jabari publikoan.',
+    editorial:/^(Oharrak|Aurkibidea|Edukiak|Edukia|Bibliografia|Argitaratzailearen oharra)$/i},
   // Bengali Wikisource (উইকিসংকলন), for the Indian room's books in Bengali (Gutenberg has none).
   bn:{name:'Bengali',host:'bn.wikisource.org',author:'লেখক',credit:'উইকিসংকলন (bn.wikisource.org) থেকে নেওয়া পাঠ, পাবলিক ডোমেইনে।',
     editorial:/^(সূচিপত্র|সূচী|সূচি|টীকা|টীকা ও টিপ্পনী|পাদটীকা|গ্রন্থপরিচয়|সম্পাদকের নিবেদন|প্রকাশকের নিবেদন)$/,

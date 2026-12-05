@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/**']
-    paths: ['scripts/catalog-queries.txt','scripts/catalog-lookup.py']
+    paths: ['scripts/catalog-queries.txt','scripts/catalog-lookup.py','scripts/wikisource-trial.mjs']
 
 permissions:
   contents: read
@@ -18,3 +18,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/catalog-lookup.py
+      # Lines 'ws-try@<lang> <page> ; <author>' read a Wikisource book as the New books workflow would, without shelving it.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/wikisource-trial.mjs

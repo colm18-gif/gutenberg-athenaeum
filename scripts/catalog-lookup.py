@@ -17,6 +17,8 @@
 #                   20 November 2026: whole books are found more reliably from the index categories than from titles.
 # Each ws command can take another Wikisource with @ and its language code (ws?@hi कबीर, ws-index@ur …); Ukrainian is the
 # default. And for a Wikisource not yet used:
+#   ws-try@<lang> <page> ; <author>  read by scripts/wikisource-trial.mjs, not here: the book as the New books workflow would
+#                   take it (author check, length, opening, middle and end), without shelving it
 #   ws-survey@<lang>  its size, its namespaces, every author page with the number of texts it links to (most first), its
 #                   index pages (whole proofread books), and the templates and categories on a few texts, to learn how it
 #                   marks a text as public domain (for a Hindi or Urdu room, 27 November 2026)
@@ -196,7 +198,7 @@ by_number = {r['Text#']: r for r in every}
 print(f'{len(rows)} texts in the catalogue')
 for line in open('scripts/catalog-queries.txt', encoding='utf-8'):
     line = line.strip()
-    if not line or line.startswith('#'): continue
+    if not line or line.startswith('#') or line.startswith('ws-try'): continue
     if WP.match(line): wikipedia(line); continue
     if line.startswith('commons? ') or WS.match(line): wikimedia(line); continue
     if line.startswith('subject? '):
