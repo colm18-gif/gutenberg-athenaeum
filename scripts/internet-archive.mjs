@@ -62,8 +62,8 @@ const COMMON={ga:'agus an na ar do go is le sé sí siad bhí tá ag ann ach gan
   da:'og i at en et det han hun de var er med til af på om som så ikke der for den jeg have',
   de:'und der die das in zu den nicht von sie ist des sich mit dem dass er es ein ich auf'};
 const COMMON_SETS=Object.fromEntries(Object.entries(COMMON).map(([k,v])=>[k,new Set(v.split(' '))]));
-export function pageLanguage(page,language){
-  const words=(page.toLowerCase().match(/\p{L}+/gu)||[]);if(words.length<20)return language;
+export function pageLanguage(page,language,least=20){
+  const words=(page.toLowerCase().match(/\p{L}+/gu)||[]);if(words.length<least)return null;
   // Words both languages use (og, at, i…) count for neither.
   const own=COMMON_SETS[language]||new Set(),score=k=>words.filter(w=>COMMON_SETS[k].has(w)&&!(k!==language&&own.has(w))).length;
   let best=language,top=score(language);for(const k of Object.keys(COMMON))if(k!==language){const n=score(k);if(n>top*1.5&&n>=4){best=k;top=n}}
@@ -77,7 +77,7 @@ export function cleanScanText(raw,start='',end='',{language='',only=false}={}){
   if(notice&&/digital copy of a book|digitale Kopie eines Buches|Google/i.test(head.slice(0,notice.index)))text=text.slice(notice.index+notice[0].length);
   let lines=text.split('\n');
   const pageNumber=line=>/^\s*[\[(]?\s*([0-9]{1,4}|[ivxlcdm]{1,7})\s*[\])]?\s*\.?\s*$/i.test(line);
-  const google=line=>/^\s*(Digiti[sz]ed\s+by\b|Google\s*$|[\^VLJ]?j?[O0]{2}[Q§g][Il1]?[Ce]?\s*$)/i.test(line)||/\b[VLJ]j?OOQ[lI1]?[Ce]\b/.test(line);
+  const google=line=>/^.{0,30}Google\s*$/.test(line)||/^\s*(Digiti[sz]ed\s+by\b|Google\s*$|[\^VLJ]?j?[O0]{2}[Q§g][Il1]?[Ce]?\s*$)/i.test(line)||/\b[VLJ]j?OOQ[lI1]?[Ce]\b/.test(line);
   // Running heads: a short line that comes back on page after page, beside a page number or with one in it.
   const key=line=>norm(line).replace(/[0-9ivxlcdm]+\b/g,' ').replace(/[^\p{L}]+/gu,' ').trim();
   const nearNumber=i=>[i-2,i-1,i+1,i+2].some(j=>lines[j]!==undefined&&pageNumber(lines[j]));
@@ -87,7 +87,9 @@ export function cleanScanText(raw,start='',end='',{language='',only=false}={}){
   // What is taken out at the head or foot of a page marks where one page ends and the next begins.
   lines=lines.map((line,i)=>{if(google(line)||pageNumber(line))return PAGE;if(line.trim().length<=60&&(numbered(line)||nearNumber(i))&&(counts.get(key(line))||0)>=4)return PAGE;return line});
   let pages=lines.join('\n').split(new RegExp(`\\n?${PAGE}\\n?`));
-  if(only&&language)pages=pages.filter(page=>pageLanguage(page,language)===language);
+  // Not every page's end is marked, so each paragraph is judged by its own words; one too short to tell goes with the
+  // paragraph before it.
+  if(only&&language){let keep=true;pages=pages.map(page=>page.split(/\n[ \t]*\n/).filter(block=>{const found=pageLanguage(block,language,12);if(found)keep=found===language;return keep}).join('\n\n'))}
   text=pages.join('\n');
   // A word broken at the end of a line is one word.
   // (Not Irish's emphatic endings, which keep their hyphen: mbeinn-se, mo leabhar-sa.)
