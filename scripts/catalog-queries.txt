@@ -1,10 +1,21 @@
-# A Basque room (5 December 2026), third round: Garoa's chapters linked as "Garoa - …" are now followed; the author
-# pages for Etxepare and Mogel, as Wikiteka spells them.
-ws?@eu Egilea Etxepare
-ws?@eu Egilea Mogel
-ws!@eu Egilea:Bernart Etxepare
-ws!@eu Egilea:Juan Antonio Mogel
-ws!@eu Egilea:Pedro Agerre Axular
-ws-try@eu Garoa ; Txomin Agirre
-ws-try@eu Linguae vasconum primitiae ; Bernart Etxepare
-ws-try@eu Peru Abarka ; Juan Antonio Mogel
+# A Basque room (5 December 2026), fourth round: the numbers for its shelves, and pictures for its walls.
+= 34902 9616 43609 52061 44429 75369 415 10403 14812 20124 61874 24466 64582 65118 78052 34875
+Ramuntcho ; Loti ;
+Basque ; ;
+Pyrenees ; ;
+Biscay ; ;
+Paz en la guerra ; Unamuno ;
+Recuerdos de ni ; Unamuno ;
+; Unamuno ;
+; Iparraguirre ;
+; Salaverr ;
+Navarr ; ;
+Bilbao ; ;
+subject? Basque
+commons? Linguae Vasconum primitiae 1545
+commons? Kutxa Fototeka pelota
+commons? frontón pelota 1900
+commons? Guernica tree oak 1900
+commons? txalaparta
+commons? lauburu
+ws-try@eu Gero ; Pedro Agerre Axular

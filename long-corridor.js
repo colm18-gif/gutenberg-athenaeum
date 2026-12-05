@@ -51,6 +51,9 @@
     // and a lamp of its own. The corridor's own far window moved to the branch's west end.
     const BRANCH={cx:ROOM.cx,cz:ROOM.cz-ROOM.d/2-2.5,w:24,d:5,h:ROOM.h},ARCH={w:3,h:3.8};
     const branchBays=side=>side==='north'?[0,1,2,3,4,5].map(k=>BRANCH.cx-BRANCH.w/2+2+k*4):[-10,-6,6,10].map(dx=>BRANCH.cx+dx);
+    // The Basque Room (basque-room.js, 5 December 2026), the branch's first room: the fifth bay of its north wall, where a
+    // dust sheet hung. Its door faces south into the branch.
+    const BASQUE_DOOR={x:branchBays('north')[4],z:BRANCH.cz-BRANCH.d/2+WALL/2+.02,yaw:0,bay:4,side:'north'};
     const PRELOAD=7,KEEP=25;
     const LOOK={style:'walnut',width:1.9,height:3.1};
     const through=(data,go)=>doorKit&&data.kit?doorKit.pass(data.kit,data,go):go();
@@ -176,7 +179,7 @@
       // Dust sheets hung over two bays further east, slack and creased.
       const drape=(x,z,yaw)=>{const g=own(new THREE.PlaneGeometry(2.7,3.4,14,10)),pos=g.attributes.position;for(let i=0;i<pos.count;i++){const px=pos.getX(i),py=pos.getY(i);pos.setZ(i,Math.sin(px*4.1+py*.7)*.05+Math.max(0,-py-1)*.12)}g.computeVertexNormals();
         const m=add(g,sheet,x,2.2,z,root);m.rotation.y=yaw;return m};
-      drape(x0+18,z0+.3,0);drape(x0+22,z0+.3,0);drape(x1-2,z1-.3,Math.PI);
+      drape(x0+22,z0+.3,0);// the bay at x0+18 is the Basque Room's doordrape(x1-2,z1-.3,Math.PI);
       // A ladder up to the first lift.
       {const x=x0+11.6,z=z0+1.25,tilt=.28;for(const dx of [-.22,.22]){const r=add(POLE,timber,x+dx,1.15,z,root);r.scale.set(.9,2.4,.9);r.rotation.x=-tilt}
         for(let i=0;i<8;i++){const y=.25+i*.27;plank(x,y,z+Math.sin(tilt)*(1.15-y)+.02,.46,.035,.04)}works(x,z+.2,.7,.6)}
@@ -239,7 +242,7 @@
       // Pilasters between the bays, a beam over each, and the bays themselves: a raised panel each, waiting for a door.
       for(let k=0;k<=6;k++){const x=x0+k*4;box(.42,h,.14,panel,x,h/2,z0+.22,root);box(.3,.24,d,panel,x,h-.12,cz,root);if(k>0&&k<6)add(own(new THREE.SphereGeometry(.09,10,8)),glow,x,2.85,z0+.46,root)}
       for(const dx of [-12,-8,-4,4,8,12]){const x=cx+dx;box(.42,h,.14,panel,x,h/2,z1-.22,root)}
-      for(const x of branchBays('north')){box(2.6,2.2,.05,panel,x,2.5,z0+.18,root);box(2.4,2,.03,plaster,x,2.5,z0+.2,root)}
+      for(const x of branchBays('north')){if(x===BASQUE_DOOR.x)continue;box(2.6,2.2,.05,panel,x,2.5,z0+.18,root);box(2.4,2,.03,plaster,x,2.5,z0+.2,root)}
       for(const x of branchBays('south')){box(2.6,2.2,.05,panel,x,2.5,z1-.18,root);box(2.4,2,.03,plaster,x,2.5,z1-.2,root)}
       // A painted window at each end: the corridor's own night view moved to the west end, and another to the east.
       [[x0+.17,Math.PI/2,11],[x1-.17,-Math.PI/2,29]].forEach(([x,yaw,seed])=>{const view=nightView(seed);
@@ -366,7 +369,7 @@
       else if(root&&t-lastNeeded>KEEP)unload();
     }
     buildDoor();
-    return {contains,floorAt,allowed,interact,update,enter,activate,unload,standBefore,door:DOOR,room:ROOM,foodDoor:FOOD_DOOR,pictureBay:PICTURE_BAY,dickinsonDoor:DICKINSON_DOOR,indiaDoor:INDIA_DOOR,celsusDoor:CELSUS_DOOR,scroogeDoor:SCROOGE_DOOR,bottleBay:BOTTLE_BAY,planBay:PLAN_BAY,branch:BRANCH,arch:ARCH,branchBays,britainDoor:BRITAIN_DOOR,americasDoor:AMERICAS_DOOR,quarterSigns:QUARTER_SIGNS,bayZ,bays:BAYS,
+    return {contains,floorAt,allowed,interact,update,enter,activate,unload,standBefore,door:DOOR,room:ROOM,foodDoor:FOOD_DOOR,pictureBay:PICTURE_BAY,dickinsonDoor:DICKINSON_DOOR,indiaDoor:INDIA_DOOR,celsusDoor:CELSUS_DOOR,scroogeDoor:SCROOGE_DOOR,bottleBay:BOTTLE_BAY,planBay:PLAN_BAY,branch:BRANCH,arch:ARCH,branchBays,britainDoor:BRITAIN_DOOR,basqueDoor:BASQUE_DOOR,americasDoor:AMERICAS_DOOR,quarterSigns:QUARTER_SIGNS,bayZ,bays:BAYS,
       get built(){return !!root},zoneAt:(x,z)=>contains(x,z)?'long-corridor':null};
   };
 })();

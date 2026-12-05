@@ -14,7 +14,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   (`styles.css?v=` in `index.html`): bump it whenever the stylesheet changes, or readers keep the old one from their cache.
 - Rooms behind doors (`evening-room.js`, `learners-room.js`, `periodicals-room.js`, `international-wing.js`,
   `crusoe-island.js`, `mars.js`, `poe-room.js`, `irish-room.js`, `map-room.js`, `medicine-room.js`, `set-texts-room.js`,
-  `austen-room.js`, `burns-room.js`, `canada-room.js`, `long-corridor.js`, `dickinson-room.js`, `gulliver-room.js`, `nemo-room.js`, `within-room.js`, `naturalist-room.js`, `forest.js`, `walden.js`, `uncatalogued-room.js`, `bindery-room.js`, `camera-obscura.js`, `railway-room.js`)
+  `austen-room.js`, `burns-room.js`, `canada-room.js`, `long-corridor.js`, `basque-room.js`, `dickinson-room.js`, `gulliver-room.js`, `nemo-room.js`, `within-room.js`, `naturalist-room.js`, `forest.js`, `walden.js`, `uncatalogued-room.js`, `bindery-room.js`, `camera-obscura.js`, `railway-room.js`)
   are built only when the reader approaches and freed ~25 s after they leave. So are the Room of Chance (its portrait
   stays), the Lost Property Office (its hatch stays) and the high staircase, Rocket Hall, Moon and rocket cabin (`high-staircase.js`: only its door in the west wing
   is built at startup; a stair book carried away keeps it). The basement and the roof garden, built in `game.js` on a first visit, are
@@ -646,6 +646,25 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Three Ghost Stories (`railway-signalman`) is on the bench under the window, found for good (`athenaeum-railway-signalman`;
   `?signalman`). Every word given to the Signal-Man (`QUOTES`) is checked against `texts/pg27924.txt` by a test, and
   every “quotation” on a card must be one of them. Cards keep to what is well attested.
+- The Basque Room (`basque-room.js`, x 4200, z −300, 11 m by 9 m; `?room=basque`, `euskara`, `euskal-herria`, `baserri`,
+  `axular`, `gero`, `txalaparta`, `etxepare`; 5 December 2026): the first room off the Long Corridor's north branch, through
+  the fifth bay of its north wall (`corridor.basqueDoor`, x 1706, where a dust sheet hung: `buildWorks` and the bay's panel
+  skip it), the library's walnut under a carved oak lintel (1545 · lauburu · EUSKARA), hung at startup and kept. Inside, the
+  sukalde of a farmhouse on a winter night: whitewash between oak beams, flags, a wide hearth with a banked fire (its glow
+  flickers; the one light is the oil lamp over the table), a long table with two benches (seats), a txalaparta on its
+  trestles (struck, it plays two players' answering beats on game.js's `sound`), a window on the village square with its
+  frontón and church tower (painted), a drawn title page of Etxepare's book, a makila and a txapela on pegs. Shelves (each as
+  long as its books need): `basque-euskara` left of the hearth (Axular's Gero and Agirre's Garoa, `ws:` books from Wikiteka,
+  the Basque Wikisource, `eu` in `ROOM_LANGUAGES`), `basque-country` on the west wall (Webster's Basque Legends, Ramuntcho,
+  Mansfield, Baring-Gould, Taine), `basque-erdaraz` right of the hearth (`es`: Salaverría's Alma vasca, El intruso,
+  Unamuno's Niebla) and `basque-frantsesez` on the south wall (`fr`: Jammes). Gutenberg has no book in Basque, and a card
+  says so. The secret is the carved chest by the hearth, GERO (later) chalked on its lid: twice it will not open, the third
+  time it does, on Etxepare's Linguae vasconum primitiae (Bordeaux, 1545, the first book printed in Basque; shelf
+  `basque-etxepare`), found for good (`athenaeum-basque-etxepare`; `?etxepare`). Every quotation (`QUOTES`: Gero's title
+  page, Etxepare's Kontrapas and Sautrela in the 1545 spelling, its last line) is checked against the Wikiteka texts by a
+  test, and every “quotation” on a card must be one of them. Commons's pelota photographs from the Kutxa Fototeka are CC
+  BY-SA, not public domain, so none hangs here; its 1545 scan (`Linguae Vasconum primitiae (1545).djvu`) is public domain,
+  for a fine book one day.
 - The Lost Property Office (`book-lift.js`, x 500, z 220) is reached by a book lift, not a door: a dumbwaiter hatch in the
   west wing's south wall (x −33.9, set in the wainscot between the hidden passage and the STAFF · SORTING door). Ring the
   bell and the shutter rolls up; the reader rides the car down a shaft (floors painted on its wall: WEST WING, BASEMENT,
@@ -1262,7 +1281,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   is often slow; Project Gutenberg's `cache/epub/feeds/pg_catalog.csv` (fetched in a workflow) is the reliable way
   to find a book's number in a given language.
 - `/?book=ID` opens a book in the reader; `/?room=mars` (international-wing or es, portuguese-room or pt, chinese-room or zh, french-room or fr, latin-room or la, italian-room or it, ukrainian-room or uk, evening-room, periodicals-room, learners-room, subway, boathouse,
-  daily-room, long-corridor, bindery, camera-obscura, arctic, ships-in-bottles, montserrat, pitcairn, tristan, st-helena, norfolk, faroe, galapagos, boullee, dickinson, scrooge, poe, irish, maps, medicine, naturalist, walden, mountain, austen, burns, canada, nemo, forest, carpathians, within, set-texts, voynich, chance, uncatalogued, antipodes, australia, nz, africa, moon, rocket-hall, consulting-room, time-laboratory, lost-kingdoms, verne-rooms, kipling, forest-song, attic, waterford, christmas, christmas-parlour, railway-room) goes to a room.
+  daily-room, long-corridor, bindery, camera-obscura, arctic, ships-in-bottles, montserrat, pitcairn, tristan, st-helena, norfolk, faroe, galapagos, boullee, dickinson, scrooge, poe, irish, maps, medicine, naturalist, walden, mountain, austen, burns, canada, nemo, forest, carpathians, within, set-texts, voynich, chance, uncatalogued, antipodes, australia, nz, africa, moon, rocket-hall, consulting-room, time-laboratory, lost-kingdoms, verne-rooms, kipling, forest-song, attic, waterford, christmas, christmas-parlour, railway-room, basque) goes to a room.
 - `scripts/repair-texts.mjs` (weekly Repair texts workflow) replaces any damaged bundled text, then bundles any catalogue
   book from Gutenberg that has no text of its own (`--missing` lists them). A book without one is fetched live from
   gutenberg.org in the reader's browser, and when that fails the reader gets an "offline shelf copy": keep them bundled.
@@ -1318,14 +1337,10 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   standardised Foras Feasa ar Éirinn on cadhan.com, asked about (not yet answered).
 - Gutenberg has no Hindi, Urdu or Bengali texts (Wikisource would be the source, now that `scripts/wikisource.mjs` exists; Urdu needs right-to-left reading)
   and only a handful in Irish (four are on the Irish Room's shelf, beside two from the Internet Archive); CELT (celt.ucc.ie) needs permission to republish.
-- A Basque room (looked into 5 December 2026, not built): Gutenberg has no books in Basque, but `scripts/wikisource.mjs`
-  now reads Basque Wikisource (Wikiteka, `eu`, author pages `Egilea:`, chapters linked as "Garoa - …"). Tried and read
-  whole: Axular's Gero (1643, author page Egilea:Pedro Agerre Axular), Agirre's Garoa (1912, all twenty chapters) and
-  Etxepare's Linguae vasconum primitiae (1545, page name in that case; Egilea:Bernart Etxepare). Kresala is only partly
-  transcribed there; Peru Abarka has no author page to check against; Xabiertxo's author died in 1977 (not public
-  domain in Spain). About the Basques on Gutenberg: Webster's Basque Legends (34902), Loti's Ramuntcho (9616), Mansfield's
-  Old Navarre (43609), Baring-Gould's Pyrenees (52061); Unamuno (died 1936) in Spanish; Baroja died in 1956 (public domain
-  in the US, not in Spain until 2037). Commons: Etxepare's 1545 book complete, pelota at San Sebastián 1915–1924.
+- The Basque Room was built on 5 December 2026 (above). Still to do there: Kresala is only partly transcribed on Wikiteka;
+  Peru Abarka has no author page to check against; Xabiertxo's author died in 1977 (not public domain in Spain); Baroja died
+  in 1956 (public domain in the US, not in Spain until 2037); Unamuno's Paz en la guerra and Recuerdos de niñez are not on
+  Gutenberg. The Archive survey (`lang basque`) may find more in Basque.
 - The Spanish room's *María* (Jorge Isaacs) and Silva's *Poesías* are not on Gutenberg: es.wikisource would need
   `scripts/wikisource.mjs` to read Spanish Wikisource.
 - Keep the walk from the Grand Hall through the globe to the Antipodes working: it may be shown live in a talk.
