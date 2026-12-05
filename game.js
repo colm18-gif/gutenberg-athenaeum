@@ -3246,17 +3246,25 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
       const setMilk=()=>{const m=c.milkMesh,l=c.milk;m.visible=l>.03;m.scale.set(.55+.45*l,1,.55+.45*l);m.position.y=.042+.004*l;m.userData.action=l<.4?'POUR MILK':'LOOK'};
       const face=cat.children.filter(o=>o.geometry?.type==='ConeGeometry'||o.userData.catEye).map(o=>({o,at:o.position.clone()})),headTo=(x,y)=>{head.position.set(x,y,0);for(const {o,at} of face)o.position.set(at.x+x-.68,at.y+y-1.12,at.z)};// the ears and eyes go where the head goes
       const rest=()=>{headTo(.68,1.12);head.rotation.z=0;cat.rotation.z=0;cat.position.y=.02};
-      const stop=()=>{if(!errand)return;if((errand.kind==='bed'||errand.kind==='skirt')&&errand.at)c.curl(false);if(errand.kind==='tree'&&errand.at){const f=christmas.cat.foot;cat.position.set(f.x,.02,f.z)}/* down from the tree */if(errand.kind==='perch'&&errand.at)cat.position.set(c.post.x+.6,.02,c.post.z);/* down she jumps */rest();errand=null;nextErrandAt=performance.now()+50000+Math.random()*60000};
-      c.cancel=()=>{if(errand){if(errand.kind==='tree'&&errand.at){const f=christmas.cat.foot;cat.position.set(f.x,.02,f.z)}rest();errand=null}};// her haunts are taking her elsewhere: they curl her up themselves
+      const stop=()=>{if(!errand)return;if((errand.kind==='bed'||errand.kind==='skirt')&&errand.at)c.curl(false);if(errand.kind==='tree'&&errand.at){const f=christmas.cat.foot;cat.position.set(f.x,.02,f.z)}/* down from the tree */if(errand.kind==='perch'&&errand.at)cat.position.set(c.post.x+.6,.02,c.post.z);/* down she jumps */if(errand.kind==='pen'&&errand.at)cat.position.set(DESK_PEN.x,.02,DESK_PEN.z);rest();errand=null;nextErrandAt=performance.now()+50000+Math.random()*60000};
+      c.cancel=()=>{if(errand){if(errand.kind==='tree'&&errand.at){const f=christmas.cat.foot;cat.position.set(f.x,.02,f.z)}if(errand.kind==='pen'&&errand.at)cat.position.set(DESK_PEN.x,.02,DESK_PEN.z);rest();errand=null}};// her haunts are taking her elsewhere: they curl her up themselves
       // The way to the corner keeps clear of the return table and the long shelf across the south of the hall.
       const start=(kind,spot,speed=.78,face=null)=>{stop();const pts=[];if(cat.position.z>.5&&cat.position.x>-15&&spot.z<.5)pts.push(c.mid);if(cat.position.z>-16.4&&spot.z<-16.4)pts.push(c.north);pts.push(spot.clone());errand={kind,pts,speed,face,at:false,t:0}};
       const towards=(o,gap)=>c.spot.set(o.x+gap,0,o.z);
+      // The correspondence desk's pen, in a little group of its own so it can be knocked off: Clio's (see the pen errand).
+      const DESK_PEN={x:correspondenceFurniture.position.x+2.35,z:correspondenceFurniture.position.z-.45};// the floor by the desk's east end
+      const deskPen=(()=>{const d=correspondenceDesk?.pen;if(!d)return null;const g=new THREE.Group();g.position.set(.7,1.47,-.4);correspondenceFurniture.add(g);g.attach(d.pen);g.attach(d.feather);return {g,home:g.position.clone(),fallen:false,fall:1,fellAt:0}})();
+      // The way round the returns table and along the north side of the desk, then up its east end.
+      const goPen=()=>{if(!deskPen||deskPen.fallen)return;stop();const pts=[];if(cat.position.z<11)pts.push(new THREE.Vector3(cat.position.x<-9?-11.6:-4.6,0,10.8));pts.push(new THREE.Vector3(DESK_PEN.x,0,11),new THREE.Vector3(DESK_PEN.x,0,DESK_PEN.z));errand={kind:'pen',pts,speed:.78,face:Math.PI,at:false,t:0}};
       const arrive=()=>{errand.at=true;const k=errand.kind;errand.t=k==='tree'?22+Math.random()*26:k==='skirt'?40+Math.random()*45:k==='bed'?35+Math.random()*45:k==='rabbit'?9:k==='perch'?18+Math.random()*24:k==='milk'?7:k==='post'?3.6:2.6;
         if(k==='bed'){cat.position.y=.1;c.curl(true);errand.greeted=false}
         // At Christmas (christmas.js): up into the tree among the gilt walnuts, or asleep on the tree skirt.
         if(k==='tree'){const b=christmas.cat.branch;cat.position.set(b.x,b.y,b.z);cat.rotation.y=christmas.cat.yaw;errand.batAt=3+Math.random()*4;paperNoise(.25,.07,900,1.1);
           if(near(9))showNotice(['Clio goes into the Christmas tree in one bound and settles on a low branch among the gilt walnuts, as though it had been put up for her. Which, she would say, it was.','A rustle, a shower of needles, and Clio is in the tree, sixteen years old and not a bit sorry, looking out between the candles.'][Math.floor(Math.random()*2)],6)}
         if(k==='skirt'){cat.position.y=.05;c.curl(true);errand.greeted=false}
+        // The pen (5 December 2026): up onto the correspondence desk, a long look at the reader, and over the edge it goes.
+        if(k==='pen'){cat.position.set(DESK_PEN.x-.8,1.45,DESK_PEN.z);cat.rotation.y=Math.PI;errand.t=15;errand.pushAt=4.5;paperNoise(.1,.05,800,1.2);
+          if(near(12))showNotice(['Clio jumps up onto the correspondence desk, sits down beside the ink, and looks at you.','With no effort at all Clio is up on the correspondence desk, among the letters, looking at you.'][Math.floor(Math.random()*2)],5)}
         if(k==='perch'){cat.position.set(c.post.x+.12,.92,c.post.z);paperNoise(.08,.05,700,1.2);if(near(6))showNotice(['Clio climbs her post in three bounds and settles on the top, surveying the hall like a princess on her balcony.','Up goes Clio, sixteen years old and not a bit afraid of heights. From the top of her post she looks down on everyone.'][Math.floor(Math.random()*2)],5)}
         if(k==='rabbit'&&near(26))showNotice(bunny?'The rabbit is through the wing door and away to its little door. Clio stops on the threshold, sits, and washes a paw, as though she had only meant to see it off.':'The rabbit is gone. Clio sits down on the threshold of the west wing with her tail lashing, and pretends she had only meant to see it off.',6);
         if(k==='treat'){treats.push(performance.now());meow();paperNoise(.12,.2,1300,1.4);setTimeout(()=>purr(3),900);
@@ -3279,8 +3287,12 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
         v.multiplyScalar(1/d);const step=Math.min(d,dt*3.4);rabbit.position.x+=v.x*step;rabbit.position.z+=v.z*step;rabbit.rotation.y=THREE.MathUtils.damp(rabbit.rotation.y,Math.atan2(-v.z,v.x),8,dt);rabbit.position.y=.03+Math.abs(Math.sin(clock.elapsedTime*11))*.13};
       const preErrandCat=updateCat;updateCat=function(dt){
         const now=performance.now();if(bunny)runBunny(Math.min(dt,.1));
+        if(deskPen&&deskPen.fallen){const g=deskPen.g;if(deskPen.fall<1){deskPen.fall=Math.min(1,deskPen.fall+dt*1.6);const f=deskPen.fall,slide=Math.min(1,f/.45),drop=Math.max(0,(f-.45)/.55);
+            g.position.set(deskPen.home.x,deskPen.home.y-(deskPen.home.y-.9)*drop*drop,deskPen.home.z+.68*slide+.27*drop);g.rotation.x=Math.PI/2*drop}
+          // Someone puts it back, once nobody is watching.
+          else if(errand?.kind!=='pen'&&now-deskPen.fellAt>25000&&Math.hypot(player.pos.x-DESK_PEN.x,player.pos.z-DESK_PEN.z)>9){deskPen.fallen=false;g.position.copy(deskPen.home);g.rotation.x=0}}
         if(!errand&&!bunny&&started&&!catGuideTarget&&petTime<=0&&catPause<=0&&now>nextChaseAt&&!rabbitActive&&inHall()&&readerInHall()&&near(16)){nextChaseAt=now+(chaseSoon?60000:300000+Math.random()*300000);chase()}
-        if(!errand&&started&&!catGuideTarget&&petTime<=0&&catPause<=0&&now>nextErrandAt&&inHall()){const r=Math.random(),k=c.next||(christmas?.cat&&Math.random()<.35?(Math.random()<.6?'tree':'skirt'):c.milk>.3&&r<.3?'milk':r<.5?'post':r<.7?'perch':'bed');c.next=null;c.run(k)}
+        if(!errand&&started&&!catGuideTarget&&petTime<=0&&catPause<=0&&now>nextErrandAt&&inHall()){const r=Math.random();let k=c.next||(christmas?.cat&&Math.random()<.35?(Math.random()<.6?'tree':'skirt'):c.milk>.3&&r<.3?'milk':r<.5?'post':r<.7?'perch':'bed');if(!c.next&&k!=='milk'&&deskPen&&!deskPen.fallen&&Math.random()<.22&&Math.hypot(player.pos.x-DESK_PEN.x,player.pos.z-DESK_PEN.z)<14)k='pen';c.next=null;c.run(k)}
         if(!errand)return preErrandCat(dt);
         if(catGuideTarget){stop();return preErrandCat(dt)}// showing the reader something comes first
         if(petTime>0&&errand.kind!=='bed'&&errand.kind!=='skirt'&&!(errand.kind==='tree'&&errand.at))return preErrandCat(dt);// stops for a scratch behind the ears, then carries on
@@ -3291,6 +3303,11 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
         else if(k==='treat'){headTo(.82,.75+Math.abs(Math.sin(t*7))*.08);tail.rotation.x=Math.sin(t*6)*.25}
         else if(k==='rabbit'){tail.rotation.x=Math.sin(t*7)*.35;headTo(.68+Math.sin(t*.9)*.04,1.12)}// on the threshold, tail lashing, still looking after it
         else if(k==='perch'){tail.rotation.x=Math.sin(t*1.3)*.2}// on top of her post, keeping an eye on her library
+        else if(k==='pen'){tail.rotation.x=Math.sin(t*2.2)*.18;errand.pushAt-=dt;
+          if(errand.pushAt>1.2)headTo(.68,1.18);// looking at the reader
+          else if(errand.pushAt>0)headTo(.86,1.0+Math.sin(t*16)*.02);// a white paw, testing
+          else if(!deskPen.fallen){deskPen.fallen=true;deskPen.fall=0;deskPen.fellAt=now;paperNoise(.05,.06,2400,1.6);setTimeout(()=>sound(1900,.04,'triangle',.03),650);headTo(.68,1.12);
+            if(near(12))showNotice(['Clio looks at you a moment longer, puts out one white paw, and pushes the pen off the desk. It lands on the chair. She does not watch it fall.','Without taking her eyes off you, Clio nudges the pen to the edge of the desk, and over. It was in her way. It is not now.'][Math.floor(Math.random()*2)],6)}}
         else if(k==='tree'){petTime=Math.max(0,petTime-dt);tail.rotation.x=Math.sin(t*1.1)*.25;errand.batAt-=dt;// in the tree: now and then a paw for the low walnut
           if(errand.batAt<=0){errand.batAt=5+Math.random()*7;errand.swat=.5;christmas.cat.bat();paperNoise(.06,.05,2600,2);if(!errand.swatted&&near(6)){errand.swatted=true;showNotice('Clio reaches out a white paw and pats the gilt walnut on its thread, then watches it swing with great seriousness.',5)}}
           if(errand.swat>0){errand.swat-=dt;headTo(.8,1.22+Math.sin(t*14)*.03)}else headTo(.68,1.12)}
@@ -3315,8 +3332,60 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
         else if(k==='clio-post'){paperNoise(.3,.08,3000,1.4);if(asleep||!free)showNotice(asleep?'The sisal rasps under your nails. In her basket, Clio does not so much as open an eye.':'The sisal rasps under your nails. The post is Clio’s, and the claw marks say so.',5);else{c.run('post',1.3);showNotice('You run your nails down the sisal. Clio, who regards the post as hers alone, comes over to do it properly.',5)}}
         else showNotice(asleep?'Clio is asleep in it. Best let sleeping cats lie.':'A wicker basket by the wall, warm on the side nearest the fire. Clio sleeps here when her rounds of the hall are done, and sometimes instead of them.',5);
         focus=null;ui.prompt.style.opacity=0};
-      c.run=(kind,speed=.78)=>kind==='treat'?shake():kind==='tree'||kind==='skirt'?christmas?.cat&&start(kind,kind==='tree'?christmas.cat.foot.clone():christmas.cat.skirt.clone(),speed,kind==='tree'?christmas.cat.yaw:null):start(kind,kind==='bed'?c.bed:kind==='milk'?towards(c.bowl,.62):towards(c.post,.6),speed,kind==='bed'?null:kind==='perch'?0:Math.PI);
+      c.run=(kind,speed=.78)=>kind==='pen'?goPen():kind==='treat'?shake():kind==='tree'||kind==='skirt'?christmas?.cat&&start(kind,kind==='tree'?christmas.cat.foot.clone():christmas.cat.skirt.clone(),speed,kind==='tree'?christmas.cat.yaw:null):start(kind,kind==='bed'?c.bed:kind==='milk'?towards(c.bowl,.62):towards(c.post,.6),speed,kind==='bed'?null:kind==='perch'?0:Math.PI);
       Object.defineProperty(c,'errand',{get:()=>errand});setMilk()}
+    // The mouse's reading room (5 December 2026, the owner's wish): a mousehole in the skirting of the Grand Hall's west wall
+    // between the Horologist's round door and the Kipling case, lit warmly within, and outside it a doormat, a thimble for a
+    // chair, a matchbox for a table, a candle stub in a bottle cap, and a book the size of a postage stamp: Alice, open at
+    // the Mouse's long and sad tale (MOUSE_TALE, checked against pg11 by a test). A mouse reads there, and is through its door
+    // the moment a reader comes close. No light: the candle's flame is drawn, and flickers with the hearth's.
+    const MOUSE_TALE='“Mine is a long and a sad tale!” said the Mouse, turning to Alice, and sighing.';
+    const mouseHole=(()=>{const g=new THREE.Group();g.position.set(-18.74,0,26.3);g.rotation.y=Math.PI/2;g.scale.setScalar(2.6);scene.add(g);// drawn at a mouse's size, then scaled to the hall's (Clio is drawn larger than life too)
+      const data={type:'mouse-hole',title:'A mousehole',author:'A very small reading room, with a lamp lit inside.',action:'LOOK'};
+      const add=(geo,mat,x,y,z,parent=g)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);parent.add(m);return m};
+      const std=o=>new THREE.MeshStandardMaterial(o);
+      // The doorway: an arch painted as the lit room beyond (a dresser of books, a fire, a rag rug).
+      const arch=new THREE.Shape();arch.moveTo(-.1,0);arch.lineTo(-.1,.12);arch.absarc(0,.12,.1,Math.PI,0,true);arch.lineTo(.1,0);arch.lineTo(-.1,0);
+      const inside=canvasTexture((c,w,h)=>{const grd=c.createRadialGradient(w*.5,h*.72,8,w*.5,h*.6,w*.7);grd.addColorStop(0,'#ffcf7a');grd.addColorStop(.45,'#b8642a');grd.addColorStop(1,'#2a140a');c.fillStyle=grd;c.fillRect(0,0,w,h);
+        c.fillStyle='#5a3418';c.fillRect(0,h*.78,w,h*.22);c.fillStyle='#7a2a20';c.beginPath();c.ellipse(w*.5,h*.9,w*.32,h*.05,0,0,7);c.fill();
+        c.fillStyle='#3b2110';c.fillRect(w*.08,h*.3,w*.22,h*.48);const cols=['#8b1e1e','#1f4b6e','#2f5d2a','#b08a3a','#5b2f6b'];for(let r=0;r<3;r++)for(let i=0;i<5;i++){c.fillStyle=cols[(i+r)%5];c.fillRect(w*(.1+i*.038),h*(.33+r*.15),w*.03,h*.11)}
+        c.fillStyle='#2a1508';c.fillRect(w*.62,h*.44,w*.26,h*.34);c.fillStyle='#ff9a3a';c.beginPath();c.ellipse(w*.75,h*.7,w*.07,h*.06,0,0,7);c.fill();c.fillStyle='#ffe2a0';c.beginPath();c.ellipse(w*.75,h*.71,w*.03,h*.03,0,0,7);c.fill()},128,128);
+      const geo=new THREE.ShapeGeometry(arch);const pos=geo.attributes.position,uv=geo.attributes.uv;for(let i=0;i<pos.count;i++)uv.setXY(i,(pos.getX(i)+.1)/.2,pos.getY(i)/.22);
+      add(geo,new THREE.MeshBasicMaterial({map:inside}),0,.004,.012).userData=data;
+      const rim=add(new THREE.TorusGeometry(.104,.008,6,20,Math.PI),MAT.darkWood,0,.124,.014);rim.userData=data;
+      for(const x of [-.104,.104])add(new THREE.BoxGeometry(.016,.124,.016),MAT.darkWood,x,.062,.014).userData=data;
+      // Outside: the mat, the thimble, the matchbox and the book, the candle in a bottle cap.
+      add(new THREE.BoxGeometry(.2,.004,.09),std({color:0x8a2a24,roughness:.95}),0,.002,.07);
+      const thimble=add(new THREE.CylinderGeometry(.024,.029,.044,14),std({color:0xc8c3b8,metalness:.75,roughness:.35}),-.06,.022,.16);
+      add(new THREE.BoxGeometry(.1,.04,.06),std({color:0xd9c08c,roughness:.8}),.07,.02,.17);add(new THREE.BoxGeometry(.075,.042,.062),std({color:0x1f3f7a,roughness:.7}),.08,.021,.17);
+      const page=canvasTexture((c,w,h)=>{c.fillStyle='#efe4c6';c.fillRect(0,0,w,h);c.fillStyle='#6b5a44';for(let y=8;y<h-6;y+=6)c.fillRect(6,y,w-12-(y%18?0:10),2)},64,64);
+      const pageMat=std({map:page,roughness:.9});
+      for(const [x,rz] of [[.055,.18],[.087,-.18]]){const pl=add(new THREE.BoxGeometry(.032,.002,.042),pageMat,x,.043+.003,.17);pl.rotation.z=rz}
+      add(new THREE.CylinderGeometry(.012,.012,.006,12),std({color:0xb8282a,metalness:.4,roughness:.5}),.11,.043,.15);
+      add(new THREE.CylinderGeometry(.0045,.005,.022,8),std({color:0xefe4c8,roughness:.7}),.11,.057,.15);
+      const flame=add(new THREE.ConeGeometry(.0045,.016,8,1,true),new THREE.MeshBasicMaterial({color:0xffb347,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}),.11,.077,.15);flame.userData.phase=2.2;realisticFlames.push(flame);
+      // The reader of it: a brown mouse, sitting up on the thimble with its nose in the book.
+      const mouse=new THREE.Group();g.add(mouse);const fur=std({color:0x8d7865,roughness:.95}),pink=std({color:0xd99a96,roughness:.8});
+      const body=add(new THREE.SphereGeometry(.02,12,10),fur,0,.022,0,mouse);body.scale.set(1,1.35,.95);
+      add(new THREE.SphereGeometry(.014,12,10),fur,.008,.05,0,mouse);add(new THREE.ConeGeometry(.007,.016,8),fur,.02,.047,0,mouse).rotation.z=-Math.PI/2-.4;
+      add(new THREE.SphereGeometry(.0025,6,6),pink,.028,.043,0,mouse);
+      for(const z of [-.009,.009]){add(new THREE.CircleGeometry(.008,10),pink,.004,.064,z,mouse).rotation.y=Math.PI/2;add(new THREE.SphereGeometry(.0022,6,6),std({color:0x111111}),.017,.054,z*.75,mouse)}
+      const tail=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(-.016,.008,0),new THREE.Vector3(-.03,-.01,.006),new THREE.Vector3(-.034,-.034,-.004),new THREE.Vector3(-.026,-.05,.008)]),12,.0018,5),pink);mouse.add(tail);
+      const SEAT=new THREE.Vector3(-.06,.044,.16),DOOR=new THREE.Vector3(0,0,.02);mouse.position.copy(SEAT);mouse.rotation.y=-.5;// facing the book
+      const pick=add(new THREE.BoxGeometry(.38,.2,.3),new THREE.MeshBasicMaterial({visible:false}),.02,.1,.15);pick.userData=data;
+      g.traverse(o=>{if(o.isMesh&&o.userData===data)interactables.push(o)});
+      let state='reading',t=0,away=0,toldGone=false;
+      function update(dt){const d=Math.hypot(player.pos.x-g.position.x,player.pos.z-g.position.z);if(d>30)return;
+        if(state==='reading'){mouse.children[1].position.y=.05+Math.sin(performance.now()*.003)*.0015;if(d<2.2&&player.pos.y<2){state='going';t=0;sound(3400,.05,'sine',.02);setTimeout(()=>sound(3900,.04,'sine',.015),90);
+            if(!toldGone){toldGone=true;showNotice('Something small leaps off the thimble and is through the mousehole before you are quite sure you saw it. The book stays open on the matchbox.',5)}}}
+        else if(state==='going'){t=Math.min(1,t+dt*3.2);mouse.position.lerpVectors(SEAT,DOOR,t);mouse.rotation.y=Math.PI*.5;if(t>=1){mouse.visible=false;state='in';away=0}}
+        else if(state==='in'){away=d>3.8?away+dt:0;if(away>6){state='coming';t=0;mouse.visible=true}}
+        else if(state==='coming'){t=Math.min(1,t+dt*1.4);mouse.position.lerpVectors(DOOR,SEAT,t);mouse.rotation.y=-Math.PI*.5+(-.5+Math.PI*.5)*t;if(d<2.2)state='going';else if(t>=1){state='reading';mouse.rotation.y=-.5}}}
+      function interact(){if(focus?.userData?.type!=='mouse-hole')return false;
+        openLinkCard({kicker:'THE MOUSE’S READING ROOM',title:'A book the size of a postage stamp',text:`Open on a matchbox outside a mousehole in the skirting: Alice’s Adventures in Wonderland, at the third chapter, where the Mouse begins its story. ${MOUSE_TALE}`,note:'Lewis Carroll, 1865. The library’s own copy is on the shelves, at full size.',label:'Read it at full size',go:()=>openBookAt(11,MOUSE_TALE)});return true}
+      return {group:g,mouse,update,interact,get state(){return state}}})();
+    {const preMouseWorld=updateWorld;updateWorld=function(t,dt){preMouseWorld(t,dt);mouseHole.update(Math.min(dt,.1))}
+     const preMouseInteract=interact;interact=function(){if(!selected&&mouseHole.interact()){focus=null;ui.prompt.style.opacity=0;return}return preMouseInteract()}}
     // ---- First visit: a short tour that moves on as the reader does each thing, with Clio leading to a shelf.
     // ---- The fallen book (4 December 2026): a new reader's first seconds begin with something happening, not with
     // instructions. A book falls through the lamplight onto the rug ahead, with a thump and a breath of dust; Clio goes
@@ -3556,7 +3625,7 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
     }
     /* The room welcome's second step moves on once the reader has used something: outermost, so every room's own use counts. */
     {const preWelcomeInteract=interact;interact=function(){if(focus&&!selected)tour?.used?.();return preWelcomeInteract()}}
-    if(new URLSearchParams(location.search).has('debug'))window.__athenaeum={THREE,MAT,fallenBook,christmas,christmasParlour,waterfordRoom,binderyRoom,cameraObscura,arcticRoom,boulleeLibrary,dickinsonRoom,indiaRoom,montserratRoom,islandBottles,pitcairnIsland,tristanIsland,stHelena,norfolkIsland,faroeIslands,galapagosIsland,shipsInBottles,scroogeRoom,celsusRoom,curiousDoors,exploration,gulliverRoom,fallsCave,forestSong,carpathians,wanderingDoor,seats,telescopeViewer,hiddenEditions,libraryMemory,openChat,openReader,renderReader,renderJournal,singleCopyLibrary,sitWithBook,returnSelected,carrySelected,placeSelected,refreshReadingStack,get selected(){return selected},hallLightmap,quoteShare,selectBook:bm=>selectBook(bm),staticBatcher,tour,continueDisplay,lampSpots,clioCorner,get dayPhase(){return dayPhase},set dayPhase(v){dayPhase=v},get roomAmbience(){return roomAmbience},placeAt:(x,y,z)=>placeAt(x,y,z),longCorridor,resetPosition:()=>resetPosition(),afterDarkExpansion,librarianOffice,dailyRoom,mountain,cinderArchive,crusoeIsland,otherReaders,learnersRoom,poeRoom,irishRoom,kellsBook,kelmscottBook,voynichBook,mapRoom,foodHistoryWing,medicineRoom,naturalistRoom,austenRoom,burnsRoom,canadaRoom,nemoRoom,withinRoom,vesaliusBook,setTextsRoom,antipodes,africanRoom,nightsRoom,eveningRoom,bookLift,visitorsBook,wordHelp:window.libraryWordHelp,verneDescent,analyticsRoom:()=>analyticsRoom(),floorAt:(x,z)=>floorHeight(x,z),renderer,scene,camera,player,visual,books,curiousDoors,get librarianNotes(){return librarianNotes},interactables,zones:()=>({memoryZones,themeZones}),buildTheme:key=>buildThemeRooms(key),dressExits(){exitDressTimer=0;dressExitDoors(0)},allowedAt:(x,z)=>allowed(x,z),wallFaceOffset,buildAll(){buildBasement();buildMemoryRooms();for(const z of themeZones)try{buildThemeRooms(z.key)}catch(e){}try{buildContestedRoom()}catch(e){}},nightRailway,stationSubway,highStaircase,marsWorld,periodicalsRoom,internationalWing,passages,chanceRoom,uncatalogued,interact:()=>interact(),get focus(){return focus},get soundscape(){return soundscape},get audioCtx(){return audioCtx},playSample,teleport(x,y,z,yaw=0,pitch=0){player.pos.set(x,y,z);player.vel.set(0,0,0);player.yaw=yaw;player.pitch=pitch;lastSafePosition.copy(player.pos)}};
+    if(new URLSearchParams(location.search).has('debug'))window.__athenaeum={THREE,MAT,fallenBook,mouseHole,christmas,christmasParlour,waterfordRoom,binderyRoom,cameraObscura,arcticRoom,boulleeLibrary,dickinsonRoom,indiaRoom,montserratRoom,islandBottles,pitcairnIsland,tristanIsland,stHelena,norfolkIsland,faroeIslands,galapagosIsland,shipsInBottles,scroogeRoom,celsusRoom,curiousDoors,exploration,gulliverRoom,fallsCave,forestSong,carpathians,wanderingDoor,seats,telescopeViewer,hiddenEditions,libraryMemory,openChat,openReader,renderReader,renderJournal,singleCopyLibrary,sitWithBook,returnSelected,carrySelected,placeSelected,refreshReadingStack,get selected(){return selected},hallLightmap,quoteShare,selectBook:bm=>selectBook(bm),staticBatcher,tour,continueDisplay,lampSpots,clioCorner,get dayPhase(){return dayPhase},set dayPhase(v){dayPhase=v},get roomAmbience(){return roomAmbience},placeAt:(x,y,z)=>placeAt(x,y,z),longCorridor,resetPosition:()=>resetPosition(),afterDarkExpansion,librarianOffice,dailyRoom,mountain,cinderArchive,crusoeIsland,otherReaders,learnersRoom,poeRoom,irishRoom,kellsBook,kelmscottBook,voynichBook,mapRoom,foodHistoryWing,medicineRoom,naturalistRoom,austenRoom,burnsRoom,canadaRoom,nemoRoom,withinRoom,vesaliusBook,setTextsRoom,antipodes,africanRoom,nightsRoom,eveningRoom,bookLift,visitorsBook,wordHelp:window.libraryWordHelp,verneDescent,analyticsRoom:()=>analyticsRoom(),floorAt:(x,z)=>floorHeight(x,z),renderer,scene,camera,player,visual,books,curiousDoors,get librarianNotes(){return librarianNotes},interactables,zones:()=>({memoryZones,themeZones}),buildTheme:key=>buildThemeRooms(key),dressExits(){exitDressTimer=0;dressExitDoors(0)},allowedAt:(x,z)=>allowed(x,z),wallFaceOffset,buildAll(){buildBasement();buildMemoryRooms();for(const z of themeZones)try{buildThemeRooms(z.key)}catch(e){}try{buildContestedRoom()}catch(e){}},nightRailway,stationSubway,highStaircase,marsWorld,periodicalsRoom,internationalWing,passages,chanceRoom,uncatalogued,interact:()=>interact(),get focus(){return focus},get soundscape(){return soundscape},get audioCtx(){return audioCtx},playSample,teleport(x,y,z,yaw=0,pitch=0){player.pos.set(x,y,z);player.vel.set(0,0,0);player.yaw=yaw;player.pitch=pitch;lastSafePosition.copy(player.pos)}};
     // Compiling every shader on the first frame froze the page for seconds, longest on tablets.
     // Compile them behind the entrance veil instead, a few at a time so the progress bar keeps
     // moving, then keep warming the materials of rooms that are built later, before they are seen.

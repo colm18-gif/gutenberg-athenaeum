@@ -911,6 +911,15 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   run for a treat, three in five minutes and then she has had enough. Showing the reader something always comes first.
   She purrs (`purr` in game.js, made from pulsed noise, no file) when petted, after a treat, and in her basket when a
   reader comes close.
+- Clio and the pen (5 December 2026, the owner's wish): an errand (`pen`, `goPen`) takes her round the returns table to
+  the correspondence desk's east end, up onto it, a long look at the reader, and the pen (with its feather, in a group of
+  its own, `deskPen`) goes off the edge onto the chair; someone puts it back once nobody is near. `?debug` can
+  `__athenaeum.clioCorner.run('pen')`.
+- The mouse's reading room (`mouseHole` in game.js, 5 December 2026): a mousehole in the skirting of the hall's west wall
+  between the round door and the Kipling case (x −18.74, z 26.3), its doorway painted as a lit room; outside, a mat, a
+  thimble, a matchbox with Alice open at the Mouse's tale (`MOUSE_TALE`, checked against pg11) and a candle stub (drawn
+  flame, no light). A mouse reads on the thimble and is through its door when a reader comes within 2.2 m. Drawn at a
+  mouse's size and scaled 2.6, as the hall's things are larger than life. Its card opens Alice at the page.
 - Clio, the library cat, is sometimes found asleep in the Irish Room, the Poe Room or a wing reading room (the same
   cat moved and curled up; `?clio` makes it every time). The librarian stays in the Grand Hall. She is also found with
   the kittens: on the attic rug inside the train's track, and on the children's room floor (half the time in the
