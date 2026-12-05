@@ -1,5 +1,5 @@
 // Traces of other readers. None of them are real: the library simply behaves as if other people had been
-// in tonight. A few things are left lying about the Grand Hall and its wings (a cup of tea, a scarf, a
+// in tonight. A few things are left lying about the Grand Hall and its wings (a cup of tea, reading glasses, a
 // punched railway ticket, sandy footprints from the boathouse door), a visitors' book by the entrance fills
 // with names, and now and then someone can be heard somewhere else in the building.
 //
@@ -10,7 +10,8 @@
 
   // Places to leave things: tops of tables and desks, and the floor by doors that lead somewhere.
   const TABLES=[
-    {x:-15.1,y:1.43,z:14.3,yaw:.2},      // the writing desk
+    {x:-9.3,y:1.43,z:13.55,yaw:.2},      // the writing desk (x -8, z 14), left of its page: until 5 December 2026 this spot was
+                                         // where the desk once stood, and what was left there floated in the air
     {x:26.7,y:1.62,z:-2.25,yaw:-.3},     // east wing reading table, near its edges so they can be seen
     {x:29.3,y:1.62,z:-3.75,yaw:2.8},
     {x:-26.7,y:1.62,z:-3.75,yaw:2.6},    // west wing reading table
@@ -25,7 +26,6 @@
   const TRACES=[
     {id:'tea',on:'table',title:'A cup of tea',text:'A cup of tea, still faintly warm. Tucked under the saucer: “Back in five minutes. Please don’t let the cat drink this. — M.”'},
     {id:'spectacles',on:'table',title:'Reading glasses',text:'Reading glasses, folded on an open book. Whoever owns them has underlined one sentence twice and written “yes” beside it.'},
-    {id:'scarf',on:'table',title:'A green scarf',text:'A long green scarf, still holding the shape of someone’s shoulders. There is sand in its folds.'},
     {id:'candle',on:'table',title:'A candle stub',text:'A candle burned right down to the saucer. Someone read here very late indeed.'},
     {id:'ticket',on:'table',title:'A railway ticket',text:'A ticket for the night railway, punched once. On the back, in pencil: “Missed my stop on purpose.”'},
     {id:'notebook',on:'table',title:'An open notebook',text:'A notebook left open at a list headed “To read before I am old”. It runs to four pages. The last entry is “everything else”.'},
@@ -84,7 +84,6 @@
     const BUILDERS={
       tea(g){cyl(.16,.16,.02,colours.china,0,.01,0,g,16);cyl(.07,.055,.1,colours.china,0,.07,0,g);cyl(.062,.062,.005,colours.tea,0,.115,0,g);box(.14,.004,.1,colours.paper,.2,.004,.08,g).rotation.y=.4},
       spectacles(g){for(const side of [-1,1])box(.34,.03,.5,colours.paper,side*.18,.02,0,g).rotation.z=side*-.06;for(const x of [-.07,.07]){const lens=part(new THREE.TorusGeometry(.045,.007,6,16),colours.metal,x,.06,0,g);lens.rotation.x=-Math.PI/2}},
-      scarf(g){box(.26,.03,1.1,colours.green,0,.02,0,g);const tail=box(.26,.5,.03,colours.green,0,-.23,.56,g);tail.rotation.x=.12},
       candle(g){cyl(.12,.12,.02,colours.china,0,.01,0,g,14);cyl(.035,.035,.06,colours.wax,0,.05,0,g);part(new THREE.ConeGeometry(.018,.05,6),flameMaterial,0,.105,0,g)},
       ticket(g){box(.22,.004,.1,colours.ticket,0,.003,0,g)},
       notebook(g){box(.3,.02,.42,colours.paper,0,.01,0,g);const pencil=cyl(.008,.008,.34,colours.ticket,.22,.02,0,g,6);pencil.rotation.x=Math.PI/2},
