@@ -16,11 +16,17 @@ const HEADERS = { 'User-Agent': 'LibraryAfterDark/1.0 (https://libraryafterdark.
 const FULL = 1400, THUMB = 220;
 
 // Gutenberg numbers to survey: the library's own copies, and illustrated editions of the same books to compare.
-export const SURVEY = [11, 12, 46, 1661, 2852, 120, 236, 55, 74, 76, 829, 16, 2591, 113, 48320, 19337, 28885, 19033, 23625];
+export const SURVEY = [114, 11, 12, 46, 1661, 2852, 120, 236, 55, 74, 76, 829, 16, 2591, 113, 48320, 19337, 28885, 19033, 23625];
 
 // Chosen pictures, by the library's book number: `from` is the Gutenberg number whose HTML they are in (the book's own
 // unless said), and `images` their src as the HTML gives it.
-export const CHOSEN = {};
+export const CHOSEN = {
+  // A Christmas Carol: John Leech's four hand-coloured etchings and four woodcuts, in the library's own edition (46).
+  46: { images: ['images/titlepage.jpg', 'images/01.jpg', 'images/02.jpg', 'images/03.jpg', 'images/04.jpg', 'images/05.jpg', 'images/06.jpg', 'images/07.jpg', 'images/08.jpg'] },
+  // The Adventures of Sherlock Holmes: Sidney Paget's drawings for the Strand, from the illustrated edition (48320), one
+  // for each story but The Man with the Twisted Lip (its one picture is of a "Lascar scoundrel", left out).
+  1661: { from: 48320, images: ['images/frontispiece.jpg', 'images/illus040a.jpg', 'images/illus060a.jpg', 'images/illus080a.jpg', 'images/illus122a.jpg', 'images/illus172a.jpg', 'images/illus196a.jpg', 'images/illus214a.jpg', 'images/illus250a.jpg', 'images/illus278a.jpg', 'images/illus292a.jpg'] },
+};
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const decode = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&rsquo;|&#8217;/g, '’').replace(/&lsquo;|&#8216;/g, '‘').replace(/&ldquo;|&#8220;/g, '“').replace(/&rdquo;|&#8221;/g, '”').replace(/&mdash;|&#8212;/g, '—').replace(/\s+/g, ' ').trim();
@@ -46,10 +52,12 @@ export function pictures(html) {
   while ((m = re.exec(html))) {
     const tag = m[0], src = tag.match(/\bsrc\s*=\s*["']([^"']+)["']/i)?.[1];
     if (!src || /^data:/.test(src)) continue;
+    const before = html.slice(Math.max(0, m.index - 400), m.index);
+    const href = before.match(/<a\b[^>]*\bhref\s*=\s*["']([^"'#]+\.(?:jpe?g|png|gif))["'][^>]*>\s*(?:<[^a][^>]*>\s*)*$/i)?.[1] || null;
     const alt = decode(tag.match(/\balt\s*=\s*["']([^"']*)["']/i)?.[1]);
     const after = html.slice(re.lastIndex, re.lastIndex + 1500);
     const caption = decode(after.match(/^[\s\S]*?(?:<figcaption[^>]*>([\s\S]*?)<\/figcaption>|<(?:p|div|span)[^>]*class="[^"]*(?:caption|illo|figcenter|center)[^"]*"[^>]*>([\s\S]*?)<\/(?:p|div|span)>)/i)?.slice(1).find(Boolean) || '').slice(0, 300);
-    list.push({ n: list.length + 1, src, alt, caption });
+    list.push({ n: list.length + 1, src, href, alt, caption });
   }
   return list;
 }
@@ -87,13 +95,28 @@ async function survey(id) {
   await writeFile(path.join(dir, `${id}.jpg`), await sheet.jpeg({ quality: 70 }).toBuffer());
 }
 
+// What the edition says of its pictures: every line of its front matter and list of illustrations that names an
+// illustrator, so the credits can say who drew them.
+async function about(id) {
+  const html = await get(htmlUrl(id));
+  if (!html) return;
+  const lines = html.replace(/<\/(?:p|div|h\d|li|tr|td)>|<br\s*\/?>/gi, '\n').split('\n').map(decode).filter(l => /illustrat|drawings? by|pictures? by|engrav|frontispiece|edition|published|printed|london|new york|boston/i.test(l)).slice(0, 40);
+  await writeFile(path.join(OUT, 'survey', `${id}.about.txt`), lines.join('\n') + '\n');
+  console.log(`${id} about:\n  ${lines.join('\n  ')}`);
+}
+
 async function fetchChosen(id, { from = id, images }) {
   const dir = path.join(OUT, String(id));
   await mkdir(dir, { recursive: true });
   for (const src of images) {
     const file = path.join(dir, path.basename(src).replace(/\.[a-z]+$/i, '.jpg'));
     if (await exists(file)) { console.log(`${id}: kept ${src}`); continue }
-    const data = await get(new URL(src, htmlUrl(from)).href, true);
+    // The larger picture the page links to, where it links one.
+    const html = await get(htmlUrl(from));
+    const listed = html ? pictures(html).find(p => p.src === src) : null;
+    let data = listed?.href ? await get(new URL(listed.href, htmlUrl(from)).href, true) : null;
+    if (data) console.log(`${id}: ${src}: the larger ${listed.href}`);
+    else data = await get(new URL(src, htmlUrl(from)).href, true);
     await sleep(300);
     if (!data) { console.log(`${id}: ${src} not fetched`); process.exitCode = 1; continue }
     await writeFile(file, await sharp(data).flatten({ background: '#ffffff' }).resize(FULL, FULL, { fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 82, mozjpeg: true }).toBuffer());
@@ -104,6 +127,7 @@ async function fetchChosen(id, { from = id, images }) {
 async function main() {
   const surveyed = path.join(OUT, 'survey');
   for (const id of SURVEY) if (!(await exists(path.join(surveyed, `${id}.json`)))) await survey(id);
+  for (const id of SURVEY) if (await exists(path.join(surveyed, `${id}.jpg`)) && !(await exists(path.join(surveyed, `${id}.about.txt`)))) await about(id);
   for (const [id, chosen] of Object.entries(CHOSEN)) await fetchChosen(id, chosen);
 }
 if (import.meta.url === `file://${process.argv[1]}`) main();
