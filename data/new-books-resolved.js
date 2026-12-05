@@ -465,7 +465,7 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   },
   "An Sgéaluidhe Gaedhealach [ga]": {
    "id": 934544,
-   "words": 94246,
+   "words": 94055,
    "source": "archive",
    "page": "https://archive.org/details/ansgealuidhegae00hydegoog",
    "language": "ga"
