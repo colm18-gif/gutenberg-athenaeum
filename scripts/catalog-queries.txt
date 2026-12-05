@@ -1,4 +1,7 @@
-# The Basque Room's card on Irish handball and Basque pelota (5 December 2026): the sources, read before anything is written.
-page https://www.hoganstand.com/county/handball/article/index/62586
-page https://www.ushandball.org/about/history-of-handball/
-page https://www.dib.ie/biography/lawlor-john-a4719
+# Basque Room outreach (5 December 2026): checking the addresses on the organisations' own pages.
+page https://fipv.net/en/la-federacion
+page https://www.fipv.net/en/contacto
+page https://www.gaahandball.ie/about/our-team
+page https://meta.wikimedia.org/wiki/Basque_Wikimedians_User_Group
+page https://etxepare.eus/en/contact
+page https://www.unr.edu/basque-studies/about
