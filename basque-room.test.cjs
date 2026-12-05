@@ -26,7 +26,7 @@ const THREE=new Proxy({},{get:()=>function(){return thing()}});
 const listed=room=>arrivals.filter(e=>e[4]===room).map((e,i)=>typeof e[0]==='number'?e[0]:90000+arrivals.indexOf(e));
 const BRANCH={cx:1700,cz:-14.5,w:24,d:5};
 const KEYS=['basque-euskara','basque-country','basque-erdaraz','basque-frantsesez','basque-etxepare'];
-function room({stored=[],search=''}={}){
+function room({stored=[],search='',showPicture=null}={}){
   const context={window:{},Math,Object,Array,Number,String,Set,Date,setTimeout:()=>0};vm.runInNewContext(source,context);
   const player={pos:new V(),radius:.42},interactables=[],notices=[],seats=[],scene=thing(),store=new Map(stored.map(k=>[k,'1'])),tracked=[],moves=[];
   const door={x:1706,z:-16.83,yaw:0};
@@ -34,7 +34,7 @@ function room({stored=[],search=''}={}){
   const r=context.window.createBasqueRoom({THREE,scene,MAT:new Proxy({},{get:()=>thing()}),player,interactables,canvasTexture:()=>thing(),showNotice:t=>notices.push(t),playSample(){},sound(){},
     move:(x,z,yaw)=>{player.pos.set(x,0,z);moves.push(yaw)},corridor,bookMaterial:()=>thing(),findBook:id=>({id,title:'Book '+id}),registerSeat:(parts,group,at,yaw,data)=>seats.push({...data,yaw}),
     arrivals:Object.fromEntries(KEYS.map(k=>[k,listed(k)])),analytics:{track:(e,p)=>tracked.push([e,p])},
-    storage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},search});
+    storage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},search,showPicture});
   return {r,player,interactables,notices,seats,store,tracked,door,moves};
 }
 
@@ -100,4 +100,24 @@ test('its books are listed with notes and resolved, and the Basque ones come fro
   for(const [,title,,,,note] of ours)assert.ok(note&&note.split(/[.!?](\s|$)/).filter(s=>s&&s.trim()).length>=3,`${title} has a librarian’s note`);
   for(const [id,title,,,room] of ours.filter(e=>e[4]==='basque-euskara'||e[4]==='basque-etxepare')){assert.match(String(id),/^ws:/,title);assert.equal(resolved[`${title} [eu]`]?.source,'wikisource',title)}
   assert.equal(ours.filter(e=>e[4]==='basque-etxepare').length,1);
+});
+
+test('the pelota pictures are public domain, fetched and kept, hang on free wall, and open large with their credit',()=>{
+  const shown=[],{r,interactables}=room({showPicture:p=>shown.push(p)});r.activate();
+  const manifest=JSON.parse(fs.readFileSync('assets/pictures/pictures.json','utf8')),fetcher=fs.readFileSync('scripts/fetch-maps.mjs','utf8');
+  const {cx,cz,w,d}=r.room;assert.ok(Object.keys(r.pictures).length>=5);
+  for(const [key,p] of Object.entries(r.pictures)){
+    for(const f of [`${p.file}.jpg`,`${p.file}-wall.jpg`])assert.ok(fs.existsSync(`assets/pictures/${f}`),f);
+    assert.match(manifest[p.file]?.licence||'',/public domain|cc0/i,`${key} is public domain`);assert.ok(fetcher.includes(`key: '${p.file}'`),`${key} is fetched by the script`);
+    assert.ok(p.credit&&r.pictureCards[key],`${key} has a card and a credit`);
+    // On its wall, clear of the corner posts, with nothing else of the room's hung on that stretch.
+    const half=p.width/2+.06,span=p.wall==='south'?w:d;assert.ok(Math.abs(p.along)+half<span/2-.42,`${key} clear of the corners`);
+    if(p.wall==='west')for(const g of r.groups.filter(g=>g.wall==='west')){const n=r.books.filter(b=>b.userData.shelf===g.key).length,len=Math.max(1.8,Math.ceil(n>6?n/2:n)*.72+.6);assert.ok(Math.abs(p.along-g.along)-half>len/2,`${key} clear of the ${g.name} shelf`)}
+    if(p.wall==='south'){for(const g of r.groups.filter(g=>g.wall==='south'))assert.ok(Math.abs(p.along-g.along)-half>g.length/2,`${key} clear of the ${g.name} shelf`);assert.ok(Math.abs(p.along+1.7)-half>.35+.05,`${key} clear of Etxepare’s title page`);assert.ok(p.along+half<-.75-.05,`${key} clear of the door`)}
+    if(p.wall==='east'){assert.ok(Math.abs(p.along+1.7)-half>1.35,`${key} clear of the window and its shutters`)}
+    const sheet=interactables.find(o=>o.userData.type==='basque-picture'&&o.userData.picture===key);assert.ok(sheet,key);
+    r.interact(sheet);const last=shown.at(-1);assert.equal(last.src,`assets/pictures/${p.file}.jpg`);assert.equal(last.credit,p.credit);assert.equal(last.title,r.pictureCards[key][0]);
+  }
+  for(const m of fs.readFileSync('basque-room.js','utf8').matchAll(/basque-[a-z-]+(?=-wall\.jpg|\.jpg|')/g))if(/^basque-(chistera|arruty|partie|saint-jean|neuilly)$/.test(m[0]))assert.ok(manifest[m[0]],m[0]);
+  assert.ok(game.includes('showPicture:showRoomPicture,pictures:\'assets/pictures/\''),'game.js hands over the picture card');
 });

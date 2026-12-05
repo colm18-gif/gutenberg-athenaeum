@@ -662,8 +662,14 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   time it does, on Etxepare's Linguae vasconum primitiae (Bordeaux, 1545, the first book printed in Basque; shelf
   `basque-etxepare`), found for good (`athenaeum-basque-etxepare`; `?etxepare`). Every quotation (`QUOTES`: Gero's title
   page, Etxepare's Kontrapas and Sautrela in the 1545 spelling, its last line) is checked against the Wikiteka texts by a
-  test, and every “quotation” on a card must be one of them. Commons's pelota photographs from the Kutxa Fototeka are CC
-  BY-SA, not public domain, so none hangs here; its 1545 scan (`Linguae Vasconum primitiae (1545).djvu`) is public domain,
+  test, and every “quotation” on a card must be one of them. Pelota (5 December 2026, the owner's wish: a family
+  connection): five public-domain pictures of about 1900 to 1906 (`PICTURES`, fetched by `scripts/fetch-maps.mjs` as
+  `basque-*` and looked at), Chiquito de Cambo (Joseph Apesteguy of Cambo-les-Bains, born 1881) fitting his chistera and
+  his match with Héguy at the Fronton du Brun (Biarritz postcards), Arruty at Neuilly in 1904 (Agence Rol) under a plate,
+  PILOTA, on the south wall west of the door; the fronton at Saint-Jean-de-Luz and the match either side of the west
+  shelf; the fronton at Neuilly in the Games of 1900 (pelota's only Games as an official sport) on the east wall over the
+  txalaparta. LOOK CLOSELY opens each in the picture card (`showRoomPicture`). Left out: Agence Rol's 1906 Chiquito (the
+  plate is half broken away), Tardets (only the stands), and the Kutxa Fototeka's photographs (CC BY-SA). Its 1545 scan (`Linguae Vasconum primitiae (1545).djvu`) is public domain,
   for a fine book one day.
 - The Lost Property Office (`book-lift.js`, x 500, z 220) is reached by a book lift, not a door: a dumbwaiter hatch in the
   west wing's south wall (x −33.9, set in the wainscot between the hidden passage and the STAFF · SORTING door). Ring the

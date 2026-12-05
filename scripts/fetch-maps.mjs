@@ -141,6 +141,12 @@ export const PICTURES = [
   { key: 'galapagos-chart', file: 'Admiralty Chart No 1375 Galapagos Islands, Published 1841.jpg', search: 'Admiralty Chart 1375 Galapagos 1841', minSize: 1200 },
   { key: 'galapagos-finches', file: "Darwin's finches by Gould.jpg", search: 'Darwin finches Gould', minSize: 900 },
   { key: 'galapagos-tortoise', file: 'Cassel\'s Natural History - Gigantic Land Tortoises from the Galapagos Islands.jpg', search: 'Cassell Natural History Galapagos tortoises', minSize: 1200 },
+  // The Basque Room (basque-room.js): pelota, its great player Chiquito de Cambo, a match, a player at Neuilly and two frontóns (Agence Rol and postcards of about 1900–1906; looked at).
+  { key: 'basque-chistera', file: 'Biarritz - Chiquito de Cambo ajustant sa chistera - btv1b10570776f.jpg', search: 'Chiquito de Cambo chistera Biarritz', minSize: 700 },
+  { key: 'basque-partie', file: 'Environs de Biarritz - Fronton du Brun - Partie de Pelote ; Chiquito et Héguy - btv1b10570779s.jpg', search: 'Fronton du Brun partie de pelote', minSize: 800 },
+  { key: 'basque-neuilly', file: 'Le Fronton de Neuilly (pelote basque) durant les JO 1900.jpg', search: 'Fronton de Neuilly 1900 pelote basque', minSize: 600 },
+  { key: 'basque-saint-jean', file: 'Saint-Jean-de-Luz (64) - Le Fronton.jpg', search: 'Saint-Jean-de-Luz fronton', minSize: 700 },
+  { key: 'basque-arruty', file: 'Arruty (joueur de pelote basque) - btv1b53216819m.jpg', search: 'Arruty joueur de pelote basque', minSize: 900 },
   { key: 'galapagos-1794', file: 'Galapagos or Inchanted Islands.jpg', search: 'Galapagos or Inchanted Islands 1794', minSize: 500 }
 ];
 

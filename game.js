@@ -3652,7 +3652,7 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
     }
     // The Basque Room (basque-room.js): a farmhouse kitchen on a winter night, through a green planked door in the fifth bay
     // of the Long Corridor's north branch. The carved chest by the hearth says GERO (later) twice before it opens.
-    var basqueRoom=window.createBasqueRoom?.({doorKit:getDoorKit(),corridor:longCorridor,THREE,scene,MAT,player,interactables,registerSeat,canvasTexture,bookMaterial,showNotice,playSample,sound,
+    var basqueRoom=window.createBasqueRoom?.({doorKit:getDoorKit(),corridor:longCorridor,THREE,scene,MAT,player,interactables,registerSeat,canvasTexture,bookMaterial,showNotice,playSample,sound,showPicture:showRoomPicture,pictures:'assets/pictures/',
       findBook:id=>books.find(b=>b.id===id),arrivals:Object.fromEntries(['basque-euskara','basque-country','basque-erdaraz','basque-frantsesez','basque-etxepare'].map(k=>[k,arrivalIds(k)])),
       analytics:window.libraryAnalytics,isHolding:()=>!!selected,move:forestMove,storage:localStorage,search:location.search,isReduced:()=>reducedMotion})||null;
     if(basqueRoom){
