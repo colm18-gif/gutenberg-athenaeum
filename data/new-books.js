@@ -83,7 +83,7 @@
 //              branch (basque-room.js): books in Basque (from Basque Wikisource, Wikiteka), the Basque Country in English,
 //              in Spanish and in French; basque-etxepare   the first book printed in Basque, in the carved chest (the secret)
 //   wisdom-arabic, wisdom-translated, wisdom-history, wisdom-mahjar   the House of Wisdom (house-of-wisdom.js), reached by
-//              the astrolabe in the court at Ephesus: books in Arabic (from Arabic Wikisource, read right to left), books
+//              the carved screen at the Long Corridor's far end: books in Arabic (from Arabic Wikisource, read right to left), books
 //              translated from the Arabic, the Arabs in history and numbers, and the Arab writers of New York in English;
 //              wisdom-euclid   Euclid, left on the translator's abandoned desk (the secret)
 //   ukrainian-english  the Ukrainian Reading Room, on the case west of its door (international-wing.js): Ukrainian

@@ -296,7 +296,8 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   The empty bays are works in progress (29 November 2026, the owner's wish; `buildWorks` in long-corridor.js): timber
   scaffolding with rope lashings against the branch's north wall and its south-west bay, bays stripped back to their
   laths, dust sheets, ladders, trestles, bricks, a lime tub, lanterns with no light, and the clerk of works' notice
-  (WORKS IN PROGRESS) on an easel seen through the arch; the corridor's own last empty bay (west, sixth) has steps and a
+  (WORKS IN PROGRESS) on an easel at the branch's west end (it stood before the arch until the House of Wisdom's
+  screen took the middle of the north wall, 6 December 2026); the corridor's own last empty bay (west, sixth) has steps and a
   sheet. Poles, boards and bricks are InstancedMeshes; everything stands against the walls and is solid (`WORKS`), so
   the centre of the branch stays clear (a test walks it). When a room takes a bay, clear that bay's works first.
   Kept light (28 November 2026, after readers felt it stutter): its fixed boxes are merged into one mesh a material as
@@ -539,17 +540,18 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   bronze lamp. Three ambiences: `celsus-court`, `celsus-hall`, `celsus-crypt`. Cards keep to what is attested (the
   consulship of 92, twelve thousand scrolls, the anastylosis of 1970–78): no stories about Goths or Alexandria.
 - The House of Wisdom (`house-of-wisdom.js`, x 4600, z −300, 16 m by 12 m; `?room=house-of-wisdom`, `bayt-al-hikma`,
-  `baghdad`, `arabic`, `astrolabe`, `euclid`, `khwarizmi`; 6 December 2026, the owner's wish for an Arabic room that is
+  `baghdad`, `arabic`, `mashrabiya`, `euclid`, `khwarizmi`; 6 December 2026, the owner's wish for an Arabic room that is
   not just another door): Baghdad about 830, at night, where the Greek books were put into Arabic. The way in is a
-  great astrolabe (made big on 6 December 2026: the first, on a tripod, was easy to miss) hung in a bronze frame on a
-  round stone dais in the court of the Library of Celsus, west of the way in (`PORCH`, cx −5.4, cz +.6), its face turned
-  to the reader coming in and in plain view from there (a test checks), Baghdad at night seen through its rete and
-  brightening with each turn, a plate TO BAGHDAD on the dais, with one star bright over the front in the north-west
-  (Vega); both are built while the court is built and freed with it, and the dais is solid (`blocks`, checked in
-  game.js's `allowed` wrapper). Celsus's door in the corridor and the OLD LIBRARIES boards name Baghdad too. Turning the rete names al-dabarān (Aldebaran)
-  and al-nasr al-ṭāʾir (Altair); the third turn sets it on al-nasr al-wāqiʿ (Vega) and the reader stands in Baghdad.
-  The way back is its twin in a pointed niche in the west wall, Ephesus at dusk through its rete (`BACK`, THE LIBRARY
-  OF CELSUS), right behind where the reader arrives; the arrival notice says so. Inside: a floor of eight-pointed
+  carved screen, a mashrabiya, at the far end of the Long Corridor: straight ahead through the arch, against the middle
+  of the north branch's north wall (`SCREEN`, from the corridor's `wisdomScreen`; the bays either side stay plain wall
+  behind its tiles and the pilaster between them is gone, `behindScreen`), lamplit from behind (a painted hall seen
+  through the lattice, no light), on a panel of zellige, with بيت الحكمة · بغداد across its head and a plate on its left
+  leaf; it glows at the end of the corridor from its door, 24 m away, and the corridor's welcome points to it. It was a
+  great astrolabe in the court at Ephesus until the owner found that too easy to miss (6 December 2026): don't put it
+  back. Its two leaves fold back towards the reader (`openScreen`, `open`/`want`, animated in `update`; its parts carry
+  userData, so the static batcher leaves them alone), the light comes through, and the reader is in Baghdad; hung in the
+  scene at startup and kept. The way back is the same screen from the other side, in the west wall (`BACK`, THE LONG
+  CORRIDOR, towards the Grand Hall, the corridor's lamplight through it), right behind where the reader arrives; the arrival notice says so. Inside: a floor of eight-pointed
   stars, a painted ceiling, brass lanterns (one InstancedMesh, two lights), a band reading بيت الحكمة · بغداد, an arcade
   of pointed arches on the Tigris by night (painted: the far bank, palms, a bridge of boats; no light), paper drying on
   cords (InstancedMesh), an armillary sphere, and four translators' places down the middle (rug, cushion that is a

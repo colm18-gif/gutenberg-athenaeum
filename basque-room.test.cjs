@@ -50,13 +50,14 @@ test('it loads before game.js and is wired into the library',()=>{
 
 test('its door is the fifth bay of the branch’s north wall, where the works were cleared, and faces into the branch',()=>{
   assert.match(corridorSource,/BASQUE_DOOR=\{x:branchBays\('north'\)\[4\],z:BRANCH\.cz-BRANCH\.d\/2\+WALL\/2\+\.02,yaw:0/);
-  assert.match(corridorSource,/if\(x===BASQUE_DOOR\.x\)continue;/,'no raised panel behind the door');
+  assert.match(corridorSource,/if\(x===BASQUE_DOOR\.x(\|\|[^)]+\))?\)continue;/,'no raised panel behind the door');
   assert.doesNotMatch(corridorSource,/drape\(x0\+18,/,'the dust sheet is gone from its bay');
   assert.match(corridorSource,/basqueDoor:BASQUE_DOOR/);
   const x=BRANCH.cx-BRANCH.w/2+2+4*4;assert.equal(x,1706);
-  // What the works put on the branch floor near the north wall: the scaffold to x 1699, the ladder at 1699.6, the notice at
-  // 1701.9 and the trestles from 1709.5: the door's 1.4 m and the floor in front of it are clear.
-  for(const [from,to] of [[1691,1699.2],[1699.2,1700],[1701.3,1702.5],[1709.5,1712]])assert.ok(to<x-1||from>x+1,`clear of ${from}–${to}`);
+  // What stands on the branch floor near the north wall: the scaffold to x 1695.6, the ladder at 1696.1, the House of
+  // Wisdom's screen (1698.2–1701.8, its tiles to 1702.5) and the trestles from 1709.5: the door's 1.4 m and the floor in
+  // front of it are clear.
+  for(const [from,to] of [[1691,1695.8],[1695.7,1696.5],[1697.5,1702.5],[1709.5,1712]])assert.ok(to<x-1||from>x+1,`clear of ${from}–${to}`);
   const {r,player,interactables,moves}=room();assert.ok(interactables.some(o=>o.userData.type==='basque-door'),'the door is hung at once');
   r.enter();r.leave();assert.ok(Math.abs(player.pos.x-1706)<.01&&Math.abs(player.pos.z-(-16.83+2.2))<.01,'set down in the branch before the door');assert.ok(Math.abs(moves.at(-1)-Math.PI)<1e-9,'facing away from it');
   assert.ok(player.pos.z>BRANCH.cz-BRANCH.d/2+.5&&player.pos.z<BRANCH.cz+BRANCH.d/2-.5,'inside the branch');
