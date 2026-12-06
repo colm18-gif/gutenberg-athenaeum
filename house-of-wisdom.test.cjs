@@ -49,7 +49,7 @@ test('it loads before game.js and is wired into the library',()=>{
 
 test('its books in Arabic come from Arabic Wikisource and are marked as Arabic, read right to left',()=>{
   assert.match(wikisource,/ar:\{name:'Arabic',host:'ar\.wikisource\.org',author:'مؤلف'/);
-  assert.match(newBooks,/'wisdom-arabic':'ar'/);assert.match(game,/'wisdom-arabic':'ar'\}/);
+  assert.match(newBooks,/'wisdom-arabic':'ar'/);assert.match(game,/'wisdom-arabic':'ar','wisdom-euclid':'ar'\}/);assert.match(newBooks,/'wisdom-euclid':'ar'/);
   for(const key of KEYS)assert.match(newBooks,new RegExp(`'${key}'`),key);
   const arabic=arrivals.filter(e=>e[4]==='wisdom-arabic');
   assert.ok(arabic.length>=8,'a shelf of books in Arabic');
