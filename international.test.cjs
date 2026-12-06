@@ -371,3 +371,26 @@ test('the Unwritten: blank spines beside the Executed Renaissance, a card true t
   assert.match(html,/<a class="primary" id="linkCardGo" href="#" target="_blank" rel="noopener noreferrer">/);
 });
 
+test('the Slovo Prosvity desk: two cuttings from the archive, each opening in Ukrainian or English, on a desk that takes more',()=>{
+  const src=fs.readFileSync('international-wing.js','utf8'),from=src.indexOf('const SLOVO=');
+  assert.ok(from>src.indexOf('const PROSVITA='),'below PROSVITA, whose archive these come from');
+  const def=src.slice(from,src.indexOf('}]};',from)+4),S=vm.runInNewContext(`(()=>{${def};return SLOVO})()`);
+  assert.equal(S.items.length,2,'two to begin with: the desk is curated, not a list of everything sent');
+  for(const item of S.items){
+    assert.match(item.url,/^https:\/\/prosvita\.digital\/spadshchyna\//,'the Ukrainian article');
+    assert.equal(item.en.url,item.url.replace('prosvita.digital/','prosvita.digital/en/'),'the English translation beside it');
+    for(const text of [item.card,S.card])assert.ok(/[\u0400-\u04FF]/.test(text)&&/[a-z]/.test(text),'Ukrainian first, English after');
+  }
+  assert.ok(S.items[0].card.includes('Kyiv Prosvita'),'the first says why this room and PROSVITA DIGITAL stand together');
+  assert.ok(S.items[1].card.includes('Forest Song'),'the second stands with Lukash’s sopilka');
+  const i=src.indexOf('function furnishUkrainian('),body=src.slice(i,src.indexOf('\n    }\n',i));
+  // The desk stands against the east wall between the PROSVITA sheet (AZ+7) and the frame of cuttings (AZ+8.7).
+  assert.match(body,/const dx=EX-\.5,dz=AZ\+7\.9/);
+  assert.ok(body.indexOf('const dx=EX-.5,dz=AZ+7.9')>body.indexOf('pz=AZ+7,link=\{type:\'intl-link\',title:PROSVITA.title'.replace(/\\/g,'')),'after the sheet it belongs to');
+  assert.match(body,/block\(dx,dz,\.95,1\.72\)/,'the reader walks round it, not through it');
+  // Each cutting is its own link, with the English translation offered beside it; the desk's own card names the collection.
+  assert.match(body,/SLOVO\.items\.forEach\(\(item,i\)=>\{const link=\{type:'intl-link',title:item\.title,author:item\.card,url:item\.url,also:item\.en/);
+  assert.match(body,/map:clipping\(item\.name,item\.kicker,item\.title\)/,'cut from the paper like the others');
+  assert.match(body,/data=\{type:'intl-card',title:SLOVO\.title,author:SLOVO\.card/);
+  assert.doesNotMatch(body,/window\.open/);
+});

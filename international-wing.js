@@ -155,6 +155,25 @@
     card:'Товариство «Просвіта» від 1868 року відкривало для українців читальні й бібліотеки. ПРОСВІТА ЦИФРОВА продовжує його справу: тут цифровий архів газети «Слово Просвіти» від 1995 року з повнотекстовим пошуком, українською та в машинному перекладі англійською, іспанською, німецькою й польською; Світлиця, сторінки видатних українців і їхньої спадщини; і Толока, покажчик українських організацій світу. (From 1868 the Prosvita society opened reading rooms and libraries for Ukrainians. PROSVITA DIGITAL carries on its work: the digital archive of the newspaper Slovo Prosvity since 1995, searchable in full, with machine translations into English, Spanish, German and Polish; Svitlytsia, pages on notable Ukrainians and their heritage; and Toloka, an index of Ukrainian organisations around the world.)',
     url:'https://prosvita.digital/',
     en:{url:'https://prosvita.digital/en',label:'In English · Англійською'}};
+  // The reading desk under the PROSVITA sheet: articles from the «Слово Просвіти» archive, chosen with Oleh Vasylenko of
+  // PROSVITA DIGITAL (December 2026). Two to begin with, both on Lesia Ukrainka, whose Forest Song is already in this room
+  // in Lukash's sopilka: one that puts her in Prosvita itself, one that walks her Hutsul paths. They lie on the desk rather
+  // than hang on the walls, and the desk takes what comes next — the Forest Song, the Executed Renaissance — without filling them.
+  const SLOVO={title:'«Слово Просвіти» · From the Slovo Prosvity archive',
+    card:'На столі — вирізки з цифрового архіву газети «Слово Просвіти», дібрані до книжок цієї читальні. Поки що дві статті про Лесю Українку, чия «Лісова пісня» живе тут у сопілці Лукаша; згодом будуть інші. Торкніться вирізки, щоб її прочитати. (On the desk, cuttings from the digital archive of the newspaper Slovo Prosvity, chosen to go with the books in this room: for now two articles on Lesia Ukrainka, whose Forest Song lives here in Lukash’s sopilka, with more to come. Touch a cutting to read it.)',
+    items:[
+      {name:'Слово Просвіти',kicker:'ЛЕСЯ УКРАЇНКА · 2013',
+        title:'Леся Українка з сестрою Ольгою — просвітяни',
+        card:'Леся Українка та її сестра Ольга Косач-Кривинюк належали до київської «Просвіти»; цю розвідку «Слово Просвіти» надрукувало 2013 року. Звідси видно, чому ця читальня й ПРОСВІТА ЦИФРОВА стоять поруч. (Lesia Ukrainka and her sister Olha Kosach-Kryvyniuk belonged to the Kyiv Prosvita; Slovo Prosvity printed this account in 2013. It shows why this reading room and PROSVITA DIGITAL stand side by side.)',
+        url:'https://prosvita.digital/spadshchyna/Slovo-30-2013/9',
+        en:{url:'https://prosvita.digital/en/spadshchyna/Slovo-30-2013/9',label:'In English · Англійською'},
+        label:'Читати у «Слові Просвіти» · Read it in Slovo Prosvity'},
+      {name:'Слово Просвіти',kicker:'ГУЦУЛЬЩИНА · 2021',
+        title:'Стежками Лесі Українки на Гуцульщині',
+        card:'Стежки, якими Леся Українка ходила на Гуцульщині, і місця, що лишилися по ній: «Слово Просвіти», 2021 рік. Неподалік на стіні висить сопілка Лукаша з «Лісової пісні». (The paths Lesia Ukrainka walked in the Hutsul region, and the places that remain: Slovo Prosvity, 2021. Lukash’s sopilka from The Forest Song hangs on the wall close by.)',
+        url:'https://prosvita.digital/spadshchyna/Slovo-08-2021/13',
+        en:{url:'https://prosvita.digital/en/spadshchyna/Slovo-08-2021/13',label:'In English · Англійською'},
+        label:'Читати у «Слові Просвіти» · Read it in Slovo Prosvity'}]};
   // The children's room, Дитяча кімната: through a painted arch in the Ukrainian Reading Room's east wall, the two rooms
   // sharing that wall, so the room beyond, lit warmly, is seen from anywhere in the reading room. Its two low shelves:
   // the youngest readers' tales (CHILDREN, kept off the main racks) and, for older readers, stories from the room's own
@@ -1169,6 +1188,17 @@
         const face=add(own(new THREE.PlaneGeometry(.66,.93)),own(new THREE.MeshStandardMaterial({map:clipping('Просвіта','ПРОСВІТА ЦИФРОВА · PROSVITA.DIGITAL','«Слово Просвіти»: цифровий архів від 1995 року'),roughness:.9})),WW-.03,py,pz,root);face.rotation.y=-Math.PI/2;
         const frame=add(own(new THREE.BoxGeometry(.04,1.07,.8)),MAT.darkWood,WW,py,pz,root);
         mark(face,link);mark(frame,{...link})}
+      // The reading desk under the PROSVITA sheet, where the cuttings from its archive lie open (December 2026): the desk,
+      // not the walls, is where these go, and where the next ones will go.
+      {const dx=EX-.5,dz=AZ+7.9,data={type:'intl-card',title:SLOVO.title,author:SLOVO.card,action:'READ'};
+        const top=box(.8,.06,1.56,MAT.darkWood,dx,.79,dz),under=box(.72,.04,1.4,MAT.wood,dx,.5,dz),legs=[];
+        for(const [ox,oz] of [[-.32,-.72],[.32,-.72],[-.32,.72],[.32,.72]])legs.push(box(.08,.76,.08,MAT.darkWood,dx+ox,.38,dz+oz));
+        const sign=add(own(new THREE.PlaneGeometry(.92,.27)),own(new THREE.MeshStandardMaterial({map:own(plaque('СЛОВО ПРОСВІТИ','З архіву · From the archive',420,124,'#5a1a1e')),roughness:.8,emissive:0x2a0a0c,emissiveIntensity:.3})),EX-.03,1.3,dz,root);sign.rotation.y=-Math.PI/2;
+        for(const part of [top,under,sign,...legs])mark(part,data);
+        SLOVO.items.forEach((item,i)=>{const link={type:'intl-link',title:item.title,author:item.card,url:item.url,also:item.en,kicker:'«СЛОВО ПРОСВІТИ» · THE SLOVO PROSVITY ARCHIVE',label:item.label,action:'READ'};
+          const page=add(own(new THREE.PlaneGeometry(.34,.48)),own(new THREE.MeshStandardMaterial({map:clipping(item.name,item.kicker,item.title),roughness:.9})),dx+.02,.826,dz+(i?.4:-.4),root);
+          page.rotation.set(-Math.PI/2,0,i?.06:-.05);mark(page,link)});
+        block(dx,dz,.95,1.72)}
       // The five retellings in one frame, three over two: each cutting opens its own article; the frame's card names all five.
       {const WW=EX,py=2.35,pz=AZ+8.7;
         const frame=add(own(new THREE.BoxGeometry(.04,1.66,1.3)),MAT.darkWood,WW,py,pz,root);
