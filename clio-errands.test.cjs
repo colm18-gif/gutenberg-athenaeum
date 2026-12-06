@@ -31,3 +31,23 @@ test('Clio answers a long look with a slow blink, and only when the reader is st
   assert.match(game,/it means that she trusts you/);
   assert.match(game,/slowBlink\(dt\);/,'it is looked for every frame');
 });
+
+test('Clio climbs: the long bookcase, the gallery rail and, at the full moon, the north window’s ledge',()=>{
+  assert.match(game,/const HIGH=\[-7\.3,0,7\.3\]\.map\(x=>\(\{x,y:7\.71,z:-17,/,'on the three long bookcases, at their measured top');
+  assert.match(game,/const SILL=\{x:-3\.55,y:2\.35,z:-30\.38,/,'on the ledge by the one window with open floor before it');
+  assert.match(game,/const RAIL=\{x:11\.5,y:7\.02,z0:16\.2,z1:28\.2,/,'along the gallery handrail');
+  assert.match(game,/u<\.26&&fullMoon\(\)\?'sill'/,'the window only at the full moon');
+  assert.match(game,/localStorage\.setItem\('athenaeum-clio-heights'/,'catching her up high is counted');
+  assert.match(game,/petTime>0&&errand\.kind!=='bed'&&errand\.kind!=='skirt'&&!\(UP\.has\(errand\.kind\)&&errand\.at\)/,'a stroke does not pull her down');
+});
+
+test('The secret: Clio asleep on top of the great globe, with Kipling’s cat',()=>{
+  assert.match(game,/const GLOBE=\{x:0,y:2\.77,z:-9\.6,/);
+  assert.match(game,/localStorage\.setItem\('athenaeum-clio-globe','1'\)/,'found for good');
+  assert.match(game,/openBookAt\(2781,'HEAR and attend and listen; for this befell and behappened'\)/,'it opens the tale');
+  const text=fs.readFileSync('texts/pg2781.txt','utf8').replace(/\s+/g,' ');
+  assert.ok(text.includes('HEAR and attend and listen; for this befell and behappened'));
+  const card=game.match(/Kipling knew the kind: “([^”]+)”/);assert.ok(card,'the card quotes the tale');
+  assert.ok(text.includes(card[1]),'the quotation is in the tale');
+  assert.match(game,/has\('clioglobe'\)/);
+});
