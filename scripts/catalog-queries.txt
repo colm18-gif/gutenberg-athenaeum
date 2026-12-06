@@ -50,3 +50,5 @@ Arabian Society ; Lane ;
 Avicenna|Averroes|Alhazen|Geber|Rhazes ; ;
 subject? Arab
 subject? Islamic
+Euclid|Elements of Geometry ; ;
+ ; Euclid ;
