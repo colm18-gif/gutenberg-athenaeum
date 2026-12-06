@@ -54,3 +54,6 @@ Euclid|Elements of Geometry ; ;
  ; Euclid ;
 page https://www.gutenberg.org/ebooks/38640
 page https://www.gutenberg.org/ebooks/21076
+ws?@ar إقليدس
+ws?@ar أصول الهندسة
+ws?@ar الطوسي تحرير
