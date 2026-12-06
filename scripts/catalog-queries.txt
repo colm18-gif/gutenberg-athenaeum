@@ -59,3 +59,5 @@ ws?@ar أصول الهندسة
 ws?@ar الطوسي تحرير
 ws-try@ar كتاب في الأصول الهندسية ; إقليدس
 page https://ar.wikisource.org/wiki/كتاب_في_الأصول_الهندسية/مقدمة
+ws-try@ar كتاب في الأصول الهندسية ; كرنيليوس فانديك
+page https://ar.wikisource.org/wiki/%D9%83%D8%AA%D8%A7%D8%A8_%D9%81%D9%8A_%D8%A7%D9%84%D8%A3%D8%B5%D9%88%D9%84_%D8%A7%D9%84%D9%87%D9%86%D8%AF%D8%B3%D9%8A%D8%A9%2F%D9%85%D9%82%D8%AF%D9%85%D8%A9
