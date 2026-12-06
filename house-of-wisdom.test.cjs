@@ -112,10 +112,10 @@ test('the abandoned desk: the pen finishes Euclid’s first definitions and leav
   r.interact(desk);assert.equal(store.get('athenaeum-wisdom-euclid'),'1');assert.ok(r.found);
   assert.ok(tracked.some(([e,p])=>e==='Secret Found'&&p.secret==='wisdom-euclid'));
   assert.match(notices.at(-1),/A point is that which has no part\. A line is breadthless length\. The ends of a line are points\./);
-  assert.match(notices.at(-1),/lost in Greek/);
+  assert.match(notices.at(-1),/Van Dyck/);
   assert.ok(r.books.some(b=>b.userData.shelf==='wisdom-euclid'),'the book is on the desk');
   assert.equal(listed('wisdom-euclid').length,1);
-  const [id,title]=arrivals.find(e=>e[4]==='wisdom-euclid');assert.equal(id,38640);assert.match(title,/Divisions of Figures/);
+  const [id,title]=arrivals.find(e=>e[4]==='wisdom-euclid');assert.equal(id,'ws:كتاب في الأصول الهندسية');assert.match(title,/الأصول الهندسية/);
   // ?euclid shows it at once.
   const shown=room({search:'?euclid'});shown.r.enter();assert.ok(shown.r.found);
 });

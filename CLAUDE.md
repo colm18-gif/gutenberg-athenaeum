@@ -556,8 +556,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   read right to left: game.js's `setReaderText` sets `dir` and puts the first page on the right where two are shown;
   `read.html` sets `dir="rtl"`; book pages keep Arabic letters in their names. Notes are in English. The secret is the
   fourth desk, left in the middle of a word: TAKE UP THE PEN finishes Euclid's first three definitions (`EUCLID`: the
-  Greek as Heiberg edited it; the Arabic the library's own rendering, and its card says so) and leaves Euclid's On
-  the Division of Figures (`wisdom-euclid`, 38640, lost in Greek, known from Arabic) on the desk, found for good
+  Greek as Heiberg edited it; the Arabic the library's own rendering, and its card says so) and leaves
+  Cornelius Van Dyck's Arabic Euclid (`wisdom-euclid`, كتاب في الأصول الهندسية from Arabic Wikisource; Gutenberg's
+  Euclids, Casey's and Archibald's Divisions of Figures, have no plain text to bundle) on the desk, found for good
   (`athenaeum-wisdom-euclid`; `?euclid`). Cards keep to what is attested and admit that historians differ over what
   the House of Wisdom was; no "Tigris black with ink". Not on Gutenberg or not matched: Kalila in English, the
   Muʿallaqāt in English, Ibn Battuta; on Arabic Wikisource the Muqaddima's front page is only a contents (try its

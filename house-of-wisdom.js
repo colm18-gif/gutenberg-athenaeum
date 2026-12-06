@@ -20,8 +20,8 @@
 //
 // The secret is the fourth desk. Its translator has left it in the middle of a word: Euclid's Elements on the stand, the
 // Arabic stopped halfway along its first line, the pen still in the ink. Taking up the pen finishes the first three
-// definitions, and Euclid's book On the Division of Figures (`wisdom-euclid`, Archibald's restoration of 1915), lost in
-// Greek and kept only in Arabic, is left on the desk, found for good (athenaeum-wisdom-euclid; ?euclid shows it). The Greek is Euclid's as Heiberg edited it; the Arabic is the
+// definitions, and Cornelius Van Dyck's Arabic Euclid of the nineteenth century (`wisdom-euclid`, from Arabic Wikisource),
+// made for schools that had no geometry books, is left on the desk, found for good (athenaeum-wisdom-euclid; ?euclid shows it). The Greek is Euclid's as Heiberg edited it; the Arabic is the
 // library's own rendering, and its card says so. Cards keep to what is well attested: the House of Wisdom is known from
 // later writers, and historians differ over how much more than a palace library it was; the cards say so too.
 (function(){
@@ -62,7 +62,7 @@
     ptolemy:['Ptolemy’s Almagest','Ptolemy called his book the Mathematical Syntaxis; the Arabic called it al-Majisṭī, the greatest, and the Latin West took the Arabic name with the book: the Almagest. It was put into Arabic more than once in Baghdad, by al-Ḥajjāj ibn Maṭar among others, and revised by Thābit ibn Qurra.'],
     aristotle:['Aristotle, On the Soul','Aristotle came into Arabic almost whole, and the Arabic philosophers who read him, al-Kindī in Baghdad first among them, were later read in Latin by the scholars of Paris and Oxford.'],
     euclid:['A desk left in the middle of a word','Euclid’s Elements, on the stand in Greek, and the Arabic stopped halfway along its first line, the pen still in the ink. The Elements was put into Arabic twice by al-Ḥajjāj ibn Maṭar, under Hārūn al-Rashīd and again under al-Maʾmūn, and again later by Isḥāq ibn Ḥunayn.'],
-    euclidDone:['Euclid’s first definitions','The Greek, as Heiberg edited it, and the Arabic, in the library’s own rendering: a point is that which has no part; a line is breadthless length; the ends of a line are points. On the desk lies another book of Euclid’s, on the division of figures, which was lost in Greek and survives because it was put into Arabic.'],
+    euclidDone:['Euclid’s first definitions','The Greek, as Heiberg edited it, and the Arabic, in the library’s own rendering: a point is that which has no part; a line is breadthless length; the ends of a line are points. On the desk lies Euclid in Arabic again, a thousand years on: Cornelius Van Dyck’s geometry, made in the nineteenth century for schools that had no books of geometry.'],
     cushion:['A cushion','Translators sat on the floor to write, with the page on a low desk or on the knee. It is one of the library’s seats.'],
     paper:['Paper','Paper came west from China by way of Samarkand, and by the end of the eighth century it was being made in Baghdad. It was cheaper than papyrus or parchment, and the books of Baghdad were written on it: one reason there could be so many.'],
     armillary:['An armillary sphere','Rings for the heavens’ great circles round the Earth at their middle. Al-Maʾmūn’s astronomers observed the sun and stars at Baghdad and at Damascus, and measured the length of a degree on the plain of Sinjār.'],
@@ -317,7 +317,7 @@
       if(!euclid)return;
       if(euclid.found){showNotice(`${CARDS.euclidDone[0]}: ${EUCLID.english.join(' ')} The Greek is Euclid’s; the Arabic is the library’s own rendering.`,12);return}
       finishEuclid(true);try{storage?.setItem(FOUND_KEY,'1')}catch(e){}analytics?.track('Secret Found',{secret:'wisdom-euclid'});playSample?.('pageTurn',.5,.7);
-      showNotice(`You take up the pen where the translator left it and finish the line, and the next two: ${EUCLID.english.join(' ')} ${euclid.book?`On the desk, where nobody put it, lies ${euclid.book.title}: a book of Euclid’s that was lost in Greek and survives because someone at a desk like this one put it into Arabic.`:''}`,14)}
+      showNotice(`You take up the pen where the translator left it and finish the line, and the next two: ${EUCLID.english.join(' ')} ${euclid.book?`On the desk, where nobody put it, lies ${euclid.book.title}: Euclid put into Arabic once more, a thousand years on, by Cornelius Van Dyck for schools that had no books of geometry.`:''}`,14)}
 
     // ---------- the astrolabe ----------
     function turnRete(){
