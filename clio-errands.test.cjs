@@ -1,0 +1,33 @@
+// Clio guards a door, brings a present, and gives a slow blink (6 December 2026, the owner's wish).
+const test=require('node:test'),assert=require('node:assert'),fs=require('fs');
+const game=fs.readFileSync('game.js','utf8'),exploration=fs.readFileSync('exploration.js','utf8');
+
+test('Clio guards a door of the hall the reader has not yet taken, and leaves once they have been through',()=>{
+  global.window={};eval(exploration);const {DOORS,HINTS}=window.createExploration;
+  const inHall=DOORS.filter(([,,,ax,az])=>Math.abs(ax)<18.6&&Math.abs(az)<30.6);
+  assert.ok(inHall.length>=8,'there are doors in the hall for her to guard');
+  const labels=new Set([...game.matchAll(/\['([a-z-]+)',\s*'[^']+'/g)].map(m=>m[1]));
+  for(const [place] of inHall)assert.ok(labels.has(place),`${place} has a name in the journal for her notice`);
+  assert.match(game,/const guardDoors=\(\)=>\(exploration\?\.doors\|\|\[\]\)\.filter\(\(\[place,,,ax,az\]\)=>!placeKnown\(place\)/,'only doors not yet taken');
+  assert.match(game,/if\(placeKnown\(errand\.place\)\)\{errand\.t=0\}/,'she goes once the reader has been through');
+  assert.match(game,/DOOR_WHAT=\{'within-room':'the card catalogue','mountain':'the moonlit painting','station-subway':'the steps down to the trains'\}/,'the hall ways that are not doors are named for what they are');
+  assert.ok(HINTS,'hints exist');
+});
+
+test('Clio brings a present: a felt mouse, a ribbon, or one of the stacks’ slips',()=>{
+  assert.match(exploration,/function takeHint\(\)\{const options=Object\.keys\(HINTS\)\.filter\(k=>reachable\(k\)&&!despatch\.given\.has\(k\)\)/,'her slips share the tube’s list and never repeat one it sent');
+  assert.match(exploration,/takeHint,routeTo,/);
+  assert.match(game,/if\(k==='clio-gift'\)\{const kind=focus\.userData\.kind;tidyGift\(\)/,'the present can be picked up');
+  assert.match(game,/performanceDynamic:true/,'it moves, so the focus index keeps it among the dynamic things');
+  assert.match(game,/const dropped=\(\)=>\{if\(errand\?\.kind==='gift'&&!gift\.lying\)/,'called away mid-trot, she takes it with her');
+  assert.match(game,/now-gift\.at>240000/,'an unclaimed present is tidied away');
+});
+
+test('Clio answers a long look with a slow blink, and only when the reader is still',()=>{
+  assert.match(game,/function slowBlink\(dt\)/);
+  assert.match(game,/playerIsMoving\(\)\|\|now<blink\.next\)\{blink\.gaze=0;return\}/,'standing still');
+  assert.match(game,/blink\.gaze\+=dt;if\(blink\.gaze<2\.4\)return;/,'a few seconds’ look');
+  assert.match(game,/for\(const e of eyes\)e\.scale\.y=sy/,'her eyes close and open');
+  assert.match(game,/it means that she trusts you/);
+  assert.match(game,/slowBlink\(dt\);/,'it is looked for every frame');
+});
