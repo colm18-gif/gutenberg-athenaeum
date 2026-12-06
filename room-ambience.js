@@ -162,6 +162,7 @@
       // The Railway Room: a waiting room at night, the coal fire, the station clock, the wind in the cutting.
       'railway-room':{beds:[['fire',.025],['air',.03],['wind',.015]],ticks:[[1,'tick',.02]],events:[['crackle',14,.03],['creak',1.4,.03]]},
       // The Basque Room: a farmhouse kitchen on a winter night, the fire banked, the wind off the hills, the old house creaking.
+      'house-of-wisdom':{beds:[['air',.03],['waves',.012]],events:[['rustle',1.1,.03],['cricket',.5,.02],['creak',.3,.02]]},
       'basque-room':{beds:[['fire',.025],['wind',.02],['air',.02]],events:[['crackle',12,.03],['creak',1.1,.03]]},
       // The Medicine Room: a still room, a clock, and the heavy leaves of the Fabrica being turned.
       'medicine-room':{beds:[['air',.03]],ticks:[[1.2,'tock',.022]],events:[['rustle',1,.04],['creak',.4,.03]]},

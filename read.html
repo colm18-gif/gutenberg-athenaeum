@@ -92,7 +92,7 @@
     return'';
   }
   const field=(text,name)=>(text.slice(0,4000).match(new RegExp('^'+name+':\\s*(.+)$','m'))||[])[1]?.trim()||'';
-  const LANGS={English:'en',Spanish:'es',Portuguese:'pt',French:'fr',Latin:'la',Chinese:'zh-Hant',Ukrainian:'uk',German:'de',Italian:'it'};
+  const LANGS={English:'en',Spanish:'es',Portuguese:'pt',French:'fr',Latin:'la',Chinese:'zh-Hant',Ukrainian:'uk',German:'de',Italian:'it',Arabic:'ar'};
   function body(text){
     const start=text.search(/\*\*\* ?START OF (THE|THIS) (PROJECT GUTENBERG EBOOK|WIKISOURCE TEXT|INTERNET ARCHIVE TEXT)/i);if(start>=0)text=text.slice(text.indexOf('\n',start)+1);
     const end=text.search(/\*\*\* ?END OF (THE|THIS) (PROJECT GUTENBERG EBOOK|WIKISOURCE TEXT|INTERNET ARCHIVE TEXT)/i);if(end>1000)text=text.slice(0,end);
@@ -135,7 +135,7 @@
   Promise.all([fetchText(),cardReady]).then(([raw])=>{const saved=savedPlace();
     if(!raw){$('status').textContent='The text could not be fetched just now. Try again in a moment, or read it in the 3D library.';return}
     const title=field(raw,'Title')||'A book from the library',author=field(raw,'Author'),language=field(raw,'Language'),lang=LANGS[language.split(/[,;]/)[0].trim()]||'en';
-    document.title=`${title} · Plain text · The Library After Dark`;root.lang=lang;$('title').textContent=title;$('author').textContent=author;
+    document.title=`${title} · Plain text · The Library After Dark`;root.lang=lang;if(lang==='ar')root.dir='rtl';$('title').textContent=title;$('author').textContent=author;
     const source=(raw.slice(0,3000).match(/^Source: Wikisource, (\S+)/m)||[])[1];
     $('credit').innerHTML='';const credit=document.createElement('span');
     if(source){credit.append('Text from Wikisource, in the public domain: ');const a=document.createElement('a');a.href=source;a.textContent=source;credit.append(a)}
