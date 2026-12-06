@@ -1,7 +1,7 @@
 // Written by scripts/new-books.mjs (the "New books" workflow): the checked Gutenberg number and word count of
 // each book in data/new-books.js, keyed by title. Books listed as missing could not be found. Do not edit by hand.
 window.ATHENAEUM_NEW_BOOKS_RESOLVED={
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "books": {
   "The Moonstone": {
    "id": 155,
@@ -3786,6 +3786,116 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 65118,
    "words": 27924
   },
+  "الكتاب المختصر في حساب الجبر والمقابلة [ar]": {
+   "id": 964232,
+   "words": 21924,
+   "source": "wikisource",
+   "page": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D9%83%D8%AA%D8%A7%D8%A8_%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D8%B5%D8%B1_%D9%81%D9%8A_%D8%AD%D8%B3%D8%A7%D8%A8_%D8%A7%D9%84%D8%AC%D8%A8%D8%B1_%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%A8%D9%84%D8%A9"
+  },
+  "الفهرست [ar]": {
+   "id": 951596,
+   "words": 118839,
+   "source": "wikisource",
+   "page": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D9%81%D9%87%D8%B1%D8%B3%D8%AA"
+  },
+  "كليلة ودمنة [ar]": {
+   "id": 965151,
+   "words": 45479,
+   "source": "wikisource",
+   "page": "https://ar.wikisource.org/wiki/%D9%83%D9%84%D9%8A%D9%84%D8%A9_%D9%88%D8%AF%D9%85%D9%86%D8%A9"
+  },
+  "حي بن يقظان [ar]": {
+   "id": 956497,
+   "words": 18255,
+   "source": "wikisource",
+   "page": "https://ar.wikisource.org/wiki/%D8%AD%D9%8A_%D8%A8%D9%86_%D9%8A%D9%82%D8%B8%D8%A7%D9%86"
+  },
+  "البخلاء [ar]": {
+   "id": 959466,
+   "words": 49206,
+   "source": "wikisource",
+   "page": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D8%A8%D8%AE%D9%84%D8%A7%D8%A1"
+  },
+  "رسالة الغفران [ar]": {
+   "id": 964884,
+   "words": 48908,
+   "source": "wikisource",
+   "page": "https://ar.wikisource.org/wiki/%D8%B1%D8%B3%D8%A7%D9%84%D8%A9_%D8%A7%D9%84%D8%BA%D9%81%D8%B1%D8%A7%D9%86"
+  },
+  "المنقذ من الضلال [ar]": {
+   "id": 996142,
+   "words": 11505,
+   "source": "wikisource",
+   "page": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D9%85%D9%86%D9%82%D8%B0_%D9%85%D9%86_%D8%A7%D9%84%D8%B6%D9%84%D8%A7%D9%84"
+  },
+  "طوق الحمامة [ar]": {
+   "id": 998597,
+   "words": 38246,
+   "source": "wikisource",
+   "page": "https://ar.wikisource.org/wiki/%D8%B7%D9%88%D9%82_%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%85%D8%A9"
+  },
+  "معلقة امرئ القيس [ar]": {
+   "id": 993191,
+   "words": 2587,
+   "source": "wikisource",
+   "page": "https://ar.wikisource.org/wiki/%D9%85%D8%B9%D9%84%D9%82%D8%A9_%D8%A7%D9%85%D8%B1%D8%A6_%D8%A7%D9%84%D9%82%D9%8A%D8%B3"
+  },
+  "لامية العرب [ar]": {
+   "id": 999362,
+   "words": 2116,
+   "source": "wikisource",
+   "page": "https://ar.wikisource.org/wiki/%D9%84%D8%A7%D9%85%D9%8A%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8"
+  },
+  "الأجنحة المتكسرة [ar]": {
+   "id": 980199,
+   "words": 16057,
+   "source": "wikisource",
+   "page": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%AD%D8%A9_%D8%A7%D9%84%D9%85%D8%AA%D9%83%D8%B3%D8%B1%D8%A9"
+  },
+  "The Confessions of Al Ghazzali": {
+   "id": 58977,
+   "words": 13651
+  },
+  "The Philosophy and Theology of Averroes": {
+   "id": 65708,
+   "words": 52132
+  },
+  "The Luzumiyat of Abu'l-Ala": {
+   "id": 50457,
+   "words": 11548
+  },
+  "The Diwan of Abu'l-Ala": {
+   "id": 13086,
+   "words": 10631
+  },
+  "The Hindu-Arabic Numerals": {
+   "id": 22599,
+   "words": 49893
+  },
+  "A Literary History of the Arabs": {
+   "id": 37985,
+   "words": 179624
+  },
+  "The Moors in Spain": {
+   "id": 37223,
+   "words": 65075
+  },
+  "Annals of the Early Caliphate": {
+   "id": 72386,
+   "words": 178150
+  },
+  "The Madman": {
+   "id": 5616,
+   "words": 7130
+  },
+  "The Forerunner": {
+   "id": 54580,
+   "words": 7255
+  },
+  "The Book of Khalid": {
+   "id": 29257,
+   "words": 91952
+  },
   "Don Quijote [es]": {
    "id": 2000,
    "words": 383633
@@ -5408,6 +5518,8 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "Annals and Antiquities of Rajast’han",
   "Alberuni’s India",
   "Bagh O Bahar",
+  "The First Six Books of the Elements of Euclid",
+  "Euclid's Book on Divisions of Figures",
   "Poesías [es]"
  ]
 };
