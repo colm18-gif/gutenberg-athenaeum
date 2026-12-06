@@ -115,7 +115,7 @@
     function buildDoor(){
       const g=new THREE.Group();g.name='celsus-door';g.position.set(DOOR.x,0,DOOR.z);g.rotation.y=DOOR.yaw;scene.add(g);
       const data={type:'celsus-door',title:'The Library of Celsus',author:'Ephesus, about the year 117: a court at dusk, a front of two storeys, and twelve thousand scrolls behind it.',action:'ENTER'};
-      if(!doorKit?.hang(g,{data,mark:markDoor,...DOOR_LOOK,...doorKit.readingRoom?.('THE LIBRARY\nOF CELSUS','Ephesus · about 117')}))
+      if(!doorKit?.hang(g,{data,mark:markDoor,...DOOR_LOOK,...doorKit.readingRoom?.('THE LIBRARY\nOF CELSUS','Ephesus · and beyond it, Baghdad')}))
         markDoor(add(new THREE.BoxGeometry(1.9,3.1,.14),new THREE.MeshStandardMaterial({color:DOOR_LOOK.color,roughness:.8}),0,1.55,.08,g),data);
     }
 

@@ -540,12 +540,16 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   consulship of 92, twelve thousand scrolls, the anastylosis of 1970–78): no stories about Goths or Alexandria.
 - The House of Wisdom (`house-of-wisdom.js`, x 4600, z −300, 16 m by 12 m; `?room=house-of-wisdom`, `bayt-al-hikma`,
   `baghdad`, `arabic`, `astrolabe`, `euclid`, `khwarizmi`; 6 December 2026, the owner's wish for an Arabic room that is
-  not just another door): Baghdad about 830, at night, where the Greek books were put into Arabic. The way in is an
-  astrolabe on a stand in the court of the Library of Celsus, west of the way in (`PORCH`, cx −4.2, cz +5.5), with one
-  star bright over the front in the north-west (Vega); both are built while the court is built and freed with it, and
-  the stand is solid (`blocks`, checked in game.js's `allowed` wrapper). Turning the rete names al-dabarān (Aldebaran)
+  not just another door): Baghdad about 830, at night, where the Greek books were put into Arabic. The way in is a
+  great astrolabe (made big on 6 December 2026: the first, on a tripod, was easy to miss) hung in a bronze frame on a
+  round stone dais in the court of the Library of Celsus, west of the way in (`PORCH`, cx −5.4, cz +.6), its face turned
+  to the reader coming in and in plain view from there (a test checks), Baghdad at night seen through its rete and
+  brightening with each turn, a plate TO BAGHDAD on the dais, with one star bright over the front in the north-west
+  (Vega); both are built while the court is built and freed with it, and the dais is solid (`blocks`, checked in
+  game.js's `allowed` wrapper). Celsus's door in the corridor and the OLD LIBRARIES boards name Baghdad too. Turning the rete names al-dabarān (Aldebaran)
   and al-nasr al-ṭāʾir (Altair); the third turn sets it on al-nasr al-wāqiʿ (Vega) and the reader stands in Baghdad.
-  The way back is the astrolabe by the arcade's west end (THE LIBRARY OF CELSUS). Inside: a floor of eight-pointed
+  The way back is its twin in a pointed niche in the west wall, Ephesus at dusk through its rete (`BACK`, THE LIBRARY
+  OF CELSUS), right behind where the reader arrives; the arrival notice says so. Inside: a floor of eight-pointed
   stars, a painted ceiling, brass lanterns (one InstancedMesh, two lights), a band reading بيت الحكمة · بغداد, an arcade
   of pointed arches on the Tigris by night (painted: the far bank, palms, a bridge of boats; no light), paper drying on
   cords (InstancedMesh), an armillary sphere, and four translators' places down the middle (rug, cushion that is a

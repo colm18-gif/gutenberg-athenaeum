@@ -3,11 +3,13 @@
 // ويكي مصدر), and its books from Arabic and about the Arabic sciences in English.
 //
 // The way in is not a door. In the court of the Library of Celsus at Ephesus (celsus-room.js), west of the way in, a
-// brass astrolabe hangs from its stand, and one star is bright over the front in the north-west. Turning the rete brings
+// great brass astrolabe, taller than a reader, hangs in a bronze frame on a round stone dais, its face turned to the way
+// in, with Baghdad's lanterns glimmering through its open rete; one star is bright over the front in the north-west. Turning the rete brings
 // its star pointers round one at a time, each named in Arabic: al-dabarān (Aldebaran), al-nasr al-ṭāʾir (Altair), and
 // al-nasr al-wāqiʿ (Vega), which is the bright one; set on it, the astrolabe sights the star and the reader stands in
 // Baghdad. Greek books went into Arabic there, so the library goes from the Greek library to the Arabic one. The astrolabe
-// and the star are built with the court and freed with it (`porch`). The way back is the astrolabe by the arcade inside.
+// and the star are built with the court and freed with it (`porch`). The way back is its twin, hung in a pointed niche on
+// the room's west wall behind the reader's arrival, with Ephesus at dusk through its rete (`BACK`).
 //
 // The room (x 4600, z −300, 16 m by 12 m) is built on arrival and freed 25 s after the reader leaves: a hall under a
 // painted wooden ceiling with brass lanterns (one InstancedMesh; two lights), a floor of eight-pointed stars, a band of
@@ -69,8 +71,8 @@
     arcade:['The Tigris','Baghdad was founded in 762 by the caliph al-Manṣūr as a round city on the west bank of the Tigris, and it soon spread to both banks. Its bridges were boats moored side by side. Painted for the library.'],
     lantern:['A lantern','Brass, pierced, and an oil lamp inside.'],
     band:['The band of writing','بيت الحكمة · بغداد: the House of Wisdom, Baghdad. Written for the library.'],
-    exit:['Back to Ephesus','The astrolabe by the arcade, set to the same star, al-nasr al-wāqiʿ: sight it and you stand again in the court of the Library of Celsus, at dusk, and from there the Long Corridor leads back to the Grand Hall.'],
-    porch:['An astrolabe on its stand','Brass, hung from its ring so that it hangs true. Its pierced rete is a map of the stars, with a pointer for each named one, and the names are Arabic: the astrolabe came to the Arabic world from the Greeks and was made there with great skill for centuries. Many stars still carry the Arabic names: Aldebaran, Altair, Vega, Betelgeuse, Rigel, Deneb.'],
+    exit:['Back to Ephesus','The great astrolabe in the west wall, set to the same star, al-nasr al-wāqiʿ: sight it and you stand again in the court of the Library of Celsus, at dusk, and from there the Long Corridor leads back to the Grand Hall.'],
+    porch:['A great astrolabe','Brass, far larger than any astrolabe was, hung from its ring so that it hangs true, and through it the lanterns of Baghdad. Its pierced rete is a map of the stars, with a pointer for each named one, and the names are Arabic: the astrolabe came to the Arabic world from the Greeks and was made there with great skill for centuries. Many stars still carry the Arabic names: Aldebaran, Altair, Vega, Betelgeuse, Rigel, Deneb.'],
     star:['A star in the north-west','One star bright over the front of the library, before the others are out: Vega, which the Arabic astronomers called al-nasr al-wāqiʿ, the swooping eagle.']
   };
   const FOUND_KEY='athenaeum-wisdom-euclid';
@@ -81,12 +83,15 @@
     const ROOM={cx:4600,cz:-300,w:16,d:12,h:5.4};
     // In the court at Ephesus (celsus-room.js's COURT: cx 2500, cz 12, 22 m square), west of the way in.
     const COURT=celsus?.court||{cx:2500,cz:12,w:22,d:22};
-    const PORCH={x:COURT.cx-4.2,z:COURT.cz+5.5},STAR_AT={x:COURT.cx-14,y:17,z:COURT.cz-18};
-    const ARRIVE={x:ROOM.cx-ROOM.w/2+2.4,z:ROOM.cz+3.4,yaw:-Math.PI/2};
-    const BACK={x:ROOM.cx-ROOM.w/2+1.2,z:ROOM.cz+3.4};
+    // The great astrolabe stands on its dais west of the way in, its face turned to the reader coming in (cx, cz+9.4).
+    const PORCH={x:COURT.cx-5.4,z:COURT.cz+.6,r:1.4},STAR_AT={x:COURT.cx-14,y:17,z:COURT.cz-18};
+    PORCH.yaw=Math.atan2(COURT.cx-PORCH.x,COURT.cz+9.4-PORCH.z);
+    // Its twin is the way back, in the west wall; the reader arrives just in front of it, facing down the hall.
+    const BACK={x:ROOM.cx-ROOM.w/2+.2,z:ROOM.cz+4.2};
+    const ARRIVE={x:ROOM.cx-ROOM.w/2+2.6,z:BACK.z,yaw:-Math.PI/2};
     const KEEP=25;
     const wasFound=()=>{try{return storage?.getItem(FOUND_KEY)==='1'||/[?&]euclid\b/.test(search)}catch(e){return false}};
-    let root=null,porch=null,time=0,lastNeeded=-1e9,rete=0,porchStar=null,porchRete=null,sphere=null,writing=null,euclid=null,going=false;
+    let root=null,porch=null,time=0,lastNeeded=-1e9,rete=0,porchStar=null,porchRete=null,porchView=null,porchFlames=[],backRete=null,sphere=null,writing=null,euclid=null,going=false;
     const owned=[],ours=[],books=[],blockers=[],seatIds=[];
     const porchOwned=[],porchOurs=[];
     const own=thing=>{owned.push(thing);return thing};
@@ -111,24 +116,80 @@
         for(let i=0;i<7;i++){const a=i/7*Math.PI*2+.3;c.beginPath();c.moveTo(Math.cos(a)*r*.5,Math.sin(a)*r*.5);c.quadraticCurveTo(Math.cos(a+.3)*r*.7,Math.sin(a+.3)*r*.7,Math.cos(a+.15)*r*.78,Math.sin(a+.15)*r*.78);c.stroke();
           c.fillStyle='#f6dc8a';c.beginPath();c.arc(Math.cos(a+.15)*r*.78,Math.sin(a+.15)*r*.78,5,0,7);c.fill()}}
       c.fillStyle='#3a2a0c';c.beginPath();c.arc(0,0,8,0,7);c.fill()}
+    // The great astrolabe's parts, drawn large: the mater's limb (a ring of degrees round an open middle), the rete
+    // (open tracery, its star pointers named in Arabic), and what is seen through the middle.
+    function greatLimb(c,W,H){
+      const r=W*.49;c.clearRect(0,0,W,H);c.save();c.translate(W/2,H/2);
+      c.fillStyle='#a8822e';c.beginPath();c.arc(0,0,r,0,7);c.arc(0,0,r*.72,0,7,true);c.fill();
+      c.strokeStyle='#5a3e12';c.lineWidth=3;for(const k of [.99,.86,.73]){c.beginPath();c.arc(0,0,r*k,0,7);c.stroke()}
+      c.strokeStyle='#f0d27a';for(let i=0;i<360;i+=5){const a=i/180*Math.PI,k=i%30?.93:.88;c.lineWidth=i%30?1.5:3;c.beginPath();c.moveTo(Math.cos(a)*r*k,Math.sin(a)*r*k);c.lineTo(Math.cos(a)*r*.985,Math.sin(a)*r*.985);c.stroke()}
+      // The abjad numerals of the limb, every thirty degrees.
+      const ABJAD=['ل','س','ص','ق','قل','قس','قص','رد','رل','رس','رص','شل'];c.fillStyle='#2a1a06';c.font=`bold ${Math.round(W*.034)}px "Amiri","Noto Naskh Arabic",serif`;c.textAlign='center';c.textBaseline='middle';
+      ABJAD.forEach((t,i)=>{const a=(i+1)*Math.PI/6-Math.PI/2;c.fillText(t,Math.cos(a)*r*.795,Math.sin(a)*r*.795)});c.restore()}
+    function greatRete(c,W,H){
+      const r=W*.49;c.clearRect(0,0,W,H);c.save();c.translate(W/2,H/2);c.strokeStyle='#f0d27a';c.fillStyle='#f0d27a';c.lineCap='round';
+      c.lineWidth=W*.014;c.beginPath();c.arc(0,0,r*.97,0,7);c.stroke();c.lineWidth=W*.01;c.beginPath();c.arc(0,-r*.16,r*.62,0,7);c.stroke();c.beginPath();c.arc(0,0,r*.36,0,7);c.stroke();
+      for(let i=0;i<8;i++){const a=i/8*Math.PI*2;c.beginPath();c.moveTo(Math.cos(a)*r*.36,Math.sin(a)*r*.36);c.quadraticCurveTo(Math.cos(a+.35)*r*.66,Math.sin(a+.35)*r*.66,Math.cos(a+.2)*r*.97,Math.sin(a+.2)*r*.97);c.stroke()}
+      // Three flame-shaped pointers, each named.
+      STARS.forEach((star,i)=>{const a=-Math.PI/2-i*2.1,tip=r*.9;c.save();c.rotate(a+Math.PI/2);c.beginPath();c.moveTo(0,-tip);c.quadraticCurveTo(r*.07,-tip*.8,0,-tip*.66);c.quadraticCurveTo(-r*.07,-tip*.8,0,-tip);c.fill();
+        c.fillStyle=i===STARS.length-1?'#fff4c8':'#f0d27a';c.font=`bold ${Math.round(W*.045)}px "Amiri","Noto Naskh Arabic",serif`;c.textAlign='center';c.direction='rtl';c.fillText(star.arabic,0,-tip*.5);c.restore()});
+      c.beginPath();c.arc(0,0,W*.025,0,7);c.fill();c.restore()}
+    // Through the way in: Baghdad at night, the Tigris, the far bank's domes and lanterns.
+    function drawBaghdad(c,W,H){
+      const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#060a1a');g.addColorStop(.55,'#1b2850');g.addColorStop(.56,'#0c1428');g.addColorStop(1,'#16223e');c.fillStyle=g;c.fillRect(0,0,W,H);
+      let s=11;const r=()=>(s=(s*9301+49297)%233280)/233280;c.fillStyle='#fff';for(let i=0;i<90;i++){c.globalAlpha=.3+r()*.7;c.fillRect(r()*W,r()*H*.45,2,2)}c.globalAlpha=1;
+      c.fillStyle='#fff6d8';c.beginPath();c.arc(W*.3,H*.16,W*.035,0,7);c.fill();
+      c.fillStyle='#0a0e1a';const bank=H*.56;for(let x=0;x<W;x+=W*.08){const hh=H*(.05+r()*.08);c.fillRect(x,bank-hh,W*.07,hh)}
+      for(const [dx,dr] of [[.42,.07],[.66,.05]]){c.beginPath();c.arc(W*dx,bank-H*.12,W*dr,Math.PI,0);c.fill();c.fillRect(W*dx-W*dr,bank-H*.12,W*dr*2,H*.12)}
+      c.fillRect(W*.54,bank-H*.3,W*.022,H*.3);
+      for(let i=0;i<26;i++){c.fillStyle=`rgba(255,${180+r()*40},90,${.6+r()*.4})`;const x=r()*W,y=bank-H*(.02+r()*.12);c.beginPath();c.arc(x,y,W*.008,0,7);c.fill();
+        c.fillStyle='rgba(255,190,100,.18)';c.fillRect(x-W*.004,bank+H*.02,W*.008,H*(.1+r()*.15))}}
+    // Through the way back: the court at Ephesus at dusk, the two-storey front against the sunset.
+    function drawEphesus(c,W,H){
+      const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2a2450');g.addColorStop(.45,'#b0584a');g.addColorStop(.7,'#f0a860');g.addColorStop(.71,'#6a5444');g.addColorStop(1,'#4a3a30');c.fillStyle=g;c.fillRect(0,0,W,H);
+      c.fillStyle='#e8d0a8';const base=H*.72,fw=W*.7,x0=(W-fw)/2;c.fillRect(x0,base-H*.42,fw,H*.42);c.fillStyle='#b89a78';
+      for(let i=0;i<=8;i++){const x=x0+i*fw/8-W*.012;c.fillRect(x,base-H*.4,W*.024,H*.18);c.fillRect(x,base-H*.2,W*.024,H*.2)}
+      c.fillStyle='#d8bc94';c.fillRect(x0-W*.02,base-H*.22,fw+W*.04,H*.025);c.fillRect(x0-W*.02,base-H*.44,fw+W*.04,H*.03);
+      c.fillStyle='#3a2a20';for(const dx of [-.16,0,.16]){const w=dx?W*.06:W*.08;c.fillRect(W/2+dx*W-w/2,base-H*.16,w,H*.16)}
+      c.fillStyle='#24301c';for(const x of [.08,.92]){c.beginPath();c.moveTo(W*x,base-H*.5);c.lineTo(W*x+W*.05,base);c.lineTo(W*x-W*.05,base);c.fill()}
+      c.fillStyle='#ffd9a0';c.beginPath();c.arc(W*.2,H*.18,W*.012,0,7);c.fill()}
+    // One great astrolabe, facing +z: the throne and shackle at its top, the limb, the rete over the open middle, the alidade,
+    // and the view behind the middle. Returns its moving parts; every part answers with `data`.
+    function greatAstrolabe(parent,R,y,data,view,mk,own2){
+      const g=new THREE.Group();g.position.y=y;parent.add(g);const brass=own2(new THREE.MeshStandardMaterial({color:0xb08d3a,metalness:.55,roughness:.35,emissive:0x2a1a04,emissiveIntensity:.35}));
+      const limbTex=own2(canvasTexture(greatLimb,512,512)),reteTex=own2(canvasTexture(greatRete,512,512)),viewTex=own2(canvasTexture(view,512,512));
+      const viewMat=own2(new THREE.MeshBasicMaterial({map:viewTex,fog:false}));
+      const sight=new THREE.Mesh(own2(new THREE.CircleGeometry(R*.73,48)),viewMat);sight.position.z=-.01;g.add(sight);
+      const back=new THREE.Mesh(own2(new THREE.CircleGeometry(R,48)),brass);back.position.z=-.04;back.rotation.y=Math.PI;g.add(back);
+      const limb=new THREE.Mesh(own2(new THREE.CircleGeometry(R,64)),own2(new THREE.MeshStandardMaterial({map:limbTex,transparent:true,alphaTest:.4,metalness:.5,roughness:.4,emissive:0x2a1a04,emissiveIntensity:.4})));g.add(limb);
+      const rim=new THREE.Mesh(own2(new THREE.TorusGeometry(R,R*.035,8,64)),brass);g.add(rim);
+      const reteMesh=new THREE.Mesh(own2(new THREE.CircleGeometry(R*.98,64)),own2(new THREE.MeshStandardMaterial({map:reteTex,transparent:true,alphaTest:.4,metalness:.6,roughness:.3,emissive:0x3a2606,emissiveIntensity:.5,side:THREE.DoubleSide})));reteMesh.position.z=.03;g.add(reteMesh);
+      const alidade=new THREE.Mesh(own2(new THREE.BoxGeometry(R*2,R*.05,.02)),brass);alidade.position.z=.06;alidade.rotation.z=.5;g.add(alidade);
+      const throne=new THREE.Mesh(own2(new THREE.CylinderGeometry(R*.22,R*.22,.05,3,1,false,0,Math.PI)),brass);throne.rotation.set(Math.PI/2,0,-Math.PI/2);throne.position.set(0,R*.98,0);g.add(throne);
+      const shackle=new THREE.Mesh(own2(new THREE.TorusGeometry(R*.09,R*.018,6,20)),brass);shackle.position.set(0,R*1.26,0);g.add(shackle);
+      for(const m of [sight,limb,rim,reteMesh,alidade,throne])mk(m,data);
+      return {g,rete:reteMesh,sight}}
 
     // ---------- the porch: the astrolabe and the star, in the court at Ephesus ----------
     const powns=thing=>{porchOwned.push(thing);return thing};
     function buildPorch(){
       porch=new THREE.Group();porch.name='wisdom-porch';
-      const bronze=powns(new THREE.MeshStandardMaterial({color:0x6a4a22,roughness:.45,metalness:.6}));
+      const bronze=powns(new THREE.MeshStandardMaterial({color:0x5a3e1c,roughness:.45,metalness:.6})),stone=powns(new THREE.MeshStandardMaterial({color:0xcbbd9e,roughness:.9}));
       const pmark=(o,d)=>{o.userData=d;interactables.push(o);porchOurs.push(o);return o};
       const data={type:'wisdom-porch',title:CARDS.porch[0],author:CARDS.porch[1],action:'TURN THE RETE'};
-      const g=new THREE.Group();g.position.set(PORCH.x,0,PORCH.z);porch.add(g);
-      // A tripod stand and an arm, the astrolabe hanging from its ring and shackle, its face to the court's way in.
-      for(let i=0;i<3;i++){const a=i/3*Math.PI*2,leg=new THREE.Mesh(powns(new THREE.CylinderGeometry(.025,.035,1.3,6)),bronze);leg.position.set(Math.cos(a)*.18,.62,Math.sin(a)*.18);leg.rotation.set(Math.sin(a)*.14,0,-Math.cos(a)*.14);g.add(leg)}
-      const post=new THREE.Mesh(powns(new THREE.CylinderGeometry(.03,.03,1.1,8)),bronze);post.position.set(0,1.75,0);g.add(post);
-      const arm=new THREE.Mesh(powns(new THREE.BoxGeometry(.04,.04,.36)),bronze);arm.position.set(0,2.28,.16);g.add(arm);
-      const ring=new THREE.Mesh(powns(new THREE.TorusGeometry(.05,.01,6,16)),bronze);ring.position.set(0,2.2,.32);g.add(ring);
-      const face=powns(canvasTexture((c,W,H)=>astrolabeFace(c,W,H,false),256,256)),reteTex=powns(canvasTexture((c,W,H)=>astrolabeFace(c,W,H,true),256,256));
-      const plate=new THREE.Mesh(powns(new THREE.CircleGeometry(.26,32)),powns(new THREE.MeshStandardMaterial({map:face,metalness:.5,roughness:.4,transparent:true})));plate.position.set(0,1.86,.33);g.add(plate);
-      porchRete=new THREE.Mesh(powns(new THREE.CircleGeometry(.25,32)),powns(new THREE.MeshStandardMaterial({map:reteTex,metalness:.5,roughness:.35,transparent:true,alphaTest:.5})));porchRete.position.set(0,1.86,.336);g.add(porchRete);
-      for(const m of [plate,porchRete,post,ring])pmark(m,data);
+      const g=new THREE.Group();g.position.set(PORCH.x,0,PORCH.z);g.rotation.y=PORCH.yaw;porch.add(g);
+      // A round dais of two steps, and a bronze frame: two posts and a beam, the astrolabe hanging from it by its shackle.
+      for(const [rr,hh] of [[PORCH.r,.18],[PORCH.r*.8,.36]]){const step=new THREE.Mesh(powns(new THREE.CylinderGeometry(rr,rr+.04,.18,40)),stone);step.position.y=hh-.09;g.add(step);pmark(step,data)}
+      for(const sx of [-1.25,1.25]){const post=new THREE.Mesh(powns(new THREE.CylinderGeometry(.06,.08,3.9,10)),bronze);post.position.set(sx,.36+1.95,0);g.add(post);pmark(post,data);
+        const knob=new THREE.Mesh(powns(new THREE.SphereGeometry(.11,12,8)),bronze);knob.position.set(sx,4.32,0);g.add(knob)}
+      const beam=new THREE.Mesh(powns(new THREE.BoxGeometry(2.7,.12,.12)),bronze);beam.position.set(0,4.2,0);g.add(beam);pmark(beam,data);
+      const chain=new THREE.Mesh(powns(new THREE.CylinderGeometry(.015,.015,.32,6)),bronze);chain.position.set(0,4,0);g.add(chain);
+      const great=greatAstrolabe(g,1.05,2.5,data,drawBaghdad,pmark,powns);porchRete=great.rete;porchView=great.sight;porchView.material.color?.setScalar?.(.35);
+      // A brass plate on the dais, and two lamps on its step: their flames are drawn and flicker; no light.
+      const plate=label('TO BAGHDAD · إلى بغداد','Turn the rete to the star over the front',1.5,.3,powns);plate.position.set(0,.5,PORCH.r*.8+.02);plate.rotation.x=-.25;g.add(plate);pmark(plate,data);
+      const flameMat=powns(new THREE.MeshStandardMaterial({color:0xffd890,emissive:0xffa040,emissiveIntensity:2.2,roughness:.6}));porchFlames=[];
+      for(const sx of [-.95,.95]){const lamp=new THREE.Mesh(powns(new THREE.CylinderGeometry(.09,.12,.1,10)),bronze);lamp.position.set(sx,.41,PORCH.r*.7);g.add(lamp);
+        const flame=new THREE.Mesh(powns(new THREE.SphereGeometry(.045,8,6)),flameMat);flame.position.set(sx,.5,PORCH.r*.7);flame.scale.y=1.8;g.add(flame);porchFlames.push(flame)}
       // The star: a soft point of light painted on the sky over the front, brighter when the rete is set to it.
       const starTex=powns(canvasTexture((c,W,H)=>{const gr=c.createRadialGradient(W/2,H/2,0,W/2,H/2,W/2);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.12,'rgba(220,232,255,.9)');gr.addColorStop(.4,'rgba(170,200,255,.18)');gr.addColorStop(1,'rgba(150,180,255,0)');c.fillStyle=gr;c.fillRect(0,0,W,H)},64,64));
       const starMat=powns(new THREE.MeshBasicMaterial({map:starTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,opacity:.75}));
@@ -136,10 +197,9 @@
       pmark(porchStar,{type:'wisdom-card',title:CARDS.star[0],author:CARDS.star[1],action:'LOOK'});porchStar.userData.reach=60;
       scene.add(porch);rete=0}
     function freePorch(){
-      if(!porch)return;porch.removeFromParent();porch=null;porchStar=null;porchRete=null;
+      if(!porch)return;porch.removeFromParent();porch=null;porchStar=null;porchRete=null;porchView=null;porchFlames=[];
       for(let i=interactables.length-1;i>=0;i--)if(porchOurs.includes(interactables[i]))interactables.splice(i,1);
       porchOurs.length=0;for(const t of porchOwned.splice(0))t.dispose?.()}
-    const inPorch=(x,z)=>!!porch&&Math.abs(x-PORCH.x)<.35&&Math.abs(z-PORCH.z)<.35;
 
     // ---------- the room ----------
     function buildRoom(){
@@ -171,7 +231,7 @@
       band.wrapS=THREE.RepeatWrapping;
       for(const [bx,bz,bw,ry,len] of [[cx,z0+.17,w,0,w],[x0+.17,cz,d,Math.PI/2,d],[x1-.17,cz,d,-Math.PI/2,d]]){const t=own(band.clone());t.needsUpdate=true;t.wrapS=THREE.RepeatWrapping;t.repeat.set(Math.round(len/3),1);
         const m=add(own(new THREE.PlaneGeometry(len,.42)),std({map:t,roughness:.8,emissive:0x1a1408,emissiveIntensity:.25}),bx,h-.62,bz,root);m.rotation.y=ry;mark(m,card('band'))}
-      const sign=label('THE HOUSE OF WISDOM','بيت الحكمة · Baghdad, about the year 830',3,.5);sign.position.set(x0+.18,2.75,cz+3.4);sign.rotation.y=Math.PI/2;root.add(sign);mark(sign,card('sign'));
+      const sign=label('THE HOUSE OF WISDOM','بيت الحكمة · Baghdad, about the year 830',3,.5);sign.position.set(x0+.18,4.05,BACK.z);sign.rotation.y=Math.PI/2;root.add(sign);mark(sign,card('sign'));
       buildArcade(cx,z1,w,h,wall);
       DESKS.forEach((desk,i)=>buildDesk(desk,cx-4.8+i*3.2,cz+.4,i));
       buildPaper(x1-1.6,z0+1.4,paperMat);
@@ -196,10 +256,10 @@
       if(wasFound())finishEuclid(false);
       scene.add(root);
     }
-    function label(text,sub,w,h){
-      const map=own(canvasTexture((c,W,H)=>{c.fillStyle='#ecdcb8';c.fillRect(0,0,W,H);c.strokeStyle='#8a5a1e';c.lineWidth=4;c.strokeRect(7,7,W-14,H-14);
+    function label(text,sub,w,h,keep=own){
+      const map=keep(canvasTexture((c,W,H)=>{c.fillStyle='#ecdcb8';c.fillRect(0,0,W,H);c.strokeStyle='#8a5a1e';c.lineWidth=4;c.strokeRect(7,7,W-14,H-14);
         c.fillStyle='#1f3550';c.textAlign='center';c.font='bold 28px Georgia, "Noto Naskh Arabic", serif';c.fillText(text,W/2,sub?50:H/2+10);if(sub){c.font='italic 19px Georgia, "Noto Naskh Arabic", serif';c.fillStyle='#5a3a1a';c.fillText(sub,W/2,84)}},640,sub?108:70));
-      return new THREE.Mesh(own(new THREE.PlaneGeometry(w,h)),std({map,emissive:0x2a2418,emissiveIntensity:.3,roughness:.9}))}
+      return new THREE.Mesh(keep(new THREE.PlaneGeometry(w,h)),keep(new THREE.MeshStandardMaterial({map,emissive:0x2a2418,emissiveIntensity:.3,roughness:.9})))}
     function shelfSpot(group,offset,inset=.3){
       const {cx,cz,w,d}=ROOM;
       if(group.wall==='north')return {x:cx+group.along+offset,z:cz-d/2+inset,yaw:0};
@@ -297,15 +357,15 @@
       spots.forEach(([x,z],i)=>{dummy.position.set(x,h-1.3,z);dummy.updateMatrix?.();bodies.setMatrixAt?.(i,dummy.matrix);glows.setMatrixAt?.(i,dummy.matrix);cyl(.005,.005,1.1,brass,x,h-.55,z,root,4)});
       root.add(bodies,glows);mark(bodies,card('lantern'));
       for(const lx of [cx-3.6,cx+3.6]){const light=new THREE.PointLight(0xffb060,3.2,11,2);light.position.set(lx,h-1.6,cz);root.add(light)}}
-    // The way back: an astrolabe hung on a post by the arcade's west end.
+    // The way back: the great astrolabe's twin, hung in a pointed niche in the west wall, Ephesus at dusk through its rete.
     function buildBack(x,z,brass){
-      const g=new THREE.Group();g.position.set(x,0,z);root.add(g);
+      const g=new THREE.Group();g.position.set(ROOM.cx-ROOM.w/2+.16,0,z);g.rotation.y=Math.PI/2;root.add(g);
       const data={type:'wisdom-exit',title:CARDS.exit[0],author:CARDS.exit[1],action:'SIGHT THE STAR'};
-      mark(cyl(.04,.05,2.2,std({color:0x4a2c16,roughness:.7}),0,1.1,0,g,8),data);
-      const face=own(canvasTexture((c,W,H)=>astrolabeFace(c,W,H,true),256,256));
-      const plate=add(own(new THREE.CircleGeometry(.24,32)),std({map:face,metalness:.5,roughness:.4,transparent:true,alphaTest:.5}),.06,1.7,0,g);plate.rotation.y=Math.PI/2;mark(plate,data);
-      const brassPlate=label('THE LIBRARY OF CELSUS','towards the Grand Hall',.7,.13);brassPlate.position.set(.06,1.2,0);brassPlate.rotation.y=Math.PI/2;g.add(brassPlate);mark(brassPlate,data);
-      block(x,z,.4,.4)}
+      const arch=new THREE.Shape(),hw=1.25,spring=2.9,apex=3.75;arch.moveTo(-hw,1);arch.lineTo(hw,1);arch.lineTo(hw,spring);arch.quadraticCurveTo(hw,spring+(apex-spring)*.75,0,apex);arch.quadraticCurveTo(-hw,spring+(apex-spring)*.75,-hw,spring);arch.lineTo(-hw,1);
+      const niche=new THREE.Mesh(own(new THREE.ShapeGeometry(arch,8)),std({color:0x1a2a44,roughness:.9,emissive:0x0a1424,emissiveIntensity:.5}));niche.position.z=.01;g.add(niche);mark(niche,data);
+      const trim=new THREE.Mesh(own(new THREE.ShapeGeometry(arch,8)),brass);trim.scale.set(1.06,1.03,1);trim.position.set(0,-.03,.005);g.add(trim);
+      const great=greatAstrolabe(g,.9,2.25,data,drawEphesus,mark,own);great.g.position.z=.08;backRete=great.rete;
+      const plate=label('THE LIBRARY OF CELSUS','towards the Grand Hall',1.2,.24);plate.position.set(0,1.18,.03);g.add(plate);mark(plate,data)}
 
     // ---------- the abandoned desk ----------
     function finishEuclid(announce=true){
@@ -326,7 +386,7 @@
       const star=STARS[rete];rete++;playSample?.('pageTurn',.3,1.8);
       showNotice(`You turn the rete. Its pointer for ${star.arabic}, ${star.name}, ${star.english}, ${star.meaning}, comes round to the horizon: not the star over the front. ${rete===STARS.length-1?'One more turn.':'Turn again.'}`,9)}
     function goThrough(){
-      const star=STARS[STARS.length-1];going=true;if(porchStar)porchStar.material.opacity=1;
+      const star=STARS[STARS.length-1];going=true;if(porchStar)porchStar.material.opacity=1;if(porchView)porchView.material.color?.setScalar?.(1);
       showNotice(`The pointer for ${star.arabic}, ${star.name}, Vega, ${star.meaning}, comes to rest on the bright star over the front. You sight it along the alidade, and the court goes dark round it.`,6);
       setTimeout(()=>{going=false;enter()},isReduced()?200:1400)}
 
@@ -338,16 +398,16 @@
       if(x-r<ROOM.cx-ROOM.w/2+.4||x+r>ROOM.cx+ROOM.w/2-.4||z-r<ROOM.cz-ROOM.d/2+.4||z+r>ROOM.cz+ROOM.d/2-.4)return false;
       return !blockers.some(b=>x+r>b.minX&&x-r<b.maxX&&z+r>b.minZ&&z-r<b.maxZ)}
     // The porch's stand is solid in the court.
-    function blocks(x,z){const r=player.radius||.42;return !!porch&&Math.abs(x-PORCH.x)<r+.25&&Math.abs(z-PORCH.z)<r+.25}
+    function blocks(x,z){const r=player.radius||.42;return !!porch&&Math.hypot(x-PORCH.x,z-PORCH.z)<PORCH.r+r-.1}
 
     // ---------- doing things ----------
     function enter(){
       activate();move(ARRIVE.x,ARRIVE.z,ARRIVE.yaw);playSample?.('pageTurn',.4,.6);
-      showNotice('The House of Wisdom, Baghdad, about the year 830, at night: translators’ places down the hall, the Greek on the stands and the Arabic beside them, books in Arabic on the far wall, and the Tigris through the arches. One desk has been left in the middle of a word.',12);
+      showNotice('The House of Wisdom, Baghdad, about the year 830, at night: translators’ places down the hall, the Greek on the stands and the Arabic beside them, books in Arabic on the far wall, and the Tigris through the arches. One desk has been left in the middle of a word. The great astrolabe on the wall behind you is the way back to Ephesus.',13);
       analytics?.track('Room Explored',{room:'house-of-wisdom'})}
     function leave(){
-      celsus?.activate?.();move(PORCH.x+.4,PORCH.z+1.8,0);rete=0;playSample?.('pageTurn',.4,.6);
-      showNotice('The court of the Library of Celsus at dusk, and the star over the front. The Long Corridor is behind you, through the court’s south door.',7)}
+      celsus?.activate?.();move(PORCH.x+Math.sin(PORCH.yaw)*(PORCH.r+1.2),PORCH.z+Math.cos(PORCH.yaw)*(PORCH.r+1.2),PORCH.yaw);rete=0;playSample?.('pageTurn',.4,.6);
+      showNotice('The court of the Library of Celsus at dusk, before the great astrolabe. The Long Corridor is through the court’s south door.',7)}
     function interact(object){
       const data=object?.userData;if(!data||typeof data.type!=='string'||!data.type.startsWith('wisdom-'))return false;
       if(data.type==='wisdom-porch'){turnRete();return true}
@@ -359,7 +419,7 @@
     // ---------- lifecycle ----------
     function activate(){if(!root)buildRoom();lastNeeded=time}
     function unload(){
-      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;sphere=null;euclid=null;writing=null;
+      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;sphere=null;backRete=null;euclid=null;writing=null;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;books.length=0;blockers.length=0}
     function update(t){
@@ -367,15 +427,19 @@
       // The porch stands while the court is built.
       if(celsus?.built&&!porch)buildPorch();else if(porch&&celsus&&!celsus.built)freePorch();
       // Built ahead while the reader stands at the astrolabe.
-      const near=!!porch&&Math.hypot(x-PORCH.x,z-PORCH.z)<6;
+      const near=!!porch&&Math.hypot(x-PORCH.x,z-PORCH.z)<7;
       if(porch){if(porchStar){porchStar.lookAt?.(x,1.7,z);const want=rete>=STARS.length-1||going?1:.7+Math.sin(t*1.7)*.08;porchStar.material.opacity+=(want-porchStar.material.opacity)*Math.min(1,dt*3)}
-        if(porchRete)porchRete.rotation.z+=((rete*.9)-porchRete.rotation.z)*Math.min(1,dt*4)}
+        if(porchRete)porchRete.rotation.z+=((rete*2.1)-porchRete.rotation.z)*Math.min(1,dt*3);
+        // Baghdad shows brighter through the rete with each turn.
+        if(porchView?.material.color?.setScalar){const want=going?1:wasFound()?.85:.35+rete*.2+Math.sin(t*1.3)*.05,now=porchView.material.color.r??want;porchView.material.color.setScalar(now+(want-now)*Math.min(1,dt*2))}
+        porchFlames.forEach((f,i)=>{f.scale.y=1.6+Math.sin(t*9+i*2)*.2+Math.sin(t*23+i)*.1})}
       if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate();
       else if(root&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==b.userData.home.parent))unload();
       if(!inside||!root)return;
       // Night in Baghdad: the library's own ambient and moonlight turned down, so the lanterns light the room (as at Walden).
       if(ambient)ambient.intensity*=.3;if(moonlight)moonlight.intensity*=.35;
       if(sphere&&!isReduced())sphere.rotation.y+=dt*.12;
+      if(backRete&&!isReduced())backRete.rotation.z=Math.sin(t*.25)*.12;
       if(writing&&euclid){writing.t+=dt;euclid.progress=isReduced()?1:Math.min(1,writing.t/4.5);redrawEuclid();if(euclid.progress>=1)writing=null}}
     return {contains,floorAt,allowed,blocks,interact,update,enter,leave,activate,unload,catalogue,room:ROOM,porch:PORCH,star:STAR_AT,arrive:ARRIVE,back:BACK,groups:GROUPS,desks:DESKS,stars:STARS,euclid:EUCLID,cards:CARDS,seatBooks:seatIds,
       turnRete,get rete(){return rete},get built(){return !!root},get porchBuilt(){return !!porch},get books(){return books.slice()},get found(){return !!euclid?.found||wasFound()},
