@@ -1,1 +1,11 @@
-page https://www.hoganstand.com/county/handball/article/index/62586
+page https://www.berria.eus/kontaktua
+page https://www.berria.eus/harremanetarako
+page https://www.berria.eus/
+page https://www.eitb.eus/eu/kontaktua/
+page https://www.eitb.eus/es/contacto/
+page https://www.etxepare.eus/en/contact
+page https://www.etxepare.eus/eu/harremanetarako
+page https://www.fvpelota.eus/
+page https://www.euskadikopilota.eus/
+page https://www.deia.eus/contacto/
+page https://www.diariovasco.com/contacto/
