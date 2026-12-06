@@ -72,7 +72,7 @@
     saintjean:{file:'basque-saint-jean',aspect:.62,wall:'west',along:-3.15,width:1.3,credit:'Saint-Jean-de-Luz: le Fronton, a postcard by Marcel Delboy, about 1900 to 1905. Public domain, from Wikimedia Commons.'},
     neuilly:{file:'basque-neuilly',aspect:.59,wall:'east',along:3.4,width:1,credit:'Le Fronton de Neuilly during the Paris Games of 1900, from Le Sport universel illustré. Public domain, from Wikimedia Commons.'},
     // The owner's own photograph (6 December 2026), not from Commons: on the east wall south of the window, over the txalaparta.
-    tyrone:{file:'basque-tyrone-2005',aspect:.75,wall:'east',along:1.15,width:1.05,family:true,credit:'A photograph of the Basque players’ visit to Tyrone in 2005, from the O’Connor family.'}
+    tyrone:{file:'basque-tyrone-2005',aspect:.75,wall:'east',along:1.15,width:1.05,family:true,credit:'A photograph of the Basque players’ visit to Tyrone in 2005.'}
   };
   const PICTURE_CARDS={
     plate:['Pilota','Pelota, in Basque pilota: a ball struck against a wall, by hand or with a bat or a basket. Basque villages have their frontón, and the first were usually the wall of the church. These photographs and postcards are of about 1900, when the great players, Chiquito de Cambo among them, were the best-paid sportsmen of their time.'],

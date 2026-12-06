@@ -110,7 +110,7 @@ test('the pelota pictures are public domain, fetched and kept (the family photog
   for(const [key,p] of Object.entries(r.pictures)){
     for(const f of [`${p.file}.jpg`,`${p.file}-wall.jpg`])assert.ok(fs.existsSync(`assets/pictures/${f}`),f);
     // The family photograph is the owner's own, given by him (6 December 2026); every other picture is public domain from Commons.
-    if(p.family)assert.match(p.credit,/O’Connor family/,`${key} is credited to the family`);
+    if(p.family)assert.match(p.credit,/Tyrone in 2005/,`${key} has its own credit`);
     else{assert.match(manifest[p.file]?.licence||'',/public domain|cc0/i,`${key} is public domain`);assert.ok(fetcher.includes(`key: '${p.file}'`),`${key} is fetched by the script`)}
     assert.ok(p.credit&&r.pictureCards[key],`${key} has a card and a credit`);
     // On its wall, clear of the corner posts, with nothing else of the room's hung on that stretch.
