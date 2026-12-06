@@ -4,8 +4,8 @@ const game=fs.readFileSync('game.js','utf8'),norm=s=>s.replace(/[_\s]+/g,' ').re
 
 test('Clio has an errand to the correspondence desk, where she pushes its pen off onto the chair',()=>{
   assert.match(fs.readFileSync('correspondence-desk.js','utf8'),/return \{pen:\{pen,feather\}/,'the desk hands over its pen');
-  assert.match(game,/c\.run=\(kind,speed=\.78\)=>kind==='pen'\?goPen\(\)/);
-  assert.match(game,/k='pen';c\.next=null;c\.run\(k\)/,'the errand is chosen now and then, with a reader near the desk');
+  assert.match(game,/c\.run=\(kind,speed=\.78\)=>[^\n]*kind==='pen'\?goPen\(\)/);
+  assert.match(game,/k='pen';[^\n]*c\.next=null;if\(k\)c\.run\(k\)/,'the errand is chosen now and then, with a reader near the desk');
   assert.match(game,/if\(k==='pen'\)\{cat\.position\.set\(DESK_PEN\.x-\.8,1\.45,DESK_PEN\.z\)/,'she is up on the desk');
   assert.match(game,/Someone puts it back, once nobody is watching/);
 });

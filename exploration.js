@@ -251,6 +251,14 @@
       const key=options[Math.floor(Math.random()*options.length)];
       if(!key){showNotice('A slip from the stacks: “All is in order here. — The Stacks”',6);return}despatch.given.add(key);showNotice(`A slip from the stacks: “${HINTS[key][0]}”`,9)}
 
+    // Clio's present (game.js): now and then she brings the reader a slip of paper, one of the stacks' hints, chewed at a
+    // corner. It draws on the same list as the tube and is never one the tube has already sent.
+    function takeHint(){const options=Object.keys(HINTS).filter(k=>reachable(k)&&!despatch.given.has(k));if(!options.length)return null;
+      const key=options[Math.floor(Math.random()*options.length)];despatch.given.add(key);return {place:key,text:HINTS[key][0]}}
+    // A way across the hall's floor for Clio (her door guarding and her presents): the porter's grid, once it is surveyed.
+    function routeTo(x0,z0,x1,z1){if(!floorGrid)return null;const from=nearestOpen(x0,z0),to=nearestOpen(x1,z1);if(from<0||to<0)return null;
+      const cells=gridPath(floorGrid,NX,NZ,from,to);if(!cells)return null;return smoothPath(cells.map(cellPoint),clearLine)}
+
     // ---------- 7. Marginalia ----------
     const noted=new Set();let lastNote=-1e9;
     function onSelect(bm){const d=bm?.userData,book=d?.book;if(!book||d.pencilled)return;/* the fallen book carries its own note */
@@ -366,7 +374,7 @@
     const timeTitle=()=>`Tonight, ${moonName()}.`;
     return {update,interact,onSelect,doorLeak,planOverlay,blocks,timeTitle,dimFor,moonPhase,moonName,
       anteroom:{contains:anteContains,allowed:anteAllowed,floorAt:(x,z)=>anteContains(x,z)?0:null,enter:enterAnteroom,leave:leaveAnteroom,build:buildAnteroom,room:ANTE,locker:LOCKER,get built(){return !!ante}},
-      doors:DOORS,hints:HINTS,margins:MARGINS,clocks:CLOCKS,departures:DEPARTURES,draughts:DRAUGHTS,tube:TUBE,get route(){return route.slice()},get porter(){return {...walk,group:porter}},get floorGrid(){return floorGrid},grid:GRID,startPorter:()=>startPorter(0),capsule,openCapsule,mapLocker};
+      doors:DOORS,hints:HINTS,margins:MARGINS,clocks:CLOCKS,departures:DEPARTURES,draughts:DRAUGHTS,tube:TUBE,get route(){return route.slice()},get porter(){return {...walk,group:porter}},get floorGrid(){return floorGrid},grid:GRID,startPorter:()=>startPorter(0),capsule,openCapsule,mapLocker,takeHint,routeTo,known:place=>placeKnown(place)};
   };
   Object.assign(window.createExploration,{gridPath,smoothPath,SHELF_PLACES,CLOCKS,CONRAD,DOORS,HINTS,MARGINS,TREASURES,DEPARTURES,DRAUGHTS,dimFor,moonPhase});
 })();

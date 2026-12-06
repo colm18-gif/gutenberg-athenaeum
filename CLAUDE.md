@@ -1001,6 +1001,16 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   the correspondence desk's east end, up onto it, a long look at the reader, and the pen (with its feather, in a group of
   its own, `deskPen`) goes off the edge onto the chair; someone puts it back once nobody is near. `?debug` can
   `__athenaeum.clioCorner.run('pen')`.
+- Clio guards a door, brings presents and slow-blinks (6 December 2026, the owner's wish; `clio-errands.test.cjs`).
+  Guarding (errand `guard`, `goGuard`): now and then she sits squarely before a way out of the hall the reader has not
+  yet taken (exploration.js's `DOORS` within the hall, `guardDoors`), facing the hall, tail round her socks, until the
+  reader has been through (`placeKnown`) or for about two minutes; ways that are not doors are named for what they are
+  (`DOOR_WHAT`). Her present (`goGift`, every six to ten minutes with the reader in the hall): she trots up carrying a felt
+  mouse, a bookmark ribbon or a folded slip, and drops it a metre before them (`clio-gift`, PICK IT UP); the slip is one
+  of the despatch tube's hints (exploration.js `takeHint`, shared with the tube so neither repeats the other), and an
+  unclaimed present is tidied away. Her walks now go round the shelves on the night porter's grid (`routeTo`) once it is
+  surveyed, falling back to the old waypoints. The slow blink (`slowBlink`): a reader standing still within 6.5 m who
+  looks at her for 2.4 s gets one back (her eyes close and open), at most every 25 s.
 - The mouse's reading room (`mouseHole` in game.js, 5 December 2026): a mousehole in the skirting of the hall's west wall
   between the round door and the Kipling case (x −18.74, z 26.3), its doorway painted as a lit room; outside, a mat, a
   thimble, a matchbox with Alice open at the Mouse's tale (`MOUSE_TALE`, checked against pg11) and a candle stub (drawn

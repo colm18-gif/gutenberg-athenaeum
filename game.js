@@ -3260,18 +3260,56 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
       const setMilk=()=>{const m=c.milkMesh,l=c.milk;m.visible=l>.03;m.scale.set(.55+.45*l,1,.55+.45*l);m.position.y=.042+.004*l;m.userData.action=l<.4?'POUR MILK':'LOOK'};
       const face=cat.children.filter(o=>o.geometry?.type==='ConeGeometry'||o.userData.catEye).map(o=>({o,at:o.position.clone()})),headTo=(x,y)=>{head.position.set(x,y,0);for(const {o,at} of face)o.position.set(at.x+x-.68,at.y+y-1.12,at.z)};// the ears and eyes go where the head goes
       const rest=()=>{headTo(.68,1.12);head.rotation.z=0;cat.rotation.z=0;cat.position.y=.02};
-      const stop=()=>{if(!errand)return;if((errand.kind==='bed'||errand.kind==='skirt')&&errand.at)c.curl(false);if(errand.kind==='tree'&&errand.at){const f=christmas.cat.foot;cat.position.set(f.x,.02,f.z)}/* down from the tree */if(errand.kind==='perch'&&errand.at)cat.position.set(c.post.x+.6,.02,c.post.z);/* down she jumps */if(errand.kind==='pen'&&errand.at)cat.position.set(DESK_PEN.x,.02,DESK_PEN.z);rest();errand=null;nextErrandAt=performance.now()+50000+Math.random()*60000};
-      c.cancel=()=>{if(errand){if(errand.kind==='tree'&&errand.at){const f=christmas.cat.foot;cat.position.set(f.x,.02,f.z)}if(errand.kind==='pen'&&errand.at)cat.position.set(DESK_PEN.x,.02,DESK_PEN.z);rest();errand=null}};// her haunts are taking her elsewhere: they curl her up themselves
+      const dropped=()=>{if(errand?.kind==='gift'&&!gift.lying){gift.group.visible=false;gift.kind=null}};// called away with it still in her mouth: she takes it with her
+      const stop=()=>{if(!errand)return;dropped();if((errand.kind==='bed'||errand.kind==='skirt')&&errand.at)c.curl(false);if(errand.kind==='tree'&&errand.at){const f=christmas.cat.foot;cat.position.set(f.x,.02,f.z)}/* down from the tree */if(errand.kind==='perch'&&errand.at)cat.position.set(c.post.x+.6,.02,c.post.z);/* down she jumps */if(errand.kind==='pen'&&errand.at)cat.position.set(DESK_PEN.x,.02,DESK_PEN.z);rest();errand=null;nextErrandAt=performance.now()+50000+Math.random()*60000};
+      c.cancel=()=>{if(errand){dropped();if(errand.kind==='tree'&&errand.at){const f=christmas.cat.foot;cat.position.set(f.x,.02,f.z)}if(errand.kind==='pen'&&errand.at)cat.position.set(DESK_PEN.x,.02,DESK_PEN.z);rest();errand=null}};// her haunts are taking her elsewhere: they curl her up themselves
       // The way to the corner keeps clear of the return table and the long shelf across the south of the hall.
-      const start=(kind,spot,speed=.78,face=null)=>{stop();const pts=[];if(cat.position.z>.5&&cat.position.x>-15&&spot.z<.5)pts.push(c.mid);if(cat.position.z>-16.4&&spot.z<-16.4)pts.push(c.north);pts.push(spot.clone());errand={kind,pts,speed,face,at:false,t:0}};
+      const start=(kind,spot,speed=.78,face=null)=>{stop();const pts=route(spot.x,spot.z)||[];/* round the shelves once the porter's grid is surveyed; till then, by the old waypoints */if(!pts.length){if(cat.position.z>.5&&cat.position.x>-15&&spot.z<.5)pts.push(c.mid);if(cat.position.z>-16.4&&spot.z<-16.4)pts.push(c.north)}pts.push(spot.clone());errand={kind,pts,speed,face,at:false,t:0}};
       const towards=(o,gap)=>c.spot.set(o.x+gap,0,o.z);
       // The correspondence desk's pen, in a little group of its own so it can be knocked off: Clio's (see the pen errand).
       const DESK_PEN={x:correspondenceFurniture.position.x+2.35,z:correspondenceFurniture.position.z-.45};// the floor by the desk's east end
       const deskPen=(()=>{const d=correspondenceDesk?.pen;if(!d)return null;const g=new THREE.Group();g.position.set(.7,1.47,-.4);correspondenceFurniture.add(g);g.attach(d.pen);g.attach(d.feather);return {g,home:g.position.clone(),fallen:false,fall:1,fellAt:0}})();
       // The way round the returns table and along the north side of the desk, then up its east end.
       const goPen=()=>{if(!deskPen||deskPen.fallen)return;stop();const pts=[];if(cat.position.z<11)pts.push(new THREE.Vector3(cat.position.x<-9?-11.6:-4.6,0,10.8));pts.push(new THREE.Vector3(DESK_PEN.x,0,11),new THREE.Vector3(DESK_PEN.x,0,DESK_PEN.z));errand={kind:'pen',pts,speed:.78,face:Math.PI,at:false,t:0}};
+      // Guarding a door (6 December 2026, the owner's wish): now and then Clio goes and sits squarely in front of a way out
+      // of the hall the reader has not yet taken, tail round her socks, facing the hall, and stays until they go through it
+      // (or for a couple of minutes). She guards a door rather than refusing it. The way there is the night porter's grid
+      // (exploration.js `routeTo`), so she goes round the shelves; until that is surveyed she has other errands.
+      const DOOR_WHAT={'within-room':'the card catalogue','mountain':'the moonlit painting','station-subway':'the steps down to the trains'};
+      const doorWhat=place=>DOOR_WHAT[place]||'the door to '+placeLabel(place).replace(/^The /,'the ');
+      const route=(x,z)=>{const way=exploration?.routeTo?.(cat.position.x,cat.position.z,x,z);return way?way.map(([px,pz])=>new THREE.Vector3(px,0,pz)):null};
+      const guardDoors=()=>(exploration?.doors||[]).filter(([place,,,ax,az])=>!placeKnown(place)&&Math.abs(ax)<18.6&&Math.abs(az)<30.6);
+      const goGuard=()=>{const doors=guardDoors();if(!doors.length)return false;
+        doors.sort((a,b)=>Math.hypot(a[3]-player.pos.x,a[4]-player.pos.z)-Math.hypot(b[3]-player.pos.x,b[4]-player.pos.z));// the one nearest the reader, so it is seen
+        for(const [place,dx,dz,ax,az] of doors.slice(0,3)){const pts=route(ax,az);if(!pts)continue;
+          const sit=new THREE.Vector3(dx+(ax-dx)*.6,0,dz+(az-dz)*.6);pts.push(allowed(sit.x,sit.z)?sit:new THREE.Vector3(ax,0,az));
+          stop();errand={kind:'guard',pts,speed:.78,face:Math.atan2(-(az-dz),ax-dx),at:false,t:0,place};return true}
+        return false};
+      // Her present (6 December 2026): Clio trots up to the reader with something in her mouth and drops it at their feet:
+      // a felt mouse, a bookmark ribbon, or a folded slip of paper that is one of the stacks' hints (exploration.js `takeHint`).
+      const gift={group:new THREE.Group(),kind:null,lying:false,at:0};scene.add(gift.group);gift.group.visible=false;
+      {const felt=new THREE.MeshStandardMaterial({color:0x77726b,roughness:1}),pink=new THREE.MeshStandardMaterial({color:0xd99aa0,roughness:.9}),silk=new THREE.MeshStandardMaterial({color:0x2f6b48,roughness:.45,metalness:.1}),paper=new THREE.MeshStandardMaterial({color:0xefe6cf,roughness:.95});
+        const data={mouse:{type:'clio-gift',title:'A present from Clio',author:'A little felt mouse, much loved and slightly damp.',action:'PICK IT UP',performanceDynamic:true},
+          ribbon:{type:'clio-gift',title:'A present from Clio',author:'A green silk bookmark ribbon. It belongs to some book, somewhere.',action:'PICK IT UP',performanceDynamic:true},
+          slip:{type:'clio-gift',title:'A present from Clio',author:'A folded slip of paper, chewed at one corner.',action:'UNFOLD IT',performanceDynamic:true}};
+        const part=(geo,mat,x,y,z,kind)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.userData={...data[kind],kind};gift.group.add(m);interactables.push(m);return m};
+        const mouse=new THREE.Group();mouse.name='mouse';gift.group.add(mouse);const mb=part(new THREE.SphereGeometry(.09,12,8),felt,0,.055,0,'mouse');mb.scale.set(1.6,.75,.85);mouse.attach(mb);
+        for(const z of [-.04,.04]){const ear=part(new THREE.CircleGeometry(.032,10),pink,.1,.11,z,'mouse');ear.rotation.y=Math.PI/2;mouse.attach(ear)}
+        const tl=part(new THREE.CylinderGeometry(.006,.006,.22,5),pink,-.24,.03,.02,'mouse');tl.rotation.z=Math.PI/2-.2;tl.rotation.y=.4;mouse.attach(tl);
+        const ribbon=new THREE.Group();ribbon.name='ribbon';gift.group.add(ribbon);for(const [x,r] of [[-.12,.3],[.12,-.25]]){const b=part(new THREE.BoxGeometry(.28,.006,.05),silk,x,.01,0,'ribbon');b.rotation.y=r;ribbon.attach(b)}
+        const slip=new THREE.Group();slip.name='slip';gift.group.add(slip);const sp=part(new THREE.BoxGeometry(.24,.012,.17),paper,0,.012,0,'slip');sp.rotation.y=.35;slip.attach(sp);const fold=part(new THREE.BoxGeometry(.12,.012,.17),paper,.07,.04,0,'slip');fold.rotation.set(0,.35,.35);slip.attach(fold)}
+      const showGift=kind=>{gift.kind=kind;for(const o of gift.group.children)o.visible=o.name===kind;gift.group.visible=!!kind};
+      const holdGift=()=>{cat.updateMatrixWorld();gift.group.position.copy(cat.localToWorld(tmpVector2.set(1.08,.78,0)));gift.group.position.y-=.04;gift.group.rotation.set(0,cat.rotation.y,0)};
+      let nextGiftAt=performance.now()+200000+Math.random()*160000;
+      const goGift=()=>{const ahead={x:-Math.sin(player.yaw),z:-Math.cos(player.yaw)};let tx=player.pos.x+ahead.x*2,tz=player.pos.z+ahead.z*2;if(!allowed(tx,tz)){const d=Math.hypot(cat.position.x-player.pos.x,cat.position.z-player.pos.z)||1;tx=player.pos.x+(cat.position.x-player.pos.x)/d*2;tz=player.pos.z+(cat.position.z-player.pos.z)/d*2;if(!allowed(tx,tz))return false}
+        const pts=route(tx,tz);if(!pts)return false;pts.push(new THREE.Vector3(tx,0,tz));stop();
+        showGift(Math.random()<.65?'slip':Math.random()<.5?'mouse':'ribbon');gift.lying=false;errand={kind:'gift',pts,speed:1.15,face:Math.atan2(-(player.pos.z-tz),player.pos.x-tx),at:false,t:0};holdGift();return true};
+      const tidyGift=()=>{showGift(null);gift.lying=false};
       const arrive=()=>{errand.at=true;const k=errand.kind;errand.t=k==='tree'?22+Math.random()*26:k==='skirt'?40+Math.random()*45:k==='bed'?35+Math.random()*45:k==='rabbit'?9:k==='perch'?18+Math.random()*24:k==='milk'?7:k==='post'?3.6:2.6;
         if(k==='bed'){cat.position.y=.1;c.curl(true);errand.greeted=false}
+        if(k==='guard'){errand.t=150;errand.greeted=false;cat.rotation.y=errand.face}
+        if(k==='gift'){errand.t=7;cat.rotation.y=Math.atan2(-(player.pos.z-cat.position.z),player.pos.x-cat.position.x);cat.updateMatrixWorld();gift.group.position.copy(cat.localToWorld(tmpVector2.set(1.4,0,0)));/* just beyond her nose, a metre short of the reader's feet */gift.group.position.y=.01;gift.lying=true;gift.at=performance.now();meow();paperNoise(.05,.04,1200,1.4);
+          if(near(6))showNotice(['Clio trots up with something in her mouth, drops it at your feet, and sits back to see what you will make of it.','Clio comes over at a purposeful trot, puts something down in front of you with great ceremony, and looks up. It is a present. Presents are to be accepted.'][Math.floor(Math.random()*2)],6)}
         // At Christmas (christmas.js): up into the tree among the gilt walnuts, or asleep on the tree skirt.
         if(k==='tree'){const b=christmas.cat.branch;cat.position.set(b.x,b.y,b.z);cat.rotation.y=christmas.cat.yaw;errand.batAt=3+Math.random()*4;paperNoise(.25,.07,900,1.1);
           if(near(9))showNotice(['Clio goes into the Christmas tree in one bound and settles on a low branch among the gilt walnuts, as though it had been put up for her. Which, she would say, it was.','A rustle, a shower of needles, and Clio is in the tree, sixteen years old and not a bit sorry, looking out between the candles.'][Math.floor(Math.random()*2)],6)}
@@ -3285,7 +3323,7 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
         if(k==='rabbit'&&near(26))showNotice(bunny?'The rabbit is through the wing door and away to its little door. Clio stops on the threshold, sits, and washes a paw, as though she had only meant to see it off.':'The rabbit is gone. Clio sits down on the threshold of the west wing with her tail lashing, and pretends she had only meant to see it off.',6);
         if(k==='treat'){treats.push(performance.now());meow();paperNoise(.12,.2,1300,1.4);setTimeout(()=>purr(3),900);
           if(near(4))showNotice(treats.length>=3?'That is her third. Clio eats it, winds once round your ankles, purring, and does not ask again for a while.':['You tip a treat into your palm. Clio takes it delicately, crunches it loudly, and looks at the tin for another.','Clio eats the treat in one crunch and then, to be safe, sniffs your empty hand.','The treat vanishes. Clio sits, wraps her tail round her feet and gives you a slow blink: high praise.'][Math.floor(Math.random()*3)],5)}};
-      const walk=dt=>{const to=errand.pts[0],v=tmpVector.set(to.x-cat.position.x,0,to.z-cat.position.z),d=v.length();if(d<.12){errand.pts.shift();if(!errand.pts.length)arrive();return}
+      const walk=dt=>{if(errand.kind==='gift')holdGift();const to=errand.pts[0],v=tmpVector.set(to.x-cat.position.x,0,to.z-cat.position.z),d=v.length();if(d<.12){errand.pts.shift();if(!errand.pts.length)arrive();return}
         v.multiplyScalar(1/d);const step=Math.min(d,dt*errand.speed),fast=errand.speed>1;cat.position.x+=v.x*step;cat.position.z+=v.z*step;cat.rotation.y=THREE.MathUtils.damp(cat.rotation.y,Math.atan2(-v.z,v.x),fast?6:4,dt);cat.position.y=.02+Math.abs(Math.sin(performance.now()*(fast?.012:.006)))*.025;tail.rotation.x=Math.sin(clock.elapsedTime*2)*.12};
       // Now and then the White Rabbit (the midnight one, out early) runs close by Clio across the hall to its little door in
       // the west wing, and Clio, sixteen and a princess, is after it as far as the wing door. She never catches it.
@@ -3301,6 +3339,20 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
         const to=bunny.pts[0],v=tmpVector.set(to.x-rabbit.position.x,0,to.z-rabbit.position.z),d=v.length();
         if(d<.3){bunny.pts.shift();if(!bunny.pts.length){rabbit.visible=false;bunny=null}else sound(330,.08,'triangle',.025);return}
         v.multiplyScalar(1/d);const step=Math.min(d,dt*3.4);rabbit.position.x+=v.x*step;rabbit.position.z+=v.z*step;rabbit.rotation.y=THREE.MathUtils.damp(rabbit.rotation.y,Math.atan2(-v.z,v.x),8,dt);rabbit.position.y=.03+Math.abs(Math.sin(clock.elapsedTime*11))*.13};
+      // The slow blink (6 December 2026, the owner's wish): a reader who stands still near Clio and looks at her for a few
+      // seconds gets one back, her eyes closing slowly and opening again, which is how a cat says she trusts you.
+      const eyes=cat.children.filter(o=>o.userData.catEye),blink={gaze:0,t:-1,next:0,count:0};
+      function slowBlink(dt){const now=performance.now();
+        if(blink.t>=0){blink.t+=dt;const T=blink.t,shut=T<.45?T/.45:T<1.05?1:T<1.5?1-(T-1.05)/.45:0,sy=1-.9*shut*shut*(3-2*shut);for(const e of eyes)e.scale.y=sy;if(T>=1.5){blink.t=-1;for(const e of eyes)e.scale.y=1}return}
+        const awake=eyes.length&&eyes[0].visible&&cat.visible&&!clioCorner.away&&!(errand&&(errand.kind==='bed'||errand.kind==='skirt')&&errand.at)&&gameActive();
+        const dx=cat.position.x-player.pos.x,dz=cat.position.z-player.pos.z,d=Math.hypot(dx,dz);
+        if(!awake||d>6.5||d<.6||playerIsMoving()||now<blink.next){blink.gaze=0;return}
+        camera.getWorldDirection(tmpVector);tmpVector2.set(dx,cat.position.y+.85-camera.position.y,dz).normalize();
+        if(tmpVector.dot(tmpVector2)<.985){blink.gaze=Math.max(0,blink.gaze-dt*2);return}
+        blink.gaze+=dt;if(blink.gaze<2.4)return;
+        blink.gaze=0;blink.t=0;blink.next=now+25000;blink.count++;
+        if(blink.count===1)showNotice('You look at Clio, and Clio looks at you. Then, slowly, she closes her pale green eyes and opens them again. It is the slow blink: between cats, it means that she trusts you.',8);
+        else if(Math.random()<.5)showNotice(['Clio gives you a slow blink.','Another slow blink from Clio. You are, it seems, in favour.','Clio slowly closes her eyes at you, and opens them again.'][Math.floor(Math.random()*3)],4)}
       const preErrandCat=updateCat;updateCat=function(dt){
         const now=performance.now();if(bunny)runBunny(Math.min(dt,.1));
         if(deskPen&&deskPen.fallen){const g=deskPen.g;if(deskPen.fall<1){deskPen.fall=Math.min(1,deskPen.fall+dt*1.6);const f=deskPen.fall,slide=Math.min(1,f/.45),drop=Math.max(0,(f-.45)/.55);
@@ -3308,7 +3360,10 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
           // Someone puts it back, once nobody is watching.
           else if(errand?.kind!=='pen'&&now-deskPen.fellAt>25000&&Math.hypot(player.pos.x-DESK_PEN.x,player.pos.z-DESK_PEN.z)>9){deskPen.fallen=false;g.position.copy(deskPen.home);g.rotation.x=0}}
         if(!errand&&!bunny&&started&&!catGuideTarget&&petTime<=0&&catPause<=0&&now>nextChaseAt&&!rabbitActive&&inHall()&&readerInHall()&&near(16)){nextChaseAt=now+(chaseSoon?60000:300000+Math.random()*300000);chase()}
-        if(!errand&&started&&!catGuideTarget&&petTime<=0&&catPause<=0&&now>nextErrandAt&&inHall()){const r=Math.random();let k=c.next||(christmas?.stocking?.waiting&&Math.random()<.6?'stocking':christmas?.cat&&Math.random()<.35?(Math.random()<.6?'tree':'skirt'):c.milk>.3&&r<.3?'milk':r<.5?'post':r<.7?'perch':'bed');if(!c.next&&k!=='milk'&&deskPen&&!deskPen.fallen&&Math.random()<.22&&Math.hypot(player.pos.x-DESK_PEN.x,player.pos.z-DESK_PEN.z)<14)k='pen';c.next=null;c.run(k)}
+        if(gift.lying&&(now-gift.at>240000||Math.hypot(player.pos.x-gift.group.position.x,player.pos.z-gift.group.position.z)>30))tidyGift();// someone tidies it away
+        if(!errand&&!bunny&&!gift.lying&&started&&!catGuideTarget&&petTime<=0&&catPause<=0&&now>nextGiftAt&&inHall()&&readerInHall()&&near(18)&&gameActive()){nextGiftAt=now+(goGift()?360000+Math.random()*240000:30000)}
+        slowBlink(dt);
+        if(!errand&&started&&!catGuideTarget&&petTime<=0&&catPause<=0&&now>nextErrandAt&&inHall()){const r=Math.random();let k=c.next||(christmas?.stocking?.waiting&&Math.random()<.6?'stocking':christmas?.cat&&Math.random()<.35?(Math.random()<.6?'tree':'skirt'):c.milk>.3&&r<.3?'milk':r<.5?'post':r<.7?'perch':'bed');if(!c.next&&k!=='milk'&&deskPen&&!deskPen.fallen&&Math.random()<.22&&Math.hypot(player.pos.x-DESK_PEN.x,player.pos.z-DESK_PEN.z)<14)k='pen';if(!c.next&&k!=='milk'&&k!=='pen'&&Math.random()<.2&&readerInHall()&&guardDoors().length&&goGuard())k=null;c.next=null;if(k)c.run(k)}
         if(!errand)return preErrandCat(dt);
         if(catGuideTarget){stop();return preErrandCat(dt)}// showing the reader something comes first
         if(petTime>0&&errand.kind!=='bed'&&errand.kind!=='skirt'&&!(errand.kind==='tree'&&errand.at))return preErrandCat(dt);// stops for a scratch behind the ears, then carries on
@@ -3332,6 +3387,10 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
         else if(k==='tree'){petTime=Math.max(0,petTime-dt);tail.rotation.x=Math.sin(t*1.1)*.25;errand.batAt-=dt;// in the tree: now and then a paw for the low walnut
           if(errand.batAt<=0){errand.batAt=5+Math.random()*7;errand.swat=.5;christmas.cat.bat();paperNoise(.06,.05,2600,2);if(!errand.swatted&&near(6)){errand.swatted=true;showNotice('Clio reaches out a white paw and pats the gilt walnut on its thread, then watches it swing with great seriousness.',5)}}
           if(errand.swat>0){errand.swat-=dt;headTo(.8,1.22+Math.sin(t*14)*.03)}else headTo(.68,1.12)}
+        else if(k==='guard'){tail.rotation.x=Math.sin(t*.7)*.08;headTo(.68,1.14);// sitting very upright, tail round her socks
+          if(placeKnown(errand.place)){errand.t=0}// the reader has been through: her work here is done
+          else if(!errand.greeted&&near(3.4)){errand.greeted=true;const what=doorWhat(errand.place);showNotice([`Clio is sitting squarely in front of ${what}, her tail wrapped round her white socks. She looks at you, then at it, and does not move. Plainly it is your turn.`,`Clio has planted herself before ${what} like a sentry. Sixteen years old and afraid of nothing, she has evidently decided that you are going in.`][Math.floor(Math.random()*2)],7)}}
+        else if(k==='gift'){tail.rotation.x=Math.sin(t*2.6)*.2;headTo(.7,1.16)}// watching what you will do with it
         else{petTime=Math.max(0,petTime-dt);head.rotation.z=petTime>0?Math.sin(petTime*5)*.13:0;body.scale.y=.8+Math.sin(t*1.6)*.02;// asleep, and breathing
           const by=Math.hypot(player.pos.x-cat.position.x,player.pos.z-cat.position.z);if(by<3&&now>soundAt){soundAt=now+3200;purr(3.2,.22*(1-by/3.4))}// a sleepy purr, for a reader who comes close
           if(!errand.greeted&&near(3)){errand.greeted=true;showNotice(k==='skirt'?'Clio is asleep on the tree skirt, curled on the red baize between the parcels, white socks tucked under her. Every princess needs a throne.':'Clio is asleep in her basket on her Avoca blanket, white socks tucked under her. One ear turns toward you; the rest of her does not.',6)}}
@@ -3347,13 +3406,16 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
         showNotice(asleep?'One ear, then the other, then all of Clio: she is out of her basket before the tin has stopped rattling.':'Somewhere in the hall Clio hears the tin, and comes at a run, tail up.',4)};
       const preClioInteract=interact;interact=function(){const k=!selected&&focus?.userData?.type;if(typeof k!=='string'||!k.startsWith('clio-'))return preClioInteract();
         const free=!catGuideTarget&&inHall()&&(!errand||errand.kind!=='treat'),asleep=errand?.kind==='bed'&&errand.at;
-        if(k==='clio-treats')shake();
+        if(k==='clio-gift'){const kind=focus.userData.kind;tidyGift();setTimeout(()=>purr(3),500);
+          if(kind==='slip'){const h=exploration?.takeHint?.();showNotice(h?`A slip of paper, chewed at one corner, in the stacks’ hand: “${h.text}” Clio watches you read it, very pleased with herself.`:'A slip of paper, chewed at one corner. It is blank. Clio seems to think that is the point.',h?10:6)}
+          else showNotice(kind==='mouse'?'You pick up the felt mouse. Clio watches you take it, satisfied: it was a present, and you have accepted it graciously, as one should.':'You pick up the ribbon, pulled from some book on some shelf. Clio plainly thinks it the best thing in the library, and she has given it to you.',6)}
+        else if(k==='clio-treats')shake();
         else if(k==='clio-bowl'){if(c.milk<.4){c.milk=1;setMilk();paperNoise(.6,.07,700,1.2);showNotice('You top up the saucer from the little jug. Most grown cats cannot digest much milk, so it is a shallow saucer; Clio has views on this.',6);if(free&&!asleep){nextErrandAt=Math.min(nextErrandAt,performance.now()+5000);c.next='milk'}}
           else showNotice(c.milk>.9?'A saucer of milk, full to the brim. Clio will be along when she remembers it.':'The saucer is still half full. Clio drinks a little at a time, like someone making a book last.',5)}
         else if(k==='clio-post'){paperNoise(.3,.08,3000,1.4);if(asleep||!free)showNotice(asleep?'The sisal rasps under your nails. In her basket, Clio does not so much as open an eye.':'The sisal rasps under your nails. The post is Clio’s, and the claw marks say so.',5);else{c.run('post',1.3);showNotice('You run your nails down the sisal. Clio, who regards the post as hers alone, comes over to do it properly.',5)}}
         else showNotice(asleep?'Clio is asleep in it. Best let sleeping cats lie.':'A wicker basket by the wall, warm on the side nearest the fire. Clio sleeps here when her rounds of the hall are done, and sometimes instead of them.',5);
         focus=null;ui.prompt.style.opacity=0};
-      c.run=(kind,speed=.78)=>kind==='pen'?goPen():kind==='stocking'?christmas?.stocking&&start(kind,christmas.stocking.cat.clone(),speed,christmas.stocking.catYaw):kind==='treat'?shake():kind==='tree'||kind==='skirt'?christmas?.cat&&start(kind,kind==='tree'?christmas.cat.foot.clone():christmas.cat.skirt.clone(),speed,kind==='tree'?christmas.cat.yaw:null):start(kind,kind==='bed'?c.bed:kind==='milk'?towards(c.bowl,.62):towards(c.post,.6),speed,kind==='bed'?null:kind==='perch'?0:Math.PI);
+      c.run=(kind,speed=.78)=>kind==='guard'?goGuard():kind==='gift'?(gift.lying?false:goGift()):kind==='pen'?goPen():kind==='stocking'?christmas?.stocking&&start(kind,christmas.stocking.cat.clone(),speed,christmas.stocking.catYaw):kind==='treat'?shake():kind==='tree'||kind==='skirt'?christmas?.cat&&start(kind,kind==='tree'?christmas.cat.foot.clone():christmas.cat.skirt.clone(),speed,kind==='tree'?christmas.cat.yaw:null):start(kind,kind==='bed'?c.bed:kind==='milk'?towards(c.bowl,.62):towards(c.post,.6),speed,kind==='bed'?null:kind==='perch'?0:Math.PI);
       Object.defineProperty(c,'errand',{get:()=>errand});setMilk()}
     // The mouse's reading room (5 December 2026, the owner's wish): a mousehole in the skirting of the Grand Hall's west wall
     // between the Horologist's round door and the Kipling case, lit warmly within, and outside it a doormat, a thimble for a
