@@ -182,7 +182,7 @@
       if(chest)chest.book=found[0]||null;
       if(wasFound())openChest(false);
       // The way back to the corridor.
-      const exit={type:'basque-exit',title:'Back to the Long Corridor',author:'Out into the corridor’s north branch, by the scaffolding.',action:'RETURN'};
+      const exit={type:'basque-exit',title:'Back to the Long Corridor',author:'Out into the corridor’s north branch, a few steps from the carved screen.',action:'RETURN'};
       if(!doorKit?.hang(root,{data:exit,mark,x:cx,z:z1-.2,yaw:Math.PI,label:'THE LONG CORRIDOR',onward:'towards the Grand Hall',own,...DOOR_LOOK}))mark(box(1.4,2.6,.14,green,cx,1.3,z1-.2,root),exit);
       scene.add(root);
     }

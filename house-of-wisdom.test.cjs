@@ -1,5 +1,5 @@
-// The House of Wisdom (house-of-wisdom.js): built for real with a stand-in for Three.js. The astrolabe that stands in the
-// court at Ephesus while the court is built, its rete turned to the bright star, the room in Baghdad with its books in
+// The House of Wisdom (house-of-wisdom.js): built for real with a stand-in for Three.js. The carved screen at the far end
+// of the Long Corridor, straight ahead through the arch, whose leaves fold back on Baghdad; the room with its books in
 // Arabic (read right to left), the translators' desks, and the abandoned desk whose pen finishes Euclid's definitions.
 const test=require('node:test');
 const assert=require('node:assert/strict');
@@ -24,22 +24,25 @@ function thing(){
 const THREE=new Proxy({},{get:()=>function(){return thing()}});
 const KEYS=['wisdom-arabic','wisdom-translated','wisdom-history','wisdom-mahjar','wisdom-euclid'];
 const listed=room=>arrivals.filter(e=>e[4]===room).map(e=>typeof e[0]==='number'?e[0]:90000+arrivals.indexOf(e));
-function room({stored=[],search='',celsusBuilt=true}={}){
+const corridorSource=fs.readFileSync('long-corridor.js','utf8');
+function room({stored=[],search=''}={}){
   const context={window:{},Math,Object,Array,Number,String,Set,Date,setTimeout:fn=>fn()};vm.runInNewContext(source,context);
   const player={pos:new V(),radius:.42},interactables=[],notices=[],seats=[],scene=thing(),store=new Map(stored.map(k=>[k,'1'])),tracked=[],moves=[];
-  const celsus={court:{cx:2500,cz:12,w:22,d:22},built:celsusBuilt,activate(){celsus.built=true}};
+  // The Long Corridor's real north branch: x 1688–1712, z −17 to −12; the corridor itself z −12 to 12, its door at z 12.
+  const branch={cx:1700,cz:-14.5,w:24,d:5},corridor={branch,wisdomScreen:{x:1700,z:-17+.15+.02,yaw:0,side:'north'},activated:0,
+    activate(){corridor.activated++},standBefore(door,back=2.2){corridor.activate();return {x:door.x+Math.sin(door.yaw)*back,z:door.z+Math.cos(door.yaw)*back,yaw:door.yaw+Math.PI}}};
   const r=context.window.createHouseOfWisdom({THREE,scene,MAT:new Proxy({},{get:()=>thing()}),player,interactables,canvasTexture:()=>thing(),showNotice:t=>notices.push(t),playSample(){},
-    move:(x,z,yaw)=>{player.pos.set(x,0,z);moves.push(yaw)},celsus,bookMaterial:()=>thing(),findBook:id=>({id,title:'Book '+id}),registerSeat:(parts,group,at,yaw,data)=>seats.push({...data,yaw}),
+    move:(x,z,yaw)=>{player.pos.set(x,0,z);moves.push(yaw)},corridor,bookMaterial:()=>thing(),findBook:id=>({id,title:'Book '+id}),registerSeat:(parts,group,at,yaw,data)=>seats.push({...data,yaw}),
     arrivals:Object.fromEntries(KEYS.map(k=>[k,listed(k)])),analytics:{track:(e,p)=>tracked.push([e,p])},
     storage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},search});
-  return {r,player,interactables,notices,seats,store,tracked,moves,celsus};
+  return {r,player,interactables,notices,seats,store,tracked,moves,corridor,scene};
 }
 const find=(interactables,type)=>interactables.find(o=>o.userData.type===type);
 
 test('it loads before game.js and is wired into the library',()=>{
   const order=[...index.matchAll(/startupScript\('([^']+)'\)/g)].map(m=>m[1]);
-  assert.ok(order.indexOf('house-of-wisdom.js')>order.indexOf('celsus-room.js')&&order.indexOf('house-of-wisdom.js')<order.indexOf('game.js'));
-  for(const term of ['houseOfWisdom.floorAt','houseOfWisdom.allowed','houseOfWisdom.blocks','houseOfWisdom.interact','houseOfWisdom.update','celsus:celsusRoom',
+  assert.ok(order.indexOf('house-of-wisdom.js')>order.indexOf('long-corridor.js')&&order.indexOf('house-of-wisdom.js')<order.indexOf('game.js'));
+  for(const term of ['houseOfWisdom.floorAt','houseOfWisdom.allowed','houseOfWisdom.interact','houseOfWisdom.update','corridor:longCorridor',
     "if(houseOfWisdom?.contains(x,z))return 'house-of-wisdom'","'house-of-wisdom':houseOfWisdom&&(()=>houseOfWisdom.enter())","baghdad:'house-of-wisdom'","['house-of-wisdom','The House of Wisdom']"])
     assert.ok(game.includes(term),term);
   for(const key of KEYS)assert.ok(game.includes(`'${key}'`),key);
@@ -62,40 +65,49 @@ test('its books in Arabic come from Arabic Wikisource and are marked as Arabic, 
   for(const key of KEYS.slice(0,4))assert.match(source,new RegExp(`\\{key:'${key}'`),`${key} is one of the room's shelves`);
 });
 
-test('the astrolabe stands in the court at Ephesus only while the court is built, clear of the court’s own things',()=>{
-  const {r,interactables,celsus,player}=room({celsusBuilt:false});
-  r.update(1);assert.equal(r.porchBuilt,false);assert.ok(!find(interactables,'wisdom-porch'));
-  celsus.built=true;r.update(2);assert.equal(r.porchBuilt,true);assert.ok(find(interactables,'wisdom-porch'));
-  // A great astrolabe on a dais west of the way in, clear of the bench (cx+4.2, cz+1.2), the torches (cx±2.6, cz+2.6),
-  // the cypresses (cx±9.9 at cz−6.5, −2.1, 2.3, 6.7), the Stoa's door (cx−10.8, cz+.1) and the west doorway (cx−5.4, z 1.8).
-  assert.ok(r.porch.x<2500&&r.porch.z>12,'west of the way in, in the south half of the court');
-  for(const [x,z] of [[2504.2,13.2],[2497.4,14.6],[2502.6,14.6],[2490.1,14.3],[2490.1,18.7],[2490.1,9.9],[2489.2,12.1],[2494.6,1.8]])
-    assert.ok(Math.hypot(x-r.porch.x,z-r.porch.z)>r.porch.r+.8,`clear of ${x},${z}`);
-  // Its face is turned to the reader coming in from the corridor (cx, cz+9.4), a few steps away.
-  const toArrival=Math.atan2(2500-r.porch.x,21.4-r.porch.z);assert.ok(Math.abs(r.porch.yaw-toArrival)<.01);
-  // In plain view from there: under 12 m, and within 35° of straight ahead (the reader arrives facing north).
-  assert.ok(Math.hypot(2500-r.porch.x,21.4-r.porch.z)<12);assert.ok(Math.atan2(2500-r.porch.x,21.4-r.porch.z)<35*Math.PI/180);
-  // The way in and the walk from it to the front's middle doorway are not blocked; the dais is solid.
-  for(let z=21.4;z>=2;z-=.5)assert.equal(r.blocks(2500,z),false,`the way to the front at z ${z}`);
-  assert.equal(r.blocks(r.porch.x,r.porch.z),true);assert.equal(r.blocks(r.porch.x+r.porch.r,r.porch.z),true);
-  assert.ok(r.star.z<12-10&&r.star.x<2500,'the star is over the front, in the north-west');
-  celsus.built=false;r.update(3);assert.equal(r.porchBuilt,false);assert.ok(!find(interactables,'wisdom-porch'),'freed with the court');
+test('the way in is a carved screen straight ahead from the Long Corridor’s door, through the arch, hung from the start',()=>{
+  const {r,interactables,scene}=room();
+  const screen=find(interactables,'wisdom-screen');assert.ok(screen,'hung at once, before anything is built');assert.equal(screen.userData.action,'OPEN THE SCREEN');
+  assert.equal(r.built,false);assert.ok(scene.children.length>=1,'in the scene, not in the room');
+  // The corridor hands over its place: the middle of the branch's north wall, facing south into the branch.
+  assert.match(corridorSource,/WISDOM_SCREEN=\{x:BRANCH\.cx,z:BRANCH\.cz-BRANCH\.d\/2\+WALL\/2\+\.02,yaw:0/);assert.match(corridorSource,/wisdomScreen:WISDOM_SCREEN/);
+  assert.equal(r.screen.x,1700);assert.equal(r.screen.yaw,0);
+  // Straight ahead from the corridor's door (x 1700, z 12): in line with the arch (3 m wide) and under its head (3.8 m).
+  assert.ok(Math.abs(r.screen.x-1700)<.01&&r.screen.z<-16.5&&12-r.screen.z<30,'24 m and more up the corridor, dead ahead');
+  assert.ok(r.screen.w<3+.01&&r.screen.h<3.8,'framed by the arch from the door');
+  // The corridor leaves its place clear: no raised panel or pilaster behind it, and the works moved away from it.
+  assert.match(corridorSource,/if\(x===BASQUE_DOOR\.x\|\|behindScreen\(x\)\)continue;/);assert.match(corridorSource,/if\(x===WISDOM_SCREEN\.x\)\{/);
+  const works=corridorSource.slice(corridorSource.indexOf('function buildWorks'),corridorSource.indexOf('const blockedByWorks'));
+  assert.doesNotMatch(works,/const nx=cx\+1\.9/,'the easel no longer stands before it');
+  assert.match(works,/scaffold\(x0\+3\.2,x0\+7\.4,z0,1\)/,'the scaffold stops short of it');
+  assert.match(corridorSource,/Straight ahead, beyond the arch, a carved screen glows/,'the corridor’s welcome points to it');
+  assert.doesNotMatch(game+corridorSource+exploration+fs.readFileSync('celsus-room.js','utf8'),/astrolabe in the court|great astrolabe/,'no astrolabe left');
 });
 
-test('turning the rete twice names two other stars; the third time it sights Vega and the reader stands in Baghdad',()=>{
-  const {r,interactables,notices,player,moves,tracked}=room();r.update(1);
-  const astrolabe=find(interactables,'wisdom-porch');
-  assert.ok(r.interact(astrolabe));assert.match(notices.at(-1),/الدبران.*Aldebaran.*not the star/);assert.equal(r.built,false);
-  assert.ok(r.interact(astrolabe));assert.match(notices.at(-1),/النسر الطائر.*Altair/);
-  assert.ok(r.interact(astrolabe));assert.match(notices.at(-2),/النسر الواقع.*Vega/);
+test('its leaves fold back and the reader stands in Baghdad; the room’s side of it folds back on the corridor',()=>{
+  const {r,interactables,notices,player,moves,tracked,corridor}=room();
+  const screen=find(interactables,'wisdom-screen');
+  // The stand-in runs timers at once; the leaves have been asked to open and to fold shut behind the reader.
+  assert.ok(r.interact(screen));
   assert.ok(r.built,'the room is built');assert.ok(r.contains(player.pos.x,player.pos.z));assert.ok(r.allowed(player.pos.x,player.pos.z),'the arrival is open floor');
   assert.equal(moves.at(-1),-Math.PI/2,'facing east, down the hall');
+  assert.match(notices.at(-1),/carved screen in the wall behind you is the way back to the Long Corridor/);
   assert.ok(tracked.some(([e,p])=>e==='Room Explored'&&p.room==='house-of-wisdom'));
-  // Once found, the astrolabe goes straight there.
-  const again=room({stored:['athenaeum-wisdom-euclid']});again.r.update(1);again.r.interact(find(again.interactables,'wisdom-porch'));assert.ok(again.r.built);
+  // The way back is the screen's other side, in the west wall right behind the arrival, under a plate for the corridor.
+  assert.ok(r.back.x<r.room.cx-r.room.w/2+.5,'in the west wall');assert.ok(Math.hypot(r.arrive.x-r.back.x,r.arrive.z-r.back.z)<3,'just behind the arrival');
+  assert.ok(r.allowed(r.back.x+1,r.back.z));
+  // Its posts and tiles keep inside the wall's length (z −306 to −294).
+  assert.ok(r.back.z-(r.screen.w/2+.22)>r.room.cz-r.room.d/2&&r.back.z+(r.screen.w/2+.22)<r.room.cz+r.room.d/2);
+  const back=find(interactables,'wisdom-exit');assert.equal(back.userData.action,'OPEN THE SCREEN');
+  r.interact(back);assert.ok(corridor.activated>0,'the corridor is built for the way back');
+  // Set down in the branch in front of the screen, facing away from it towards the arch, inside the branch.
+  assert.ok(Math.abs(player.pos.x-1700)<.01&&Math.abs(player.pos.z-(r.screen.z+2.2))<.01);assert.ok(Math.abs(moves.at(-1)-Math.PI)<1e-9);
+  assert.ok(player.pos.z>-17+.5&&player.pos.z<-12-.5);assert.match(notices.at(-1),/screen folding shut behind you/);
+  // Found or not, the screen always opens.
+  const again=room({stored:['athenaeum-wisdom-euclid']});again.r.interact(find(again.interactables,'wisdom-screen'));assert.ok(again.r.built);
 });
 
-test('the room: its shelves, desks with seats, a way back to Ephesus, all clear of one another and of other rooms',()=>{
+test('the room: its shelves, desks with seats, a way back to the corridor, all clear of one another and of other rooms',()=>{
   const {r,interactables,seats,player,notices,moves}=room();r.enter();
   const {cx,cz,w,d}=r.room;
   // Far from every other room out here (the Basque Room at x 4200, the Railway Room at 3900, the Christmas parlour at 3600).
@@ -106,10 +118,6 @@ test('the room: its shelves, desks with seats, a way back to Ephesus, all clear 
   // The way back is on the west wall, right behind the reader's arrival, and reachable: open floor before it.
   assert.ok(r.back.x<cx-w/2+.5,'in the west wall');assert.ok(Math.hypot(r.arrive.x-r.back.x,r.arrive.z-r.back.z)<3,'just behind the arrival');
   assert.ok(r.allowed(r.back.x+1,r.back.z));
-  const back=find(interactables,'wisdom-exit');assert.equal(back.userData.action,'SIGHT THE STAR');
-  r.interact(back);const dist=Math.hypot(player.pos.x-r.porch.x,player.pos.z-r.porch.z);assert.ok(dist>r.porch.r+.4&&dist<r.porch.r+2,'back before the great astrolabe in the court');
-  // Facing it (a yaw of 0 faces −z).
-  const yaw=moves.at(-1);assert.ok((-Math.sin(yaw))*(r.porch.x-player.pos.x)+(-Math.cos(yaw))*(r.porch.z-player.pos.z)>dist*.99,'facing the astrolabe');
   // The middle of the hall, between the desks and the arcade, is open; the walls are not.
   player.pos.set(cx,0,cz);assert.ok(r.allowed(cx,cz+2.2));assert.ok(!r.allowed(cx,cz+d/2-.1),'the arcade’s parapet');assert.ok(!r.allowed(cx-w/2+.1,cz));
   r.update(1);r.update(40);assert.ok(r.built,'kept while the reader is inside');

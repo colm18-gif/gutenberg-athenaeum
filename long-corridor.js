@@ -38,8 +38,8 @@
       {side:'east',bay:1,name:'BRITAIN & IRELAND',text:'Scrooge’s chambers belong to the quarter of Britain and Ireland, whose hall is through the door at the far end of this wall.'},
       {side:'west',bay:2,name:'THE AMERICAS',text:'The quarter of the Americas: through this door, a hall with doors to Emily Dickinson’s room, Walden Pond, the Canadian Room and the Poe Room.'},
       {side:'west',bay:3,name:'THE AMERICAS',text:'Emily Dickinson’s room belongs to the quarter of the Americas, whose hall is through the door beside it.'},
-      {side:'east',bay:2,name:'OLD LIBRARIES',text:'The quarter of old libraries: Boullée’s drawing of the library he designed for the King in 1785 and never built, and two bays along, the Library of Celsus at Ephesus, where a great astrolabe in the court leads on to the House of Wisdom at Baghdad. The Restricted Catalogue, in the east wing, is the third.'},
-      {side:'east',bay:4,name:'OLD LIBRARIES',text:'The quarter of old libraries: the Library of Celsus at Ephesus, and through the great astrolabe in its court the House of Wisdom at Baghdad; two bays back, Boullée’s library that was never built. The Restricted Catalogue, in the east wing, is the third.'},
+      {side:'east',bay:2,name:'OLD LIBRARIES',text:'The quarter of old libraries: Boullée’s drawing of the library he designed for the King in 1785 and never built, two bays along the Library of Celsus at Ephesus, and at the far end, through the carved screen beyond the arch, the House of Wisdom at Baghdad. The Restricted Catalogue, in the east wing, is the third.'},
+      {side:'east',bay:4,name:'OLD LIBRARIES',text:'The quarter of old libraries: the Library of Celsus at Ephesus; at the far end, through the carved screen beyond the arch, the House of Wisdom at Baghdad; two bays back, Boullée’s library that was never built. The Restricted Catalogue, in the east wing, is the third.'},
       {side:'east',bay:3,name:'ISLANDS & SEAS',text:'The quarter of islands and seas: each bottle on this shelf sails for a small island. The library’s other islands and seas keep their own ways in: Crusoe’s island by the boat from the Boathouse, Captain Nemo’s salon through the model Nautilus in the Extraordinary Voyages, the Antipodes through the great globe in the Grand Hall, and the polar hut by ship from the New Zealand Room.'}
     ];
     // The plan of the library, lit, on the west wall's first bay, ahead and to the left of a reader coming in: every room
@@ -54,6 +54,11 @@
     // The Basque Room (basque-room.js, 5 December 2026), the branch's first room: the fifth bay of its north wall, where a
     // dust sheet hung. Its door faces south into the branch.
     const BASQUE_DOOR={x:branchBays('north')[4],z:BRANCH.cz-BRANCH.d/2+WALL/2+.02,yaw:0,bay:4,side:'north'};
+    // The House of Wisdom's carved screen (house-of-wisdom.js, 6 December 2026): straight ahead through the arch, on the
+    // north wall between the third and fourth bays, where the clerk of works' easel stood. The bays either side are left
+    // as plain wall behind its tiles, and the pilaster between them is gone.
+    const WISDOM_SCREEN={x:BRANCH.cx,z:BRANCH.cz-BRANCH.d/2+WALL/2+.02,yaw:0,side:'north',bays:[2,3]};
+    const behindScreen=x=>Math.abs(x-WISDOM_SCREEN.x)<3;
     const PRELOAD=7,KEEP=25;
     const LOOK={style:'walnut',width:1.9,height:3.1};
     const through=(data,go)=>doorKit&&data.kit?doorKit.pass(data.kit,data,go):go();
@@ -170,18 +175,18 @@
       }
       const braces=[];
       // The north wall, its second and third bays (x 1692–1700), up two lifts; the south wall's west bay, one lift.
-      scaffold(x0+3.2,x0+11,z0,1);
+      scaffold(x0+3.2,x0+7.4,z0,1);// it ran to x0+11 until the House of Wisdom's screen took the middle of the wall
       scaffold(x0+.6,x0+3.6,z1,-1,[1.9]);
       // Stripped bays: laths showing through, behind the scaffolding and in the main corridor's last empty bay.
-      for(const x of [x0+6,x0+10])add(own(new THREE.PlaneGeometry(2.4,2)),stripped,x,2.5,z0+.23,root);
+      for(const x of [x0+6])add(own(new THREE.PlaneGeometry(2.4,2)),stripped,x,2.5,z0+.23,root);
       add(own(new THREE.PlaneGeometry(2.4,2)),stripped,x0+2,2.5,z1-.23,root).rotation.y=Math.PI;
       const mainBay=bayZ(5);add(own(new THREE.PlaneGeometry(2.4,2)),stripped,mainX0+.23,2.5,mainBay,root).rotation.y=Math.PI/2;
       // Dust sheets hung over two bays further east, slack and creased.
       const drape=(x,z,yaw)=>{const g=own(new THREE.PlaneGeometry(2.7,3.4,14,10)),pos=g.attributes.position;for(let i=0;i<pos.count;i++){const px=pos.getX(i),py=pos.getY(i);pos.setZ(i,Math.sin(px*4.1+py*.7)*.05+Math.max(0,-py-1)*.12)}g.computeVertexNormals();
         const m=add(g,sheet,x,2.2,z,root);m.rotation.y=yaw;return m};
-      drape(x0+22,z0+.3,0);// the bay at x0+18 is the Basque Room's doordrape(x1-2,z1-.3,Math.PI);
+      drape(x0+22,z0+.3,0);drape(x1-2,z1-.3,Math.PI);// the bay at x0+18 is the Basque Room's door
       // A ladder up to the first lift.
-      {const x=x0+11.6,z=z0+1.25,tilt=.28;for(const dx of [-.22,.22]){const r=add(POLE,timber,x+dx,1.15,z,root);r.scale.set(.9,2.4,.9);r.rotation.x=-tilt}
+      {const x=x0+8.1,z=z0+1.25,tilt=.28;for(const dx of [-.22,.22]){const r=add(POLE,timber,x+dx,1.15,z,root);r.scale.set(.9,2.4,.9);r.rotation.x=-tilt}
         for(let i=0;i<8;i++){const y=.25+i*.27;plank(x,y,z+Math.sin(tilt)*(1.15-y)+.02,.46,.035,.04)}works(x,z+.2,.7,.6)}
       // At the east end: two trestles with planks across, a heap of bricks, a tub of lime, buckets and a toolbox.
       const ex=x1-1.3,ez=z0+1.1;
@@ -191,7 +196,7 @@
       works(ex,ez,2.4,1.2);works(x1-.6,z1-.9,1.2,.6);
       const tub=add(own(new THREE.CylinderGeometry(.32,.27,.5,16)),timber,x1-2.4,.25,z1-.8,root);works(x1-2.4,z1-.8,.7,.7);
       add(own(new THREE.CircleGeometry(.3,16)),own(new THREE.MeshStandardMaterial({color:0xa8a294,roughness:1})),x1-2.4,.49,z1-.8,root).rotation.x=-Math.PI/2;
-      for(const [bx,bz] of [[x0+12.3,z0+.55],[x1-3.3,z1-.55],[mainX0+.6,mainBay+1.1]])add(own(new THREE.CylinderGeometry(.16,.13,.32,12)),tin,bx,.16,bz,root);
+      for(const [bx,bz] of [[x0+8.8,z0+.55],[x1-3.3,z1-.55],[mainX0+.6,mainBay+1.1]])add(own(new THREE.CylinderGeometry(.16,.13,.32,12)),tin,bx,.16,bz,root);
       plank(x0+4.2,.12,z0+.6,.6,.24,.28);// a toolbox under the scaffold
       // The main corridor's last empty bay: a pair of steps, a sheet over something on the floor, and a bucket.
       {const x=mainX0+.55,z=mainBay-.9;for(const s of [-1,1]){const leg=add(POLE,timber,x,.9,z+s*.25,root);leg.scale.set(.8,1.8,.8);leg.rotation.x=s*.12}
@@ -199,7 +204,7 @@
       {const g=own(new THREE.SphereGeometry(.6,14,8,0,Math.PI*2,0,Math.PI/2));const heap=add(g,sheet,mainX0+.75,0,mainBay+.4,root);heap.scale.set(.85,.75,1.4);works(mainX0+.75,mainBay+.4,1.2,1.7)}
       // Lanterns hung on the scaffold and left on the trestle: lit glass, no light.
       const lantern=own(new THREE.MeshStandardMaterial({color:0xffd9a0,emissive:0xffb35c,emissiveIntensity:2,roughness:.4}));
-      for(const [lx,ly,lz] of [[x0+5,LIFTS[0]+.55,z0+1.2],[x0+9.5,LIFTS[1]+.55,z0+1.2],[ex+.5,.66,ez]]){add(own(new THREE.BoxGeometry(.16,.22,.16)),lantern,lx,ly,lz,root);box(.2,.04,.2,tin,lx,ly+.13,lz,root)}
+      for(const [lx,ly,lz] of [[x0+5,LIFTS[0]+.55,z0+1.2],[x0+6.6,LIFTS[1]+.55,z0+1.2],[ex+.5,.66,ez]]){add(own(new THREE.BoxGeometry(.16,.22,.16)),lantern,lx,ly,lz,root);box(.2,.04,.2,tin,lx,ly+.13,lz,root)}
       // Everything square, and every pole, drawn as two InstancedMeshes (and the bricks as a third).
       const m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),p=new THREE.Vector3(),sc=new THREE.Vector3();
       const list=[...poles.map(o=>({...o,kind:'pole'})),...braces.map(o=>({...o,kind:'brace'}))];
@@ -210,11 +215,12 @@
       q.identity();square.forEach((b,i)=>{m.compose(p.set(b.x,b.y,b.z),q,sc.set(b.sx,b.sy,b.sz));boardMesh.setMatrixAt(i,m)});bricks.forEach((b,i)=>{m.compose(p.set(b.x,b.y,b.z),q,sc.set(b.sx,b.sy,b.sz));brickMesh.setMatrixAt(i,m)});
       const knot=new THREE.InstancedMesh(own(new THREE.SphereGeometry(.075,6,5)),rope,lashes.length);lashes.forEach(([x,y,z],i)=>{m.compose(p.set(x,y,z),q,sc.set(1,1,1));knot.setMatrixAt(i,m)});
       for(const mesh of [poleMesh,boardMesh,brickMesh,knot]){mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();root.add(mesh)}
-      // The clerk of works' notice, on an easel against the north wall, seen straight ahead through the arch.
+      // The clerk of works' notice, on an easel at the west end of the north wall (it stood straight ahead through the arch
+      // until the House of Wisdom's screen went there).
       const notice=own(canvasTexture((c,W,H)=>{c.fillStyle='#e9dfc6';c.fillRect(0,0,W,H);c.strokeStyle='#2b1d0e';c.lineWidth=8;c.strokeRect(12,12,W-24,H-24);c.fillStyle='#2b1d0e';c.textAlign='center';
         c.font='bold 46px Georgia';c.fillText('WORKS IN PROGRESS',W/2,82);c.font='italic 26px Georgia';
         ['New rooms are being made','along this branch.','','Mind the scaffolding.','','By order of the Librarian'].forEach((l,i)=>c.fillText(l,W/2,140+i*38))},512,400));
-      const nx=cx+1.9,nz=z0+1.15,data={type:'corridor-card',title:'Works in progress',author:'New rooms are being made along this branch, a bay at a time: the walls stripped back to their laths, the scaffolding up, the dust sheets over what is done. A bay gets its door when its room is ready, and not before; no door in the library opens on nothing.',action:'READ'};
+      const nx=x0+1.7,nz=z0+1.15,data={type:'corridor-card',title:'Works in progress',author:'New rooms are being made along this branch, a bay at a time: the walls stripped back to their laths, the scaffolding up, the dust sheets over what is done. A bay gets its door when its room is ready, and not before; no door in the library opens on nothing.',action:'READ'};
       for(const [dx,dz] of [[-.4,.25],[.4,.25],[0,-.3]]){const leg=add(POLE,timber,nx+dx,.8,nz+dz,root);leg.scale.set(.6,1.7,.6);leg.rotation.x=dz>0?.18:-.3}
       const face=add(own(new THREE.PlaneGeometry(1,.78)),own(new THREE.MeshStandardMaterial({map:notice,roughness:.85})),nx,1.25,nz-.12,root);face.rotation.x=-.18;mark(face,data);works(nx,nz,1.1,.8);
     }
@@ -240,9 +246,9 @@
       for(const s of [-1,1])box(side,1.1,.06,panel,cx+s*(ARCH.w/2+side/2),.55,z1-.17,root);
       box(w,.24,.22,panel,cx,h-.12,z0+.22,root);for(const s of [-1,1])box(side,.24,.22,panel,cx+s*(ARCH.w/2+side/2),h-.12,z1-.22,root);
       // Pilasters between the bays, a beam over each, and the bays themselves: a raised panel each, waiting for a door.
-      for(let k=0;k<=6;k++){const x=x0+k*4;box(.42,h,.14,panel,x,h/2,z0+.22,root);box(.3,.24,d,panel,x,h-.12,cz,root);if(k>0&&k<6)add(own(new THREE.SphereGeometry(.09,10,8)),glow,x,2.85,z0+.46,root)}
+      for(let k=0;k<=6;k++){const x=x0+k*4;if(x===WISDOM_SCREEN.x){box(.3,.24,d,panel,x,h-.12,cz,root);continue}box(.42,h,.14,panel,x,h/2,z0+.22,root);box(.3,.24,d,panel,x,h-.12,cz,root);if(k>0&&k<6)add(own(new THREE.SphereGeometry(.09,10,8)),glow,x,2.85,z0+.46,root)}
       for(const dx of [-12,-8,-4,4,8,12]){const x=cx+dx;box(.42,h,.14,panel,x,h/2,z1-.22,root)}
-      for(const x of branchBays('north')){if(x===BASQUE_DOOR.x)continue;box(2.6,2.2,.05,panel,x,2.5,z0+.18,root);box(2.4,2,.03,plaster,x,2.5,z0+.2,root)}
+      for(const x of branchBays('north')){if(x===BASQUE_DOOR.x||behindScreen(x))continue;box(2.6,2.2,.05,panel,x,2.5,z0+.18,root);box(2.4,2,.03,plaster,x,2.5,z0+.2,root)}
       for(const x of branchBays('south')){box(2.6,2.2,.05,panel,x,2.5,z1-.18,root);box(2.4,2,.03,plaster,x,2.5,z1-.2,root)}
       // A painted window at each end: the corridor's own night view moved to the west end, and another to the east.
       [[x0+.17,Math.PI/2,11],[x1-.17,-Math.PI/2,29]].forEach(([x,yaw,seed])=>{const view=nightView(seed);
@@ -341,7 +347,7 @@
     // ---------- doing things ----------
     function enter(){
       activate();redrawPlan();move(ROOM.cx,ROOM.cz+ROOM.d/2-1.6,0);playSample?.('doorOpen',.8,.95);
-      showNotice('The Long Corridor. The boards over the bays name the library’s quarters: the Americas on the left, Britain and Ireland at the far end on the right, old libraries and islands between.',8);
+      showNotice('The Long Corridor. The boards over the bays name the library’s quarters: the Americas on the left, Britain and Ireland at the far end on the right, old libraries and islands between. Straight ahead, beyond the arch, a carved screen glows: the way to Baghdad.',9);
       analytics?.track('Room Explored',{room:'long-corridor'});
     }
     // Where a reader stands coming back out of a room off the corridor: in front of that room's door, facing away from it.
@@ -369,7 +375,7 @@
       else if(root&&t-lastNeeded>KEEP)unload();
     }
     buildDoor();
-    return {contains,floorAt,allowed,interact,update,enter,activate,unload,standBefore,door:DOOR,room:ROOM,foodDoor:FOOD_DOOR,pictureBay:PICTURE_BAY,dickinsonDoor:DICKINSON_DOOR,indiaDoor:INDIA_DOOR,celsusDoor:CELSUS_DOOR,scroogeDoor:SCROOGE_DOOR,bottleBay:BOTTLE_BAY,planBay:PLAN_BAY,branch:BRANCH,arch:ARCH,branchBays,britainDoor:BRITAIN_DOOR,basqueDoor:BASQUE_DOOR,americasDoor:AMERICAS_DOOR,quarterSigns:QUARTER_SIGNS,bayZ,bays:BAYS,
+    return {contains,floorAt,allowed,interact,update,enter,activate,unload,standBefore,door:DOOR,room:ROOM,foodDoor:FOOD_DOOR,pictureBay:PICTURE_BAY,dickinsonDoor:DICKINSON_DOOR,indiaDoor:INDIA_DOOR,celsusDoor:CELSUS_DOOR,scroogeDoor:SCROOGE_DOOR,bottleBay:BOTTLE_BAY,planBay:PLAN_BAY,branch:BRANCH,arch:ARCH,branchBays,britainDoor:BRITAIN_DOOR,basqueDoor:BASQUE_DOOR,wisdomScreen:WISDOM_SCREEN,americasDoor:AMERICAS_DOOR,quarterSigns:QUARTER_SIGNS,bayZ,bays:BAYS,
       get built(){return !!root},zoneAt:(x,z)=>contains(x,z)?'long-corridor':null};
   };
 })();
