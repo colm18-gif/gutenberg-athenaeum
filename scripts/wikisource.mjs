@@ -28,7 +28,12 @@ export const WIKISOURCE_LANGUAGES={uk:{name:'Ukrainian',host:'uk.wikisource.org'
   // Bengali Wikisource (উইকিসংকলন), for the Indian room's books in Bengali (Gutenberg has none).
   bn:{name:'Bengali',host:'bn.wikisource.org',author:'লেখক',credit:'উইকিসংকলন (bn.wikisource.org) থেকে নেওয়া পাঠ, পাবলিক ডোমেইনে।',
     editorial:/^(সূচিপত্র|সূচী|সূচি|টীকা|টীকা ও টিপ্পনী|পাদটীকা|গ্রন্থপরিচয়|সম্পাদকের নিবেদন|প্রকাশকের নিবেদন)$/,
-    licence:/(পাবলিক ডোমেইন|সর্বজনীন অধিকারভুক্ত|কপিরাইট).*(এই কর্ম|এই রচনা|লেখক)|(এই কর্ম|এই রচনা).*(পাবলিক ডোমেইন|কপিরাইট)/}};
+    licence:/(পাবলিক ডোমেইন|সর্বজনীন অধিকারভুক্ত|কপিরাইট).*(এই কর্ম|এই রচনা|লেখক)|(এই কর্ম|এই রচনা).*(পাবলিক ডোমেইন|কপিরাইট)/},
+  // Arabic Wikisource (ويكي مصدر), for the House of Wisdom's books in Arabic (6 December 2026): Gutenberg has almost none.
+  // Its author pages are مؤلف:…; the text is right to left, which the reader and the book pages honour (`dir`).
+  ar:{name:'Arabic',host:'ar.wikisource.org',author:'مؤلف',credit:'نص من ويكي مصدر (ar.wikisource.org)، في الملكية العامة.',
+    editorial:/^(فهرس|الفهرس|فهرس المحتويات|المحتويات|هوامش|الهوامش|حواشي|الحواشي|ملاحظات|مقدمة المحقق|مقدمة الناشر|كلمة الناشر|تقديم|المراجع|المصادر)$/,
+    licence:/(الملكية العامة|حقوق (النشر|الطبع)).*(هذا العمل|هذا النص|المؤلف)|(هذا العمل|هذا النص).*(الملكية العامة|حقوق (النشر|الطبع))/}};
 const USER_AGENT='LibraryAfterDark/1.0 (https://libraryafterdark.space; free public-domain library)';
 // Subpages that are the edition's editors speaking, not the book: each Wikisource's own words for them.
 const editorialFor=lang=>WIKISOURCE_LANGUAGES[lang]?.editorial||/^$/;

@@ -2,3 +2,53 @@
 page https://www.hoganstand.com/county/handball/article/index/62586
 page https://www.ushandball.org/about/history-of-handball/
 page https://www.dib.ie/biography/lawlor-john-a4719
+
+# The House of Wisdom (6 December 2026): a room for Arabic, with books in Arabic from Arabic Wikisource and in English.
+ws-survey@ar
+ws?@ar حي بن يقظان
+ws?@ar الجبر والمقابلة الخوارزمي
+ws?@ar الفهرست ابن النديم
+ws?@ar كليلة ودمنة
+ws?@ar المعلقات
+ws?@ar مقدمة ابن خلدون
+ws?@ar جبران خليل جبران
+ws-try@ar رسالة حي بن يقظان ; ابن طفيل
+ws-try@ar حي بن يقظان ; ابن طفيل
+ws-try@ar كليلة ودمنة ; ابن المقفع
+ws-try@ar مقدمة ابن خلدون ; ابن خلدون
+ws-try@ar طوق الحمامة ; ابن حزم
+ws-try@ar رسالة الغفران ; أبو العلاء المعري
+ws-try@ar البخلاء ; الجاحظ
+ws-try@ar الأجنحة المتكسرة ; جبران خليل جبران
+ws-try@ar دمعة وابتسامة ; جبران خليل جبران
+ws-try@ar المنقذ من الضلال ; أبو حامد الغزالي
+ws-try@ar الكتاب المختصر في حساب الجبر والمقابلة ; الخوارزمي
+ws-try@ar الفهرست ; ابن النديم
+ws-try@ar مقامات الحريري ; الحريري
+ws-try@ar معلقة امرئ القيس ; امرؤ القيس
+ws-try@ar لامية العرب ; الشنفرى
+ ; ; ar
+Hindu.?Arabic Numerals ; Smith ;
+Alchemy of Happiness ; Ghaz ;
+Confessions ; Ghaz ;
+Prophet ; Gibran ;
+Madman ; Gibran ;
+Forerunner ; Gibran ;
+Book of Khalid ; Rihani ;
+Luzumiyat|Quatrains of Abu|Abu.?l.?Ala ; ;
+Arabian Poetry ; ;
+Literary History of the Arabs ; Nicholson ;
+Arabian Medicine ; Browne ;
+Caliphate ; Muir ;
+Kalilah|Kalila|Bidpai|Pilpay ; ;
+Assemblies|Makamat|Maqamat ; ;
+Ibn Battuta|Batuta ; ;
+Moallakat|Mu.?allaq|Seven Poems|Golden Odes ; ;
+Moors in Spain|Saracens ; ;
+Algebra of Mohammed|Khwarizmi ; ;
+Arabian Society ; Lane ;
+Avicenna|Averroes|Alhazen|Geber|Rhazes ; ;
+subject? Arab
+subject? Islamic
+Euclid|Elements of Geometry ; ;
+ ; Euclid ;

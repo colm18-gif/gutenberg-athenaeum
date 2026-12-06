@@ -13,7 +13,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Files the jobs rewrite without a new build are listed in `LIVE_DATA` there. `styles.css` has its own version
   (`styles.css?v=` in `index.html`): bump it whenever the stylesheet changes, or readers keep the old one from their cache.
 - Rooms behind doors (`evening-room.js`, `learners-room.js`, `periodicals-room.js`, `international-wing.js`,
-  `crusoe-island.js`, `mars.js`, `poe-room.js`, `irish-room.js`, `map-room.js`, `medicine-room.js`, `set-texts-room.js`,
+  `crusoe-island.js`, `mars.js`, `poe-room.js`, `house-of-wisdom.js`, `irish-room.js`, `map-room.js`, `medicine-room.js`, `set-texts-room.js`,
   `austen-room.js`, `burns-room.js`, `canada-room.js`, `long-corridor.js`, `basque-room.js`, `dickinson-room.js`, `gulliver-room.js`, `nemo-room.js`, `within-room.js`, `naturalist-room.js`, `forest.js`, `walden.js`, `uncatalogued-room.js`, `bindery-room.js`, `camera-obscura.js`, `railway-room.js`)
   are built only when the reader approaches and freed ~25 s after they leave. So are the Room of Chance (its portrait
   stays), the Lost Property Office (its hatch stays) and the high staircase, Rocket Hall, Moon and rocket cabin (`high-staircase.js`: only its door in the west wing
@@ -538,6 +538,31 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   are flat and Arete's case fenced off the sarcophagus beneath it until they did. Two lights, the sun and the apse's
   bronze lamp. Three ambiences: `celsus-court`, `celsus-hall`, `celsus-crypt`. Cards keep to what is attested (the
   consulship of 92, twelve thousand scrolls, the anastylosis of 1970–78): no stories about Goths or Alexandria.
+- The House of Wisdom (`house-of-wisdom.js`, x 4600, z −300, 16 m by 12 m; `?room=house-of-wisdom`, `bayt-al-hikma`,
+  `baghdad`, `arabic`, `astrolabe`, `euclid`, `khwarizmi`; 6 December 2026, the owner's wish for an Arabic room that is
+  not just another door): Baghdad about 830, at night, where the Greek books were put into Arabic. The way in is an
+  astrolabe on a stand in the court of the Library of Celsus, west of the way in (`PORCH`, cx −4.2, cz +5.5), with one
+  star bright over the front in the north-west (Vega); both are built while the court is built and freed with it, and
+  the stand is solid (`blocks`, checked in game.js's `allowed` wrapper). Turning the rete names al-dabarān (Aldebaran)
+  and al-nasr al-ṭāʾir (Altair); the third turn sets it on al-nasr al-wāqiʿ (Vega) and the reader stands in Baghdad.
+  The way back is the astrolabe by the arcade's west end (THE LIBRARY OF CELSUS). Inside: a floor of eight-pointed
+  stars, a painted ceiling, brass lanterns (one InstancedMesh, two lights), a band reading بيت الحكمة · بغداد, an arcade
+  of pointed arches on the Tigris by night (painted: the far bank, palms, a bridge of boats; no light), paper drying on
+  cords (InstancedMesh), an armillary sphere, and four translators' places down the middle (rug, cushion that is a
+  seat, low desk, the Greek on a stand and the Arabic beside it: Galen, Ptolemy, Aristotle, Euclid; only titles are
+  legible on the others, never invented writing). Shelves: `wisdom-arabic` (north wall, books in Arabic from Arabic
+  Wikisource, `ws:` with `ar` in `WIKISOURCE_LANGUAGES` and `ROOM_LANGUAGES`; authors written `الجاحظ (al-Jahiz)`),
+  `wisdom-translated` (west), `wisdom-history` and `wisdom-mahjar` (east: Gibran and Rihani in English). Arabic books
+  read right to left: game.js's `setReaderText` sets `dir` and puts the first page on the right where two are shown;
+  `read.html` sets `dir="rtl"`; book pages keep Arabic letters in their names. Notes are in English. The secret is the
+  fourth desk, left in the middle of a word: TAKE UP THE PEN finishes Euclid's first three definitions (`EUCLID`: the
+  Greek as Heiberg edited it; the Arabic the library's own rendering, and its card says so) and leaves
+  Cornelius Van Dyck's Arabic Euclid (`wisdom-euclid`, كتاب في الأصول الهندسية from Arabic Wikisource; Gutenberg's
+  Euclids, Casey's and Archibald's Divisions of Figures, have no plain text to bundle) on the desk, found for good
+  (`athenaeum-wisdom-euclid`; `?euclid`). Cards keep to what is attested and admit that historians differ over what
+  the House of Wisdom was; no "Tigris black with ink". Not on Gutenberg or not matched: Kalila in English, the
+  Muʿallaqāt in English, Ibn Battuta; on Arabic Wikisource the Muqaddima's front page is only a contents (try its
+  parts), and دمعة وابتسامة has a dated page name (`دمعة وابتسامة (1914)`).
 - The Gastronomic Athenaeum (`food-history-wing.js`, hall x −780, z −420; `?room=food-history`, `food`, `gastronomy`)
   is through a walnut door, its name gilded on the glass, in the second bay of the Long Corridor's west wall
   (`corridor.foodDoor`; until 14 November 2026 it was squeezed onto the Grand Hall's west wall between the
@@ -1294,7 +1319,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   is often slow; Project Gutenberg's `cache/epub/feeds/pg_catalog.csv` (fetched in a workflow) is the reliable way
   to find a book's number in a given language.
 - `/?book=ID` opens a book in the reader; `/?room=mars` (international-wing or es, portuguese-room or pt, chinese-room or zh, french-room or fr, latin-room or la, italian-room or it, ukrainian-room or uk, evening-room, periodicals-room, learners-room, subway, boathouse,
-  daily-room, long-corridor, bindery, camera-obscura, arctic, ships-in-bottles, montserrat, pitcairn, tristan, st-helena, norfolk, faroe, galapagos, boullee, dickinson, scrooge, poe, irish, maps, medicine, naturalist, walden, mountain, austen, burns, canada, nemo, forest, carpathians, within, set-texts, voynich, chance, uncatalogued, antipodes, australia, nz, africa, moon, rocket-hall, consulting-room, time-laboratory, lost-kingdoms, verne-rooms, kipling, forest-song, attic, waterford, christmas, christmas-parlour, railway-room, basque) goes to a room.
+  daily-room, long-corridor, bindery, camera-obscura, arctic, ships-in-bottles, montserrat, pitcairn, tristan, st-helena, norfolk, faroe, galapagos, boullee, dickinson, scrooge, poe, irish, maps, medicine, naturalist, walden, mountain, austen, burns, canada, nemo, forest, carpathians, within, set-texts, voynich, chance, uncatalogued, antipodes, australia, nz, africa, moon, rocket-hall, consulting-room, time-laboratory, lost-kingdoms, verne-rooms, kipling, forest-song, attic, waterford, christmas, christmas-parlour, railway-room, basque, house-of-wisdom) goes to a room.
 - `scripts/repair-texts.mjs` (weekly Repair texts workflow) replaces any damaged bundled text, then bundles any catalogue
   book from Gutenberg that has no text of its own (`--missing` lists them). A book without one is fetched live from
   gutenberg.org in the reader's browser, and when that fails the reader gets an "offline shelf copy": keep them bundled.
