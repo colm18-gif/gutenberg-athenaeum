@@ -703,7 +703,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   plate is half broken away), Tardets (only the stands), and the Kutxa Fototeka's photographs (CC BY-SA). Beside them,
   on the east wall north of the window, a drawn panel, ÉIRE · EUSKADI (`IRELAND`, `buildIreland`; 5 December 2026): Irish
   handball and Basque pelota from 1932 (Aramendi and Urcelay in Dublin) through the 2002 delegation to Azkoitia 2004,
-  Roscommon 2005 and Segura 2006, dedicated to Tom O'Connor, the owner's father, International Officer of Irish handball on
+  Roscommon 2005 and Segura 2006, dedicated to Tom O'Connor of Dungarvan, the owner's father, International Officer of Irish handball on
   that delegation; its card (game.js's `openLinkCard`) opens his history of handball on US Handball's site. Every fact on
   it was read in its source through the Catalogue lookup's `page <url>` line (HoganStand 20 June 2006, the Irish Examiner
   29 September 2004, the Eirball archive, his essay); it quotes nobody. Add to it only what a source read that way says. Its 1545 scan (`Linguae Vasconum primitiae (1545).djvu`) is public domain,
