@@ -5518,8 +5518,7 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "Annals and Antiquities of Rajast’han",
   "Alberuni’s India",
   "Bagh O Bahar",
-  "The First Six Books of the Elements of Euclid",
-  "Euclid's Book on Divisions of Figures",
+  "كتاب في الأصول الهندسية",
   "Poesías [es]"
  ]
 };
