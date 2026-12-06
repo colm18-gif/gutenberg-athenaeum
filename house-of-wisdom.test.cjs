@@ -66,11 +66,18 @@ test('the astrolabe stands in the court at Ephesus only while the court is built
   const {r,interactables,celsus,player}=room({celsusBuilt:false});
   r.update(1);assert.equal(r.porchBuilt,false);assert.ok(!find(interactables,'wisdom-porch'));
   celsus.built=true;r.update(2);assert.equal(r.porchBuilt,true);assert.ok(find(interactables,'wisdom-porch'));
-  // West of the way in; the bench is at cx+4.2, cz+1.2, the torches at cx±2.6, cz+2.6, the cypresses at cx±9.9.
-  assert.deepEqual([r.porch.x,r.porch.z],[2495.8,17.5]);
-  for(const [x,z] of [[2504.2,13.2],[2497.4,14.6],[2502.6,14.6],[2490.1,16.1],[2490.1,20.5]])assert.ok(Math.hypot(x-r.porch.x,z-r.porch.z)>2,`clear of ${x},${z}`);
-  // The way in from the corridor (cx, cz+9.4) is not blocked, and the stand is solid.
-  player.pos.set(2500,0,21.4);assert.equal(r.blocks(2500,21.4),false);assert.equal(r.blocks(r.porch.x,r.porch.z),true);
+  // A great astrolabe on a dais west of the way in, clear of the bench (cx+4.2, cz+1.2), the torches (cx±2.6, cz+2.6),
+  // the cypresses (cx±9.9 at cz−6.5, −2.1, 2.3, 6.7), the Stoa's door (cx−10.8, cz+.1) and the west doorway (cx−5.4, z 1.8).
+  assert.ok(r.porch.x<2500&&r.porch.z>12,'west of the way in, in the south half of the court');
+  for(const [x,z] of [[2504.2,13.2],[2497.4,14.6],[2502.6,14.6],[2490.1,14.3],[2490.1,18.7],[2490.1,9.9],[2489.2,12.1],[2494.6,1.8]])
+    assert.ok(Math.hypot(x-r.porch.x,z-r.porch.z)>r.porch.r+.8,`clear of ${x},${z}`);
+  // Its face is turned to the reader coming in from the corridor (cx, cz+9.4), a few steps away.
+  const toArrival=Math.atan2(2500-r.porch.x,21.4-r.porch.z);assert.ok(Math.abs(r.porch.yaw-toArrival)<.01);
+  // In plain view from there: under 12 m, and within 35° of straight ahead (the reader arrives facing north).
+  assert.ok(Math.hypot(2500-r.porch.x,21.4-r.porch.z)<12);assert.ok(Math.atan2(2500-r.porch.x,21.4-r.porch.z)<35*Math.PI/180);
+  // The way in and the walk from it to the front's middle doorway are not blocked; the dais is solid.
+  for(let z=21.4;z>=2;z-=.5)assert.equal(r.blocks(2500,z),false,`the way to the front at z ${z}`);
+  assert.equal(r.blocks(r.porch.x,r.porch.z),true);assert.equal(r.blocks(r.porch.x+r.porch.r,r.porch.z),true);
   assert.ok(r.star.z<12-10&&r.star.x<2500,'the star is over the front, in the north-west');
   celsus.built=false;r.update(3);assert.equal(r.porchBuilt,false);assert.ok(!find(interactables,'wisdom-porch'),'freed with the court');
 });
@@ -96,10 +103,13 @@ test('the room: its shelves, desks with seats, a way back to Ephesus, all clear 
   assert.equal(seats.length,4,'a cushion at each desk is a seat');assert.ok(seats.every(s=>Array.isArray(s.bookIds)));
   assert.ok(r.seatBooks.length>0&&r.books.length===r.seatBooks.length,'the shelves are filled and the seats draw from them');
   assert.equal(r.desks.map(d=>d.key).join(),'galen,ptolemy,aristotle,euclid');
-  // The way back is reachable: open floor beside it.
+  // The way back is on the west wall, right behind the reader's arrival, and reachable: open floor before it.
+  assert.ok(r.back.x<cx-w/2+.5,'in the west wall');assert.ok(Math.hypot(r.arrive.x-r.back.x,r.arrive.z-r.back.z)<3,'just behind the arrival');
   assert.ok(r.allowed(r.back.x+1,r.back.z));
   const back=find(interactables,'wisdom-exit');assert.equal(back.userData.action,'SIGHT THE STAR');
-  r.interact(back);assert.ok(Math.hypot(player.pos.x-r.porch.x,player.pos.z-r.porch.z)<2.5,'back before the astrolabe in the court');assert.equal(moves.at(-1),0);
+  r.interact(back);const dist=Math.hypot(player.pos.x-r.porch.x,player.pos.z-r.porch.z);assert.ok(dist>r.porch.r+.4&&dist<r.porch.r+2,'back before the great astrolabe in the court');
+  // Facing it (a yaw of 0 faces −z).
+  const yaw=moves.at(-1);assert.ok((-Math.sin(yaw))*(r.porch.x-player.pos.x)+(-Math.cos(yaw))*(r.porch.z-player.pos.z)>dist*.99,'facing the astrolabe');
   // The middle of the hall, between the desks and the arcade, is open; the walls are not.
   player.pos.set(cx,0,cz);assert.ok(r.allowed(cx,cz+2.2));assert.ok(!r.allowed(cx,cz+d/2-.1),'the arcade’s parapet');assert.ok(!r.allowed(cx-w/2+.1,cz));
   r.update(1);r.update(40);assert.ok(r.built,'kept while the reader is inside');
