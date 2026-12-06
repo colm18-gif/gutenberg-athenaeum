@@ -51,3 +51,19 @@ test('The secret: Clio asleep on top of the great globe, with Kipling’s cat',(
   assert.ok(text.includes(card[1]),'the quotation is in the tale');
   assert.match(game,/has\('clioglobe'\)/);
 });
+
+test('Clio inspects her stocking now and then all season, and pats it so it swings',()=>{
+  const fs=require('fs'),game=fs.readFileSync(__dirname+'/game.js','utf8'),xmas=fs.readFileSync(__dirname+'/christmas.js','utf8');
+  assert.match(game,/christmas\?\.stocking&&Math\.random\(\)<\.12\?'inspect'/,'chosen now and then while the stocking is up');
+  assert.match(game,/kind==='stocking'\|\|kind==='inspect'\?christmas\?\.stocking&&start\(kind,christmas\.stocking\.cat\.clone\(\)/,'she goes to the hearth under it');
+  assert.match(game,/if\(christmas\.stocking\.waiting\)\{errand\.kind='stocking'/,'with treats in it she has them instead');
+  assert.match(game,/christmas\.stocking\.nudge\?\.\(\)/);assert.match(xmas,/nudge\(\)\{stockingSway=/);
+  assert.ok(xmas.indexOf('stockingGroup.rotation.z=Math.sin')<xmas.indexOf('if(!near())return;',xmas.indexOf('function update')),'it swings wherever the reader is');
+});
+
+test('the serendipity machine is dressed, and its hand and gears turn',()=>{
+  const game=require('fs').readFileSync(__dirname+'/game.js','utf8');
+  assert.match(game,/machine\.userData\.hand=hand;machine\.userData\.gears=gears/);
+  assert.match(game,/md\.hand\.rotation\.z-=dt\*spin/);
+  assert.match(game,/blade\.userData\.turns=tip\.userData\.turns=true/,'turning parts are kept out of the static batches');
+});

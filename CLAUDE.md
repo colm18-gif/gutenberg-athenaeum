@@ -1019,6 +1019,8 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   The secret: once in a long while she is asleep on top of the great globe (`GLOBE`, y 2.77, the sphere's top); going
   up to her, or petting her, finds her for good (`athenaeum-clio-globe`; `?clioglobe` sends her within seconds), and the
   card opens the Just So Stories (2781) at The Cat That Walked by Himself. `?debug` gives `__athenaeum.clioCorner.cat`.
+  All the Christmas season she now and then inspects her stocking (errand `inspect`, 6 December 2026): a look, her nose in
+  the toe, a pat that sets it swinging (christmas.js `stocking.nudge`), and her verdict; with treats in it she has them.
 - The mouse's reading room (`mouseHole` in game.js, 5 December 2026): a mousehole in the skirting of the hall's west wall
   between the round door and the Kipling case (x −18.74, z 26.3), its doorway painted as a lit room; outside, a mat, a
   thimble, a matchbox with Alice open at the Mouse's tale (`MOUSE_TALE`, checked against pg11) and a candle stub (drawn
@@ -1227,6 +1229,11 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   through its back). Also taken out that day: the book trolley, the wandering Wendigo, and the gallery's book outside the
   portrait door (the mystery `book-balcony`, so the hall has ten). What stands on and beside them (the lamp, stamp and
   slips, the reading stand, the collection display, the invented return histories and the two chairs) is placed from it.
+- The Library Restoration Fund box (`supportBox` in game.js, Light Another Lamp, three candles on its lid) stands against
+  the hall's east wall under the gallery, beside Poe's ebony clock (x 17.95, z 25.6, facing the hall; 6 December 2026, the
+  owner's wish: it stood on the rug's west side). The serendipity machine (by the west long bookcase, its dial to the fire)
+  was dressed that day: plinth, cornice, corner columns, a gilt arch with an open book, a hand and two gears that turn
+  (fast while the lever is pulled; `userData.turns` keeps them out of the static batches).
 - The Grand Hall has no columns (all sixteen were taken out on 14 November 2026, at the owner's wish: they cluttered the
   floor and half blocked the Gastronomic Athenaeum's door). Don't put them back; hang things on the walls instead.
 - Doors come from the shared kit in `library-doors.js`. A room behind a door is given `doorKit` and hangs both sides of

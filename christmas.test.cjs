@@ -94,7 +94,7 @@ test('Clio’s stocking hangs on the chimney breast all season, and on Christmas
   assert.ok(build({date:new Date(2027,0,3)}).c.stocking.waiting,'still waiting till Twelfth Night if she has not had it');
   assert.ok(build({date:new Date(2026,11,5),search:'?christmas&stocking'}).c.stocking.waiting,'?stocking fills it');
   // Clio's errand to it, and its treats.
-  assert.match(game,/kind==='stocking'\?christmas\?\.stocking&&start\(kind,christmas\.stocking\.cat\.clone\(\)/);
+  assert.match(game,/kind==='stocking'\|\|kind==='inspect'\?christmas\?\.stocking&&start\(kind,christmas\.stocking\.cat\.clone\(\)/);
   assert.match(game,/christmas\?\.stocking\?\.waiting&&Math\.random\(\)<\.6\?'stocking'/,'she goes for it herself');
   assert.match(game,/if\(christmas\.stocking\.give\(\)\)/);assert.match(game,/callCat:\(\)=>\{/);
   // Where she sits for it is open floor in front of the hearth, not in the fire's collider (x −17 to −9, z −29 to −27).

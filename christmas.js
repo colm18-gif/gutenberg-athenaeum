@@ -312,13 +312,16 @@
       if(waiting())return ['Something is in the toe of Clio’s stocking: a little twist of brown paper tied with red thread. It smells, faintly and unmistakably, of fish.','CALL CLIO'];
       if(full)return ['Clio’s stocking, empty again. She had the twist of treats out of it herself, and the paper is somewhere under the tree.','LOOK'];
       return ['A stocking of red felt with CLIO stitched on its cuff, hung low on the chimney breast where a cat can reach it. It is empty until Christmas morning. Clio has inspected it twice to make sure.','LOOK']}
+    let stockingSway=0,stockingSwayT=0;
     function relabelStocking(){const [text,action]=stockingText();STOCKING_CARD.author=text;STOCKING_CARD.action=action}
     relabelStocking();
     const stocking={x:STOCKING.x,z:STOCKING.z,
       cat:new THREE.Vector3(STOCKING.x,0,STOCKING.z+1.75),catYaw:Math.PI/2,// on the hearth's edge, facing it
       get full(){return full},get waiting(){return waiting()},
       // Clio has it out of the toe: the parcel goes, for the season.
-      give(){if(!waiting())return false;given=true;parcel.visible=false;try{storage?.setItem(STOCKING_KEY,'true')}catch(e){}relabelStocking();return true}};
+      give(){if(!waiting())return false;given=true;parcel.visible=false;try{storage?.setItem(STOCKING_KEY,'true')}catch(e){}relabelStocking();return true},
+      // Clio inspecting it (game.js, her errands, `inspect`): a pat with a white paw, and it swings on its hook.
+      nudge(){stockingSway=.24;stockingSwayT=0}};
 
     // ---------- frost on the hall's windows ----------
     // Through December, frost ferns grow in from the edges of the four tall windows in the hall's north wall, a little more
@@ -350,6 +353,7 @@
     // ---------- every frame, near the hall's south-west quarter ----------
     const near=()=>Math.abs(player.pos.x-TREE.x)<22&&Math.abs(player.pos.z-TREE.z)<26&&player.pos.y>-.5&&player.pos.y<4;
     function update(t,dt){
+      if(stockingSway>.002){stockingSwayT+=dt;stockingSway*=Math.exp(-dt*1.4);stockingGroup.rotation.z=Math.sin(stockingSwayT*4.2)*stockingSway}else if(stockingGroup.rotation.z)stockingGroup.rotation.z=0;
       if(!near())return;
       for(const e of doors.values())if(e.angle!==e.target){e.angle+=(e.target-e.angle)*Math.min(1,dt*4);if(Math.abs(e.angle-e.target)<.002)e.angle=e.target;e.hinge.rotation.y=e.angle}
       // The candle flames flicker, each a little out of step.
