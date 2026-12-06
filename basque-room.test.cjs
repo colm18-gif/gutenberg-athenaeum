@@ -103,13 +103,15 @@ test('its books are listed with notes and resolved, and the Basque ones come fro
   assert.equal(ours.filter(e=>e[4]==='basque-etxepare').length,1);
 });
 
-test('the pelota pictures are public domain, fetched and kept, hang on free wall, and open large with their credit',()=>{
+test('the pelota pictures are public domain, fetched and kept (the family photograph excepted), hang on free wall, and open large with their credit',()=>{
   const shown=[],{r,interactables}=room({showPicture:p=>shown.push(p)});r.activate();
   const manifest=JSON.parse(fs.readFileSync('assets/pictures/pictures.json','utf8')),fetcher=fs.readFileSync('scripts/fetch-maps.mjs','utf8');
   const {cx,cz,w,d}=r.room;assert.ok(Object.keys(r.pictures).length>=5);
   for(const [key,p] of Object.entries(r.pictures)){
     for(const f of [`${p.file}.jpg`,`${p.file}-wall.jpg`])assert.ok(fs.existsSync(`assets/pictures/${f}`),f);
-    assert.match(manifest[p.file]?.licence||'',/public domain|cc0/i,`${key} is public domain`);assert.ok(fetcher.includes(`key: '${p.file}'`),`${key} is fetched by the script`);
+    // The family photograph is the owner's own, given by him (6 December 2026); every other picture is public domain from Commons.
+    if(p.family)assert.match(p.credit,/O’Connor family/,`${key} is credited to the family`);
+    else{assert.match(manifest[p.file]?.licence||'',/public domain|cc0/i,`${key} is public domain`);assert.ok(fetcher.includes(`key: '${p.file}'`),`${key} is fetched by the script`)}
     assert.ok(p.credit&&r.pictureCards[key],`${key} has a card and a credit`);
     // On its wall, clear of the corner posts, with nothing else of the room's hung on that stretch.
     const half=p.width/2+.06,span=p.wall==='south'?w:d;assert.ok(Math.abs(p.along)+half<span/2-.42,`${key} clear of the corners`);
