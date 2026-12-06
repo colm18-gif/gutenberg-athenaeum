@@ -3896,6 +3896,12 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 29257,
    "words": 91952
   },
+  "كتاب في الأصول الهندسية [ar]": {
+   "id": 952235,
+   "words": 31690,
+   "source": "wikisource",
+   "page": "https://ar.wikisource.org/wiki/%D9%83%D8%AA%D8%A7%D8%A8_%D9%81%D9%8A_%D8%A7%D9%84%D8%A3%D8%B5%D9%88%D9%84_%D8%A7%D9%84%D9%87%D9%86%D8%AF%D8%B3%D9%8A%D8%A9"
+  },
   "Don Quijote [es]": {
    "id": 2000,
    "words": 383633
@@ -5518,7 +5524,6 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "Annals and Antiquities of Rajast’han",
   "Alberuni’s India",
   "Bagh O Bahar",
-  "كتاب في الأصول الهندسية",
   "Poesías [es]"
  ]
 };
