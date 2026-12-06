@@ -1011,6 +1011,14 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   unclaimed present is tidied away. Her walks now go round the shelves on the night porter's grid (`routeTo`) once it is
   surveyed, falling back to the old waypoints. The slow blink (`slowBlink`): a reader standing still within 6.5 m who
   looks at her for 2.4 s gets one back (her eyes close and open), at most every 25 s.
+- Clio climbs (6 December 2026, the owner's wish; `clio-errands.test.cjs`): now and then she walks to the foot of something
+  and is up it (`goUp`, kinds in `UP`): on top of the long bookcase nearest the reader (`HIGH`, y 7.71), along the gallery
+  handrail (`RAIL`, x 11.5, z 16.2–28.2, there and back), or, on real full-moon nights (exploration.js `moonPhase`, or
+  `?fullmoon`), on the ledge of the north window at x −4 (`SILL`, the one with open floor before it), frost on it in
+  December. A reader who looks straight at her up there gets a line, and the times are counted (`athenaeum-clio-heights`).
+  The secret: once in a long while she is asleep on top of the great globe (`GLOBE`, y 2.77, the sphere's top); going
+  up to her, or petting her, finds her for good (`athenaeum-clio-globe`; `?clioglobe` sends her within seconds), and the
+  card opens the Just So Stories (2781) at The Cat That Walked by Himself. `?debug` gives `__athenaeum.clioCorner.cat`.
 - The mouse's reading room (`mouseHole` in game.js, 5 December 2026): a mousehole in the skirting of the hall's west wall
   between the round door and the Kipling case (x −18.74, z 26.3), its doorway painted as a lit room; outside, a mat, a
   thimble, a matchbox with Alice open at the Mouse's tale (`MOUSE_TALE`, checked against pg11) and a candle stub (drawn
