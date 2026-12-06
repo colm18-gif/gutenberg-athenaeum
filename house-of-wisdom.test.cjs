@@ -58,6 +58,8 @@ test('its books in Arabic come from Arabic Wikisource and are marked as Arabic, 
   assert.match(game,/const rtl=selected\?\.userData\?\.book\?\.language==='ar'/);assert.match(game,/page\.dir=rtl\?'rtl':''/);
   assert.match(read,/Arabic:'ar'/);assert.match(read,/if\(lang==='ar'\)root\.dir='rtl'/);
   for(const key of KEYS)assert.ok(arrivals.some(e=>e[4]===key),`${key} has books`);
+  // Every shelf the room lists is one with books, and every shelf with books has a place in the room.
+  for(const key of KEYS.slice(0,4))assert.match(source,new RegExp(`\\{key:'${key}'`),`${key} is one of the room's shelves`);
 });
 
 test('the astrolabe stands in the court at Ephesus only while the court is built, clear of the court’s own things',()=>{

@@ -12,7 +12,7 @@
 // The room (x 4600, z −300, 16 m by 12 m) is built on arrival and freed 25 s after the reader leaves: a hall under a
 // painted wooden ceiling with brass lanterns (one InstancedMesh; two lights), a floor of eight-pointed stars, a band of
 // writing round the walls (بيت الحكمة · بغداد), book cupboards on the north wall with the books in Arabic, the west wall's
-// books translated from Arabic and the east wall's of the sciences, and on the south side an arcade of pointed arches over
+// books translated from Arabic and the east wall's of history and numbers, and on the south side an arcade of pointed arches over
 // the Tigris by night (painted: the far bank, palms, a bridge of boats, boats with lanterns; no light). Down the middle,
 // four translators' places, each a rug, a cushion (a seat) and a low desk with the Greek on a stand and the Arabic beside
 // it: Galen, Ptolemy, Aristotle, and Euclid. Paper hangs drying on cords at the east end (one InstancedMesh); an armillary
@@ -30,7 +30,7 @@
   const GROUPS=[
     {key:'wisdom-arabic',name:'بالعربية · IN ARABIC',sub:'From Arabic Wikisource, ويكي مصدر',wall:'north',along:0,length:10,max:16,rtl:true},
     {key:'wisdom-translated',name:'FROM THE ARABIC',sub:'Translated into English',wall:'west',along:-1,length:6.6,max:12},
-    {key:'wisdom-sciences',name:'THE SCIENCES',sub:'Numbers, stars, medicine and the books that carried them',wall:'east',along:-1.6,length:5.2,max:10},
+    {key:'wisdom-history',name:'HISTORY & NUMBERS',sub:'The Arabs in history, Euclid, and the numerals we write with',wall:'east',along:-1.6,length:5.2,max:10},
     {key:'wisdom-mahjar',name:'AL-MAHJAR',sub:'Arab writers in English, from New York',wall:'east',along:3.6,length:2.6,max:4}
   ];
   // The Greek is from Euclid's Elements, book I, definitions 1 to 3, as Heiberg edited it. The Arabic is the library's

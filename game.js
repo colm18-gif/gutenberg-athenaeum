@@ -1670,7 +1670,7 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
     function setReaderText(a,b){
       // Arabic is read right to left (the House of Wisdom's books): each page runs that way, and where two pages are shown
       // the first is the right-hand one, as an Arabic book opens.
-      {const rtl=selected?.userData?.book?.language==='ar',left=$('#pageLeft'),right=$('#pageRight');for(const page of [left,right]){if(!page)continue;page.dir=rtl?'rtl':'';page.lang=rtl?'ar':'';page.style.textAlign=rtl?'right':''}
+      {const rtl=selected?.userData?.book?.language==='ar'&&/[\u0600-\u06ff]/.test(a+b),left=$('#pageLeft'),right=$('#pageRight');for(const page of [left,right]){if(!page)continue;page.dir=rtl?'rtl':'';page.lang=rtl?'ar':'';page.style.textAlign=rtl?'right':''}
         if(rtl&&ui.reader.classList.contains('immersive')&&innerWidth>700)[a,b]=[b,a]}
       $('#pageLeft').textContent=a;$('#pageRight').textContent=b;const wordHelp=window.libraryWordHelp;if(!wordHelp)return;const book=selected?.userData?.book;if(book&&book!==wordHelpBook){wordHelpBook=book;wordHelp.opened(book,!!selected.userData.learners)}else{wordHelp.hide();wordHelp.decorate()}}
     let ambientRustleTimer=null;
