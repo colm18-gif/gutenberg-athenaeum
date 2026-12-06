@@ -57,3 +57,5 @@ page https://www.gutenberg.org/ebooks/21076
 ws?@ar إقليدس
 ws?@ar أصول الهندسة
 ws?@ar الطوسي تحرير
+ws-try@ar كتاب في الأصول الهندسية ; إقليدس
+page https://ar.wikisource.org/wiki/كتاب_في_الأصول_الهندسية/مقدمة
