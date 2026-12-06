@@ -77,7 +77,7 @@
 
   window.createHouseOfWisdom=function(options){
     const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,
-      registerSeat=null,celsus=null,storage=null,search='',isReduced=()=>false}=options;
+      registerSeat=null,celsus=null,storage=null,search='',isReduced=()=>false,ambient=null,moon:moonlight=null}=options;
     const ROOM={cx:4600,cz:-300,w:16,d:12,h:5.4};
     // In the court at Ephesus (celsus-room.js's COURT: cx 2500, cz 12, 22 m square), west of the way in.
     const COURT=celsus?.court||{cx:2500,cz:12,w:22,d:22};
@@ -121,7 +121,7 @@
       const data={type:'wisdom-porch',title:CARDS.porch[0],author:CARDS.porch[1],action:'TURN THE RETE'};
       const g=new THREE.Group();g.position.set(PORCH.x,0,PORCH.z);porch.add(g);
       // A tripod stand and an arm, the astrolabe hanging from its ring and shackle, its face to the court's way in.
-      for(let i=0;i<3;i++){const a=i/3*Math.PI*2,leg=new THREE.Mesh(powns(new THREE.CylinderGeometry(.025,.035,1.3,6)),bronze);leg.position.set(Math.cos(a)*.18,.62,Math.sin(a)*.18);leg.rotation.set(Math.sin(a)*.25,0,-Math.cos(a)*.25);g.add(leg)}
+      for(let i=0;i<3;i++){const a=i/3*Math.PI*2,leg=new THREE.Mesh(powns(new THREE.CylinderGeometry(.025,.035,1.3,6)),bronze);leg.position.set(Math.cos(a)*.18,.62,Math.sin(a)*.18);leg.rotation.set(Math.sin(a)*.14,0,-Math.cos(a)*.14);g.add(leg)}
       const post=new THREE.Mesh(powns(new THREE.CylinderGeometry(.03,.03,1.1,8)),bronze);post.position.set(0,1.75,0);g.add(post);
       const arm=new THREE.Mesh(powns(new THREE.BoxGeometry(.04,.04,.36)),bronze);arm.position.set(0,2.28,.16);g.add(arm);
       const ring=new THREE.Mesh(powns(new THREE.TorusGeometry(.05,.01,6,16)),bronze);ring.position.set(0,2.2,.32);g.add(ring);
@@ -146,20 +146,20 @@
       root=new THREE.Group();root.name='house-of-wisdom';const {cx,cz,w,d,h}=ROOM,x0=cx-w/2,x1=cx+w/2,z0=cz-d/2,z1=cz+d/2;
       let k=17;const rnd=()=>(k=(k*9301+49297)%233280)/233280;
       // The floor: tiles of eight-pointed stars, terracotta and blue.
-      const tiles=own(canvasTexture((c,W,H)=>{c.fillStyle='#b8865a';c.fillRect(0,0,W,H);const s=W/2;
-        for(let i=0;i<2;i++)for(let j=0;j<2;j++){const ox=i*s+s/2,oy=j*s+s/2;c.fillStyle='#2f4f6a';c.beginPath();for(let p=0;p<16;p++){const a=p/16*Math.PI*2,rr=p%2?s*.24:s*.42;c.lineTo(ox+Math.cos(a)*rr,oy+Math.sin(a)*rr)}c.closePath();c.fill();
-          c.fillStyle='#e8d6a8';c.beginPath();c.arc(ox,oy,s*.1,0,7);c.fill()}
+      const tiles=own(canvasTexture((c,W,H)=>{c.fillStyle='#8e6440';c.fillRect(0,0,W,H);const s=W/2;
+        for(let i=0;i<2;i++)for(let j=0;j<2;j++){const ox=i*s+s/2,oy=j*s+s/2;c.fillStyle='#22394e';c.beginPath();for(let p=0;p<16;p++){const a=p/16*Math.PI*2,rr=p%2?s*.24:s*.42;c.lineTo(ox+Math.cos(a)*rr,oy+Math.sin(a)*rr)}c.closePath();c.fill();
+          c.fillStyle='#c8b48a';c.beginPath();c.arc(ox,oy,s*.1,0,7);c.fill()}
         c.strokeStyle='rgba(60,40,20,.35)';c.lineWidth=2;for(let x=0;x<=W;x+=s/2){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}for(let y=0;y<=H;y+=s/2){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}},256,256));
       tiles.wrapS=tiles.wrapT=THREE.RepeatWrapping;tiles.repeat.set(w/1.6,d/1.6);
       const plaster=own(canvasTexture((c,W,H)=>{c.fillStyle='#e4d6b8';c.fillRect(0,0,W,H);for(let i=0;i<400;i++){c.fillStyle=`rgba(${150+rnd()*40},${120+rnd()*30},80,${rnd()*.06})`;c.fillRect(rnd()*W,rnd()*H,4+rnd()*12,3+rnd()*8)}},256,256));
       plaster.wrapS=plaster.wrapT=THREE.RepeatWrapping;plaster.repeat.set(4,1.4);
-      const wall=std({color:0xe0d0b0,map:plaster,roughness:.95}),wood=std({color:0x4a2c16,roughness:.7}),dark=std({color:0x24150a,roughness:.8}),
+      const wall=std({color:0x8a6e4e,map:plaster,roughness:.95}),wood=std({color:0x4a2c16,roughness:.7}),dark=std({color:0x24150a,roughness:.8}),
         brass=MAT.brass||std({color:0xb08d3a,metalness:.6,roughness:.4}),paperMat=std({color:0xeee2c4,roughness:.95,side:THREE.DoubleSide}),blue=std({color:0x2f4f6a,roughness:.8});
       add(own(new THREE.BoxGeometry(w,.3,d)),std({map:tiles,roughness:.85}),cx,-.15,cz,root);
       // A painted wooden ceiling under beams.
-      const ceiling=own(canvasTexture((c,W,H)=>{c.fillStyle='#3a2210';c.fillRect(0,0,W,H);c.strokeStyle='#b0883a';c.lineWidth=3;
-        for(let y=0;y<H;y+=64)for(let x=0;x<W;x+=64){c.beginPath();for(let p=0;p<8;p++){const a=p/8*Math.PI*2+Math.PI/8;c.lineTo(x+32+Math.cos(a)*22,y+32+Math.sin(a)*22)}c.closePath();c.stroke();c.fillStyle='#7a2a1a';c.beginPath();c.arc(x+32,y+32,6,0,7);c.fill()}},256,256));
-      ceiling.wrapS=ceiling.wrapT=THREE.RepeatWrapping;ceiling.repeat.set(w/3,d/3);
+      const ceiling=own(canvasTexture((c,W,H)=>{c.fillStyle='#2a180a';c.fillRect(0,0,W,H);c.strokeStyle='#7a5a28';c.lineWidth=2;
+        for(let y=0;y<H;y+=64)for(let x=0;x<W;x+=64){c.beginPath();for(let p=0;p<8;p++){const a=p/8*Math.PI*2+Math.PI/8;c.lineTo(x+32+Math.cos(a)*22,y+32+Math.sin(a)*22)}c.closePath();c.stroke();c.fillStyle='#5a2012';c.beginPath();c.arc(x+32,y+32,5,0,7);c.fill()}},256,256));
+      ceiling.wrapS=ceiling.wrapT=THREE.RepeatWrapping;ceiling.repeat.set(w/2,d/2);
       box(w,.2,d,std({map:ceiling,roughness:.8}),cx,h+.1,cz,root);for(let i=0;i<7;i++)box(.22,.24,d,wood,x0+1+i*(w-2)/6,h-.12,cz,root);
       // North, east and west walls; the south wall is the arcade.
       for(const [bx,bz,bw,bd] of [[cx,z0,w,.3],[x0,cz,.3,d],[x1,cz,.3,d]])box(bw,h,bd,wall,bx,h/2,bz,root);
@@ -216,7 +216,7 @@
       const ow=2.4,sill=.95,spring=3,apex=4.3,centres=[-5.4,-1.8,1.8,5.4];
       for(const ax of centres){const hole=new THREE.Path();hole.moveTo(ax-ow/2,sill);hole.lineTo(ax+ow/2,sill);hole.lineTo(ax+ow/2,spring);
         hole.quadraticCurveTo(ax+ow/2,spring+(apex-spring)*.75,ax,apex);hole.quadraticCurveTo(ax-ow/2,spring+(apex-spring)*.75,ax-ow/2,spring);hole.lineTo(ax-ow/2,sill);shape.holes.push(hole)}
-      const front=new THREE.MeshStandardMaterial({color:0xe0d0b0,map:wall.map,roughness:.95,side:THREE.DoubleSide});own(front);
+      const front=new THREE.MeshStandardMaterial({color:0xa88a64,map:wall.map,roughness:.95,side:THREE.DoubleSide});own(front);
       for(const dz of [-.15,.15])add(own(new THREE.ShapeGeometry(shape,6)),front,cx,0,z1+dz,root);
       for(const ax of centres){box(ow,.06,.36,std({color:0xcbb894,roughness:.9}),cx+ax,sill,z1,root);for(const s of [-1,1])box(.04,spring-sill,.3,std({color:0xcbb894,roughness:.9}),cx+ax+s*ow/2,(sill+spring)/2,z1,root)}
       const view=own(canvasTexture((c,W,H)=>{
@@ -296,7 +296,7 @@
         glows=new THREE.InstancedMesh(own(new THREE.CylinderGeometry(.11,.14,.3,8)),std({color:0xffe0a0,emissive:0xffb050,emissiveIntensity:1.6,roughness:.5}),spots.length),dummy=new THREE.Object3D();
       spots.forEach(([x,z],i)=>{dummy.position.set(x,h-1.3,z);dummy.updateMatrix?.();bodies.setMatrixAt?.(i,dummy.matrix);glows.setMatrixAt?.(i,dummy.matrix);cyl(.005,.005,1.1,brass,x,h-.55,z,root,4)});
       root.add(bodies,glows);mark(bodies,card('lantern'));
-      for(const lx of [cx-3.6,cx+3.6]){const light=new THREE.PointLight(0xffc888,6,16,1.6);light.position.set(lx,h-1.6,cz);root.add(light)}}
+      for(const lx of [cx-3.6,cx+3.6]){const light=new THREE.PointLight(0xffb060,3.2,11,2);light.position.set(lx,h-1.6,cz);root.add(light)}}
     // The way back: an astrolabe hung on a post by the arcade's west end.
     function buildBack(x,z,brass){
       const g=new THREE.Group();g.position.set(x,0,z);root.add(g);
@@ -373,6 +373,8 @@
       if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate();
       else if(root&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==b.userData.home.parent))unload();
       if(!inside||!root)return;
+      // Night in Baghdad: the library's own ambient and moonlight turned down, so the lanterns light the room (as at Walden).
+      if(ambient)ambient.intensity*=.3;if(moonlight)moonlight.intensity*=.35;
       if(sphere&&!isReduced())sphere.rotation.y+=dt*.12;
       if(writing&&euclid){writing.t+=dt;euclid.progress=isReduced()?1:Math.min(1,writing.t/4.5);redrawEuclid();if(euclid.progress>=1)writing=null}}
     return {contains,floorAt,allowed,blocks,interact,update,enter,leave,activate,unload,catalogue,room:ROOM,porch:PORCH,star:STAR_AT,arrive:ARRIVE,back:BACK,groups:GROUPS,desks:DESKS,stars:STARS,euclid:EUCLID,cards:CARDS,seatBooks:seatIds,

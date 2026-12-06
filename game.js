@@ -3668,7 +3668,7 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
     }
     // The House of Wisdom (house-of-wisdom.js): Baghdad about 830, reached by the astrolabe in the court at Ephesus. Its
     // books in Arabic read right to left; its secret is the translator's desk left in the middle of a word.
-    var houseOfWisdom=window.createHouseOfWisdom?.({THREE,scene,MAT,player,interactables,registerSeat,canvasTexture,bookMaterial,showNotice,playSample,celsus:celsusRoom,
+    var houseOfWisdom=window.createHouseOfWisdom?.({THREE,scene,MAT,player,ambient,moon,interactables,registerSeat,canvasTexture,bookMaterial,showNotice,playSample,celsus:celsusRoom,
       findBook:id=>books.find(b=>b.id===id),arrivals:Object.fromEntries(['wisdom-arabic','wisdom-translated','wisdom-history','wisdom-mahjar','wisdom-euclid'].map(k=>[k,arrivalIds(k)])),
       analytics:window.libraryAnalytics,isHolding:()=>!!selected,move:forestMove,storage:localStorage,search:location.search,isReduced:()=>reducedMotion})||null;
     if(houseOfWisdom){
