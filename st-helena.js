@@ -51,6 +51,8 @@
   };
   const SOURCES={castle:944,tomb:944,british:944,clouds:944,freedom:944,sixty:944,backs:944,speck:6317,face:6317,beacon:6317,tragedies:6317,crime:6317,cook:8106,themistocles:28934,questions:53967,ball:53967,ageless:22475};
   const q=key=>`“${QUOTES[key]}”`;
+  // The Sentinel's page of letters, cropped to the librarian's own letter (from the paper's PDF), framed and opened in the picture card.
+  const SENTINEL={file:'sthelena-sentinel',title:'The Sentinel, 3 December 2026',credit:'The Sentinel, Vol. 15, Issue 36, page 2 (South Atlantic Media Services, Jamestown, St Helena): the librarian’s letter, as printed.'};
   const CARDS={
     sign:['St Helena','A volcanic island in the South Atlantic, about seventeen kilometres long, nearly two thousand kilometres off the coast of south-west Africa. Its town, Jamestown, lies in a narrow valley running down to the sea, and about four and a half thousand people live on the island. They call themselves Saints. It is a British Overseas Territory, with Ascension and Tristan da Cunha.'],
     sentinel:['The Sentinel, 3 December 2026','The Sentinel, St Helena’s weekly newspaper, published by South Atlantic Media Services in Jamestown, printed the librarian’s letter about this room among its readers’ letters on page 2 of its issue of Thursday 3 December 2026 (Vol. 15, Issue 36), with a picture of the library’s opening screen. It is framed here, in the room it describes.'],
@@ -155,8 +157,10 @@
           c.font=`italic ${Math.round(W*.05)}px Georgia`;c.fillText('Dear Editor,',W*.08,H*.29);
           c.fillStyle='#8f8a7e';for(let y=H*.33;y<H*.94;y+=H*.022)c.fillRect(W*.08,y,W*.84*(Math.round(y)%7<5?1:.55),3);
           c.fillStyle='#1b1b1b';c.font=`${Math.round(W*.04)}px Georgia`;c.fillText('Colm O’Connor, Librarian',W*.08,H*.965)},512,720));
-        const g=new THREE.Group();g.position.set(cx,1.7,z1-.2);g.rotation.y=Math.PI;root.add(g);const data=card('sentinel');
-        mark(box(.62,.84,.04,MAT.darkWood||std({color:0x2c1c12,roughness:.6}),0,0,0,g),data);mark(add(own(new THREE.PlaneGeometry(.54,.76)),std({map:paper,roughness:.9}),0,0,.025,g),data)}
+        const g=new THREE.Group();g.position.set(cx,1.7,z1-.2);g.rotation.y=Math.PI;root.add(g);const data={...card('sentinel'),type:'sthelena-sentinel',action:'READ THE LETTER'};
+        // The drawn page stands in until the cutting itself (the letter as printed) has loaded.
+        const sheet=std({map:paper,roughness:.9});mark(box(.62,.9,.04,MAT.darkWood||std({color:0x2c1c12,roughness:.6}),0,0,0,g),data);mark(add(own(new THREE.PlaneGeometry(.54,.82)),sheet,0,0,.025,g),data);
+        try{new THREE.TextureLoader().load(`${pictures}${SENTINEL.file}-wall.jpg`,texture=>{if(!root)return texture.dispose?.();texture.colorSpace=THREE.SRGBColorSpace;own(texture);sheet.map=texture;sheet.needsUpdate=true})}catch(e){}}
       // Cards on the walls by the pillars: the island's history, small brass plates.
       const plate=(key,x,z,yaw)=>{const p=add(own(new THREE.PlaneGeometry(.42,.26)),std({color:0xb08d3a,metalness:.6,roughness:.4}),x,1.45,z,root);p.rotation.y=yaw;mark(p,card(key))};
       plate('found',x0+.19,cz+1.85,Math.PI/2);plate('napoleon',x0+.19,cz-1.05,Math.PI/2);plate('africans',x1-.19,cz+1.85,-Math.PI/2);plate('boers',x1-.19,cz-1.05,-Math.PI/2);
@@ -307,6 +311,7 @@
       if(data.type==='sthelena-exit'){leave();return true}
       if(data.type==='sthelena-picture'){const p=PICTURES[data.picture];if(showPicture)showPicture({kicker:'ST HELENA',title:p.title,src:`${pictures}${p.file}.jpg`,caption:data.author,credit:p.credit});else showNotice(`${p.title}: ${data.author}`,12);return true}
       if(data.type==='sthelena-jonathan'){showNotice(`${data.title}: ${data.author}`,16);return true}
+      if(data.type==='sthelena-sentinel'){if(showPicture)showPicture({kicker:'ST HELENA',title:SENTINEL.title,src:`${pictures}${SENTINEL.file}.jpg`,caption:data.author,credit:SENTINEL.credit});else showNotice(`${data.title}: ${data.author}`,13);return true}
       if(data.type==='sthelena-card'){showNotice(`${data.title}: ${data.author}`,data.author.length>320?18:data.author.length>160?13:9);return true}
       return false}
 
@@ -324,7 +329,7 @@
       if(!inside||!root)return;
       tend(dt);
       if(jonathan){jonathan.position.set(jon.x,0,jon.z);jonathan.rotation.y=jon.yaw;const neck=jonathan.userData.neck;if(neck)neck.rotation.x=jon.mode==='grazing'?.35+.12*Math.sin(t*.8):jon.mode==='arrived'?-.25:0}}
-    return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,catalogue,room:ROOM,lawn:LAWN,bench:BENCH,groups:GROUPS,own:OWN,quotes:QUOTES,sources:SOURCES,cards:CARDS,pictures:PICTURES,jonathan:jon,
+    return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,catalogue,room:ROOM,lawn:LAWN,bench:BENCH,groups:GROUPS,own:OWN,quotes:QUOTES,sources:SOURCES,cards:CARDS,pictures:PICTURES,sentinel:SENTINEL,jonathan:jon,
       get built(){return !!root},get books(){return books.slice()},get found(){return wasFound()},zoneAt:(x,z)=>contains(x,z)?'st-helena':null,inRoom,onLawn};
   };
 })();

@@ -92,6 +92,13 @@ test('the pictures are public-domain files the workflow fetched, and looked at, 
     const frame=h.interactables.find(o=>o.userData.type==='sthelena-picture'&&o.userData.picture===key);assert.ok(frame,key);h.r.interact(frame);assert.equal(h.shown.at(-1).src,`assets/pictures/${p.file}.jpg`)}
   assert.equal(Object.keys(h.r.pictures).length,6);
 });
+test('the Sentinel cutting is the letter as printed, and opens large',()=>{
+  const h=island();h.r.enter();const s=h.r.sentinel;
+  for(const f of [`${s.file}.jpg`,`${s.file}-wall.jpg`])assert.ok(fs.existsSync(`assets/pictures/${f}`),f);
+  assert.match(s.credit,/The Sentinel, Vol\. 15, Issue 36, page 2/);assert.doesNotMatch(s.credit,/Liam/);
+  const frame=h.interactables.find(o=>o.userData.type==='sthelena-sentinel');assert.ok(frame);h.r.interact(frame);
+  assert.equal(h.shown.at(-1).src,`assets/pictures/${s.file}.jpg`);assert.equal(h.shown.at(-1).title,'The Sentinel, 3 December 2026');
+});
 
 test('the secret: stand still on the lawn and Jonathan comes over, and Lawrence’s Tortoises is left on the bench, for good',()=>{
   const h=island();h.r.enter();const jon=h.r.jonathan,start={x:jon.x,z:jon.z},count=h.r.books.length;assert.ok(!h.r.found);
