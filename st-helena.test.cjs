@@ -79,6 +79,7 @@ test('every quotation is in its book, and every quotation on a card is one of th
   for(const [key,line] of Object.entries(h.r.quotes)){const id=h.r.sources[key];assert.ok(id,`${key} has a source`);assert.ok(letters(text(id)).includes(letters(line)),`${key} (${id}): ${line}`)}
   for(const [key,[,body]] of Object.entries(h.r.cards))for(const [,quoted] of body.matchAll(/“([^”]+)”/g))assert.ok(Object.values(h.r.quotes).includes(quoted),`${key}: “${quoted}”`);
   for(const [,quoted] of source.matchAll(/q\('([a-z]+)'\)/g))assert.ok(h.r.quotes[quoted],quoted);
+  assert.match(h.r.cards.sentinel[1],/3 December 2026/);assert.match(h.r.cards.sentinel[1],/Vol\. 15, Issue 36/);assert.doesNotMatch(h.r.cards.sentinel[1],/Liam/,'the card names the paper, not the journalist');
   for(const fact of [/1502/,/1659/])assert.match(h.r.cards.found[1],fact);assert.match(h.r.cards.napoleon[1],/5 May 1821/);assert.match(h.r.cards.napoleon[1],/1840/);assert.match(h.r.cards.jonathan[1],/1882/);
   for(const [key,[,body]] of Object.entries(h.r.cards))assert.doesNotMatch(body,/oldest (tortoise|animal) (in|on) (the )?(world|earth)/i,`${key} keeps Jonathan’s age to what is thought`);
 });
