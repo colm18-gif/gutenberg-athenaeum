@@ -209,7 +209,7 @@
         c.textAlign='center';c.fillStyle='#1f3a26';c.font='bold 44px Georgia';c.fillText('ÉIRE · EUSKADI',W/2,92);c.font='italic 24px Georgia';c.fillStyle='#5a2a1a';c.fillText('handball and pelota',W/2,128);
         lauburu(c,W/2,184,46,'#8a2a1e');
         const years=[['1527','the statutes of Galway'],['1932','Aramendi and Urcelay in Dublin'],['2002','the link taken up again'],['2004','Azkoitia'],['2005','Roscommon'],['2006','Segura'],['2012','World Championships, Ireland']];
-        years.forEach(([y,t],i)=>{const ty=258+i*52;c.fillStyle='#1f3a26';c.font='bold 30px Georgia';c.textAlign='right';c.fillText(y,W*.36,ty);c.textAlign='left';c.font='22px Georgia';c.fillStyle='#2a1a0a';c.fillText(t,W*.41,ty)});
+        years.forEach(([y,t],i)=>{const ty=258+i*52;c.fillStyle='#1f3a26';c.font='bold 30px Georgia';c.textAlign='right';c.fillText(y,W*.3,ty);c.textAlign='left';c.font='22px Georgia';c.fillStyle='#2a1a0a';c.fillText(t,W*.35,ty)});
         c.textAlign='center';c.font='italic 21px Georgia';c.fillStyle='#5a2a1a';c.fillText('For Tom O’Connor of Dungarvan,',W/2,H-86);c.fillText('International Officer of Irish handball',W/2,H-56)},512,700));
       const data={type:'basque-link',title:IRELAND.title,author:'Irish handball and Basque pelota, 1932 to 2012, and Tom O’Connor of Dungarvan, who went to the Basque Country in 2002.',text:IRELAND.text,url:IRELAND.url,action:'READ'};
       const g=new THREE.Group();g.position.set(x-.17,1.68,z);g.rotation.y=-Math.PI/2;root.add(g);
