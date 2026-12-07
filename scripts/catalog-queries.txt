@@ -1,1 +1,7 @@
-page https://www.hoganstand.com/county/handball/article/index/62586
+page https://www.euskalpilota.eus/pub/contacto.asp?idioma=eu
+page https://www.euskalpilota.eus/pub/federacion.asp?idioma=eu
+page https://www.euskalpilota.eus/pub/home.asp?idioma=es
+page https://www.berria.eus/harremana
+page https://www.berria.eus/kontaktua/
+page https://www.berria.eus/zerbitzuak
+page https://www.berria.eus/berria
