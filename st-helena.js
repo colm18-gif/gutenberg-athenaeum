@@ -53,6 +53,7 @@
   const q=key=>`“${QUOTES[key]}”`;
   const CARDS={
     sign:['St Helena','A volcanic island in the South Atlantic, about seventeen kilometres long, nearly two thousand kilometres off the coast of south-west Africa. Its town, Jamestown, lies in a narrow valley running down to the sea, and about four and a half thousand people live on the island. They call themselves Saints. It is a British Overseas Territory, with Ascension and Tristan da Cunha.'],
+    sentinel:['The Sentinel, 3 December 2026','The Sentinel, St Helena’s weekly newspaper, published by South Atlantic Media Services in Jamestown, printed the librarian’s letter about this room among its readers’ letters on page 2 of its issue of Thursday 3 December 2026 (Vol. 15, Issue 36), with a picture of the library’s opening screen. It is framed here, in the room it describes.'],
     found:['1502 and 1659','Portuguese sailors found the island uninhabited in 1502 and named it for Saint Helena. The English East India Company settled it in 1659 as a place for its ships to take on water and food on the long way home from India, and named the town for James, Duke of York.'],
     plantation:['Plantation House',`The governors’ house, built for the East India Company in 1792 in the green hills in the middle of the island, where Darwin found ${q('british')}. Joshua Slocum, sailing round the world alone, stayed there in 1898 and was put in the haunted west room, ${q('face')}. When he sailed, ${q('beacon')}.`],
     jonathan:['Jonathan',`A giant tortoise from the Seychelles, brought to St Helena in 1882 already full grown, so hatched in about 1832 or before. He was photographed at Plantation House a few years after he came, and he is still here, with the governor’s other tortoises: thought to be the oldest living land animal. Darwin watched a tortoise on another island: ${q('sixty')}. Jonathan is not to be hurried. Stand still on the lawn, and he may come over.`],
@@ -146,6 +147,16 @@
       hang('governor',cx-2.45,1.85,z1-.2,Math.PI,1.05);hang('jonathan',cx+2.45,1.85,z1-.2,Math.PI,.9);
       hang('longwood',x0+.2,2.6,cz-1.75,Math.PI/2,.7);hang('dwelling',x1-.2,2.6,cz-1.75,-Math.PI/2,.75);
       hang('ladder',cx-1.15,1.3,z1-.2,Math.PI,.42);hang('space',cx+1.15,1.3,z1-.2,Math.PI,.62);
+      // The Sentinel's page of letters of 3 December 2026, framed over the table between Jacob's Ladder and the island from space.
+      {const paper=own(canvasTexture((c,W,H)=>{c.fillStyle='#f2eee3';c.fillRect(0,0,W,H);c.fillStyle='#1b1b1b';c.textAlign='center';
+          c.font=`bold ${Math.round(W*.115)}px Georgia`;c.fillText('THE SENTINEL',W/2,H*.1);c.fillRect(W*.06,H*.125,W*.88,4);
+          c.font=`italic ${Math.round(W*.04)}px Georgia`;c.fillText('Thursday 03 December 2026 · page 2',W/2,H*.165);
+          c.textAlign='left';c.font=`bold ${Math.round(W*.06)}px Georgia`;c.fillText('YOUR LETTERS',W*.08,H*.235);
+          c.font=`italic ${Math.round(W*.05)}px Georgia`;c.fillText('Dear Editor,',W*.08,H*.29);
+          c.fillStyle='#8f8a7e';for(let y=H*.33;y<H*.94;y+=H*.022)c.fillRect(W*.08,y,W*.84*(Math.round(y)%7<5?1:.55),3);
+          c.fillStyle='#1b1b1b';c.font=`${Math.round(W*.04)}px Georgia`;c.fillText('Colm O’Connor, Librarian',W*.08,H*.965)},512,720));
+        const g=new THREE.Group();g.position.set(cx,1.7,z1-.2);g.rotation.y=Math.PI;root.add(g);const data=card('sentinel');
+        mark(box(.62,.84,.04,MAT.darkWood||std({color:0x2c1c12,roughness:.6}),0,0,0,g),data);mark(add(own(new THREE.PlaneGeometry(.54,.76)),std({map:paper,roughness:.9}),0,0,.025,g),data)}
       // Cards on the walls by the pillars: the island's history, small brass plates.
       const plate=(key,x,z,yaw)=>{const p=add(own(new THREE.PlaneGeometry(.42,.26)),std({color:0xb08d3a,metalness:.6,roughness:.4}),x,1.45,z,root);p.rotation.y=yaw;mark(p,card(key))};
       plate('found',x0+.19,cz+1.85,Math.PI/2);plate('napoleon',x0+.19,cz-1.05,Math.PI/2);plate('africans',x1-.19,cz+1.85,-Math.PI/2);plate('boers',x1-.19,cz-1.05,-Math.PI/2);

@@ -458,7 +458,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   keep to what is attested (Jonathan came from the Seychelles in 1882, full grown; "thought to be" the oldest living land
   animal, never more). The secret is Jonathan: a reader who stands still on the lawn within reach brings him over at a
   tortoise's pace (`PACE`); the first time he arrives Lawrence's Tortoises (`st-helena-jonathan`) is on the bench, found
-  for good (`athenaeum-sthelena-jonathan`; `?jonathan`). Slocum slept in Plantation House's haunted west room in 1898.
+  for good (`athenaeum-sthelena-jonathan`; `?jonathan`). Slocum slept in Plantation House's haunted west room in 1898. Over the table, between Jacob's Ladder and the island from space, hangs a drawn cutting of The Sentinel's page of letters of 3 December 2026 (Vol. 15, Issue 36), which printed the librarian's letter about the room (card `sentinel`; it names the paper, not its editor).
   Every quotation (`QUOTES`, `SOURCES`) is checked by a test.
 - Norfolk Island (`norfolk-island.js`, the house x 2600, z 1800, its verandah to the south; `?room=norfolk`,
   `norfolk-island`, `kingston`, `sirius`, `morayshire`): the fifth bottle, Pitcairn's sequel. A room in a stone house of
@@ -703,7 +703,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   plate is half broken away), Tardets (only the stands), and the Kutxa Fototeka's photographs (CC BY-SA). Beside them,
   on the east wall north of the window, a drawn panel, ÉIRE · EUSKADI (`IRELAND`, `buildIreland`; 5 December 2026): Irish
   handball and Basque pelota from 1932 (Aramendi and Urcelay in Dublin) through the 2002 delegation to Azkoitia 2004,
-  Roscommon 2005 and Segura 2006, dedicated to Tom O'Connor of Dungarvan, the owner's father, International Officer of Irish handball on
+  Roscommon 2005 and Segura 2006, and the Basque Pelota Federation at the World Handball Council's World Championships in Ireland in 2012 (added at the federation's word, 7 December 2026, after it checked the panel), dedicated to Tom O'Connor of Dungarvan, the owner's father, International Officer of Irish handball on
   that delegation; its card (game.js's `openLinkCard`) opens his history of handball on US Handball's site. Every fact on
   it was read in its source through the Catalogue lookup's `page <url>` line (HoganStand 20 June 2006, the Irish Examiner
   29 September 2004, the Eirball archive, his essay); it quotes nobody. Add to it only what a source read that way says. Beside it on the same wall, south of the window over the txalaparta, hangs the owner's own photograph of the Basque players' visit to Tyrone in 2005 (he first said 2006, then corrected it), his father at the back (`tyrone` in `PICTURES`, `family:true`, its credit without the family's name at the owner's wish; 6 December 2026): the one picture there not from Commons. Its 1545 scan (`Linguae Vasconum primitiae (1545).djvu`) is public domain,

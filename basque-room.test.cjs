@@ -125,13 +125,13 @@ test('the pelota pictures are public domain, fetched and kept (the family photog
   assert.ok(game.includes('showPicture:showRoomPicture,pictures:\'assets/pictures/\''),'game.js hands over the picture card');
 });
 
-test('Éire · Euskadi: the panel on the east wall tells handball and pelota from 1932 to 2006 and opens Tom O’Connor’s history',()=>{
+test('Éire · Euskadi: the panel on the east wall tells handball and pelota from 1932 to 2012 and opens Tom O’Connor’s history',()=>{
   const opened=[],{r,interactables}=room({openLink:p=>opened.push(p)});r.activate();
   const panel=interactables.find(o=>o.userData.type==='basque-link');assert.ok(panel,'the panel is hung');
   const {cx,cz,w}=r.room;assert.ok(Math.abs(panel.parent.position.x-(cx+w/2-.17))<.01,'on the east wall');
   const z=panel.parent.position.z-cz;assert.ok(z+.4<-1.7-1.35&&z-.4>-4.5+.4,'between the corner post and the window’s shutter');
   r.interact(panel);assert.equal(opened.at(-1).url,'https://www.ushandball.org/about/history-of-handball/');assert.equal(opened.at(-1).text,r.ireland.text,'the card tells the whole story');assert.ok(panel.userData.author.length<120,'a short line while looked at');
-  const text=r.ireland.text;for(const fact of ['1932','José Aramendi','Manuel Urcelay','2002','International Officer, Tom O’Connor','Azkoitia in 2004','Roscommon in 2005','Segura in 2006','1527'])assert.ok(text.includes(fact),fact);
+  const text=r.ireland.text;for(const fact of ['1932','José Aramendi','Manuel Urcelay','2002','International Officer, Tom O’Connor','Azkoitia in 2004','Roscommon in 2005','Segura in 2006','In 2012 the Basque Pelota Federation came to Ireland','1527'])assert.ok(text.includes(fact),fact);
   assert.ok(!/[“”"]/.test(text),'it quotes nobody');
   assert.ok(game.includes('openLink:openLinkCard,'),'game.js hands over the link card');
 });
