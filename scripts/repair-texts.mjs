@@ -12,11 +12,12 @@
 //   node scripts/repair-texts.mjs --missing list the catalogue's Gutenberg books that have no bundled text
 import fs from 'node:fs';
 import path from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 import zlib from 'node:zlib';
 import {download,textMatches,titleMatches,header,surname,languageMatches} from './daily-room.mjs';
 import {loadCatalogue} from './book-pages.mjs';
 
-const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..'),BUNDLED=path.join(root,'texts/bundled-gzip');
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),BUNDLED=path.join(root,'texts/bundled-gzip');
 
 export function damaged(){
   const out=[];
@@ -94,4 +95,4 @@ async function main(){
   if(fixed<broken.length)process.exitCode=1;
   await bundleMissing();
 }
-if(import.meta.url===`file://${process.argv[1]}`)await main();
+if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href)await main();
