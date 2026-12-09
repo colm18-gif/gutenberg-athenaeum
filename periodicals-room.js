@@ -280,4 +280,3 @@
     return {contains,floorAt,allowed,interact,update,enter,activate,unload,featured,gazetteText,addDoorHook,door:DOOR,room:ROOM,notes:NOTES,writingIe:WRITING_IE,get built(){return !!root},get books(){return books.slice()},get kelmscottFound(){return !!press?.found},zoneAt:(x,z)=>contains(x,z)?'periodicals-room':null};
   };
 })();
-
