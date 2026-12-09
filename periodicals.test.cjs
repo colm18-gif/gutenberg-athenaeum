@@ -35,3 +35,17 @@ test('The After Dark Gazette prints tonight’s room, the latest signatures and 
   assert.match(g.date,/28 September 2026/);
   assert.ok(api.notes.length>=9);
 });
+
+test('the Writing.ie clipping is framed in the Periodicals Room and opens the published article',()=>{
+  const context={window:{}};vm.runInNewContext(room,context);
+  const noop=()=>{};let opened='';
+  const THREE=new Proxy({},{get:()=>function(){return {position:{set:noop,clone(){return this}},rotation:{set:noop},add:noop,name:'',scale:{set:noop}}}});
+  const api=context.window.createPeriodicalsRoom({THREE,scene:{add:noop},MAT:{},player:{pos:{x:0,z:0}},interactables:[],canvasTexture:()=>({}),bookMaterial:noop,findBook:noop,
+    openExternal:url=>{opened=url;return true},showNotice:noop,move:noop});
+  assert.equal(api.writingIe.title,'Library After Dark');
+  assert.equal(api.writingIe.credit,'Writing.ie');
+  assert.match(room,/periodicals-writing-ie/);
+  assert.equal(api.interact({userData:{type:'periodicals-writing-ie'}}),true);
+  assert.equal(opened,'https://www.writing.ie/news/library-after-dark/');
+});
+
