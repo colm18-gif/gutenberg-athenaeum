@@ -30,9 +30,10 @@
   ];
 
   window.createPeriodicalsRoom=function(options){
-    const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals=()=>[],notes={},news=()=>({}),showNotice,playSample,move,analytics,isHolding=()=>false,today=()=>new Date(),registerSeat=null,doorKit=null,kelmscott=null,storage=window.localStorage}=options;
+    const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals=()=>[],notes={},news=()=>({}),showNotice,playSample,move,analytics,isHolding=()=>false,today=()=>new Date(),registerSeat=null,doorKit=null,kelmscott=null,storage=window.localStorage,openExternal=url=>window.open(url,'_blank','noopener,noreferrer')}=options;
     const DOOR={x:0,z:30.45,yaw:Math.PI};
     const ROOM={cx:-330,cz:100,w:16,d:14,h:5};
+    const WRITING_IE={url:'https://www.writing.ie/news/library-after-dark/',title:'Library After Dark',credit:'Writing.ie'};
     const PRELOAD=7,KEEP=25;
     let root=null,time=0,lastNeeded=-1e9,gazette=null,press=null;
     // Other rooms that open off this one hang their doors in it while it is built (the bindery, behind the press).
@@ -141,6 +142,15 @@
       for(const s of sheets)mark(s,{type:'periodicals-gazette',title:'Papers on their sticks',author:'Tonight’s Gazette, several copies deep.',action:'READ THE GAZETTE'});
       const clockFace=own(canvasTexture((c,W,H)=>{c.fillStyle='#efe6cf';c.beginPath();c.arc(W/2,H/2,W/2-4,0,7);c.fill();c.strokeStyle='#2a1c12';c.lineWidth=6;c.stroke();c.fillStyle='#2a1c12';c.textAlign='center';c.font='bold 22px Georgia';for(let i=1;i<=12;i++){const a=i/12*Math.PI*2;c.fillText(['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][i-1],W/2+Math.sin(a)*(W/2-28),H/2-Math.cos(a)*(W/2-28)+8)}},256,256));
       const clock=add(own(new THREE.CircleGeometry(.5,28)),own(new THREE.MeshStandardMaterial({map:clockFace,roughness:.8})),rackX+.12,3.6,cz-1,root);clock.rotation.y=-Math.PI/2;
+      // A framed notice of the library's feature in Writing.ie, above the hanging papers.
+      {const clipping=own(canvasTexture((c,W,H)=>{c.fillStyle='#eee8d8';c.fillRect(0,0,W,H);c.fillStyle='#5e3028';c.textAlign='center';c.font=`bold ${Math.round(W*.09)}px Georgia`;c.fillText('WRITING.IE',W/2,H*.14);c.fillStyle='#9a7848';c.fillRect(W*.08,H*.19,W*.84,4);
+          c.fillStyle='#30251d';c.font=`italic ${Math.round(W*.055)}px Georgia`;c.fillText('A library after dark',W/2,H*.34);c.font=`bold ${Math.round(W*.075)}px Georgia`;c.fillText('Library After Dark',W/2,H*.51);
+          c.fillStyle='#7d7568';c.fillRect(W*.17,H*.64,W*.66,3);c.fillRect(W*.22,H*.71,W*.56,3);c.fillRect(W*.3,H*.78,W*.4,3);
+          c.fillStyle='#6b4c32';c.font=`${Math.round(W*.045)}px Georgia`;c.fillText('A feature in Writing.ie',W/2,H*.9)},512,640));
+        const frame=new THREE.Group();frame.position.set(cx+w/2-.24,3.72,cz+3.15);frame.rotation.y=-Math.PI/2;root.add(frame);
+        const data={type:'periodicals-writing-ie',title:WRITING_IE.title,author:'A feature about Library After Dark, published by Writing.ie. Select to open the article.',action:'OPEN ARTICLE'};
+        mark(box(1.45,1.8,.12,MAT.darkWood,0,0,0,frame),data);
+        mark(add(own(new THREE.PlaneGeometry(1.19,1.54)),own(new THREE.MeshStandardMaterial({map:clipping,roughness:.92})),0,0,.071,frame),data)}
       // The lectern by the door with tonight's featured number.
       const pick=featured(list);
       if(pick){const lx=cx-3.4,lz=cz+d/2-2.4;box(.5,1.05,.4,MAT.darkWood,lx,.52,lz,root);const top=box(.8,.05,.6,MAT.darkWood,lx,1.1,lz,root);top.rotation.x=.3;block(lx,lz,.8,.7);
@@ -246,6 +256,7 @@
       if(data.type==='periodicals-door'){through(data,enter);return true}
       if(data.type==='periodicals-exit'){through(data,()=>{move(DOOR.x+Math.sin(DOOR.yaw)*1.9,DOOR.z+Math.cos(DOOR.yaw)*1.9,DOOR.yaw+Math.PI);playSample?.('doorOpen',.8,1);showNotice('The Grand Hall again, under the clock.',3)});return true}
       if(data.type==='periodicals-gazette'){playSample?.('pageTurn',.5,1);readGazette();return true}
+      if(data.type==='periodicals-writing-ie'){const opened=openExternal?.(WRITING_IE.url);if(opened===false||opened==null)showNotice(`Writing.ie: ${WRITING_IE.url}`,8);return true}
       if(data.type==='periodicals-card'){showNotice(`${data.title}: ${data.author}`,7);return true}
       if(data.type==='periodicals-press'){pullPress();return true}
       if(data.type==='periodicals-kelmscott'){kelmscott?.open();return true}
@@ -266,6 +277,7 @@
     }
     buildDoor();
     function addDoorHook(hook){doorHooks.push(hook);if(root)hook(root,{mark,own,doorKit,room:ROOM})}
-    return {contains,floorAt,allowed,interact,update,enter,activate,unload,featured,gazetteText,addDoorHook,door:DOOR,room:ROOM,notes:NOTES,get built(){return !!root},get books(){return books.slice()},get kelmscottFound(){return !!press?.found},zoneAt:(x,z)=>contains(x,z)?'periodicals-room':null};
+    return {contains,floorAt,allowed,interact,update,enter,activate,unload,featured,gazetteText,addDoorHook,door:DOOR,room:ROOM,notes:NOTES,writingIe:WRITING_IE,get built(){return !!root},get books(){return books.slice()},get kelmscottFound(){return !!press?.found},zoneAt:(x,z)=>contains(x,z)?'periodicals-room':null};
   };
 })();
+
