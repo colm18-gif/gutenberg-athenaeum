@@ -77,3 +77,7 @@ the public domain under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1
 | `cat-meow-1.ogg`, `cat-meow-2.ogg` | Joseph Sardin, “Small mewing of a cat” (#0098), BigSoundBank: the third and fourth of its four mews. https://bigsoundbank.com/small-mewing-of-a-cat-s0098.html |
 
 Processing: cut, high-passed at 180 Hz, faded, loudness normalised and encoded as Opus at 48 kb/s.
+
+### Burns Room window rain
+
+`rain-window.ogg` is a 2:23 mono loop made from Eryliaa's “Gentle Rain on Window” (Pixabay sound effect 350529): https://pixabay.com/sound-effects/nature-gentle-rain-on-window-350529/. The source is available under the Pixabay Content License: https://pixabay.com/service/license-summary/. It is downmixed to mono, resampled to 24 kHz, and encoded as Opus at 48 kb/s. The last four seconds are crossfaded into the first four seconds so the loop joins quietly. It is fetched only when the Burns Room is entered and is not fetched in low-bandwidth mode.

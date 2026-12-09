@@ -14,7 +14,7 @@
   const rand=(a,b)=>a+Math.random()*(b-a);
   const pick=list=>list[Math.floor(Math.random()*list.length)];
 
-  window.createRoomAmbience=function({audioCtx,master}){
+  window.createRoomAmbience=function({audioCtx,master},allowExternalSounds=()=>true){
     const ctx=audioCtx,sr=ctx.sampleRate;
     const bus=ctx.createGain();bus.gain.value=1;bus.connect(master);
 
@@ -219,7 +219,7 @@
       // The Waterford room: a coal fire in a Georgian room on the Mall, a clock on the landing, and now and then the river.
       'christmas-parlour':{beds:[['fire',.07],['air',.02]],ticks:[[1.1,'tock',.012]],events:[['crackle',.9,.035],['snap',.25,.03]]},
       'waterford-room':{beds:[['fire',.07],['air',.025]],ticks:[[1.2,'tock',.015]],events:[['crackle',.9,.035],['creak',.4,.03]]},
-      'burns-room':{beds:[['fire',.09],['air',.025]],ticks:[[1.1,'tock',.018]],events:[['crackle',36,.11],['snap',7,.09],['creak',.5,.03]]},
+      'burns-room':{beds:[['fire',.09],['window-rain',.045]],ticks:[[1.1,'tock',.018]],events:[['crackle',24,.055],['snap',7,.045],['creak',.5,.03]]},
       // The Canadian Room: a log room on a winter night, the box stove roaring, wind round the eaves, and now and then
       // a loon out on the lake (in winter they have gone south, but the room keeps one).
       'canada-room':{beds:[['fire',.08],['wind',.04]],events:[['crackle',24,.08],['snap',5,.07],['creak',.6,.035],['loon',.25,.035]]},
@@ -298,6 +298,12 @@
     // ---------- Beds ----------
     function loop(source){const node=ctx.createBufferSource();node.buffer=source;node.loop=true;node.loopStart=0;node.playbackRate.value=rand(.97,1.03);return node}
     function lfo(frequency,depth,target){const osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=frequency;gain.gain.value=depth;osc.connect(gain).connect(target);osc.start();return [osc,gain]}
+    let windowRainBuffer=null,windowRainPromise=null;
+    function loadWindowRain(){
+      if(windowRainBuffer)return Promise.resolve(windowRainBuffer);
+      if(!windowRainPromise)windowRainPromise=fetch('assets/audio/rain-window.ogg').then(response=>{if(!response.ok)throw new Error('Rain recording unavailable');return response.arrayBuffer()}).then(data=>ctx.decodeAudioData(data)).then(decoded=>(windowRainBuffer=decoded)).catch(error=>{windowRainPromise=null;throw error});
+      return windowRainPromise;
+    }
     function makeBed(kind,level,options={},out){
       const nodes=[],gain=ctx.createGain();gain.gain.value=level;gain.connect(out);nodes.push(gain);
       const filter=type=>{const f=ctx.createBiquadFilter();f.type=type;nodes.push(f);return f},start=node=>{node.start(ctx.currentTime+rand(0,.3));nodes.push(node);return node};
@@ -309,6 +315,12 @@
       else if(kind==='fire'){const src=start(loop(embers())),f=filter('bandpass');f.frequency.value=1500;f.Q.value=.6;src.connect(f).connect(gain);const low=start(loop(noise('brown'))),lf=filter('lowpass'),lg=ctx.createGain();lf.frequency.value=160;lg.gain.value=.6;nodes.push(lg);low.connect(lf).connect(lg).connect(gain)}
       else if(kind==='hum'){for(const [f,a] of [[50,.5],[100,.3],[150,.12]]){const osc=ctx.createOscillator(),g=ctx.createGain();osc.frequency.value=f;g.gain.value=a;osc.connect(g).connect(gain);start(osc);nodes.push(g)}gain.gain.value=level*.6}
       else if(kind==='insects'){const src=start(loop(noise('white'))),f=filter('bandpass');f.frequency.value=5200;f.Q.value=6;src.connect(f).connect(gain);nodes.push(...lfo(13,level*.5,gain.gain))}
+      else if(kind==='window-rain'&&allowExternalSounds()){
+        let disposed=false,source=null;
+        const pending={stop(){disposed=true;try{source?.stop()}catch(ignore){}},disconnect(){try{source?.disconnect()}catch(ignore){}}};
+        nodes.push(pending);
+        loadWindowRain().then(decoded=>{if(disposed)return;source=ctx.createBufferSource();source.buffer=decoded;source.loop=true;source.connect(gain);nodes.push(source);source.start(ctx.currentTime+rand(0,.3))}).catch(()=>{});
+      }
       return {gain,nodes,level,rises:!!options.rises};
     }
 
