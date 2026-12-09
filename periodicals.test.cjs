@@ -48,4 +48,3 @@ test('the Writing.ie clipping is framed in the Periodicals Room and opens the pu
   assert.equal(api.interact({userData:{type:'periodicals-writing-ie'}}),true);
   assert.equal(opened,'https://www.writing.ie/news/library-after-dark/');
 });
-
