@@ -96,4 +96,3 @@ async function main(){
   await bundleMissing();
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href)await main();
-
