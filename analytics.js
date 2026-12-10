@@ -1,9 +1,9 @@
-// Site-specific URL supplied by the owner from Plausible's installation screen.
-const PLAUSIBLE_SCRIPT_URL = 'https://plausible.io/js/pa-nD_g44fQQBbeVFD1ofS4k.js';
+// Umami Cloud website ID supplied by the owner.
+const UMAMI_WEBSITE_ID = 'afd81625-f318-4547-888c-835626833d04';
 // Site token from Cloudflare's Web Analytics screen (Add a site → libraryafterdark.space). Empty leaves the beacon off.
 const CLOUDFLARE_BEACON_TOKEN = '10c90b1abbfe4fe9a38a09f48adbfc7b';
 
-// Cloudflare Web Analytics counts page views only (no cookies, no events); Plausible below keeps the library's events.
+// Cloudflare Web Analytics counts page views only (no cookies, no events); Umami below keeps the library's events.
 (() => {
   if (!/^[0-9a-f]{32}$/.test(CLOUDFLARE_BEACON_TOKEN) || location.hostname !== 'libraryafterdark.space') return;
   const beacon = document.createElement('script');
@@ -14,23 +14,26 @@ const CLOUDFLARE_BEACON_TOKEN = '10c90b1abbfe4fe9a38a09f48adbfc7b';
 })();
 
 (() => {
-  const enabled = /^https:\/\/plausible\.io\/js\/pa-[A-Za-z0-9_-]+\.js$/.test(PLAUSIBLE_SCRIPT_URL)
-    && location.hostname === 'libraryafterdark.space';
-  if (!enabled) {
+  if (location.hostname !== 'libraryafterdark.space') {
     window.libraryAnalytics = { track() {}, allowRooms() {} };
     return;
   }
-  // Plausible's current snippet initializes its command queue before loading the script.
-  window.plausible = window.plausible || function () {
-    (window.plausible.q = window.plausible.q || []).push(arguments);
-  };
-  window.plausible.init = window.plausible.init || function (options) {
-    window.plausible.o = options || {};
-  };
-  window.plausible.init();
+  const pending = [];
+  let failed = false;
   const script = document.createElement('script');
   script.async = true;
-  script.src = PLAUSIBLE_SCRIPT_URL;
+  script.src = 'https://cloud.umami.is/script.js';
+  script.setAttribute('data-website-id', UMAMI_WEBSITE_ID);
+  script.setAttribute('data-domains', 'libraryafterdark.space');
+  script.setAttribute('data-exclude-search', 'true');
+  script.setAttribute('data-exclude-hash', 'true');
+  script.onload = () => {
+    if (typeof window.umami?.track === 'function') {
+      for (const [name, data] of pending) window.umami.track(name, data);
+    }
+    pending.length = 0;
+  };
+  script.onerror = () => { failed = true; pending.length = 0; };
   // Only fixed event names and finite, non-personal properties are ever sent: room and place names the
   // library itself registers, short fixed labels for journeys and secrets, and Project Gutenberg book numbers.
   const allowed = ['Library Entered', 'Room Explored', 'Book Picked Up', 'Book Opened', 'Book Link Opened', 'Room Link Opened', 'Room Shared', 'Place Resumed', 'Journal Journey',
@@ -58,15 +61,13 @@ const CLOUDFLARE_BEACON_TOKEN = '10c90b1abbfe4fe9a38a09f48adbfc7b';
     // The library adds the names of its later rooms (the railway, the staircase, the island...) at startup.
     allowRooms(ids) { for (const id of ids || []) if (label(id)) rooms.add(id); },
     track(name, props) {
-      // The site's entry button may be used before the async tracker loads.
-      // Plausible's documented command queue preserves that first event.
-      if (typeof window.plausible !== 'function') return;
+      // Validate before sending or buffering early events.
       if (!allowed.includes(name)) return;
       if (name === 'Room Explored' && !clean.room(props?.room)) return;
       const sent = {};
       for (const [key, value] of Object.entries(props || {})) if (clean[key]?.(value)) sent[key] = key === 'book' ? String(value) : value;
-      if (Object.keys(sent).length) window.plausible(name, { props: sent });
-      else window.plausible(name);
+      if (typeof window.umami?.track === 'function') window.umami.track(name, sent);
+      else if (!failed && pending.length < 100) pending.push([name, sent]);
     }
   };
   document.head.appendChild(script);
