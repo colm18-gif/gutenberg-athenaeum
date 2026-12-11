@@ -325,7 +325,7 @@ test('a quick tap or click on a book takes it, as E and the round button do; a d
 
 test('a click on a book across the room walks the reader to it and takes it; the left and right arrows turn',()=>{
   const game=fs.readFileSync('game.js','utf8'),html=fs.readFileSync('index.html','utf8');
-  assert.match(game,/if\(focus\)\{approach=null;interact\(\);return true\}\s*return approachAt\(clientX,clientY\)(\|\|\(clickMove&&walkToFloor\(clientX,clientY\)\))?;/,'out of reach: walk there instead');
+  assert.match(game,/if\(focus\)\{approach=null;interact\(\);return true\}\s*return approachAt\(clientX,clientY\);/,'out of reach: walk there instead');
   assert.match(game,/const far=raycaster\.far;raycaster\.far=24;[\s\S]{0,400}finally\{raycaster\.far=far\}/,'the long look is put back to the library’s reach');
   assert.match(game,/if\(dist<=reach\)\{approach=null;player\.vel\.set\(0,0,0\);focus=a\.target;interact\(\);return 0\}/,'and takes the book on arrival');
   assert.match(game,/showNotice\('Something is in the way\. Walk round it with the arrow keys, or W, A, S and D\.',6\)/,'a blocked walk says so');
@@ -343,7 +343,7 @@ test('the number-pad arrows (8, 4, 6, 2) walk and turn, with Num Lock on or off,
 
 test('moving the mouse looks around unless the reader chooses, in Settings, to keep the arrow and drag',()=>{
   const game=fs.readFileSync('game.js','utf8'),html=fs.readFileSync('index.html','utf8');
-  assert.match(game,/function requestLookLock\(\)\{renderer\.domElement\.focus\(\);if\(touchMode\|\|!mouseLook(\|\|clickMove)?\)return;/,'pointer lock unless the arrow is chosen');
+  assert.match(game,/function requestLookLock\(\)\{renderer\.domElement\.focus\(\);if\(touchMode\|\|!mouseLook\)return;/,'pointer lock unless the arrow is chosen');
   assert.match(game,/mouseLook=localStorage\.getItem\('athenaeum-mouse-arrow'\)!=='1'/,'mouse-look by default');assert.match(game,/localStorage\.setItem\('athenaeum-mouse-arrow',mouseLook\?'0':'1'\)/);
   assert.match(html,/<input id="mouseLook" type="checkbox">/);
   assert.match(game,/c\.style\.cursor=gameActive\(\)&&pickAt\(e\.clientX,e\.clientY\)\?'pointer':''/,'a hand over what a click would take');
