@@ -530,6 +530,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   by a test. The secret is the telescope: looked through, Venus crosses the sun as on 3 June 1769, and Bougainville's
   Voyage Round the World (`tahiti-venus`) is left on the camp table, found for good (`athenaeum-tahiti-venus`; `?venus`).
   A table bottle joins it to Pitcairn (Island bottles): the Bounty sailed from one to the other.
+  Its sounds (`room-ambience.js`): the lagoon, the reef across the bay (Pitcairn's surf recording, low-passed), the palms,
+  birds, a house gecko's chucks (synthesised, `gecko`), and now and then Ute, a Tahitian song from a Mareva record of 1950
+  (public domain on Commons, `tahiti-ute.ogg`), far off along the shore. Commons has no usable reef, palm or island birds.
 - The Library of Celsus (`celsus-room.js`; the court x 2500, z 9, the hall x 2500, z −6, the vault under its apse;
   `?room=celsus`, `ephesus`, `library-of-celsus`): the library at Ephesus, through a plain marble door in the Long
   Corridor's fifth east bay (`corridor.celsusDoor`); its way out is THE LONG CORRIDOR. The reader arrives in the court

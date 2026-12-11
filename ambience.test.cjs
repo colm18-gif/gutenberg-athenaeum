@@ -52,15 +52,15 @@ test('low-bandwidth mode requests no recording',()=>{
 });
 
 test('the recordings are few, on disk, credited, and each used where it belongs',()=>{
-  assert.deepEqual(Object.keys(RECORDINGS).sort(),['chair','churchbells','cicadas','cowbells','dictionary','fountainrec','kookaburra','loons','morepork','nightingale','oystercatcher','pages','pebbles','pencil','readingroom','robin','sealions','steam','step0','step1','step2','surf','tawnyowl','whale','whippoorwills','whistle','window-rain']);
+  assert.deepEqual(Object.keys(RECORDINGS).sort(),['chair','churchbells','cicadas','cowbells','dictionary','fountainrec','kookaburra','loons','morepork','nightingale','oystercatcher','pages','pebbles','pencil','readingroom','robin','sealions','steam','step0','step1','step2','surf','tawnyowl','ute','whale','whippoorwills','whistle','window-rain']);
   const credits=fs.readFileSync('assets/audio/CREDITS.md','utf8');
   for(const file of Object.values(RECORDINGS)){assert.ok(fs.existsSync(file),file);assert.ok(credits.includes(file.split('/').pop()),`${file} is credited`)}
   const all=recipes(),uses={};
   for(const [id,recipe] of Object.entries(all))for(const [kind] of [...(recipe.beds||[]),...(recipe.events||[])])if(RECORDINGS[kind])(uses[kind]||=new Set()).add(id);
-  assert.deepEqual([...uses.surf],['pitcairn']);
+  assert.deepEqual([...uses.surf].sort(),['pitcairn','tahiti']);
   assert.deepEqual([...uses.sealions],['galapagos']);
   assert.deepEqual([...uses.whistle].sort(),['walden','walden-house']);
-  const where={loons:['canada-room'],whippoorwills:['walden','walden-house'],tawnyowl:['forest'],nightingale:['roof-garden'],robin:['dickinson-room'],whale:['nemo-room'],oystercatcher:['faroe'],kookaburra:['australian-room'],morepork:['new-zealand-room'],steam:['railway-platform'],churchbells:['scrooge-room'],cicadas:['celsus-court'],cowbells:['mountain'],fountainrec:['nights-courtyard'],pebbles:['crusoe-island']};
+  const where={loons:['canada-room'],whippoorwills:['walden','walden-house'],tawnyowl:['forest'],nightingale:['roof-garden'],robin:['dickinson-room'],whale:['nemo-room'],oystercatcher:['faroe'],kookaburra:['australian-room'],morepork:['new-zealand-room'],steam:['railway-platform'],churchbells:['scrooge-room'],cicadas:['celsus-court'],cowbells:['mountain'],fountainrec:['nights-courtyard'],pebbles:['crusoe-island'],ute:['tahiti']};
   for(const [name,rooms] of Object.entries(where))assert.deepEqual([...uses[name]].sort(),rooms,name);
   // A recording that stands in for a synthesised call names it, so low-bandwidth readers still hear one.
   for(const recipe of Object.values(all))for(const [type,,,options] of recipe.events||[])if(options?.fallback)assert.ok(!RECORDINGS[options.fallback[0]],type);

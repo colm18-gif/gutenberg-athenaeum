@@ -65,6 +65,9 @@
       frog:()=>buffer(.9,(d,n)=>{let phase=0;for(let i=0;i<n;i++){const t=i/sr,f=t<.45?150-30*t:118,buzz=t<.45?(Math.sin(t*2*Math.PI*38)>0?1:.25):1;phase+=2*Math.PI*f/sr;d[i]=(Math.sin(phase)+.35*Math.sin(phase*2))*buzz*Math.sin(Math.PI*Math.min(1,t/.9))*.5}}),
       // A Caribbean whistling frog after dark: two quick, clear notes, the second higher and sliding up, ko-KEE.
       treefrog:()=>buffer(.42,(d,n)=>{let phase=0;for(let i=0;i<n;i++){const t=i/sr,first=t<.09,u=first?t/.09:(t-.13)/.2,on=t<.09||(t>=.13&&t<.33)?Math.sin(Math.PI*Math.min(1,Math.max(0,u))):0,f=first?2300:2600+900*u;phase+=2*Math.PI*f/sr;d[i]=Math.sin(phase)*on*.35}}),
+      // A house gecko in the thatch at dusk: a run of six to nine dry chucks, quick at first and slowing.
+      gecko:()=>buffer(1.2,(d,n)=>{const count=6+Math.floor(Math.random()*4),at=[];let t0=0;for(let k=0;k<count;k++){at.push(t0);t0+=.075+k*.012}
+        for(const start of at){const s=Math.floor(start*sr),len=Math.floor(.035*sr);for(let j=0;j<len&&s+j<n;j++){const t=j/sr;d[s+j]+=(Math.sin(t*2*Math.PI*3100)*.6+Math.sin(t*2*Math.PI*1650)*.3+(Math.random()*2-1)*.25)*decay(t,110)*(1-start/t0*.35)*.7}}}),
       // The mountain chicken's call: a deep, hollow whoop, rising and falling.
       whoop:()=>buffer(.7,(d,n)=>{let phase=0;for(let i=0;i<n;i++){const t=i/sr,u=t/.7,f=170+110*Math.sin(Math.PI*u);phase+=2*Math.PI*f/sr;d[i]=(Math.sin(phase)+.3*Math.sin(phase*2))*Math.pow(Math.sin(Math.PI*u),1.5)*.45}}),
       // A whippoorwill: three quick whistled notes, whip-poor-will, the last rising.
@@ -206,8 +209,10 @@
       // The Faroe Islands on a light night: the sea in the fjord below, the wind off the hills, gulls, oystercatchers and the turf fire.
       faroe:{beds:[['waves',.04],['wind',.045],['fire',.03]],events:[['gull',.5,.03],['oystercatcher',.5,.15,{fallback:['bird',.025]}],['creak',.2,.02]]},
       norfolk:{beds:[['waves',.045],['wind',.035]],events:[['gull',.4,.03],['bird',.4,.025],['rustle',.3,.02]]},
-      // Tahiti at sunset: the surf on the reef across the bay, the wind in the palms, birds going to roost.
-      tahiti:{beds:[['waves',.05],['wind',.03]],events:[['bird',.6,.03],['rustle',.4,.025],['gull',.25,.02]]},
+      // Tahiti at sunset: the lagoon lapping on the black sand, the surf on the reef across the bay (Pitcairn's
+      // recording, further off), the wind in the palms, birds going to roost, a house gecko in the thatch, and now and
+      // then a song from along the shore (Ute, a Mareva record of 1950).
+      tahiti:{beds:[['waves',.04],['wind',.03],['surf',.22,{lowpass:900}]],events:[['bird',.6,.03],['rustle',.5,.025],['gull',.2,.018],['gecko',.7,.03],['ute',.12,.11,{lowpass:2400}]]},
       galapagos:{beds:[['waves',.04],['wind',.025]],events:[['gull',.5,.03],['bird',.4,.02],['creak',.15,.015],['sealions',.5,.22]]},
       'st-helena':{beds:[['wind',.035],['air',.03]],events:[['bird',.5,.035],['rustle',.3,.02]]},
       tristan:{beds:[['waves',.05],['wind',.045]],events:[['gull',.4,.03],['bird',.4,.025],['creak',.3,.02]]},
@@ -318,7 +323,7 @@
       loons:'assets/audio/canada-loon.ogg',whippoorwills:'assets/audio/walden-whippoorwill.ogg',tawnyowl:'assets/audio/forest-owl.ogg',nightingale:'assets/audio/roof-nightingale.ogg',
       robin:'assets/audio/dickinson-robin.ogg',whale:'assets/audio/nemo-whale.ogg',oystercatcher:'assets/audio/faroe-oystercatcher.ogg',kookaburra:'assets/audio/australia-kookaburra.ogg',
       morepork:'assets/audio/nz-morepork.ogg',steam:'assets/audio/railway-steam.ogg',churchbells:'assets/audio/scrooge-bells.ogg',cicadas:'assets/audio/celsus-cicadas.ogg',
-      cowbells:'assets/audio/mountain-cowbells.ogg',fountainrec:'assets/audio/nights-fountain.ogg',pebbles:'assets/audio/crusoe-surf.ogg',
+      cowbells:'assets/audio/mountain-cowbells.ogg',fountainrec:'assets/audio/nights-fountain.ogg',pebbles:'assets/audio/crusoe-surf.ogg',ute:'assets/audio/tahiti-ute.ogg',
       pages:'assets/audio/readers-pages.ogg',chair:'assets/audio/readers-chair.ogg',pencil:'assets/audio/readers-pencil.ogg',dictionary:'assets/audio/readers-dictionary.ogg',
       readingroom:'assets/audio/reading-room-air.ogg',step0:'assets/audio/footsteps/wood-000.ogg',step1:'assets/audio/footsteps/wood-001.ogg',step2:'assets/audio/footsteps/wood-002.ogg'};
     // An event made of recordings: someone crossing the gallery overhead is a walk of the library's own wooden steps.

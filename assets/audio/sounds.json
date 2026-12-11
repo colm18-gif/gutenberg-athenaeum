@@ -218,5 +218,15 @@
     "start": 60,
     "length": 30,
     "room": "main-library"
+  },
+  "tahiti-ute": {
+    "file": "Ute (1950).ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ute_(1950).ogg",
+    "licence": "Public domain",
+    "artist": "Unknown author Unknown author",
+    "credit": "Free Music Archive",
+    "start": 4,
+    "length": 45,
+    "room": "tahiti"
   }
 }

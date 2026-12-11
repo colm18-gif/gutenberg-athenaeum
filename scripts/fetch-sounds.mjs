@@ -47,6 +47,11 @@ export const SOUNDS = [
   { key: 'mountain-cowbells', room: 'mountain', file: '457569 florianreichelt peaceful-sound-of-a-herd-of-cows-in-the-swiss-alps.wav', start: 3, length: 22, loop: true },
   { key: 'nights-fountain', room: 'nights-courtyard', file: 'Fountain in toulouse.ogg', start: 10, length: 20, loop: true },
   { key: 'crusoe-surf', room: 'crusoe-island', file: 'On a pebble beach.ogg', start: 5, length: 22, loop: true },
+  // Tahiti (surveyed 11 December 2026): Commons has no reef surf, palms or birds of the islands that may be used, so
+  // those are the library's own (the room's surf is Pitcairn's recording, further off; the gecko is synthesised). It
+  // has one Tahitian song in the public domain: Ute, sung by Tefanake, Reia and Moratai on a Mareva record of 1950,
+  // heard now and then from along the shore.
+  { key: 'tahiti-ute', room: 'tahiti', file: 'Ute (1950).ogg', start: 4, length: 45, kbps: 40 },
 ];
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
