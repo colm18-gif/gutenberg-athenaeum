@@ -1229,6 +1229,19 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   through its back). Also taken out that day: the book trolley, the wandering Wendigo, and the gallery's book outside the
   portrait door (the mystery `book-balcony`, so the hall has ten). What stands on and beside them (the lamp, stamp and
   slips, the reading stand, the collection display, the invented return histories and the two chairs) is placed from it.
+- Lived in (`lived-in.js`, 11 December 2026, the owner's wish: signs that the Grand Hall is used; `lived-in.test.cjs`).
+  Built at startup, no light of its own. Three of five seats (`PLACES`: the wing chairs, the fireside armchair, the two
+  rain-window seats) are left a moment ago each visit: a book face down on the seat (READ opens it), reading glasses, a cup
+  of tea on the floor (steaming, or cold with a ring), a scarf over a chair, the chair turned. Twelve shelf books stand
+  pulled out (their `home` moves with them), three lie in a pile TO BE RESHELVED on the floor by a wing table, and one gap
+  has a BEING READ slip. A reshelving trolley stands in a wing with the night's route (`ROUTES`, one a night; before 6 am
+  is the night before). On the gallery, the librarian's cardigan folded over the Gothic chair's seat and a side table
+  (kettle, biscuit tin, a desk calendar and date stamp at today's date, sometimes Back in 5 minutes). A notice board on
+  the south wall between the Periodicals door and the Ukrainian sign (`NOTICES`: the Thursday circle on The Moonstone,
+  a glove lost in the Map Room, a chess mate in one, glasses found, a seasonal notice, volunteers for the Uncatalogued);
+  a notice that leads somewhere opens game.js's link card. Worn patches on the floor before the most-used doors, and a
+  standing lamp left on between the north window seats (a lit shade and a pool), which SWITCH OFF puts out for the night
+  (`athenaeum-lamp-left-on`). Traces of other readers here are invented, like the rest.
 - The Library Restoration Fund box (`supportBox` in game.js, Light Another Lamp, three candles on its lid) stands against
   the hall's east wall under the gallery, beside Poe's ebony clock (x 17.95, z 25.6, facing the hall; 6 December 2026, the
   owner's wish: it stood on the rug's west side). The serendipity machine (by the west long bookcase, its dial to the fire)
