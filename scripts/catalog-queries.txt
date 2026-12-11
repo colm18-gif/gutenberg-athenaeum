@@ -10,5 +10,10 @@ commons? Wallis Dolphin Tahiti 1767
 commons? Missionary ship Duff Matavai 1797
 commons? Parkinson Otaheite canoe
 commons? Bounty breadfruit Tahiti engraving
-page https://archive.org/advancedsearch.php?fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=year&rows=60&output=xml&q=identifier%3Abernice-p-bishop-museum-bulletin%2A48%2A
-page https://archive.org/download/30081001140304/
+page https://www.service-public.pf/wp-content/uploads/2024/08/6.2.-Etablissements-publics-denseignement.pdf
+page https://www.education.pf/wp-content/uploads/2025/07/Guide-Maeva-2025-WEB-1.pdf
+page https://www.education.pf/wp-content/uploads/2023/02/Version_d_finitive_tableau_postbac_public.pdf
+page https://www.education.pf/accueil/contacts-utiles/
+page https://lyceegauguin.org/annuaire/
+page https://www.upf.pf/fr/contacts-inscription-horaires-et-plans-dacces
+page https://www.service-public.pf/wp-content/uploads/2023/05/3.4.2.48-SPAA.pdf
