@@ -15,7 +15,7 @@ const THREE={Group:O,Mesh,BoxGeometry:G,PlaneGeometry:G,SphereGeometry:G,Cylinde
 // Each place as its module defines it.
 const box=(file,re=/const ROOM=\{cx:(-?[\d.]+),cz:(-?[\d.]+),w:([\d.]+),d:([\d.]+)/)=>{const m=fs.readFileSync(file,'utf8').match(re);return {cx:+m[1],cz:+m[2],w:+m[3],d:+m[4]}};
 const PLACES={irish:box('irish-room.js'),burns:box('burns-room.js'),faroe:box('faroe-islands.js'),montserrat:box('montserrat-room.js'),norfolk:box('norfolk-island.js'),australian:box('antipodes.js',/AUS=\{cx:(-?[\d.]+),cz:(-?[\d.]+),w:([\d.]+),d:([\d.]+)/),
-  pitcairn:box('pitcairn-island.js',/SQ=\{cx:(-?[\d.]+),cz:(-?[\d.]+),w:([\d.]+),d:([\d.]+)/),sthelena:box('st-helena.js'),tristan:box('tristan-island.js'),galapagos:box('galapagos-island.js'),naturalist:box('naturalist-room.js'),arctic:box('arctic-room.js'),
+  pitcairn:box('pitcairn-island.js',/SQ=\{cx:(-?[\d.]+),cz:(-?[\d.]+),w:([\d.]+),d:([\d.]+)/),sthelena:box('st-helena.js'),tristan:box('tristan-island.js'),galapagos:box('galapagos-island.js'),tahiti:box('tahiti-island.js'),naturalist:box('naturalist-room.js'),arctic:box('arctic-room.js'),
   // The polar hut, inside its walls (antipodes.js: ANTARCTIC's centre, the front wall 3 m north of it and the back 9 m).
   antarctica:(()=>{const a=box('antipodes.js',/ANTARCTIC=\{cx:(-?[\d.]+),cz:(-?[\d.]+),w:([\d.]+),d:([\d.]+)/);return {cx:a.cx,cz:a.cz-6,w:9,d:6}})()};
 const inside=(b,x,z,m=0)=>Math.abs(x-b.cx)<b.w/2-m&&Math.abs(z-b.cz)<b.d/2-m;
