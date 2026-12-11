@@ -38,7 +38,7 @@ const CLOUDFLARE_BEACON_TOKEN = '10c90b1abbfe4fe9a38a09f48adbfc7b';
   // library itself registers, short fixed labels for journeys and secrets, and Project Gutenberg book numbers.
   const allowed = ['Library Entered', 'Room Explored', 'Book Picked Up', 'Book Opened', 'Book Link Opened', 'Room Link Opened', 'Room Shared', 'Place Resumed', 'Journal Journey',
     'Reading Started', 'Book Returned', 'Book Left at Desk', 'Secret Discovered', 'Secret Found',
-    'Journey Taken', 'Journey Started', 'Journey Finished', 'Stair Slide', 'Librarian Talked To', 'Cat Petted', 'Cat Treat', 'Clio Chases Rabbit', 'Rabbit Door Entered',
+    'Journey Taken', 'Stair Slide', 'Librarian Talked To', 'Cat Petted', 'Cat Treat', 'Clio Chases Rabbit', 'Rabbit Door Entered',
     'Quote Opened', 'Quote Shared', 'Audiobook Played', 'Audiobook Link Opened',
     'Engaged 5 Minutes', 'Engaged 10 Minutes', 'Support Box Opened', 'Stripe Support Opened',
     'Visitors Book Signed', 'Librarian Written To', 'Map Viewed', 'Whole Book Opened', 'Advent Door Opened', 'First Book Opened'];
