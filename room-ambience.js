@@ -65,6 +65,9 @@
       frog:()=>buffer(.9,(d,n)=>{let phase=0;for(let i=0;i<n;i++){const t=i/sr,f=t<.45?150-30*t:118,buzz=t<.45?(Math.sin(t*2*Math.PI*38)>0?1:.25):1;phase+=2*Math.PI*f/sr;d[i]=(Math.sin(phase)+.35*Math.sin(phase*2))*buzz*Math.sin(Math.PI*Math.min(1,t/.9))*.5}}),
       // A Caribbean whistling frog after dark: two quick, clear notes, the second higher and sliding up, ko-KEE.
       treefrog:()=>buffer(.42,(d,n)=>{let phase=0;for(let i=0;i<n;i++){const t=i/sr,first=t<.09,u=first?t/.09:(t-.13)/.2,on=t<.09||(t>=.13&&t<.33)?Math.sin(Math.PI*Math.min(1,Math.max(0,u))):0,f=first?2300:2600+900*u;phase+=2*Math.PI*f/sr;d[i]=Math.sin(phase)*on*.35}}),
+      // A house gecko in the thatch at dusk: a run of six to nine dry chucks, quick at first and slowing.
+      gecko:()=>{const count=6+Math.floor(Math.random()*4),at=[];let t0=0;for(let k=0;k<count;k++){at.push(t0);t0+=.075+k*.012}
+        return buffer(t0+.08,(d,n)=>{for(const start of at){const s=Math.floor(start*sr),len=Math.floor(.035*sr);for(let j=0;j<len&&s+j<n;j++){const t=j/sr;d[s+j]+=(Math.sin(t*2*Math.PI*3100)*.6+Math.sin(t*2*Math.PI*1650)*.3+(Math.random()*2-1)*.25)*decay(t,110)*(1-start/t0*.35)*.7}}})},
       // The mountain chicken's call: a deep, hollow whoop, rising and falling.
       whoop:()=>buffer(.7,(d,n)=>{let phase=0;for(let i=0;i<n;i++){const t=i/sr,u=t/.7,f=170+110*Math.sin(Math.PI*u);phase+=2*Math.PI*f/sr;d[i]=(Math.sin(phase)+.3*Math.sin(phase*2))*Math.pow(Math.sin(Math.PI*u),1.5)*.45}}),
       // A whippoorwill: three quick whistled notes, whip-poor-will, the last rising.
