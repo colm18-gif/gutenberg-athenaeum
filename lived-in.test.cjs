@@ -13,7 +13,7 @@ function build({random=Math.random,date=new Date(2026,11,11,22,0),stored={}}={})
     const seat=new THREE.Mesh(new THREE.BoxGeometry(1.8,.2,1.7));seat.position.y=.75;const cushion=new THREE.Mesh(new THREE.BoxGeometry(1.5,.1,1.4));cushion.position.y=.88;g.add(cushion);const back=new THREE.Mesh(new THREE.BoxGeometry(1.5,1.4,.2));back.position.set(0,1.7,.65);g.add(seat,back);
     return {type:'seat',title,group:g,yaw}};
   const seats=[chair('A worn catalogue chair',-28,-.9),chair('A plain reading chair',28,-.9),chair('A fireside Victorian armchair',-16.6,-24.2,-1.19),
-    chair('A rain-window seat',4,-28.65),chair('A rain-window seat',12,-28.65),chair('The librarian’s Gothic chair',14,22,1.57,5)];
+    chair('A rain-window seat',4,-28.65),chair('A rain-window seat',12,-28.65)];
   // Shelved books: in a bookcase group, standing at the shelf front (local z .48).
   const shelfBooks=[];for(let i=0;i<40;i++){const g=new THREE.Group();g.position.set(-12+(i%8)*3,0,-16);scene.add(g);
     const bm=new THREE.Mesh(new THREE.BoxGeometry(1.08,1.44,.31));bm.position.set(-2.65+(i%4)*1.72,1.14+Math.floor(i/10)*1.85,.48);g.add(bm);
