@@ -168,5 +168,55 @@
     "start": 5,
     "length": 22,
     "room": "crusoe-island"
+  },
+  "readers-pages": {
+    "file": "Old book.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Old_book.ogg",
+    "licence": "Public domain",
+    "artist": "cori",
+    "credit": "http://www.pdsounds.org/audio/download/603/old-book-noises.mp3 PDSounds description: http://www.pdsounds.org/sounds/old_book Transferred by Fæ",
+    "start": 53,
+    "length": 10,
+    "room": "main-library"
+  },
+  "readers-chair": {
+    "file": "Creaky wooden swivel chair.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Creaky_wooden_swivel_chair.ogg",
+    "licence": "Public domain",
+    "artist": "chocoholic",
+    "credit": "http://www.pdsounds.org/audio/download/544/creaky_chair.mp3 PDSounds description: http://www.pdsounds.org/sounds/creaky_wooden_swivel_chair Transferred by Fæ",
+    "start": 0,
+    "length": 6,
+    "room": "main-library"
+  },
+  "readers-pencil": {
+    "file": "Pencil scratchings.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pencil_scratchings.ogg",
+    "licence": "Public domain",
+    "artist": "gypsygirl",
+    "credit": "http://www.pdsounds.org/audio/download/513/pencil_scratchings.mp3 PDSounds description: http://www.pdsounds.org/sounds/pencil_scratchings Transferred by Fæ",
+    "start": 39,
+    "length": 6,
+    "room": "main-library"
+  },
+  "readers-dictionary": {
+    "file": "Looking up a word in the dictionary.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Looking_up_a_word_in_the_dictionary.ogg",
+    "licence": "Public domain",
+    "artist": "ezwa",
+    "credit": "http://www.pdsounds.org/audio/download/225/LookingUpAWordInTheDictionary.mp3 PDSounds description: http://www.pdsounds.org/sounds/looking_up_a_word_in_the_dictionary Transferred by Fæ",
+    "start": 10,
+    "length": 12,
+    "room": "main-library"
+  },
+  "reading-room-air": {
+    "file": "20121112 TU Delft Library, quiet study room - general ambience - SoundCloud - el mar.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:20121112_TU_Delft_Library,_quiet_study_room_-_general_ambience_-_SoundCloud_-_el_mar.ogg",
+    "licence": "CC BY 3.0",
+    "artist": "el_mar",
+    "credit": "Soundcloud: 27749512",
+    "start": 60,
+    "length": 30,
+    "room": "main-library"
   }
 }
