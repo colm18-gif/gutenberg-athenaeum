@@ -3,50 +3,64 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync(require('node:path').join(__dirname, 'analytics.js'), 'utf8');
 
-function run(url, hostname, preloaded = true, token = '') {
+// Runs analytics.js on a host. `loaded` stands in for Umami's script having loaded already (window.umami present).
+function run(hostname, loaded = true, token = '') {
   const appended = [], events = [];
   const context = {
     location: { hostname },
-    window: preloaded ? { plausible: (...args) => events.push(args) } : {},
+    window: loaded ? { umami: { track: (...args) => events.push(args) } } : {},
     document: { createElement: () => ({ setAttribute(k, v) { this[k] = v; } }), head: { appendChild: el => appended.push(el) } }
   };
-  vm.runInNewContext(source.replace(/const PLAUSIBLE_SCRIPT_URL = '[^']*';/, `const PLAUSIBLE_SCRIPT_URL = '${url}';`)
-    .replace(/const CLOUDFLARE_BEACON_TOKEN = '[^']*';/, `const CLOUDFLARE_BEACON_TOKEN = '${token}';`), context);
+  vm.runInNewContext(source.replace(/const CLOUDFLARE_BEACON_TOKEN = '[^']*';/, `const CLOUDFLARE_BEACON_TOKEN = '${token}';`), context);
   return { context, appended, events };
 }
 
-for (const host of ['localhost', 'libraryafterdark.space']) {
-  const disabled = run('', host);
-  disabled.context.window.libraryAnalytics.track('Library Entered');
-  assert.equal(disabled.appended.length, 0);
-  assert.equal(disabled.events.length, 0);
-}
-const preview = run('https://plausible.io/js/pa-TEST123.js', 'localhost');
+// Off the live site nothing is loaded or sent.
+const preview = run('localhost');
+preview.context.window.libraryAnalytics.track('Library Entered');
+preview.context.window.libraryAnalytics.allowRooms(['x']);
 assert.equal(preview.appended.length, 0);
-const active = run('https://plausible.io/js/pa-TEST123.js', 'libraryafterdark.space');
+assert.equal(preview.events.length, 0);
+
+const active = run('libraryafterdark.space');
 assert.equal(active.appended.length, 1);
-assert.equal(typeof active.context.window.plausible.init, 'function');
-active.context.window.libraryAnalytics.track('Library Entered'); // Queued even before script load.
-assert.equal(active.events.length, 1);
-active.context.window.libraryAnalytics.track('Library Entered');
-active.context.window.libraryAnalytics.track('Room Explored', { room: 'main-library' });
-active.context.window.libraryAnalytics.track('Room Explored', { room: 'invented-room' });
-active.context.window.libraryAnalytics.track('Room Explored', { room: 'visitor@example.com' });
-active.context.window.libraryAnalytics.track('Unapproved Event');
-assert.equal(active.events.length, 3);
+assert.equal(active.appended[0].src, 'https://cloud.umami.is/script.js');
+assert.match(active.appended[0]['data-website-id'], /^[0-9a-f-]{36}$/);
+assert.equal(active.appended[0]['data-domains'], 'libraryafterdark.space');
+const a = active.context.window.libraryAnalytics;
+a.track('Library Entered');
+a.track('Room Explored', { room: 'main-library' });
+a.track('Room Explored', { room: 'invented-room' });
+a.track('Room Explored', { room: 'visitor@example.com' });
+a.track('Unapproved Event');
+assert.equal(active.events.length, 2);
 assert.equal(active.events[0][0], 'Library Entered');
-assert.equal(active.events[2][1].props.room, 'main-library');
-active.context.window.libraryAnalytics.track('Support Box Opened');
-active.context.window.libraryAnalytics.track('Stripe Support Opened');
-assert.equal(active.events.length, 5);
-assert.equal(active.events[3][0], 'Support Box Opened');
-assert.equal(active.events[4][0], 'Stripe Support Opened');
-const queued = run('https://plausible.io/js/pa-TEST123.js', 'libraryafterdark.space', false);
+assert.equal(active.events[1][1].room, 'main-library');
+a.track('Support Box Opened');
+a.track('Stripe Support Opened');
+assert.equal(active.events.length, 4);
+assert.equal(active.events[2][0], 'Support Box Opened');
+assert.equal(active.events[3][0], 'Stripe Support Opened');
+
+// Events before Umami's script has loaded are queued and sent when it loads; none if it fails.
+const queued = run('libraryafterdark.space', false);
 queued.context.window.libraryAnalytics.track('Library Entered');
-assert.equal(queued.context.window.plausible.q.length, 1);
-assert.equal(queued.context.window.plausible.q[0][0], 'Library Entered');
+queued.context.window.libraryAnalytics.track('Unapproved Event');
+const sentLater = [];
+queued.context.window.umami = { track: (...args) => sentLater.push(args) };
+queued.appended[0].onload();
+assert.equal(sentLater.length, 1);
+assert.equal(sentLater[0][0], 'Library Entered');
+const failing = run('libraryafterdark.space', false);
+failing.appended[0].onerror();
+failing.context.window.libraryAnalytics.track('Library Entered');
+const afterFail = [];
+failing.context.window.umami = { track: (...args) => afterFail.push(args) };
+failing.appended[0].onload();
+assert.equal(afterFail.length, 0);
+
 // Later rooms are registered by the library; which book was opened is sent as its Gutenberg number.
-const later = run('https://plausible.io/js/pa-TEST123.js', 'libraryafterdark.space');
+const later = run('libraryafterdark.space');
 const t = later.context.window.libraryAnalytics;
 t.track('Room Explored', { room: 'crusoe-island' });
 assert.equal(later.events.length, 0);
@@ -56,24 +70,22 @@ t.track('Room Explored', { room: 'x@y.z' });
 assert.equal(later.events.length, 1);
 t.track('Book Opened', { book: 345 });
 assert.equal(later.events[1][0], 'Book Opened');
-assert.equal(later.events[1][1].props.book, '345');
+assert.equal(later.events[1][1].book, '345');
 t.track('Book Opened', { book: 'someone@example.com' });
-assert.equal(later.events[2].length, 1, 'an unexpected value is dropped, the event itself is kept');
+assert.equal(JSON.stringify(later.events[2][1]), '{}', 'an unexpected value is dropped, the event itself is kept');
 t.track('Journey Taken', { journey: 'crusoe-island' });
 t.track('Secret Found', { secret: 'Visitor Name' });
 t.track('Quote Shared', { how: 'share', note: 'free text' });
-assert.equal(later.events[3][1].props.journey, 'crusoe-island');
-assert.equal(later.events[4].length, 1);
-assert.equal(JSON.stringify(later.events[5][1].props), '{"how":"share"}');
-const disabledLater = run('', 'libraryafterdark.space');
-disabledLater.context.window.libraryAnalytics.allowRooms(['x']);
-// The Cloudflare beacon loads only on the live site with a well-formed token, with or without Plausible.
+assert.equal(later.events[3][1].journey, 'crusoe-island');
+assert.equal(JSON.stringify(later.events[4][1]), '{}');
+assert.equal(JSON.stringify(later.events[5][1]), '{"how":"share"}');
+
+// The Cloudflare beacon loads only on the live site with a well-formed token, beside Umami.
 const cfToken = '0123456789abcdef0123456789abcdef';
-assert.equal(run('', 'localhost', true, cfToken).appended.length, 0);
-assert.equal(run('', 'libraryafterdark.space', true, 'not-a-token').appended.length, 0);
-const cfOnly = run('', 'libraryafterdark.space', true, cfToken);
-assert.equal(cfOnly.appended.length, 1);
-assert.equal(cfOnly.appended[0].src, 'https://static.cloudflareinsights.com/beacon.min.js');
-assert.equal(JSON.parse(cfOnly.appended[0]['data-cf-beacon']).token, cfToken);
-assert.equal(run('https://plausible.io/js/pa-TEST123.js', 'libraryafterdark.space', true, cfToken).appended.length, 2);
+assert.equal(run('localhost', true, cfToken).appended.length, 0);
+assert.equal(run('libraryafterdark.space', true, 'not-a-token').appended.length, 1);
+const both = run('libraryafterdark.space', true, cfToken);
+assert.equal(both.appended.length, 2);
+assert.equal(both.appended[0].src, 'https://static.cloudflareinsights.com/beacon.min.js');
+assert.equal(JSON.parse(both.appended[0]['data-cf-beacon']).token, cfToken);
 console.log('Analytics guard and event tests passed');
