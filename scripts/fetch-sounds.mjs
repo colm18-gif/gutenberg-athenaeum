@@ -21,6 +21,25 @@ export const SOUNDS = [
   // The Arctic Room's ice is synthesised (room-ambience.js `icegroan`, `icecrack`): Commons's "singing iceberg" is a
   // hydrophone tremor sped up, and its cracking ice is CC BY-SA. Walden's whistle is the library's own
   // train-whistle.ogg (assets/audio/CREDITS.md), heard far off.
+
+  // Chosen 11 December 2026 from a survey of Commons (short clips: a decoded recording is held uncompressed while its
+  // room is near). `start: 'loudest'` takes the busiest stretch of a long recording with pauses in it (`busiest`).
+  { key: 'canada-loon', room: 'canada-room', file: 'Yellowstone sound library - Common Loon - 001.mp3', start: 'loudest', length: 14 },
+  { key: 'walden-whippoorwill', room: 'walden', file: 'Whip-poor-will.ogg', start: 'loudest', length: 12 },
+  { key: 'forest-owl', room: 'forest', file: 'Tawny owl calling at night in Tuntorp, Brastad, Sweden.ogg', start: 'loudest', length: 12 },
+  { key: 'roof-nightingale', room: 'roof-garden', file: 'Nachtigall.ogg', start: 'loudest', length: 16 },
+  { key: 'dickinson-robin', room: 'dickinson-room', file: 'American Robin.ogg', start: 'loudest', length: 12 },
+  { key: 'nemo-whale', room: 'nemo-room', file: 'Humpback-Whale-Song-and-Foraging-Behavior-on-an-Antarctic-Feeding-Ground-pone.0051214.s001.oga', start: 'loudest', length: 20 },
+  { key: 'faroe-oystercatcher', room: 'faroe', file: 'Eurasian Oystercatcher (Haematopus ostralegus) (W HAEMATOPUS OSTRALEGUS R4 C7).ogg', start: 'loudest', length: 10 },
+  { key: 'australia-kookaburra', room: 'australian-room', file: 'LaughingKookaburra.ogg', start: 'loudest', length: 14 },
+  { key: 'nz-morepork', room: 'new-zealand-room', file: 'Morepork-song.wav', start: 'loudest', length: 12 },
+  { key: 'railway-steam', room: 'railway-platform', file: 'Steam engine.ogg', start: 'loudest', length: 16 },
+  { key: 'scrooge-bells', room: 'scrooge-room', file: 'AllSaintsChurchKirkbymoorsideCarrlion.ogg', start: 'loudest', length: 16 },
+  // Beds, looped.
+  { key: 'celsus-cicadas', room: 'celsus-court', file: 'Cicada orni.ogg', start: 10, length: 20, loop: true },
+  { key: 'mountain-cowbells', room: 'mountain', file: '457569 florianreichelt peaceful-sound-of-a-herd-of-cows-in-the-swiss-alps.wav', start: 3, length: 22, loop: true },
+  { key: 'nights-fountain', room: 'nights-courtyard', file: 'Fountain in toulouse.ogg', start: 10, length: 20, loop: true },
+  { key: 'crusoe-surf', room: 'crusoe-island', file: 'On a pebble beach.ogg', start: 5, length: 22, loop: true },
 ];
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -71,6 +90,25 @@ async function survey(sound) {
   }
 }
 
+// The start (whole seconds) of the `length`-second stretch with the most sound in it, from the mean square of each second.
+export function busiestWindow(energy, length) {
+  if (energy.length <= length) return 0;
+  let sum = 0, best = -1, at = 0;
+  for (let i = 0; i < energy.length; i++) {
+    sum += energy[i]; if (i >= length) sum -= energy[i - length];
+    if (i >= length - 1 && sum > best) { best = sum; at = i - length + 1 }
+  }
+  return at;
+}
+function busiest(file, length) {
+  const rate = 8000, pcm = execFileSync('ffmpeg', ['-loglevel', 'error', '-i', file, '-ac', '1', '-ar', String(rate), '-af', 'highpass=f=200', '-f', 's16le', '-'], { maxBuffer: 1 << 28 });
+  const samples = new Int16Array(pcm.buffer.slice(pcm.byteOffset, pcm.byteOffset + (pcm.length & ~1))), energy = [];
+  for (let s = 0; s + rate <= samples.length; s += rate) { let e = 0; for (let i = s; i < s + rate; i++) e += samples[i] * samples[i]; energy.push(e / rate) }
+  const at = busiestWindow(energy, length);
+  console.log(`   busiest ${length} s starts at ${at} s of ${energy.length}`);
+  return at;
+}
+
 async function fetchOne(sound, manifest) {
   const data = await api({ ...INFO, titles: `File:${sound.file}` });
   const page = data.query?.pages?.[0], info = page?.imageinfo?.[0], meta = info?.extmetadata || {};
@@ -81,7 +119,9 @@ async function fetchOne(sound, manifest) {
   const response = await fetch(info.url, { headers: HEADERS });
   if (!response.ok) throw new Error(`${sound.key}: ${response.status} downloading ${info.url}`);
   await writeFile(tmp, Buffer.from(await response.arrayBuffer()));
-  const out = path.join(OUT, `${sound.key}.ogg`), length = sound.length || 8, fade = Math.min(1.5, length / 6);
+  const length = sound.length || 8;
+  if (sound.start === 'loudest') sound = { ...sound, start: busiest(tmp, length) };
+  const out = path.join(OUT, `${sound.key}.ogg`), fade = Math.min(1.5, length / 6);
   const filters = [`highpass=f=${sound.highpass || 60}`, sound.lowpass ? `lowpass=f=${sound.lowpass}` : null, 'loudnorm=I=-20:TP=-2:LRA=11'];
   // A loop is cut long and folded so its end crossfades into its start; anything else fades in and out.
   if (sound.loop) filters.push(`afade=t=in:d=${fade}`, `afade=t=out:st=${length - fade}:d=${fade}`);

@@ -18,5 +18,155 @@
     "start": 0,
     "length": 30,
     "room": "galapagos"
+  },
+  "canada-loon": {
+    "file": "Yellowstone sound library - Common Loon - 001.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Common_Loon_-_001.mp3",
+    "licence": "Public domain",
+    "artist": "NPS & MSU Acoustic Atlas/Jennifer Jerrett",
+    "credit": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-commonloon.htm",
+    "start": 88,
+    "length": 14,
+    "room": "canada-room"
+  },
+  "walden-whippoorwill": {
+    "file": "Whip-poor-will.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Whip-poor-will.ogg",
+    "licence": "Public domain",
+    "artist": "G. McGrane",
+    "credit": "Own work",
+    "start": 19,
+    "length": 12,
+    "room": "walden"
+  },
+  "forest-owl": {
+    "file": "Tawny owl calling at night in Tuntorp, Brastad, Sweden.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tawny_owl_calling_at_night_in_Tuntorp,_Brastad,_Sweden.ogg",
+    "licence": "CC BY 4.0",
+    "artist": "W.carter",
+    "credit": "Own work",
+    "start": 310,
+    "length": 12,
+    "room": "forest"
+  },
+  "roof-nightingale": {
+    "file": "Nachtigall.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nachtigall.ogg",
+    "licence": "CC0",
+    "artist": "Membeth",
+    "credit": "Own work",
+    "start": 71,
+    "length": 16,
+    "room": "roof-garden"
+  },
+  "dickinson-robin": {
+    "file": "American Robin.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:American_Robin.ogg",
+    "licence": "Public domain",
+    "artist": "G. McGrane",
+    "credit": "Own work",
+    "start": 32,
+    "length": 12,
+    "room": "dickinson-room"
+  },
+  "nemo-whale": {
+    "file": "Humpback-Whale-Song-and-Foraging-Behavior-on-an-Antarctic-Feeding-Ground-pone.0051214.s001.oga",
+    "page": "https://commons.wikimedia.org/wiki/File:Humpback-Whale-Song-and-Foraging-Behavior-on-an-Antarctic-Feeding-Ground-pone.0051214.s001.oga",
+    "licence": "CC BY 2.5",
+    "artist": "Stimpert A, Peavey L, Friedlaender A, Nowacek D",
+    "credit": "Acoustic File S1 from Stimpert A, Peavey L, Friedlaender A, Nowacek D (2012). \" Humpback Whale Song and Foraging Behavior on an Antarctic Feeding Ground \". PLOS ONE . DOI : 10.1371/journal.pone.0051214 . PMID 23284666 . PMC : 3526533 .",
+    "start": 23,
+    "length": 20,
+    "room": "nemo-room"
+  },
+  "faroe-oystercatcher": {
+    "file": "Eurasian Oystercatcher (Haematopus ostralegus) (W HAEMATOPUS OSTRALEGUS R4 C7).ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Eurasian_Oystercatcher_(Haematopus_ostralegus)_(W_HAEMATOPUS_OSTRALEGUS_R4_C7).ogg",
+    "licence": "CC BY 4.0",
+    "artist": "",
+    "credit": "This file has been provided by the British Library from its digital collections. Links to the British Library's website may be broken as the library recovers from a October 2023 cyber attack, and will be updated once material becomes accessible online. For more information on the attack see: https://www.bl.uk/about/cyber-attack It is also made available on a British Library website .",
+    "start": 8,
+    "length": 10,
+    "room": "faroe"
+  },
+  "australia-kookaburra": {
+    "file": "LaughingKookaburra.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:LaughingKookaburra.ogg",
+    "licence": "Public domain",
+    "artist": "Kuco",
+    "credit": "Own work",
+    "start": 6,
+    "length": 14,
+    "room": "australian-room"
+  },
+  "nz-morepork": {
+    "file": "Morepork-song.wav",
+    "page": "https://commons.wikimedia.org/wiki/File:Morepork-song.wav",
+    "licence": "CC BY 4.0",
+    "artist": "Unknown author Unknown author",
+    "credit": "Department of Conservation",
+    "start": 10,
+    "length": 12,
+    "room": "new-zealand-room"
+  },
+  "railway-steam": {
+    "file": "Steam engine.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Steam_engine.ogg",
+    "licence": "Public domain",
+    "artist": "aradlaw",
+    "credit": "http://www.pdsounds.org/audio/download/632/train+sounds.mp3 PDSounds description: http://www.pdsounds.org/sounds/steam_engine Transferred by Fæ",
+    "start": 12,
+    "length": 16,
+    "room": "railway-platform"
+  },
+  "scrooge-bells": {
+    "file": "AllSaintsChurchKirkbymoorsideCarrlion.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:AllSaintsChurchKirkbymoorsideCarrlion.ogg",
+    "licence": "CC0",
+    "artist": "Helge Klaus Rieder",
+    "credit": "Own work",
+    "start": 51,
+    "length": 16,
+    "room": "scrooge-room"
+  },
+  "celsus-cicadas": {
+    "file": "Cicada orni.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cicada_orni.ogg",
+    "licence": "Public domain",
+    "artist": "DavidDelon",
+    "credit": "Own work",
+    "start": 10,
+    "length": 20,
+    "room": "celsus-court"
+  },
+  "mountain-cowbells": {
+    "file": "457569 florianreichelt peaceful-sound-of-a-herd-of-cows-in-the-swiss-alps.wav",
+    "page": "https://commons.wikimedia.org/wiki/File:457569_florianreichelt_peaceful-sound-of-a-herd-of-cows-in-the-swiss-alps.wav",
+    "licence": "CC0",
+    "artist": "florianreichelt",
+    "credit": "https://freesound.org/people/florianreichelt/sounds/457569/",
+    "start": 3,
+    "length": 22,
+    "room": "mountain"
+  },
+  "nights-fountain": {
+    "file": "Fountain in toulouse.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fountain_in_toulouse.ogg",
+    "licence": "Public domain",
+    "artist": "aldor",
+    "credit": "http://www.pdsounds.org/audio/download/579/2007+12+16+Fontaine+Trinite+Toulouse.mp3 PDSounds description: http://www.pdsounds.org/sounds/fountain_in_toulouse Transferred by Fæ",
+    "start": 10,
+    "length": 20,
+    "room": "nights-courtyard"
+  },
+  "crusoe-surf": {
+    "file": "On a pebble beach.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:On_a_pebble_beach.ogg",
+    "licence": "Public domain",
+    "artist": "earthcalling",
+    "credit": "http://www.pdsounds.org/audio/download/343/pebblebeach.mp3 PDSounds description: http://www.pdsounds.org/sounds/on_a_pebble_beach Transferred by Fæ",
+    "start": 5,
+    "length": 22,
+    "room": "crusoe-island"
   }
 }

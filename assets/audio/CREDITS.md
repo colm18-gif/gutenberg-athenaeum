@@ -93,5 +93,27 @@ Each is fetched only when its room is entered and never in low-bandwidth mode.
 | `pitcairn-surf.ogg` | Luftrum, “Oceanwavescrushing.ogg”, Wikimedia Commons (from Freesound sound 48412), CC BY 3.0: waves on a stony shore at Røsnæs, Denmark (0:20–1:08, its end crossfaded into its start as a loop). https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg |
 | `galapagos-sea-lion.ogg` | New Zealand Department of Conservation, “Arctocephalus forsteri - sound.ogg”, Wikimedia Commons, CC BY 4.0: New Zealand fur seals resting on Stephens Island (0:00–0:30). Commons has no recording of the Galápagos's own sea lions or fur seals. https://commons.wikimedia.org/wiki/File:Arctocephalus_forsteri_-_sound.ogg |
 
+### Room sounds from Wikimedia Commons (11 December 2026)
+
+Cut, filtered and encoded as above; for a long recording with pauses the script takes its busiest stretch.
+
+| Project file | Source |
+| --- | --- |
+| `canada-loon.ogg` | NPS & MSU Acoustic Atlas/Jennifer Jerrett, “Yellowstone sound library - Common Loon - 001.mp3”, Wikimedia Commons, Public domain: common loons’ tremolo calls on Yellowstone Lake (US National Park Service and Montana State University Acoustic Atlas) (1:28–1:42). https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Common_Loon_-_001.mp3 |
+| `walden-whippoorwill.ogg` | G. McGrane, “Whip-poor-will.ogg”, Wikimedia Commons, Public domain: a whip-poor-will in Wilkes County, North Carolina (0:19–0:31). https://commons.wikimedia.org/wiki/File:Whip-poor-will.ogg |
+| `forest-owl.ogg` | W.carter, “Tawny owl calling at night in Tuntorp, Brastad, Sweden.ogg”, Wikimedia Commons, CC BY 4.0: a tawny owl calling at night at Tuntorp, Brastad, Sweden (5:10–5:22). https://commons.wikimedia.org/wiki/File:Tawny_owl_calling_at_night_in_Tuntorp,_Brastad,_Sweden.ogg |
+| `roof-nightingale.ogg` | Membeth, “Nachtigall.ogg”, Wikimedia Commons, CC0: a nightingale singing (1:11–1:27). https://commons.wikimedia.org/wiki/File:Nachtigall.ogg |
+| `dickinson-robin.ogg` | G. McGrane, “American Robin.ogg”, Wikimedia Commons, Public domain: American robins in North Carolina (0:32–0:44). https://commons.wikimedia.org/wiki/File:American_Robin.ogg |
+| `nemo-whale.ogg` | Stimpert A, Peavey L, Friedlaender A, Nowacek D, “Humpback-Whale-Song-and-Foraging-Behavior-on-an-Antarctic-Feeding-Ground-pone.0051214.s001.oga”, Wikimedia Commons, CC BY 2.5: humpback whale song phrases from an Antarctic feeding ground (PLOS ONE 7(12): e51214, supporting file S1) (0:23–0:43). https://commons.wikimedia.org/wiki/File:Humpback-Whale-Song-and-Foraging-Behavior-on-an-Antarctic-Feeding-Ground-pone.0051214.s001.oga |
+| `faroe-oystercatcher.ogg` | Unknown author, “Eurasian Oystercatcher (Haematopus ostralegus) (W HAEMATOPUS OSTRALEGUS R4 C7).ogg”, Wikimedia Commons, CC BY 4.0: Eurasian oystercatchers calling at Loch Fleet, Scotland (0:08–0:18). https://commons.wikimedia.org/wiki/File:Eurasian_Oystercatcher_(Haematopus_ostralegus)_(W_HAEMATOPUS_OSTRALEGUS_R4_C7).ogg |
+| `australia-kookaburra.ogg` | Kuco, “LaughingKookaburra.ogg”, Wikimedia Commons, Public domain: a laughing kookaburra in south-west Australia (0:06–0:20). https://commons.wikimedia.org/wiki/File:LaughingKookaburra.ogg |
+| `nz-morepork.ogg` | Unknown author, “Morepork-song.wav”, Wikimedia Commons, CC BY 4.0: a morepork (ruru) calling, New Zealand (0:10–0:22). https://commons.wikimedia.org/wiki/File:Morepork-song.wav |
+| `railway-steam.ogg` | aradlaw, “Steam engine.ogg”, Wikimedia Commons, Public domain: a steam engine (PDSounds 632) (0:12–0:28). https://commons.wikimedia.org/wiki/File:Steam_engine.ogg |
+| `scrooge-bells.ogg` | Helge Klaus Rieder, “AllSaintsChurchKirkbymoorsideCarrlion.ogg”, Wikimedia Commons, CC0: the bells of All Saints, Kirkbymoorside, North Yorkshire (0:51–1:07). https://commons.wikimedia.org/wiki/File:AllSaintsChurchKirkbymoorsideCarrlion.ogg |
+| `celsus-cicadas.ogg` | DavidDelon, “Cicada orni.ogg”, Wikimedia Commons, Public domain: Cicada orni by the Hérault, France, 9 July 2006 (0:10–0:30, its end crossfaded into its start as a loop). https://commons.wikimedia.org/wiki/File:Cicada_orni.ogg |
+| `mountain-cowbells.ogg` | florianreichelt, “457569 florianreichelt peaceful-sound-of-a-herd-of-cows-in-the-swiss-alps.wav”, Wikimedia Commons, CC0: a herd of cows with bells in the Dolomites (0:03–0:25, its end crossfaded into its start as a loop). https://commons.wikimedia.org/wiki/File:457569_florianreichelt_peaceful-sound-of-a-herd-of-cows-in-the-swiss-alps.wav |
+| `nights-fountain.ogg` | aldor, “Fountain in toulouse.ogg”, Wikimedia Commons, Public domain: the Fontaine de la Trinité, Toulouse (0:10–0:30, its end crossfaded into its start as a loop). https://commons.wikimedia.org/wiki/File:Fountain_in_toulouse.ogg |
+| `crusoe-surf.ogg` | earthcalling, “On a pebble beach.ogg”, Wikimedia Commons, Public domain: waves on a pebble beach (0:05–0:27, its end crossfaded into its start as a loop). https://commons.wikimedia.org/wiki/File:On_a_pebble_beach.ogg |
+
 Walden's distant whistle is `train-whistle.ogg` (above), heard through a low-pass filter. The Arctic Room's ice is
 synthesised in `room-ambience.js`.

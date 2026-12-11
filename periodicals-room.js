@@ -142,12 +142,13 @@
       for(const s of sheets)mark(s,{type:'periodicals-gazette',title:'Papers on their sticks',author:'Tonight’s Gazette, several copies deep.',action:'READ THE GAZETTE'});
       const clockFace=own(canvasTexture((c,W,H)=>{c.fillStyle='#efe6cf';c.beginPath();c.arc(W/2,H/2,W/2-4,0,7);c.fill();c.strokeStyle='#2a1c12';c.lineWidth=6;c.stroke();c.fillStyle='#2a1c12';c.textAlign='center';c.font='bold 22px Georgia';for(let i=1;i<=12;i++){const a=i/12*Math.PI*2;c.fillText(['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][i-1],W/2+Math.sin(a)*(W/2-28),H/2-Math.cos(a)*(W/2-28)+8)}},256,256));
       const clock=add(own(new THREE.CircleGeometry(.5,28)),own(new THREE.MeshStandardMaterial({map:clockFace,roughness:.8})),rackX+.12,3.6,cz-1,root);clock.rotation.y=-Math.PI/2;
-      // A framed notice of the library's feature in Writing.ie, above the hanging papers.
+      // A framed notice of the library’s feature in Writing.ie, above the hanging papers (clear of the clock and of the
+      // Servants’ Passage door at cz+4.5, whose cornice it overlapped).
       {const clipping=own(canvasTexture((c,W,H)=>{c.fillStyle='#eee8d8';c.fillRect(0,0,W,H);c.fillStyle='#5e3028';c.textAlign='center';c.font=`bold ${Math.round(W*.09)}px Georgia`;c.fillText('WRITING.IE',W/2,H*.14);c.fillStyle='#9a7848';c.fillRect(W*.08,H*.19,W*.84,4);
           c.fillStyle='#30251d';c.font=`italic ${Math.round(W*.055)}px Georgia`;c.fillText('A library after dark',W/2,H*.34);c.font=`bold ${Math.round(W*.075)}px Georgia`;c.fillText('Library After Dark',W/2,H*.51);
           c.fillStyle='#7d7568';c.fillRect(W*.17,H*.64,W*.66,3);c.fillRect(W*.22,H*.71,W*.56,3);c.fillRect(W*.3,H*.78,W*.4,3);
           c.fillStyle='#6b4c32';c.font=`${Math.round(W*.045)}px Georgia`;c.fillText('A feature in Writing.ie',W/2,H*.9)},512,640));
-        const frame=new THREE.Group();frame.position.set(cx+w/2-.24,3.72,cz+3.15);frame.rotation.y=-Math.PI/2;root.add(frame);
+        const frame=new THREE.Group();frame.position.set(cx+w/2-.24,3.72,cz+1);frame.rotation.y=-Math.PI/2;root.add(frame);
         const data={type:'periodicals-writing-ie',title:WRITING_IE.title,author:'A feature about Library After Dark, published by Writing.ie. Select to open the article.',action:'OPEN ARTICLE'};
         mark(box(1.45,1.8,.12,MAT.darkWood,0,0,0,frame),data);
         mark(add(own(new THREE.PlaneGeometry(1.19,1.54)),own(new THREE.MeshStandardMaterial({map:clipping,roughness:.92})),0,0,.071,frame),data)}

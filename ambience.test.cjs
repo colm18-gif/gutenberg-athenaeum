@@ -52,7 +52,7 @@ test('low-bandwidth mode requests no recording',()=>{
 });
 
 test('the recordings are few, on disk, credited, and each used where it belongs',()=>{
-  assert.deepEqual(Object.keys(RECORDINGS).sort(),['sealions','surf','whistle','window-rain']);
+  assert.deepEqual(Object.keys(RECORDINGS).sort(),['churchbells','cicadas','cowbells','fountainrec','kookaburra','loons','morepork','nightingale','oystercatcher','pebbles','robin','sealions','steam','surf','tawnyowl','whale','whippoorwills','whistle','window-rain']);
   const credits=fs.readFileSync('assets/audio/CREDITS.md','utf8');
   for(const file of Object.values(RECORDINGS)){assert.ok(fs.existsSync(file),file);assert.ok(credits.includes(file.split('/').pop()),`${file} is credited`)}
   const all=recipes(),uses={};
@@ -60,6 +60,10 @@ test('the recordings are few, on disk, credited, and each used where it belongs'
   assert.deepEqual([...uses.surf],['pitcairn']);
   assert.deepEqual([...uses.sealions],['galapagos']);
   assert.deepEqual([...uses.whistle].sort(),['walden','walden-house']);
+  const where={loons:['canada-room'],whippoorwills:['walden','walden-house'],tawnyowl:['forest'],nightingale:['roof-garden'],robin:['dickinson-room'],whale:['nemo-room'],oystercatcher:['faroe'],kookaburra:['australian-room'],morepork:['new-zealand-room'],steam:['railway-platform'],churchbells:['scrooge-room'],cicadas:['celsus-court'],cowbells:['mountain'],fountainrec:['nights-courtyard'],pebbles:['crusoe-island']};
+  for(const [name,rooms] of Object.entries(where))assert.deepEqual([...uses[name]].sort(),rooms,name);
+  // A recording that stands in for a synthesised call names it, so low-bandwidth readers still hear one.
+  for(const recipe of Object.values(all))for(const [type,,,options] of recipe.events||[])if(options?.fallback)assert.ok(!RECORDINGS[options.fallback[0]],type);
   assert.ok(all['arctic-room'].events.some(([type])=>type==='icegroan')&&all['arctic-room'].events.some(([type])=>type==='icecrack'));
 });
 
@@ -117,4 +121,18 @@ test('room sounds are built in the background, a few milliseconds at a time',()=
   assert.match(source,/function warmUp\(deadline\)/);
   assert.match(source,/if\(\(i&16383\)===0\)yield;/,'long buffers pause regularly while being built');
   assert.match(source,/const job=jobs\.get\(key\);if\(job\)\{for\(const _ of job\.steps\);/,'a room entered early still gets its sound, finishing the build on the spot');
+});
+
+test('decoded recordings are let go once their rooms are gone, all but the last few',async()=>{
+  const node=()=>({gain:{value:0,setTargetAtTime(){}},frequency:{value:0,setTargetAtTime(){}},Q:{value:0},pan:{value:0},playbackRate:{value:1},connect(){return this},disconnect(){},start(){},stop(){}});
+  const audioCtx={sampleRate:8000,currentTime:0,state:'running',createGain:node,createBiquadFilter:node,createStereoPanner:node,createOscillator:node,createBufferSource:node,createBuffer(c,l){return {length:l,getChannelData:()=>new Float32Array(l)}},decodeAudioData:async()=>({length:1})};
+  const fetched=[];const context={window:{},Math,fetch:async url=>{fetched.push(url);return {ok:true,arrayBuffer:async()=>new ArrayBuffer(4)}}};vm.runInNewContext(source,context);
+  const ambience=context.window.createRoomAmbience({audioCtx,master:node()});
+  const places=['canada-room','forest','roof-garden','dickinson-room','nemo-room','faroe','canada-room'];
+  for(const place of places){
+    ambience.update({place});await new Promise(resolve=>setImmediate(resolve));await new Promise(resolve=>setImmediate(resolve));
+    for(let t=0;t<120;t++){audioCtx.currentTime+=1;ambience.update({place})}
+  }
+  // The loons were let go after four other rooms, so going back fetches them again (from the browser's cache).
+  assert.equal(fetched.filter(url=>url.endsWith('canada-loon.ogg')).length,2);
 });
