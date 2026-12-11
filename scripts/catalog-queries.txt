@@ -10,7 +10,5 @@ commons? Wallis Dolphin Tahiti 1767
 commons? Missionary ship Duff Matavai 1797
 commons? Parkinson Otaheite canoe
 commons? Bounty breadfruit Tahiti engraving
-page https://archive.org/advancedsearch.php?fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=year&fl%5B%5D=format&rows=60&output=xml&q=%28%22ancient+tahiti%22%29
-page https://archive.org/advancedsearch.php?fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=year&fl%5B%5D=format&rows=60&output=xml&q=creator%3A%28teuira%29
-page https://archive.org/advancedsearch.php?fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=year&fl%5B%5D=format&rows=60&output=xml&q=title%3A%28bishop+museum+bulletin%29+AND+year%3A1928
-page https://www.biodiversitylibrary.org/bibliography/7914
+page https://archive.org/advancedsearch.php?fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=year&rows=60&output=xml&q=identifier%3Abernice-p-bishop-museum-bulletin%2A48%2A
+page https://archive.org/download/30081001140304/
