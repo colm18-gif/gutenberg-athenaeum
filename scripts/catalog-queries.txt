@@ -1,24 +1,14 @@
-subject? tahiti
-subject? society islands
-subject? polynesia
-omoo ; melville ;
-noa noa ; gauguin ;
-marriage of loti|rarahu ; loti ;
-mariage de loti ; loti ;
-voyage.*(round|autour) ; bougainville ;
-cruise of the snark ; london ;
-in the south seas ; stevenson ;
-ancient tahiti ; henry ;
-arii taimai|tahiti ; adams ;
-poems|1914 ; brooke ;
-moon and sixpence ; maugham ;
-tahiti ;  ;
-south sea ;  ;
-bounty ;  ;
-breadfruit|bread-fruit ;  ;
-missionary voyage|duff ;  ;
-transit of venus ;  ;
-journal ; banks ;
-voyage ; cook ;
-voyage ; wallis|hawkesworth ;
-polynesian researches ; ellis ;
+page https://archive.org/advancedsearch.php?q=title%3A%28ancient+tahiti%29+AND+creator%3A%28henry%29&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=date&fl%5B%5D=language&fl%5B%5D=downloads&sort%5B%5D=downloads+desc&rows=40&output=csv
+page https://archive.org/advancedsearch.php?q=title%3A%28arii+taimai%29+OR+title%3A%28memoirs+of+marau+taaroa%29&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=date&fl%5B%5D=language&fl%5B%5D=downloads&sort%5B%5D=downloads+desc&rows=40&output=csv
+page https://archive.org/advancedsearch.php?q=title%3A%28polynesian+researches%29+AND+creator%3A%28ellis%29&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=date&fl%5B%5D=language&fl%5B%5D=downloads&sort%5B%5D=downloads+desc&rows=40&output=csv
+page https://archive.org/advancedsearch.php?q=title%3A%28noa+noa%29+AND+language%3A%28english+OR+eng%29&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=date&fl%5B%5D=language&fl%5B%5D=downloads&sort%5B%5D=downloads+desc&rows=40&output=csv
+page https://archive.org/advancedsearch.php?q=title%3A%28marriage+of+loti%29+OR+title%3A%28rarahu%29&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=date&fl%5B%5D=language&fl%5B%5D=downloads&sort%5B%5D=downloads+desc&rows=40&output=csv
+page https://archive.org/advancedsearch.php?q=title%3A%28missionary+voyage%29+AND+title%3A%28duff%29&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=date&fl%5B%5D=language&fl%5B%5D=downloads&sort%5B%5D=downloads+desc&rows=40&output=csv
+page https://archive.org/advancedsearch.php?q=title%3A%28endeavour+journal%29+AND+creator%3A%28banks%29&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=date&fl%5B%5D=language&fl%5B%5D=downloads&sort%5B%5D=downloads+desc&rows=40&output=csv
+page https://archive.org/advancedsearch.php?q=title%3A%28tahiti%29+AND+date%3A%5B1700-01-01+TO+1929-12-31%5D+AND+mediatype%3Atexts&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=date&fl%5B%5D=language&fl%5B%5D=downloads&sort%5B%5D=downloads+desc&rows=40&output=csv
+page https://archive.org/advancedsearch.php?q=subject%3A%28tahiti%29+AND+date%3A%5B1700-01-01+TO+1929-12-31%5D+AND+mediatype%3Atexts&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=date&fl%5B%5D=language&fl%5B%5D=downloads&sort%5B%5D=downloads+desc&rows=40&output=csv
+page https://archive.org/advancedsearch.php?q=title%3A%28tahitian%29+AND+date%3A%5B1700-01-01+TO+1929-12-31%5D+AND+mediatype%3Atexts&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=date&fl%5B%5D=language&fl%5B%5D=downloads&sort%5B%5D=downloads+desc&rows=40&output=csv
+ws?@en tahiti
+ws?@en Tahitians
+ws?@fr Tahiti
+ws?@en Otaheite
