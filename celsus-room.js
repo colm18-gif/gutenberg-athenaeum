@@ -206,7 +206,7 @@
       // The upper storey: three aediculae, a cornice, and the pediments over them (triangular at the ends, segmental
       // in the middle, as at Ephesus).
       box(21,UP,.8,stone,0,SILL+UP/2,0,g);
-      for(const sx of [-7,0,7]){box(3.3,UP-.6,.5,warm,sx,SILL+(UP-.6)/2,.5,g);box(2.5,UP-1.6,.3,shade,sx,SILL+(UP-1.6)/2,.62,g)}
+      for(const sx of [-7,0,7]){box(3.3,UP-.6,.5,warm,sx,SILL+(UP-.6)/2,.5,g);box(2.5,UP-1.66,.3,shade,sx,SILL+.06+(UP-1.66)/2,.62,g)}
       mark(box(21,.9,1.3,warm,0,SILL+UP+.45,0,g),card('facade'));
       const garlands=frieze();garlands.wrapS=THREE.RepeatWrapping;garlands.repeat?.set?.(3,1);
       mark(add(own(new THREE.PlaneGeometry(21,.62)),std({map:garlands,roughness:.85}),0,SILL+UP+.45,.66,g),card('facade'));
@@ -235,7 +235,8 @@
     function buildStatue(parent,s,warm,shade){
       const g=new THREE.Group();g.position.set(s.x,HALL.y,.4);parent.add(g);
       const data={...card(s.key),author:`${CARDS[s.key][1]} ${s.points}`};
-      box(2,3.6,.5,shade,0,2.4,-.35,g);box(1.1,.5,.8,warm,0,.25,0,g);
+      // 1.9 wide, not 2: at 2 its sides lay in the doorways' reveals and flickered against them.
+      box(1.9,3.6,.5,shade,0,2.4,-.35,g);box(1.1,.5,.8,warm,0,.25,0,g);
       for(const part of figure(warm,1.85,g,0,.5,0))mark(part,data);
       mark(sign(parent,s.key.toUpperCase(),null,1.2,.32,s.x,HALL.y+4.3,.14),data);
       block(HALL.cx+s.x,.4,1.7,1.3);
