@@ -47,6 +47,13 @@ export const SOUNDS = [
   { key: 'mountain-cowbells', room: 'mountain', file: '457569 florianreichelt peaceful-sound-of-a-herd-of-cows-in-the-swiss-alps.wav', start: 3, length: 22, loop: true },
   { key: 'nights-fountain', room: 'nights-courtyard', file: 'Fountain in toulouse.ogg', start: 10, length: 20, loop: true },
   { key: 'crusoe-surf', room: 'crusoe-island', file: 'On a pebble beach.ogg', start: 5, length: 22, loop: true },
+  // Tahiti, Matavai Bay at sunset (surveyed 11 December 2026): the surf on the reef across the bay, the palms, the
+  // birds of the island, a gecko in the thatch, and himene, the Protestant choirs of the islands.
+  { key: 'tahiti-reef', room: 'tahiti', search: ['reef surf Polynesia', 'surf reef Tahiti', 'Tahiti waves', 'lagoon waves beach Pacific', 'gentle waves sandy beach'] },
+  { key: 'tahiti-palms', room: 'tahiti', search: ['palm trees wind', 'coconut palm fronds wind', 'palm leaves rustling'] },
+  { key: 'tahiti-birds', room: 'tahiti', search: ['Tahiti bird', 'French Polynesia bird song', 'Todiramphus veneratus', 'Acrocephalus caffer', 'Ptilinopus purpuratus', 'Acridotheres tristis', 'Pluvialis fulva', 'Polynesia dawn chorus'] },
+  { key: 'tahiti-gecko', room: 'tahiti', search: ['gecko call', 'Hemidactylus frenatus', 'Lepidodactylus lugubris', 'house gecko chirp'] },
+  { key: 'tahiti-himene', room: 'tahiti', search: ['himene', 'himene tarava', 'Tahitian choir', 'Tahiti music', 'Polynesian song', 'Tahitian drum pahu', 'toere'] },
 ];
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
