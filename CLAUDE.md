@@ -1191,13 +1191,6 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   2026). Full screen is the pause menu's button and F (hidden where the browser cannot). Controllers use the
   Gamepad API's standard layout, polled only while one is connected: `padMoveX`/`padMoveY` walk as the touch stick
   does, the right stick looks, and when the reader is not walking the d-pad and A steer the topmost open panel (`PANELS`).
-- Click to move (on trial, 11 December 2026; `click-move.test.cjs`): off unless a browser is given `?clickmove` (kept in
-  `athenaeum-clickmove`; `?clickmove=0` turns it off). Alongside the keys, stick and controller, never in their place:
-  `interactAt` tries what answers first, then `walkToFloor` (a click or tap on open floor: round the shelves on the
-  porter's grid, exploration.js `routeTo`, in the hall and wings; elsewhere straight, as far as `clearAlong` allows),
-  with a gold ring where the reader is going; any key or stick stops it. The pointer is never locked (drag to look).
-  With Reduce motion on, the view dims and the reader is there (`fadeTo`). `?debug` gives `__athenaeum.clickMove`.
-  The owner is to try it before readers get it; if not wanted, revert its PR.
 - Every chair, sofa and bench is one of the library's seats: build it with `chair()`/`sofa()`/`bench()` in game.js, or
   pass `registerSeat` into a room module and call it (with `bookIds`, an array of that room's books' numbers, not a function; push the parts
   onto the room's list so they are freed with it). `?debug` exposes `__athenaeum.seats`.
