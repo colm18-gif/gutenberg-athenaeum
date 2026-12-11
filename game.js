@@ -1024,9 +1024,10 @@ const verneEngraving=plateTexture('assets/plates/verne-nautilus-window.jpg',vern
       // The night through the arch at the top of the roof stair: a pale sky with a few stars, fading as the reader climbs
       // into it.
       const skyMat=new THREE.MeshBasicMaterial({map:canvasTexture((c,W,H)=>{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(150,185,225,.95)');g.addColorStop(.7,'rgba(70,98,140,.6)');g.addColorStop(1,'rgba(40,55,85,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
-        let seed=3;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;for(let i=0;i<70;i++){c.fillStyle=`rgba(255,255,255,${.4+r()*.6})`;c.beginPath();c.arc(r()*W,r()*H*.7,.6+r()*1.6,0,Math.PI*2);c.fill()}},256,256),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,opacity:.42});
+        let seed=3;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;for(let i=0;i<70;i++){c.fillStyle=`rgba(255,255,255,${.4+r()*.6})`;c.beginPath();c.arc(r()*W,r()*H*.7,.6+r()*1.6,0,Math.PI*2);c.fill()}
+        /* soft sides, so no hard edge shows past the jambs */c.globalCompositeOperation='destination-in';const h=c.createLinearGradient(0,0,W,0);h.addColorStop(0,'rgba(0,0,0,0)');h.addColorStop(.12,'#000');h.addColorStop(.88,'#000');h.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=h;c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over'},256,256),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,opacity:.42});
       const sky=mesh(new THREE.PlaneGeometry(4.6,3.4),skyMat,14.25,7.2,31.45,false);sky.rotation.y=Math.PI;
-      return {update(){const d=Math.hypot(player.pos.x-14.25,player.pos.z-30.5),up=player.pos.y>4;const f=up?THREE.MathUtils.clamp((d-1.5)/4,0,1):1;skyMat.opacity=.42*f;sky.visible=f>.01}};
+      return {update(){const d=Math.hypot(player.pos.x-14.25,player.pos.z-30.5),up=player.pos.y>4;const f=up?THREE.MathUtils.clamp((d-1.5)/4,0,1):1;skyMat.opacity=.42*f;/* from the hall floor only its edges show, past the roof stair, as a pale line */sky.visible=up&&f>.01}};
     })();
     {const preRoofWayWorld=updateWorld;updateWorld=function(t,dt){preRoofWayWorld(t,dt);if(Math.abs(player.pos.x-14)<24&&Math.abs(player.pos.z-22)<24)roofWay.update()}}
     let roofBuilt=false,vaneArrow=null;const windChimes=[];
