@@ -108,15 +108,19 @@
     // A bed or event named in RECORDINGS plays that recording; options.lowpass puts it further off. The Commons recordings
     // are normalised to −20 LUFS, about 10 dB below the synthesised beds (RMS .25), so their gains run about three times higher.
     const QUIET_ROOM={beds:[['air',.05]],events:[['creak',.8,.05],['rustle',1,.04]]};
+    // Other readers, heard and never seen (11 December 2026): now and then, somewhere off in the room, pages leafed, a
+    // chair turned, a pencil, a dictionary searched. Each is low-passed and quiet, so it is never at the reader's elbow.
+    const READERS=(level=1)=>[['pages',.8,.09*level,{lowpass:2800}],['chair',.25,.07*level,{lowpass:2400}],['pencil',.3,.06*level,{lowpass:3200}],['dictionary',.15,.07*level,{lowpass:2800}]];
     const RECIPES={
-      // The Grand Hall and its gallery keep only their own rain, fire and lamplit hum: nothing chirps or creaks there.
-      'main-library':{beds:[]},
-      'upper-floor':{beds:[]},
-      'east-wing':QUIET_ROOM,'west-wing':QUIET_ROOM,
+      // The Grand Hall and its gallery keep their own rain, fire and lamplit hum, with a real reading room's quiet very
+      // low under them, other readers now and then, someone crossing the gallery overhead, and the clock on the hour.
+      'main-library':{beds:[['readingroom',.04]],events:[...READERS(),['steps',.2,.1]],strikes:true},
+      'upper-floor':{beds:[['readingroom',.03]],events:READERS(.8),strikes:true},
+      'east-wing':{...QUIET_ROOM,events:[...QUIET_ROOM.events,...READERS(.9)]},'west-wing':{...QUIET_ROOM,events:[...QUIET_ROOM.events,...READERS(.9)]},
       'restricted-stacks':{beds:[['air',.06]],events:[['whisper',1.2,.04],['creak',.8,.05]]},
       'roof-garden':{beds:[['wind',.14]],events:[['chimes',2.2,.08],['owl',.4,.06],['nightingale',.5,.15]]},
       'daily-room':{beds:[['air',.04]],events:[['rustle',1.2,.04]]},
-      'evening-room':{beds:[['fire',.07]],ticks:[[1.5,'tock',.03]],events:[['rustle',1.2,.035]]},
+      'evening-room':{beds:[['fire',.07]],ticks:[[1.5,'tock',.03]],events:[['rustle',1.2,.035],...READERS(.8)]},
       // The Irish Room: a turf fire, and pages turning.
       'irish-room':{beds:[['fire',.06]],events:[['rustle',1,.035],['creak',.4,.03]]},
       // The Antipodes: a quiet hall under the stars; a fire, crickets and now and then a bird in the Australian Room; a
@@ -134,7 +138,7 @@
       'nights-courtyard':{beds:[['fountain',.05],['fountainrec',.24],['insects',.035]],events:[['cricket',6,.03],['owl',.2,.03]]},
       'nights-room':{beds:[['fountain',.025],['air',.03]],events:[['rustle',1,.035],['creak',.3,.025]]},
       // The Set Texts Room: a classroom after hours, a clock, and pages turning at the long table.
-      'set-texts-room':{beds:[['air',.03]],ticks:[[1,'tock',.022]],events:[['rustle',1.1,.04]]},
+      'set-texts-room':{beds:[['air',.03]],ticks:[[1,'tock',.022]],events:[['rustle',1.1,.04],...READERS(.8)]},
       'cinder-archive':{beds:[['air',.035]],events:[['rustle',1.4,.04],['creak',1.1,.055]]},
       // Back ways (passages.js): a dripping cellar stair, wind at the Night Corridor's window, a clock in the Long Gallery,
       // old treads on the stairs, pages and parcels in the Sorting Corridor.
@@ -251,8 +255,8 @@
       'victorian-dining':{beds:[['fire',.03],['air',.02]],ticks:[[1,'tick',.014]],events:[['crackle',8,.04],['clink',.9,.025],['clop',.25,.02],['creak',.4,.025]]},
       'ancient-kitchen':{beds:[['fire',.07],['air',.02]],events:[['crackle',28,.08],['snap',5,.06],['bubble',7,.03],['clink',.8,.03],['bird',.5,.015],['drip',.4,.02],['bell',.15,.02]]},
       // The periodicals room: a clock, and pages turning at the reading slopes.
-      'periodicals-room':{beds:[['air',.02]],ticks:[[1,'tock',.028]],events:[['rustle',.8,.045]]},
-      'learners-room':{beds:[['air',.035]],events:[['rustle',1.6,.035],['creak',.5,.04]]},
+      'periodicals-room':{beds:[['air',.02]],ticks:[[1,'tock',.028]],events:[['rustle',.8,.045],...READERS(.8)]},
+      'learners-room':{beds:[['air',.035]],events:[['rustle',1.6,.035],['creak',.5,.04],...READERS(.8)]},
       // The International Wing: a quiet reading room, pages turning at the long table.
       'international-wing':{beds:[['air',.03]],events:[['rustle',1.3,.04],['creak',.4,.035]]},
       boathouse:{beds:[['waves',.08],['air',.03]],events:[['creak',1.4,.06],['drip',3,.035]]},
@@ -312,7 +316,11 @@
       loons:'assets/audio/canada-loon.ogg',whippoorwills:'assets/audio/walden-whippoorwill.ogg',tawnyowl:'assets/audio/forest-owl.ogg',nightingale:'assets/audio/roof-nightingale.ogg',
       robin:'assets/audio/dickinson-robin.ogg',whale:'assets/audio/nemo-whale.ogg',oystercatcher:'assets/audio/faroe-oystercatcher.ogg',kookaburra:'assets/audio/australia-kookaburra.ogg',
       morepork:'assets/audio/nz-morepork.ogg',steam:'assets/audio/railway-steam.ogg',churchbells:'assets/audio/scrooge-bells.ogg',cicadas:'assets/audio/celsus-cicadas.ogg',
-      cowbells:'assets/audio/mountain-cowbells.ogg',fountainrec:'assets/audio/nights-fountain.ogg',pebbles:'assets/audio/crusoe-surf.ogg'};
+      cowbells:'assets/audio/mountain-cowbells.ogg',fountainrec:'assets/audio/nights-fountain.ogg',pebbles:'assets/audio/crusoe-surf.ogg',
+      pages:'assets/audio/readers-pages.ogg',chair:'assets/audio/readers-chair.ogg',pencil:'assets/audio/readers-pencil.ogg',dictionary:'assets/audio/readers-dictionary.ogg',
+      readingroom:'assets/audio/reading-room-air.ogg',step0:'assets/audio/footsteps/wood-000.ogg',step1:'assets/audio/footsteps/wood-001.ogg',step2:'assets/audio/footsteps/wood-002.ogg'};
+    // An event made of recordings: someone crossing the gallery overhead is a walk of the library's own wooden steps.
+    const COMPOSED={steps:['step0','step1','step2']};
     const KEEP_RECORDINGS=3;let recordingUses=0;
     const recorded=new Map();
     function loadRecording(name){
@@ -323,7 +331,7 @@
     }
     // Drops decoded recordings no built room uses, beyond the few last used. A sound still playing keeps its own.
     function trimRecordings(){
-      const wanted=new Set();for(const room of rooms.values())for(const [name] of [...room.recipe.beds,...(room.recipe.events||[])])wanted.add(name);
+      const wanted=new Set();for(const room of rooms.values())for(const [name] of [...room.recipe.beds,...(room.recipe.events||[])]){wanted.add(name);for(const part of COMPOSED[name]||[])wanted.add(part)}
       const spare=[...recorded].filter(([name,entry])=>entry.buffer&&!wanted.has(name)).sort((a,b)=>b[1].used-a[1].used);
       for(const [name] of spare.slice(KEEP_RECORDINGS))recorded.delete(name);
     }
@@ -351,21 +359,38 @@
 
     // ---------- Rooms: built on entry, crossfaded, torn down once silent ----------
     const rooms=new Map();let current=null,duck=1;
-    function buildRoom(id){const recipe=RECIPES[id];if(!recipe)return null;const out=ctx.createGain(),muffle=ctx.createBiquadFilter();out.gain.value=0;muffle.type='lowpass';muffle.frequency.value=18000;out.connect(muffle).connect(bus);const room={id,recipe,out,muffle,beds:recipe.beds.map(([kind,level,options])=>makeBed(kind,level,options,out)),next:new Map(),silentSince:0};rooms.set(id,room);if(allowExternalSounds())for(const [type] of recipe.events||[])if(RECORDINGS[type])loadRecording(type).catch(()=>{});trimRecordings();return room}
+    function buildRoom(id){const recipe=RECIPES[id];if(!recipe)return null;const out=ctx.createGain(),muffle=ctx.createBiquadFilter();out.gain.value=0;muffle.type='lowpass';muffle.frequency.value=18000;out.connect(muffle).connect(bus);const room={id,recipe,out,muffle,beds:recipe.beds.map(([kind,level,options])=>makeBed(kind,level,options,out)),next:new Map(),silentSince:0};rooms.set(id,room);if(allowExternalSounds())for(const [type] of recipe.events||[])for(const name of COMPOSED[type]||[type])if(RECORDINGS[name])loadRecording(name).catch(()=>{});trimRecordings();return room}
     function teardown(room){for(const bed of room.beds)for(const node of bed.nodes){try{node.stop?.()}catch(ignore){}try{node.disconnect()}catch(ignore){}}try{room.out.disconnect();room.muffle.disconnect()}catch(ignore){}rooms.delete(room.id);trimRecordings()}
     function playEvent(room,type,gain,when,options={}){
       if(type==='chimes'){for(let i=0;i<5;i++)playEvent(room,'clink',gain*rand(.4,.9),when+i*rand(.08,.25));return}
+      // Footsteps overhead: six to ten paces crossing from one side to the other, muffled by the boards, then stopping.
+      if(COMPOSED[type]){if(!allowExternalSounds())return;const parts=COMPOSED[type].map(recordedBuffer);if(parts.some(part=>!part))return;
+        const count=6+Math.floor(Math.random()*5),from=rand(-.8,.8),to=-from*rand(.5,1),pace=rand(.52,.62);
+        for(let i=0;i<count;i++)playBuffer(room,parts[i%parts.length],gain*rand(.8,1),when+i*pace*rand(.95,1.05),{lowpass:700,pan:from+(to-from)*i/(count-1),rate:rand(.92,1)});return}
       // A recording not yet loaded (or not allowed) plays its synthesised fallback, if it names one, or is skipped.
       const sound=RECORDINGS[type]?(allowExternalSounds()?recordedBuffer(type):null):eventBuffer(type);
       if(!sound){if(options.fallback)playEvent(room,options.fallback[0],options.fallback[1]*gain/(room.recipe.events.find(e=>e[0]===type)?.[2]||gain),when);return}
       if(RECORDINGS[type])recorded.get(type).used=++recordingUses;
-      const src=ctx.createBufferSource(),amp=ctx.createGain();src.buffer=sound;src.playbackRate.value=type==='musicbox'?pick([1,1.122,1.26,1.498,1.682]):type==='clink'?rand(.8,1.5):rand(.9,1.1);amp.gain.value=gain;
-      let tail=amp;if(ctx.createStereoPanner){const pan=ctx.createStereoPanner();pan.pan.value=rand(-.7,.7);amp.connect(pan);tail=pan}
+      playBuffer(room,sound,gain,when,{...options,rate:type==='musicbox'?pick([1,1.122,1.26,1.498,1.682]):type==='clink'?rand(.8,1.5):options.rate||rand(.9,1.1)});
+    }
+    function playBuffer(room,sound,gain,when,options={}){
+      const src=ctx.createBufferSource(),amp=ctx.createGain();src.buffer=sound;src.playbackRate.value=options.rate||1;amp.gain.value=gain;
+      let tail=amp;if(ctx.createStereoPanner){const pan=ctx.createStereoPanner();pan.pan.value=options.pan??rand(-.7,.7);amp.connect(pan);tail=pan}
       let head=amp,low=null;if(options.lowpass){low=ctx.createBiquadFilter();low.type='lowpass';low.frequency.value=options.lowpass;low.connect(amp);head=low}
       src.connect(head);tail.connect(room.out);src.start(when);src.onended=()=>{src.disconnect();amp.disconnect();low?.disconnect();if(tail!==amp)tail.disconnect()};
     }
+    // The hall clock strikes the reader's own hour, once a strike, low and slow, within the minute after the hour.
+    let struckHour=null;
+    function strikeHour(room,now,date=new Date()){
+      const hour=date.getHours(),key=date.toDateString()+hour;
+      if(date.getMinutes()!==0||struckHour===key)return 0;
+      struckHour=key;const count=hour%12||12;
+      for(let i=0;i<count;i++)playEvent(room,'chime',.06,now+.4+i*2.4,{rate:.5,lowpass:1800,pan:-.25});
+      return count;
+    }
     function schedule(room){
       const now=ctx.currentTime,horizon=now+.35;
+      if(room.recipe.strikes&&room.id===current)strikeHour(room,now);
       for(const [interval,type,gain] of room.recipe.ticks||[]){const key='tick'+interval+type;let at=room.next.get(key)??now+rand(.05,interval);while(at<horizon){playEvent(room,type,gain,Math.max(at,now));at+=interval}room.next.set(key,at)}
       for(const [type,perMinute,gain,options] of room.recipe.events||[]){const key='event'+type;let at=room.next.get(key);if(at===undefined){at=now+rand(.5,60/perMinute);room.next.set(key,at)}if(at<horizon){playEvent(room,type,gain*rand(.6,1.1),Math.max(at,now),options);room.next.set(key,at+(60/perMinute)*rand(.4,1.6))}}
     }
