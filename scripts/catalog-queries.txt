@@ -1,7 +1,24 @@
-page https://www.euskalpilota.eus/pub/contacto.asp?idioma=eu
-page https://www.euskalpilota.eus/pub/federacion.asp?idioma=eu
-page https://www.euskalpilota.eus/pub/home.asp?idioma=es
-page https://www.berria.eus/harremana
-page https://www.berria.eus/kontaktua/
-page https://www.berria.eus/zerbitzuak
-page https://www.berria.eus/berria
+subject? tahiti
+subject? society islands
+subject? polynesia
+omoo ; melville ;
+noa noa ; gauguin ;
+marriage of loti|rarahu ; loti ;
+mariage de loti ; loti ;
+voyage.*(round|autour) ; bougainville ;
+cruise of the snark ; london ;
+in the south seas ; stevenson ;
+ancient tahiti ; henry ;
+arii taimai|tahiti ; adams ;
+poems|1914 ; brooke ;
+moon and sixpence ; maugham ;
+tahiti ;  ;
+south sea ;  ;
+bounty ;  ;
+breadfruit|bread-fruit ;  ;
+missionary voyage|duff ;  ;
+transit of venus ;  ;
+journal ; banks ;
+voyage ; cook ;
+voyage ; wallis|hawkesworth ;
+polynesian researches ; ellis ;
