@@ -189,6 +189,21 @@ def commons(line):
         info = (p.get('imageinfo') or [{}])[0]; meta = info.get('extmetadata', {})
         lic = meta.get('LicenseShortName', {}).get('value', '?'); date = re.sub('<[^>]+>', '', meta.get('DateTimeOriginal', {}).get('value', ''))[:30]
         print(f"  {p['title']}  |  {info.get('width')}x{info.get('height')}  |  {lic}  |  {date}")
+# A PDF (a directory of schools, say) is turned to text with pdftotext, and only its lines with an address in them are
+# printed, each with the two lines before it, to find whom to write to.
+def pdf_addresses(body):
+    import subprocess, tempfile
+    with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
+        f.write(body); f.flush()
+        try: text = subprocess.run(['pdftotext', '-layout', f.name, '-'], capture_output=True, timeout=120).stdout.decode('utf-8', 'replace')
+        except Exception as error: print(f'  pdftotext failed: {error}'); return
+    lines = [re.sub(r'[ \t]+', ' ', l).strip() for l in text.split('\n')]
+    shown = set()
+    for i, l in enumerate(lines):
+        if '@' not in l: continue
+        for j in range(max(0, i - 2), i + 1):
+            if j not in shown and lines[j]: shown.add(j); print(f'  {lines[j][:400]}')
+        print('  --')
 def webpage(line):
     url = line[5:].strip()
     print(f'\n== {line}')
@@ -196,6 +211,7 @@ def webpage(line):
         req = urllib.request.Request(url, headers={**UA, 'User-Agent': 'Mozilla/5.0 (compatible; LibraryAfterDark/1.0; +https://libraryafterdark.space)'})
         res = urllib.request.urlopen(req, timeout=60); kind = res.headers.get('Content-Type', ''); body = res.read()
         print(f'  {res.status} {kind} {len(body)} bytes, from {res.geturl()}')
+        if 'pdf' in kind or body[:5] == b'%PDF-': return pdf_addresses(body)
         if 'html' not in kind and 'text' not in kind: print('  (not a web page; not printed)'); return
         html = body.decode('utf-8', 'replace')
         html = re.sub(r'(?is)<(script|style|noscript|svg|nav|footer|header)[^>]*>.*?</\1>', ' ', html)

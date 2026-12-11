@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      # A 'page' line that is a PDF is read with pdftotext.
+      - run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
       - run: python3 scripts/catalog-lookup.py
       # Lines 'ws-try@<lang> <page> ; <author>' read a Wikisource book as the New books workflow would, without shelving it.
       - uses: actions/setup-node@v4
