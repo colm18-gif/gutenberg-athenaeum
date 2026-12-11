@@ -13,13 +13,13 @@ import path from 'node:path';
 
 export const SOUNDS = [
   // Pitcairn: surf breaking on the rocks of Bounty Bay, below the square (a loop under the room's wind).
-  { key: 'pitcairn-surf', room: 'pitcairn', search: ['waves crashing rocks', 'surf rocks sea', 'ocean waves rocky shore', 'breaking waves'] },
+  { key: 'pitcairn-surf', room: 'pitcairn', search: ['waves', 'sea waves', 'ocean waves', 'surf', 'waves beach', 'sea shore', 'Pacific ocean'], categories: ['sounds of waves', 'sounds of the sea', 'audio files of water', 'ocean sounds'] },
   // The Galápagos: sea lions on the beach (an occasional bark or two).
-  { key: 'galapagos-sea-lion', room: 'galapagos', search: ['sea lion', 'Zalophus', 'sea lion bark', 'sea lions colony'] },
+  { key: 'galapagos-sea-lion', room: 'galapagos', search: ['sea lion', 'sea lions', 'Zalophus', 'Otariidae', 'fur seal', 'Arctocephalus', 'seal', 'pinniped', 'walrus'], categories: ['pinniped sounds', 'sounds of mammals', 'audio files of mammals', 'Zalophus sounds'] },
   // The Arctic Room: sea ice groaning and cracking against the hull (occasional).
-  { key: 'arctic-ice', room: 'arctic-room', search: ['ice cracking', 'sea ice', 'ice creaking', 'frozen lake ice sound', 'glacier calving', 'singing ice'] },
+  { key: 'arctic-ice', room: 'arctic-room', search: ['ice', 'ice cracking', 'iceberg', 'hydrophone ice', 'NOAA ice', 'glacier', 'frozen lake', 'ice sheet'], categories: ['sounds of ice', 'audio files of ice', 'glacier sounds', 'hydrophone recordings'] },
   // Walden: the Fitchburg Railroad's whistle across the pond (occasional, far off).
-  { key: 'walden-whistle', room: 'walden', search: ['steam locomotive whistle', 'steam train whistle', 'train whistle', 'locomotive whistle'] }
+  { key: 'walden-whistle', room: 'walden', search: ['steam locomotive whistle', 'steam whistle', 'steam locomotive', 'steam train'], categories: ['sounds of steam locomotives', 'train sounds', 'audio files of trains'] }
 ];
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -42,18 +42,31 @@ async function api(params) {
 const INFO = { prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata|mediatype' };
 const minutes = s => s ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}` : '?';
 
+function show(page, seen) {
+  if (seen.has(page.title)) return; seen.add(page.title);
+  const info = page.imageinfo?.[0] || {}, meta = info.extmetadata || {}, licence = licenceOf(meta);
+  if (info.mediatype && info.mediatype !== 'AUDIO') return;
+  if (/^File:LL-Q|pronunciation|podcast/i.test(page.title + strip(meta.ImageDescription?.value).slice(0, 80))) return;
+  console.log(`${acceptable(licence) ? 'OK ' : 'no '} ${page.title} | ${minutes(info.duration)} | ${info.mime} | ${licence} | ${strip(meta.Artist?.value).slice(0, 60)} | ${strip(meta.ImageDescription?.value).slice(0, 220)} | ${info.descriptionurl}`);
+}
 async function survey(sound) {
   console.log(`\n=== ${sound.key} (${sound.room})`);
   const seen = new Set();
+  // Categories first: sound recordings are filed under them more reliably than they are described.
+  for (const query of sound.categories || []) {
+    const cats = await api({ list: 'search', srsearch: query, srnamespace: '14', srlimit: '8' });
+    for (const cat of cats.query?.search || []) {
+      const data = await api({ ...INFO, generator: 'categorymembers', gcmtitle: cat.title, gcmtype: 'file', gcmlimit: '100' });
+      const pages = (data.query?.pages || []).filter(p => p.imageinfo?.[0]?.mediatype === 'AUDIO');
+      console.log(`--- category ${cat.title}: ${pages.length} audio files`);
+      for (const page of pages) show(page, seen);
+    }
+  }
   for (const query of sound.search) {
-    const data = await api({ ...INFO, generator: 'search', gsrsearch: `${query} filetype:audio`, gsrnamespace: '6', gsrlimit: '25' });
+    const data = await api({ ...INFO, generator: 'search', gsrsearch: `${query} filetype:audio`, gsrnamespace: '6', gsrlimit: '40' });
     const pages = (data.query?.pages || []).sort((a, b) => a.index - b.index);
     console.log(`--- "${query}": ${pages.length} found`);
-    for (const page of pages) {
-      if (seen.has(page.title)) continue; seen.add(page.title);
-      const info = page.imageinfo?.[0] || {}, meta = info.extmetadata || {}, licence = licenceOf(meta);
-      console.log(`${acceptable(licence) ? 'OK ' : 'no '} ${page.title} | ${minutes(info.duration)} | ${info.mime} | ${licence} | ${strip(meta.Artist?.value).slice(0, 60)} | ${strip(meta.ImageDescription?.value).slice(0, 220)} | ${info.descriptionurl}`);
-    }
+    for (const page of pages) show(page, seen);
   }
 }
 
