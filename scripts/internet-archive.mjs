@@ -48,6 +48,21 @@ async function get(url,log){
   return null;
 }
 
+// The text read from a scan: the whole book's _djvu.txt, or, where a library uploaded its pages one by one (Ancient
+// Tahiti, from the Hawaii State Library's scan), every numbered page's .txt in order, joined with form feeds as djvu.txt is.
+async function scanText(identifier,record,log){
+  const files=record.files||[],at=name=>`https://archive.org/download/${encodeURIComponent(identifier)}/${encodeURIComponent(name)}`;
+  const file=files.find(f=>/_djvu\.txt$/.test(f.name));
+  if(file){const t=await get(at(file.name),log);return t?await t.text():null}
+  const pages=files.map(f=>f.name).filter(name=>/^\d+\.txt$/.test(name)).sort((a,b)=>parseInt(a)-parseInt(b));
+  if(!pages.length){log(`  ${identifier}: no text read from the scan`);return null}
+  const texts=new Array(pages.length);let next=0,missing=0;
+  await Promise.all(Array.from({length:6},async()=>{while(next<pages.length){const i=next++;const t=await get(at(pages[i]),log);if(t)texts[i]=await t.text();else{texts[i]='';missing++}}}));
+  log(`  ${identifier}: read page by page, ${pages.length} pages${missing?`, ${missing} missing`:''}`);
+  if(missing>pages.length/20){log(`  ${identifier}: too many pages missing`);return null}
+  return texts.join('\f');
+}
+
 const flat=v=>Array.isArray(v)?v.join('; '):String(v??'');
 const norm=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 const lastWord=author=>norm(author.replace(/\s*\(.*\)\s*$/,'')).split(/[\s.]+/).filter(Boolean).pop()||'';
@@ -120,9 +135,7 @@ export async function fetchArchive(id,{title,author,language},log=console.log){
   // A language named in the list itself ('ia:fo:…') stands even where the record gives another (a Faroese book with a
   // Danish preface may be catalogued as Danish); otherwise the record must agree with the room.
   if(lang&&!lang.match.test(flat(m.language))){if(archiveLanguage(id))log(`  ${identifier}: the record gives ${flat(m.language)||'no language'}; listed as ${lang.name}`);else{log(`  ${identifier}: the record's language is not ${lang.name}`);return null}}
-  const file=(record.files||[]).find(f=>/_djvu\.txt$/.test(f.name));if(!file){log(`  ${identifier}: no text read from the scan`);return null}
-  const t=await get(`https://archive.org/download/${encodeURIComponent(identifier)}/${encodeURIComponent(file.name)}`,log);if(!t)return null;
-  const raw=await t.text();
+  const raw=await scanText(identifier,record,log);if(raw==null)return null;
   const who=lastWord(author);
   if(!norm(flat(m.creator)).includes(who)&&!norm(raw.slice(0,30000)).includes(who)){log(`  ${identifier}: ${author} is named neither in the record nor on the opening pages`);return null}
   const body=cleanScanText(raw,archiveStart(id),archiveEnd(id),{language,only:archiveOnly(id)}),n=noise(body);
