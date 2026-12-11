@@ -1217,7 +1217,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   skips the tour too. Its second step counts a use through an `interact` wrapper kept outermost (`room-welcome.test.cjs`).
 - The way up to the roof garden is signed (29 November 2026, the owner's wish: readers arrive facing north and never
   saw the stairs, off to their right under the gallery). The stairs stay where they are (`roofWay` in game.js): a board
-  THE ROOF GARDEN hung under the gallery's edge facing the rug, a sign on a post at the gallery stair's foot, lanterns on
+  THE ROOF GARDEN hung under the gallery's edge facing the rug, a second board, THE ROOF GARDEN, hung from the beam over the roof stair's foot facing the gallery (11 December 2026, with a moon in the arch's sky; the gallery's brass lamp, which hung at head height before the stair, now hangs high over the librarian's side table on a rod), a sign on a post at the gallery stair's foot, lanterns on
   the newels of both flights, the roof garden's wisteria trailing over the gallery rail and down beside the arch, and a
   pale night sky with stars in the arch at the top of the roof stair, fading as the reader climbs into it. No lights.
 - The two return-and-discovery tables either side of the rug are 4.6 m long, centred at z 5.4 (`RETURN_TABLE` in game.js:
