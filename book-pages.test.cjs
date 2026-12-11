@@ -39,7 +39,7 @@ test('the published pages are up to date with the catalogue',()=>{
 test('a link from a book page opens that book in the reader',()=>{
   const game=fs.readFileSync('game.js','utf8'),html=fs.readFileSync('index.html','utf8');
   assert.match(game,/const linkedBook=\(\(\)=>\{try\{const id=Number\(new URLSearchParams\(location\.search\)\.get\('book'\)\)/);
-  assert.match(game,/if\(linkedBook\)openLinkedBook\(\);else if\(!\(linkedRoom&&goToLinkedRoom\(\)\)(&&!\(linkedJourney&&journeys\?\.startLinked\(linkedJourney\)\))?\)tour\?\.begin\(\);/);
+  assert.match(game,/if\(linkedBook\)openLinkedBook\(\);else if\(!\(linkedRoom&&goToLinkedRoom\(\)\)\)tour\?\.begin\(\);/);
   assert.match(game,/selectBook\(bm\);openReader\(\)/);
   assert.doesNotMatch(html,/entry-catalogue/,'the opening screen has no catalogue link');
 });
