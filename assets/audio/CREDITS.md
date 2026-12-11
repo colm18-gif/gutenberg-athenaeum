@@ -127,6 +127,7 @@ crossing overhead are the library's own `footsteps/wood-000.ogg`, `wood-001.ogg`
 | `readers-pencil.ogg` | gypsygirl, “Pencil scratchings.ogg”, Wikimedia Commons, Public domain: a pencil scratching on paper (0:39–0:45). https://commons.wikimedia.org/wiki/File:Pencil_scratchings.ogg |
 | `readers-dictionary.ogg` | ezwa, “Looking up a word in the dictionary.ogg”, Wikimedia Commons, Public domain: looking up a word in a dictionary (0:10–0:22). https://commons.wikimedia.org/wiki/File:Looking_up_a_word_in_the_dictionary.ogg |
 | `reading-room-air.ogg` | el_mar, “20121112 TU Delft Library, quiet study room - general ambience - SoundCloud - el mar.ogg”, Wikimedia Commons, CC BY 3.0: a quiet study room in the library of TU Delft, the Netherlands, 12 November 2012 (1:00–1:30, its end crossfaded into its start as a loop). https://commons.wikimedia.org/wiki/File:20121112_TU_Delft_Library,_quiet_study_room_-_general_ambience_-_SoundCloud_-_el_mar.ogg |
+| `tahiti-ute.ogg` | Tefanake, Reia and Moratai, “Ute (1950).ogg”, Mareva record no. 115 (via the Free Music Archive), Wikimedia Commons, Public domain: a traditional song of Tahiti (0:04–0:49). https://commons.wikimedia.org/wiki/File:Ute_(1950).ogg |
 
 Walden's distant whistle is `train-whistle.ogg` (above), heard through a low-pass filter. The Arctic Room's ice is
 synthesised in `room-ambience.js`.
