@@ -10,7 +10,7 @@ const pen=new Proxy(function(){},{get:(t,k)=>k==='createRadialGradient'||k==='cr
 function build({random=Math.random,date=new Date(2026,11,11,22,0),stored={}}={}){
   const scene=new THREE.Scene(),interactables=[],colliders=[],cards=[],notices=[],rooms=[],opened=[];
   const chair=(title,x,z,yaw=0,y=0)=>{const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=yaw;scene.add(g);
-    const seat=new THREE.Mesh(new THREE.BoxGeometry(1.5,.2,1.4));seat.position.y=.9;const back=new THREE.Mesh(new THREE.BoxGeometry(1.5,1.4,.2));back.position.set(0,1.7,.65);g.add(seat,back);
+    const seat=new THREE.Mesh(new THREE.BoxGeometry(1.8,.2,1.7));seat.position.y=.75;const cushion=new THREE.Mesh(new THREE.BoxGeometry(1.5,.1,1.4));cushion.position.y=.88;g.add(cushion);const back=new THREE.Mesh(new THREE.BoxGeometry(1.5,1.4,.2));back.position.set(0,1.7,.65);g.add(seat,back);
     return {type:'seat',title,group:g,yaw}};
   const seats=[chair('A worn catalogue chair',-28,-.9),chair('A plain reading chair',28,-.9),chair('A fireside Victorian armchair',-16.6,-24.2,-1.19),
     chair('A rain-window seat',4,-28.65),chair('A rain-window seat',12,-28.65),chair('The librarian’s Gothic chair',14,22,1.57,5)];
@@ -41,7 +41,9 @@ test('three places are left a moment ago, each at a different seat, with a real 
     assert.equal(lived.places.length,3);assert.equal(new Set(lived.places).size,3);
     const left=ofLived(interactables).filter(o=>o.userData.action==='READ'&&/face down/.test(o.userData.author));
     assert.ok(left.length>=3*4,'each open book is two boards and two blocks of pages, all of them answer');
-    left[0].userData.act();assert.equal(opened.length,1)}
+    left[0].userData.act();assert.equal(opened.length,1);
+    // On the cushion (top .93), not sunk to the wider frame beneath it (top .85).
+    const tents=new Set(left.map(o=>o.parent));assert.equal(tents.size,3);for(const g of tents)assert.ok(Math.abs(g.position.y-.935)<.01,`book at ${g.position.y}`)}
 });
 
 test('books out of place: spines pulled, a pile to be reshelved, a gap with a slip, and each still goes home',()=>{

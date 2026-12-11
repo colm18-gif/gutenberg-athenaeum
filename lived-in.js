@@ -82,7 +82,10 @@ window.createLivedIn=function({THREE,scene,interactables,canvasTexture,bookMater
   const seatAt=(title,x)=>seats.find(s=>{if(s.title!==title)return false;if(x==null)return true;s.group.getWorldPosition(tmp);return Math.abs(tmp.x-x)<.6});
   function seatTop(group){group.updateWorldMatrix(true,true);let best=null,area=0;
     group.traverse(o=>{if(!o.isMesh)return;const b=new THREE.Box3().setFromObject(o),h=b.max.y-b.min.y,a=(b.max.x-b.min.x)*(b.max.z-b.min.z);if(h<.7&&a>area){area=a;best=b}});
-    return best?{x:(best.min.x+best.max.x)/2,y:best.max.y,z:(best.min.z+best.max.z)/2}:null}
+    if(!best)return null;const x=(best.min.x+best.max.x)/2,z=(best.min.z+best.max.z)/2;let y=best.max.y;
+    // The widest low part is often the frame or base; a cushion on it is narrower and higher. Sit on whatever is on top.
+    group.traverse(o=>{if(!o.isMesh)return;const b=new THREE.Box3().setFromObject(o);if(b.max.y-b.min.y<.7&&b.min.x<x&&b.max.x>x&&b.min.z<z&&b.max.z>z)y=Math.max(y,b.max.y)});
+    return {x,y,z}}
   const PLACES=[
     {key:'west-chair',seat:'A worn catalogue chair',x:-28,cup:[-29.5,0,-.35],turn:-.24},
     {key:'east-chair',seat:'A plain reading chair',x:28,cup:[29.5,0,-.35],turn:.24},
