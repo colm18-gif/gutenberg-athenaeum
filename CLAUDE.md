@@ -383,7 +383,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   for small places nobody expects to find (17 November 2026). Montserrat is the first bottle, Pitcairn the second, Tristan da
   Cunha the third, St Helena the fourth and Norfolk Island the fifth (the owner's choices, 20 November 2026: places whose
   people would be surprised to find themselves there), and the Faroe Islands the sixth (the owner's suggestion, 21 November
-  2026), and the Galápagos the seventh, the first on the lower tier (28 November 2026). Samoa has the strongest books if an eighth is wanted.
+  2026), and the Galápagos the seventh, the first on the lower tier (28 November 2026), and Tahiti the eighth (11 December 2026). Samoa has the strongest books if a ninth is wanted.
 - Montserrat (`montserrat-room.js`, the house x 2600, z 600, a verandah to the south; `?room=montserrat`, `emerald-isle`,
   `plymouth`, `soufriere`): the first bottle. A timber house in the north of the island at night; the verandah looks south
   over the Centre Hills to the Soufrière Hills, the dome glowing and its plume drifting west, the ash fan running down
@@ -513,6 +513,22 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   among the islands on the whaler Acushnet in 1841. A second bottle joins it to the Naturalist's Cabinet (Island
   bottles). Not on Gutenberg: Porter's Journal of a Cruise, Beebe's Galápagos: World's End, Colnett; Bullen's Cruise of
   the Cachalot did not resolve.
+- Tahiti (`tahiti-island.js`, the fare x 2600, z 2700, its beach to the south; `?room=tahiti`, `otaheite`, `matavai`,
+  `point-venus`, `venus`, `transit`): the eighth bottle, the second on the lower tier (11 December 2026, the owner's wish).
+  Matavai Bay at sunset: a fare of plaited walls under thatch, open to the south, with four shelves (`ancient` on the west
+  wall: Teuira Henry's Ancient Tahiti and Ellis's Polynesian Researches, from Internet Archive scans; `ships` on the north:
+  the library's Cook journal, Bligh's Voyage and his Log, then Banks and the Duff's Missionary Voyage; `writers` on the east:
+  Omoo, Loti, La Farge, Brooke, London, Gordon Cumming, Calderon, after the library's O'Brien; `francais`, in French:
+  Bougainville, Loti, Gauguin's Noa Noa, Segalen) in `data/new-books.js` (`tahiti-*`), and on the walls Hodges's Point Venus
+  and Matavai Bay (1773) and his war galleys (1776), and Tupaia's chart (the British Library's copy). Gauguin's pictures were
+  left out (bare figures, and the first file was misnamed on Commons). On the black sand: a telescope on a tripod with a
+  camp table and the transit plate, a breadfruit tree, palms, an outrigger canoe, tiare, a driftwood bench (a seat); a
+  painted ring of the bay with Moorea under the sun. Two lights, the sun and the lamp. Cards keep to what is attested
+  (Wallis's Dolphin 1767, Bougainville 1768, Cook's transit on 3 June 1769, Tupaia, the Bounty's breadfruit, the Duff 1797)
+  and never call the island a paradise. Every quotation (`QUOTES`: Cook's journal pg8106, Bligh's Voyage pg15411) is checked
+  by a test. The secret is the telescope: looked through, Venus crosses the sun as on 3 June 1769, and Bougainville's
+  Voyage Round the World (`tahiti-venus`) is left on the camp table, found for good (`athenaeum-tahiti-venus`; `?venus`).
+  A table bottle joins it to Pitcairn (Island bottles): the Bounty sailed from one to the other.
 - The Library of Celsus (`celsus-room.js`; the court x 2500, z 9, the hall x 2500, z −6, the vault under its apse;
   `?room=celsus`, `ephesus`, `library-of-celsus`): the library at Ephesus, through a plain marble door in the Long
   Corridor's fifth east bay (`corridor.celsusDoor`); its way out is THE LONG CORRIDOR. The reader arrives in the court
@@ -1124,7 +1140,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   front wall, east of the doorway), and back; `antipodes.enter('antarctica')` builds the Antipodes and moors the
   expedition ship at the landing, so the sea way home still works. The Galápagos ↔ the Naturalist's Cabinet (28 November
   2026): a little shelf on the cabinet's east wall between the specimen cabinet and the door, and one on the east wall of
-  the island's shelter south of the whalers' shelf; the Beagle sails both ways.
+  the island's shelter south of the whalers' shelf; the Beagle sails both ways. Tahiti ↔ Pitcairn (11 December 2026): table bottles in both, the Bounty's way.
 - Exploration (`exploration.js`, loaded just before `passages.js`; wired at the end of game.js as `exploration`): small
   things that make wandering worth it, none with a light of its own. A room not yet found is heard through its closed door
   (`DOORS`, room-ambience.js `leak`: muffled, quieter, one at a time). Now and then the night porter's lantern (no light,
@@ -1373,7 +1389,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   is often slow; Project Gutenberg's `cache/epub/feeds/pg_catalog.csv` (fetched in a workflow) is the reliable way
   to find a book's number in a given language.
 - `/?book=ID` opens a book in the reader; `/?room=mars` (international-wing or es, portuguese-room or pt, chinese-room or zh, french-room or fr, latin-room or la, italian-room or it, ukrainian-room or uk, evening-room, periodicals-room, learners-room, subway, boathouse,
-  daily-room, long-corridor, bindery, camera-obscura, arctic, ships-in-bottles, montserrat, pitcairn, tristan, st-helena, norfolk, faroe, galapagos, boullee, dickinson, scrooge, poe, irish, maps, medicine, naturalist, walden, mountain, austen, burns, canada, nemo, forest, carpathians, within, set-texts, voynich, chance, uncatalogued, antipodes, australia, nz, africa, moon, rocket-hall, consulting-room, time-laboratory, lost-kingdoms, verne-rooms, kipling, forest-song, attic, waterford, christmas, christmas-parlour, railway-room, basque, house-of-wisdom) goes to a room.
+  daily-room, long-corridor, bindery, camera-obscura, arctic, ships-in-bottles, montserrat, pitcairn, tristan, st-helena, norfolk, faroe, galapagos, tahiti, boullee, dickinson, scrooge, poe, irish, maps, medicine, naturalist, walden, mountain, austen, burns, canada, nemo, forest, carpathians, within, set-texts, voynich, chance, uncatalogued, antipodes, australia, nz, africa, moon, rocket-hall, consulting-room, time-laboratory, lost-kingdoms, verne-rooms, kipling, forest-song, attic, waterford, christmas, christmas-parlour, railway-room, basque, house-of-wisdom) goes to a room.
 - `scripts/repair-texts.mjs` (weekly Repair texts workflow) replaces any damaged bundled text, then bundles any catalogue
   book from Gutenberg that has no text of its own (`--missing` lists them). A book without one is fetched live from
   gutenberg.org in the reader's browser, and when that fails the reader gets an "offline shelf copy": keep them bundled.
