@@ -1191,6 +1191,15 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   2026). Full screen is the pause menu's button and F (hidden where the browser cannot). Controllers use the
   Gamepad API's standard layout, polled only while one is connected: `padMoveX`/`padMoveY` walk as the touch stick
   does, the right stick looks, and when the reader is not walking the d-pad and A steer the topmost open panel (`PANELS`).
+- Guided journeys (`JOURNEYS` and `journeys` in game.js, 11 December 2026, the owner's wish, after readers got lost;
+  `journeys.test.cjs`): a short route of rooms on one theme, started at the lit JOURNEYS TONIGHT board west of the
+  entrance rug (x −6.5, z 20.5, turned to a reader coming in), from the pause menu (Guided journeys) or by a link
+  (`?journey=ireland`). Each stop is a `roomLink` key; the reader is taken there as a room link takes them (no walking),
+  and a card on the left (on a phone held sideways, small at the top, out of the way of the room's notice) says what
+  to look at and what to try, never what a secret is. NEXT STOP or N goes on; the reader may wander off, and on a
+  later visit the card offers to carry on (`athenaeum-journey`). The first: Ireland and Scotland (the Irish Room,
+  the Burns Room, Waterford, Lilliput). Click-to-move was tried and taken out the same day: journeys change nothing
+  about how a reader moves.
 - Every chair, sofa and bench is one of the library's seats: build it with `chair()`/`sofa()`/`bench()` in game.js, or
   pass `registerSeat` into a room module and call it (with `bookIds`, an array of that room's books' numbers, not a function; push the parts
   onto the room's list so they are freed with it). `?debug` exposes `__athenaeum.seats`.
