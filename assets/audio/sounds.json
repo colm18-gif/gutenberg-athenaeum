@@ -1,0 +1,22 @@
+{
+  "pitcairn-surf": {
+    "file": "Oceanwavescrushing.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg",
+    "licence": "CC BY 3.0",
+    "artist": "Luftrum",
+    "credit": "http://www.freesound.org/people/Luftrum/sounds/48412/",
+    "start": 20,
+    "length": 48,
+    "room": "pitcairn"
+  },
+  "galapagos-sea-lion": {
+    "file": "Arctocephalus forsteri - sound.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Arctocephalus_forsteri_-_sound.ogg",
+    "licence": "CC BY 4.0",
+    "artist": "Department of Conservation",
+    "credit": "https://www.doc.govt.nz/nature/native-animals/marine-mammals/seals/nz-fur-seal/facts/",
+    "start": 0,
+    "length": 30,
+    "room": "galapagos"
+  }
+}
