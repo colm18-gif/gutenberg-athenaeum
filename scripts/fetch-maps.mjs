@@ -147,7 +147,13 @@ export const PICTURES = [
   { key: 'basque-neuilly', file: 'Le Fronton de Neuilly (pelote basque) durant les JO 1900.jpg', search: 'Fronton de Neuilly 1900 pelote basque', minSize: 600 },
   { key: 'basque-saint-jean', file: 'Saint-Jean-de-Luz (64) - Le Fronton.jpg', search: 'Saint-Jean-de-Luz fronton', minSize: 700 },
   { key: 'basque-arruty', file: 'Arruty (joueur de pelote basque) - btv1b53216819m.jpg', search: 'Arruty joueur de pelote basque', minSize: 900 },
-  { key: 'galapagos-1794', file: 'Galapagos or Inchanted Islands.jpg', search: 'Galapagos or Inchanted Islands 1794', minSize: 500 }
+  { key: 'galapagos-1794', file: 'Galapagos or Inchanted Islands.jpg', search: 'Galapagos or Inchanted Islands 1794', minSize: 500 },
+  // Tahiti (tahiti-island.js): Hodges's Matavai Bay (1773), Tupaia's chart (1769), Hodges's fleet at Oparee, and two of Gauguin's first Tahitian paintings (1891).
+  { key: 'tahiti-hodges', file: '(A View of Point Venus and Matavai Bay, looking east) RMG BHC1937.tiff', search: 'Hodges Point Venus Matavai Bay', minSize: 1200 },
+  { key: 'tahiti-tupaia', files: ["Tupaia's map, c. 1769.jpg", 'Tupaia map.jpg', 'Tupaia chart.jpg'], search: 'Tupaia map 1769', minSize: 700 },
+  { key: 'tahiti-fleet', file: 'The Fleet of Otaheite assembled at Oparee.jpg', search: 'Hodges fleet Otaheite Oparee', minSize: 900 },
+  { key: 'tahiti-beach', file: 'Paul Gauguin 070.jpg', search: 'Gauguin Tahitian Women on the Beach 1891', minSize: 1200 },
+  { key: 'tahiti-ia-orana', file: 'Ia Orana Maria (Hail Mary) MET DT1025.jpg', search: 'Gauguin Ia Orana Maria 1891', minSize: 1200 }
 ];
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
