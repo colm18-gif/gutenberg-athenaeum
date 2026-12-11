@@ -1235,8 +1235,8 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   of tea on the floor (steaming, or cold with a ring), a scarf over a chair, the chair turned. Twelve shelf books stand
   pulled out (their `home` moves with them), three lie in a pile TO BE RESHELVED on the floor by a wing table, and one gap
   has a BEING READ slip. A reshelving trolley stands in a wing with the night's route (`ROUTES`, one a night; before 6 am
-  is the night before). On the gallery, the librarian's cardigan folded over the Gothic chair's seat and a side table
-  (kettle, biscuit tin, a desk calendar and date stamp at today's date, sometimes Back in 5 minutes). A notice board on
+  is the night before). On the gallery, a side table with the librarian's cardigan over its edge (the Gothic chair that stood in the way of the
+  roof stair was taken out, 11 December 2026), a kettle, biscuit tin, a desk calendar and date stamp at today's date, sometimes Back in 5 minutes). A notice board on
   the south wall between the Periodicals door and the Ukrainian sign (`NOTICES`: the Thursday circle on The Moonstone,
   a glove lost in the Map Room, a chess mate in one, glasses found, a seasonal notice, volunteers for the Uncatalogued);
   a notice that leads somewhere opens game.js's link card. Worn patches on the floor before the most-used doors, and a

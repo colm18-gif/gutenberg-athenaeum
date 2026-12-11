@@ -153,19 +153,16 @@ window.createLivedIn=function({THREE,scene,interactables,canvasTexture,bookMater
     collider(TROLLEY.x,TROLLEY.z,L+.5,D+.3,'reshelving trolley')}
 
   // ── 4. The staff ───────────────────────────────────────────────────────────────────────────────────────────────
-  const gothic=seatAt('The librarian’s Gothic chair');
-  // The cardigan lies folded over the front of the seat, one sleeve hanging: the chair's back carries a lantern.
-  if(gothic){gothic.group.updateWorldMatrix(true,true);let seatBox=null,area=0;
-    gothic.group.traverse(o=>{if(!o.isMesh)return;const b=new THREE.Box3().setFromObject(o),h=b.max.y-b.min.y,a=(b.max.x-b.min.x)*(b.max.z-b.min.z);if(h<.7&&a>area){area=a;seatBox=b}});
-    if(seatBox){const knit=canvasTexture((g,W,H)=>{g.fillStyle='#3f5a4a';g.fillRect(0,0,W,H);g.globalAlpha=.25;g.fillStyle='#000';for(let x=0;x<W;x+=4)g.fillRect(x,0,1,H);for(let y=0;y<H;y+=6)g.fillRect(0,y,W,1)},64,64);own.push(knit);
-      const mat=std({map:knit,roughness:1,side:THREE.DoubleSide}),fx=-Math.sin(gothic.yaw||0),fz=-Math.cos(gothic.yaw||0),c=seatBox.getCenter(new THREE.Vector3()),
-        half=Math.abs(fx)>Math.abs(fz)?(seatBox.max.x-seatBox.min.x)/2:(seatBox.max.z-seatBox.min.z)/2,top=seatBox.max.y,ex=c.x+fx*half,ez=c.z+fz*half,data={title:'The librarian’s cardigan',author:'Green, darned at one elbow, folded over the seat. The librarian is somewhere in the building.'};
-      const fold=mesh(geo(new THREE.BoxGeometry(.7,.06,.55)),mat,c.x+fx*half*.45,top+.03,c.z+fz*half*.45);fold.rotation.y=(gothic.yaw||0)+.12;look(fold,data);
-      const sleeve=mesh(geo(new THREE.BoxGeometry(.16,.55,.05)),mat,ex+fx*.03+fz*.18,top-.25,ez+fz*.03-fx*.18);sleeve.rotation.y=gothic.yaw||0;sleeve.rotation.z=.08;look(sleeve,data)}}
   const SIDE={x:16.55,y:5,z:22};
   {const wood=std({color:0x4a2e1c,roughness:.65}),top=SIDE.y+1.05;
     mesh(geo(new THREE.BoxGeometry(1.0,.06,1.3)),wood,SIDE.x,top,SIDE.z);for(const sx of [-1,1])for(const sz of [-1,1])mesh(geo(new THREE.BoxGeometry(.06,1.05,.06)),wood,SIDE.x+sx*.42,SIDE.y+.52,SIDE.z+sz*.57);
     // The kettle: copper, on a tile.
+    // The librarian's cardigan, folded over the table's far edge, one sleeve hanging.
+    {const knit=canvasTexture((g,W,H)=>{g.fillStyle='#3f5a4a';g.fillRect(0,0,W,H);g.globalAlpha=.25;g.fillStyle='#000';for(let x=0;x<W;x+=4)g.fillRect(x,0,1,H);for(let y=0;y<H;y+=6)g.fillRect(0,y,W,1)},64,64);own.push(knit);
+      const mat=std({map:knit,roughness:1,side:THREE.DoubleSide}),data={title:'The librarian’s cardigan',author:'Green, darned at one elbow, left over the edge of the table. The librarian is somewhere in the building.'};
+      const fold=mesh(geo(new THREE.BoxGeometry(.3,.06,.42)),mat,SIDE.x+.36,top+.06,SIDE.z+.05);fold.rotation.y=.06;look(fold,data);
+      const drop=mesh(geo(new THREE.BoxGeometry(.04,.4,.4)),mat,SIDE.x+.52,top-.14,SIDE.z+.05);look(drop,data);
+      const sleeve=mesh(geo(new THREE.BoxGeometry(.05,.55,.14)),mat,SIDE.x+.53,top-.3,SIDE.z+.32);sleeve.rotation.x=.1;look(sleeve,data)}
     const copper=std({color:0xb06a3a,metalness:.7,roughness:.3}),k={title:'The staff kettle',author:'Copper, on a tile. Still faintly warm.'};
     look(mesh(geo(new THREE.CylinderGeometry(.13,.17,.22,16)),copper,SIDE.x-.18,top+.14,SIDE.z+.38),k);
     mesh(geo(new THREE.SphereGeometry(.13,14,8,0,Math.PI*2,0,Math.PI/2)),copper,SIDE.x-.18,top+.25,SIDE.z+.38);
