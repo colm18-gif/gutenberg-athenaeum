@@ -12,14 +12,15 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 
 export const SOUNDS = [
-  // Pitcairn: surf breaking on the rocks of Bounty Bay, below the square (a loop under the room's wind).
-  { key: 'pitcairn-surf', room: 'pitcairn', search: ['waves', 'sea waves', 'ocean waves', 'surf', 'waves beach', 'sea shore', 'Pacific ocean'], categories: ['sounds of waves', 'sounds of the sea', 'audio files of water', 'ocean sounds'] },
-  // The Galápagos: sea lions on the beach (an occasional bark or two).
-  { key: 'galapagos-sea-lion', room: 'galapagos', search: ['sea lion', 'sea lions', 'Zalophus', 'Otariidae', 'fur seal', 'Arctocephalus', 'seal', 'pinniped', 'walrus'], categories: ['pinniped sounds', 'sounds of mammals', 'audio files of mammals', 'Zalophus sounds'] },
-  // The Arctic Room: sea ice groaning and cracking against the hull (occasional).
-  { key: 'arctic-ice', room: 'arctic-room', search: ['ice', 'ice cracking', 'iceberg', 'hydrophone ice', 'NOAA ice', 'glacier', 'frozen lake', 'ice sheet'], categories: ['sounds of ice', 'audio files of ice', 'glacier sounds', 'hydrophone recordings'] },
-  // Walden: the Fitchburg Railroad's whistle across the pond (occasional, far off).
-  { key: 'walden-whistle', room: 'walden', search: ['steam locomotive whistle', 'steam whistle', 'steam locomotive', 'steam train'], categories: ['sounds of steam locomotives', 'train sounds', 'audio files of trains'] }
+  // Pitcairn: surf breaking on the stones below the square (a loop, under the room's own swell). Luftrum's close
+  // recording of waves on a stony shore at Røsnæs, Denmark (CC BY 3.0): Commons has no Pacific surf that may be used.
+  { key: 'pitcairn-surf', room: 'pitcairn', file: 'Oceanwavescrushing.ogg', start: 20, length: 48, loop: true, kbps: 40 },
+  // The Galápagos: a colony of fur seals hauled out and calling (an occasional burst). The Department of
+  // Conservation's New Zealand fur seals on Stephens Island (CC BY 4.0): Commons has no Galápagos sea lion or fur seal.
+  { key: 'galapagos-sea-lion', room: 'galapagos', file: 'Arctocephalus forsteri - sound.ogg', start: 0, length: 30, kbps: 40 },
+  // The Arctic Room's ice is synthesised (room-ambience.js `icegroan`, `icecrack`): Commons's "singing iceberg" is a
+  // hydrophone tremor sped up, and its cracking ice is CC BY-SA. Walden's whistle is the library's own
+  // train-whistle.ogg (assets/audio/CREDITS.md), heard far off.
 ];
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
