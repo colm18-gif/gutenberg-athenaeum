@@ -520,8 +520,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   the library's Cook journal, Bligh's Voyage and his Log, then Banks and the Duff's Missionary Voyage; `writers` on the east:
   Omoo, Loti, La Farge, Brooke, London, Gordon Cumming, Calderon, after the library's O'Brien; `francais`, in French:
   Bougainville, Loti, Gauguin's Noa Noa, Segalen) in `data/new-books.js` (`tahiti-*`), and on the walls Hodges's Point Venus
-  and Matavai Bay (1773) and his war galleys (1776), and Tupaia's chart (the British Library's copy). Gauguin's pictures were
-  left out (bare figures, and the first file was misnamed on Commons). On the black sand: a telescope on a tripod with a
+  and Matavai Bay (1773) and his war galleys (1776), Tupaia's chart (the British Library's copy), and two Gauguins of 1891,
+  I raro te oviri (Commons files it as Paul Gauguin 070.jpg, misnamed Tahitian Women on the Beach) and the Met's Ia Orana
+  Maria (bare figures are fine: the owner's word). On the black sand: a telescope on a tripod with a
   camp table and the transit plate, a breadfruit tree, palms, an outrigger canoe, tiare, a driftwood bench (a seat); a
   painted ring of the bay with Moorea under the sun. Two lights, the sun and the lamp. Cards keep to what is attested
   (Wallis's Dolphin 1767, Bougainville 1768, Cook's transit on 3 June 1769, Tupaia, the Bounty's breadfruit, the Duff 1797)

@@ -151,7 +151,10 @@ export const PICTURES = [
   // Tahiti (tahiti-island.js): Hodges's Matavai Bay (1773), Tupaia's chart (1769), and Hodges's war canoes at Pare (1776).
   { key: 'tahiti-hodges', file: '(A View of Point Venus and Matavai Bay, looking east) RMG BHC1937.tiff', search: 'Hodges Point Venus Matavai Bay', minSize: 1200 },
   { key: 'tahiti-tupaia', files: ["Tupaia's map, c. 1769.jpg", 'Tupaia map.jpg', 'Tupaia chart.jpg'], search: 'Tupaia map 1769', minSize: 700 },
-  { key: 'tahiti-fleet', file: 'The Fleet of Otaheite assembled at Oparee.jpg', search: 'Hodges fleet Otaheite Oparee', minSize: 900 }
+  { key: 'tahiti-fleet', file: 'The Fleet of Otaheite assembled at Oparee.jpg', search: 'Hodges fleet Otaheite Oparee', minSize: 900 },
+  // Commons names this file as if it were Tahitian Women on the Beach; it is I raro te oviri (Under the Pandanus), 1891.
+  { key: 'tahiti-pandanus', file: 'Paul Gauguin 070.jpg', search: 'Gauguin I raro te oviri 1891', minSize: 1200 },
+  { key: 'tahiti-ia-orana', file: 'Ia Orana Maria (Hail Mary) MET DT1025.jpg', search: 'Gauguin Ia Orana Maria 1891', minSize: 1200 }
 ];
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');

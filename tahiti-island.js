@@ -72,7 +72,9 @@
   const PICTURES={
     hodges:{file:'tahiti-hodges',title:'A View of Point Venus and Matavai Bay, looking east',credit:'William Hodges, 1773. Royal Museums Greenwich. Public domain, from Wikimedia Commons.',ratio:.66,card:'hodges',text:'William Hodges painted this view in August 1773, when he came to Tahiti with Cook on his second voyage: the point where the fort and observatory had stood, and the bay where the ships anchored.'},
     fleet:{file:'tahiti-fleet',title:'Review of the War Galleys at Tahiti',credit:'William Hodges, 1776. Royal Museums Greenwich. Public domain, from Wikimedia Commons.',ratio:.51,card:'fleet',text:'The war canoes of Tahiti gathered at Pare, as Cook and his people saw them in April 1774, on the second voyage. Hodges painted it in London in 1776.'},
-    tupaia:{file:'tahiti-tupaia',title:'Tupaia’s chart of the islands',credit:'Drawn for Cook’s people with Tupaia, 1769. British Library. Public domain, from Wikimedia Commons.',ratio:.67,card:'tupaia',text:'The islands Tupaia knew, set down with him for Cook’s people in 1769, with Tahiti near the middle and dozens of islands round it, some of them many days’ sailing away. This copy is among Cook’s papers in the British Library.'}
+    tupaia:{file:'tahiti-tupaia',title:'Tupaia’s chart of the islands',credit:'Drawn for Cook’s people with Tupaia, 1769. British Library. Public domain, from Wikimedia Commons.',ratio:.67,card:'tupaia',text:'The islands Tupaia knew, set down with him for Cook’s people in 1769, with Tahiti near the middle and dozens of islands round it, some of them many days’ sailing away. This copy is among Cook’s papers in the British Library.'},
+    pandanus:{file:'tahiti-pandanus',title:'I raro te oviri (Under the Pandanus)',credit:'Paul Gauguin, 1891. Public domain, from Wikimedia Commons (where the file is wrongly named).',ratio:.77,card:'gauguin',text:'Paul Gauguin came to Tahiti in June 1891 and painted this in his first year there: two women under a pandanus by the shore, its title written in Tahitian at the foot.'},
+    iaorana:{file:'tahiti-ia-orana',title:'Ia Orana Maria (Hail Mary)',credit:'Paul Gauguin, 1891. The Metropolitan Museum of Art. Public domain, from Wikimedia Commons.',ratio:1.27,card:'gauguin',text:'Gauguin’s Annunciation, set on Tahiti in his first year there: a Tahitian Mary with the child on her shoulder, an angel half hidden in the flowers, and the greeting in Tahitian. His own account of those years, Noa Noa, is on the shelf of French books.'}
   };
   const FOUND_KEY='athenaeum-tahiti-venus',TRANSIT=10;
 
@@ -155,7 +157,7 @@
         const rows=group.books.length>per?ROWS:ROWS.slice(0,1);for(const y of rows)box(.34,.05,length,wood,sx-side*.02,y-.46,c,root);block(sx,c,.7,length+.2);
         const label=sign(root,group.name,group.sub,2.2,.36,group.wall==='west'?x0+.07:x1-.07,rows.at(-1)+.66,c);label.rotation.y=yaw;mark(label,card(`shelf_${group.key}`));
       }
-      hang('hodges',cx,1.95,z0+.07,0,1.9);hang('fleet',x1-1.65,2.48,z0+.07,0,1.1);hang('tupaia',x0+.07,2.42,cz,Math.PI/2,.9);
+      hang('hodges',cx,1.95,z0+.07,0,1.9);hang('fleet',x1-1.65,2.48,z0+.07,0,1.1);hang('tupaia',x0+.07,2.42,cz-.95,Math.PI/2,.9);hang('iaorana',x0+.07,2.42,cz+.85,Math.PI/2,.66);hang('pandanus',x0+1.65,2.48,z0+.07,0,.8);
       buildTable(wood);buildShore(timber,wood);buildView();
       // The low sun in the west, and the lamp in the fare.
       const sun=new THREE.DirectionalLight(0xffb880,1.15);sun.position.set(cx-28,6,cz+16);sun.target.position.set(cx,0,cz+4);root.add(sun);root.add(sun.target);
