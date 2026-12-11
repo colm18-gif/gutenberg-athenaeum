@@ -116,7 +116,13 @@ async function fetchOne(sound, manifest) {
   const licence = licenceOf(meta);
   if (!acceptable(licence)) throw new Error(`${sound.key}: ${licence} is not public domain, CC0 or CC BY`);
   const tmp = path.join(root, `.sound-${sound.key}`);
-  const response = await fetch(info.url, { headers: HEADERS });
+  let response;
+  // Commons refuses quick runs of downloads (429): wait and try again.
+  for (let attempt = 1; ; attempt++) {
+    response = await fetch(info.url, { headers: HEADERS });
+    if (response.ok || response.status !== 429 || attempt >= 5) break;
+    await new Promise(r => setTimeout(r, 15000 * attempt));
+  }
   if (!response.ok) throw new Error(`${sound.key}: ${response.status} downloading ${info.url}`);
   await writeFile(tmp, Buffer.from(await response.arrayBuffer()));
   const length = sound.length || 8;
@@ -146,6 +152,9 @@ async function main() {
   try { manifest = JSON.parse(await readFile(manifestFile, 'utf8')) } catch {}
   let failed = 0;
   for (const sound of SOUNDS) {
+    // A recording already cut as described is left alone (FORCE=1 cuts them all again).
+    const had = manifest[sound.key], done = had && had.file === sound.file && (sound.start === 'loudest' || had.start === (sound.start || 0)) && had.length === (sound.length || 8);
+    if (sound.file && done && !process.env.FORCE) { try { await readFile(path.join(OUT, `${sound.key}.ogg`)); console.log(`${sound.key}: already fetched`); continue } catch {} }
     try { if (sound.file) await fetchOne(sound, manifest); else await survey(sound) }
     catch (error) { failed++; console.log(`!! ${error.message}`) }
   }
