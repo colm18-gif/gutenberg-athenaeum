@@ -3520,6 +3520,13 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 15859,
    "words": 80576
   },
+  "Ancient Tahiti": {
+   "id": 936120,
+   "words": 345955,
+   "source": "archive",
+   "page": "https://archive.org/details/30081001140304",
+   "language": "en"
+  },
   "Polynesian Researches, Volume I": {
    "id": 937071,
    "words": 161559,
@@ -5606,7 +5613,6 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "Annals and Antiquities of Rajast’han",
   "Alberuni’s India",
   "Bagh O Bahar",
-  "Ancient Tahiti",
   "Poesías [es]"
  ]
 };
