@@ -6,7 +6,7 @@
 // Helena and Tristan da Cunha, neighbours in one South Atlantic territory. The Faroe Islands have a bottle on the Burns
 // Room's mantel: Scotland is their neighbour to the south, and the steamers to the Faroes sailed from Leith. And the two
 // poles: the Arctic Room and the polar hut, as Erebus and Terror sailed to both. And the Galápagos and Darwin's study, the
-// Naturalist's Cabinet, where what he made of the islands was written.
+// Naturalist's Cabinet, where what he made of the islands was written. And Tahiti and Pitcairn, the Bounty's two islands.
 //
 // Each bottle stands only while its room is built (as the back ways' doors do in passages.js), costs no light, and is
 // freed with its room. Looking in builds the other end first and sets the reader down in front of its bottle, facing it.
@@ -61,6 +61,17 @@
         label:'ST HELENA',sub:'the nearest neighbour',land:0x3f6b35,island:[[.09,.05,.06],[.13,.04,.045]],
         author:'A ship under sail north for St Helena, the island’s nearest inhabited neighbour, about 2,400 kilometres away. Look in, and you are on the lawn of Plantation House.',
         arrive:'Tristan da Cunha: a cottage in the Settlement on an evening after a gale. The bottle at the front of the table, by the cup, sails north for St Helena; the one by the sign, to the Long Corridor.'}]},
+    // Tahiti and Pitcairn (11 December 2026): the Bounty's two islands. Both bottles lie on the islands' tables, in the
+    // middle of Pitcairn's hall table and at the back of the table in the fare at Matavai Bay.
+    {key:'tahiti-pitcairn',ends:[
+      {place:'tahiti',name:'Tahiti',bottle:{x:2599.58,y:.785,z:2700.3,yaw:0,table:true},stand:{x:2599.58,z:2701.35,yaw:0},
+        label:'PITCAIRN ISLAND',sub:'as the Bounty sailed, 1789',land:0x3f6b35,island:[[.1,.05,.07],[.13,.035,.05]],
+        author:'The Bounty under sail from Tahiti for Pitcairn, as she sailed in September 1789 with nine of the mutineers and the Tahitians who went with them, some of whom had not come by choice. Look in, and you are in the square at Adamstown.',
+        arrive:'Tahiti, at sunset: the fare at Matavai Bay. The bottle at the back of the table sails for Pitcairn; the one at the front, to the Long Corridor.'},
+      {place:'pitcairn',name:'Pitcairn Island',bottle:{x:2599.75,y:.79,z:896.62,yaw:0,table:true},stand:{x:2599.75,z:898.6,yaw:0},
+        label:'TAHITI',sub:'whence the Bounty came',land:0x2f6a34,island:[[.07,.045,.06],[.1,.05,.085],[.135,.035,.045]],
+        author:'The Bounty under sail back to Tahiti, where she had lain five months for her breadfruit, and from where she sailed for Pitcairn in 1789. Look in, and you are on the beach at Matavai Bay.',
+        arrive:'Pitcairn Island, at dawn: the square at Adamstown. The bottle in the middle of the hall table sails for Tahiti; the one at its west end, for Norfolk Island; the one at the east end, to the Long Corridor.'}]},
     // The Galápagos and the Naturalist's Cabinet (28 November 2026): the Beagle's islands and Darwin's study. The cabinet's
     // bottle is on a little shelf on its east wall, between the specimen cabinet and the door; the island's on the east
     // wall of the shelter, south of the whalers' shelf.

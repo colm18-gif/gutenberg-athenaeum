@@ -3520,6 +3520,95 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 15859,
    "words": 80576
   },
+  "Ancient Tahiti": {
+   "id": 936120,
+   "words": 345955,
+   "source": "archive",
+   "page": "https://archive.org/details/30081001140304",
+   "language": "en"
+  },
+  "Polynesian Researches, Volume I": {
+   "id": 937071,
+   "words": 161559,
+   "source": "archive",
+   "page": "https://archive.org/details/polynesianresear11829elli",
+   "language": "en"
+  },
+  "Polynesian Researches, Volume II": {
+   "id": 937069,
+   "words": 174678,
+   "source": "archive",
+   "page": "https://archive.org/details/polynesianresear21829elli",
+   "language": "en"
+  },
+  "Journal of the Right Hon. Sir Joseph Banks": {
+   "id": 933655,
+   "words": 188536,
+   "source": "archive",
+   "page": "https://archive.org/details/journalofrightho00bankuoft",
+   "language": "en"
+  },
+  "A Missionary Voyage to the Southern Pacific Ocean": {
+   "id": 936633,
+   "words": 194535,
+   "source": "archive",
+   "page": "https://archive.org/details/missionaryvoyage00wils",
+   "language": "en"
+  },
+  "Omoo": {
+   "id": 4045,
+   "words": 103080
+  },
+  "The Marriage of Loti": {
+   "id": 935221,
+   "words": 49779,
+   "source": "archive",
+   "page": "https://archive.org/details/dli.ministry.04190",
+   "language": "en"
+  },
+  "Reminiscences of the South Seas": {
+   "id": 75551,
+   "words": 120925
+  },
+  "The Collected Poems of Rupert Brooke": {
+   "id": 262,
+   "words": 25051
+  },
+  "The Cruise of the Snark": {
+   "id": 2512,
+   "words": 80605
+  },
+  "A Lady’s Cruise in a French Man-of-War": {
+   "id": 77356,
+   "words": 141890
+  },
+  "Tahiti": {
+   "id": 931954,
+   "words": 87799,
+   "source": "archive",
+   "page": "https://archive.org/details/tahiticalderon00caldiala",
+   "language": "en"
+  },
+  "Voyage autour du monde [fr]": {
+   "id": 28485,
+   "words": 57018
+  },
+  "Le Mariage de Loti [fr]": {
+   "id": 7263,
+   "words": 46269
+  },
+  "Noa Noa [fr]": {
+   "id": 11646,
+   "words": 34020
+  },
+  "Les Immémoriaux [fr]": {
+   "id": 41984,
+   "words": 64146
+  },
+  "A Voyage Round the World": {
+   "id": 73429,
+   "words": 127801
+  },
   "Old Christmas": {
    "id": 1850,
    "words": 18658

@@ -206,6 +206,8 @@
       // The Faroe Islands on a light night: the sea in the fjord below, the wind off the hills, gulls, oystercatchers and the turf fire.
       faroe:{beds:[['waves',.04],['wind',.045],['fire',.03]],events:[['gull',.5,.03],['oystercatcher',.5,.15,{fallback:['bird',.025]}],['creak',.2,.02]]},
       norfolk:{beds:[['waves',.045],['wind',.035]],events:[['gull',.4,.03],['bird',.4,.025],['rustle',.3,.02]]},
+      // Tahiti at sunset: the surf on the reef across the bay, the wind in the palms, birds going to roost.
+      tahiti:{beds:[['waves',.05],['wind',.03]],events:[['bird',.6,.03],['rustle',.4,.025],['gull',.25,.02]]},
       galapagos:{beds:[['waves',.04],['wind',.025]],events:[['gull',.5,.03],['bird',.4,.02],['creak',.15,.015],['sealions',.5,.22]]},
       'st-helena':{beds:[['wind',.035],['air',.03]],events:[['bird',.5,.035],['rustle',.3,.02]]},
       tristan:{beds:[['waves',.05],['wind',.045]],events:[['gull',.4,.03],['bird',.4,.025],['creak',.3,.02]]},

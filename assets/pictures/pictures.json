@@ -770,5 +770,60 @@
   "licence": "Public domain",
   "description": "A detail from Thomas Kitchin's \"A Map of South America Containing Terra-Firma, Guayana, New Granada[,] Amazonia, Brasil, Peru, Paraguay, Chaco, Tucuman, Chili and Patagonia from Mr. d'Anville with Several Improvements and Additions, and the Newest Discoveries\", an English map of South America based on the earlier French map(s) of J.B. d'Anville, showing the Galapagos Archipelago.",
   "credit": "This file was provided to Wikimedia Commons by Geographicus Rare Antique Maps , a specialist dealer in rare maps and other cartography of the 15th, 16th, 17th, 18th and 19th centuries, as part of a cooperation project ."
+ },
+ "tahiti-hodges": {
+  "file": "(A View of Point Venus and Matavai Bay, looking east) RMG BHC1937.tiff",
+  "page": "https://commons.wikimedia.org/wiki/File:(A_View_of_Point_Venus_and_Matavai_Bay,_looking_east)_RMG_BHC1937.tiff",
+  "width": 2048,
+  "height": 1354,
+  "artist": "William Hodges",
+  "date": "August 1773 date QS:P571,+1773-08-00T00:00:00Z/10",
+  "licence": "Public domain",
+  "description": "[A View of Point Venus and Matavai Bay, looking east] Hodges' paintings of the Pacific are vivid records of British exploration. He was appointed by the Admiralty to record the places discovered on Cook's second voyage, undertaken in the 'Resolution' and 'Adventure', 1772-75. This was primarily in the form of drawings, with some oil sketches, many later converted to engravings in the official voya",
+  "credit": "http://collections.rmg.co.uk/collections/objects/13415"
+ },
+ "tahiti-tupaia": {
+  "file": "Tupaia's map, c. 1769.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tupaia%27s_map,_c._1769.jpg",
+  "width": 2048,
+  "height": 1376,
+  "artist": "James Cook",
+  "date": "circa 1769 date QS:P571,+1769-00-00T00:00:00Z/9,P1480,Q5727902",
+  "licence": "Public domain",
+  "description": "Tupaia's chart of the islands surrounding Tahiti in Oceania",
+  "credit": "British Library, London. https://alchetron.com/Tupaia-(navigator)-1088442-W#- http://www.britishempire.co.uk/images4/tupaiamaplarge.jpg http://www.strangehistory.net/blog/wp-content/uploads/2011/03/tupaia-map.jpg"
+ },
+ "tahiti-fleet": {
+  "file": "Review of the War Galleys at Tahiti ('The Fleet of Otaheite assembled at Oparee') RMG BHC2395.tiff",
+  "page": "https://commons.wikimedia.org/wiki/File:Review_of_the_War_Galleys_at_Tahiti_(%27The_Fleet_of_Otaheite_assembled_at_Oparee%27)_RMG_BHC2395.tiff",
+  "width": 2048,
+  "height": 1036,
+  "artist": "William Hodges",
+  "date": "1776 date QS:P571,+1776-00-00T00:00:00Z/9",
+  "licence": "Public domain",
+  "description": "Review of the War Galleys at Tahiti ['The Fleet of Otaheite assembled at Oparee'] Hodges' paintings of the Pacific are vivid records of British exploration. He was appointed by the Admiralty to record the places discovered on Cook's second voyage, undertaken in the 'Resolution' and 'Adventure', 1772-75. This was primarily in the form of drawings, with some oil sketches, many later converted to eng",
+  "credit": "http://collections.rmg.co.uk/collections/objects/13871"
+ },
+ "tahiti-pandanus": {
+  "file": "Paul Gauguin 070.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin_070.jpg",
+  "width": 2048,
+  "height": 1577,
+  "artist": "Paul Gauguin",
+  "date": "1891",
+  "licence": "Public domain",
+  "description": "I raro te oviri (Under the Pandanus); the file name is mistaken",
+  "credit": "The Yorck Project (2002) 10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH. ISBN : 3936122202 ."
+ },
+ "tahiti-ia-orana": {
+  "file": "Ia Orana Maria (Hail Mary) MET DT1025.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ia_Orana_Maria_(Hail_Mary)_MET_DT1025.jpg",
+  "width": 1611,
+  "height": 2048,
+  "artist": "Paul Gauguin",
+  "date": "1891 date QS:P571,+1891-00-00T00:00:00Z/9",
+  "licence": "CC0",
+  "description": "Madonna and Child",
+  "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art . See the Image and Data Resources Open Access Policy"
  }
 }

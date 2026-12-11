@@ -1,7 +1,14 @@
-page https://www.euskalpilota.eus/pub/contacto.asp?idioma=eu
-page https://www.euskalpilota.eus/pub/federacion.asp?idioma=eu
-page https://www.euskalpilota.eus/pub/home.asp?idioma=es
-page https://www.berria.eus/harremana
-page https://www.berria.eus/kontaktua/
-page https://www.berria.eus/zerbitzuak
-page https://www.berria.eus/berria
+commons? Hodges Matavai Bay
+commons? Hodges Tahiti Revisited
+commons? Tupaia chart 1769
+commons? Tupaia drawing Banks
+commons? Gauguin Ia Orana Maria
+commons? Gauguin Tahitian Women on the Beach
+commons? transit of Venus 1769 Cook Green observation drawing
+commons? Point Venus Tahiti Fort Venus 1769
+commons? Wallis Dolphin Tahiti 1767
+commons? Missionary ship Duff Matavai 1797
+commons? Parkinson Otaheite canoe
+commons? Bounty breadfruit Tahiti engraving
+page https://archive.org/advancedsearch.php?fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=year&rows=60&output=xml&q=identifier%3Abernice-p-bishop-museum-bulletin%2A48%2A
+page https://archive.org/download/30081001140304/
