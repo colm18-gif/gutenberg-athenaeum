@@ -105,7 +105,8 @@
 
     // ---------- Room recipes ----------
     // beds: [kind, gain, options]; events: [type, per minute, gain, options]; ticks: [interval s, type, gain].
-    // A bed or event named in RECORDINGS plays that recording; options.lowpass puts it further off.
+    // A bed or event named in RECORDINGS plays that recording; options.lowpass puts it further off. The Commons recordings
+    // are normalised to −20 LUFS, about 10 dB below the synthesised beds (RMS .25), so their gains run about three times higher.
     const QUIET_ROOM={beds:[['air',.05]],events:[['creak',.8,.05],['rustle',1,.04]]};
     const RECIPES={
       // The Grand Hall and its gallery keep only their own rain, fire and lamplit hum: nothing chirps or creaks there.
@@ -113,7 +114,7 @@
       'upper-floor':{beds:[]},
       'east-wing':QUIET_ROOM,'west-wing':QUIET_ROOM,
       'restricted-stacks':{beds:[['air',.06]],events:[['whisper',1.2,.04],['creak',.8,.05]]},
-      'roof-garden':{beds:[['wind',.14]],events:[['chimes',2.2,.08],['owl',.4,.06],['nightingale',.5,.05]]},
+      'roof-garden':{beds:[['wind',.14]],events:[['chimes',2.2,.08],['owl',.4,.06],['nightingale',.5,.15]]},
       'daily-room':{beds:[['air',.04]],events:[['rustle',1.2,.04]]},
       'evening-room':{beds:[['fire',.07]],ticks:[[1.5,'tock',.03]],events:[['rustle',1.2,.035]]},
       // The Irish Room: a turf fire, and pages turning.
@@ -121,8 +122,8 @@
       // The Antipodes: a quiet hall under the stars; a fire, crickets and now and then a bird in the Australian Room; a
       // night wind and a morepork (the ruru, New Zealand's little owl) in the New Zealand Room.
       antipodes:{beds:[['air',.035]],events:[['rustle',.8,.035],['creak',.3,.03]]},
-      'australian-room':{beds:[['fire',.05],['insects',.04]],events:[['cricket',5,.03],['kookaburra',.3,.05,{lowpass:3000,fallback:['bird',.035]}],['rustle',.8,.03]]},
-      'new-zealand-room':{beds:[['wind',.04],['air',.025]],events:[['morepork',.6,.05,{lowpass:3000,fallback:['owl',.045]}],['rustle',1,.035]]},
+      'australian-room':{beds:[['fire',.05],['insects',.04]],events:[['cricket',5,.03],['kookaburra',.3,.15,{lowpass:3000,fallback:['bird',.035]}],['rustle',.8,.03]]},
+      'new-zealand-room':{beds:[['wind',.04],['air',.025]],events:[['morepork',.6,.15,{lowpass:3000,fallback:['owl',.045]}],['rustle',1,.035]]},
       'antarctic-quay':{beds:[['waves',.07],['air',.025]],events:[['creak',1.1,.04]]},
       'antarctic-deck':{beds:[['waves',.13],['wind',.055]],events:[['creak',1.8,.055]]},
       antarctica:{beds:[['wind',.07],['waves',.035]],events:[['rustle',.5,.025],['creak',.4,.025]]},
@@ -130,7 +131,7 @@
       'african-courtyard':{beds:[['insects',.06],['wind',.03]],events:[['cricket',8,.035],['owl',.25,.035]]},
       'african-room':{beds:[['air',.035]],events:[['rustle',1,.035],['creak',.3,.03]]},
       // The Thousand and One Nights: the fountain and crickets in the courtyard; inside, the fountain far off, and pages.
-      'nights-courtyard':{beds:[['fountain',.05],['fountainrec',.08],['insects',.035]],events:[['cricket',6,.03],['owl',.2,.03]]},
+      'nights-courtyard':{beds:[['fountain',.05],['fountainrec',.24],['insects',.035]],events:[['cricket',6,.03],['owl',.2,.03]]},
       'nights-room':{beds:[['fountain',.025],['air',.03]],events:[['rustle',1,.035],['creak',.3,.025]]},
       // The Set Texts Room: a classroom after hours, a clock, and pages turning at the long table.
       'set-texts-room':{beds:[['air',.03]],ticks:[[1,'tock',.022]],events:[['rustle',1.1,.04]]},
@@ -177,19 +178,19 @@
       // The Burns Room: a cottage at night, the fire, rain at the window, and the clock on the wall.
       // Walden Pond on a summer night: crickets, a breath of wind in the pines, the bullfrogs' trump from the shore and
       // the whippoorwill's vespers; in the house, the same, through the open door and the windows.
-      walden:{beds:[['insects',.05],['wind',.035]],events:[['cricket',7,.03],['frog',1.1,.05],['whippoorwills',.5,.06,{fallback:['whippoorwill',.04]}],['owl',.12,.025],['whistle',.2,.045,{lowpass:1400}]]},
-      'walden-house':{beds:[['insects',.025],['air',.03]],events:[['cricket',4,.018],['frog',.6,.025],['whippoorwills',.3,.03,{lowpass:1500,fallback:['whippoorwill',.022]}],['creak',.3,.025],['whistle',.2,.025,{lowpass:900}]]},
+      walden:{beds:[['insects',.05],['wind',.035]],events:[['cricket',7,.03],['frog',1.1,.05],['whippoorwills',.5,.18,{fallback:['whippoorwill',.04]}],['owl',.12,.025],['whistle',.2,.045,{lowpass:1400}]]},
+      'walden-house':{beds:[['insects',.025],['air',.03]],events:[['cricket',4,.018],['frog',.6,.025],['whippoorwills',.3,.09,{lowpass:1500,fallback:['whippoorwill',.022]}],['creak',.3,.025],['whistle',.2,.025,{lowpass:900}]]},
       // The Deep Wood: wind high in the firs, owls, and things moving in the leaves; nothing that howls.
       // The mountain in the painting: a breeze and a cowbell in the meadow, the wind rising as the path climbs, and at
       // the summit nothing but wind.
-      mountain:{beds:[['wind',.04],['air',.02],['cowbells',.06]],events:[['cowbell',.5,.035],['owl',.15,.025]]},
+      mountain:{beds:[['wind',.04],['air',.02],['cowbells',.18]],events:[['cowbell',.5,.035],['owl',.15,.025]]},
       'mountain-heights':{beds:[['wind',.1],['air',.03]],events:[['creak',.2,.02]]},
       'mountain-summit':{beds:[['wind',.15],['air',.035]],events:[]},
       // The falls at the meadow's edge, and the cave behind them: the water loud outside, a roar through rock within, and drips.
       'mountain-falls':{beds:[['fountain',.17],['waves',.05],['wind',.03]],events:[['owl',.1,.02]]},
       // The Library of Celsus: an open court at dusk with swifts over it, the hall behind quiet and stony, and the
       // vault under the apse quieter still.
-      'celsus-court':{beds:[['air',.03],['wind',.02],['cicadas',.04]],events:[['bird',.7,.03],['rustle',.4,.025]]},
+      'celsus-court':{beds:[['air',.03],['wind',.02],['cicadas',.12]],events:[['bird',.7,.03],['rustle',.4,.025]]},
       'celsus-hall':{beds:[['air',.035]],events:[['rustle',.5,.03],['creak',.2,.02]]},
       'celsus-crypt':{beds:[['air',.025],['rumble',.02]],events:[['drip',4,.03]]},
       // Emily Dickinson's room: a quiet upstairs bedroom, a clock somewhere in the house, a bird in the garden.
@@ -199,24 +200,24 @@
       // St Helena: the lawn of Plantation House on a misty afternoon, the wind in the pines, birds, the hills quiet.
       // Norfolk Island at Kingston in the evening: the surf on the reef below, the wind in the pines, seabirds.
       // The Faroe Islands on a light night: the sea in the fjord below, the wind off the hills, gulls, oystercatchers and the turf fire.
-      faroe:{beds:[['waves',.04],['wind',.045],['fire',.03]],events:[['gull',.5,.03],['oystercatcher',.5,.05,{fallback:['bird',.025]}],['creak',.2,.02]]},
+      faroe:{beds:[['waves',.04],['wind',.045],['fire',.03]],events:[['gull',.5,.03],['oystercatcher',.5,.15,{fallback:['bird',.025]}],['creak',.2,.02]]},
       norfolk:{beds:[['waves',.045],['wind',.035]],events:[['gull',.4,.03],['bird',.4,.025],['rustle',.3,.02]]},
-      galapagos:{beds:[['waves',.04],['wind',.025]],events:[['gull',.5,.03],['bird',.4,.02],['creak',.15,.015],['sealions',.5,.075]]},
+      galapagos:{beds:[['waves',.04],['wind',.025]],events:[['gull',.5,.03],['bird',.4,.02],['creak',.15,.015],['sealions',.5,.22]]},
       'st-helena':{beds:[['wind',.035],['air',.03]],events:[['bird',.5,.035],['rustle',.3,.02]]},
       tristan:{beds:[['waves',.05],['wind',.045]],events:[['gull',.4,.03],['bird',.4,.025],['creak',.3,.02]]},
-      pitcairn:{beds:[['waves',.025],['wind',.03],['surf',.12,{lowpass:2600}]],events:[['bird',1.2,.035],['gull',.3,.025],['rustle',.5,.02]]},
+      pitcairn:{beds:[['waves',.025],['wind',.03],['surf',.36,{lowpass:2600}]],events:[['bird',1.2,.035],['gull',.3,.025],['rustle',.5,.02]]},
       montserrat:{beds:[['insects',.045],['waves',.02],['wind',.015]],events:[['treefrog',14,.03],['whoop',.15,.03],['creak',.2,.02]]},
-      'dickinson-room':{beds:[['air',.02]],ticks:[[1,'tock',.014]],events:[['robin',.5,.035,{lowpass:3000,fallback:['bird',.03]}],['creak',.3,.025]]},
+      'dickinson-room':{beds:[['air',.02]],ticks:[[1,'tock',.014]],events:[['robin',.5,.1,{lowpass:3000,fallback:['bird',.03]}],['creak',.3,.025]]},
       // The Indian room: crickets in the courtyard, a lamp, the air, an old house settling.
       'camera-obscura':{beds:[['wind',.025],['air',.02]],events:[['creak',.3,.025]]},
       bindery:{beds:[['fire',.035],['air',.022]],events:[['crackle',8,.05],['rustle',.6,.03],['creak',.3,.025]]},
       'india-room':{beds:[['insects',.03],['air',.02]],events:[['rustle',.4,.025],['creak',.25,.02],['bird',.3,.02],['chime',.2,.012]]},
       // Scrooge's chambers: a very low fire, a clock on the stairs, the old house creaking in the fog.
-      'scrooge-room':{beds:[['fire',.05],['air',.03]],ticks:[[1.2,'tock',.016]],events:[['crackle',14,.05],['creak',.5,.035],['churchbells',.15,.04,{lowpass:1500}]]},
+      'scrooge-room':{beds:[['fire',.05],['air',.03]],ticks:[[1.2,'tock',.016]],events:[['crackle',14,.05],['creak',.5,.035],['churchbells',.15,.12,{lowpass:1500}]]},
       // The library that was never built: a very large stone room, air moving high up, a page turned somewhere far off.
       'boullee-library':{beds:[['air',.05],['wind',.015]],events:[['rustle',.6,.03],['creak',.2,.02]]},
       'falls-cave':{beds:[['fountain',.07],['rumble',.05],['air',.03]],events:[['drip',5,.045]]},
-      forest:{beds:[['wind',.07],['air',.03]],events:[['tawnyowl',.6,.06,{fallback:['owl',.05]}],['rustle',1.6,.05],['creak',.7,.04]]},
+      forest:{beds:[['wind',.07],['air',.03]],events:[['tawnyowl',.6,.18,{fallback:['owl',.05]}],['rustle',1.6,.05],['creak',.7,.04]]},
       // The Forest Song: a spring night by a forest lake in Volyn, frogs in the reeds, birds in the dark, a breeze.
       'forest-song':{beds:[['wind',.04],['air',.03]],events:[['frog',1.1,.035],['bird',.9,.03],['rustle',1,.035],['drip',.5,.02],['owl',.25,.025]]},
       // The polonyna under Chornohora: wind over the high pasture, the shepherds' fire, a cowbell under the forest, crickets.
@@ -227,13 +228,13 @@
       'burns-room':{beds:[['fire',.09],['window-rain',.045]],ticks:[[1.1,'tock',.018]],events:[['crackle',24,.055],['snap',7,.045],['creak',.5,.03]]},
       // The Canadian Room: a log room on a winter night, the box stove roaring, wind round the eaves, and now and then
       // a loon out on the lake (in winter they have gone south, but the room keeps one).
-      'canada-room':{beds:[['fire',.08],['wind',.04]],events:[['crackle',24,.08],['snap',5,.07],['creak',.6,.035],['loons',.25,.05,{lowpass:2200,fallback:['loon',.035]}]]},
+      'canada-room':{beds:[['fire',.08],['wind',.04]],events:[['crackle',24,.08],['snap',5,.07],['creak',.6,.035],['loons',.25,.15,{lowpass:2200,fallback:['loon',.035]}]]},
       // Lilliput: a summer night by the sea, waves small on the shore, crickets, a bird in the royal park. Brobdingnag: a
       // great still room, a clock that ticks once in two seconds, and its timbers settling a long way off.
       lilliput:{beds:[['waves',.03],['insects',.03],['air',.02]],events:[['cricket',3,.02],['bird',.3,.02]]},
       brobdingnag:{beds:[['rumble',.03],['air',.04]],ticks:[[2.2,'tock',.05]],events:[['creak',.25,.045]]},
       // Captain Nemo's Salon: the engines' hum through the hull, bubbles at the panel, the boat's frames settling.
-      'nemo-room':{beds:[['rumble',.07],['air',.025]],events:[['bubble',8,.04],['creak',.5,.035],['whale',.3,.06,{lowpass:1800}]]},
+      'nemo-room':{beds:[['rumble',.07],['air',.025]],events:[['bubble',8,.04],['creak',.5,.035],['whale',.3,.18,{lowpass:1800}]]},
       // Books Within Books: a still room, a clock, pages turning, and now and then a drawer in the catalogue.
       'within-room':{beds:[['air',.03]],ticks:[[1.2,'tock',.02]],events:[['rustle',1.2,.045],['creak',.4,.03]]},
       'austen-room':{beds:[['air',.025]],ticks:[[1,'tick',.016]],events:[['rustle',.8,.035],['creak',.3,.03]]},
@@ -255,7 +256,7 @@
       // The International Wing: a quiet reading room, pages turning at the long table.
       'international-wing':{beds:[['air',.03]],events:[['rustle',1.3,.04],['creak',.4,.035]]},
       boathouse:{beds:[['waves',.08],['air',.03]],events:[['creak',1.4,.06],['drip',3,.035]]},
-      'crusoe-island':{beds:[['waves',.08],['wind',.05],['pebbles',.1]],events:[['gull',1.4,.05],['bird',2.5,.04]]},
+      'crusoe-island':{beds:[['waves',.08],['wind',.05],['pebbles',.3]],events:[['gull',1.4,.05],['bird',2.5,.04]]},
       'librarian-office':{beds:[['air',.04]],ticks:[[1,'tick',.06]],events:[['scratch',2.5,.05],['rustle',1.5,.04]]},
       'portrait-room':{beds:[['air',.06]],events:[['whisper',1.4,.035],['creak',.7,.05]]},
       'tunnel':{beds:[['rumble',.12],['air',.05]],events:[['drip',9,.07]]},
@@ -285,7 +286,7 @@
       'curious-parlour':{beds:[['fire',.12]],ticks:[[1.2,'tock',.035]],events:[['creak',.8,.05],['clink',.4,.035]]},
       'curious-attic':{beds:[['wind',.12]],events:[['creak',3,.07],['musicbox',.6,.04]]},
       'station-subway':{beds:[['rumble',.07],['air',.04]],events:[['drip',2,.03],['thump',.4,.03]]},
-      'railway-platform':{beds:[['wind',.06]],events:[['bell',.4,.05],['steam',.25,.07]]},
+      'railway-platform':{beds:[['wind',.06]],events:[['bell',.4,.05],['steam',.25,.2]]},
       'railway-carriage':{beds:[],events:[['rustle',1,.035]]},
       'railway-depot':{beds:[['air',.05]],events:[['telegraph',.8,.04],['clink',.6,.04],['thump',.6,.04]]},
       'fog-stop':{beds:[['wind',.05],['air',.05]],events:[['foghorn',.5,.07],['drip',4,.04]]},
