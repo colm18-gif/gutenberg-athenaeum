@@ -6,6 +6,7 @@ const vm=require('node:vm');
 const html=fs.readFileSync('index.html','utf8');
 const game=fs.readFileSync('game.js','utf8');
 const source=fs.readFileSync('room-ambience.js','utf8');
+const RECORDINGS=Object.fromEntries([...source.slice(source.indexOf('const RECORDINGS={'),source.indexOf('};',source.indexOf('const RECORDINGS={'))).matchAll(/'?([a-z-]+)'?:'(assets\/audio\/[a-z-]+\.ogg)'/g)].map(m=>[m[1],m[2]]));
 
 function stub(){const target=function(){};return new Proxy(target,{get(t,k){if(k in t)return t[k];if(k===Symbol.toPrimitive)return()=>0;if(k==='then'||k===Symbol.iterator)return undefined;t[k]=stub();return t[k]},apply(){return stub()},construct(){return stub()},set(t,k,v){t[k]=v;return true}})}
 function recipes(){const context={window:{},Math,fetch};vm.runInNewContext(source,context);return context.window.createRoomAmbience({audioCtx:stub(),master:stub()}).recipes}
@@ -15,8 +16,8 @@ test('room ambience loads before the game and runs on its own timer, so clocks k
   assert.ok(order.indexOf('room-ambience.js')>-1&&order.indexOf('room-ambience.js')<order.indexOf('game.js'));
   assert.match(game,/roomAmbience=window\.createRoomAmbience\?\.\(\{audioCtx,master\},\(\)=>!lowBandwidth\)/);
   assert.match(game,/roomAmbience\.update\(\{place:analyticsRoom\(\),covered:worldIsCovered\(\)&&!reading,reading,listening:!!audiobooks\?\.playing,height:player\.pos\.y,leak:reading\?null:exploration\?\.doorLeak\(\)\}\)\},250\)/);
-  assert.match(source,/fetch\('assets\/audio\/rain-window\.ogg'\)/,'the sole external sound is the Burns Room rain');
-  assert.match(source,/kind==='window-rain'&&allowExternalSounds\(\)/,'the external bed respects the low-bandwidth preference');
+  assert.match(source,/RECORDINGS\[kind\]&&allowExternalSounds\(\)/,'recorded beds respect the low-bandwidth preference');
+  assert.match(source,/RECORDINGS\[type\]\?\(allowExternalSounds\(\)\?recordedBuffer\(type\):null\)/,'recorded events respect it too');
 });
 
 test('every charted room has its own ambience',()=>{
@@ -27,7 +28,7 @@ test('every charted room has its own ambience',()=>{
 });
 
 test('recipes only use sounds the module can make',()=>{
-  const all=recipes(),events=new Set([...source.matchAll(/^\s{6}([a-z]+):\(\)=>buffer\(/gm)].map(m=>m[1]).concat('chimes')),beds=new Set([...source.matchAll(/kind==='([a-z-]+)'/g)].map(m=>m[1]));
+  const all=recipes(),events=new Set([...source.matchAll(/^\s{6}([a-z]+):\(\)=>buffer\(/gm)].map(m=>m[1]).concat('chimes',Object.keys(RECORDINGS))),beds=new Set([...source.matchAll(/kind==='([a-z-]+)'/g)].map(m=>m[1]).concat(Object.keys(RECORDINGS)));
   for(const [id,recipe] of Object.entries(all)){
     for(const [kind] of recipe.beds||[])assert.ok(beds.has(kind),`${id} bed ${kind}`);
     for(const [type] of recipe.events||[])assert.ok(events.has(type),`${id} event ${type}`);
@@ -43,11 +44,37 @@ test('the Burns Room alone has the quiet rain recording and the fetch waits for 
   assert.equal(ambience.active,0);
 });
 
-test('low-bandwidth mode does not request the external rain recording',()=>{
+test('low-bandwidth mode requests no recording',()=>{
   let requests=0;const context={window:{},Math,fetch:()=>{requests++;throw new Error('not allowed')}};vm.runInNewContext(source,context);
   const ambience=context.window.createRoomAmbience({audioCtx:stub(),master:stub()},()=>false);
-  ambience.update({place:'burns-room'});
+  for(const place of ['burns-room','pitcairn','galapagos','walden','walden-house'])ambience.update({place});
   assert.equal(requests,0);
+});
+
+test('the recordings are few, on disk, credited, and each used where it belongs',()=>{
+  assert.deepEqual(Object.keys(RECORDINGS).sort(),['sealions','surf','whistle','window-rain']);
+  const credits=fs.readFileSync('assets/audio/CREDITS.md','utf8');
+  for(const file of Object.values(RECORDINGS)){assert.ok(fs.existsSync(file),file);assert.ok(credits.includes(file.split('/').pop()),`${file} is credited`)}
+  const all=recipes(),uses={};
+  for(const [id,recipe] of Object.entries(all))for(const [kind] of [...(recipe.beds||[]),...(recipe.events||[])])if(RECORDINGS[kind])(uses[kind]||=new Set()).add(id);
+  assert.deepEqual([...uses.surf],['pitcairn']);
+  assert.deepEqual([...uses.sealions],['galapagos']);
+  assert.deepEqual([...uses.whistle].sort(),['walden','walden-house']);
+  assert.ok(all['arctic-room'].events.some(([type])=>type==='icegroan')&&all['arctic-room'].events.some(([type])=>type==='icecrack'));
+});
+
+test('a recorded event is fetched once on entering its room and skipped until it has loaded',async()=>{
+  let requests=0;const sources=[],decoded={length:48000,seals:true};
+  const node=()=>({gain:{value:0,setTargetAtTime(){}},frequency:{value:0,setTargetAtTime(){}},Q:{value:0},pan:{value:0},playbackRate:{value:1},connect(){return this},disconnect(){},start(){this.started=true},stop(){}});
+  const audioCtx={sampleRate:8000,currentTime:0,state:'running',createGain:node,createBiquadFilter:node,createStereoPanner:node,createOscillator:node,createBufferSource(){const source=node();sources.push(source);return source},createBuffer(c,l){return {length:l,getChannelData:()=>new Float32Array(l)}},decodeAudioData:async()=>decoded};
+  const context={window:{},Math,fetch:async url=>{requests++;assert.equal(url,'assets/audio/galapagos-sea-lion.ogg');return {ok:true,arrayBuffer:async()=>new ArrayBuffer(4)}}};vm.runInNewContext(source,context);
+  const ambience=context.window.createRoomAmbience({audioCtx,master:node()});
+  ambience.update({place:'galapagos'});
+  assert.equal(requests,1);
+  await new Promise(resolve=>setImmediate(resolve));await new Promise(resolve=>setImmediate(resolve));
+  for(let t=0;t<600;t++){audioCtx.currentTime=t;ambience.update({place:'galapagos'})}
+  assert.equal(requests,1);
+  assert.ok(sources.some(item=>item.buffer===decoded&&item.started),'the seals are heard once loaded');
 });
 
 test('entering the Burns Room fetches the rain once and starts it as a loop',async()=>{

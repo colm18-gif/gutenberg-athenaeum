@@ -54,6 +54,10 @@
       // A floorboard or shelf taking weight: slow, irregular stick-slip catches exciting a low wooden body.
       // (An earlier, higher and faster version read as crickets.)
       creak:()=>buffer(1.1,(d,n)=>{let next=0,lp=0,b1=0,v1=0,b2=0,v2=0,hp=0,prev=0;const w1=2*Math.PI*190/sr,w2=2*Math.PI*310/sr;for(let i=0;i<n;i++){const t=i/sr,env=Math.pow(Math.sin(Math.PI*t/1.1),1.5);let kick=0;if(i>=next){kick=.6+Math.random()*.4;next=i+Math.floor(sr/(16+22*Math.sin(Math.PI*t/1.1)+Math.random()*9))}const w=Math.random()*2-1;lp+=(w-lp)*.08;const drive=kick+lp*.05;v1=v1*.9985-b1*w1*w1+drive*.02;b1+=v1;v2=v2*.998-b2*w2*w2+drive*.012;b2+=v2;const x=b1*1.4+b2*.8;hp=x-prev+.96*hp;prev=x;d[i]=hp*env}let peak=0;for(let i=0;i<n;i++)peak=Math.max(peak,Math.abs(d[i]));for(let i=0;i<n;i++)d[i]*=.45/Math.max(1e-6,peak)}),
+      // Pack ice against the hull: a slow, low groan, stick-slip catches through a heavy body, its pitch sagging as
+      // the floe gives; and a crack, a hard snap with the falling "pew" that cracks sing across ice, and a boom under it.
+      icegroan:()=>buffer(2.8,(d,n)=>{let next=0,lp=0,b1=0,v1=0,b2=0,v2=0,hp=0,prev=0;const glide=rand(-.25,.2);for(let i=0;i<n;i++){const t=i/sr,u=t/2.8,env=Math.pow(Math.sin(Math.PI*u),1.2),w1=2*Math.PI*68*(1+glide*u)/sr,w2=2*Math.PI*112*(1+glide*u)/sr;let kick=0;if(i>=next){kick=.5+Math.random()*.5;next=i+Math.floor(sr/(7+9*Math.sin(Math.PI*u)+Math.random()*5))}const w=Math.random()*2-1;lp+=(w-lp)*.03;const drive=kick+lp*.08;v1=v1*.9993-b1*w1*w1+drive*.01;b1+=v1;v2=v2*.999-b2*w2*w2+drive*.006;b2+=v2;const x=b1*1.2+b2*.9;hp=x-prev+.985*hp;prev=x;d[i]=hp*env}let peak=0;for(let i=0;i<n;i++)peak=Math.max(peak,Math.abs(d[i]));for(let i=0;i<n;i++)d[i]*=.5/Math.max(1e-6,peak)}),
+      icecrack:()=>buffer(1.4,(d,n)=>{let phase=0,boom=0;for(let i=0;i<n;i++){const t=i/sr,f=300+2600*Math.exp(-t*9);phase+=2*Math.PI*f/sr;boom+=2*Math.PI*(46-10*Math.min(1,t))/sr;d[i]=(t<.012?(Math.random()*2-1)*(1-t/.012):0)+Math.sin(phase)*.35*Math.exp(-t*5)*Math.min(1,t/.004)+Math.sin(boom)*.55*Math.exp(-t*3.2)*Math.min(1,t/.02)+(Math.random()*2-1)*.06*Math.exp(-t*12)}let peak=0;for(let i=0;i<n;i++)peak=Math.max(peak,Math.abs(d[i]));for(let i=0;i<n;i++)d[i]*=.6/Math.max(1e-6,peak)}),
       // A coal fire crackling: a run of sharp little pops, each a click of bright noise that dies in a few milliseconds.
       crackle:()=>buffer(.7,(d,n)=>{let pops=7+Math.floor(Math.random()*6);const at=[];while(pops--)at.push(Math.floor(Math.random()*(n-sr*.02)));for(const start of at){const size=.3+Math.random()*.7,length=Math.floor(sr*(.002+Math.random()*.006));let prev=0;for(let j=0;j<length;j++){const w=Math.random()*2-1,hp=w-prev;prev=w;d[start+j]+=hp*size*Math.exp(-j/(length*.3))}}}),
       // A single louder snap, as a lump of coal splits.
@@ -100,7 +104,8 @@
     idle(warmUp);
 
     // ---------- Room recipes ----------
-    // beds: [kind, gain, options]; events: [type, per minute, gain, pitch spread]; ticks: [interval s, type, gain].
+    // beds: [kind, gain, options]; events: [type, per minute, gain, options]; ticks: [interval s, type, gain].
+    // A bed or event named in RECORDINGS plays that recording; options.lowpass puts it further off.
     const QUIET_ROOM={beds:[['air',.05]],events:[['creak',.8,.05],['rustle',1,.04]]};
     const RECIPES={
       // The Grand Hall and its gallery keep only their own rain, fire and lamplit hum: nothing chirps or creaks there.
@@ -158,7 +163,7 @@
       // The explorers' anteroom: a store room with the wind outside it, and the timbers of a ship's locker creaking.
       'explorers-anteroom':{beds:[['wind',.035],['air',.04]],events:[['creak',.7,.03]]},
       // The Arctic Room: a ship's cabin in the ice, the wind over the housing, the timbers working, the stove ticking.
-      'arctic-room':{beds:[['wind',.04],['fire',.02],['air',.03]],events:[['creak',.9,.045],['crackle',16,.03]]},
+      'arctic-room':{beds:[['wind',.04],['fire',.02],['air',.03]],events:[['creak',.9,.045],['crackle',16,.03],['icegroan',.6,.06],['icecrack',.3,.045]]},
       // The Railway Room: a waiting room at night, the coal fire, the station clock, the wind in the cutting.
       'railway-room':{beds:[['fire',.025],['air',.03],['wind',.015]],ticks:[[1,'tick',.02]],events:[['crackle',14,.03],['creak',1.4,.03]]},
       // The Basque Room: a farmhouse kitchen on a winter night, the fire banked, the wind off the hills, the old house creaking.
@@ -172,8 +177,8 @@
       // The Burns Room: a cottage at night, the fire, rain at the window, and the clock on the wall.
       // Walden Pond on a summer night: crickets, a breath of wind in the pines, the bullfrogs' trump from the shore and
       // the whippoorwill's vespers; in the house, the same, through the open door and the windows.
-      walden:{beds:[['insects',.05],['wind',.035]],events:[['cricket',7,.03],['frog',1.1,.05],['whippoorwill',.5,.04],['owl',.12,.025]]},
-      'walden-house':{beds:[['insects',.025],['air',.03]],events:[['cricket',4,.018],['frog',.6,.025],['whippoorwill',.3,.022],['creak',.3,.025]]},
+      walden:{beds:[['insects',.05],['wind',.035]],events:[['cricket',7,.03],['frog',1.1,.05],['whippoorwill',.5,.04],['owl',.12,.025],['whistle',.2,.03,{lowpass:1400}]]},
+      'walden-house':{beds:[['insects',.025],['air',.03]],events:[['cricket',4,.018],['frog',.6,.025],['whippoorwill',.3,.022],['creak',.3,.025],['whistle',.2,.015,{lowpass:900}]]},
       // The Deep Wood: wind high in the firs, owls, and things moving in the leaves; nothing that howls.
       // The mountain in the painting: a breeze and a cowbell in the meadow, the wind rising as the path climbs, and at
       // the summit nothing but wind.
@@ -196,10 +201,10 @@
       // The Faroe Islands on a light night: the sea in the fjord below, the wind off the hills, gulls, oystercatchers and the turf fire.
       faroe:{beds:[['waves',.04],['wind',.045],['fire',.03]],events:[['gull',.5,.03],['bird',.5,.025],['creak',.2,.02]]},
       norfolk:{beds:[['waves',.045],['wind',.035]],events:[['gull',.4,.03],['bird',.4,.025],['rustle',.3,.02]]},
-      galapagos:{beds:[['waves',.05],['wind',.025]],events:[['gull',.5,.03],['bird',.4,.02],['creak',.15,.015]]},
+      galapagos:{beds:[['waves',.04],['wind',.025]],events:[['gull',.5,.03],['bird',.4,.02],['creak',.15,.015],['sealions',.5,.05]]},
       'st-helena':{beds:[['wind',.035],['air',.03]],events:[['bird',.5,.035],['rustle',.3,.02]]},
       tristan:{beds:[['waves',.05],['wind',.045]],events:[['gull',.4,.03],['bird',.4,.025],['creak',.3,.02]]},
-      pitcairn:{beds:[['waves',.035],['wind',.03]],events:[['bird',1.2,.035],['gull',.3,.025],['rustle',.5,.02]]},
+      pitcairn:{beds:[['waves',.025],['wind',.03],['surf',.08,{lowpass:2600}]],events:[['bird',1.2,.035],['gull',.3,.025],['rustle',.5,.02]]},
       montserrat:{beds:[['insects',.045],['waves',.02],['wind',.015]],events:[['treefrog',14,.03],['whoop',.15,.03],['creak',.2,.02]]},
       'dickinson-room':{beds:[['air',.02]],ticks:[[1,'tock',.014]],events:[['bird',.5,.03],['creak',.3,.025]]},
       // The Indian room: crickets in the courtyard, a lamp, the air, an old house settling.
@@ -298,12 +303,16 @@
     // ---------- Beds ----------
     function loop(source){const node=ctx.createBufferSource();node.buffer=source;node.loop=true;node.loopStart=0;node.playbackRate.value=rand(.97,1.03);return node}
     function lfo(frequency,depth,target){const osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=frequency;gain.gain.value=depth;osc.connect(gain).connect(target);osc.start();return [osc,gain]}
-    let windowRainBuffer=null,windowRainPromise=null;
-    function loadWindowRain(){
-      if(windowRainBuffer)return Promise.resolve(windowRainBuffer);
-      if(!windowRainPromise)windowRainPromise=fetch('assets/audio/rain-window.ogg').then(response=>{if(!response.ok)throw new Error('Rain recording unavailable');return response.arrayBuffer()}).then(data=>ctx.decodeAudioData(data)).then(decoded=>(windowRainBuffer=decoded)).catch(error=>{windowRainPromise=null;throw error});
-      return windowRainPromise;
+    // Recordings (assets/audio; credits in CREDITS.md and sounds.json): each is fetched only when a room that uses it
+    // is entered, once, and never in low-bandwidth mode. The synthesised beds under them carry the room until then.
+    const RECORDINGS={'window-rain':'assets/audio/rain-window.ogg',surf:'assets/audio/pitcairn-surf.ogg',sealions:'assets/audio/galapagos-sea-lion.ogg',whistle:'assets/audio/train-whistle.ogg'};
+    const recorded=new Map();
+    function loadRecording(name){
+      let entry=recorded.get(name);
+      if(!entry){entry={buffer:null,promise:null};recorded.set(name,entry);entry.promise=fetch(RECORDINGS[name]).then(response=>{if(!response.ok)throw new Error('Recording unavailable');return response.arrayBuffer()}).then(data=>ctx.decodeAudioData(data)).then(decoded=>(entry.buffer=decoded)).catch(error=>{recorded.delete(name);throw error})}
+      return entry.buffer?Promise.resolve(entry.buffer):entry.promise;
     }
+    const recordedBuffer=name=>recorded.get(name)?.buffer||null;
     function makeBed(kind,level,options={},out){
       const nodes=[],gain=ctx.createGain();gain.gain.value=level;gain.connect(out);nodes.push(gain);
       const filter=type=>{const f=ctx.createBiquadFilter();f.type=type;nodes.push(f);return f},start=node=>{node.start(ctx.currentTime+rand(0,.3));nodes.push(node);return node};
@@ -315,29 +324,33 @@
       else if(kind==='fire'){const src=start(loop(embers())),f=filter('bandpass');f.frequency.value=1500;f.Q.value=.6;src.connect(f).connect(gain);const low=start(loop(noise('brown'))),lf=filter('lowpass'),lg=ctx.createGain();lf.frequency.value=160;lg.gain.value=.6;nodes.push(lg);low.connect(lf).connect(lg).connect(gain)}
       else if(kind==='hum'){for(const [f,a] of [[50,.5],[100,.3],[150,.12]]){const osc=ctx.createOscillator(),g=ctx.createGain();osc.frequency.value=f;g.gain.value=a;osc.connect(g).connect(gain);start(osc);nodes.push(g)}gain.gain.value=level*.6}
       else if(kind==='insects'){const src=start(loop(noise('white'))),f=filter('bandpass');f.frequency.value=5200;f.Q.value=6;src.connect(f).connect(gain);nodes.push(...lfo(13,level*.5,gain.gain))}
-      else if(kind==='window-rain'&&allowExternalSounds()){
-        let disposed=false,source=null;
+      else if(RECORDINGS[kind]&&allowExternalSounds()){
+        let disposed=false,source=null,into=gain;
+        if(options.lowpass){const f=filter('lowpass');f.frequency.value=options.lowpass;f.connect(gain);into=f}
         const pending={stop(){disposed=true;try{source?.stop()}catch(ignore){}},disconnect(){try{source?.disconnect()}catch(ignore){}}};
         nodes.push(pending);
-        loadWindowRain().then(decoded=>{if(disposed)return;source=ctx.createBufferSource();source.buffer=decoded;source.loop=true;source.connect(gain);nodes.push(source);source.start(ctx.currentTime+rand(0,.3))}).catch(()=>{});
+        loadRecording(kind).then(decoded=>{if(disposed)return;source=ctx.createBufferSource();source.buffer=decoded;source.loop=true;source.connect(into);nodes.push(source);source.start(ctx.currentTime+rand(0,.3))}).catch(()=>{});
       }
       return {gain,nodes,level,rises:!!options.rises};
     }
 
     // ---------- Rooms: built on entry, crossfaded, torn down once silent ----------
     const rooms=new Map();let current=null,duck=1;
-    function buildRoom(id){const recipe=RECIPES[id];if(!recipe)return null;const out=ctx.createGain(),muffle=ctx.createBiquadFilter();out.gain.value=0;muffle.type='lowpass';muffle.frequency.value=18000;out.connect(muffle).connect(bus);const room={id,recipe,out,muffle,beds:recipe.beds.map(([kind,level,options])=>makeBed(kind,level,options,out)),next:new Map(),silentSince:0};rooms.set(id,room);return room}
+    function buildRoom(id){const recipe=RECIPES[id];if(!recipe)return null;const out=ctx.createGain(),muffle=ctx.createBiquadFilter();out.gain.value=0;muffle.type='lowpass';muffle.frequency.value=18000;out.connect(muffle).connect(bus);const room={id,recipe,out,muffle,beds:recipe.beds.map(([kind,level,options])=>makeBed(kind,level,options,out)),next:new Map(),silentSince:0};rooms.set(id,room);if(allowExternalSounds())for(const [type] of recipe.events||[])if(RECORDINGS[type])loadRecording(type).catch(()=>{});return room}
     function teardown(room){for(const bed of room.beds)for(const node of bed.nodes){try{node.stop?.()}catch(ignore){}try{node.disconnect()}catch(ignore){}}try{room.out.disconnect();room.muffle.disconnect()}catch(ignore){}rooms.delete(room.id)}
-    function playEvent(room,type,gain,when){
+    function playEvent(room,type,gain,when,options={}){
       if(type==='chimes'){for(let i=0;i<5;i++)playEvent(room,'clink',gain*rand(.4,.9),when+i*rand(.08,.25));return}
-      const src=ctx.createBufferSource(),amp=ctx.createGain();src.buffer=eventBuffer(type);src.playbackRate.value=type==='musicbox'?pick([1,1.122,1.26,1.498,1.682]):type==='clink'?rand(.8,1.5):rand(.9,1.1);amp.gain.value=gain;
+      // A recording not yet loaded (or not allowed) is simply skipped this time.
+      const sound=RECORDINGS[type]?(allowExternalSounds()?recordedBuffer(type):null):eventBuffer(type);if(!sound)return;
+      const src=ctx.createBufferSource(),amp=ctx.createGain();src.buffer=sound;src.playbackRate.value=type==='musicbox'?pick([1,1.122,1.26,1.498,1.682]):type==='clink'?rand(.8,1.5):rand(.9,1.1);amp.gain.value=gain;
       let tail=amp;if(ctx.createStereoPanner){const pan=ctx.createStereoPanner();pan.pan.value=rand(-.7,.7);amp.connect(pan);tail=pan}
-      src.connect(amp);tail.connect(room.out);src.start(when);src.onended=()=>{src.disconnect();amp.disconnect();if(tail!==amp)tail.disconnect()};
+      let head=amp,low=null;if(options.lowpass){low=ctx.createBiquadFilter();low.type='lowpass';low.frequency.value=options.lowpass;low.connect(amp);head=low}
+      src.connect(head);tail.connect(room.out);src.start(when);src.onended=()=>{src.disconnect();amp.disconnect();low?.disconnect();if(tail!==amp)tail.disconnect()};
     }
     function schedule(room){
       const now=ctx.currentTime,horizon=now+.35;
       for(const [interval,type,gain] of room.recipe.ticks||[]){const key='tick'+interval+type;let at=room.next.get(key)??now+rand(.05,interval);while(at<horizon){playEvent(room,type,gain,Math.max(at,now));at+=interval}room.next.set(key,at)}
-      for(const [type,perMinute,gain] of room.recipe.events||[]){const key='event'+type;let at=room.next.get(key);if(at===undefined){at=now+rand(.5,60/perMinute);room.next.set(key,at)}if(at<horizon){playEvent(room,type,gain*rand(.6,1.1),Math.max(at,now));room.next.set(key,at+(60/perMinute)*rand(.4,1.6))}}
+      for(const [type,perMinute,gain,options] of room.recipe.events||[]){const key='event'+type;let at=room.next.get(key);if(at===undefined){at=now+rand(.5,60/perMinute);room.next.set(key,at)}if(at<horizon){playEvent(room,type,gain*rand(.6,1.1),Math.max(at,now),options);room.next.set(key,at+(60/perMinute)*rand(.4,1.6))}}
     }
 
     // state: {place, covered, reading, height, leak}. A leak is a room not yet found, heard through its closed door:

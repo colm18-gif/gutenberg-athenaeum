@@ -81,3 +81,17 @@ Processing: cut, high-passed at 180 Hz, faded, loudness normalised and encoded a
 ### Burns Room window rain
 
 `rain-window.ogg` is a 2:23 mono loop made from Eryliaa's “Gentle Rain on Window” (Pixabay sound effect 350529): https://pixabay.com/sound-effects/nature-gentle-rain-on-window-350529/. The source is available under the Pixabay Content License: https://pixabay.com/service/license-summary/. It is downmixed to mono, resampled to 24 kHz, and encoded as Opus at 48 kb/s. The last four seconds are crossfaded into the first four seconds so the loop joins quietly. It is fetched only when the Burns Room is entered and is not fetched in low-bandwidth mode.
+
+### Island sounds from Wikimedia Commons
+
+Fetched, cut and encoded by `scripts/fetch-sounds.mjs` (Room sounds workflow), which records each source in
+`sounds.json`. Mono, 48 kHz, high-passed at 60 Hz, loudness normalised to −20 LUFS and encoded as Opus at 40 kb/s.
+Each is fetched only when its room is entered and never in low-bandwidth mode.
+
+| Project file | Source |
+| --- | --- |
+| `pitcairn-surf.ogg` | Luftrum, “Oceanwavescrushing.ogg”, Wikimedia Commons (from Freesound sound 48412), CC BY 3.0: waves on a stony shore at Røsnæs, Denmark (0:20–1:08, its end crossfaded into its start as a loop). https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg |
+| `galapagos-sea-lion.ogg` | New Zealand Department of Conservation, “Arctocephalus forsteri - sound.ogg”, Wikimedia Commons, CC BY 4.0: New Zealand fur seals resting on Stephens Island (0:00–0:30). Commons has no recording of the Galápagos's own sea lions or fur seals. https://commons.wikimedia.org/wiki/File:Arctocephalus_forsteri_-_sound.ogg |
+
+Walden's distant whistle is `train-whistle.ogg` (above), heard through a low-pass filter. The Arctic Room's ice is
+synthesised in `room-ambience.js`.
