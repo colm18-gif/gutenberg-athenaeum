@@ -74,7 +74,7 @@
       for(const [mx,mh] of [[-.03,.085],[.02,.1],[.055,.07]]){add(own(new THREE.CylinderGeometry(.002,.002,mh,4)),mat.mast,mx,mh/2,0,ship);
         for(let k=0;k<2;k++){const s=add(own(new THREE.PlaneGeometry(.034-k*.006,.026)),mat.sail,mx,mh*.42+k*.03,.002,ship);s.userData=data}}
       // The plinth's label.
-      const label=own(canvasTexture((c,W,H)=>{c.fillStyle='#e9dcb8';c.fillRect(0,0,W,H);c.strokeStyle='#6b4d22';c.lineWidth=3;c.strokeRect(4,4,W-8,H-8);c.fillStyle='#2b1d0e';c.textAlign='center';c.font='bold 30px Georgia';c.fillText(spec.label||spec.title.toUpperCase(),W/2,H/2+11)},256,64));
+      const label=own(canvasTexture((c,W,H)=>{c.fillStyle='#e9dcb8';c.fillRect(0,0,W,H);c.strokeStyle='#6b4d22';c.lineWidth=3;c.strokeRect(4,4,W-8,H-8);c.fillStyle='#2b1d0e';c.textAlign='center';const text=spec.label||spec.title.toUpperCase();let size=30;c.font=`bold ${size}px Georgia`;while(size>14&&c.measureText(text).width>W-28){size--;c.font=`bold ${size}px Georgia`}c.textBaseline='middle';c.fillText(text,W/2,H/2+1)},256,64));
       mark(add(own(new THREE.PlaneGeometry(.3,.075)),std({map:label,roughness:.8}),0,-.12,.065,g),data);
       for(const part of [body,shoulder,neck,cork,sea])mark(part,data);mark(ship.children[0],data);
       return {g,data};
