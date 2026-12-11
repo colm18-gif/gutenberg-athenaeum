@@ -1242,6 +1242,16 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   a notice that leads somewhere opens game.js's link card. Worn patches on the floor before the most-used doors, and a
   standing lamp left on between the north window seats (a lit shade and a pool), which SWITCH OFF puts out for the night
   (`athenaeum-lamp-left-on`). Traces of other readers here are invented, like the rest.
+- The Grand Hall's ceiling (`hall-ceiling.js`, 11 December 2026, the owner's wish; `hall-ceiling.test.cjs`): built at
+  startup, no lights. Coffers between the old beams (fifteen across, rows of 2.25 m; walnut ribs and a gilt rosette in
+  each, InstancedMeshes, skipped over the roof stair's head), and in the middle, between the four central beams, a
+  gilt-framed opening on the sky over Waterford as it is now: the bright stars and their figures (`FIGURES`, J2000
+  catalogue positions) placed for the real time (`altAz`; the zenith in the middle, north to the north wall, east to the
+  right of a reader facing north, `onCeiling`), redrawn every minute, with their names; the faint stars and the Milky Way
+  are the library's own. Twelve coffers over the hall's doors carry that door's sign (`SIGNS`: the harp over the Irish
+  Room, the sunflower over the International Wing, the cat over Clio's corner…), each with a card saying where it leads.
+  The hall's focus looks only at things within 7.6 m of their own position, so the signs and the sky's four picking
+  planes stand at y 5 with their geometry raised to the ceiling, and carry `reach` 20.
 - The Library Restoration Fund box (`supportBox` in game.js, Light Another Lamp, three candles on its lid) stands against
   the hall's east wall under the gallery, beside Poe's ebony clock (x 17.95, z 25.6, facing the hall; 6 December 2026, the
   owner's wish: it stood on the rug's west side). The serendipity machine (by the west long bookcase, its dial to the fire)
