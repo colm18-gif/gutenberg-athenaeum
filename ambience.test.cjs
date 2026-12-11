@@ -6,7 +6,7 @@ const vm=require('node:vm');
 const html=fs.readFileSync('index.html','utf8');
 const game=fs.readFileSync('game.js','utf8');
 const source=fs.readFileSync('room-ambience.js','utf8');
-const RECORDINGS=Object.fromEntries([...source.slice(source.indexOf('const RECORDINGS={'),source.indexOf('};',source.indexOf('const RECORDINGS={'))).matchAll(/'?([a-z-]+)'?:'(assets\/audio\/[a-z-]+\.ogg)'/g)].map(m=>[m[1],m[2]]));
+const RECORDINGS=Object.fromEntries([...source.slice(source.indexOf('const RECORDINGS={'),source.indexOf('};',source.indexOf('const RECORDINGS={'))).matchAll(/'?([a-z0-9-]+)'?:'(assets\/audio\/[a-z0-9\/-]+\.ogg)'/g)].map(m=>[m[1],m[2]]));
 
 function stub(){const target=function(){};return new Proxy(target,{get(t,k){if(k in t)return t[k];if(k===Symbol.toPrimitive)return()=>0;if(k==='then'||k===Symbol.iterator)return undefined;t[k]=stub();return t[k]},apply(){return stub()},construct(){return stub()},set(t,k,v){t[k]=v;return true}})}
 function recipes(){const context={window:{},Math,fetch};vm.runInNewContext(source,context);return context.window.createRoomAmbience({audioCtx:stub(),master:stub()}).recipes}
@@ -28,7 +28,7 @@ test('every charted room has its own ambience',()=>{
 });
 
 test('recipes only use sounds the module can make',()=>{
-  const all=recipes(),events=new Set([...source.matchAll(/^\s{6}([a-z]+):\(\)=>buffer\(/gm)].map(m=>m[1]).concat('chimes',Object.keys(RECORDINGS))),beds=new Set([...source.matchAll(/kind==='([a-z-]+)'/g)].map(m=>m[1]).concat(Object.keys(RECORDINGS)));
+  const all=recipes(),events=new Set([...source.matchAll(/^\s{6}([a-z]+):\(\)=>buffer\(/gm)].map(m=>m[1]).concat('chimes','steps',Object.keys(RECORDINGS))),beds=new Set([...source.matchAll(/kind==='([a-z-]+)'/g)].map(m=>m[1]).concat(Object.keys(RECORDINGS)));
   for(const [id,recipe] of Object.entries(all)){
     for(const [kind] of recipe.beds||[])assert.ok(beds.has(kind),`${id} bed ${kind}`);
     for(const [type] of recipe.events||[])assert.ok(events.has(type),`${id} event ${type}`);
@@ -52,7 +52,7 @@ test('low-bandwidth mode requests no recording',()=>{
 });
 
 test('the recordings are few, on disk, credited, and each used where it belongs',()=>{
-  assert.deepEqual(Object.keys(RECORDINGS).sort(),['churchbells','cicadas','cowbells','fountainrec','kookaburra','loons','morepork','nightingale','oystercatcher','pebbles','robin','sealions','steam','surf','tawnyowl','whale','whippoorwills','whistle','window-rain']);
+  assert.deepEqual(Object.keys(RECORDINGS).sort(),['chair','churchbells','cicadas','cowbells','dictionary','fountainrec','kookaburra','loons','morepork','nightingale','oystercatcher','pages','pebbles','pencil','readingroom','robin','sealions','steam','step0','step1','step2','surf','tawnyowl','whale','whippoorwills','whistle','window-rain']);
   const credits=fs.readFileSync('assets/audio/CREDITS.md','utf8');
   for(const file of Object.values(RECORDINGS)){assert.ok(fs.existsSync(file),file);assert.ok(credits.includes(file.split('/').pop()),`${file} is credited`)}
   const all=recipes(),uses={};
@@ -103,9 +103,15 @@ test('rooms left behind are torn down once silent, and menus soften the sound',(
   assert.match(source,/const target=state\.covered\?\.25:state\.listening\?\.5:state\.reading\?\.7:1/);
 });
 
-test('the Grand Hall and gallery add nothing, and the horologist and Wells rooms do not tick',()=>{
-  const all=recipes();
-  for(const id of ['main-library','upper-floor'])assert.equal((all[id].events||[]).length+(all[id].ticks||[]).length+all[id].beds.length,0,id);
+test('the Grand Hall and gallery hear only other readers, footsteps overhead and the clock, and the horologist and Wells rooms do not tick',()=>{
+  const all=recipes(),people=new Set(['pages','chair','pencil','dictionary','steps']);
+  for(const id of ['main-library','upper-floor']){
+    assert.equal(all[id].beds.map(([kind])=>kind).join(),'readingroom',id);
+    assert.ok(!(all[id].ticks||[]).length,id);
+    for(const [type,,gain,options] of all[id].events){assert.ok(people.has(type),`${id}: ${type}`);assert.ok(gain<=.12,`${id}: ${type} stays quiet`);assert.ok(type==='steps'||options?.lowpass,`${id}: ${type} is heard from a distance`)}
+    assert.ok(all[id].strikes,`${id} hears the clock`);
+  }
+  assert.ok(!all['upper-floor'].events.some(([type])=>type==='steps'),'nobody walks overhead on the gallery itself');
   for(const id of ['curious-horologist','wells'])assert.ok(!(all[id].ticks||[]).length,`${id} has no ticking clock`);
 });
 
@@ -135,4 +141,33 @@ test('decoded recordings are let go once their rooms are gone, all but the last 
   }
   // The loons were let go after four other rooms, so going back fetches them again (from the browser's cache).
   assert.equal(fetched.filter(url=>url.endsWith('canada-loon.ogg')).length,2);
+});
+
+function fakeAudio(){
+  const started=[];const node=()=>({gain:{value:0,setTargetAtTime(){}},frequency:{value:0,setTargetAtTime(){}},Q:{value:0},pan:{value:0},playbackRate:{value:1},connect(){return this},disconnect(){},start(at){started.push({node:this,at})},stop(){}});
+  const audioCtx={sampleRate:8000,currentTime:0,state:'running',createGain:node,createBiquadFilter:node,createStereoPanner:node,createOscillator:node,createBufferSource:node,createBuffer(c,l){return {length:l,getChannelData:()=>new Float32Array(l)}},decodeAudioData:async()=>({length:1})};
+  return {audioCtx,node,started};
+}
+
+test('the hall clock strikes the hour once, as many times as the hour, and not at other minutes',()=>{
+  const {audioCtx,node,started}=fakeAudio();let now=new Date(2026,11,11,14,59,30);
+  class FakeDate extends Date{constructor(...a){super(...(a.length?a:[now.getTime()]))}}
+  const context={window:{},Math,Date:FakeDate,fetch:async()=>({ok:true,arrayBuffer:async()=>new ArrayBuffer(4)})};vm.runInNewContext(source,context);
+  const ambience=context.window.createRoomAmbience({audioCtx,master:node()});
+  const strikes=()=>started.filter(item=>item.node.playbackRate.value===.5).length;
+  ambience.update({place:'main-library'});assert.equal(strikes(),0);
+  now=new Date(2026,11,11,15,0,5);audioCtx.currentTime=30;ambience.update({place:'main-library'});assert.equal(strikes(),3);
+  audioCtx.currentTime=40;ambience.update({place:'main-library'});assert.equal(strikes(),3,'once an hour');
+  now=new Date(2026,11,11,0,0,5);audioCtx.currentTime=50;ambience.update({place:'main-library'});assert.equal(strikes(),15,'midnight strikes twelve');
+});
+
+test('footsteps overhead walk across the room, muffled, once their recordings have loaded',async()=>{
+  const {audioCtx,node,started}=fakeAudio();const fetched=[];
+  const context={window:{},Math,fetch:async url=>{fetched.push(url);return {ok:true,arrayBuffer:async()=>new ArrayBuffer(4)}}};vm.runInNewContext(source,context);
+  const ambience=context.window.createRoomAmbience({audioCtx,master:node()});
+  ambience.update({place:'main-library'});
+  for(const n of [0,1,2])assert.ok(fetched.includes(`assets/audio/footsteps/wood-00${n}.ogg`));
+  await new Promise(resolve=>setImmediate(resolve));await new Promise(resolve=>setImmediate(resolve));
+  for(let t=0;t<1200;t++){audioCtx.currentTime=t;ambience.update({place:'main-library'})}
+  assert.ok(started.length>20,'other readers and footsteps are heard over twenty minutes');
 });

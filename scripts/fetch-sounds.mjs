@@ -35,7 +35,14 @@ export const SOUNDS = [
   { key: 'nz-morepork', room: 'new-zealand-room', file: 'Morepork-song.wav', start: 'loudest', length: 12 },
   { key: 'railway-steam', room: 'railway-platform', file: 'Steam engine.ogg', start: 'loudest', length: 16 },
   { key: 'scrooge-bells', room: 'scrooge-room', file: 'AllSaintsChurchKirkbymoorsideCarrlion.ogg', start: 'loudest', length: 16 },
+  // Other readers, heard and not seen (11 December 2026): pages leafed, a chair, a pencil, a dictionary.
+  { key: 'readers-pages', room: 'main-library', file: 'Old book.ogg', start: 'loudest', length: 10 },
+  { key: 'readers-chair', room: 'main-library', file: 'Creaky wooden swivel chair.ogg', start: 0, length: 6 },
+  { key: 'readers-pencil', room: 'main-library', file: 'Pencil scratchings.ogg', start: 'loudest', length: 6 },
+  { key: 'readers-dictionary', room: 'main-library', file: 'Looking up a word in the dictionary.ogg', start: 'loudest', length: 12 },
   // Beds, looped.
+  // A quiet study room in a real library (TU Delft), very low under the hall.
+  { key: 'reading-room-air', room: 'main-library', file: '20121112 TU Delft Library, quiet study room - general ambience - SoundCloud - el mar.ogg', start: 60, length: 30, loop: true },
   { key: 'celsus-cicadas', room: 'celsus-court', file: 'Cicada orni.ogg', start: 10, length: 20, loop: true },
   { key: 'mountain-cowbells', room: 'mountain', file: '457569 florianreichelt peaceful-sound-of-a-herd-of-cows-in-the-swiss-alps.wav', start: 3, length: 22, loop: true },
   { key: 'nights-fountain', room: 'nights-courtyard', file: 'Fountain in toulouse.ogg', start: 10, length: 20, loop: true },
