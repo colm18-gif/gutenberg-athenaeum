@@ -1307,7 +1307,8 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Gutenberg's own catalogue in its log. A line `ws-try@<lang> <page> ; <author>` (`scripts/wikisource-trial.mjs`, run by the
   same workflow) reads a Wikisource book as the New books workflow would, without shelving it: the author check, its
   length, opening, middle and end. A line `page <url>` prints a web page's readable text, to check a card against a
-  source this session cannot reach. The workflow can also be dispatched on the working branch itself.
+  source this session cannot reach (a PDF, read with pdftotext, prints only its lines with an email address, for finding
+  whom to write to). The workflow can also be dispatched on the working branch itself.
 - Walls in the hall and reading rooms are Poly Haven sandstone laid out in metres, with contact shadows in the shader
   (`wall-finish.js`; build walls with `addBox` and a `photoWall` material). New Poly Haven models or materials: add
   them to `scripts/fetch-polyhaven-assets.mjs`; the Poly Haven assets workflow downloads, compresses and commits them.
