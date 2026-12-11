@@ -163,7 +163,7 @@
       // The explorers' anteroom: a store room with the wind outside it, and the timbers of a ship's locker creaking.
       'explorers-anteroom':{beds:[['wind',.035],['air',.04]],events:[['creak',.7,.03]]},
       // The Arctic Room: a ship's cabin in the ice, the wind over the housing, the timbers working, the stove ticking.
-      'arctic-room':{beds:[['wind',.04],['fire',.02],['air',.03]],events:[['creak',.9,.045],['crackle',16,.03],['icegroan',.6,.06],['icecrack',.3,.045]]},
+      'arctic-room':{beds:[['wind',.04],['fire',.02],['air',.03]],events:[['creak',.9,.045],['crackle',16,.03],['icegroan',.6,.09],['icecrack',.3,.07]]},
       // The Railway Room: a waiting room at night, the coal fire, the station clock, the wind in the cutting.
       'railway-room':{beds:[['fire',.025],['air',.03],['wind',.015]],ticks:[[1,'tick',.02]],events:[['crackle',14,.03],['creak',1.4,.03]]},
       // The Basque Room: a farmhouse kitchen on a winter night, the fire banked, the wind off the hills, the old house creaking.
@@ -177,8 +177,8 @@
       // The Burns Room: a cottage at night, the fire, rain at the window, and the clock on the wall.
       // Walden Pond on a summer night: crickets, a breath of wind in the pines, the bullfrogs' trump from the shore and
       // the whippoorwill's vespers; in the house, the same, through the open door and the windows.
-      walden:{beds:[['insects',.05],['wind',.035]],events:[['cricket',7,.03],['frog',1.1,.05],['whippoorwill',.5,.04],['owl',.12,.025],['whistle',.2,.03,{lowpass:1400}]]},
-      'walden-house':{beds:[['insects',.025],['air',.03]],events:[['cricket',4,.018],['frog',.6,.025],['whippoorwill',.3,.022],['creak',.3,.025],['whistle',.2,.015,{lowpass:900}]]},
+      walden:{beds:[['insects',.05],['wind',.035]],events:[['cricket',7,.03],['frog',1.1,.05],['whippoorwill',.5,.04],['owl',.12,.025],['whistle',.2,.045,{lowpass:1400}]]},
+      'walden-house':{beds:[['insects',.025],['air',.03]],events:[['cricket',4,.018],['frog',.6,.025],['whippoorwill',.3,.022],['creak',.3,.025],['whistle',.2,.025,{lowpass:900}]]},
       // The Deep Wood: wind high in the firs, owls, and things moving in the leaves; nothing that howls.
       // The mountain in the painting: a breeze and a cowbell in the meadow, the wind rising as the path climbs, and at
       // the summit nothing but wind.
@@ -201,10 +201,10 @@
       // The Faroe Islands on a light night: the sea in the fjord below, the wind off the hills, gulls, oystercatchers and the turf fire.
       faroe:{beds:[['waves',.04],['wind',.045],['fire',.03]],events:[['gull',.5,.03],['bird',.5,.025],['creak',.2,.02]]},
       norfolk:{beds:[['waves',.045],['wind',.035]],events:[['gull',.4,.03],['bird',.4,.025],['rustle',.3,.02]]},
-      galapagos:{beds:[['waves',.04],['wind',.025]],events:[['gull',.5,.03],['bird',.4,.02],['creak',.15,.015],['sealions',.5,.05]]},
+      galapagos:{beds:[['waves',.04],['wind',.025]],events:[['gull',.5,.03],['bird',.4,.02],['creak',.15,.015],['sealions',.5,.075]]},
       'st-helena':{beds:[['wind',.035],['air',.03]],events:[['bird',.5,.035],['rustle',.3,.02]]},
       tristan:{beds:[['waves',.05],['wind',.045]],events:[['gull',.4,.03],['bird',.4,.025],['creak',.3,.02]]},
-      pitcairn:{beds:[['waves',.025],['wind',.03],['surf',.08,{lowpass:2600}]],events:[['bird',1.2,.035],['gull',.3,.025],['rustle',.5,.02]]},
+      pitcairn:{beds:[['waves',.025],['wind',.03],['surf',.12,{lowpass:2600}]],events:[['bird',1.2,.035],['gull',.3,.025],['rustle',.5,.02]]},
       montserrat:{beds:[['insects',.045],['waves',.02],['wind',.015]],events:[['treefrog',14,.03],['whoop',.15,.03],['creak',.2,.02]]},
       'dickinson-room':{beds:[['air',.02]],ticks:[[1,'tock',.014]],events:[['bird',.5,.03],['creak',.3,.025]]},
       // The Indian room: crickets in the courtyard, a lamp, the air, an old house settling.
