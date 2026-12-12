@@ -315,9 +315,12 @@
       const light=new THREE.PointLight(0xffdcb0,6,16,1.5);light.position.set(x,h-1,z);root.add(light);g.userData.light=light}
     function buildShelf(x0,wood){
       const {cz}=ROOM,L=5.6,ROWS=[.6,1.4],geometry=own(new THREE.BoxGeometry(.5,.7,.1)),list=shelfBooks();
-      box(.36,1.9,L+.1,wood,x0+.33,.95,cz,root);for(const y of ROWS)box(.34,.04,L,wood,x0+.36,y-.37,cz,root);block(x0+.33,cz,.7,L+.2);
+      // An open case: a back against the wall, two ends, a top and a plinth, and two shelves with the books face-out on them.
+      box(.04,1.9,L+.1,wood,x0+.17,.95,cz,root);for(const s of [-1,1])box(.36,1.9,.05,wood,x0+.33,.95,cz+s*(L/2+.05),root);
+      box(.38,.05,L+.2,wood,x0+.34,1.925,cz,root);box(.36,.12,L+.1,wood,x0+.33,.06,cz,root);
+      for(const y of ROWS)box(.32,.04,L,wood,x0+.35,y-.35,cz,root);block(x0+.33,cz,.7,L+.2);
       const per=Math.ceil(list.length/2),step=Math.min(.42,(L-.3)/Math.max(1,per));
-      list.forEach((book,i)=>{const row=i<per?0:1,n=row?list.length-per:per,col=row?i-per:i;placeBook(book,{x:x0+.38,y:ROWS[row],z:cz+(col-(n-1)/2)*step,yaw:Math.PI/2})});
+      list.forEach((book,i)=>{const row=i<per?0:1,n=row?list.length-per:per,col=row?i-per:i;placeBook(book,{x:x0+.25,y:ROWS[row],z:cz+(col-(n-1)/2)*step,yaw:Math.PI/2})});
       const sign=label('BOOKS ABOUT CATS','Kipling, Carroll, Potter, Saki, and the cat shows',2.4,.38);sign.position.set(x0+.52,2.12,cz);sign.rotation.y=Math.PI/2;root.add(sign);mark(sign,card('shelf'))}
     function placeBook(book,spot){
       const mesh=add(own(new THREE.BoxGeometry(.32,.46,.07)),own(bookMaterial(book)),spot.x,spot.y-.1,spot.z,root);mesh.rotation.order='YXZ';mesh.rotation.y=spot.yaw;mesh.rotation.x=-.06;
