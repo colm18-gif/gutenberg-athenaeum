@@ -361,3 +361,17 @@ test('the space under the gallery is the hall floor for a reader on the ground, 
   assert.doesNotMatch(game,/publicDado\(18\.05,30\.58,1\.65\)/,'no stray panel that looks like a door');
 });
 
+test("the librarian's office keeps its humour and its STAFF ONLY cupboard",()=>{
+  const office=fs.readFileSync('librarian-office.js','utf8'),ctx={window:{}};
+  for(const thing of ['SHAKE IT ALL ABOUT','OVERDUE','The librarians of this library','How to Open This Bookcase','A blue biscuit tin','RESERVED','A speaking tube','CATALOGUING RULES'])assert.ok(office.includes(thing),thing);
+  // the key is in a cardigan, and opens the cupboard; found for good
+  assert.match(office,/type==='librarian-office-coats'[^]*?put\(KEY_KEY,'1'\)/);
+  assert.match(office,/else if\(hasKey\(\)\)openCupboard\(true\)/);
+  assert.match(office,/KEY_KEY='athenaeum-office-key',CUPBOARD_KEY='athenaeum-office-cupboard',ENEMIES=1302/);
+  assert.match(game,/\[1302,'The Enemies of Books','William Blades'/,'the book in the cupboard is always on the shelves');
+  // every word given to Blades is his
+  const text=fs.readFileSync('texts/pg1302.txt','utf8').replace(/\s+/g,' ');
+  const blades=office.match(/const BLADES=\[([^\]]+)\]/)[1].match(/'([^']+)'/g).map(q=>q.slice(1,-1));
+  assert.equal(blades.length,2);for(const q of blades)assert.ok(text.includes(q),q);
+  const cards=[...office.matchAll(/Enemies of Books: “([^”]+)”/g)];assert.ok(cards.length>=1);for(const q of cards)assert.ok(blades.includes(q[1]),q[1]);
+});
