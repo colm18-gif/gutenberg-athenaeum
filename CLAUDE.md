@@ -52,7 +52,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
 - Clio's gallery (`clio-gallery.js`, x 3900, z 300; `?room=clio-gallery`, `clio-room`, `cat-gallery`, `cats`; 12 December
   2026, the owner's wish): the real Clio's photographs, lent by her family, through a cat flap with CLIO over it low in the
   Grand Hall's west wall between her basket and the fireside armchair (`FLAP`, x −18.7, z −22.45; hung at startup and kept,
-  much too small for a reader, who goes through anyway). A green paw-print gallery: eighteen photographs hung salon fashion
+  much too small for a reader, who goes through anyway; cream, with CLIO on a brass plate, the lit gallery painted in its opening, and paw prints out across the boards). The room's way out is the same cat flap, in its south wall over the HELLO / GOODBYE mat (firelight through it). A green paw-print gallery: eighteen photographs hung salon fashion
   (`PHOTOS`, `assets/pictures/clio-<key>.jpg` and `-wall.jpg`, cropped of the phone's overlays; LOOK CLOSELY opens the picture
   card), the princess's portrait over a velvet cushion with a crown, an armchair under her blanket of coloured squares (a
   seat), her favourite treats (Coshida's creamy salmon sachets, drawn, no logo) on a little table beside it, an empty box,

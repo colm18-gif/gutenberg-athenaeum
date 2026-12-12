@@ -45,7 +45,9 @@ test('the cat flap is in the hall’s west wall between her basket and the fires
   assert.ok(Math.abs(g.flap.x-(-18.72))<.05,'in the west wall');assert.ok(g.flap.z<-21.25-.3&&g.flap.z>-23.93+.5,'between the basket and the armchair');
   const flap=()=>interactables.filter(o=>o.userData.type==='cliogallery-flap');assert.ok(flap().length>0,'hung at startup');
   g.interact(flap()[0]);assert.ok(g.built&&g.contains(player.pos.x,player.pos.z));assert.ok(g.allowed(player.pos.x,player.pos.z),'standing where it is allowed');
-  g.leave();assert.ok(!g.contains(player.pos.x,player.pos.z));player.pos.set(0,0,0);g.update(1);g.update(40);assert.equal(g.built,false,'freed after the reader leaves');
+  const out=interactables.find(o=>o.userData.type==='cliogallery-exit');assert.ok(out,'the way out is a cat flap too');assert.match(out.userData.title,/cat flap/);
+  g.interact(out);assert.ok(!g.contains(player.pos.x,player.pos.z),'out through the flap');assert.ok(Math.hypot(player.pos.x-g.flap.x,player.pos.z-g.flap.z)<2,'beside the hall’s flap');
+  player.pos.set(0,0,0);g.update(1);g.update(40);assert.equal(g.built,false,'freed after the reader leaves');
   assert.ok(flap().length>0,'the flap still answers');
 });
 
