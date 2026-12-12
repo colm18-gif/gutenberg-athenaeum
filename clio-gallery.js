@@ -71,10 +71,8 @@
     const FLAP={x:-18.7,z:-22.45,yaw:Math.PI/2};
     const ROOM={cx:3900,cz:300,w:10,d:9,h:3.4};
     const PRELOAD=6,KEEP=25;
-    const DOOR_LOOK={style:'painted',color:0x2f4a3a,frame:null,glazed:false,fanlight:false,cornice:false,pediment:false,width:1.1,height:2.3};
-    const through=(data,go)=>doorKit&&data.kit?doorKit.pass(data.kit,data,go):go();
     const wasFound=()=>{try{return storage?.getItem(FOUND_KEY)==='1'||/[?&]yawn\b/.test(search)}catch(e){return false}};
-    let root=null,time=0,lastNeeded=-1e9,flap=null,flapSwing=0,turned=null,lampMat=null;
+    let root=null,time=0,lastNeeded=-1e9,flap=null,flapSwing=0,innerHinge=null,turned=null,lampMat=null;
     const owned=[],ours=[],books=[],blockers=[],seatIds=[];
     const own=thing=>{owned.push(thing);return thing};
     const std=params=>own(new THREE.MeshStandardMaterial(params));
@@ -90,18 +88,43 @@
     // Hung in the scene at startup and kept; its parts are not the room's, so they answer when the room is freed.
     function hangFlap(){
       const g=new THREE.Group();g.name='clio-flap';g.position.set(FLAP.x,0,FLAP.z);g.rotation.y=FLAP.yaw;g.userData.performanceDynamic=true;scene.add(g);
-      const data={type:'cliogallery-flap',title:'A cat flap',author:'Low in the wall, with CLIO on a brass plate over it. Much too small for a reader. Through it, her own gallery: her photographs, her cushion, her box, and a shelf of books about cats.',action:'GO THROUGH',performanceDynamic:true};
-      const wood=new THREE.MeshStandardMaterial({color:0x3a2616,roughness:.6}),brass=new THREE.MeshStandardMaterial({color:0xb08d3a,metalness:.6,roughness:.35});
-      const surround=new THREE.Mesh(new THREE.BoxGeometry(.5,.52,.05),wood);surround.position.set(0,.3,.02);g.add(surround);
-      const dark=new THREE.Mesh(new THREE.PlaneGeometry(.38,.4),new THREE.MeshBasicMaterial({color:0x0b0806}));dark.position.set(0,.29,.046);g.add(dark);
-      const hinge=new THREE.Group();hinge.position.set(0,.49,.06);g.add(hinge);
-      const leaf=new THREE.Mesh(new THREE.BoxGeometry(.38,.4,.012),new THREE.MeshStandardMaterial({color:0x4a3a2a,roughness:.3,metalness:.1,transparent:true,opacity:.82}));leaf.position.set(0,-.2,0);hinge.add(leaf);
-      const rim=new THREE.Mesh(new THREE.BoxGeometry(.4,.025,.02),brass);rim.position.set(0,0,0);hinge.add(rim);
-      const plateTex=canvasTexture((c,W,H)=>{c.fillStyle='#c9a24a';c.fillRect(0,0,W,H);c.strokeStyle='#5a3d16';c.lineWidth=4;c.strokeRect(4,4,W-8,H-8);c.fillStyle='#2a1a08';c.textAlign='center';c.textBaseline='middle';c.font='bold 40px Georgia';c.fillText('CLIO',W/2,H/2+2)},256,72);
-      const plate=new THREE.Mesh(new THREE.PlaneGeometry(.26,.075),new THREE.MeshStandardMaterial({map:plateTex,metalness:.4,roughness:.35,emissive:0x2a1a08,emissiveIntensity:.25}));plate.position.set(0,.64,.03);g.add(plate);
-      for(const part of [surround,leaf,plate,dark]){part.userData=data;interactables.push(part)}
+      const data={type:'cliogallery-flap',title:'Clio’s cat flap',author:'Low in the wall, with CLIO on a brass plate over it and lamplight through it. Much too small for a reader, who goes through anyway. Through it, her own gallery: her photographs, her cushion, her box, and a shelf of books about cats.',action:'GO THROUGH',performanceDynamic:true};
+      const made=buildFlap(g,data,'gallery',x=>x);
+      // Her paw prints come out of it across the boards, to catch the eye.
+      const pawTex=canvasTexture((c,W,H)=>{c.clearRect(0,0,W,H);c.fillStyle='rgba(236,214,160,.85)';c.beginPath();c.ellipse(W/2,H*.64,W*.22,H*.18,0,0,7);c.fill();
+        for(const [dx,dy] of [[-.22,-.06],[-.08,-.2],[.08,-.2],[.22,-.06]]){c.beginPath();c.ellipse(W/2+dx*W,H/2+dy*H,W*.07,H*.085,0,0,7);c.fill()}},64,64);
+      const pawMat=new THREE.MeshBasicMaterial({map:pawTex,transparent:true,depthWrite:false,opacity:.75});
+      [[.45,.1],[.75,-.12],[1.05,.1],[1.35,-.12],[1.65,.1]].forEach(([out,side],i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(.13,.13),pawMat);m.position.set(side,.012,out);m.rotation.set(-Math.PI/2,0,Math.PI);m.renderOrder=1;m.material.opacity=.75-i*.1;g.add(m)});
       g.traverse(o=>{if(o.geometry&&!o.userData.type)o.userData.performanceDynamic=true});
-      flap={g,hinge,data}}
+      flap={g,hinge:made.hinge,data}}
+    // A cat flap big enough to notice: a cream surround with paw prints, a brass plate, a swinging smoked leaf, and the
+    // lamplit room beyond painted in the opening (no light). `view` is what shows through: 'gallery' or 'hall'.
+    function buildFlap(g,data,view,keep){
+      const W=.92,H=1.02,OW=.66,OH=.74,B=.1;
+      const cream=keep(new THREE.MeshStandardMaterial({color:0xe8dcc0,roughness:.7,emissive:0x2a2418,emissiveIntensity:.35}));
+      const brass=keep(new THREE.MeshStandardMaterial({color:0xc9a24a,metalness:.6,roughness:.3,emissive:0x3a2a08,emissiveIntensity:.35}));
+      const surroundTex=keep(canvasTexture((c,Wc,Hc)=>{c.fillStyle='#ebdfc3';c.fillRect(0,0,Wc,Hc);c.strokeStyle='#b08d3a';c.lineWidth=6;c.strokeRect(10,10,Wc-20,Hc-20);
+        const paw=(x,y,s,a)=>{c.save();c.translate(x,y);c.rotate(a);c.fillStyle='#2f4a3f';c.beginPath();c.ellipse(0,s*.35,s*.42,s*.34,0,0,7);c.fill();
+          for(const [dx,dy] of [[-.42,-.18],[-.15,-.42],[.15,-.42],[.42,-.18]]){c.beginPath();c.ellipse(dx*s,dy*s,s*.13,s*.16,0,0,7);c.fill()}c.restore()};
+        paw(Wc*.12,Hc*.2,16,-.3);paw(Wc*.88,Hc*.2,16,.3);paw(Wc*.12,Hc*.62,16,-.2);paw(Wc*.88,Hc*.62,16,.2)},256,284));
+      const surround=new THREE.Mesh(keep(new THREE.BoxGeometry(W,H,.05)),[cream,cream,cream,cream,keep(new THREE.MeshStandardMaterial({map:surroundTex,roughness:.7,emissive:0xffffff,emissiveMap:surroundTex,emissiveIntensity:.12})),cream]);
+      surround.position.set(0,H/2,.025);g.add(surround);
+      const glimpse=keep(canvasTexture((c,Wc,Hc)=>{
+        if(view==='gallery'){c.fillStyle='#3b5a4c';c.fillRect(0,0,Wc,Hc);const glow=c.createRadialGradient(Wc/2,Hc*.25,4,Wc/2,Hc*.3,Wc*.8);glow.addColorStop(0,'rgba(255,220,150,.75)');glow.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=glow;c.fillRect(0,0,Wc,Hc);
+          c.fillStyle='#c9a24a';c.fillRect(Wc*.3,Hc*.12,Wc*.4,Hc*.3);c.fillStyle='#efe6d0';c.fillRect(Wc*.33,Hc*.15,Wc*.34,Hc*.24);c.fillStyle='#1a1410';c.beginPath();c.ellipse(Wc/2,Hc*.3,Wc*.09,Hc*.07,0,0,7);c.fill();
+          c.fillStyle='#7a1626';c.fillRect(Wc*.36,Hc*.62,Wc*.28,Hc*.08);c.fillStyle='#c9a24a';c.fillRect(Wc*.46,Hc*.57,Wc*.08,Hc*.05);c.fillStyle='#5a3216';c.fillRect(0,Hc*.78,Wc,Hc*.22)}
+        else{c.fillStyle='#3a2414';c.fillRect(0,0,Wc,Hc);const glow=c.createRadialGradient(Wc*.3,Hc*.6,4,Wc*.3,Hc*.6,Wc*.9);glow.addColorStop(0,'rgba(255,170,80,.85)');glow.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=glow;c.fillRect(0,0,Wc,Hc);
+          c.fillStyle='#6a3e1c';c.fillRect(Wc*.55,Hc*.2,Wc*.35,Hc*.58);c.fillStyle='#2a1a0e';c.fillRect(Wc*.6,Hc*.24,Wc*.25,Hc*.5);c.fillStyle='#7a2a1a';c.fillRect(0,Hc*.78,Wc,Hc*.22)}
+        c.fillStyle='rgba(0,0,0,.35)';c.fillRect(0,0,Wc,Hc*.06)},128,144));
+      const opening=new THREE.Mesh(keep(new THREE.PlaneGeometry(OW,OH)),keep(new THREE.MeshBasicMaterial({map:glimpse})));opening.position.set(0,B+OH/2,.052);g.add(opening);
+      const hinge=new THREE.Group();hinge.position.set(0,B+OH,.066);g.add(hinge);
+      const leaf=new THREE.Mesh(keep(new THREE.BoxGeometry(OW,OH,.012)),keep(new THREE.MeshStandardMaterial({color:0x3a3028,roughness:.15,metalness:.1,transparent:true,opacity:.45})));leaf.position.set(0,-OH/2,0);hinge.add(leaf);
+      const rim=new THREE.Mesh(keep(new THREE.BoxGeometry(OW+.04,.03,.025)),brass);hinge.add(rim);
+      const sill=new THREE.Mesh(keep(new THREE.BoxGeometry(OW+.06,.03,.05)),brass);sill.position.set(0,B,.06);g.add(sill);
+      const plateTex=keep(canvasTexture((c,Wc,Hc)=>{c.fillStyle='#d4ad52';c.fillRect(0,0,Wc,Hc);c.strokeStyle='#5a3d16';c.lineWidth=5;c.strokeRect(6,6,Wc-12,Hc-12);c.fillStyle='#2a1a08';c.textAlign='center';c.textBaseline='middle';c.font='bold 52px Georgia';c.fillText('CLIO',Wc/2,Hc/2+3)},320,96));
+      const plate=new THREE.Mesh(keep(new THREE.PlaneGeometry(.46,.14)),keep(new THREE.MeshStandardMaterial({map:plateTex,metalness:.4,roughness:.3,emissive:0xffffff,emissiveMap:plateTex,emissiveIntensity:.3})));plate.position.set(0,H+.14,.03);g.add(plate);
+      for(const part of [surround,leaf,plate,opening]){part.userData=data;interactables.push(part)}
+      return {hinge,parts:[surround,leaf,plate,opening]}}
 
     // ---------- the room ----------
     function wallpaper(){
@@ -154,8 +177,9 @@
       buildShelf(x0,rail);
       seatIds.splice(0,seatIds.length,...books.map(b=>b.userData.book.id));
       // The way back to the Grand Hall.
-      const exit={type:'cliogallery-exit',title:'Back to the Grand Hall',author:'Out by the cat flap, beside her basket by the fire.',action:'RETURN'};
-      if(!doorKit?.hang(root,{data:exit,mark,x:cx,z:z1-.2,yaw:Math.PI,label:'THE GRAND HALL',own,...DOOR_LOOK}))mark(box(1.1,2.3,.14,rail,cx,1.15,z1-.2,root),exit);
+      const exit={type:'cliogallery-exit',title:'The cat flap: back to the Grand Hall',author:'Her own way out, firelight through it. It comes out low in the Grand Hall’s west wall, beside her basket by the fire.',action:'GO THROUGH'};
+      const fg=new THREE.Group();fg.position.set(cx,0,z1-.17);fg.rotation.y=Math.PI;root.add(fg);
+      const inner=buildFlap(fg,exit,'hall',own);ours.push(...inner.parts);innerHinge=inner.hinge;
       scene.add(root);
     }
     // A photograph in a gilt frame on a cream mount, with the wall copy loaded once the room stands.
@@ -337,13 +361,13 @@
     // ---------- doing things ----------
     function enter(){
       activate();flapSwing=1;move(ROOM.cx,ROOM.cz+ROOM.d/2-1.15,0);playSample?.('doorOpen',.5,1.4);
-      showNotice('You could never fit through a cat flap, and yet here you are: Clio’s gallery. Her photographs on every wall, her portrait over her cushion, her blanket, her box, and a shelf of books about cats on your left.',10);
+      showNotice('You could never fit through a cat flap, and yet here you are: Clio’s gallery. Her photographs on every wall, her portrait over her cushion, her blanket, her box, and a shelf of books about cats on your left. Her cat flap behind you goes back to the hall.',10);
       analytics?.track('Room Explored',{room:'clio-gallery'})}
     function leave(){flapSwing=1;move(FLAP.x+1.45,FLAP.z,-Math.PI/2);playSample?.('doorOpen',.5,1.4);showNotice('Back through the cat flap, by Clio’s basket and the fire.',5)}
     function interact(object){
       const data=object?.userData;if(!data||typeof data.type!=='string'||!data.type.startsWith('cliogallery-'))return false;
       if(data.type==='cliogallery-flap'){if(isHolding()){showNotice('Not with a book in your hands: there is barely room for you.',4);return true}flapSwing=1;enter();return true}
-      if(data.type==='cliogallery-exit'){through(data,leave);return true}
+      if(data.type==='cliogallery-exit'){if(isHolding()){showNotice('Not with a book in your hands: there is barely room for you.',4);return true}leave();return true}
       if(data.type==='cliogallery-turned'){turnRound(true);return true}
       if(data.type==='cliogallery-photo'){
         const p=[...PHOTOS,YAWN].find(p=>p.key===data.key);if(!p)return false;
@@ -354,12 +378,12 @@
     // ---------- lifecycle ----------
     function activate(){if(!root)buildRoom();lastNeeded=time}
     function unload(){
-      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;turned=null;lampMat=null;
+      if(!root)return;root.removeFromParent();innerHinge=null;root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;turned=null;lampMat=null;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;books.length=0;blockers.length=0}
     function update(t){
       const dt=Math.min(.1,Math.max(0,t-time));time=t;const x=player.pos.x,z=player.pos.z,inside=contains(x,z);
-      if(flap){flapSwing=Math.max(0,flapSwing-dt*.7);flap.hinge.rotation.x=isReduced()?0:-Math.sin(flapSwing*Math.PI*3)*flapSwing*.9}
+      if(flap){flapSwing=Math.max(0,flapSwing-dt*.7);const swing=isReduced()?0:-Math.sin(flapSwing*Math.PI*3)*flapSwing*.9;flap.hinge.rotation.x=swing;if(innerHinge)innerHinge.rotation.x=swing}
       const near=Math.hypot(x-FLAP.x,z-FLAP.z)<PRELOAD;
       if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate();
       else if(root&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==b.userData.home.parent))unload();
