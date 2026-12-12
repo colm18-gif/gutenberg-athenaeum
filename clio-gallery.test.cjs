@@ -79,3 +79,9 @@ test('the frame turned to the wall gives the yawn and Alice at the Cheshire Cat,
   const again=gallery({stored:['athenaeum-clio-yawn']});again.g.enter();assert.ok(!again.interactables.some(o=>o.userData.type==='cliogallery-turned'),'found for good');
   const asked=gallery({search:'?yawn'});asked.g.enter();assert.ok(asked.g.found);
 });
+
+test('Clio herself is found asleep in her gallery, under her portrait, more often than anywhere else',()=>{
+  const src=require('fs').readFileSync(require('path').join(__dirname,'game.js'),'utf8');
+  assert.match(src,/zone==='clio-gallery'&&clioGallery\?\.built/,'a spot in the gallery');
+  assert.match(src,/clioGallery\?\.contains\(player\.pos\.x,player\.pos\.z\)\?'clio-gallery'/,'the gallery is one of her haunts');
+});
