@@ -30,7 +30,8 @@ export const CHOSEN = {
   // The Adventures of Sherlock Holmes: Sidney Paget's drawings for the Strand, from the illustrated edition (48320), one
   // for each story but The Man with the Twisted Lip (its one picture is of a "Lascar scoundrel", left out).
   // Alice's Adventures in Wonderland: Arthur Rackham's thirteen colour plates of 1907 (Heinemann), from the illustrated
-  // edition (28885). Tenniel's are not in any of Gutenberg's illustrated HTML editions surveyed.
+  // edition (28885). Tenniel's are not in any of Gutenberg's illustrated HTML editions surveyed; his Looking-Glass (12)
+  // comes from Commons instead (scripts/fetch-maps.mjs, tenniel-*).
   11: { from: 28885, images: ['images/f0002-image.jpg', 'images/p0022-insert2.jpg', 'images/p0028-insert2.jpg', 'images/p0036-insert2.jpg', 'images/p0050-insert2.jpg', 'images/p0070-insert2.jpg', 'images/p0074-insert2.jpg', 'images/p0084-insert2.jpg', 'images/p0100-insert2.jpg', 'images/p0116-insert2.jpg', 'images/p0132-insert2.jpg', 'images/p0140-insert2.jpg', 'images/p0158-insert2.jpg'] },
   // Treasure Island: Louis Rhead's drawings, in the library's own edition (120; its front matter names him, no year): the
   // map, two of the colour plates, chapter heads and full pages. A page drawing's larger copy is named without the m.

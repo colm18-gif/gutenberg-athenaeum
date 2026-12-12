@@ -154,7 +154,24 @@ export const PICTURES = [
   { key: 'tahiti-fleet', file: 'The Fleet of Otaheite assembled at Oparee.jpg', search: 'Hodges fleet Otaheite Oparee', minSize: 900 },
   // Commons names this file as if it were Tahitian Women on the Beach; it is I raro te oviri (Under the Pandanus), 1891.
   { key: 'tahiti-pandanus', file: 'Paul Gauguin 070.jpg', search: 'Gauguin I raro te oviri 1891', minSize: 1200 },
-  { key: 'tahiti-ia-orana', file: 'Ia Orana Maria (Hail Mary) MET DT1025.jpg', search: 'Gauguin Ia Orana Maria 1891', minSize: 1200 }
+  { key: 'tahiti-ia-orana', file: 'Ia Orana Maria (Hail Mary) MET DT1025.jpg', search: 'Gauguin Ia Orana Maria 1891', minSize: 1200 },
+  // Through the Looking-Glass (the reader's Pictures button on book 12, data/book-pictures.js): pages with John Tenniel's
+  // drawings of 1871, from one copy of Macmillan's edition of 1907, chosen from a survey of its 99 photographed pages.
+  { key: 'tenniel-frontispiece', file: 'Through the looking-glass and what Alice found there 1907 (142075493).jpg' },
+  { key: 'tenniel-glass', file: 'Through the looking-glass and what Alice found there 1907 (142075534).jpg' },
+  { key: 'tenniel-jabberwock', file: 'Through the looking-glass and what Alice found there 1907 (142075555).jpg' },
+  { key: 'tenniel-flowers', file: 'Through the looking-glass and what Alice found there 1907 (142075572).jpg' },
+  { key: 'tenniel-running', file: 'Through the looking-glass and what Alice found there 1907 (142075586).jpg' },
+  { key: 'tenniel-railway', file: 'Through the looking-glass and what Alice found there 1907 (142075594).jpg' },
+  { key: 'tenniel-tweedles', file: 'Through the looking-glass and what Alice found there 1907 (142075627).jpg' },
+  { key: 'tenniel-walrus', file: 'Through the looking-glass and what Alice found there 1907 (142075637).jpg' },
+  { key: 'tenniel-sheep', file: 'Through the looking-glass and what Alice found there 1907 (142075673).jpg' },
+  { key: 'tenniel-humpty', file: 'Through the looking-glass and what Alice found there 1907 (142075691).jpg' },
+  { key: 'tenniel-knights', file: 'Through the looking-glass and what Alice found there 1907 (142075758).jpg' },
+  { key: 'tenniel-white-knight', file: 'Through the looking-glass and what Alice found there 1907 (142075774).jpg' },
+  { key: 'tenniel-crown', file: 'Through the looking-glass and what Alice found there 1907 (142075819).jpg' },
+  { key: 'tenniel-queen-alice', file: 'Through the looking-glass and what Alice found there 1907 (142075862).jpg' },
+  { key: 'tenniel-kitten', file: 'Through the looking-glass and what Alice found there 1907 (142075904).jpg' }
 ];
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
