@@ -76,8 +76,12 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   `bindery-books` (Cockerell, Zaehnsdorf, Nicholson, Adam, Prideaux, Davenport, Halfer, Cobden-Sanderson, Blades) in
   `data/new-books.js`. The secret is a fore-edge painting: fanning a gilt-edged book shows the Grand Hall on its edge, and
   Dibdin's Bibliomania (`bindery-fore-edge`) is left beside it, found for good (`athenaeum-bindery-fore-edge`; `?foreedge`).
-  Cards keep to what is attested (Doves Bindery 1893, Edwards of Halifax). A case of famous bindings is still to come,
-  from Commons photographs fetched and looked at first.
+  Cards keep to what is attested (Doves Bindery 1893, Edwards of Halifax). Under the sign on the north wall, a glazed case
+  of six famous bindings (`BINDINGS`, 12 December 2026): a Byzantine ivory in a Spanish treasure cover, a painted lacquer
+  binding, Grolier's (IO. GROLIERII ET AMICORVM), a seventeenth-century embroidered Prayer Book, Robert Steel's cottage roof
+  and Sangorski & Sutcliffe's 1913 inlay, chosen from a survey of Commons and fetched by `scripts/fetch-maps.mjs` as
+  `binding-*` (looked at; the British Library's photographs carry a rule, cropped by `crop`). LOOK CLOSELY opens each in the
+  picture card; each card keeps to what its museum or library records.
 - The Camera Obscura (`camera-obscura.js`, x 3300, z 300; `?room=camera-obscura`, `obscura`, `camera`, `turret`): a
   turret on the roof garden's east parapet (door at x 16.66, z 58.3, south of the lavender bed; the turret's few meshes
   are built at startup and kept), a small dark round room with a lens in its roof. On the white table the game draws the

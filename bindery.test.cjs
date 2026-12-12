@@ -22,3 +22,18 @@ test('a book is bound in five steps, in order, and its shelves come from the new
   assert.match(nb,/\[28540,'Bibliomania','Thomas Frognall Dibdin','Archive','bindery-fore-edge'/);
   assert.match(fs.readFileSync('scripts/new-books.mjs','utf8'),/'bindery-books','bindery-fore-edge'/);
 });
+test('the case of famous bindings shows six public-domain photographs, each with its card and credit',()=>{
+  const ctx={window:{}};vm.runInNewContext(src,ctx);
+  const keys=[...src.matchAll(/\{key:'(\w+)',w:(\d+),h:(\d+),crop:([\d.]+),title:'/g)];assert.equal(keys.length,6);
+  const pics=JSON.parse(fs.readFileSync('assets/pictures/pictures.json','utf8')),fetch=fs.readFileSync('scripts/fetch-maps.mjs','utf8');
+  for(const [,key,w,h] of keys){
+    const p=pics[`binding-${key}`];assert(p,`binding-${key} is fetched`);assert.match(fetch,new RegExp(`key: ?'binding-${key}'`));
+    assert.match(p.licence,/^(CC0|Public domain)$/i,`binding-${key} is public domain`);
+    assert.equal(+w,p.width);assert.equal(+h,p.height);
+    for(const f of ['','-wall'])assert(fs.existsSync(`assets/pictures/binding-${key}${f}.jpg`));
+  }
+  assert.match(src,/IO\. GROLIERII ET AMICORVM/,'the motto as it is on the cover');
+  assert.match(src,/if\(data\.type==='bindery-binding'\)\{showBinding\(data\.binding\);return true\}/);
+  assert.match(game,/createBinderyRoom\?\.\([^]*?showPicture:p=>showRoomPicture\(p\)\}\)/,'the game hands the room its picture card');
+  assert.doesNotMatch(fs.readFileSync('CLAUDE.md','utf8'),/case of famous bindings is still to come/);
+});
