@@ -35,7 +35,7 @@
   };
 
   window.createNaturalistRoom=function(options){
-    const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,doorKit=null,storage=window.localStorage,
+    const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,doorKit=null,storage=window.localStorage,audubon=null,
       medicineRoom={cx:-420,cz:-140,w:16,d:14}}=options;
     // At the south end of the Medicine Room's west wall, facing into the Medicine Room (medicine-room.js stops its west
     // shelf short to leave that end of the wall clear).
@@ -101,6 +101,7 @@
       buildDesk(cx+4,cz+d/2-1.5);
       buildBeetles(cx-.5,cz+d/2-.45);
       buildArmchair(cx-2.6,cz+2.2);
+      buildFolio(cx+4.7,cz-4.6);
       // A lamp hung over the dome.
       const lamp=new THREE.PointLight(0xffdcaa,8,18,2);lamp.position.set(cx,h-1.4,cz-.5);root.add(lamp);
       add(own(new THREE.CylinderGeometry(.22,.4,.3,16,1,true)),own(new THREE.MeshStandardMaterial({color:0x34503a,emissive:0xffb35c,emissiveIntensity:.9,roughness:.6,side:THREE.DoubleSide})),cx,h-1.2,cz-.5,root);
@@ -231,6 +232,37 @@
       for(const part of parts)mark(part,card('beetles'));
       block(x,z,1.7,1.4);
     }
+    // Audubon's Birds of America on a folio stand in the north-east of the room, east of the collectors' books, open at
+    // its first plate, the wild turkey, and the page that faces it: anything on it opens the facsimile (audubon-book.js).
+    const loader=()=>THREE.TextureLoader?new THREE.TextureLoader():null;
+    function photo(url){const l=loader(),map=l?own(l.load(url)):null;if(map&&THREE.SRGBColorSpace)map.colorSpace=THREE.SRGBColorSpace;return map}
+    function buildFolio(x,z){
+      const g=new THREE.Group();g.position.set(x,0,z);root.add(g);const wood=mahogany(),brass=MAT.brass||own(new THREE.MeshStandardMaterial({color:0xb08a3e,metalness:.7,roughness:.35}));
+      const plates=audubon?.folios?Object.keys(audubon.folios).length:0;
+      const data={type:'naturalist-audubon',title:'The Birds of America, in facsimile',author:`John James Audubon, London, 1827–1838, open at its first plate, the wild turkey.${plates?` ${plates} of its plates, on board leaves.`:''}`,action:'OPEN'};
+      const parts=[];
+      // A sloping stand on four turned legs, with a ledge along its front edge.
+      for(const sx of [-.66,.66])for(const sz of [-.36,.36])parts.push(add(own(new THREE.CylinderGeometry(.035,.045,.86,10)),wood,sx,.43,sz,g));
+      parts.push(box(1.42,.05,.06,wood,0,.2,-.36,g),box(1.42,.05,.06,wood,0,.2,.36,g));
+      const tilt=new THREE.Group();tilt.position.set(0,.95,0);tilt.rotation.x=.24;g.add(tilt);
+      parts.push(box(1.5,.05,.92,wood,0,-.03,0,tilt),box(1.5,.06,.04,wood,0,.02,.47,tilt));
+      // The open book: green morocco boards, and the two pages, a little raised towards the spine.
+      parts.push(box(1.44,.025,.98,own(new THREE.MeshStandardMaterial({color:0x23402c,roughness:.7})),0,.01,0,tilt));
+      const facing=own(canvasTexture((c,W,H)=>{c.fillStyle='#f1ead9';c.fillRect(0,0,W,H);c.fillStyle='#1d1a16';c.textAlign='center';
+        c.font='20px Georgia';c.fillText('No. 1',W/2,H*.2);c.fillRect(W*.4,H*.2+14,W*.2,1.5);c.font='30px Georgia';c.fillText('PLATE I',W/2,H*.36);
+        c.font='italic 26px Georgia';c.fillText('Great American',W/2,H*.36+56);c.fillText('Cock Male',W/2,H*.36+90);c.font='italic 19px Georgia';c.fillText('Vulgo Wild Turkey',W/2,H*.36+124);
+        c.font='15px Georgia';c.fillText('Drawn from nature by John J. Audubon',W/2,H*.8);c.fillText('Engraved by W. H. Lizars, Edinburgh',W/2,H*.8+24)},256,384));
+      const pageW=.68,pageH=.94,page=(map,side,emissive)=>{const hinge=new THREE.Group();hinge.position.set(side*.006,.03,0);hinge.rotation.z=side*-.07;tilt.add(hinge);
+        const m=add(own(new THREE.PlaneGeometry(pageW,pageH)),own(new THREE.MeshStandardMaterial({color:0xe6dcc6,map,emissive:0xffffff,emissiveMap:map,emissiveIntensity:emissive,roughness:.9})),side*pageW/2,0,0,hinge);m.rotation.x=-Math.PI/2;return m};
+      parts.push(page(facing,-1,.06),page(photo('assets/audubon/001-case.jpg'),1,.1));
+      // A brass label on the ledge.
+      const map=own(canvasTexture((c,W,H)=>{c.fillStyle='#22301f';c.fillRect(0,0,W,H);c.strokeStyle='#cfa65a';c.lineWidth=4;c.strokeRect(6,6,W-12,H-12);c.fillStyle='#f3e2b4';c.textAlign='center';
+        c.font='bold 26px Georgia';c.fillText('THE BIRDS OF AMERICA',W/2,44);c.font='italic 20px Georgia';c.fillText('John James Audubon, 1827–1838. A facsimile: turn its pages.',W/2,78)},560,100));
+      const label=add(own(new THREE.PlaneGeometry(.7,.125)),own(new THREE.MeshStandardMaterial({map,emissive:0x3a2a12,emissiveIntensity:.3,roughness:.85})),0,.62,.4,g);parts.push(label);
+      add(own(new THREE.BoxGeometry(.74,.015,.02)),brass,0,.69,.395,g);
+      for(const part of parts)mark(part,data);
+      block(x,z,1.6,1.1);
+    }
     // Darwin's armchair, with a writing board across its arms.
     function buildArmchair(x,z){
       const g=chair(x,z,-Math.PI/4,{title:CARDS.chair[0],author:CARDS.chair[1]},true);
@@ -283,6 +315,7 @@
         showNotice(`In the drawer, a packet, and on it a letter to Emma Darwin, dated 5 July 1844: “${LETTER}” If he died, she was to see the essay published. He lived, and kept it fifteen years.`,14);
         analytics?.track('Secret Found',{secret:'darwin-sketch'});return true;
       }
+      if(data.type==='naturalist-audubon'){if(audubon)audubon.open();else showNotice('The great book is away being rebound tonight.',4);return true}
       if(data.type==='naturalist-card'){showNotice(`${data.title}: ${data.author}`,10);return true}
       return false;
     }

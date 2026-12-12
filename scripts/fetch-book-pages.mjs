@@ -11,7 +11,7 @@
 //              folio leaves of about 420 by 280 mm.
 //   audubon    The Naturalist's Cabinet's Birds of America (naturalist-room.js): John James Audubon's plates, engraved
 //              and coloured by Robert Havell in London, 1827–38, double elephant folio sheets of about 990 by 660 mm.
-//              Only surveyed so far, to choose its plates from what Commons holds.
+//              Ten plates from the Bibliothèque nationale de France's copy (audubon-book.js).
 //   peresopnytsia  The Ukrainian Reading Room's Peresopnytsia Gospel (peresopnytsia-book.js): leaves of about 380 by
 //              240 mm, on parchment; three photographs and the plates of a facsimile printed in 1911.
 //
@@ -174,15 +174,15 @@ export const BOOKS = {
   }
 };
 
-// The Naturalist's Cabinet's book to come: Audubon's Birds of America. Surveyed so far (48 usable plates drawn on sheets
-// on 23 October 2026, looked at and removed; the log lists them), so its plates can be chosen from what is there.
+// The Naturalist's Cabinet's Birds of America (audubon-book.js). Surveyed first (48 usable plates drawn on sheets on
+// 23 October 2026, looked at and removed), so its plates were chosen from what is there.
 BOOKS.audubon = {
   dir: 'assets/audubon', manifest: 'audubon.json', width: 1190, height: 1780, paper: '#ece4d0',
   categories: ['Category:The Birds of America', 'Category:Birds of America (Audubon)', 'Category:The Birds of America by John James Audubon'], must: /audubon|birds of america/i,
   survey: ['Audubon Birds of America plate', 'Birds of America Havell plate', 'Audubon Havell engraving'], surveyOnly: /audubon|birds of america|havell/i,
   // Chosen from the survey (12 December 2026): ten plates from one copy, the Bibliothèque nationale de France's, whose
   // scans are on Commons as "The birds of America. (Livraison) n, Plate …" (public domain). Keyed by plate number.
-  display: ['001', '062'],
+  display: ['001'],
   pages: [
   { key: '001', files: ['The birds of America. (Livraison) 1, Plate I, Great American Cock Male ; Vulgo Wild Turkey - estampe - Drawn by J. J. Audubon ; Engraved by W. H. Lizars Edin.r - btv1b53144013v.jpg'] },
   { key: '011', files: ['The birds of America. (Livraison) 3, Plate 11, The Bird of Washington, or Great american sea eagle. Male (i.e. Bald Eagle) - estampe - Drawn from Nature by John J. Audubon ; Engraved by R. Havell jun.r ; Printed... - btv1b53144020x.jpg'] },
