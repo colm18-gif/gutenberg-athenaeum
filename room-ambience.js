@@ -174,6 +174,8 @@
       'arctic-room':{beds:[['wind',.04],['fire',.02],['air',.03]],events:[['creak',.9,.045],['crackle',16,.03],['icegroan',.6,.09],['icecrack',.3,.07]]},
       // The Railway Room: a waiting room at night, the coal fire, the station clock, the wind in the cutting.
       'railway-room':{beds:[['fire',.025],['air',.03],['wind',.015]],ticks:[[1,'tick',.02]],events:[['crackle',14,.03],['creak',1.4,.03]]},
+      // Clio's gallery: a quiet room, a clock, the boards creaking now and then.
+      'clio-gallery':{beds:[['air',.025]],ticks:[[1,'tick',.014]],events:[['creak',.5,.02],['rustle',.6,.02]]},
       // The Basque Room: a farmhouse kitchen on a winter night, the fire banked, the wind off the hills, the old house creaking.
       'house-of-wisdom':{beds:[['air',.03],['waves',.012]],events:[['rustle',1.1,.03],['cricket',.5,.02],['creak',.3,.02]]},
       'basque-room':{beds:[['fire',.025],['wind',.02],['air',.02]],events:[['crackle',12,.03],['creak',1.1,.03]]},

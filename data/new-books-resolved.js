@@ -1,7 +1,7 @@
 // Written by scripts/new-books.mjs (the "New books" workflow): the checked Gutenberg number and word count of
 // each book in data/new-books.js, keyed by title. Books listed as missing could not be found. Do not edit by hand.
 window.ATHENAEUM_NEW_BOOKS_RESOLVED={
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "books": {
   "The Moonstone": {
    "id": 155,
@@ -3384,6 +3384,50 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 28540,
    "words": 291466
   },
+  "Our Cats and All About Them": {
+   "id": 35450,
+   "words": 70781
+  },
+  "Concerning Cats": {
+   "id": 9501,
+   "words": 52479
+  },
+  "The Book of the Cat": {
+   "id": 76311,
+   "words": 195258
+  },
+  "The Cat of Bubastes": {
+   "id": 29756,
+   "words": 122416
+  },
+  "The Chronicles of Clovis": {
+   "id": 3688,
+   "words": 52955
+  },
+  "Selections from Ancient Irish Poetry": {
+   "id": 32030,
+   "words": 17879
+  },
+  "The Kitten’s Garden of Verses": {
+   "id": 23433,
+   "words": 2168
+  },
+  "Pussy and Doggy Tales": {
+   "id": 27190,
+   "words": 14109
+  },
+  "The Story of Miss Moppet": {
+   "id": 14848,
+   "words": 309
+  },
+  "The Roly-Poly Pudding": {
+   "id": 15575,
+   "words": 2785
+  },
+  "Cat and Dog": {
+   "id": 20868,
+   "words": 27580
+  },
   "Letters on Natural Magic": {
    "id": 51645,
    "words": 99934
@@ -5613,6 +5657,7 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "Annals and Antiquities of Rajast’han",
   "Alberuni’s India",
   "Bagh O Bahar",
+  "The Fireside Sphinx",
   "Poesías [es]"
  ]
 };
