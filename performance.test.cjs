@@ -120,7 +120,10 @@ test('static pieces are batched per material without breaking collision rays or 
   // Originals must stay raycastable: hide them from the camera only, never via layers or visibility.
   assert.match(batching,/function hide\(mesh\)\{mesh\.boundingSphere=hiddenSphere\}/);
   assert.doesNotMatch(batching,/layers\.mask=|\.visible=false/);
-  for(const rule of [/material\.transparent/,/excluded\.has\(mesh\)/,/for\(const key in mesh\.userData\)return false/,/mesh\.renderOrder!==0/,/material\.stencilWrite/])assert.match(batching,rule);
+  for(const rule of [/material\.transparent/,/excluded\.has\(mesh\)/,/for\(const key in mesh\.userData\)return false/,/material\.stencilWrite/])assert.match(batching,rule);
+  // A piece with a draw order (door leaves, 1002) joins only a batch of the same order, and the batch keeps it.
+  assert.match(batching,/\$\{mesh\.material\.id\}:\$\{mesh\.renderOrder\}:/,'batched per draw order');
+  assert.match(batching,/mesh\.renderOrder=first\.renderOrder/,'a batch is drawn in its pieces\' order');
   assert.match(batching,/if\(mesh\.boundingSphere!==hiddenSphere\|\|!mesh\.frustumCulled\|\|mesh\.layers\.mask!==1\|\|!unchanged\(mesh,record\.state\)\)release\(mesh\)/);
 });
 
