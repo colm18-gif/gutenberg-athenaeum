@@ -11,7 +11,8 @@
 // The secret is a plain gilt-edged book on the stand by the shelves: fan its leaves and a painting appears on the edge,
 // as on the fore-edge paintings of the eighteenth century, and the painting is of the library itself; then the shelf
 // `bindery-fore-edge` leaves its book on the stand, found once, found for good (athenaeum-bindery-fore-edge;
-// ?foreedge shows it). Built when the reader comes near its door, freed a little while after they leave. One light.
+// ?foreedge shows it). On the north wall under the sign, a glazed case of six famous bindings, a thousand years of the
+// craft, each opening large in the picture card (`BINDINGS`). Built when the reader comes near its door, freed a little while after they leave. One light.
 (function(){
   'use strict';
 
@@ -38,15 +39,35 @@
     line:['Marbled sheets, drying','Sheets marbled tonight, hung on the line to dry. Each one is different: a marbled pattern can never be made twice.'],
     finished:['Bound tonight','Books bound at the bench this evening. Each is a copy from the library’s own shelves, and can be opened and read.'],
     foreEdge:['A fore-edge painting','A picture painted on the edges of the leaves while they are fanned out, then hidden under gilding when the book is closed. Fore-edge paintings were a speciality of Edwards of Halifax in the second half of the eighteenth century. This one is the library’s own: it shows the Grand Hall, by lamplight.'],
+    bindings:['Famous bindings','Six bindings from a thousand years of the craft, in photographs from the museums and libraries that keep them. Look closely at any of them.'],
     plain:['A gilt-edged book','A plain book in calf, its edges gilt all round. The edges are a little thicker than gilding alone should make them.']
   };
+  // The case of famous bindings on the north wall, under the sign: photographs from Wikimedia Commons, fetched by
+  // scripts/fetch-maps.mjs into assets/pictures as binding-* and looked at (12 December 2026). `crop` is the share of the
+  // photograph's width that is the book (the British Library's photographs have a rule beside it). Every card says only
+  // what the holding museum or library records.
+  const MET='The Metropolitan Museum of Art, New York, on Wikimedia Commons. Public domain.',BL='The British Library, on Wikimedia Commons. Public domain.';
+  const BINDINGS=[
+    {key:'jaca',w:1639,h:2048,crop:1,title:'A treasure binding',credit:MET,
+      text:'A Gospel book’s cover, as the richest were made in the Middle Ages: an ivory of the Crucifixion, carved in Byzantium about the year 1000, in a setting of gilt filigree and gems made in Spain before 1085. Covers like this were the work of goldsmiths rather than binders.'},
+    {key:'lacquer',w:900,h:1219,crop:1,title:'A painted lacquer binding',credit:MET,
+      text:'A bookbinding (jild-i kitab, in Persian) of the nineteenth century, its boards painted with roses and other flowers and varnished over. Painted and lacquered bindings were made in Iran and India for centuries.'},
+    {key:'grolier',w:1519,h:2048,crop:.92,title:'A binding for Jean Grolier',credit:BL,
+      text:'Brown leather tooled in gold with interlacing strapwork, about a Latin translation of the poems of Gregory of Nazianzus printed by Aldus Manutius in Venice. At the foot: IO. GROLIERII ET AMICORVM, “Jean Grolier’s, and his friends’”, the motto the French collector had stamped on his books. The British Library names the binder as Jean Picard.'},
+    {key:'embroidered',w:1523,h:2048,crop:.85,title:'An embroidered binding',credit:BL,
+      text:'A Book of Common Prayer bound with the Bible and the Psalms in the seventeenth century, and covered not in leather but in embroidery: a pictorial scene in coloured threads within a border of flowers, its edges painted under the gilding. Embroidered bindings like this were made in England in the seventeenth century, often for small devotional books.'},
+    {key:'cottage',w:1741,h:2048,crop:.89,title:'A cottage-roof binding',credit:BL,
+      text:'A Book of Common Prayer in red leather tooled in gold by Robert Steel of London, who died in 1711. The panel’s top and bottom are drawn like the gable of a roof, which gave this English style of the later seventeenth century its name, and the gold is worked in tulips, curls and dots.'},
+    {key:'sangorski',w:890,h:1024,crop:1,title:'Sangorski & Sutcliffe, 1913',credit:'National Library of New Zealand, on Wikimedia Commons. No known copyright restrictions.',
+      text:'Navy goatskin, tooled in gold and inlaid with green, brown and light blue leather, with fish and an anchor at its centre and shells on the spine, for Sonnerat’s Voyage to the Spice Islands and New Guinea. The London firm of Sangorski & Sutcliffe was famous for its jewelled bindings.'}
+  ];
   // Copies a reader may find they have bound: well-loved books from the library's own shelves.
   const BINDABLE=[1342,84,11,1260,2701,46,120,35,55,74,1400,145,768,161,174,345,236,113,16,1661];
   const FOUND_KEY='athenaeum-bindery-fore-edge',BOUND_KEY='athenaeum-bindery-bound';
 
   window.createBinderyRoom=function(options){
     const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,doorKit=null,
-      periodicals=null,storage=null,search=''}=options;
+      periodicals=null,storage=null,search='',showPicture=null}=options;
     const P=periodicals?.room||{cx:-330,cz:100,w:16,d:14};
     // The door: in the Periodicals Room's south wall, behind the press (which stands at cx-5.6, cz+3.1).
     const DOOR={x:P.cx-5.6,z:P.cz+P.d/2-.2,yaw:Math.PI};
@@ -91,7 +112,7 @@
       for(let i=0;i<4;i++)box(w,.22,.24,dark,cx,h-.11,z0+1.6+i*2.6,root);// beams
       for(const [bx,bz,bw,bd] of [[cx,z0+.17,w,.05],[cx,z1-.17,w,.05],[x0+.17,cz,.05,d],[x1-.17,cz,.05,d]])box(bw,.18,bd,dark,bx,.09,bz,root);
       const s=sign('THE BINDERY','Folding · sewing · forwarding · finishing',3,.5);s.position.set(cx+2.6,h-.5,z0+.17);mark(s,card('sign'));
-      buildShelves(oak);buildBench(oak,dark,iron,brass);buildStove(iron,brass);buildPress(iron,oak);buildMarbling(oak);buildLeather(dark);buildForeEdge(oak);buildFinishedShelf(oak);
+      buildShelves(oak);buildBench(oak,dark,iron,brass);buildStove(iron,brass);buildPress(iron,oak);buildMarbling(oak);buildLeather(dark);buildForeEdge(oak);buildFinishedShelf(oak);buildBindings(oak,brass);
       // A Windsor chair by the stove: one of the library's seats, opening a book from the shelves here.
       const ch=new THREE.Group();ch.position.set(cx+3.9,0,cz+3.2);ch.rotation.y=-.6;root.add(ch);
       const chair=[box(.56,.06,.52,oak,0,.46,0,ch),box(.56,.7,.06,oak,0,.86,.24,ch)];for(const [lx,lz] of [[-.24,-.22],[.24,-.22],[-.24,.22],[.24,.22]])chair.push(box(.05,.46,.05,oak,lx,.23,lz,ch));
@@ -248,6 +269,30 @@
       if(announce){put(FOUND_KEY,'1');analytics?.track('Secret Found',{secret:'bindery-fore-edge'});
         showNotice(`You bend the book back and fan its leaves, and under the gilt a picture appears: the Grand Hall, by lamplight, with the globe on its stand. ${CARDS.foreEdge[1]}${f.book?` Beside it, a book has been left: ${f.book.userData.book.title}.`:''}`,18)}}
 
+    // ---------- the case of famous bindings ----------
+    function buildBindings(oak,brass){
+      const {cx,cz,d}=ROOM,x=cx+3,z0=cz-d/2+.15,W=2.6,deep=.42,glass=std({color:0xdde8ee,transparent:true,opacity:.12,roughness:.05,metalness:.1});
+      const parts=[box(W,.85,deep+.08,oak,x,.425,z0+(deep+.08)/2,root),box(W+.06,.05,deep+.14,oak,x,.875,z0+(deep+.14)/2,root)];// cupboard and its top
+      const zc=z0+deep/2,y0=.9,y1=2.95;
+      parts.push(box(W,.04,deep,oak,x,y1,zc,root),box(.06,y1-y0,deep,oak,x-W/2+.03,(y0+y1)/2,zc,root),box(.06,y1-y0,deep,oak,x+W/2-.03,(y0+y1)/2,zc,root),
+        box(W-.12,.03,deep-.04,oak,x,(y0+y1)/2,zc,root),box(W-.12,y1-y0,.02,std({color:0x2a3a2c,roughness:.9}),x,(y0+y1)/2,z0+.02,root));
+      const front=box(W-.1,y1-y0-.04,.01,glass,x,(y0+y1)/2,z0+deep,root);parts.push(front);
+      for(const p of parts)mark(p,card('bindings'));block(x,z0+.25,W+.1,.6);
+      const plate=box(.5,.08,.01,brass,x,.72,z0+deep+.1,root);mark(plate,card('bindings'));
+      const rows=[y0+(y1-y0)*.75,y0+(y1-y0)*.25],colW=(W-.2)/3;
+      BINDINGS.forEach((b,i)=>{
+        const bx=x-colW+(i%3)*colW,by=rows[Math.floor(i/3)],aspect=b.w*b.crop/b.h,bh=Math.min(.82,.62/aspect),bw=bh*aspect;
+        const mat=std({color:0x3a2a1c,roughness:.6});const mesh=add(own(new THREE.PlaneGeometry(bw,bh)),mat,bx,by,z0+.08,root);mesh.rotation.x=-.06;
+        const data={type:'bindery-binding',binding:b.key,title:b.title,author:b.text,action:'LOOK CLOSELY'};mark(mesh,data);
+        const stand=box(bw*.6,.03,.1,brass,bx,by-bh/2+.01,z0+.13,root);mark(stand,data);
+        try{new THREE.TextureLoader().load(`assets/pictures/binding-${b.key}-wall.jpg`,texture=>{if(!root)return texture.dispose?.();texture.colorSpace=THREE.SRGBColorSpace;own(texture);
+          if(b.crop<1){texture.repeat?.set?.(b.crop,1)}mat.map=texture;mat.color?.set?.(0xd8d0c4);mat.needsUpdate=true})}catch(e){}
+      })}
+    function showBinding(key){
+      const b=BINDINGS.find(b=>b.key===key);if(!b)return;
+      if(showPicture)showPicture({kicker:'THE BINDERY',title:b.title,src:`assets/pictures/binding-${b.key}.jpg`,caption:b.text,credit:b.credit});
+      else showNotice(`${b.title}: ${b.text}`,14)}
+
     // ---------- walking ----------
     function contains(x,z){return x>ROOM.cx-ROOM.w/2&&x<ROOM.cx+ROOM.w/2&&z>ROOM.cz-ROOM.d/2&&z<ROOM.cz+ROOM.d/2}
     function floorAt(x,z){return contains(x,z)?0:null}
@@ -269,6 +314,7 @@
       if(data.type==='bindery-station'){doStep(data.station);return true}
       if(data.type==='bindery-marble'){marble();return true}
       if(data.type==='bindery-fore-edge'){if(foreEdge?.found){showNotice(`${CARDS.foreEdge[0]}: ${CARDS.foreEdge[1]}`,12);return true}revealForeEdge(true);return true}
+      if(data.type==='bindery-binding'){showBinding(data.binding);return true}
       if(data.type==='bindery-card'){showNotice(`${data.title}: ${data.author}`,data.author.length>260?17:data.author.length>130?12:8);return true}
       return false}
 
@@ -289,6 +335,6 @@
     }
     periodicals?.addDoorHook?.(hangDoor);
     return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,door:DOOR,room:ROOM,steps:STEPS,cards:CARDS,
-      get built(){return !!root},get stage(){return stage},get books(){return books.slice()},get found(){return !!foreEdge?.found||wasFound()},zoneAt:(x,z)=>contains(x,z)?'bindery':null};
+      bindings:BINDINGS,showBinding,get built(){return !!root},get stage(){return stage},get books(){return books.slice()},get found(){return !!foreEdge?.found||wasFound()},zoneAt:(x,z)=>contains(x,z)?'bindery':null};
   };
 })();

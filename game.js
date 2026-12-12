@@ -2988,7 +2988,7 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
     // the bench, marble a sheet, and fan the leaves of a book with a painted fore-edge.
     var binderyRoom=window.createBinderyRoom?.({doorKit:getDoorKit(),periodicals:periodicalsRoom,THREE,scene,MAT,player,interactables,registerSeat,canvasTexture,bookMaterial,showNotice,playSample,
       findBook:id=>books.find(b=>b.id===id),arrivals:{books:arrivalIds('bindery-books'),foreEdge:arrivalIds('bindery-fore-edge')},
-      analytics:window.libraryAnalytics,isHolding:()=>!!selected,move:forestMove,storage:localStorage,search:location.search})||null;
+      analytics:window.libraryAnalytics,isHolding:()=>!!selected,move:forestMove,storage:localStorage,search:location.search,showPicture:p=>showRoomPicture(p)})||null;
     if(binderyRoom){
       const preBinderyFloor=floorHeight;floorHeight=function(x,z){return binderyRoom.floorAt(x,z)??preBinderyFloor(x,z)};
       const preBinderyAllowed=allowed;allowed=function(x,z,y=floorHeight(x,z)){return binderyRoom.contains(x,z)?binderyRoom.allowed(x,z):preBinderyAllowed(x,z,y)};

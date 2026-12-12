@@ -171,7 +171,14 @@ export const PICTURES = [
   { key: 'tenniel-white-knight', file: 'Through the looking-glass and what Alice found there 1907 (142075774).jpg' },
   { key: 'tenniel-crown', file: 'Through the looking-glass and what Alice found there 1907 (142075819).jpg' },
   { key: 'tenniel-queen-alice', file: 'Through the looking-glass and what Alice found there 1907 (142075862).jpg' },
-  { key: 'tenniel-kitten', file: 'Through the looking-glass and what Alice found there 1907 (142075904).jpg' }
+  { key: 'tenniel-kitten', file: 'Through the looking-glass and what Alice found there 1907 (142075904).jpg' },
+  // The Bindery's case of famous bindings (bindery-room.js), chosen from a survey of Commons (12 December 2026).
+  { key: 'binding-jaca', file: 'Book Cover with Byzantine Icon of the Crucifixion MET DT200225.jpg' },
+  { key: 'binding-lacquer', file: 'Bookbinding (Jild-i kitab) MET sf07-310-3a.jpg' },
+  { key: 'binding-grolier', file: 'Begin. Aldus Romanus omnibus una cum græcis literis, sanctos etiam mores discere cupientibus. S. P. D. Gregorii episcopi Nazanzeni carmina ... nuper e greco in latinum ad verbum fere tralata - Upper cover (c19c4).jpg' },
+  { key: 'binding-embroidered', file: 'Book of Common Prayer -bound with Bible and Psalms- - Upper cover (Davis77).jpg' },
+  { key: 'binding-cottage', file: 'Book of Common Prayer-- - Upper cover (c24b19).jpg' },
+  { key: 'binding-sangorski', file: 'Binding by Sangorski & Sutcliffe, 1913.jpg' }
 ];
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
