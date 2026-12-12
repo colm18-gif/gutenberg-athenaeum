@@ -59,8 +59,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   a climbing tower, a wicker basket, the HELLO / GOODBYE mat, a case of her presents, her house rules as a sampler, a panel
   on Pangur Bán (no quotation), and a shelf of books about cats (`OWN`: Just So Stories, both Alices, Tom Kitten, Perrault;
   then `clio-cats` in `data/new-books.js`). One lamp. The secret: a frame turned to the wall (NOT FOR DISPLAY. — C.);
-  turned, it is the yawn ("a smile", she maintains) and Alice is offered at the grin without a cat (`ALICE`, checked against
-  pg11), found for good (`athenaeum-clio-yawn`; `?yawn`). The one photograph showing a family member's face was left out;
+  turned, it is Clio washing, face down in her fur on her tower (12 December 2026, the owner's choice; the yawn now hangs
+  on the north wall as "a smile"), and Alice is offered at Dinah licking her paws by the fire (`ALICE`, checked against
+  pg11), found for good (`athenaeum-clio-yawn`, the name kept; `?yawn`, `?washing`). The one photograph showing a family member's face was left out;
   captions keep to what each photograph shows.
 - The Restricted Catalogue (game.js, x 37–57, z −12–8, built at startup) has the Voynich Manuscript (`voynich-book.js`,
   Beinecke MS 408) lying open on its lectern at the pansy of folio 9v facing 10r, chained, its padlock open (moved aside to

@@ -13,8 +13,9 @@
 // two Alices, Tom Kitten and Perrault, then the shelf `clio-cats` in data/new-books.js). One lamp.
 //
 // The secret: one frame on the east wall hangs with its face to the wall and a label on its back. Turned round, it is the
-// one photograph she did not approve (a yawn, which she maintains is a smile), and Alice is offered at the Cheshire Cat's
-// grin without a cat (`ALICE`, checked against texts/pg11.txt by a test): found for good (athenaeum-clio-yawn; ?yawn).
+// one photograph she did not approve (washing, face down in her own fur, up on her tower), and Alice is offered at Dinah
+// licking her paws by the fire (`ALICE`, checked against texts/pg11.txt by a test): found for good (athenaeum-clio-yawn,
+// a name kept from when the yawn hung there; ?yawn or ?washing). The yawn hangs on the north wall, as a smile.
 // Captions keep to what the photographs show and to Clio as the library knows her; the person in one photograph that
 // shows a face was left out, at the library's choice.
 (function(){
@@ -29,7 +30,7 @@
     {key:'blanket',r:.876,wall:'north',at:-1.75,y:2.55,w:.7,title:'Her blanket',text:'Kneading her blanket, the one of bright coloured squares. It is hers; other people may borrow it, if they ask.'},
     {key:'shoulder',r:.957,wall:'north',at:-1.75,y:1.55,w:.66,title:'The best view',text:'On a shoulder, the best view in the house, with her white paws over the edge and an expression that says she will get down when she is ready.'},
     {key:'socks',r:.998,wall:'north',at:1.75,y:2.55,w:.64,title:'Four white socks',text:'Asleep upside down on a pink blanket, showing all four white socks, which is a great compliment to whoever is in the room.'},
-    {key:'hunting',r:.964,wall:'north',at:1.75,y:1.55,w:.66,title:'The hunt',text:'Up on her climbing tower, catching the feather on its string. She is sixteen, and she still catches it.'},
+    {key:'yawn',r:.877,wall:'north',at:1.75,y:1.55,w:.66,title:'A smile',text:'Stretched out in the sun on the landing, mouth wide open. Anyone else would call it a yawn; she maintains it is a smile, and it is her gallery.'},
     {key:'tower',r:.926,wall:'north',at:3.2,y:2.55,w:.66,title:'Halfway up',text:'Halfway up the tower with the ribbon she was given, which she accepts as no more than her due.'},
     {key:'covers',r:.932,wall:'north',at:3.2,y:1.55,w:.66,title:'Invisible',text:'Tucked into the bedclothes with only her face showing, perfectly certain that nobody can see her.'},
     {key:'basket',r:.874,wall:'west',at:-2.3,y:2.72,w:.7,title:'A basket',text:'In a basket that was meant for something else. Most baskets are, until she gets into them.'},
@@ -42,8 +43,8 @@
     {key:'stair',r:.942,wall:'east',at:2.1,y:2.1,w:.66,title:'Stroked',text:'Stretched across a stair and being stroked, which is permitted, for exactly as long as she says.'},
     {key:'mat',r:.914,wall:'south',at:-1.65,y:1.75,w:.66,title:'Hello, goodbye',text:'On the mat by the door, which says HELLO to people coming in and GOODBYE to people going out. She says whichever she likes, and mostly nothing.'}
   ];
-  const YAWN={key:'yawn',r:.877,wall:'east',at:3.35,y:2.1,w:.68,title:'Not a yawn',text:'The one photograph she did not approve. It shows, she maintains, a smile.'};
-  const ALICE='a grin without a cat! It’s the most curious thing I ever saw in my life!';
+  const HIDDEN={key:'hunting',r:.964,wall:'east',at:3.35,y:2.1,w:.66,title:'Washing',text:'Up on her climbing tower, washing, face down in her own fur. The one photograph she did not approve: a princess washes in private.'};
+  const ALICE='she sits purring so nicely by the fire, licking her paws and washing her face';
   const RULES=['All boxes are mine.','All laps are mine, when I want them.','The blanket is mine.','A door is to be opened. Then I will decide.','Breakfast is at dawn, whatever the clock says.','I am a princess.'];
   const CARDS={
     sign:['Clio’s gallery','A small gallery of photographs of Clio, the library’s cat, with her cushion, her blanket, her box and a shelf of books about cats. She looks in now and then, to see that it is all still about her.'],
@@ -71,7 +72,7 @@
     const FLAP={x:-18.7,z:-22.45,yaw:Math.PI/2};
     const ROOM={cx:3900,cz:300,w:10,d:9,h:3.4};
     const PRELOAD=6,KEEP=25;
-    const wasFound=()=>{try{return storage?.getItem(FOUND_KEY)==='1'||/[?&]yawn\b/.test(search)}catch(e){return false}};
+    const wasFound=()=>{try{return storage?.getItem(FOUND_KEY)==='1'||/[?&](yawn|washing)\b/.test(search)}catch(e){return false}};
     let root=null,time=0,lastNeeded=-1e9,flap=null,flapSwing=0,innerHinge=null,turned=null,lampMat=null;
     const owned=[],ours=[],books=[],blockers=[],seatIds=[];
     const own=thing=>{owned.push(thing);return thing};
@@ -159,7 +160,7 @@
         const along=bw>bd,dx=along?0:(bx<cx?.16:-.16),dz=along?(bz<cz?.16:-.16):0,L=along?bw:bd;
         const piece=(height,depth,y,material)=>box(along?L:depth,height,along?depth:L,material,bx+dx,y,bz+dz,root);
         piece(.95,.02,.475,dado);piece(.05,.05,.97,rail);piece(.12,.04,.06,rail);piece(.03,.03,h-.32,gilt);piece(.14,.06,h-.07,rail)}
-      const sign=label('CLIO','Her gallery, and her books about cats',2.4,.4);sign.position.set(cx,h-.4,z0+.17);root.add(sign);mark(sign,card('sign'));
+      const sign=label('CLIO','Her gallery, and her books about cats',2.4,.36);sign.position.set(cx,h-.56,z0+.17);root.add(sign);mark(sign,card('sign'));
       for(const p of PHOTOS)hangPhoto(p,gilt);
       buildTurned(gilt);
       buildThrone(cx,z0+.75,gilt);
@@ -197,9 +198,9 @@
       const data={type:'cliogallery-photo',key:p.key,title:p.title,author:p.text,action:'LOOK CLOSELY'};
       mark(add(own(new THREE.PlaneGeometry(W,H)),photoMaterial(p),0,0,.052,g),data);
       return g}
-    // The frame turned to the wall: its back shows (brown board, a wire, the label), and turning it shows the yawn.
+    // The frame turned to the wall: its back shows (brown board, a wire, the label), and turning it shows her washing.
     function buildTurned(gilt){
-      const p=YAWN,s=onWall(p.wall,p.at),g=new THREE.Group();g.position.set(s.x,p.y,s.z);g.rotation.y=s.yaw;root.add(g);
+      const p=HIDDEN,s=onWall(p.wall,p.at),g=new THREE.Group();g.position.set(s.x,p.y,s.z);g.rotation.y=s.yaw;root.add(g);
       const spin=new THREE.Group();spin.position.z=.05;g.add(spin);const inner=new THREE.Group();inner.position.z=-.05;spin.add(inner);
       const {W,H}=frameParts(p,inner,gilt);
       const photo=add(own(new THREE.PlaneGeometry(W,H)),photoMaterial(p),0,0,.052,inner);
@@ -213,12 +214,12 @@
       if(wasFound())turnRound(false);else spin.rotation.y=Math.PI}
     function turnRound(announce=true){
       if(!turned)return;const first=!wasFound();turned.want=1;if(!announce){turned.at=1;turned.spin.rotation.y=0}
-      Object.assign(turned.data,{type:'cliogallery-photo',key:YAWN.key,title:YAWN.title,author:YAWN.text,action:'LOOK CLOSELY'});
+      Object.assign(turned.data,{type:'cliogallery-photo',key:HIDDEN.key,title:HIDDEN.title,author:HIDDEN.text,action:'LOOK CLOSELY'});
       if(!announce)return;
       try{storage?.setItem(FOUND_KEY,'1')}catch(e){}
       if(first)analytics?.track('Secret Found',{secret:'clio-yawn'});playSample?.('pageTurn',.6,.9);
-      const text=`${first?'The frame turns round on its wire. ':''}It is the one photograph she did not approve: a yawn, which she maintains is a smile, all teeth and pink and no Clio to speak of. Alice met the same thing in a tree in Wonderland: “Well! I’ve often seen a cat without a grin,” thought Alice; “but ${ALICE}”`;
-      if(showCard&&openBook)setTimeout(()=>showCard({kicker:first?'Found':'Found again',title:'A grin without a cat',text,go:()=>openBook(11,'often seen a cat without a grin'),label:'Read the chapter',note:'Opens Alice’s Adventures in Wonderland at the Cheshire Cat.'}),700);
+      const text=`${first?'The frame turns round on its wire. ':''}It is the one photograph she did not approve: Clio washing, up on her tower, face down in her own fur, which a princess does in private. Alice said much the same of her own cat, Dinah, swimming in the pool of tears: “${ALICE}”`;
+      if(showCard&&openBook)setTimeout(()=>showCard({kicker:first?'Found':'Found again',title:'Licking her paws',text,go:()=>openBook(11,'licking her paws and washing her face'),label:'Read the chapter',note:'Opens Alice’s Adventures in Wonderland at the pool of tears.'}),700);
       else showNotice(text,14)}
     function buildThrone(x,z,gilt){
       const g=new THREE.Group();g.position.set(x,0,z);root.add(g);const data=card('throne');
@@ -370,7 +371,7 @@
       if(data.type==='cliogallery-exit'){if(isHolding()){showNotice('Not with a book in your hands: there is barely room for you.',4);return true}leave();return true}
       if(data.type==='cliogallery-turned'){turnRound(true);return true}
       if(data.type==='cliogallery-photo'){
-        const p=[...PHOTOS,YAWN].find(p=>p.key===data.key);if(!p)return false;
+        const p=[...PHOTOS,HIDDEN].find(p=>p.key===data.key);if(!p)return false;
         if(showPicture)showPicture({kicker:'CLIO’S GALLERY',title:p.title,src:`${pictures}clio-${p.key}.jpg`,caption:p.text,credit:'Clio, photographed at home, and lent to the library by her family.'});
         else showNotice(`${p.title}: ${p.text}`,9);return true}
       if(data.type==='cliogallery-card'){if(data.title===CARDS.basket[0]||data.title===CARDS.treats[0])purr?.(2.2,.18);showNotice(`${data.title}: ${data.author}`,data.author.length>300?17:data.author.length>140?12:9);return true}
@@ -391,7 +392,7 @@
       if(turned&&turned.want){turned.at=Math.min(1,turned.at+dt*1.2);turned.spin.rotation.y=Math.PI*(1-(1-Math.pow(1-turned.at,3)))}
     }
     hangFlap();
-    return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,flap:FLAP,room:ROOM,photos:PHOTOS,yawn:YAWN,alice:ALICE,rules:RULES,cards:CARDS,own:OWN,seatBooks:seatIds,
+    return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,flap:FLAP,room:ROOM,photos:PHOTOS,hidden:HIDDEN,alice:ALICE,rules:RULES,cards:CARDS,own:OWN,seatBooks:seatIds,
       turnRound:()=>turnRound(true),
       get built(){return !!root},get books(){return books.slice()},get found(){return wasFound()},get flapData(){return flap?.data||null},
       zoneAt:(x,z)=>contains(x,z)?'clio-gallery':null};

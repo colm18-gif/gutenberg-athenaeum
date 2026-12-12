@@ -1,6 +1,6 @@
 // Clio's gallery (clio-gallery.js): built for real with a stand-in for Three.js. The cat flap is hung in the Grand Hall
 // at startup and kept; the room fills its shelf from the catalogue, every photograph it hangs is in the repository, the
-// frame turned to the wall gives the yawn and Alice, and the Cheshire Cat's words are read against texts/pg11.txt.
+// frame turned to the wall gives her washing and Alice, and Alice's words about Dinah are read against texts/pg11.txt.
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -53,7 +53,7 @@ test('the cat flap is in the hall’s west wall between her basket and the fires
 
 test('every photograph is in the repository, each with its own caption, and the shelf and the armchair are filled',()=>{
   const {g,interactables,seats,pictures}=gallery();g.enter();
-  for(const p of [...g.photos,g.yawn]){for(const f of [`assets/pictures/clio-${p.key}.jpg`,`assets/pictures/clio-${p.key}-wall.jpg`])assert.ok(fs.existsSync(f),f);assert.ok(p.text.length>40,p.key)}
+  for(const p of [...g.photos,g.hidden]){for(const f of [`assets/pictures/clio-${p.key}.jpg`,`assets/pictures/clio-${p.key}-wall.jpg`])assert.ok(fs.existsSync(f),f);assert.ok(p.text.length>40,p.key)}
   assert.equal(new Set(g.photos.map(p=>p.key)).size,g.photos.length);assert.ok(g.photos.length>=18);
   const photo=interactables.find(o=>o.userData.type==='cliogallery-photo');g.interact(photo);assert.match(pictures[0].src,/assets\/pictures\/clio-/);
   assert.ok(g.books.length>=g.own.length,'the library’s own cat books stand on the shelf');
@@ -63,21 +63,23 @@ test('every photograph is in the repository, each with its own caption, and the 
 });
 
 test('no photograph hangs over another on the same wall',()=>{
-  const {g}=gallery();const all=[...g.photos,g.yawn];
+  const {g}=gallery();const all=[...g.photos,g.hidden];
   for(const a of all)for(const b of all){if(a===b||a.wall!==b.wall)continue;const ha=a.w*a.r/2+.07,hb=b.w*b.r/2+.07;
     const apart=Math.abs(a.at-b.at)>a.w/2+b.w/2+.1||Math.abs(a.y-b.y)>ha+hb;assert.ok(apart,`${a.key} and ${b.key}`)}
 });
 
-test('the frame turned to the wall gives the yawn and Alice at the Cheshire Cat, found for good',()=>{
+test('the frame turned to the wall gives her washing and Alice on Dinah, found for good',()=>{
   const text=squash(fs.readFileSync('texts/pg11.txt','utf8'));
   const {g,interactables,cards,opened,store,tracked}=gallery();g.enter();
-  assert.ok(text.includes(g.alice),'the Cheshire Cat’s words are in Alice');
+  assert.ok(text.includes(g.alice),'Alice’s words about Dinah are in the book');
   const back=interactables.find(o=>o.userData.type==='cliogallery-turned');assert.ok(back,'the turned frame');
   g.interact(back);assert.equal(store.get('athenaeum-clio-yawn'),'1');assert.equal(cards.length,1);assert.ok(cards[0].text.includes(g.alice));
   cards[0].go();assert.equal(opened[0][0],11);assert.ok(text.replace(/[^A-Za-z]/g,'').includes(opened[0][1].replace(/[^A-Za-z]/g,'')),'opens at a passage in the book');
   assert.equal(JSON.stringify(tracked.at(-1)),JSON.stringify(['Secret Found',{secret:'clio-yawn'}]));
   const again=gallery({stored:['athenaeum-clio-yawn']});again.g.enter();assert.ok(!again.interactables.some(o=>o.userData.type==='cliogallery-turned'),'found for good');
   const asked=gallery({search:'?yawn'});asked.g.enter();assert.ok(asked.g.found);
+  const washing=gallery({search:'?washing'});washing.g.enter();assert.ok(washing.g.found);
+  assert.ok(!g.photos.some(p=>p.key===g.hidden.key)&&g.photos.some(p=>p.key==='yawn'),'the yawn hangs and the washing is hidden');
 });
 
 test('Clio herself is found asleep in her gallery, under her portrait, one time in four',()=>{
