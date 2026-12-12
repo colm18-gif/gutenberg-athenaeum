@@ -1203,8 +1203,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   28885), Rhead's Treasure Island (120, its own) and Paget's Holmes (1661, from 48320; the Twisted Lip's "Lascar" picture
   left out). `book-pictures.test.cjs` checks every quotation in a caption against the book's text and every printed
   caption against the edition's survey. The card's buttons are in English, or Ukrainian and English for the Ukrainian
-  rooms (`pictureCardLabels`); on a phone held sideways the picture sits beside its caption. Not yet chosen: Tenniel
-  (Gutenberg's HTML has none; Commons would be the source), Tom Sawyer, Huckleberry Finn, the Jungle Book (its 1908
+  rooms (`pictureCardLabels`); on a phone held sideways the picture sits beside its caption. Tenniel's Through the Looking-Glass (12, 12 December 2026) comes from Commons instead, as Gutenberg's HTML has
+  none: fifteen whole pages of the Polona copy of Macmillan's 1907 edition, fetched by `scripts/fetch-maps.mjs` as
+  `tenniel-*` (entries marked `commons`, which the test checks against `pictures.json`). Not yet chosen: Tom Sawyer, Huckleberry Finn, the Jungle Book (its 1908
   Detmold plates are not public domain everywhere).
 - Plain text: `read.html?book=ID` shows any book as one readable page (linked from every book page and the reader). Reading
   cards (`reading-card.js`, `/card` on the visitors' book worker) carry bookmarks between devices by a four-word code.

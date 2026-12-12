@@ -9,6 +9,9 @@ window.ATHENAEUM_BOOK_PICTURES=(()=>{
   const alice='Arthur Rackham’s colour plates for William Heinemann’s edition (London, 1907), from Project Gutenberg’s illustrated edition, eBook #28885. Public domain.';
   const island='Louis Rhead (1857–1926), named as illustrator in the library’s own edition, Project Gutenberg eBook #120. Public domain.';
   const p=(id,file,title,caption,credit,printed)=>({src:`assets/illustrations/${id}/${file}`,kicker:'',title,caption,credit,...(printed?{printed}:{})});
+  const looking='John Tenniel’s drawings of 1871, as printed in Macmillan’s edition (London, 1907): whole pages of the copy in Polona, the National Library of Poland’s digital library, on Wikimedia Commons. Public domain.';
+  // A page photographed whole, fetched from Commons by scripts/fetch-maps.mjs into assets/pictures (pictures.json).
+  const t=(key,title,caption)=>({src:`assets/pictures/tenniel-${key}.jpg`,kicker:'',title,caption,credit:looking,commons:true});
   const list={
     11:[
       p(11,'f0002-image.jpg','Alice','The frontispiece: Rackham’s Alice, signed and dated 1907.',alice),
@@ -24,6 +27,22 @@ window.ATHENAEUM_BOOK_PICTURES=(()=>{
       p(11,'p0132-insert2.jpg','The Lobster Quadrille','Chapter X. Alice with the Gryphon and the Mock Turtle on the shore.',alice),
       p(11,'p0140-insert2.jpg','Who Stole the Tarts?','Chapter XI. The King and Queen of Hearts on their throne, and the court assembled for the trial.',alice),
       p(11,'p0158-insert2.jpg','Alice’s Evidence','Chapter XII. “At this the whole pack rose up into the air, and came flying down upon her.”',alice)],
+    12:[
+      t('frontispiece','The White Knight','The frontispiece: the White Knight, from Chapter VIII, with Alice beside his horse.'),
+      t('glass','Through the glass','Chapter I, Looking-Glass House. Alice on the chimney-piece, going through the glass.'),
+      t('jabberwock','Jabberwocky','Chapter I. The poem Alice finds in a Looking-glass book: “The Jabberwock, with eyes of flame” comes whiffling through the tulgey wood. The verse under the picture is printed backwards, as Alice first saw it.'),
+      t('flowers','The Garden of Live Flowers','Chapter II. Alice talks with the Tiger-lily and the Rose.'),
+      t('running','Faster! Faster!','Chapter II. The Red Queen runs Alice along, and still cries “Faster! Faster!”, and they stay in the same place.'),
+      t('railway','Looking-Glass Insects','Chapter III. Alice in the railway carriage, with the gentleman dressed in white paper, and the Guard at the window.'),
+      t('tweedles','Tweedledum and Tweedledee','Chapter IV. The two brothers, side by side, in the wood.'),
+      t('walrus','The Walrus and the Carpenter','Chapter IV. Tweedledee’s recitation: the Walrus and the Carpenter among the Oysters on the beach.'),
+      t('sheep','Wool and Water','Chapter V. The Sheep at her knitting, in the little dark shop.'),
+      t('humpty','Humpty Dumpty','Chapter VI. Humpty Dumpty on his wall, and Alice below.'),
+      t('knights','The Rules of Battle','Chapter VIII. The Red Knight and the White Knight fight for Alice, who watches from behind a tree: “You will observe the Rules of Battle, of course?”'),
+      t('white-knight','It’s my own invention','Chapter VIII. Alice walks beside the White Knight and his horse, hung about with his inventions.'),
+      t('crown','A golden crown','Chapter IX. Alice reaches the eighth square and finds something on her head: “It was a golden crown.”'),
+      t('queen-alice','Queen Alice','Chapter IX. At the arched doorway marked QUEEN ALICE, the Frog comes to answer.'),
+      t('kitten','Waking','Chapter XI, all of it on one page: “—and it really was a kitten, after all.”')],
     46:[
       p(46,'titlepage.jpg','The title page','A Christmas Carol in Prose, Being a Ghost Story of Christmas, as it came out in December 1843.',carol),
       p(46,'01.jpg','Marley’s Ghost','Stave One. Marley’s ghost comes through the heavy door into Scrooge’s room, wrapped in the chain he forged in life.',carol),
