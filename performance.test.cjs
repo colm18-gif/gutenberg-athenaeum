@@ -39,7 +39,7 @@ test('lightweight illustrated covers remain visible before detailed covers load'
 
 test('Arm Chair 01 replaces reading-chair visuals while keeping interaction and a fallback',()=>{
   assert.match(game,/ArmChair_01\/ArmChair_01_1k\.gltf/);
-  assert.match(game,/if\(!\['armchair','sofa','feature'\]\.includes\(modelKey\)\|\|lowBandwidth\|\|lowPowerDevice\)return/);
+  assert.match(game,/if\(!\['armchair','sofa','feature'\]\.includes\(modelKey\)\|\|lowBandwidth\|\|lowPowerDevice\|\|phoneScreen&&modelKey==='feature'\)return/);
   assert.match(game,/seatTemplate\(asset\)\.then\(template=>/);
   assert.match(game,/node\.userData=data;interactables\.push\(node\)/);
   assert.match(game,/group\.add\(model\);\s*parts\.forEach\(part=>\{part\.visible=false\}\)/);
@@ -247,4 +247,15 @@ test('the basement and the roof garden are freed a while after the reader leaves
   assert.match(game,/performanceLights\[i\]\.userData\.freed\)performanceLights\.splice\(i,1\)/);
   assert.match(game,/freeIdleBuilds\(\);lightVisibilityTimer/);
   assert.match(game,/const FREE_AFTER=25/);
+});
+
+test('a phone downloads colour textures only for the shared wood and leather and the seat models',()=>{
+  assert.match(game,/phoneScreen=touchMode&&Math\.min\(screen\.width\|\|9999,screen\.height\|\|9999\)<820/);
+  assert.match(game,/applySharedMaterial=\(material,base,normal,roughness,repeat=\[3,3\]\)=>\{if\(phoneScreen\)normal=roughness=null;/);
+  // The glTF's fine maps are dropped before it is parsed, so they are never fetched.
+  const vm=require('node:vm'),start=game.indexOf('function colourOnlyGltf'),end=game.indexOf('\n',start);
+  const colourOnlyGltf=vm.runInNewContext(`(${game.slice(start,end)})`);
+  const json=colourOnlyGltf({materials:[{normalTexture:{index:1},occlusionTexture:{index:2},pbrMetallicRoughness:{baseColorTexture:{index:0},metallicRoughnessTexture:{index:2}}}]});
+  assert.deepEqual(JSON.parse(JSON.stringify(json.materials[0])),{pbrMetallicRoughness:{baseColorTexture:{index:0}}});
+  assert.match(game,/phoneScreen\?fetch\(asset\.url\)[\s\S]{0,200}loader\.parse\(JSON\.stringify\(colourOnlyGltf\(json\)\)/);
 });
