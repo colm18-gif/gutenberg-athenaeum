@@ -49,6 +49,19 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   the coat stand (`athenaeum-office-key`), and it opens the STAFF ONLY cupboard (dusters, a camp bed, the dusting rota) on
   Blades's The Enemies of Books (1302), found for good (`athenaeum-office-cupboard`; `?staffonly`). Blades's words
   (`BLADES`) are checked against pg1302. No lights added; the librarian's traces are invented.
+- Clio's gallery (`clio-gallery.js`, x 3900, z 300; `?room=clio-gallery`, `clio-room`, `cat-gallery`, `cats`; 12 December
+  2026, the owner's wish): the real Clio's photographs, lent by her family, through a cat flap with CLIO over it low in the
+  Grand Hall's west wall between her basket and the fireside armchair (`FLAP`, x −18.7, z −22.45; hung at startup and kept,
+  much too small for a reader, who goes through anyway). A green paw-print gallery: eighteen photographs hung salon fashion
+  (`PHOTOS`, `assets/pictures/clio-<key>.jpg` and `-wall.jpg`, cropped of the phone's overlays; LOOK CLOSELY opens the picture
+  card), the princess's portrait over a velvet cushion with a crown, an armchair under her blanket of coloured squares (a
+  seat), her favourite treats (Coshida's creamy salmon sachets, drawn, no logo) on a little table beside it, an empty box,
+  a climbing tower, a wicker basket, the HELLO / GOODBYE mat, a case of her presents, her house rules as a sampler, a panel
+  on Pangur Bán (no quotation), and a shelf of books about cats (`OWN`: Just So Stories, both Alices, Tom Kitten, Perrault;
+  then `clio-cats` in `data/new-books.js`). One lamp. The secret: a frame turned to the wall (NOT FOR DISPLAY. — C.);
+  turned, it is the yawn ("a smile", she maintains) and Alice is offered at the grin without a cat (`ALICE`, checked against
+  pg11), found for good (`athenaeum-clio-yawn`; `?yawn`). The one photograph showing a family member's face was left out;
+  captions keep to what each photograph shows.
 - The Restricted Catalogue (game.js, x 37–57, z −12–8, built at startup) has the Voynich Manuscript (`voynich-book.js`,
   Beinecke MS 408) lying open on its lectern at the pansy of folio 9v facing 10r, chained, its padlock open (moved aside to
   x 47.95): the one book there nobody has needed to forbid. Anything on it, or its card, opens the facsimile (`?room=voynich`
@@ -1413,7 +1426,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   is often slow; Project Gutenberg's `cache/epub/feeds/pg_catalog.csv` (fetched in a workflow) is the reliable way
   to find a book's number in a given language.
 - `/?book=ID` opens a book in the reader; `/?room=mars` (international-wing or es, portuguese-room or pt, chinese-room or zh, french-room or fr, latin-room or la, italian-room or it, ukrainian-room or uk, evening-room, periodicals-room, learners-room, subway, boathouse,
-  daily-room, long-corridor, bindery, camera-obscura, arctic, ships-in-bottles, montserrat, pitcairn, tristan, st-helena, norfolk, faroe, galapagos, tahiti, boullee, dickinson, scrooge, poe, irish, maps, medicine, naturalist, walden, mountain, austen, burns, canada, nemo, forest, carpathians, within, set-texts, voynich, chance, uncatalogued, antipodes, australia, nz, africa, moon, rocket-hall, consulting-room, time-laboratory, lost-kingdoms, verne-rooms, kipling, forest-song, attic, waterford, christmas, christmas-parlour, railway-room, basque, house-of-wisdom) goes to a room.
+  daily-room, long-corridor, bindery, camera-obscura, arctic, ships-in-bottles, montserrat, pitcairn, tristan, st-helena, norfolk, faroe, galapagos, tahiti, boullee, dickinson, scrooge, poe, irish, maps, medicine, naturalist, walden, mountain, austen, burns, canada, nemo, forest, carpathians, within, set-texts, voynich, chance, uncatalogued, antipodes, australia, nz, africa, moon, rocket-hall, consulting-room, time-laboratory, lost-kingdoms, verne-rooms, kipling, forest-song, attic, waterford, christmas, christmas-parlour, railway-room, basque, house-of-wisdom, clio-gallery) goes to a room.
 - `scripts/repair-texts.mjs` (weekly Repair texts workflow) replaces any damaged bundled text, then bundles any catalogue
   book from Gutenberg that has no text of its own (`--missing` lists them). A book without one is fetched live from
   gutenberg.org in the reader's browser, and when that fails the reader gets an "offline shelf copy": keep them bundled.

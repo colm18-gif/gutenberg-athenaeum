@@ -63,6 +63,7 @@
     'crusoe-island':['Through the Boathouse, and out to sea.','boathouse'],
     'explorers-anteroom':['The kit locker in the Map Room’s north-west corner. Push past the oilskins.','map-room'],
     'arctic-room':['At the end of the kit pegs in the explorers’ anteroom, a planked door with the cold coming under it.','explorers-anteroom'],
+    'clio-gallery':['Low in the Grand Hall’s west wall, between Clio’s basket and the fireside armchair: a cat flap with her name over it.'],
     'railway-room':['Down the steps to the trains, and halfway along the tiled subway: a green door marked WAITING ROOM, with firelight behind its glass.','station-subway'],
     'house-of-wisdom':['Walk to the far end of the Long Corridor and look through the arch: a carved screen glows there, lamplit from behind. Its leaves fold back.','long-corridor'],
     'basque-room':['Through the Long Corridor to the arch at its far end, and right along the branch past the carved screen: a green planked door under a carved lintel.','long-corridor']
