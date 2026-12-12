@@ -237,17 +237,6 @@ BOOKS.folio = {
   ]
 };
 
-// Not a fine book: John Tenniel's drawings for Through the Looking-Glass (1871), for the reader's Pictures button on the
-// library's own copy (12; data/book-pictures.js), since Gutenberg's HTML of it has none worth having. Only surveyed, to
-// see what Commons holds (12 December 2026); the chosen ones are to be fetched with their own shapes.
-BOOKS.tenniel = {
-  dir: 'assets/illustrations/12', manifest: 'tenniel.json', width: 1000, height: 1400, paper: '#f4efe4',
-  categories: ['Category:Through the Looking-Glass illustrations by John Tenniel', 'Category:Illustrations of Through the Looking-Glass by John Tenniel', 'Category:Through the Looking-Glass (1871)'],
-  must: /tenniel|looking.glass/i,
-  survey: ['Tenniel Through the Looking-Glass', 'Through the Looking-Glass Tenniel 1871', 'Tenniel Jabberwock', 'Tenniel Tweedledum Tweedledee', 'Tenniel Humpty Dumpty', 'Tenniel White Knight', 'Tenniel Red Queen'],
-  surveyOnly: /tenniel|looking.glass|jabberwock|tweedle|humpty/i, thumbs: true, thumbOnly: title => /1907 \(1420/.test(title), pages: []
-};
-
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const API = 'https://commons.wikimedia.org/w/api.php';
 // Wikimedia asks for a User-Agent that says who is asking.
