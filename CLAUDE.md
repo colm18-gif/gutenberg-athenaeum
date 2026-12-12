@@ -39,6 +39,16 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   good: `athenaeum-durrow-found`; `?durrow` shows it at once).
   Library Ireland Week (the Sunday on or after 29 November, seven days; 29 November to 5 December in 2026; run by the Library
   Association of Ireland and CILIP Ireland): a poster on the south wall east of the door opens libraryirelandweek.ie (`liwWeek`; `?liw`).
+- The Librarian's Office (`librarian-office.js`, x 300, z −70; its brass door in the east wing at x 35, z −13.65): dressed
+  on 12 December 2026 (the owner's wish: it was plain) with the librarian's dry humour: IN, OUT and SHAKE IT ALL ABOUT
+  trays, rubber stamps (RETURNED FROM THE MOON, SHH), a green lamp and a nameplate on the desk; a typewriter that types the
+  library's cataloguing rules (`RULES`), a speaking tube that other departments answer (`TUBE`), a board of overdue
+  notices (Nemo, Van Winkle, Havisham, Casaubon, the Bellman), the past librarians' portraits (one cardigan, and a frame
+  marked NEXT), a biscuit tin of sewing things, Clio's RESERVED chair, a painted window on the rain, and How to Open This
+  Bookcase, which does not. The secret: the lost-keys drawer says STAFF ONLY is missing; it is in a cardigan's pocket on
+  the coat stand (`athenaeum-office-key`), and it opens the STAFF ONLY cupboard (dusters, a camp bed, the dusting rota) on
+  Blades's The Enemies of Books (1302), found for good (`athenaeum-office-cupboard`; `?staffonly`). Blades's words
+  (`BLADES`) are checked against pg1302. No lights added; the librarian's traces are invented.
 - The Restricted Catalogue (game.js, x 37–57, z −12–8, built at startup) has the Voynich Manuscript (`voynich-book.js`,
   Beinecke MS 408) lying open on its lectern at the pansy of folio 9v facing 10r, chained, its padlock open (moved aside to
   x 47.95): the one book there nobody has needed to forbid. Anything on it, or its card, opens the facsimile (`?room=voynich`
