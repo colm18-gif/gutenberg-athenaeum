@@ -13,9 +13,9 @@
 // two Alices, Tom Kitten and Perrault, then the shelf `clio-cats` in data/new-books.js). One lamp.
 //
 // The secret: one frame on the east wall hangs with its face to the wall and a label on its back. Turned round, it is the
-// one photograph she did not approve (washing, face down in her own fur, up on her tower), and Alice is offered at Dinah
+// one photograph she did not approve (washing on the garden table, one leg in the air), and Alice is offered at Dinah
 // licking her paws by the fire (`ALICE`, checked against texts/pg11.txt by a test): found for good (athenaeum-clio-yawn,
-// a name kept from when the yawn hung there; ?yawn or ?washing). The yawn hangs on the north wall, as a smile.
+// a name kept from when the yawn hung there; ?yawn or ?washing). The yawn hangs on the south wall, as a smile.
 // Captions keep to what the photographs show and to Clio as the library knows her; the person in one photograph that
 // shows a face was left out, at the library's choice.
 (function(){
@@ -30,7 +30,7 @@
     {key:'blanket',r:.876,wall:'north',at:-1.75,y:2.55,w:.7,title:'Her blanket',text:'Kneading her blanket, the one of bright coloured squares. It is hers; other people may borrow it, if they ask.'},
     {key:'shoulder',r:.957,wall:'north',at:-1.75,y:1.55,w:.66,title:'The best view',text:'On a shoulder, the best view in the house, with her white paws over the edge and an expression that says she will get down when she is ready.'},
     {key:'socks',r:.998,wall:'north',at:1.75,y:2.55,w:.64,title:'Four white socks',text:'Asleep upside down on a pink blanket, showing all four white socks, which is a great compliment to whoever is in the room.'},
-    {key:'yawn',r:.877,wall:'north',at:1.75,y:1.55,w:.66,title:'A smile',text:'Stretched out in the sun on the landing, mouth wide open. Anyone else would call it a yawn; she maintains it is a smile, and it is her gallery.'},
+    {key:'hunting',r:.964,wall:'north',at:1.75,y:1.55,w:.66,title:'The hunt',text:'Up on her climbing tower, catching the feather on its string. She is sixteen, and she still catches it.'},
     {key:'tower',r:.926,wall:'north',at:3.2,y:2.55,w:.66,title:'Halfway up',text:'Halfway up the tower with the ribbon she was given, which she accepts as no more than her due.'},
     {key:'covers',r:.932,wall:'north',at:3.2,y:1.55,w:.66,title:'Invisible',text:'Tucked into the bedclothes with only her face showing, perfectly certain that nobody can see her.'},
     {key:'basket',r:.874,wall:'west',at:-2.3,y:2.72,w:.7,title:'A basket',text:'In a basket that was meant for something else. Most baskets are, until she gets into them.'},
@@ -41,9 +41,10 @@
     {key:'slipper',r:.866,wall:'east',at:-2.35,y:2.1,w:.7,title:'A slipper',text:'By the tree at night, with a slipper coming rather too close. She will allow it to stay, for now.'},
     {key:'garden',r:.927,wall:'east',at:.95,y:2.1,w:.66,title:'In the garden',text:'Out on the grass, with a little stone figure behind her that knows to keep out of her way.'},
     {key:'stair',r:.942,wall:'east',at:2.1,y:2.1,w:.66,title:'Stroked',text:'Stretched across a stair and being stroked, which is permitted, for exactly as long as she says.'},
+    {key:'yawn',r:.877,wall:'south',at:1.15,y:1.75,w:.66,title:'A smile',text:'Stretched out in the sun on the landing, mouth wide open. Anyone else would call it a yawn; she maintains it is a smile, and it is her gallery.'},
     {key:'mat',r:.914,wall:'south',at:-1.65,y:1.75,w:.66,title:'Hello, goodbye',text:'On the mat by the door, which says HELLO to people coming in and GOODBYE to people going out. She says whichever she likes, and mostly nothing.'}
   ];
-  const HIDDEN={key:'hunting',r:.964,wall:'east',at:3.35,y:2.1,w:.66,title:'Washing',text:'Up on her climbing tower, washing, face down in her own fur. The one photograph she did not approve: a princess washes in private.'};
+  const HIDDEN={key:'washing',r:.96,wall:'east',at:3.35,y:2.1,w:.66,title:'Washing',text:'On the garden table in the sun, under the parasol, one leg straight up in the air and her face in her fur, with the clothes pegs beside her. The one photograph she did not approve: a princess washes in private.'};
   const ALICE='she sits purring so nicely by the fire, licking her paws and washing her face';
   const RULES=['All boxes are mine.','All laps are mine, when I want them.','The blanket is mine.','A door is to be opened. Then I will decide.','Breakfast is at dawn, whatever the clock says.','I am a princess.'];
   const CARDS={
@@ -218,7 +219,7 @@
       if(!announce)return;
       try{storage?.setItem(FOUND_KEY,'1')}catch(e){}
       if(first)analytics?.track('Secret Found',{secret:'clio-yawn'});playSample?.('pageTurn',.6,.9);
-      const text=`${first?'The frame turns round on its wire. ':''}It is the one photograph she did not approve: Clio washing, up on her tower, face down in her own fur, which a princess does in private. Alice said much the same of her own cat, Dinah, swimming in the pool of tears: “${ALICE}”`;
+      const text=`${first?'The frame turns round on its wire. ':''}It is the one photograph she did not approve: Clio washing on the garden table in the sun, one leg straight up in the air like a mast and her face in her fur, which a princess does in private. Alice said much the same of her own cat, Dinah, swimming in the pool of tears: “${ALICE}”`;
       if(showCard&&openBook)setTimeout(()=>showCard({kicker:first?'Found':'Found again',title:'Licking her paws',text,go:()=>openBook(11,'licking her paws and washing her face'),label:'Read the chapter',note:'Opens Alice’s Adventures in Wonderland at the pool of tears.'}),700);
       else showNotice(text,14)}
     function buildThrone(x,z,gilt){
