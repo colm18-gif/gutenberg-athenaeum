@@ -237,16 +237,6 @@ BOOKS.folio = {
   ]
 };
 
-// Not a book: photographs of famous bindings, for the case the Bindery (bindery-room.js) still lacks. Only surveyed
-// (12 December 2026), to see what Commons holds in the public domain (the Walters Art Museum's are CC0).
-BOOKS.bindings = {
-  dir: 'assets/bindery', manifest: 'bindings.json', width: 1000, height: 1400, paper: '#2a1c12',
-  categories: ['Category:Bookbindings in the Walters Art Museum', 'Category:Treasure bindings', 'Category:Grolier bindings', 'Category:Doves Bindery', 'Category:Embroidered bookbindings'],
-  must: /bind|cover|board|reliure|einband/i,
-  survey: ['Grolier binding', 'Lindau Gospels upper cover', 'jewelled binding', 'Doves Bindery binding', 'Cobden-Sanderson binding', 'embroidered binding 17th century', 'Walters upper board binding', 'Codex Aureus of St. Emmeram cover', 'fanfare binding', 'cottage binding', 'Islamic bookbinding', 'Cosway binding'],
-  surveyOnly: /bind|cover|board|reliure|einband|grolier|doves/i, thumbs: 'usable', thumbLimit: 120, pages: []
-};
-
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const API = 'https://commons.wikimedia.org/w/api.php';
 // Wikimedia asks for a User-Agent that says who is asking.
