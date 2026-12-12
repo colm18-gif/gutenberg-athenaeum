@@ -252,7 +252,7 @@
         c.font='20px Georgia';c.fillText('No. 1',W/2,H*.2);c.fillRect(W*.4,H*.2+14,W*.2,1.5);c.font='30px Georgia';c.fillText('PLATE I',W/2,H*.36);
         c.font='italic 26px Georgia';c.fillText('Great American',W/2,H*.36+56);c.fillText('Cock Male',W/2,H*.36+90);c.font='italic 19px Georgia';c.fillText('Vulgo Wild Turkey',W/2,H*.36+124);
         c.font='15px Georgia';c.fillText('Drawn from nature by John J. Audubon',W/2,H*.8);c.fillText('Engraved by W. H. Lizars, Edinburgh',W/2,H*.8+24)},256,384));
-      const pageW=.68,pageH=.94,page=(map,side,emissive)=>{const hinge=new THREE.Group();hinge.position.set(side*.006,.03,0);hinge.rotation.z=side*-.07;tilt.add(hinge);
+      const pageW=.68,pageH=.94,page=(map,side,emissive)=>{const hinge=new THREE.Group();hinge.position.set(side*.006,.03,0);hinge.rotation.z=side*.06;tilt.add(hinge);
         const m=add(own(new THREE.PlaneGeometry(pageW,pageH)),own(new THREE.MeshStandardMaterial({color:0xe6dcc6,map,emissive:0xffffff,emissiveMap:map,emissiveIntensity:emissive,roughness:.9})),side*pageW/2,0,0,hinge);m.rotation.x=-Math.PI/2;return m};
       parts.push(page(facing,-1,.06),page(photo('assets/audubon/001-case.jpg'),1,.1));
       // A brass label on the ledge.

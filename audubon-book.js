@@ -71,14 +71,14 @@
     paper,
     painters({lines,fontFamily}){
       const about=key=>(c,w,h)=>{const [plate,name,sub,part,year,engraver]=NAMES[key];paper(c,w,h,Number(key)+3);
-        c.fillStyle=INK;c.textAlign='center';c.font=`40px ${fontFamily()}`;c.fillText(`No. ${part}`,w/2,h*.2);
+        c.fillStyle=INK;c.textAlign='center';c.font=`46px ${fontFamily()}`;c.fillText(`No. ${part}`,w/2,h*.2);
         rule(c,w*.38,w*.62,h*.2+34);
         c.font=`66px ${fontFamily()}`;c.fillText(plate,w/2,h*.36);
         c.font=`italic 62px ${fontFamily()}`;let y=lines(c,name,w/2,h*.36+110,w-260,72);
         if(sub){c.font=`italic 40px ${fontFamily()}`;y=lines(c,sub,w/2,y+20,w-300,52)}
         feather(c,w/2,Math.max(y+170,h*.62),80);
-        c.font=`34px ${fontFamily()}`;c.fillText('Drawn from nature by John J. Audubon',w/2,h*.8);c.fillText(engraver,w/2,h*.8+50);
-        c.fillStyle=SEPIA;c.font=`italic 32px ${fontFamily()}`;c.fillText(`issued ${year}`,w/2,h*.8+110)};
+        c.font=`42px ${fontFamily()}`;c.fillText('Drawn from nature by John J. Audubon',w/2,h*.8);c.fillText(engraver,w/2,h*.8+58);
+        c.fillStyle=SEPIA;c.font=`italic 40px ${fontFamily()}`;c.fillText(`issued ${year}`,w/2,h*.8+124)};
       const out={
         'paste-front':(c,w,h)=>{paper(c,w,h,2);const bw=w*.5,bh=h*.22,x=(w-bw)/2,y=h*.34;c.strokeStyle=INK;c.lineWidth=4;c.strokeRect(x,y,bw,bh);c.lineWidth=1.4;c.strokeRect(x+12,y+12,bw-24,bh-24);
           c.fillStyle=INK;c.textAlign='center';c.font=`italic 44px ${fontFamily()}`;c.fillText('Ex libris',w/2,y+bh*.36);c.font=`40px ${fontFamily()}`;c.fillText('THE LIBRARY',w/2,y+bh*.6);c.fillText('AFTER DARK',w/2,y+bh*.6+46);feather(c,w/2,y+bh+110,60)},
