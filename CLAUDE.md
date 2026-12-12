@@ -49,7 +49,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   books on ciphers, herbals and failed decipherments, the shelf `ciphers` in `data/new-books.js`.
 - The fine books share one engine, `fine-books.js` (cradle, stiff board leaves, zoom, captions, loading only the spreads
   either side of the open one); each book is a description: `kells-book.js`, `durrow-book.js` (which borrows the Kells ornament), `kelmscott-book.js`,
-  `vesalius-book.js`, `voynich-book.js`, `folio-book.js` (pages and cards, drawn pages, binding, paper, type). Their photographs come from Wikimedia Commons by `scripts/fetch-book-pages.mjs` (Book
+  `vesalius-book.js`, `audubon-book.js`, `voynich-book.js`, `folio-book.js` (pages and cards, drawn pages, binding, paper, type). Their photographs come from Wikimedia Commons by `scripts/fetch-book-pages.mjs` (Book
   images workflow; public domain only). A book listed with no pages is surveyed in the log instead (with `thumbs`, it also commits
   numbered sheets of the larger files to `<dir>/survey`, to be looked at and removed; `thumbOnly` picks which, to look far
   into a long numbered scan), which is how pages are chosen from
@@ -105,7 +105,11 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Darwin's armchair and the writing chair are seats. The secret is in the table's drawer: the essay of 1844 with his letter to
   Emma (shelf `nature-sealed`, The Foundations of the Origin of Species), found for good (`athenaeum-darwin-sketch`;
   `?sketch`); the letter's words, and Huxley's in his note, are checked against the bundled texts. Audubon's Birds of America
-  is to come as a fine book: `audubon` in `scripts/fetch-book-pages.mjs` is only surveyed so far.
+  (`audubon-book.js`, 12 December 2026) lies open at Plate I, the wild turkey, on a mahogany folio stand in the room's
+  north-east, east of the collectors' shelf; anything on it opens the facsimile: ten plates (keyed by plate number) from
+  the Bibliothèque nationale de France's copy on Commons (`assets/audubon`), each facing a drawn page that names it as
+  the plate does (the plates were printed on one side only), with a title page and a colophon. Cards keep to what is
+  attested (Lizars's first ten plates, the Bird of Washington now taken as a young bald eagle, Martha, 1 September 1914).
 - The Austen Room (`austen-room.js`, x 500, z −160) is behind a door in the Grand Hall's west wall (x −18.72, z 12.9), between
   the gramophone and the botanist's portrait (`?room=austen`): a Regency drawing room for Jane Austen. Her six novels stand
   face-out on the north wall in the order they were published (`NOVELS`: five are the hall's own copies; Northanger Abbey is

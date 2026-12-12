@@ -11,7 +11,7 @@
 //              folio leaves of about 420 by 280 mm.
 //   audubon    The Naturalist's Cabinet's Birds of America (naturalist-room.js): John James Audubon's plates, engraved
 //              and coloured by Robert Havell in London, 1827–38, double elephant folio sheets of about 990 by 660 mm.
-//              Only surveyed so far, to choose its plates from what Commons holds.
+//              Ten plates from the Bibliothèque nationale de France's copy (audubon-book.js).
 //   peresopnytsia  The Ukrainian Reading Room's Peresopnytsia Gospel (peresopnytsia-book.js): leaves of about 380 by
 //              240 mm, on parchment; three photographs and the plates of a facsimile printed in 1911.
 //
@@ -174,13 +174,27 @@ export const BOOKS = {
   }
 };
 
-// The Naturalist's Cabinet's book to come: Audubon's Birds of America. Surveyed so far (48 usable plates drawn on sheets
-// on 23 October 2026, looked at and removed; the log lists them), so its plates can be chosen from what is there.
+// The Naturalist's Cabinet's Birds of America (audubon-book.js). Surveyed first (48 usable plates drawn on sheets on
+// 23 October 2026, looked at and removed), so its plates were chosen from what is there.
 BOOKS.audubon = {
   dir: 'assets/audubon', manifest: 'audubon.json', width: 1190, height: 1780, paper: '#ece4d0',
   categories: ['Category:The Birds of America', 'Category:Birds of America (Audubon)', 'Category:The Birds of America by John James Audubon'], must: /audubon|birds of america/i,
   survey: ['Audubon Birds of America plate', 'Birds of America Havell plate', 'Audubon Havell engraving'], surveyOnly: /audubon|birds of america|havell/i,
-  pages: []
+  // Chosen from the survey (12 December 2026): ten plates from one copy, the Bibliothèque nationale de France's, whose
+  // scans are on Commons as "The birds of America. (Livraison) n, Plate …" (public domain). Keyed by plate number.
+  display: ['001'],
+  pages: [
+  { key: '001', files: ['The birds of America. (Livraison) 1, Plate I, Great American Cock Male ; Vulgo Wild Turkey - estampe - Drawn by J. J. Audubon ; Engraved by W. H. Lizars Edin.r - btv1b53144013v.jpg'] },
+  { key: '011', files: ['The birds of America. (Livraison) 3, Plate 11, The Bird of Washington, or Great american sea eagle. Male (i.e. Bald Eagle) - estampe - Drawn from Nature by John J. Audubon ; Engraved by R. Havell jun.r ; Printed... - btv1b53144020x.jpg'] },
+  { key: '021', files: ['The birds of America. (Livraison) 5, Plate 21, The Mocking Bird, 1. Male, 2. F(emale) (i.e. Northern Mockingbird) ; Plant Vulgo Yellow Jessamin ; Rattlesnake - estampe - Drawn from Nature and Published by John J.... - btv1b53144058r.jpg'] },
+  { key: '047', files: ['The birds of America. (Livraison) 10, Plate 47, Ruby-throated Humming Bird, Male 1., F(emale) 2., Young 3. ; (Plant) Vulgo Trumpet Flower - estampe - Drawn from Nature and Published by John J. Audubon ; Engraved by... - btv1b531440094.jpg'] },
+  { key: '061', files: ['The birds of America. (Livraison) 12, Plate 61, Great Horned Owl, Male 1., F(emale) Young 2. - estampe - Drawn from Nature and Published by John J. Audubon ; Engraved by R. Havell jun.r, Printed & Coloured by... - btv1b531440880.jpg'] },
+  { key: '062', files: ['The birds of America. (Livraison) 12, Plate 62, Passenger Pigeon, Male 1., F(emale) 2. - estampe - Drawn from Nature and Published by John J. Audubon ; Engraved by R. Havell jun.r, Printed & Coloured by R.... - btv1b53144056v.jpg'] },
+  { key: '066', files: ['The birds of America. (Livraison) 13, Plate 66, Ivory-billed Woodpecker, Male 1, F(emale) 2 & 3 - estampe - Drawn from Nature and Published by John J. Audubon ; Engraved by R. Havell Jun.r, Printed &... - btv1b53144055d.jpg'] },
+  { key: '081', files: ['The birds of America. (Livraison) 17, Plate 81, Fish Hawk, Male (or Osprey) - estampe - Drawn from Nature and Published by John J. Audubon ; Engraved, Printed & Coloured by R. Havell Jun.r - btv1b53144039c.jpg'] },
+  { key: '102', files: ['The birds of America. (Livraison) 21, Plate CII, Blue Jay, Male, 1. Female 2. 3. - estampe - Drawn from Nature by John J. Audubon ; Engraved, printed & Coloured by R. Havell Jun.r - btv1b53144042n.jpg'] },
+  { key: '121', files: ['The birds of America. (Livraison) 25, Plate CXXI, Snowy Owl, Male 1. Female 2. - estampe - Drawn from Nature by John J. Audubon ; Engraved, printed & Coloured by R. Havell - btv1b531439687.jpg'] }
+  ]
 };
 
 // The Set Texts Room's fine book: Shakespeare's First Folio (Mr. William Shakespeares Comedies, Histories, &
@@ -237,8 +251,9 @@ async function api(params) {
     const response = await fetch(url, { headers: HEADERS });
     const body = await response.text();
     if (response.ok) { try { return JSON.parse(body) } catch { throw new Error(`Commons sent a page, not JSON: ${body.replace(/\s+/g, ' ').slice(0, 300)}`) } }
-    if (attempt >= 4) throw new Error(`${response.status} from Commons for ${url}`);
-    await new Promise(r => setTimeout(r, 2000 * attempt));
+    if (attempt >= 6) throw new Error(`${response.status} from Commons for ${url}`);
+    // Commons rate-limits a busy runner (429): back off longer each time.
+    await new Promise(r => setTimeout(r, (response.status === 429 ? 8000 : 2000) * attempt));
   }
 }
 const info = book => ({ prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: String(book.width * 2) });
