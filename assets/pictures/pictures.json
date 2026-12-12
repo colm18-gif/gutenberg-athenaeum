@@ -990,5 +990,71 @@
   "licence": "Public domain",
   "description": "Adres wydawniczy : London : Macmillan, 1907 Współtwórcy : Tenniel, John (1820-1914) Il Opis fizyczny : 122 s., s. 1-6 : il. ; 18 cm",
   "credit": "This file comes from Polona Digital Library and is available under the URL: https://polona2.pl/item/through-the-looking-glass-and-what-alice-found-there,MTQxMTE0ODA4/122/"
+ },
+ "binding-jaca": {
+  "file": "Book Cover with Byzantine Icon of the Crucifixion MET DT200225.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Book_Cover_with_Byzantine_Icon_of_the_Crucifixion_MET_DT200225.jpg",
+  "width": 1639,
+  "height": 2048,
+  "artist": "",
+  "date": "1000 (ivory); before 1085 (setting)",
+  "licence": "CC0",
+  "description": "Byzantine (ivory); Spanish (setting); Book cover plaque; Ivories",
+  "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art . See the Image and Data Resources Open Access Policy"
+ },
+ "binding-lacquer": {
+  "file": "Bookbinding (Jild-i kitab) MET sf07-310-3a.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bookbinding_(Jild-i_kitab)_MET_sf07-310-3a.jpg",
+  "width": 900,
+  "height": 1219,
+  "artist": "",
+  "date": "19 th century date QS:P571,+1850-00-00T00:00:00Z/7",
+  "licence": "CC0",
+  "description": "",
+  "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art . See the Image and Data Resources Open Access Policy"
+ },
+ "binding-grolier": {
+  "file": "Begin. Aldus Romanus omnibus una cum græcis literis, sanctos etiam mores discere cupientibus. S. P. D. Gregorii episcopi Nazanzeni carmina ... nuper e greco in latinum ad verbum fere tralata - Upper cover (c19c4).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Begin._Aldus_Romanus_omnibus_una_cum_gr%C3%A6cis_literis,_sanctos_etiam_mores_discere_cupientibus._S._P._D._Gregorii_episcopi_Nazanzeni_carmina_..._nuper_e_greco_in_latinum_ad_verbum_fere_tralata_-_Upper_cover_(c19c4).jpg",
+  "width": 1519,
+  "height": 2048,
+  "artist": "Picard, Jean",
+  "date": "Binding: 16c",
+  "licence": "CC0",
+  "description": "Style: Interlacing ribbon/strapwork|Mottoes; Caption: Upper cover; Colour: Brown; Edge: Unspecified",
+  "credit": "This file has been provided by the British Library from its digital collections. Links to the British Library's website may be broken as the library recovers from a October 2023 cyber attack, and will be updated once material becomes accessible online. For more information on the attack see: https://www.bl.uk/about/cyber-attack It is also made available on a British Library website ."
+ },
+ "binding-embroidered": {
+  "file": "Book of Common Prayer -bound with Bible and Psalms- - Upper cover (Davis77).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Book_of_Common_Prayer_-bound_with_Bible_and_Psalms-_-_Upper_cover_(Davis77).jpg",
+  "width": 1523,
+  "height": 2048,
+  "artist": "Unspecified",
+  "date": "Binding: 17c",
+  "licence": "CC0",
+  "description": "Style: Pictorial|Religious miscellaneous; Caption: Upper cover; Colour: White / cream; Edge: Painting under gilt",
+  "credit": "This file has been provided by the British Library from its digital collections. Links to the British Library's website may be broken as the library recovers from a October 2023 cyber attack, and will be updated once material becomes accessible online. For more information on the attack see: https://www.bl.uk/about/cyber-attack It is also made available on a British Library website ."
+ },
+ "binding-cottage": {
+  "file": "Book of Common Prayer-- - Upper cover (c24b19).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Book_of_Common_Prayer--_-_Upper_cover_(c24b19).jpg",
+  "width": 1741,
+  "height": 2048,
+  "artist": "Steel, Robert (d1711) of London",
+  "date": "Binding: 17c",
+  "licence": "CC0",
+  "description": "Style: Cottage roof|Leaf|Curl, ornamental|Tulip|Floral|Pyramid|Pointille (comprising dots); Caption: Upper cover; Colour: Red; Edge: Unspecified",
+  "credit": "This file has been provided by the British Library from its digital collections. Links to the British Library's website may be broken as the library recovers from a October 2023 cyber attack, and will be updated once material becomes accessible online. For more information on the attack see: https://www.bl.uk/about/cyber-attack It is also made available on a British Library website ."
+ },
+ "binding-sangorski": {
+  "file": "Binding by Sangorski & Sutcliffe, 1913.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Binding_by_Sangorski_%26_Sutcliffe,_1913.jpg",
+  "width": 890,
+  "height": 1024,
+  "artist": "National Library NZ on The Commons",
+  "date": "2010-10-07 12:18:53",
+  "licence": "Public domain",
+  "description": "Binding by Sangorski & Sutcliffe, 1913 Sangorski & Sutcliffe's love of jewelled bindings is well demonstrated here. The navy goatskin has been gold-tooled and inlaid with green, brown, and light blue goatskin in an almost cloisonné-like style. The central nautical theme with fish and anchor, and the clamshell motif on the spine are apt reflections of the tale within, Voyage to the Spice Islands. T",
+  "credit": "Flickr : Binding by Sangorski & Sutcliffe, 1913"
  }
 }
