@@ -1077,7 +1077,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   thimble, a matchbox with Alice open at the Mouse's tale (`MOUSE_TALE`, checked against pg11) and a candle stub (drawn
   flame, no light). A mouse reads on the thimble and is through its door when a reader comes within 2.2 m. Drawn at a
   mouse's size and scaled 2.6, as the hall's things are larger than life. Its card opens Alice at the page.
-- Clio, the library cat, is sometimes found asleep in the Irish Room, the Poe Room or a wing reading room (the same
+- Clio, the library cat, is sometimes found asleep in the Irish Room, the Poe Room, a wing reading room or her own gallery (under her portrait, three times in four) (the same
   cat moved and curled up; `?clio` makes it every time). The librarian stays in the Grand Hall. She is also found with
   the kittens: on the attic rug inside the train's track, and on the children's room floor (half the time in the
   Ukrainian room, always when the reader comes in by the little yellow door). When the reader comes near, the kitten

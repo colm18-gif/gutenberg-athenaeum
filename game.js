@@ -3269,6 +3269,8 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
       const spot=zone=>{
         if(zone==='irish-room'&&irishRoom?.built){const r=irishRoom.room;return {x:r.cx-1,y:0,z:r.cz-r.d/2+2.1,yaw:.3,line:'Clio is asleep on the hearth, warming one side and then the other.'}}
         if(zone==='ancient-kitchen'&&foodHistoryWing?.built){const c=foodHistoryWing.clioSpot;return {...c,line:'Clio is asleep on the warm flagstones before the kitchen fire, exactly where a cook would trip over her.'}}
+        // In her own gallery, more often than anywhere: asleep on the boards under her portrait, before the cushion with her crown.
+        if(zone==='clio-gallery'&&clioGallery?.built){const r=clioGallery.room;return {x:r.cx+.15,y:0,z:r.cz-r.d/2+1.75,yaw:.25,chance:.75,line:'Clio is asleep under her own portrait, in front of the cushion with her crown on it, as though she had come to make sure the photographs were hung straight and found them satisfactory.'}}
         if(zone==='poe-room'&&poeRoom?.built){const r=poeRoom.room;return {x:r.cx-2.3,y:0,z:r.cz+2.1,yaw:-.4,line:'Clio is curled up beside Poe’s desk, one eye half open. Poe kept a cat too: Catterina, a tortoiseshell, who is said to have sat on his shoulder while he wrote.'}}
         // With the kittens: on the rug inside the attic train's track, and on the children's room floor. The kitten comes
         // over and curls up against her when the reader does (`meet`), and Clio washes its ears.
@@ -3284,7 +3286,7 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
       // Washing a kitten's ears: the curled head (and its ears) leans to the kitten at her side and nods as she licks.
       const ears=cat.children.filter(o=>o.geometry?.type==='ConeGeometry'),groom=k=>{const dz=.2*k,dy=Math.abs(Math.sin(clock.elapsedTime*5))*.06*k;head.position.set(.6,.6+dy,dz);for(const {o,y} of pose)if(ears.includes(o)){o.position.y=y-.42+dy;o.position.z=o.userData.earZ??=o.position.z;o.position.z=o.userData.earZ+dz}};
       const preClioWorld=updateWorld;updateWorld=function(t,dt){preClioWorld(t,dt);
-        const zone=curiousDoors?.zoneAt(player.pos.x,player.pos.z)?.key==='attic'?'attic':foodHistoryWing?.zoneAt(player.pos.x,player.pos.z)==='ancient-kitchen'?'ancient-kitchen':irishRoom?.contains(player.pos.x,player.pos.z)?'irish-room':poeRoom?.contains(player.pos.x,player.pos.z)?'poe-room':internationalWing?.contains(player.pos.x,player.pos.z)?'international-wing':null;
+        const zone=curiousDoors?.zoneAt(player.pos.x,player.pos.z)?.key==='attic'?'attic':foodHistoryWing?.zoneAt(player.pos.x,player.pos.z)==='ancient-kitchen'?'ancient-kitchen':irishRoom?.contains(player.pos.x,player.pos.z)?'irish-room':poeRoom?.contains(player.pos.x,player.pos.z)?'poe-room':clioGallery?.contains(player.pos.x,player.pos.z)?'clio-gallery':internationalWing?.contains(player.pos.x,player.pos.z)?'international-wing':null;
         const where=zone==='international-wing'?'wing:'+internationalWing.roomAt(player.pos.x,player.pos.z):zone;
         if(away){petTime=Math.max(0,petTime-dt);head.rotation.z=petTime>0?Math.sin(petTime*5)*.13:0;
           if(away.groom>0){away.groom-=dt;away.lick=Math.min(1,(away.lick||0)+dt);groom(away.groom>1?away.lick:Math.max(0,away.groom))}else if(away.groomAt!=null&&(away.groomAt-=dt)<=0){away.groomAt=null;away.groom=14}
@@ -3297,7 +3299,7 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
             else showNotice(away.line,7);
             const kitten=away.kitten?.();if(kitten?.meet){kitten.meet(away.x+.15,away.z+.62);away.groomAt=5}}}
         // On arriving in a room, Clio is there half the time on a first visit and one in three after (never while leading the reader somewhere).
-        if(where&&where!==lastZone&&!away&&!catGuideTarget){const s=spot(zone);if(s&&(alwaysClio||Math.random()<(haunts[where]===undefined?.5:.33))){clioCorner.cancel?.();home=cat.position.clone();cat.position.set(s.x,s.y,s.z);cat.rotation.set(0,s.yaw,0);curl(true);away=clioCorner.away={...s,where};greeted=false}haunts[where]=true}
+        if(where&&where!==lastZone&&!away&&!catGuideTarget){const s=spot(zone);if(s&&(alwaysClio||Math.random()<(s.chance||(haunts[where]===undefined?.5:.33)))){clioCorner.cancel?.();home=cat.position.clone();cat.position.set(s.x,s.y,s.z);cat.rotation.set(0,s.yaw,0);curl(true);away=clioCorner.away={...s,where};greeted=false}haunts[where]=true}
         lastZone=where}}
     // Clio's errands: now and then on her rounds of the Grand Hall she goes to her saucer to drink, to her post to scratch
     // or to her basket to sleep, and when the tin is shaken she comes at a run for a treat (three, and then she has had enough).
