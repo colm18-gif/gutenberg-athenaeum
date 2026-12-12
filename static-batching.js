@@ -7,6 +7,8 @@
 // same material into a single mesh. The original stays where it was, hidden from the camera; if
 // any code later moves, hides, re-parents or restyles it, it is handed straight back (within the
 // same frame) and its batch is rebuilt without it, so animated or scripted pieces keep working.
+// Pieces with a draw order (a door leaf drawn after the painted passage behind it, renderOrder 1002) are batched
+// only with pieces of the same order, and the batch keeps it, so what is drawn before or after what never changes.
 // Originals are hidden by giving them an empty culling sphere rather than by changing layers or
 // visibility, so collision and picking rays (which use the geometry itself) still find them.
 window.createStaticBatcher=function({THREE,scene,exclusions=()=>[],cell=14,scanEvery=2,changeStamp=null}){
@@ -31,14 +33,14 @@ window.createStaticBatcher=function({THREE,scene,exclusions=()=>[],cell=14,scanE
   function attributeSignature(geometry){const names=Object.keys(geometry.attributes).sort();for(const name of names)if(!ALLOWED_ATTRIBUTES.has(name))return null;if(!geometry.attributes.position||!geometry.attributes.normal||geometry.attributes.position.itemSize!==3)return null;return names.map(name=>name+geometry.attributes[name].itemSize).join('|')}
   function eligible(mesh,excluded){
     if(!mesh.isMesh||mesh.isInstancedMesh||mesh.isSkinnedMesh||mesh.type!=='Mesh'||!mesh.parent||mesh.parent.isCamera||mesh.children.length)return false;
-    if(released.has(mesh)||excluded.has(mesh)||!mesh.visible||mesh.layers.mask!==1||!mesh.frustumCulled||mesh.boundingSphere!==undefined||mesh.renderOrder!==0||mesh.onBeforeRender!==defaultBeforeRender)return false;
+    if(released.has(mesh)||excluded.has(mesh)||!mesh.visible||mesh.layers.mask!==1||!mesh.frustumCulled||mesh.boundingSphere!==undefined||!Number.isFinite(mesh.renderOrder)||mesh.onBeforeRender!==defaultBeforeRender)return false;
     for(const key in mesh.userData)return false;
     const material=mesh.material;if(!material||Array.isArray(material)||!MERGEABLE.has(material.type)||material.transparent||!material.visible||material.colorWrite===false||material.depthTest===false||material.depthWrite===false||material.stencilWrite)return false;
     const geometry=mesh.geometry;if(!geometry?.isBufferGeometry||Object.keys(geometry.morphAttributes).length||geometry.drawRange.start!==0||geometry.drawRange.count!==Infinity||mesh.morphTargetInfluences)return false;
     if(mesh.scale.x*mesh.scale.y*mesh.scale.z<=0)return false;
     return !!attributeSignature(geometry);
   }
-  function keyFor(mesh){return `${mesh.parent.id}:${mesh.material.id}:${attributeSignature(mesh.geometry)}:${mesh.castShadow?1:0}${mesh.receiveShadow?1:0}:${Math.floor(mesh.position.x/cell)},${Math.floor(mesh.position.z/cell)}`}
+  function keyFor(mesh){return `${mesh.parent.id}:${mesh.material.id}:${mesh.renderOrder}:${attributeSignature(mesh.geometry)}:${mesh.castShadow?1:0}${mesh.receiveShadow?1:0}:${Math.floor(mesh.position.x/cell)},${Math.floor(mesh.position.z/cell)}`}
 
   function component(attribute,index,c){return c===0?attribute.getX(index):c===1?attribute.getY(index):c===2?attribute.getZ(index):attribute.getW(index)}
   function mergeGeometry(pieces){
@@ -67,7 +69,7 @@ window.createStaticBatcher=function({THREE,scene,exclusions=()=>[],cell=14,scanE
     if(pieces.length<2||!batch.parent.parent&&batch.parent!==scene){for(const piece of pieces){if(members.delete(piece))show(piece)}batch.pieces.clear();batches.delete(batch.key);return}
     for(const piece of pieces){const record=members.get(piece);if(record?.pending){record.pending=false;hide(piece)}}
     const first=pieces[0],mesh=new THREE.Mesh(mergeGeometry(pieces),batch.material);
-    mesh.name='static-batch';mesh.castShadow=first.castShadow;mesh.receiveShadow=first.receiveShadow;mesh.matrixAutoUpdate=false;mesh.updateMatrix();
+    mesh.name='static-batch';mesh.renderOrder=first.renderOrder;mesh.castShadow=first.castShadow;mesh.receiveShadow=first.receiveShadow;mesh.matrixAutoUpdate=false;mesh.updateMatrix();
     batch.parent.add(mesh);batch.mesh=mesh;
   }
 
