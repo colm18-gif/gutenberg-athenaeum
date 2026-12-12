@@ -3269,8 +3269,8 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
       const spot=zone=>{
         if(zone==='irish-room'&&irishRoom?.built){const r=irishRoom.room;return {x:r.cx-1,y:0,z:r.cz-r.d/2+2.1,yaw:.3,line:'Clio is asleep on the hearth, warming one side and then the other.'}}
         if(zone==='ancient-kitchen'&&foodHistoryWing?.built){const c=foodHistoryWing.clioSpot;return {...c,line:'Clio is asleep on the warm flagstones before the kitchen fire, exactly where a cook would trip over her.'}}
-        // In her own gallery, more often than anywhere: asleep on the boards under her portrait, before the cushion with her crown.
-        if(zone==='clio-gallery'&&clioGallery?.built){const r=clioGallery.room;return {x:r.cx+.15,y:0,z:r.cz-r.d/2+1.75,yaw:.25,chance:.75,line:'Clio is asleep under her own portrait, in front of the cushion with her crown on it, as though she had come to make sure the photographs were hung straight and found them satisfactory.'}}
+        // In her own gallery, one time in four: asleep on the boards under her portrait, before the cushion with her crown.
+        if(zone==='clio-gallery'&&clioGallery?.built){const r=clioGallery.room;return {x:r.cx+.15,y:0,z:r.cz-r.d/2+1.75,yaw:.25,chance:.25,line:'Clio is asleep under her own portrait, in front of the cushion with her crown on it, as though she had come to make sure the photographs were hung straight and found them satisfactory.'}}
         if(zone==='poe-room'&&poeRoom?.built){const r=poeRoom.room;return {x:r.cx-2.3,y:0,z:r.cz+2.1,yaw:-.4,line:'Clio is curled up beside Poe’s desk, one eye half open. Poe kept a cat too: Catterina, a tortoiseshell, who is said to have sat on his shoulder while he wrote.'}}
         // With the kittens: on the rug inside the attic train's track, and on the children's room floor. The kitten comes
         // over and curls up against her when the reader does (`meet`), and Clio washes its ears.
