@@ -245,7 +245,7 @@ BOOKS.tenniel = {
   categories: ['Category:Through the Looking-Glass illustrations by John Tenniel', 'Category:Illustrations of Through the Looking-Glass by John Tenniel', 'Category:Through the Looking-Glass (1871)'],
   must: /tenniel|looking.glass/i,
   survey: ['Tenniel Through the Looking-Glass', 'Through the Looking-Glass Tenniel 1871', 'Tenniel Jabberwock', 'Tenniel Tweedledum Tweedledee', 'Tenniel Humpty Dumpty', 'Tenniel White Knight', 'Tenniel Red Queen'],
-  surveyOnly: /tenniel|looking.glass|jabberwock|tweedle|humpty/i, thumbs: true, pages: []
+  surveyOnly: /tenniel|looking.glass|jabberwock|tweedle|humpty/i, thumbs: true, thumbOnly: title => /1907 \(1420/.test(title), pages: []
 };
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
