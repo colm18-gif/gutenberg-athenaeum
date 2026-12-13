@@ -131,3 +131,12 @@ crossing overhead are the library's own `footsteps/wood-000.ogg`, `wood-001.ogg`
 
 Walden's distant whistle is `train-whistle.ogg` (above), heard through a low-pass filter. The Arctic Room's ice is
 synthesised in `room-ambience.js`.
+
+### The library ladder (13 December 2026)
+
+Commons has no recording of a library ladder; these were chosen from a survey of it by their spectrograms.
+
+| Project file | Source |
+| --- | --- |
+| `ladder-roll.ogg` | Work With Sounds / Konrad Gutkowski, “WWS Handleverrailtrolley.ogg”, Wikimedia Commons, CC BY 4.0: the wheels of a hand-lever rail trolley in a railway depot (0:13–0:22), played a little faster for the ladder's ride along its rail. https://commons.wikimedia.org/wiki/File:WWS_Handleverrailtrolley.ogg |
+| `ladder-squeal.ogg` | MKFI, “Squeaky door hinge.ogg”, Wikimedia Commons, Public domain: a squeaky storage locker door hinge (0:02–0:05), for the ladder stopping at the end of the rail. https://commons.wikimedia.org/wiki/File:Squeaky_door_hinge.ogg |

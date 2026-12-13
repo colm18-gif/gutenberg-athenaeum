@@ -228,5 +228,25 @@
     "start": 4,
     "length": 45,
     "room": "tahiti"
+  },
+  "ladder-squeal": {
+    "file": "Squeaky door hinge.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Squeaky_door_hinge.ogg",
+    "licence": "Public domain",
+    "artist": "MKFI",
+    "credit": "Own work",
+    "start": 2,
+    "length": 3,
+    "room": "main-library"
+  },
+  "ladder-roll": {
+    "file": "WWS Handleverrailtrolley.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:WWS_Handleverrailtrolley.ogg",
+    "licence": "CC BY 4.0",
+    "artist": "Work With Sounds / Konrad Gutkowski",
+    "credit": "This file was provided to Wikimedia Commons by Work With Sounds as part of a cooperation project with Wikimedia Sverige. All recorded sounds have been made available under the license Creative Commons Attribution 4.0 Unported License .",
+    "start": 13,
+    "length": 9,
+    "room": "main-library"
   }
 }
