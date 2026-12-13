@@ -53,7 +53,7 @@ export const SOUNDS = [
   // heard now and then from along the shore.
   { key: 'tahiti-ute', room: 'tahiti', file: 'Ute (1950).ogg', start: 4, length: 45, kbps: 40 },
   // The library ladder (13 December 2026): a sliding ladder rolling on its rail and stopping at the end. Surveyed.
-  { key: 'ladder-roll', room: 'main-library', search: ['library ladder', 'rolling ladder', 'sliding ladder', 'ladder squeak', 'ladder creak', 'wooden ladder', 'squeaky wheel', 'trolley wheels', 'castor wheels', 'sliding door rail', 'barn door', 'metal squeal', 'creaking wood'] },
+  { key: 'ladder-roll', room: 'main-library', categories: ['Creaking sounds', 'Squeaking sounds', 'PDSounds', 'Sounds of doors', 'Sounds of wheels'], search: ['squeak', 'squeaky', 'creak', 'creaky door', 'sliding door', 'rolling wheels', 'pulley', 'wheelbarrow', 'cart wheels', 'pram', 'hinge', 'roller'] },
 ];
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
