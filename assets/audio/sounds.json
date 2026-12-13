@@ -228,5 +228,35 @@
     "start": 4,
     "length": 45,
     "room": "tahiti"
+  },
+  "ladder-roll": {
+    "file": "Sliding door of veranda opening.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sliding_door_of_veranda_opening.ogg",
+    "licence": "Public domain",
+    "artist": "ezwa",
+    "credit": "http://www.pdsounds.org/audio/download/146/sliding_door_of_veranda_opening.mp3 PDSounds description: http://www.pdsounds.org/sounds/sliding_door_of_veranda_opening Transferred by Fæ",
+    "start": 0,
+    "length": 5,
+    "room": "main-library"
+  },
+  "ladder-squeal": {
+    "file": "Squeaky door hinge.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Squeaky_door_hinge.ogg",
+    "licence": "Public domain",
+    "artist": "MKFI",
+    "credit": "Own work",
+    "start": 2,
+    "length": 3,
+    "room": "main-library"
+  },
+  "ladder-trolley": {
+    "file": "WWS Handleverrailtrolley.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:WWS_Handleverrailtrolley.ogg",
+    "licence": "CC BY 4.0",
+    "artist": "Work With Sounds / Konrad Gutkowski",
+    "credit": "This file was provided to Wikimedia Commons by Work With Sounds as part of a cooperation project with Wikimedia Sverige. All recorded sounds have been made available under the license Creative Commons Attribution 4.0 Unported License .",
+    "start": 13,
+    "length": 8,
+    "room": "main-library"
   }
 }
