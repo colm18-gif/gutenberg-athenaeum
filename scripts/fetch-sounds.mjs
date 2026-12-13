@@ -53,7 +53,7 @@ export const SOUNDS = [
   // heard now and then from along the shore.
   { key: 'tahiti-ute', room: 'tahiti', file: 'Ute (1950).ogg', start: 4, length: 45, kbps: 40 },
   // The library ladder (13 December 2026): Commons has no library ladder. Its ride is the wheels of a hand-lever rail
-  // trolley in a German railway depot (the Westdeutscher Rundfunk's sound archive), played a little faster, and the
+  // trolley in a railway depot (recorded for Work With Sounds), played a little faster, and the
   // stop at the end of the rail a squeaky hinge (both chosen from a survey, by their spectrograms).
   { key: 'ladder-roll', room: 'main-library', file: 'WWS Handleverrailtrolley.ogg', start: 'loudest', length: 9, highpass: 120 },
   { key: 'ladder-squeal', room: 'main-library', file: 'Squeaky door hinge.ogg', start: 'loudest', length: 3 },

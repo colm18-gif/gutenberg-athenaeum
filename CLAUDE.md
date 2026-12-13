@@ -1317,7 +1317,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   (pieces set out, seventeen moves, mate held a night), taken pieces in rows beside the board; its card quotes Through
   the Looking-Glass (`ALICE`, checked against pg12) and opens it there (`?chess=N`). The rolling ladder
   (`library-ladder.js`): a brass rail along the long bookcase (x −10.55 to 10.55, y 6.85, in front of the top shelf),
-  an oak ladder on it; RIDE THE LADDER climbs, rolls to the far end, squeals (`sound`), and sets the reader down there
+  an oak ladder on it; RIDE THE LADDER climbs, rolls to the far end, squeals (recordings from Commons, `ladder-roll.ogg`, a
+  rail trolley's wheels, and `ladder-squeal.ogg`, a hinge, lazy in game.js's `sampleDefinitions` and fetched when a reader
+  comes near; game.js's `sound` stands in until they load), and sets the reader down there
   (`travelling` locks walking and the module moves the camera, as the book lift does; its feet are solid, `blocks`).
 - The Library Restoration Fund box (`supportBox` in game.js, Light Another Lamp, three candles on its lid) stands against
   the hall's east wall under the gallery, beside Poe's ebony clock (x 17.95, z 25.6, facing the hall; 6 December 2026, the

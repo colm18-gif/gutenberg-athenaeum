@@ -1505,7 +1505,9 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
       // Clio's three voices, short and bright: a rising chirrup and two quick mews (CREDITS.md).
       catMeow0:{src:'assets/audio/cat-meow-0.ogg',volume:.5,pool:1},catMeow1:{src:'assets/audio/cat-meow-1.ogg',volume:.5,pool:1},catMeow2:{src:'assets/audio/cat-meow-2.ogg',volume:.5,pool:1},
       machineFlap:{src:'assets/audio/machine-flap.ogg',volume:.48,pool:2},
-      trainRumble:{src:'assets/audio/train-rumble-distant.ogg',volume:.2,pool:1,lazy:true},trainWhistle:{src:'assets/audio/train-whistle.ogg',volume:.5,pool:1,lazy:true}
+      trainRumble:{src:'assets/audio/train-rumble-distant.ogg',volume:.2,pool:1,lazy:true},
+      // The library ladder's ride (lazy: fetched when a reader comes near the long bookcase; CREDITS.md).
+      ladderRoll:{src:'assets/audio/ladder-roll.ogg',volume:.42,pool:1,lazy:true},ladderSqueal:{src:'assets/audio/ladder-squeal.ogg',volume:.4,pool:1,lazy:true,maxDuration:1.7},trainWhistle:{src:'assets/audio/train-whistle.ogg',volume:.5,pool:1,lazy:true}
     },samplePools=new Map();
     // The train's sounds (lazy) are only fetched once the reader is somewhere a train can be heard (ensureSample).
     function prepareSamples(){if(samplePools.size)return;for(const[name,definition]of Object.entries(sampleDefinitions)){if(definition.lazy)continue;const pool=[];for(let i=0;i<definition.pool;i++){const audio=new Audio(definition.src);audio.preload='auto';audio.playsInline=true;audio.muted=muted;audio.load();pool.push(audio)}samplePools.set(name,{pool,index:0})}}
@@ -3808,10 +3810,11 @@ function verneRoomDetails(room){const seaGlass=new THREE.MeshStandardMaterial({c
       const preChessWorld=updateWorld;updateWorld=function(t,dt){preChessWorld(t,dt);chessGame.update(t,dt)};
     }
     // The rolling ladder (library-ladder.js) on the long bookcase's brass rail.
-    var libraryLadder=null;try{libraryLadder=window.createLibraryLadder?.({THREE,scene,interactables,sound,showNotice,player,camera,isReducedMotion:()=>reducedMotion})||null}catch(e){console.warn('ladder',e)}
+    var libraryLadder=null;try{libraryLadder=window.createLibraryLadder?.({THREE,scene,interactables,sound,showNotice,player,camera,isReducedMotion:()=>reducedMotion,
+      sample:(name,volume,rate)=>playSample(name,volume,rate),stopSample:name=>{soundscape?.stop([name]);const audio=samplePools.get(name)?.pool?.[0];if(audio&&!audio.paused){audio.pause();audio.currentTime=0}}})||null}catch(e){console.warn('ladder',e)}
     if(libraryLadder){
       const preLadderInteract=interact;interact=function(){if(focus&&!selected&&libraryLadder.interact(focus)){focus=null;ui.prompt.style.opacity=0;return}return preLadderInteract()};
-      const preLadderWorld=updateWorld;updateWorld=function(t,dt){preLadderWorld(t,dt);libraryLadder.update(t,dt)};
+      const preLadderWorld=updateWorld;updateWorld=function(t,dt){preLadderWorld(t,dt);libraryLadder.update(t,dt);if(!ladderHeard&&player.pos.y<3&&Math.abs(player.pos.z+15)<7&&Math.abs(player.pos.x-libraryLadder.x)<9&&samplePools.size){ladderHeard=true;ensureSample('ladderRoll');ensureSample('ladderSqueal')}};let ladderHeard=false;
       const preLadderActive=gameActive;gameActive=function(){return !libraryLadder.travelling&&preLadderActive()};
       const preLadderAllowed=allowed;allowed=function(x,z,y){if((y??player.pos.y)<1.5&&libraryLadder.blocks(x,z))return false;return preLadderAllowed(x,z,y)};
     }
