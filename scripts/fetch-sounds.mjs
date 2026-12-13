@@ -52,8 +52,11 @@ export const SOUNDS = [
   // has one Tahitian song in the public domain: Ute, sung by Tefanake, Reia and Moratai on a Mareva record of 1950,
   // heard now and then from along the shore.
   { key: 'tahiti-ute', room: 'tahiti', file: 'Ute (1950).ogg', start: 4, length: 45, kbps: 40 },
-  // The library ladder (13 December 2026): a sliding ladder rolling on its rail and stopping at the end. Surveyed.
-  { key: 'ladder-roll', room: 'main-library', categories: ['Creaking sounds', 'Squeaking sounds', 'PDSounds', 'Sounds of doors', 'Sounds of wheels'], search: ['squeak', 'squeaky', 'creak', 'creaky door', 'sliding door', 'rolling wheels', 'pulley', 'wheelbarrow', 'cart wheels', 'pram', 'hinge', 'roller'] },
+  // The library ladder (13 December 2026): Commons has no library ladder, so its ride is a veranda's sliding door
+  // running on its track, and the stop at the end of the rail a squeaky hinge.
+  { key: 'ladder-roll', room: 'main-library', file: 'Sliding door of veranda opening.ogg', start: 0, length: 5 },
+  { key: 'ladder-squeal', room: 'main-library', file: 'Squeaky door hinge.ogg', start: 'loudest', length: 3 },
+  { key: 'ladder-trolley', room: 'main-library', file: 'WWS Handleverrailtrolley.ogg', start: 'loudest', length: 8 },
 ];
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
