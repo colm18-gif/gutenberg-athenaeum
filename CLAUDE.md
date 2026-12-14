@@ -1327,17 +1327,12 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Room, the sunflower over the International Wing, the cat over Clio's corner…), each with a card saying where it leads.
   The hall's focus looks only at things within 7.6 m of their own position, so the signs and the sky's four picking
   planes stand at y 5 with their geometry raised to the ceiling, and carry `reach` 20.
-- Whimsy (13 December 2026, the owner's choice of three touches; each a startup module, no lights). Authors' birthdays
+- Whimsy (13 December 2026, the owner's choice of touches; the game played a move a night was taken out on 14 December 2026, at the owner's wish; each a startup module, no lights). Authors' birthdays
   (`author-birthdays.js`): on a writer's day of birth (`BIRTHDAYS`, only writers in the catalogue, a test checks, and
   only days well established: New Style for the Ukrainians; nobody known only by baptism or tradition), every copy of
   their books in a built room wears a red ribbon and bow, with a candle stub beside it on the shelf (hidden while the
   book is carried), and the first time that day the reader is in the Grand Hall a notice names them and their age
-  (`athenaeum-birthday-told`; `?birthday=MM-DD`). A game a move a night (`chess-game.js`): on a walnut games table of
-  its own in the east wing (`TABLE`, x 33.2, z 3.6, south of the way to the Restricted Catalogue's gate; the wing's
-  reading tables stand at eye height), Morphy against the Duke of Brunswick and Count Isouard at the Paris opera, 1858,
-  one full move a night (`MOVES`, from-to squares; a test replays it for legality and the mate), nineteen nights round
-  (pieces set out, seventeen moves, mate held a night), taken pieces in rows beside the board; its card quotes Through
-  the Looking-Glass (`ALICE`, checked against pg12) and opens it there (`?chess=N`). The rolling ladder
+  (`athenaeum-birthday-told`; `?birthday=MM-DD`). The rolling ladder
   (`library-ladder.js`): a brass rail along the long bookcase (x −10.55 to 10.55, y 6.85, in front of the top shelf),
   an oak ladder on it; RIDE THE LADDER climbs, rolls to the far end, squeals (recordings from Commons, `ladder-roll.ogg`, a
   rail trolley's wheels, and `ladder-squeal.ogg`, a hinge, lazy in game.js's `sampleDefinitions` and fetched when a reader
