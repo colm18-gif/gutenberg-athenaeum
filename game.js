@@ -1419,7 +1419,7 @@ var verneVoyages;
     function refreshBudgetLights(){budgetRefreshTimer-=.3;if(budgetRefreshTimer>0)return;budgetRefreshTimer=2;/* New lights only arrive with new rooms, so skip the scene walk unless it has changed. */const stamp=`${scene.children.length}:${renderer.info.memory.geometries}`;if(stamp===refreshBudgetLights.stamp)return;refreshBudgetLights.stamp=stamp;/* Lamps of a room that has been freed (marked by the room) are let go. */for(let i=performanceLights.length-1;i>=0;i--)if(performanceLights[i].userData.freed)performanceLights.splice(i,1);const known=new Set(performanceLights);const add=root=>root.traverse(object=>{if((object.isPointLight||object.isSpotLight)&&!object.userData.budgetFiller&&!known.has(object)){known.add(object);performanceLights.push(object)}});add(scene);for(const zone of Object.values(performanceZones))add(zone.group)}
 
     // Conversations keep the visitor in the room, with explicit, repeatable topics.
-    const SUPPORT_URL='https://buy.stripe.com/cNicN54M40hnejYdS283C00',KOFI_URL='https://ko-fi.com/libraryafterdark';let supportOpen=false;
+    const KOFI_URL='https://ko-fi.com/libraryafterdark';let supportOpen=false;
     let chatOpen=false,librarianGuideTarget=null,librarianGuideLabel='';
     function guideLibrarian(){const stops=[['west-wing',new THREE.Vector3(-16,0,-3),'the western shelves'],['east-wing',new THREE.Vector3(16,0,-3),'the eastern wing'],['upper-floor',new THREE.Vector3(14,0,8),'the stair to the upper floor'],['restricted-stacks',new THREE.Vector3(35,0,-2),'the open restricted gate'],['roof-garden',new THREE.Vector3(15,5,27),'the stair that continues upward']];const stop=stops.find(([room])=>!exploredRooms.has(room))||stops[Math.floor(Math.random()*stops.length)];librarianGuideTarget=stop[1];librarianGuideLabel=stop[2];librarianPause=0;return `“Walk with me. I’ll take you as far as ${stop[2]}; what you notice after that should remain your own discovery.”`}
     const chatTopics=[
@@ -1454,7 +1454,7 @@ var verneVoyages;
     function openJourneyPicker(options,onPick){const picker=$('#journeyPicker'),list=$('#journeyOptions');list.replaceChildren();chatOpen=true;dragging=false;for(const k in keys)keys[k]=false;player.vel.set(0,0,0);for(const option of options){const button=document.createElement('button');button.innerHTML=`<strong>${option.name}</strong><span>${option.line||''}</span>`;button.onclick=()=>{closeJourneyPicker();onPick(option.index)};list.append(button)}picker.classList.remove('hidden');document.exitPointerLock?.();list.querySelector('button')?.focus()}
     function closeJourneyPicker(){chatOpen=false;$('#journeyPicker').classList.add('hidden');ui.pause.classList.add('hidden');requestLookLock()}
     function closeChat(){chatOpen=false;$('#conversation').classList.add('hidden');ui.pause.classList.add('hidden');requestLookLock()}
-    function openSupport(){supportOpen=true;dragging=false;for(const k in keys)keys[k]=false;player.vel.set(0,0,0);$('#support').classList.remove('hidden');document.exitPointerLock?.();window.libraryAnalytics?.track('Support Box Opened');$('#supportStripe').focus()}
+    function openSupport(){supportOpen=true;dragging=false;for(const k in keys)keys[k]=false;player.vel.set(0,0,0);$('#support').classList.remove('hidden');document.exitPointerLock?.();window.libraryAnalytics?.track('Support Box Opened');$('#supportKofi').focus()}
     function closeSupport(){supportOpen=false;linkCardAction=null;supportDialog='#support';$('#support').classList.add('hidden');$('#linkCard').classList.add('hidden');ui.pause.classList.add('hidden');requestLookLock()}
     // A card that leads to a page elsewhere: its words and a real link, so the browser opens the new tab from the reader's
     // own click on it (a tab opened from the game loop, after the walk up to the card, is often blocked). Shares the
@@ -1467,7 +1467,7 @@ var verneVoyages;
       $('#linkCard').classList.remove('hidden');document.exitPointerLock?.();$('#linkCardGo').focus()}
     $('#closeLinkCard').addEventListener('click',closeSupport);
     $('#linkCardGo').addEventListener('click',event=>{if(!linkCardAction)return;event.preventDefault();const go=linkCardAction;linkCardAction=null;closeSupport();go()});
-    $('#supportStripe').href=SUPPORT_URL;$('#supportStripe').addEventListener('click',()=>window.libraryAnalytics?.track('Stripe Support Opened'));$('#supportKofi').href=KOFI_URL;$('#supportKofi').addEventListener('click',()=>window.libraryAnalytics?.track('Ko-fi Support Opened'));$('#closeSupport').addEventListener('click',closeSupport);
+    $('#supportKofi').href=KOFI_URL;$('#supportKofi').addEventListener('click',()=>window.libraryAnalytics?.track('Ko-fi Support Opened'));$('#closeSupport').addEventListener('click',closeSupport);
     function refreshChatTopics(){const options=$('#chatOptions');options.replaceChildren();const personal=libraryMemory.conversations(exploredRooms).map(item=>[item.label,()=>item.text]);for(const [label,reply] of [...personal,...chatTopics]){const button=document.createElement('button');button.textContent=label;button.onclick=()=>{$('#chatReply').textContent=reply();ui.notice.style.opacity=0};options.append(button)}}
     refreshChatTopics();
     $('#closeChat').onclick=closeChat;

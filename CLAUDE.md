@@ -1332,7 +1332,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   rail trolley's wheels, and `ladder-squeal.ogg`, a hinge, lazy in game.js's `sampleDefinitions` and fetched when a reader
   comes near; game.js's `sound` stands in until they load), and sets the reader down there
   (`travelling` locks walking and the module moves the camera, as the book lift does; its feet are solid, `blocks`).
-- The Library Restoration Fund box (`supportBox` in game.js, Light Another Lamp, three candles on its lid; its card offers Stripe and, since 14 December 2026, Ko-fi, `KOFI_URL`, suggested by the first donor) stands against
+- The Library Restoration Fund box (`supportBox` in game.js, Light Another Lamp, three candles on its lid; its card sends readers to Ko-fi, `KOFI_URL`, since 14 December 2026 (suggested by the first donor; it was a direct Stripe link before, and Ko-fi takes cards through the same Stripe account)) stands against
   the hall's east wall under the gallery, beside Poe's ebony clock (x 17.95, z 25.6, facing the hall; 6 December 2026, the
   owner's wish: it stood on the rug's west side). The serendipity machine (by the west long bookcase, its dial to the fire)
   was dressed that day: plinth, cornice, corner columns, a gilt arch with an open book, a hand and two gears that turn
