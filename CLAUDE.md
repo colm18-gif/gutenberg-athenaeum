@@ -218,6 +218,17 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   panels close and open on Atlantis with the word chalked on the basalt, and Plato's Critias (`nemo-atlantis`) is left on the
   music desk, found for good (`athenaeum-nemo-atlantis`; `?atlantis`). Every word given to Verne (`VERNE`) is checked against
   `texts/pg164.txt` by a test.
+- The Extraordinary Voyages furnished (`verne-voyages.js`, 14 December 2026, the owner's wish: the theme room `verne`,
+  x 184–256, z 46–94, was empty east of its shelves). Built with the room from game.js's `verneRoomDetails`, against the
+  long walls east of x 215.5 so the middle, the model Nautilus and the hatch's landing stay clear: on the north wall
+  Fogg's route on a drawn world map (coasts from `ATHENAEUM_LAND`), the whist table with two chairs (seats opening 103)
+  and Passepartout's carpet-bag, then the Columbiad in section and the projectile on its cradle; on the south wall
+  (pictures stand in front of the wainscot) the Nautilus in profile at 232 feet by 26 between two diving dresses, then
+  the way down from Sneffels to Stromboli, the raft of fossil wood, the granite tablet with A. S. in runes and the
+  Professor's kit; on the east wall, either side of the engraving, two panels after Hetzel's red and gold bindings.
+  All drawn, no light. Each card tells without quoting, says only what its book says (this translation of 18857 names
+  the Professor Hardwigg and the nephew Harry), and opens the book at `PASSAGES`; `verne-voyages.test.cjs` checks the
+  passages, the names and figures on the cards against the bundled texts, and the placing.
 - Walden Pond (`walden.js`, centre x 900, z −100; walkable within 32 m) is out through a glazed green garden door at the east
   end of the Naturalist's Cabinet's south wall, past the window and the writing table (`?room=walden`, `thoreau`, `concord`):
   Thoreau's clearing on a summer night, with the house (ten feet by fifteen, door at the south end, brick fireplace
