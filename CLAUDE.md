@@ -49,6 +49,17 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   the coat stand (`athenaeum-office-key`), and it opens the STAFF ONLY cupboard (dusters, a camp bed, the dusting rota) on
   Blades's The Enemies of Books (1302), found for good (`athenaeum-office-cupboard`; `?staffonly`). Blades's words
   (`BLADES`) are checked against pg1302. No lights added; the librarian's traces are invented.
+  The librarian's snug (14 December 2026, the owner's wish: a very small secret room with a book the librarian would be
+  embarrassed by): on the east bookcase, beside How to Open This Bookcase, the Minutes of the Library Committee, Vol. XIV
+  has the only worn spine; pulled, the bookcase (its own group, `eastCase`) rolls 2 m west and uncovers a low doorway in
+  the office's south wall (`SNUG`: the wall is built in three pieces round it) into a room 4 m by 2.9 behind it. Inside:
+  rose wallpaper, a rag rug, a sagging chintz armchair under a crocheted blanket (a seat, `registerSeat` passed in from
+  game.js), tartan slippers on a footstool, the butter biscuits (the office tin holds sewing things), cocoa, a lamp with
+  a fringed shade (drawn glow, no light), a wireless, a dressing-gown, and a sampler, IF FOUND, YOU SAW NOTHING. On the
+  chair's arm, Gibbon's Decline and Fall, Volume the Third; TAKE OFF THE JACKET finds Amanda McKittrick Ros's Irene
+  Iddesleigh (34181, shelf `office-snug`), found for good (`athenaeum-office-snug`, `athenaeum-office-irene`; `?snug`
+  shows both). A place of its own, `librarian-snug` (Hidden ways), with an ambience and a despatch-tube hint. Her words
+  (`ROS`) are checked against pg34181 (`librarian-snug.test.cjs`, which also walks a reader through the doorway).
 - Clio's gallery (`clio-gallery.js`, x 3900, z 300; `?room=clio-gallery`, `clio-room`, `cat-gallery`, `cats`; 12 December
   2026, the owner's wish): the real Clio's photographs, lent by her family, through a cat flap with CLIO over it low in the
   Grand Hall's west wall between her basket and the fireside armchair (`FLAP`, x −18.7, z −22.45; hung at startup and kept,

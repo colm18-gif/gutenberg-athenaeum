@@ -2136,7 +2136,7 @@ var verneVoyages;
       return covered;
     };
     document.addEventListener('visibilitychange',()=>{if(document.hidden&&rideAudio){rideAudio.pause();ridePlaying=false}});
-    const librarianOffice=window.createLibrarianOffice({THREE,scene,MAT,publicStone:entranceStone,publicParquet:parquetFloor.material,player,interactables,books,coverTexture,canvasTexture,showNotice,playSample,
+    const librarianOffice=window.createLibrarianOffice({THREE,scene,MAT,publicStone:entranceStone,publicParquet:parquetFloor.material,player,interactables,books,coverTexture,canvasTexture,showNotice,playSample,registerSeat,
       move:(x,z,yaw)=>{finishTrainPass();for(const k in keys)keys[k]=false;touchMoveX=touchMoveY=0;touchSprint=false;const spot=nearestWalkable(x,z)||{x,z};x=spot.x;z=spot.z;player.pos.set(x,0,z);player.vel.set(0,0,0);player.yaw=yaw;player.pitch=0;lastSafePosition.copy(player.pos);camera.position.set(x,1.72,z);camera.rotation.set(0,yaw,0,'YXZ');camera.updateMatrixWorld();focus=null}
     });
     const preOfficeFloor=floorHeight;floorHeight=function(x,z){return librarianOffice.floorAt(x,z)??preOfficeFloor(x,z)};
@@ -3152,7 +3152,7 @@ var verneVoyages;
     const titleCase=text=>text.toLowerCase().replace(/(^|[\s—-])([a-z])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(The|Of|In|A|For|Where|After|Past)\b/g,(w,_,i)=>i?w.toLowerCase():w).replace(/^./,c=>c.toUpperCase());
     const PLACE_GROUPS=[
       {title:'The Grand Hall and its wings',places:[['main-library','The Grand Hall'],['upper-floor','The upper gallery'],['roof-garden','The roof garden'],['camera-obscura','The camera obscura'],['clio-gallery','Clio’s gallery'],['christmas-parlour','The Christmas parlour'],['east-wing','The east wing'],['west-wing','The west wing'],['restricted-stacks','The restricted stacks'],['librarian-office','The librarian’s office'],['daily-room','The room of the day'],['learners-room','The English reading room'],['set-texts-room','The set texts room'],['chance-room','The Room of Chance'],['cinder-archive','The Cinder Archive'],['evening-room','The evening room'],['periodicals-room','The periodicals room'],['bindery','The bindery'],['irish-room','The Irish room'],['map-room','The map room'],['medicine-room','The medicine room'],['naturalist-room','The naturalist’s cabinet'],['austen-room','The Austen room'],['burns-room','The Burns room'],['canada-room','The Canadian room'],['waterford-room','The Waterford room'],['lilliput','Lilliput'],['brobdingnag','Brobdingnag'],['within-room','The room of books within books'],['international-wing','The International Wing']]},
-      {title:'Hidden ways',secret:true,places:[['portrait-room','The hidden reading room'],['tunnel','The breathing tunnel'],['archive','The final archive'],['below-catalogue','Below the catalogue'],['rabbit-room','The rabbit room'],['poe-room','The Poe room'],['lost-property','The Lost Property Office'],['afterdark-sorting','Staff · Sorting'],['uncatalogued','The Uncatalogued'],['afterdark-departures','Departures'],['explorers-anteroom','The explorers’ anteroom'],['arctic-room','The Arctic Room']]},
+      {title:'Hidden ways',secret:true,places:[['librarian-snug','The librarian’s snug'],['portrait-room','The hidden reading room'],['tunnel','The breathing tunnel'],['archive','The final archive'],['below-catalogue','Below the catalogue'],['rabbit-room','The rabbit room'],['poe-room','The Poe room'],['lost-property','The Lost Property Office'],['afterdark-sorting','Staff · Sorting'],['uncatalogued','The Uncatalogued'],['afterdark-departures','Departures'],['explorers-anteroom','The explorers’ anteroom'],['arctic-room','The Arctic Room']]},
       {title:'Quarters',places:[['quarter-britain','Britain and Ireland'],['quarter-americas','The Americas']]},
       {title:'Back ways',places:[['cellar-stair','The cellar stair'],['night-corridor','The night corridor'],['long-gallery','The long gallery'],['back-stair','The back stair'],['stacks-stair','The stacks stair'],['servants-passage','The servants’ passage'],['portage','The portage'],['sorting-corridor','The sorting corridor'],['homestead-stair','The Homestead Stair'],['stoa','The Stoa'],['coppermine-trail','The Coppermine Trail']]},
       {title:'Memory rooms',places:[['returning','Names in the Dust'],['quiet','The Longer Silence'],['unread','St—ll W—ting'],['repository','What Was Kept']]},
@@ -3175,6 +3175,7 @@ var verneVoyages;
     {const baseModulePlace=placeAt;placeAt=function(x,y,z){
       if(marsWorld?.contains(x,z))return 'mars';if(highStaircase.onMoon(x,z))return 'moon';if(highStaircase.contains(x,z))return Math.hypot(x-highStaircase.center.x,z-highStaircase.center.z)<14.2?'high-staircase':'rocket';
       const rail=nightRailway.zoneAt(x,z)?.key;if(rail)return RAIL_PLACES[rail]||'railway-platform';
+      if(librarianOffice.inSnug(x,z))return 'librarian-snug';
       if(librarianOffice.contains(x,z))return 'librarian-office';
       const curious=curiousDoors?.zoneAt(x,z);if(curious)return 'curious-'+curious.key;
       if(dailyRoom?.contains(x,z))return 'daily-room';

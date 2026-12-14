@@ -7,7 +7,16 @@
    lost keys says STAFF ONLY is missing; it is in the pocket of one of the seven cardigans on the coat stand, and it opens
    the STAFF ONLY cupboard, where the librarian keeps the dusters, a camp bed and The Enemies of Books (1302), found for
    good (athenaeum-office-key, athenaeum-office-cupboard; ?staffonly opens it). Every word given to Blades (`BLADES`) is
-   checked against texts/pg1302.txt by a test. No new lights; traces of the librarian are invented. */
+   checked against texts/pg1302.txt by a test. No new lights; traces of the librarian are invented.
+   The librarian's snug (14 December 2026, the owner's wish: a very small secret room with a book the librarian would be
+   embarrassed to be caught reading). On the east bookcase, beside How to Open This Bookcase, stands the dullest book in
+   the office, the Minutes of the Library Committee, with the only worn spine; pulled, the bookcase rolls aside on a low
+   doorway in the south wall (`SNUG`). Behind it: a sagging armchair under a crocheted blanket (a seat), slippers on a
+   footstool, the biscuits (the tin on the tea table holds sewing things), a cup of cocoa, a lamp with a fringed shade
+   (drawn, no light), and a sampler, IF FOUND, YOU SAW NOTHING. On the arm of the chair lies Gibbon's Decline and Fall,
+   Volume the Third; the jacket comes off Amanda McKittrick Ros's Irene Iddesleigh (34181, shelf `office-snug`), found for
+   good (athenaeum-office-snug, athenaeum-office-irene; ?snug shows both). Every word of hers (`ROS`) is checked against
+   the bundled text by a test. */
 (()=>{
   'use strict';
   const RULES=[
@@ -29,9 +38,13 @@
     'A voice, over the hiss of steam: “Signal box. The night train is running to time. To some time, at any rate.”'
   ];
   const BLADES=['Dust! it is all a delusion.','A most destructive Enemy of books has been the bookworm.'];
+  const ROS=['Sympathise with me, indeed! Ah, no! Cast your sympathy on the chill waves of troubled waters'];
   const KEY_KEY='athenaeum-office-key',CUPBOARD_KEY='athenaeum-office-cupboard',ENEMIES=1302;
-  window.createLibrarianOffice=function({THREE,scene,MAT,publicStone,publicParquet,player,interactables,books,coverTexture,canvasTexture,showNotice,move,playSample,storage=window.localStorage,search=location.search,analytics=window.libraryAnalytics}){
+  const SNUG_KEY='athenaeum-office-snug',IRENE_KEY='athenaeum-office-irene',IRENE=34181;
+  window.createLibrarianOffice=function({THREE,scene,MAT,publicStone,publicParquet,player,interactables,books,coverTexture,canvasTexture,showNotice,move,playSample,registerSeat=null,storage=window.localStorage,search=location.search,analytics=window.libraryAnalytics}){
     const cx=300,cz=-70,w=18,d=16,root=new THREE.Group();root.name='librarian-office';let built=false;
+    // The snug lies south of the office's south wall (z −62), behind the east bookcase, which slides west to show its door.
+    const SNUG={caseX:cx+5.6,slide:2,door0:cx+5.9,door1:cx+7.3,doorH:2.4,x0:cx+4.6,x1:cx+8.6,z0:cz+d/2+.225,z1:cz+d/2+3.1,h:2.7},SEAT_IDS=[1497,3207,5740,103,164,19103];
     const brassGlow=new THREE.MeshStandardMaterial({color:0xc39a52,emissive:0x6e4317,emissiveIntensity:.35,metalness:.45,roughness:.46});
     const paper=new THREE.MeshStandardMaterial({color:0xd4c394,roughness:.94}),ink=new THREE.MeshStandardMaterial({color:0x211713,roughness:.86}),frostedGlass=new THREE.MeshStandardMaterial({color:0xb8c2b2,transparent:true,opacity:.46,roughness:.5,metalness:.05});
     const add=(geometry,material,x,y,z,parent=root)=>{const mesh=new THREE.Mesh(geometry,material);mesh.position.set(x,y,z);parent.add(mesh);return mesh};
@@ -48,7 +61,7 @@
     const entranceLight=new THREE.PointLight(0xffbd72,10,7,2);entranceLight.position.set(0,3.8,.7);entrance.add(entranceLight);
 
     function build(){if(built)return;built=true;scene.add(root);
-      box(w,.42,d,MAT.wood,cx,-.21,cz);const floorGeometry=new THREE.PlaneGeometry(w-.3,d-.3),floorUV=floorGeometry.attributes.uv;for(let i=0;i<floorUV.count;i++)floorUV.setXY(i,floorUV.getX(i)*(w-.3)/37.8,floorUV.getY(i)*(d-.3)/61.8);const floorOverlay=add(floorGeometry,publicParquet,cx,.006,cz);floorOverlay.rotation.x=-Math.PI/2;box(w,.35,d,MAT.darkWood,cx,6.05,cz);box(w,6,.45,publicStone,cx,3,cz-d/2);box(w,6,.45,publicStone,cx,3,cz+d/2);box(.45,6,d,publicStone,cx-w/2,3,cz);box(.45,6,d,publicStone,cx+w/2,3,cz);box(w-.5,2.1,.12,MAT.wood2,cx,1.05,cz-d/2+.36);box(w-.5,.13,.18,MAT.darkWood,cx,2.06,cz-d/2+.43);
+      box(w,.42,d,MAT.wood,cx,-.21,cz);const floorGeometry=new THREE.PlaneGeometry(w-.3,d-.3),floorUV=floorGeometry.attributes.uv;for(let i=0;i<floorUV.count;i++)floorUV.setXY(i,floorUV.getX(i)*(w-.3)/37.8,floorUV.getY(i)*(d-.3)/61.8);const floorOverlay=add(floorGeometry,publicParquet,cx,.006,cz);floorOverlay.rotation.x=-Math.PI/2;box(w,.35,d,MAT.darkWood,cx,6.05,cz);box(w,6,.45,publicStone,cx,3,cz-d/2);{const a=cx-w/2,b=SNUG.door0,c=SNUG.door1,e=cx+w/2;box(b-a,6,.45,publicStone,(a+b)/2,3,cz+d/2);box(e-c,6,.45,publicStone,(c+e)/2,3,cz+d/2);box(c-b,6-SNUG.doorH,.45,publicStone,(b+c)/2,(6+SNUG.doorH)/2,cz+d/2)}box(.45,6,d,publicStone,cx-w/2,3,cz);box(.45,6,d,publicStone,cx+w/2,3,cz);box(w-.5,2.1,.12,MAT.wood2,cx,1.05,cz-d/2+.36);box(w-.5,.13,.18,MAT.darkWood,cx,2.06,cz-d/2+.43);
       const rug=add(new THREE.PlaneGeometry(10,7),new THREE.MeshStandardMaterial({color:0x4b2026,roughness:1}),cx,.015,cz);rug.rotation.x=-Math.PI/2;
       box(7,.35,3,MAT.darkWood,cx,1.38,cz-1);for(const dx of [-3,3])for(const dz of [-1.05,1.05])box(.28,1.4,.28,MAT.wood,cx+dx,.7,cz-1+dz);
       note(box(2.15,.08,1.45,paper,cx-1.5,1.61,cz-1),'The appointments ledger','Tomorrow is fully booked in several different handwritings, including yours.','READ');
@@ -58,7 +71,8 @@
       const plans=add(new THREE.PlaneGeometry(5.7,3.2),new THREE.MeshStandardMaterial({map:mapTex,roughness:.9}),cx,3.65,cz-d/2+.24);note(plans,'Plans of the library','Several wings are drawn beyond the paper. One pencilled line reaches the Moon.','STUDY');
       const cabinet=box(1.05,4.4,3.4,MAT.darkWood,cx+w/2-1.05,2.2,cz+1.6);for(let row=0;row<5;row++){const drawer=box(2.7,.58,.08,MAT.wood,cx+w/2-1.58,.65+row*.74,cz+1.6);drawer.rotation.y=Math.PI/2;note(drawer,row===2?'The drawer marked LOST KEYS':'A catalogue drawer',row===2?'Inside are keys labelled MOON, BELOW, TOMORROW, and STAFF ONLY. The last is missing.':'The cards describe rooms by the books they are still waiting for.','OPEN')}
       const clockFace=add(new THREE.CircleGeometry(.82,24),paper,cx-w/2+.24,3.75,cz-1);clockFace.rotation.y=Math.PI/2;note(clockFace,'The office clock','It has stopped at thirteen minutes past midnight, but the second hand still listens.');
-      for(const side of [-1,1]){box(4.4,4.5,.55,MAT.darkWood,cx+side*5.6,2.25,cz+d/2-.6);for(let row=0;row<4;row++)box(4.2,.1,.7,MAT.brass,cx+side*5.6,.55+row*1.05,cz+d/2-.7)}
+      box(4.4,4.5,.55,MAT.darkWood,cx-5.6,2.25,cz+d/2-.6);for(let row=0;row<4;row++)box(4.2,.1,.7,MAT.brass,cx-5.6,.55+row*1.05,cz+d/2-.7);
+      buildEastCase();buildSnug();
       const officeBooks=[1497,3207,5740,103,164,19103].map(id=>books.find(book=>book.id===id)).filter(Boolean);officeBooks.forEach((book,i)=>{const x=cx-6.8+(i%3)*1.2,z=cz+d/2-.95-(i>2?1.15:0),bm=box(.72,1,.14,new THREE.MeshStandardMaterial({map:coverTexture(book),roughness:.75}),x,.95+(i>2?1.1:0),z);bm.userData={type:'book',book,loaded:true,home:{position:bm.position.clone(),quaternion:bm.quaternion.clone(),parent:root}};interactables.push(bm)});
       const returnData={type:'librarian-office-exit',title:'Return to the east wing',author:'The office door remembers which side of the wall you entered from.',action:'RETURN'};
       const exit=box(2.4,3.9,.2,MAT.darkWood,cx,1.95,cz+d/2-.28);exit.userData=returnData;interactables.push(exit);officeDoorDetails(root,cx,1.95,cz+d/2-.15);for(const ex of [cx-1.34,cx+1.34])box(.18,4.2,.28,MAT.brass,ex,2.1,cz+d/2-.18);box(2.85,.18,.28,MAT.brass,cx,4.18,cz+d/2-.18);
@@ -185,11 +199,101 @@
       block(cx-4.5,cz-1.05,.8,1.9);
 
       // The east bookcase: a book that is not a lever.
-      const joke=box(.12,.86,.6,std({color:0x6a1a14,roughness:.6}),cx+4.2,.98+1.05,z1-.75);
-      note(joke,'How to Open This Bookcase','You pull it. Nothing happens. Inside, forty pages explain, kindly, that this is not that sort of bookcase. The last page adds: try the pockets.','PULL');
-      for(const side of [-1,1])block(cx+side*5.6,z1-.6,4.4,.7);
+      const joke=box(.12,.86,.6,std({color:0x6a1a14,roughness:.6}),-1.4,.98+1.05,-.15,eastCase.g);
+      note(joke,'How to Open This Bookcase','You pull it. Nothing happens. Inside, forty pages explain, kindly, that this is not that sort of bookcase. The last page adds: try the pockets.','PULL');eastCase.joke=joke;
+      if(snugOpen())openSnug(false);
+      block(cx-5.6,z1-.6,4.4,.7);
       block(x1-1.05,cz+1.6,1.2,3.5);// the catalogue cabinet
     }
+    // ---------- the librarian's snug, behind the east bookcase ----------
+    const SNUG_PARTS=[];let eastCase=null,snug=null;
+    const snugOpen=()=>get(SNUG_KEY)==='1'||/[?&]snug\b/.test(search),ireneFound=()=>get(IRENE_KEY)==='1'||/[?&]snug\b/.test(search);
+    const caseBlock={minX:SNUG.caseX-2.2,maxX:SNUG.caseX+2.2,minZ:cz+d/2-.95,maxZ:cz+d/2-.25};
+    function buildEastCase(){
+      const g=new THREE.Group();g.position.set(SNUG.caseX,0,cz+d/2-.6);root.add(g);eastCase={g,open:false,joke:null};
+      box(4.4,4.5,.55,MAT.darkWood,0,2.25,0,g);for(let row=0;row<4;row++)box(4.2,.1,.7,MAT.brass,0,.55+row*1.05,-.1,g);
+      // Spines nobody has ever pulled: committee reports, annual returns, the rules of the rules.
+      const dull=['ANNUAL RETURN','REPORT','MINUTES','RULES','RETURNS','ACCESSIONS','REPORT','CORRESPONDENCE','ESTIMATES','ANNUAL RETURN','INDEX','REPORT'];
+      const spines=plane(4.2,4.2,drawn((c,W,H)=>{c.clearRect(0,0,W,H);const tones=['#4a4a40','#3e4438','#5a5246','#44403a','#504a3e','#3a3e40'];let k=0;
+        for(let row=0;row<4;row++){const y1=H-(row*1.05+.6-.0)/4.2*H,hgt=.86/4.2*H;let x=6;while(x<W-30){const bw=22+((k*37)%17);if(row===1&&x>W*.78&&x<W*.84){x+=bw+2;k++;continue}
+          c.fillStyle=tones[k%tones.length];c.fillRect(x,y1-hgt,bw,hgt);c.fillStyle='rgba(200,180,120,.45)';c.fillRect(x,y1-hgt+14,bw,2);c.fillRect(x,y1-20,bw,2);
+          c.save();c.translate(x+bw/2+4,y1-hgt/2);c.rotate(-Math.PI/2);c.fillStyle='rgba(215,195,140,.55)';c.font='bold 11px Georgia';c.textAlign='center';c.fillText(dull[k%dull.length],0,0);c.restore();x+=bw+2;k++}}},512,512,{transparent:true}),0,2.2,-.285,Math.PI,g);
+      // The lever: the Minutes, with the only worn spine in the office.
+      const minutes=box(.13,.84,.5,std({color:0x55584a,roughness:.95}),1.37,1.65+.44,-.1,g);
+      const label=plane(.1,.62,drawn((c,W,H)=>{c.fillStyle='#55584a';c.fillRect(0,0,W,H);c.fillStyle='rgba(120,110,90,.5)';c.fillRect(0,H*.4,W,H*.25);c.save();c.translate(W/2+5,H/2);c.rotate(-Math.PI/2);c.fillStyle='#d4c08a';c.font='bold 15px Georgia';c.textAlign='center';c.fillText('MINUTES · VOL. XIV',0,0);c.restore()},40,256),1.37,1.65+.44,-.355,Math.PI,g);
+      for(const p of [minutes,label]){p.userData={type:'librarian-snug-lever',title:'Minutes of the Library Committee, Vol. XIV',author:'The dullest book in the office. Its spine, alone of all of them, is worn pale where a thumb goes.',action:'PULL'};interactables.push(p)}
+      eastCase.lever=[minutes,label];blockers.push(caseBlock)}
+    function buildSnug(){
+      const {x0,x1,z0,z1,h}=SNUG,mx=(x0+x1)/2,mz=(z0+z1)/2,sw=x1-x0,sd=z1-z0;const g=new THREE.Group();g.visible=false;root.add(g);snug={g,book:null,jacket:null};
+      const wallpaper=drawn((c,W,H)=>{c.fillStyle='#5e4438';c.fillRect(0,0,W,H);for(let y=0;y<H;y+=64)for(let x=(y/64%2)*32;x<W;x+=64){c.fillStyle='rgba(150,90,80,.5)';c.beginPath();c.arc(x+16,y+16,9,0,7);c.fill();c.fillStyle='rgba(90,110,70,.5)';c.beginPath();c.ellipse(x+28,y+24,7,3,.6,0,7);c.fill()}
+        c.fillStyle='rgba(60,40,30,.18)';for(let x=0;x<W;x+=128)c.fillRect(x,0,3,H)},256,256);wallpaper.map.wrapS=wallpaper.map.wrapT=THREE.RepeatWrapping;wallpaper.map.repeat.set(2,1.4);
+      box(sw+.4,.1,sd+.2,MAT.wood,mx,-.05,mz,g);box(sw+.4,.15,sd+.2,MAT.darkWood,mx,h+.07,mz,g);
+      box(sw+.4,h,.2,publicStone,mx,h/2,z1+.1,g);for(const x of [x0-.1,x1+.1])box(.2,h,sd+.2,publicStone,x,h/2,mz,g);
+      plane(sw,h-.1,wallpaper,mx,h/2,z1-.005,Math.PI,g);plane(sd,h-.1,wallpaper,x0+.005,h/2,mz,Math.PI/2,g);plane(sd,h-.1,wallpaper,x1-.005,h/2,mz,-Math.PI/2,g);
+      for(const x of [x0+.03,x1-.03])box(.04,.14,sd,MAT.darkWood,x,.07,mz,g);box(sw,.14,.04,MAT.darkWood,mx,.07,z1-.03,g);
+      const rug=plane(2.2,1.5,drawn((c,W,H)=>{const cols=['#7a3a3a','#3a5a6a','#a88a4a','#5a6a3a','#6a4a6a'];for(let i=0;i<29;i++){c.fillStyle=cols[i%5];c.beginPath();c.ellipse(W/2,H/2,W/2-i*3,H/2-i*3,0,0,7);c.fill()}},256,180),mx,.012,mz,0,g);rug.rotation.x=-Math.PI/2;
+      // The armchair, which has taken the librarian's shape.
+      const ch=new THREE.Group();ch.position.set(x0+.85,0,z1-.95);ch.rotation.y=Math.PI*.82;g.add(ch);
+      const chintz=std({color:0x8a5a62,roughness:1}),chintzDark=std({color:0x6a4048,roughness:1});
+      const cp=[box(1,.42,.9,chintzDark,0,.21,0,ch),box(.86,.14,.78,chintz,0,.44,.02,ch),box(1,.95,.22,chintz,0,.85,-.38,ch),box(.18,.62,.86,chintz,-.5,.55,0,ch),box(.18,.62,.86,chintz,.5,.55,0,ch)];
+      cp[1].rotation.x=-.06;cp[1].scale.y=.7;// sagging
+      const blanket=plane(.8,.9,drawn((c,W,H)=>{const cols=['#c84a3a','#e8b84a','#4a8a6a','#3a6aa8','#a84a8a','#e8e0c8'];const s=W/5;for(let i=0;i<5;i++)for(let j=0;j<6;j++){c.fillStyle='#2a2a2a';c.fillRect(i*s,j*s,s,s);for(let r=0;r<3;r++){c.fillStyle=cols[(i*3+j*2+r)%cols.length];c.fillRect(i*s+4+r*6,j*s+4+r*6,s-8-r*12,s-8-r*12)}}},200,240),0,.95,-.26,0,ch);blanket.rotation.x=-.1;cp.push(blanket);
+      if(registerSeat)registerSeat(cp,ch,new THREE.Vector3(0,1.12,.05),ch.rotation.y+Math.PI,{title:'The librarian’s armchair',author:'It has taken the shape of one particular person, who is not here, and would like you to know that.',bookIds:SEAT_IDS});
+      else for(const p of cp)note(p,'The librarian’s armchair','It has taken the shape of one particular person, who is not here.');
+      SNUG_PARTS.push({x:x0+.85,z:z1-.95,w:1.2,d:1.2});
+      // On its arm, the Decline and Fall, Volume the Third. The jacket fits a little loosely.
+      const jacket=new THREE.Group();jacket.position.set(.5,.88,.12);ch.add(jacket);
+      const jb=box(.2,.07,.3,std({color:0x2a3a5a,roughness:.7}),0,0,0,jacket);const jt=plane(.18,.28,drawn((c,W,H)=>{c.fillStyle='#2a3a5a';c.fillRect(0,0,W,H);c.strokeStyle='#c8a860';c.lineWidth=3;c.strokeRect(6,6,W-12,H-12);c.fillStyle='#e0c880';c.textAlign='center';c.font='bold 13px Georgia';
+        ['THE HISTORY','OF THE','DECLINE','AND FALL','OF THE','ROMAN','EMPIRE'].forEach((t,i)=>c.fillText(t,W/2,32+i*17));c.font='italic 12px Georgia';c.fillText('Volume the Third',W/2,H-38);c.font='11px Georgia';c.fillText('GIBBON',W/2,H-18)},128,200),0,.036,0,0,jacket);jt.rotation.x=-Math.PI/2;
+      for(const p of [jb,jt]){p.userData={type:'librarian-snug-jacket',title:'The Decline and Fall of the Roman Empire, Volume the Third',author:'Gibbon, very improving, and left open at the same page as last week. The jacket is a little loose on it, as if it were wrapped round some other book.',action:'TAKE OFF THE JACKET'};interactables.push(p)}
+      snug.jacket=jacket;snug.chair=ch;
+      // A footstool with the slippers, a side table with the lamp, the cocoa and the biscuits.
+      const tartan=std({map:canvasTexture((c,W,H)=>{c.fillStyle='#3a5a3a';c.fillRect(0,0,W,H);c.fillStyle='rgba(160,40,40,.6)';for(let i=0;i<W;i+=24){c.fillRect(i,0,6,H);c.fillRect(0,i,W,6)}c.fillStyle='rgba(230,200,90,.5)';for(let i=12;i<W;i+=48){c.fillRect(i,0,2,H);c.fillRect(0,i,W,2)}},96,96),roughness:1});
+      const fs=[box(.6,.32,.45,tartan,x0+1.15,.16,z1-1.95,g)];for(const dx of [-.12,.12]){const sl=box(.12,.07,.3,std({color:0x7a2a3a,roughness:1}),x0+1.15+dx,.355,z1-1.95,g);sl.rotation.y=dx*.8;fs.push(sl)}
+      for(const p of fs)note(p,'Slippers','Tartan slippers, worn through at one toe, on a tartan footstool, which nobody would choose. Somebody chose both.');
+      SNUG_PARTS.push({x:x0+1.15,z:z1-1.95,w:.7,d:.55});
+      const tbl=new THREE.Group();tbl.position.set(x1-.45,0,z1-2.15);g.add(tbl);
+      const tp=[add(new THREE.CylinderGeometry(.3,.3,.04,16),MAT.darkWood,0,.66,0,tbl),add(new THREE.CylinderGeometry(.03,.03,.64,8),MAT.darkWood,0,.32,0,tbl)];
+      const shade=add(new THREE.CylinderGeometry(.12,.2,.2,14,1,true),std({color:0xe8b878,emissive:0xe89a48,emissiveIntensity:.9,side:THREE.DoubleSide,roughness:.8}),-.1,1.08,-.08,tbl);
+      add(new THREE.CylinderGeometry(.025,.06,.38,8),MAT.brass,-.1,.86,-.08,tbl);
+      const fringe=add(new THREE.CylinderGeometry(.205,.205,.05,14,1,true),std({color:0xa87838,side:THREE.DoubleSide,roughness:1}),-.1,.96,-.08,tbl);
+      note(shade,'A lamp with a fringed shade','The only lamp in the library with a fringe. It is not in the inventory.');note(fringe,'A lamp with a fringed shade','The only lamp in the library with a fringe. It is not in the inventory.');
+      const glow=plane(1.6,1.4,drawn((c,W,H)=>{const r=c.createRadialGradient(W/2,H/2,4,W/2,H/2,W/2);r.addColorStop(0,'rgba(255,190,110,.55)');r.addColorStop(1,'rgba(255,190,110,0)');c.fillStyle=r;c.fillRect(0,0,W,H)},128,128,{transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,emissive:0xffb060,emissiveIntensity:.4}),x1-.02,1.2,z1-2.15,-Math.PI/2,g);
+      const cocoa=add(new THREE.CylinderGeometry(.06,.05,.1,12),std({color:0xe8e0d0,roughness:.5}),.12,.73,.06,tbl);note(cocoa,'A cup of cocoa','Still warm, with a skin on it. Whoever was sitting here left in a hurry, or heard footsteps.');
+      const tin=add(new THREE.CylinderGeometry(.14,.14,.1,18),std({color:0x23407a,metalness:.3,roughness:.4}),.08,.73,-.14,tbl);
+      for(let i=0;i<4;i++){const bisc=add(new THREE.CylinderGeometry(.045,.045,.015,12),std({color:0xd8a860,roughness:1}),.08+Math.cos(i*1.6)*.06,.79+i*.012,-.14+Math.sin(i*1.6)*.06,tbl);note(bisc,'The biscuits','Here they are. The tin on the office tea table holds needles and thread; this one holds the butter biscuits, and fewer than it did.')}
+      note(tin,'The biscuits','Here they are. The tin on the office tea table holds needles and thread; this one holds the butter biscuits, and fewer than it did.','OPEN');
+      for(const p of tp)note(p,'A small table','Just big enough for a lamp, a cup and a tin, which is all a person needs.');
+      SNUG_PARTS.push({x:x1-.45,z:z1-2.15,w:.7,d:.7});
+      // The sampler on the back wall.
+      const sampler=plane(.9,.7,drawn((c,W,H)=>{c.fillStyle='#efe6cc';c.fillRect(0,0,W,H);c.strokeStyle='#8a2a3a';c.lineWidth=6;c.setLineDash([6,4]);c.strokeRect(14,14,W-28,H-28);c.setLineDash([]);
+        c.fillStyle='#3a5a3a';for(let i=0;i<9;i++){c.beginPath();c.arc(40+i*(W-80)/8,40,5,0,7);c.fill()}c.fillStyle='#8a2a3a';c.textAlign='center';c.font='bold 30px Georgia';c.fillText('IF FOUND,',W/2,H*.48);c.fillText('YOU SAW NOTHING.',W/2,H*.68);
+        c.fillStyle='#3a5a3a';c.font='italic 16px Georgia';c.fillText('worked by the Librarian',W/2,H-34)},384,300),mx+.4,1.55,z1-.011,Math.PI,g);
+      box(.98,.78,.04,MAT.darkWood,mx+.4,1.55,z1+.01,g);
+      note(sampler,'A sampler','IF FOUND, YOU SAW NOTHING. Worked in cross-stitch, slowly, over a good many evenings, by the librarian.','READ');
+      // A wireless on a shelf, and a hook with a dressing-gown.
+      box(.9,.04,.3,MAT.darkWood,x1-.2,1.6,z1-1.2,g).rotation.y=Math.PI/2;
+      const wireless=box(.22,.32,.42,MAT.wood,x1-.2,1.78,z1-1.2,g);note(wireless,'A wireless','Turned down very low, and tuned to a serial about a governess and a stranger with a dark past. It has been going on for years.');
+      const gown=box(.1,1.25,.42,std({color:0x5a3a6a,roughness:1}),x0+.1,1.3,z1-2.3,g);box(.12,.3,.26,std({color:0x5a3a6a,roughness:1}),x0+.1,2.02,z1-2.3,g);add(new THREE.SphereGeometry(.035,8,6),MAT.brass,x0+.04,2.2,z1-2.3,g);note(gown,'A dressing-gown','Quilted, purple, and on a hook where no visitor could ever be expected to see it.');
+    }
+    function openSnug(announce=true){
+      if(!eastCase||eastCase.open)return;eastCase.open=true;snug.g.visible=true;caseBlock.minX-=SNUG.slide;caseBlock.maxX-=SNUG.slide;
+      for(const p of eastCase.lever){p.userData.author='Pulled out, it stays out, at an angle. Nobody has written up the minutes since.';p.userData.action='LOOK'}
+      if(eastCase.joke){eastCase.joke.userData.author='It turns out that this was that sort of bookcase after all. The book has not been told.';eastCase.joke.userData.action='READ'}
+      eastCase.lever[0].rotation.y=.25;eastCase.lever[1].visible=false;
+      const start=performance.now(),from=SNUG.caseX,to=SNUG.caseX-SNUG.slide,slide=()=>{const t=Math.min(1,(performance.now()-start)/(announce?1600:1));eastCase.g.position.x=from+(to-from)*t*t*(3-2*t);if(t<1)requestAnimationFrame(slide)};slide();
+      if(ireneFound())unjacket(false);
+      if(announce){put(SNUG_KEY,'1');analytics?.track?.('Secret Found',{secret:'office-snug'});playSample?.('doorOpen',.6,.55);
+        showNotice('Something behind the Minutes gives with a click. The whole bookcase rolls aside on castors that have been oiled more recently than anything else in the office, and behind it is a low doorway, with a lamp on.',12)}}
+    function unjacket(announce=true){
+      if(!snug||snug.book)return;snug.jacket.visible=false;
+      const book=books.find(b=>b.id===IRENE);if(!book)return;
+      const loose=box(.22,.02,.32,std({color:0x2a3a5a,roughness:.7}),.12,.5,.15,snug.chair);loose.rotation.y=.4;note(loose,'A loose jacket','The Decline and Fall, Volume the Third: only the jacket. Gibbon himself is somewhere else entirely.');
+      const bm=box(.22,.32,.05,new THREE.MeshStandardMaterial({map:coverTexture(book),roughness:.75}),.5,.9,.1,snug.chair);bm.rotation.set(-1.4,0,0);
+      bm.userData={type:'book',book,loaded:true,home:{position:bm.position.clone(),quaternion:bm.quaternion.clone(),parent:snug.chair}};interactables.push(bm);snug.book=bm;
+      if(!SEAT_IDS.includes(IRENE))SEAT_IDS.push(IRENE);
+      if(announce){put(IRENE_KEY,'1');analytics?.track?.('Secret Found',{secret:'office-irene'});playSample?.('pageTurn',.6,1.1);
+        showNotice(`The jacket slides off, and Gibbon is not inside it. It is ${book.title}, by ${book.author}, 1897, much read and turned down at a good many pages. The first words are underlined: “${ROS[0]}”. You saw nothing.`,18)}}
     function openCupboard(announce=true){
       if(!cupboard||cupboard.open)return;const c=cupboard;c.open=true;c.interior.visible=true;
       for(const p of c.parts){p.userData.title='STAFF ONLY';p.userData.author='The librarian’s cupboard: dusters, a camp bed, a hot-water bottle, and the dusting rota.';p.userData.action='LOOK'}
@@ -202,14 +306,25 @@
       const type=object?.userData?.type;
       if(type==='librarian-office-coats'){if(hasKey()){showNotice('Only a pencil stub and a bus ticket to nowhere in the pockets now. You have the key.',6)}else{put(KEY_KEY,'1');playSample?.('pageTurn',.5,1.6);showNotice('Seven cardigans, all the same cardigan. In the pocket of the fourth, which must be Thursday’s by the darn at the elbow, a key on a brass tag: STAFF ONLY.',10)}return true}
       if(type==='librarian-office-cupboard'){if(cupboard?.open){showNotice(object.userData.author,8)}else if(hasKey())openCupboard(true);else showNotice('Locked. STAFF ONLY. The keyhole is the shape of a key you do not have.',6);return true}
+      if(type==='librarian-snug-lever'){if(eastCase?.open)showNotice(object.userData.author,6);else openSnug(true);return true}
+      if(type==='librarian-snug-jacket'){unjacket(true);return true}
       if(type==='librarian-office-typewriter'){const line=RULES[ruleNext++%RULES.length];playSample?.('pageTurn',.35,2.2);showNotice(`The keys clatter, and the typewriter adds a line to CATALOGUING RULES (REVISED): ${line}`,10);return true}
       if(type==='librarian-office-tube'){showNotice(TUBE[tubeNext++%TUBE.length],10);return true}
       if(type==='librarian-office-object'&&/LOST KEYS/.test(object.userData.title)){showNotice(hasKey()?'Keys labelled MOON, BELOW, TOMORROW, and an empty hook for STAFF ONLY. You have that one.':object.userData.author,9);return true}
       return false}
-    function contains(x,z){return x>cx-w/2&&x<cx+w/2&&z>cz-d/2&&z<cz+d/2}
+    const inOffice=(x,z)=>x>cx-w/2&&x<cx+w/2&&z>cz-d/2&&z<cz+d/2;
+    function inSnug(x,z){return x>SNUG.x0&&x<SNUG.x1&&z>cz+d/2-.6&&z<SNUG.z1}
+    function contains(x,z){return inOffice(x,z)||!!eastCase?.open&&inSnug(x,z)}
     function floorAt(x,z){return contains(x,z)?0:null}
-    function allowed(x,z){const r=player.radius;if(!contains(x-r,z-r)||!contains(x+r,z+r))return false;const blocked=x>cx-3.9&&x<cx+3.9&&z>cz-2.7&&z<cz+.7;return !blocked&&!blockers.some(b=>x+r>b.minX&&x-r<b.maxX&&z+r>b.minZ&&z-r<b.maxZ)}
+    const hits=(list,x,z,r)=>list.some(b=>x+r>b.minX&&x-r<b.maxX&&z+r>b.minZ&&z-r<b.maxZ);
+    const snugBlocks=()=>SNUG_PARTS.map(p=>({minX:p.x-p.w/2,maxX:p.x+p.w/2,minZ:p.z-p.d/2,maxZ:p.z+p.d/2}));
+    function allowed(x,z){const r=player.radius;
+      if(inOffice(x-r,z-r)&&inOffice(x+r,z+r)){const blocked=x>cx-3.9&&x<cx+3.9&&z>cz-2.7&&z<cz+.7;return !blocked&&!hits(blockers,x,z,r)}
+      if(!eastCase?.open)return false;
+      // Through the doorway (its own wall's thickness), or inside the snug.
+      if(x-r>=SNUG.door0&&x+r<=SNUG.door1&&z>cz+d/2-.9&&z<SNUG.z0+.6)return !hits(blockers,x,z,r);
+      return x-r>SNUG.x0&&x+r<SNUG.x1&&z-r>SNUG.z0&&z+r<SNUG.z1&&!hits(snugBlocks(),x,z,r)}
     function interact(object){if(officeInteract(object))return true;const type=object?.userData?.type;if(type==='librarian-office-door'){build();move(cx,cz+4.8,Math.PI);showNotice('The office smells of dust, cold tea, and rain-damp correspondence. Nothing on the desk appears private enough to be accidental.',8);playSample?.('doorOpen',.85,.96);return true}if(type==='librarian-office-exit'){move(35, -11.1, Math.PI);showNotice('The east wing is exactly where the office left it.',5);playSample?.('doorOpen',.85,1);return true}if(type==='librarian-office-object'){showNotice(object.userData.author,10);return true}return false}
-    return {contains,floorAt,allowed,interact,entrance,build,rules:RULES,tube:TUBE,blades:BLADES,get cupboardOpen(){return !!cupboard?.open},get built(){return built}};
+    return {contains,inSnug:(x,z)=>!!eastCase?.open&&inSnug(x,z)&&z>cz+d/2,floorAt,allowed,interact,entrance,build,rules:RULES,tube:TUBE,blades:BLADES,ros:ROS,snug:SNUG,openSnug,unjacket,get snugOpen(){return !!eastCase?.open},get cupboardOpen(){return !!cupboard?.open},get built(){return built}};
   };
 })();
