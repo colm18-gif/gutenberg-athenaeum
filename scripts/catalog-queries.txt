@@ -1,6 +1,2 @@
-Irene ; ; 
-; Ros, Amanda ; 
-; McKittrick ; 
-Delina Delaney ; ; 
-page https://archive.org/advancedsearch.php?q=iddesleigh&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=year&fl%5B%5D=creator&rows=30&output=json
-page https://archive.org/advancedsearch.php?q=creator%3A%28Ros%2C+Amanda%29&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=year&rows=30&output=json
+wp Amanda McKittrick Ros
+wp Irene Iddesleigh
