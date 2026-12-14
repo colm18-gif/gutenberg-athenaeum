@@ -1,7 +1,7 @@
 // Written by scripts/new-books.mjs (the "New books" workflow): the checked Gutenberg number and word count of
 // each book in data/new-books.js, keyed by title. Books listed as missing could not be found. Do not edit by hand.
 window.ATHENAEUM_NEW_BOOKS_RESOLVED={
- "updated": "2026-12-12",
+ "updated": "2026-12-14",
  "books": {
   "The Moonstone": {
    "id": 155,
@@ -3427,6 +3427,10 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "Cat and Dog": {
    "id": 20868,
    "words": 27580
+  },
+  "Irene Iddesleigh": {
+   "id": 34181,
+   "words": 34086
   },
   "Letters on Natural Magic": {
    "id": 51645,
