@@ -194,7 +194,11 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   remembered there and doubted by some historians), an armchair by the fire and two chairs at the table (seats), a
   crystal chandelier (one InstancedMesh of drops; the room's one light). On the table, a plate of two blaas (29 November
   2026, after a Waterford reader said the room was half finished without one; `waterford-blaa`): one can be eaten, one
-  is always left, and the card keeps to Wikipedia's article (PGI, 19 November 2013; the Huguenot story doubted). The secret is the iron bell on the table:
+  is always left, and the card keeps to Wikipedia's article (PGI, 19 November 2013; the Huguenot story doubted). On the south
+  wall between the door and Strongbow hangs the Waterford News & Star's article of 15 December 2026 (page 36, Well!), which
+  pictured this room and its blaa (`NEWS`, `assets/pictures/waterford-news.jpg` and `-wall.jpg`, from the owner's photograph of
+  the page, flattened and cropped; not in `PICTURES`, which are public domain); READ THE ARTICLE opens it in the picture card,
+  and its card names the paper, not the journalist. The secret is the iron bell on the table:
   rung, the window shows Ardmore by night for a moment, and O'Brien's Round Towers of Ireland (`waterford-tower`, wrong
   about all of them, as its note says) is left on the table, found for good (`athenaeum-waterford-ardmore`;
   `?ardmore`). Cards say only what is well attested and quote nobody (`waterford.test.cjs`). Not on Gutenberg or
