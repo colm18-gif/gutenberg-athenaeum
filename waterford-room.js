@@ -171,14 +171,63 @@
       box(2.6,.08,.4,white,0,-1.44,.16,g);
       win={glassMat,quay,ardmore,until:0};
     }
-    // The chimneypiece in the west wall: white marble, a coal fire, and Boyle over the mantel.
+    // The chimneypiece in the west wall: veined white marble (plinths, jambs, a frieze with a centre tablet and paterae, a
+    // moulded shelf), a cast-iron register grate with an arched opening, a coal fire built as the Grand Hall's is (a bed of
+    // embers, lumps of coal, translucent flames that flicker), a slate hearth, a brass fender, the fire irons and a scuttle.
+    // No light of its own: the glow is drawn, and the room's one light stays the chandelier.
     function buildFireplace(x0,z){
-      const marble=std({color:0xf0ece2,roughness:.35}),black=std({color:0x161412,roughness:.6,metalness:.3});
-      const g=new THREE.Group();g.position.set(x0+.15,0,z);root.add(g);
-      const parts=[box(.3,1.3,.28,marble,.15,.65,-.85,g),box(.3,1.3,.28,marble,.15,.65,.85,g),box(.36,.14,2.1,marble,.18,1.36,0,g),box(.3,.26,1.5,marble,.15,1.16,0,g)];
-      box(.12,.9,1.2,black,.06,.45,0,g);const embers=box(.3,.16,.7,std({color:0x3a1208,emissive:0xff5a1a,emissiveIntensity:1.4,roughness:.8}),.22,.22,0,g);
-      box(.36,.06,1.3,black,.2,.1,0,g);fire=embers.material;
-      for(const part of [...parts,embers])mark(part,card('fire'));block(x0+.45,z,.9,2.3);
+      const veins=own(canvasTexture((c,W,H)=>{c.fillStyle='#f1ede4';c.fillRect(0,0,W,H);
+        for(let i=0;i<900;i++){c.fillStyle=`rgba(${190+Math.random()*40|0},${185+Math.random()*40|0},${175+Math.random()*40|0},.08)`;c.fillRect(Math.random()*W,Math.random()*H,6+Math.random()*30,4+Math.random()*20)}
+        for(let i=0;i<22;i++){let x=Math.random()*W,y=Math.random()*H,a=Math.random()*Math.PI;c.strokeStyle=`rgba(${80+Math.random()*40|0},${84+Math.random()*40|0},${92+Math.random()*30|0},${.35+Math.random()*.4})`;c.lineWidth=.8+Math.random()*2.4;c.beginPath();c.moveTo(x,y);
+          for(let k=0;k<40;k++){a+=(Math.random()-.5)*.7;x+=Math.cos(a)*9;y+=Math.sin(a)*9;c.lineTo(x,y)}c.stroke()}},512,512));
+      veins.wrapS=veins.wrapT=THREE.RepeatWrapping;
+      const marble=std({color:0xe4e0d6,map:veins,roughness:.28,metalness:.02}),iron=std({color:0x17150f,roughness:.55,metalness:.6}),slate=std({color:0x24262a,roughness:.75});
+      const brass=MAT.brass||std({color:0xb08a3a,roughness:.35,metalness:.85});
+      const g=new THREE.Group();g.position.set(x0+.15,0,z);root.add(g);const parts=[];const p=m=>{parts.push(m);return m};
+      // marble: plinths, jambs with a sunk panel, capital blocks with paterae, the frieze and its tablet, the shelf in two steps
+      for(const s of [-1,1]){const jz=s*.86;
+        p(box(.36,.16,.36,marble,.18,.08,jz,g));p(box(.3,1.08,.3,marble,.15,.7,jz,g));box(.02,.86,.16,marble,.31,.69,jz,g);
+        p(box(.34,.3,.34,marble,.17,1.39,jz,g));const patera=add(own(new THREE.CylinderGeometry(.08,.09,.03,20)),marble,.35,1.39,jz,g);patera.rotation.z=Math.PI/2;
+        const boss=add(own(new THREE.SphereGeometry(.035,12,8)),marble,.365,1.39,jz,g);boss.scale.x=.6}
+      p(box(.3,.3,1.38,marble,.15,1.39,0,g));p(box(.04,.2,.5,marble,.32,1.39,0,g));
+      const urn=add(own(new THREE.SphereGeometry(.055,14,10)),marble,.35,1.38,0,g);urn.scale.set(.5,1.2,1);
+      for(const s of [-1,1]){const swag=add(own(new THREE.TorusGeometry(.1,.012,6,14,Math.PI)),marble,.34,1.43,s*.13,g);swag.rotation.set(Math.PI,Math.PI/2,0)}
+      box(.38,.05,2.06,marble,.19,1.565,0,g);p(box(.44,.06,2.2,marble,.22,1.62,0,g));box(.46,.025,2.24,marble,.23,1.66,0,g);
+      // the register grate: an iron panel with an arched opening picked out in brass, cheeks, and a raised basket of bars
+      box(.04,1.24,1.42,iron,.09,.62,0,g);
+      const arch=add(own(new THREE.RingGeometry(.47,.52,28,1,0,Math.PI)),brass,.115,.62,0,g);arch.rotation.y=Math.PI/2;
+      for(const s of [-1,1]){box(.01,.62,.05,brass,.115,.31,s*.495,g);const cheek=box(.2,.62,.02,iron,.2,.31,s*.47,g);cheek.rotation.y=-s*.35}
+      for(const s of [-1,1])box(.05,.22,.05,iron,.34,.11,s*.4,g);box(.26,.03,.84,iron,.24,.13,0,g);
+      for(const y of [.2,.27,.34,.41]){const bar=add(own(new THREE.CylinderGeometry(.011,.011,.86,6)),iron,.37,y,0,g);bar.rotation.x=Math.PI/2}
+      for(let i=-3;i<=3;i++)box(.012,.3,.012,iron,.37,.29,i*.12,g);
+      for(const s of [-1,1]){const knob=add(own(new THREE.SphereGeometry(.03,10,8)),brass,.37,.45,s*.43,g)}
+      // the fire: a bed of embers, coal (dark lumps and glowing ones), flames
+      const emberMat=std({color:0x4a1308,emissive:0xff3b08,emissiveIntensity:2.4,roughness:.8});
+      const bed=add(own(new THREE.SphereGeometry(.5,14,8)),emberMat,.24,.2,0,g);bed.scale.set(.24,.16,.8);
+      const lump=own(new THREE.DodecahedronGeometry(.05,0)),coal=std({color:0x121110,roughness:.45,metalness:.25}),hot=std({color:0x3a1006,emissive:0xff4a10,emissiveIntensity:1.8,roughness:.7});
+      const dark=new THREE.InstancedMesh(lump,coal,34),glow=new THREE.InstancedMesh(lump,hot,18),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),v=new THREE.Vector3(),sc=new THREE.Vector3();
+      const fill=(mesh,n,lift)=>{for(let i=0;i<n;i++){const u=Math.random(),zz=(Math.random()-.5)*.76,heap=1-Math.abs(zz)/.42;v.set(.16+u*.2,.2+lift+Math.random()*.1*heap+.06*heap,zz);e.set(Math.random()*6,Math.random()*6,Math.random()*6);q.setFromEuler(e);const k=.7+Math.random()*.7;sc.set(k,k*.8,k);m4.compose(v,q,sc);mesh.setMatrixAt(i,m4)}mesh.instanceMatrix.needsUpdate=true;g.add(mesh)};
+      fill(dark,34,.06);fill(glow,18,.02);
+      const flameMats=[own(new THREE.MeshBasicMaterial({color:0xffae35,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false})),own(new THREE.MeshBasicMaterial({color:0xff5324,transparent:true,opacity:.65,blending:THREE.AdditiveBlending,depthWrite:false}))];
+      const flames=[];for(let i=0;i<7;i++){const h=.2+(i%2)*.12+(i===3?.08:0),flame=add(own(new THREE.ConeGeometry(.05+(i%3)*.015,h,10,1,true)),flameMats[i%2],.24+(i%3-1)*.03,.36+h/2,(i-3)*.095,g);flame.userData.phase=i*.83;flame.userData.y=.36;flame.userData.h=h;flames.push(flame)}
+      // drawn glow on the hearth and the fireback, no light
+      const glowTex=own(canvasTexture((c,W,H)=>{const r=c.createRadialGradient(W/2,H/2,0,W/2,H/2,W/2);r.addColorStop(0,'rgba(255,150,60,1)');r.addColorStop(.45,'rgba(255,90,20,.45)');r.addColorStop(1,'rgba(255,60,0,0)');c.fillStyle=r;c.fillRect(0,0,W,H)},128,128));
+      const glowMat=own(new THREE.MeshBasicMaterial({map:glowTex,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false}));
+      const pool=add(own(new THREE.PlaneGeometry(1.1,1.8)),glowMat,.62,.075,0,g);pool.rotation.x=-Math.PI/2;
+      const fireback=add(own(new THREE.PlaneGeometry(1.1,.8)),glowMat,.135,.42,0,g);fireback.rotation.y=Math.PI/2;
+      // slate hearth, brass fender, fire irons, a scuttle
+      box(.95,.07,2.3,slate,.47,.035,0,g);
+      const rail=(len,x,zz,along)=>{const r=add(own(new THREE.CylinderGeometry(.018,.018,len,8)),brass,x,.16,zz,g);if(along)r.rotation.x=Math.PI/2;else r.rotation.z=Math.PI/2;return r};
+      rail(1.9,.88,0,true);for(const s of [-1,1]){rail(.5,.63,s*.95,false);box(.5,.12,.012,brass,.63,.1,s*.95,g)}box(.012,.12,1.9,brass,.88,.1,0,g);
+      const stand=new THREE.Group();stand.position.set(.62,0,-1.25);g.add(stand);add(own(new THREE.CylinderGeometry(.09,.11,.03,16)),brass,0,.015,0,stand);add(own(new THREE.CylinderGeometry(.012,.012,.7,8)),brass,0,.36,0,stand);
+      add(own(new THREE.SphereGeometry(.03,10,8)),brass,0,.73,0,stand);
+      for(const [a,len] of [[0,.66],[2.1,.62],[4.2,.6]]){const tool=add(own(new THREE.CylinderGeometry(.008,.008,len,6)),iron,Math.cos(a)*.05,.35,Math.sin(a)*.05,stand);tool.rotation.set(Math.sin(a)*.08,0,-Math.cos(a)*.08);
+        add(own(new THREE.SphereGeometry(.016,8,6)),brass,Math.cos(a)*.07,.68,Math.sin(a)*.07,stand)}
+      const scuttle=new THREE.Group();scuttle.position.set(.7,0,1.3);scuttle.rotation.y=.4;g.add(scuttle);
+      add(own(new THREE.CylinderGeometry(.15,.12,.3,16)),brass,0,.17,0,scuttle);const lumps=add(own(new THREE.SphereGeometry(.13,10,6)),coal,0,.3,0,scuttle);lumps.scale.y=.35;
+      const handle=add(own(new THREE.TorusGeometry(.12,.01,6,16,Math.PI)),brass,0,.32,0,scuttle);handle.rotation.y=Math.PI/2;
+      fire={embers:emberMat,hot,glow:glowMat,flames};
+      for(const part of [...parts,bed])mark(part,card('fire'));block(x0+.6,z,1.1,2.4);
       hang('boyle',x0+.18,2.55,z,Math.PI/2,1.0);
       // An armchair turned to the fire: one of the library's seats.
       const chair=new THREE.Group();chair.position.set(x0+2.1,0,z+1.5);chair.rotation.y=-Math.PI/2-.5;root.add(chair);
@@ -309,7 +358,8 @@
       if(inside)activate();
       else if(root&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==root))unload();
       if(!root||!inside)return;
-      if(fire)fire.emissiveIntensity=1.25+.3*Math.sin(t*8.3)*Math.sin(t*3.1);
+      if(fire){const n=Math.random();fire.embers.emissiveIntensity=2.2+Math.sin(t*11)*.45+n*.3;fire.hot.emissiveIntensity=1.6+Math.sin(t*6.3)*.35+n*.2;fire.glow.opacity=.48+Math.sin(t*9)*.07+n*.05;
+        for(const flame of fire.flames){const d=flame.userData,k=1+Math.sin(t*10+d.phase)*.14+Math.sin(t*17+d.phase)*.07;flame.scale.set(1/k,k,1/k);flame.position.y=d.y+d.h*k/2;flame.rotation.x=Math.sin(t*7+d.phase)*.06}}
       if(win){const ardmore=t<win.until,map=ardmore?win.ardmore:win.quay;if(win.glassMat.map!==map){win.glassMat.map=win.glassMat.emissiveMap=map;win.glassMat.needsUpdate=true}}
       if(chandelier)chandelier.rotation.y=Math.sin(t*.3)*.03;
     }

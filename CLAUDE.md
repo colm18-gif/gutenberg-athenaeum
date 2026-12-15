@@ -192,7 +192,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   chimneypiece, and the plate of Boyle's air pump (1660) behind the model on its pedestal; LOOK CLOSELY opens each large.
   A case of old Waterford glass, the tricolour folded on the table (its card says the Waterford date of 7 March 1848 is
   remembered there and doubted by some historians), an armchair by the fire and two chairs at the table (seats), a
-  crystal chandelier (one InstancedMesh of drops; the room's one light). On the table, a plate of two blaas (29 November
+  crystal chandelier (one InstancedMesh of drops; the room's one light). The chimneypiece (15 December 2026, the owner's wish: it was plain blocks) is veined marble (a drawn texture) with plinths, paterae, a frieze tablet and a moulded shelf, round an arched cast-iron register grate; its coal fire is built like the Grand Hall's (an ember bed, coal as two InstancedMeshes, additive flames that flicker in `update`), with a drawn glow, a slate hearth, fender, fire irons and a scuttle. No light. On the table, a plate of two blaas (29 November
   2026, after a Waterford reader said the room was half finished without one; `waterford-blaa`): one can be eaten, one
   is always left, and the card keeps to Wikipedia's article (PGI, 19 November 2013; the Huguenot story doubted). On the south
   wall between the door and Strongbow hangs the Waterford News & Star's article of 15 December 2026 (page 36, Well!), which
