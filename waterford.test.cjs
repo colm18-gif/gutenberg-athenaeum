@@ -96,3 +96,11 @@ test('a blaa can be eaten, and one is always left for the next reader',()=>{
   assert.ok(h.r.interact(plate[0]));assert.match(h.notices.at(-1),/still warm/);
   assert.ok(h.r.interact(h.interactables.find(o=>o.userData?.type==='waterford-blaa')));assert.match(h.notices.at(-1),/next reader/);
 });
+
+test('the Waterford News & Star’s article hangs on the south wall and opens large',()=>{
+  const {r,interactables,pictures}=room();
+  for(const suffix of ['','-wall'])assert.ok(fs.existsSync(`assets/pictures/${r.news.file}${suffix}.jpg`),`${r.news.file}${suffix}.jpg`);
+  r.activate();const cutting=interactables.find(o=>o.userData.type==='waterford-news');assert.ok(cutting);assert.equal(cutting.userData.action,'READ THE ARTICLE');
+  assert.ok(r.interact(cutting));assert.match(pictures.at(-1).src,/waterford-news\.jpg$/);
+  assert.match(r.cards.news[1],/15 December 2026/);assert.doesNotMatch(r.cards.news[1]+r.news.credit,/Cox|Finnian/,'it names the paper, not the journalist');
+});

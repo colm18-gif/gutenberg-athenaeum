@@ -29,6 +29,8 @@
     boyle:{file:'waterford-boyle',credit:'The Shannon portrait of Robert Boyle, about 1689. Public domain, from Wikimedia Commons.'},
     airpump:{file:'waterford-airpump',credit:'Robert Boyle, New Experiments Physico-Mechanicall, Touching the Spring of the Air, 1660: the plate of his pneumatical engine. Public domain, from Wikimedia Commons.'}
   };
+  // The Waterford News & Star's page of 15 December 2026, photographed on the owner's table, flattened and cropped to the article.
+  const NEWS={file:'waterford-news',title:'Waterford News & Star, 15 December 2026',credit:'Waterford News & Star, Tuesday 15 December 2026, page 36 (Well!): the article as printed, photographed by the librarian.'};
   const CARDS={
     sign:['The Waterford room','Port Láirge: Waterford, founded by the Norse on the Suir in the tenth century and proud to be called Ireland’s oldest city, and its county, the Déise. Its saints, its scientist, its players and its patriots, in a room on the Mall.'],
     window:['The window on the Quay','The Quay at night, along the Suir, and at its end Reginald’s Tower: a round stone tower on the line of the old town wall, called Ireland’s oldest civic building, and the only monument in an Irish city that keeps a Norse name. It has been a fortress, a prison, a mint and a store. Painted for the library.'],
@@ -39,6 +41,7 @@
     airpump:['Boyle’s air pump','A model of the pneumatical engine Robert Hooke built for Boyle in 1659: a glass globe that could be pumped empty of air, to see what happened to a flame, a bell, a feather or a mouse inside. Boyle published the experiments in 1660. Look closer at his own plate of it.'],
     glass:['Old Waterford glass','George and William Penrose opened their glassworks on the quay at Waterford in 1783, and its cut decanters and glasses became famous. The works closed in 1851. The name was made again in the city from 1947.'],
     flag:['A tricolour, folded','Green, white and orange. Waterford remembers 7 March 1848 as the day Thomas Francis Meagher flew a tricolour from the Wolfe Tone Confederate Club at 33 The Mall, and a plaque there says so; some historians now doubt it was the first. That April he brought one home from Paris and presented it in Dublin. It has been the flag of Ireland since 1937.'],
+    news:['Waterford News & Star, 15 December 2026','The Waterford News & Star wrote about the library in Well!, its pages of Waterford entertainment and lifestyle news, on page 36 of its issue of Tuesday 15 December 2026, under the headline Blaa, Basque Handball and Books: The Library After Dark, with a picture of this room and the blaa on its table. It is framed here, in the room it photographed.'],
     fire:['The fire','A coal fire in a white marble chimneypiece, of the kind the Georgian houses of the Mall were built with.'],
     blaa:['A blaa','Waterford’s own: a soft, doughy white roll, square, with white flour shaken over it before it is baked. It is eaten mainly at breakfast with butter, or as a breakfast blaa with egg, rasher and sausage. On 19 November 2013 the European Commission gave the Waterford blaa Protected Geographical Indication. Some say the Huguenots brought it at the end of the seventeenth century; others doubt it.'],
     bell:['A small iron bell','A hand-bell of the kind the early Irish saints carried, square-sided, of riveted iron. The library cannot say whose it is.'],
@@ -99,6 +102,7 @@
       hang('strongbow',cx+2.7,2.35,z1-.17,Math.PI,3.1);
       hang('meagher',cx-3.4,2.3,z0+.17,0,1.05);
       hang('power',cx+3.4,2.3,z0+.17,0,1.05);
+      hangNews(cx-1.65,1.85,z1-.17);
       buildGlassCase(cx+5.4,z0+.55);
       buildAirPump(cx-5.4,z0+.6);
       buildTable(cx,cz+.6,tower[0]||null);
@@ -114,6 +118,14 @@
       const mat=std({color:0x7a7468,roughness:.9}),sheet=mark(add(own(new THREE.PlaneGeometry(width,height)),mat,0,0,.03,g),data);
       try{new THREE.TextureLoader().load(`${pictures}${PICTURES[key].file}-wall.jpg`,texture=>{if(!root)return texture.dispose?.();texture.colorSpace=THREE.SRGBColorSpace;own(texture);mat.map=texture;mat.color?.set?.(0xd8d2c4);mat.needsUpdate=true;
         const image=texture.image;if(image?.width&&image?.height){const k=(image.height/image.width)/(height/width);sheet.scale.y=k;frame.scale.y=(height*k+.16)/(height+.16)}})}catch(e){}
+    }
+    // The Waterford News & Star's article, framed in black on the south wall between the door and Strongbow; READ THE ARTICLE opens it large.
+    function hangNews(x,y,z){
+      const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=Math.PI;root.add(g);const width=.8,height=width*1560/1440;
+      const data={type:'waterford-news',title:CARDS.news[0],author:CARDS.news[1],action:'READ THE ARTICLE'};
+      mark(box(width+.12,height+.12,.04,MAT.darkWood||std({color:0x2c1c12,roughness:.6}),0,0,0,g),data);
+      const mat=std({color:0xe8e2d2,roughness:.9});mark(add(own(new THREE.PlaneGeometry(width,height)),mat,0,0,.025,g),data);
+      try{new THREE.TextureLoader().load(`${pictures}${NEWS.file}-wall.jpg`,texture=>{if(!root)return texture.dispose?.();texture.colorSpace=THREE.SRGBColorSpace;own(texture);mat.map=texture;mat.color?.set?.(0xe0dbcf);mat.needsUpdate=true})}catch(e){}
     }
     // The window: the Quay at night along the Suir, and Reginald's Tower at its end; or, for a moment, Ardmore.
     function drawQuay(c,W,H){
@@ -280,6 +292,7 @@
         if(left.length>1){left[0].visible=false;for(const m of left[0].children){const i=interactables.indexOf(m);if(i>=0)interactables.splice(i,1)}showNotice(`${data.title}: ${data.author} You take one, and it is still warm.`,12)}
         else showNotice(`${data.title}: ${data.author} One is left on the plate, for the next reader.`,12);return true}
       if(data.type==='waterford-picture'){const p=PICTURES[data.picture];if(showPicture)showPicture({kicker:'THE WATERFORD ROOM',title:data.title,src:`${pictures}${p.file}.jpg`,caption:data.author,credit:p.credit});else showNotice(`${data.title}: ${data.author}`,12);return true}
+      if(data.type==='waterford-news'){if(showPicture)showPicture({kicker:'THE WATERFORD ROOM',title:NEWS.title,src:`${pictures}${NEWS.file}.jpg`,caption:data.author,credit:NEWS.credit});else showNotice(`${data.title}: ${data.author}`,13);return true}
       if(data.type==='waterford-card'){showNotice(`${data.title}: ${data.author}`,data.author.length>240?15:10);return true}
       return false;
     }
@@ -300,7 +313,7 @@
       if(win){const ardmore=t<win.until,map=ardmore?win.ardmore:win.quay;if(win.glassMat.map!==map){win.glassMat.map=win.glassMat.emissiveMap=map;win.glassMat.needsUpdate=true}}
       if(chandelier)chandelier.rotation.y=Math.sin(t*.3)*.03;
     }
-    return {contains,floorAt,allowed,interact,update,enter,activate,unload,catalogue,room:ROOM,groups:GROUPS,own:OWN,ownNotes:OWN_NOTES,cards:CARDS,pictures:PICTURES,arrival:ARRIVAL,seatBooks:seatIds,
+    return {contains,floorAt,allowed,interact,update,enter,activate,unload,catalogue,room:ROOM,groups:GROUPS,own:OWN,ownNotes:OWN_NOTES,cards:CARDS,pictures:PICTURES,news:NEWS,arrival:ARRIVAL,seatBooks:seatIds,
       get built(){return !!root},get books(){return books.slice()},get found(){return !!bell?.found||wasFound()},zoneAt:(x,z)=>contains(x,z)?'waterford-room':null};
   };
 })();
