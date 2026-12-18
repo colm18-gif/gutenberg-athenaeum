@@ -1596,7 +1596,7 @@ var verneVoyages;
     function floorHeight(x,z){if(x>-17.8&&x<17.8&&z>-67.8&&z<-40.2)return basementFloorY;/* Under the gallery: the hall's floor for a reader on the ground, the gallery's for one up on it. */if(x>11&&x<19&&z>=16&&z<30.7&&galleryReaderY<2.5)return 0;if(x>11.4&&x<17.2&&z>=27&&z<37)return 5+(z-27)*.5;if(x>-16.7&&x<16.7&&z>=37&&z<61)return 10;if(x>12&&x<18&&z>=6&&z<16)return (z-6)*.5;if(x>11&&x<19&&z>=16)return 5;if(x>=19&&x<28&&z>16&&z<24)return 5;return 0}
     function allowed(x,z,y=floorHeight(x,z)){if(x<-142.5||x>257.5||z<-68||z>130)return false;const inBasement=x>-17.8&&x<17.8&&z>-67.8&&z<-40.2,inMain=Math.abs(x)<=19&&Math.abs(z)<=31,inRight=x>19&&x<37&&z>-14&&z<10,inLeft=x>-37&&x<-19&&z>-14&&z<10,inRestricted=x>=37&&x<57&&z>-12&&z<8,inSecret=x<-37&&x>-52&&z>-12&&z<6&&secretOpen>.72,inPortrait=x>19&&x<28&&z>16&&z<24,inTunnel=x<-52&&x>-62&&z>-5&&z<-1&&tunnelOpen>.72,inArchive=x<-62&&x>-72&&z>-8&&z<2&&finalDoorOpen>.72,inNightRoom=x>-141.8&&x<-78.2&&z>-59.8&&z<9.8,inMemoryRoom=!!memoryZoneAt(x,z),inThemeRoom=!!themeZoneAt(x,z),inRoofStairs=x>11.4&&x<17.2&&z>26.5&&z<37.5,inRoof=x>-16.7&&x<16.7&&z>=37&&z<61;if(!inBasement&&!inMain&&!inRight&&!inLeft&&!inRestricted&&!inSecret&&!inPortrait&&!inTunnel&&!inArchive&&!inNightRoom&&!inMemoryRoom&&!inThemeRoom&&!inRoofStairs&&!inRoof)return false;const floorY=floorHeight(x,z);for(const c of nearbyColliders(x,z)){if(c.inactive||floorY<c.minY||floorY>c.maxY)continue;if(x+player.radius>c.minX&&x-player.radius<c.maxX&&z+player.radius>c.minZ&&z-player.radius<c.maxZ)return false}return true}
     function gameActive(){return !chatOpen&&!supportOpen&&!settingsOpen&&!controlsOpen&&started&&(!selected||carryingBook)&&ui.reader.classList.contains('hidden')&&ui.journal.classList.contains('hidden')&&ui.pause.classList.contains('hidden')}
-    let readingStarted=false,engagedSeconds=0,lastRoom=null;
+    let readingStarted=false,engagedSeconds=0,lastRoom=null,viewRoom=null,viewSeconds=0;
     function analyticsRoom(){return placeAt(player.pos.x,player.pos.y,player.pos.z)}
     function placeAt(x,y,z){const memory=memoryZoneAt(x,z),theme=themeZoneAt(x,z);
       if(memory)return memory.key;if(theme)return theme.key;
@@ -1611,6 +1611,8 @@ var verneVoyages;
         engagedSeconds++;if(engagedSeconds===300)window.libraryAnalytics?.track('Engaged 5 Minutes');
         if(engagedSeconds===600)window.libraryAnalytics?.track('Engaged 10 Minutes');}
       if(!gameActive())return;const room=analyticsRoom();
+      // A place the reader has stayed in for three seconds is sent as a page view (doorways passed through are not).
+      if(room!==viewRoom){viewRoom=room;viewSeconds=0}else if(++viewSeconds===3){let title=room;try{title=PLACE_INFO[room]?.label||room}catch(e){}window.libraryAnalytics?.view?.(room,title.replace(/^the /,'The '))}
       if(room!==lastRoom){lastRoom=room;if(!exploredRooms.has(room)){
         exploredRooms.add(room);localStorage.setItem('athenaeum-explored-rooms',JSON.stringify([...exploredRooms]));renderJournal();announceCharted?.(room);window.libraryAnalytics?.track('Room Explored',{room});}}
     },1000);

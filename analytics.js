@@ -15,10 +15,14 @@ const CLOUDFLARE_BEACON_TOKEN = '10c90b1abbfe4fe9a38a09f48adbfc7b';
 
 (() => {
   if (location.hostname !== 'libraryafterdark.space') {
-    window.libraryAnalytics = { track() {}, allowRooms() {} };
+    window.libraryAnalytics = { track() {}, allowRooms() {}, view() {} };
     return;
   }
   const pending = [];
+  // Rooms are also sent as page views (/room/<place>), so that Umami's bounce rate, visit duration and Pages report
+  // follow readers from room to room: the library is one page, and events alone never count against a bounce.
+  let lastView = null;
+  const pageView = (place, title) => payload => ({ ...payload, url: '/room/' + place, title });
   let failed = false;
   const script = document.createElement('script');
   script.async = true;
@@ -29,7 +33,7 @@ const CLOUDFLARE_BEACON_TOKEN = '10c90b1abbfe4fe9a38a09f48adbfc7b';
   script.setAttribute('data-exclude-hash', 'true');
   script.onload = () => {
     if (typeof window.umami?.track === 'function') {
-      for (const [name, data] of pending) window.umami.track(name, data);
+      for (const [name, data] of pending) name ? window.umami.track(name, data) : window.umami.track(data);
     }
     pending.length = 0;
   };
@@ -60,6 +64,16 @@ const CLOUDFLARE_BEACON_TOKEN = '10c90b1abbfe4fe9a38a09f48adbfc7b';
   window.libraryAnalytics = {
     // The library adds the names of its later rooms (the railway, the staircase, the island...) at startup.
     allowRooms(ids) { for (const id of ids || []) if (label(id)) rooms.add(id); },
+    // A page view for a place the reader has settled in: its id is one the library registers, its title the
+    // library's own name for it. The same place twice running is sent once.
+    view(place, title) {
+      if (!label(place) || place === lastView) return;
+      lastView = place;
+      const name = typeof title === 'string' && /^[\p{L}\p{N} '’·&,.()-]{1,80}$/u.test(title) ? title : place;
+      const view = pageView(place, name + ' · The Library After Dark');
+      if (typeof window.umami?.track === 'function') window.umami.track(view);
+      else if (!failed && pending.length < 100) pending.push([null, view]);
+    },
     track(name, props) {
       // Validate before sending or buffering early events.
       if (!allowed.includes(name)) return;

@@ -80,6 +80,36 @@ assert.equal(later.events[3][1].journey, 'crusoe-island');
 assert.equal(JSON.stringify(later.events[4][1]), '{}');
 assert.equal(JSON.stringify(later.events[5][1]), '{"how":"share"}');
 
+// Rooms go as page views at /room/<place>, once each time the reader settles somewhere new; a bad place or title
+// sends nothing of its own, and views made before Umami has loaded are sent when it does.
+const viewing = run('libraryafterdark.space');
+const v = viewing.context.window.libraryAnalytics;
+v.view('irish-room', 'The Irish Room');
+v.view('irish-room', 'The Irish Room');
+v.view('Not A Place', 'x');
+v.view('poe-room', 'someone@example.com');
+assert.equal(viewing.events.length, 2);
+const sent = viewing.events.map(([f]) => f({ website: 'w', url: '/', title: 'The Library After Dark', referrer: 'r' }));
+assert.equal(sent[0].url, '/room/irish-room');
+assert.equal(sent[0].title, 'The Irish Room · The Library After Dark');
+assert.equal(sent[0].referrer, 'r', 'the rest of the page view is Umami\'s own');
+assert.equal(sent[1].url, '/room/poe-room');
+assert.equal(sent[1].title, 'poe-room · The Library After Dark', 'an unexpected title falls back to the place id');
+v.view('irish-room');
+assert.equal(viewing.events.length, 3, 'coming back to a room is a new page view');
+const early = run('libraryafterdark.space', false);
+early.context.window.libraryAnalytics.view('main-library', 'The Grand Hall');
+early.context.window.libraryAnalytics.track('Library Entered');
+const flushed = [];
+early.context.window.umami = { track: (...args) => flushed.push(args) };
+early.appended[0].onload();
+assert.equal(flushed.length, 2);
+assert.equal(flushed[0][0]({}).url, '/room/main-library');
+assert.equal(flushed[1][0], 'Library Entered');
+run('localhost').context.window.libraryAnalytics.view('main-library');
+const game = fs.readFileSync(require('node:path').join(__dirname, 'game.js'), 'utf8');
+assert.match(game, /libraryAnalytics\?\.view\?\.\(room/, 'the library sends the room it has settled in');
+
 // The Cloudflare beacon loads only on the live site with a well-formed token, beside Umami.
 const cfToken = '0123456789abcdef0123456789abcdef';
 assert.equal(run('localhost', true, cfToken).appended.length, 0);
