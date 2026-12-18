@@ -973,6 +973,10 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 14981,
    "words": 45265
   },
+  "A Description of the Coasts of East Africa and Malabar": {
+   "id": 38253,
+   "words": 84246
+  },
   "Mirabilia descripta: The Wonders of the East": {
    "id": 65474,
    "words": 32936
@@ -5715,7 +5719,6 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
  "missing": [
   "Benito Cereno",
   "History of the Expedition under the Command of Captains Lewis and Clark, Vol. 1.",
-  "A Description of the Coasts of East Africa and Malabar",
   "The Necessity of Atheism",
   "The Mahabharata of Krishna-Dwaipayana Vyasa",
   "Maha-bharata: The Epic of India",
