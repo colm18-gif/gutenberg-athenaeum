@@ -1,2 +1,83 @@
-wp Amanda McKittrick Ros
-wp Irene Iddesleigh
+subject? cartograph
+subject? ^maps
+subject? geography.*history
+subject? discoveries in geography
+subject? explorers
+subject? voyages and travels.*early works
+subject? utopias
+subject? imaginary places
+subject? imaginary voyages
+subject? surveying
+subject? navigation
+subject? globes
+art of writing ; stevenson ; en
+my first book ; ; en
+histor ; herodotus ; en
+journal ; columbus ; en
+marco polo ; polo ; en
+discovery of america ; fiske ; en
+william smith ; phillips ; en
+travels in the interior ; park, mungo ; en
+news from nowhere ; morris ; en
+herland ; gilman ; en
+prisoner of zenda ; hope ; en
+atlantis ; donnelly ; en
+erewhon ; butler ; en
+looking backward ; bellamy ; en
+utopia ; more ; en
+flatland ; abbott ; en
+treasure island ; stevenson ; en
+king solomon ; haggard ; en
+lost world ; doyle ; en
+islandia ; ; en
+gulliver ; swift ; en
+map ; ; en
+atlas ; ; en
+chart ; ; en
+geograph ; ; en
+mercator ; ; en
+ptolemy ; ; en
+maury ; maury ; en
+physical geography of the sea ; ; en
+mason.*dixon ; ; en
+ordnance survey ; ; en
+great trigonometrical ; ; en
+history of the conquest of mexico ; prescott ; en
+heart of darkness ; conrad ; en
+last journals ; livingstone ; en
+missionary travels ; livingstone ; en
+through the dark continent ; stanley ; en
+voyages ; cook ; en
+journal ; tasman ; en
+voyage ; vancouver ; en
+voyage to terra australis ; flinders ; en
+journals ; mackenzie ; en
+mungo park ; ; en
+eric the red ; ; en
+vinland ; ; en
+brendan ; ; en
+ibn batuta ; ; en
+hakluyt ; ; en
+purchas ; ; en
+geography ; humboldt ; en
+cosmos ; humboldt ; en
+personal narrative ; humboldt ; en
+north-west passage ; ; en
+travels ; bruce ; en
+lost cities ; ; en
+the riddle of the sands ; childers ; en
+hunting of the snark ; carroll ; en
+commons? Tabula Peutingeriana
+commons? Peutinger table complete
+commons? Ebstorf map
+commons? Ebstorfer Weltkarte
+commons? Psalter map
+commons? Fra Mauro map
+commons? Cantino planisphere
+commons? Henricus Martellus world map
+commons? Martellus 1491
+commons? Gough Map
+commons? Nuremberg Chronicle world map
+commons? Schedel world map 1493
+commons? T and O map Isidore 1472
+commons? Isidore Etymologiae Augsburg 1472 map
