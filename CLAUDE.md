@@ -1423,13 +1423,27 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   owner's wish: it stood on the rug's west side). The serendipity machine (by the west long bookcase, its dial to the fire)
   was dressed that day: plinth, cornice, corner columns, a gilt arch with an open book, a hand and two gears that turn
   (fast while the lever is pulled; `userData.turns` keeps them out of the static batches).
+- Door lamps and the hall's layout (`door-lamps.js`, 18 December 2026, the owner's wish, after an audit found the hall's
+  doors small, dark and alike from where readers arrive, and the north half of the hall hidden from the rug). Each room's
+  door off the hall and its wings (`DOORS`) has a brass bracket lamp either side (drawn shades and halos, no light), a
+  warm line of light under the leaf with a fan of it on the boards, and over most of them a medallion with the room's sign
+  (quill, newspaper, boat, harp, compass rose, open book, moon) and its name on a gilt board beneath, read across the
+  hall; signs and names are one atlas each (eight cells: a ninth sign needs a wider atlas). The Long Corridor (Havisham's
+  clock), the International Wing (its lintel) and the Room of the Day (its plate) keep their own and get lamps only; the
+  Evening Room keeps its lantern. In the wings the lamps light the alleys' ends where the Map Room, English Reading Room
+  and Evening Room doors stand. The hall-side leaves are painted in `LIBRARY_DOOR_COLOURS`. The long bookcase's middle
+  case has an arch through its two lowest shelves (`shelf(...,arch)`: planks, back, books and filler stop at the piers,
+  two colliders), so the north wall shows from the rug through it, over the globe; the two side cases were moved in from
+  x ±15 to x ±12.4, clear of the doors along the side walls. The tour has a step after the first book, "Now turn round",
+  done when the reader faces south, since readers arrive with the south wall's doors behind them (`door-lamps.test.cjs`).
 - The Grand Hall has no columns (all sixteen were taken out on 14 November 2026, at the owner's wish: they cluttered the
   floor and half blocked the Gastronomic Athenaeum's door). Don't put them back; hang things on the walls instead.
 - Doors come from the shared kit in `library-doors.js`. A room behind a door is given `doorKit` and hangs both sides of
   its door with `doorKit.hang(parent,{data,mark,...look})` (`color`, `glazed`, `planked`, `plain`, `fanColor`, `frame`,
   `cornice`, `pediment`; no light of its own), then lets the reader through with `doorKit.pass(data.kit,data,go)` so
-  the leaf swings first. On the Grand Hall's side, a room's door is the library's walnut with its name gilded on the glass
-  (`...doorKit.readingRoom('THE X ROOM','sub line')` after the room's own look); the room's side keeps its colours. Mark the hall side of a door so it is not among the room's own parts, or it stops answering
+  the leaf swings first. On the Grand Hall's side, a room's door has its name gilded on the glass
+  (`...doorKit.readingRoom('THE X ROOM','sub line')` after the room's own look), painted in the room's colour if
+  door-lamps.js's `LIBRARY_DOOR_COLOURS` gives one (since 18 December 2026), else the library's walnut; the room's side keeps its colours. Mark the hall side of a door so it is not among the room's own parts, or it stops answering
   once the room is freed. A room's way out carries a brass plate naming the room it opens on; where that is not the
   Grand Hall, pass `onward:'towards the Grand Hall'` too, for a second line beneath (a test lists them).
 - Performance matters (many visitors are on phones): merge static parts by material, use `InstancedMesh`, avoid

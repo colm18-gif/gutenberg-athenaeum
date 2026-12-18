@@ -168,9 +168,10 @@
     // Doors built inside a room are dropped from the kit once the room has been freed.
     const attached=object=>{for(let depth=0;object.parent&&depth<24;depth++)object=object.parent;return object.isScene===true};let pruneIn=4;
     function update(dt){pruneIn-=dt;if(pruneIn<0){pruneIn=4;for(let i=doors.length-1;i>=0;i--){const d=doors[i];if(attached(d.group))d.placed=true;else if(d.placed)doors.splice(i,1)}}for(const d of doors){if(d.target===0&&d.open===0)continue;d.elapsed=(d.elapsed||0)+dt;const goal=d.target;d.open+=Math.sign(goal-d.open)*Math.min(Math.abs(goal-d.open),dt*2.2);const e=d.open*d.open*(3-2*d.open);d.pivot.rotation.y=d.swing*e;d.portal.set(d.open>.01);if(d.spill)d.spill.intensity=e*7;if(d.fan)d.fan.material.emissiveIntensity=1.25+e*.8;if(d.target===1&&d.elapsed>=d.hold&&d.onOpened){const cb=d.onOpened;d.onOpened=null;cb()}if(d.target===1&&d.elapsed>d.hold+.9)d.target=0}}
-    // The Grand Hall's side of a room behind a door: the library's own walnut, with the room's name gilded on the glass,
-    // so the hall reads as one library rather than a street of front doors. (The room's side keeps its own colours.)
-    const readingRoom=(title,sub='')=>({style:'walnut',color:null,frame:null,fanColor:null,fanlight:false,pediment:false,glazed:false,planked:false,plain:false,gilt:{title,sub},width:1.9,height:3.1});
+    // The Grand Hall's side of a room behind a door: the library's own door, with the room's name gilded on the glass.
+    // Since 18 December 2026 (the owner's wish, so the hall's doors no longer look alike from across it) a door listed in
+    // door-lamps.js's LIBRARY_DOOR_COLOURS is painted in its room's colour; the rest stay walnut. (The room's side keeps its own colours.)
+    const readingRoom=(title,sub='')=>({style:'walnut',color:window.LIBRARY_DOOR_COLOURS?.[title]??null,frame:null,fanColor:null,fanlight:false,pediment:false,glazed:false,planked:false,plain:false,gilt:{title,sub},width:1.9,height:3.1});
     return {build,hang,open,pass,update,doors,makePortal,drawAfterPortal,paint,readingRoom};
   };
 })();
