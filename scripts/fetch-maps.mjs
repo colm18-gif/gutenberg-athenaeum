@@ -44,7 +44,17 @@ export const MAPS = [
   { key: 'cantino', files: ['Cantino planisphere (1502).jpg', 'Cantino Planisphere 1502.jpg', 'Cantino planisphere.jpg', 'Planisferio de Cantino.jpg'], search: 'Cantino planisphere 1502', exclude: /detail|crop|brazil|africa|india/i, minSize: 2000 },
   { key: 'gough', files: ['Gough Kaart (hoge resolutie).jpg', 'GoughMap ca 1360.jpg'], search: 'Gough Map Britain', exclude: /Birmingham|Ordnance|Berkshire/i, minSize: 1000 },
   { key: 'nuremberg', files: ['Nuremberg Chronicle World Map 1493 Cornell CUL PJM 1002 02.jpg', '1493 map of the world by Hartmann Schedel.jpg', 'Schedel weltkarte.jpg'], search: 'Nuremberg Chronicle world map 1493', exclude: /secunda|asia|india|venice|florence|jerusalem|hierosolima/i, minSize: 3000 },
-  { key: 't-o', files: ['T and O map Guntherus Ziner 1472.jpg', 'Etymologiae Guntherus Ziner 1472.jpg'], search: 'T and O map Guntherus Ziner 1472', exclude: /bw\b/i, minSize: 600 }
+  { key: 't-o', files: ['T and O map Guntherus Ziner 1472.jpg', 'Etymologiae Guntherus Ziner 1472.jpg'], search: 'T and O map Guntherus Ziner 1472', exclude: /bw\b/i, minSize: 600 },
+  // Added 18 December 2026, for teaching: maps from beyond Europe, and not all on paper. The Kangnido (the Ryūkoku copy,
+  // 1402) hangs at its real size; Tupaia's chart, a Cheonhado, a Marshallese stick chart and Holm's drawing of the
+  // Ammassalik wooden maps lie on the table of maps from elsewhere. Each file's page was read through the Catalogue lookup.
+  // (The Kangnido photograph is the Kyujanggak's copy, with its printed caption: 158 × 168 cm. The caption was cut off by
+  // hand after the download.)
+  { key: 'kangnido', file: 'Korean World Map (1402).jpg', minSize: 2000 },
+  { key: 'tupaia', file: "Tupaia's map, c. 1769.jpg", minSize: 2000 },
+  { key: 'cheonhado', file: 'Cheonhado 天下圖 Color.jpg', minSize: 2000 },
+  { key: 'stick-chart', file: 'Marshall Islands stick chart, Rebbelib type. LOC 2010586182.jpg', minSize: 2000 },
+  { key: 'holm-ammassalik', file: 'Holm1887p250 Trækort.png', minSize: 1200 }
 ];
 
 // Pictures for the reading rooms' walls, fetched the same way into assets/pictures (pictures.json for the credits).

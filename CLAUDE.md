@@ -1030,6 +1030,18 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   fra-mauro.jpg recompressed under 1.2 MB. Shelves stand three rows high, with new books (Wright's Leardo map,
   Stevenson's globes, Putnam's charts, Marco Polo, Benjamin of Tudela, Barbosa, Jordanus, Dampier, Park, News from
   Nowhere, Niels Klim…) and some of the library's own (Cook, Darwin, Gulliver, Treasure Island…).
+  For teaching (18 December 2026, the owner's wish, to make the hall useful to those who teach or study cartography): in
+  the open floor south-east of the way in, a lectern (`LECTERN`, THE SHAPE OF THE WORLD) draws the library's coasts on
+  five projections (`PROJECTIONS`: plate carrée, Mercator, Gall–Peters, Mollweide, azimuthal equidistant), with Tissot's
+  circles; its wheel (`map-projection`) turns to the next, and a test checks each stretches as it should. Beside it a
+  glazed case, HOW MAPS WERE MADE (`MADE`): Gunter's chain, compass and log line, mariner's astrolabe and theodolite on
+  the left, and the pen, woodcut, copper plate and lithographic stone on the right, each with a card. South-west of the
+  way in, a plane table with a survey begun and a waywiser (`PLANE`), and the table MAPS FROM ELSEWHERE (`OTHER`,
+  `ELSEWHERE`, not to scale): Tupaia's chart (British Library), a Cheonhado (Yeungnam), a Marshallese rebbelib (Library of
+  Congress) and Holm's drawing of the Ammassalik wooden maps. The Kangnido hangs on the north wall at its real size
+  between Hereford and Waldseemüller: the photograph on Commons is the Kyujanggak's copy of the Ryūkoku copy (its own
+  printed caption says so and gives 158 × 168 cm; the caption was cut off by hand). The plates' sheet grows a row for
+  each two maps (`PLATE_ROWS`). No lights were added.
 - The Antipodes (`antipodes.js`, x −330, z −290; the well at x −330, z −420) is reached through the Earth, not a door: turn
   the great globe in the middle of the Grand Hall (x 0, z −9.6) and a trapdoor opens at its foot; stepping in, the reader
   falls down a well like Alice's (shelves, cupboards, maps on pegs, the marmalade jar) past the glowing centre, turns over,

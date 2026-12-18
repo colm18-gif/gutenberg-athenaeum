@@ -317,5 +317,61 @@
   "licence": "Public domain",
   "description": "T and O style mappa mundi (map of the known world) from the first printed version of Isidorus' Etymologiae (Kraus 13). The book was written in 623 and first printed in 1472 at Augsburg by one Günther Zainer (Guntherus Ziner), Isidor's sketch thus becoming the oldest printed map of the occident. Note: T-O-maps are typically displayed \"East-up\", show Jerusalem at the center and the paradise at the o",
   "credit": "This image has been extracted from another file"
+ },
+ "kangnido": {
+  "file": "Korean World Map (1402).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Korean_World_Map_(1402).jpg",
+  "width": 2048,
+  "height": 1916,
+  "artist": "Joseon dynasty",
+  "date": "1402",
+  "licence": "Public domain",
+  "description": "Korean World Map (1402)",
+  "credit": "https://i.redd.it/7x8ybwtu0lxz.jpg",
+  "cropped": "the photograph’s printed caption cut away"
+ },
+ "tupaia": {
+  "file": "Tupaia's map, c. 1769.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tupaia%27s_map,_c._1769.jpg",
+  "width": 2048,
+  "height": 1376,
+  "artist": "James Cook",
+  "date": "circa 1769 date QS:P571,+1769-00-00T00:00:00Z/9,P1480,Q5727902",
+  "licence": "Public domain",
+  "description": "Tupaia's chart of the islands surrounding Tahiti in Oceania",
+  "credit": "British Library, London. https://alchetron.com/Tupaia-(navigator)-1088442-W#- http://www.britishempire.co.uk/images4/tupaiamaplarge.jpg http://www.strangehistory.net/blog/wp-content/uploads/2011/03/tupaia-map.jpg"
+ },
+ "cheonhado": {
+  "file": "Cheonhado 天下圖 Color.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cheonhado_%E5%A4%A9%E4%B8%8B%E5%9C%96_Color.jpg",
+  "width": 2048,
+  "height": 1992,
+  "artist": "Unknown author Unknown author",
+  "date": "17 th century date QS:P,+1650-00-00T00:00:00Z/7",
+  "licence": "Public domain",
+  "description": "Cheonhado_天下圖 Korean world map. It is stored at Yeungnam University",
+  "credit": "17th century Korean circular map.]"
+ },
+ "stick-chart": {
+  "file": "Marshall Islands stick chart, Rebbelib type. LOC 2010586182.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Marshall_Islands_stick_chart,_Rebbelib_type._LOC_2010586182.jpg",
+  "width": 2048,
+  "height": 1900,
+  "artist": "Unknown author Unknown author",
+  "date": "1920s date QS:P,+1920-00-00T00:00:00Z/8",
+  "licence": "Public domain",
+  "description": "Title and date supplied by cataloger. Available also through the Library of Congress Web site as a raster image. Model housed in a cloth covered box with a clear plastic cover. Square rebbelib used by the Marshallese to navigate the Pacific Ocean by canoe off the coast of the Marshall Islands. Indicates sailing directions for atolls and islands in both the Ratak (eastern) and Ralik (western) chain",
+  "credit": "https://www.loc.gov/item/2010586182/"
+ },
+ "holm-ammassalik": {
+  "file": "Holm1887p250 Trækort.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Holm1887p250_Tr%C3%A6kort.png",
+  "width": 800,
+  "height": 1440,
+  "artist": "Gustav Holm, Vilhelm Garde",
+  "date": "1887",
+  "licence": "Public domain",
+  "description": "Wooden maps of the east coast of Greenland collected by Gustav Holm's expedition circa 1883. Original caption: \"Trækort.\"",
+  "credit": "https://books.google.com/books?id=iDspAAAAYAAJ"
  }
 }

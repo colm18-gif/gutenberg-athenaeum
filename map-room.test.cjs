@@ -37,7 +37,7 @@ test('the Map Room loads before the game and is wired in like the other rooms be
 });
 
 test('every map has a card, a public-domain image in two sizes, and a place in the room',()=>{
-  const {r}=room(),keys=[...r.hang.map(h=>h[0]),...r.table.map(t=>t[0])];
+  const {r}=room(),keys=[...r.hang.map(h=>h[0]),...r.table.map(t=>t[0]),...r.elsewhere.map(e=>e[0])];
   assert.equal(new Set(keys).size,keys.length,'each map hangs once');assert.deepEqual([...keys].sort(),Object.keys(r.maps).sort());
   const fetched=[...fetcher.slice(fetcher.indexOf('export const MAPS'),fetcher.indexOf('export const PICTURES')).matchAll(/key: '([a-z-]+)'/g)].map(m=>m[1]);assert.deepEqual([...fetched].sort(),[...keys].sort(),'scripts/fetch-maps.mjs fetches each of them');
   for(const key of keys){
@@ -47,7 +47,7 @@ test('every map has a card, a public-domain image in two sizes, and a place in t
     assert(info.drawn||/^https:\/\/commons\.wikimedia\.org\//.test(info.page),`${key}: credited to its Commons page`);
     for(const file of [`assets/maps/${key}.jpg`,`assets/maps/${key}-wall.jpg`]){assert(fs.existsSync(file),file);assert(fs.statSync(file).size<1.2e6,`${file} is small enough for phones`)}
   }
-  const total=fs.readdirSync('assets/maps').reduce((n,f)=>n+fs.statSync('assets/maps/'+f).size,0);assert(total<21e6,'all the maps together stay modest (only the wall copies load with the room; a large copy only when looked at)');
+  const total=fs.readdirSync('assets/maps').reduce((n,f)=>n+fs.statSync('assets/maps/'+f).size,0);assert(total<23e6,'all the maps together stay modest (only the wall copies load with the room; a large copy only when looked at)');
 });
 
 test('every new book on its shelves has a note of three sentences, and each shelf fits',()=>{
@@ -111,15 +111,15 @@ test('the viewer gives each map its real size and the holder of the copy shown, 
 test('below the gallery every map of known size hangs at its real size, as Matthew Edney suggested',async()=>{
   const {r,player}=room();player.pos.set(r.door.x,0,r.door.z+3);r.update(1);await flush();
   const face=key=>r.frames.find(f=>f.key===key).face.scale,eps=1e-6;
-  for(const f of r.frames){const [w,h]=r.space(r.hang.find(e=>e[0]===f.key)||[f.key]);
+  for(const f of r.frames){
     if(f.real){const [sw,sh]=r.sizes[f.key].map(v=>v/100);assert(Math.abs(f.maxW-sw)<eps&&Math.abs(f.maxH-sh)<eps,`${f.key} is given its own size`);
       assert(f.face.scale.x<=sw+eps&&f.face.scale.y<=sh+eps&&(Math.abs(f.face.scale.x-sw)<eps||Math.abs(f.face.scale.y-sh)<eps),`${f.key} fills its real size one way`);
       if(f.high)assert(['ebstorf','peutinger'].includes(f.key),`${f.key}: only the two too large for below the gallery hang at their real size above it`);else assert(f.g.position.y<4.4,`${f.key} hangs below the gallery`)}
-    else assert(f.high||f.key==='catalan',`${f.key}: only the maps above the gallery and the Catalan detail are not to scale`)}
+    else assert(f.high||f.key==='catalan'||r.elsewhere.some(e=>e[0]===f.key),`${f.key}: only the maps above the gallery, the Catalan detail and the maps from elsewhere are not to scale`)}
   for(const key of Object.keys(r.sizes))if(key!=='catalan')assert(r.frames.find(f=>f.key===key).real,`${key} has a size, so it hangs at it`);
   // His example: Waldseemüller's of 1507 is larger than Mercator's of 1569, and both are wall maps, beside each other.
   assert(face('waldseemuller').x>face('mercator').x);
-  const north=r.hang.filter(e=>e[1]==='north'&&!e[3]).map(e=>e[0]);assert.equal(north.join(),'hereford,waldseemuller,mercator,ricci,smith');
+  const north=r.hang.filter(e=>e[1]==='north'&&!e[3]).map(e=>e[0]);assert.equal(north.join(),'hereford,kangnido,waldseemuller,mercator,ricci,smith');
   assert(Math.abs(north.indexOf('waldseemuller')-north.indexOf('mercator'))===1);
   // The atlas maps across the hall are all smaller than any printed wall map.
   const atlas=r.hang.filter(e=>e[1]==='east'&&!e[3]).map(e=>e[0]);assert(atlas.length>=6);
@@ -180,4 +180,39 @@ test('the gallery can be walked: up the stair from its foot, round the ring, and
   player.pos.set((s.x0+s.x1)/2,0,s.z0-.7);assert(!r.allowed((s.x0+s.x1)/2,s.z0+.2),'not onto the stair from its side');
   // The Medicine Room's door, under the stair's landing, is still reached from the floor.
   player.pos.set(cx+w/2-1.1,0,cz+d/2-2.1);assert(r.allowed(cx+w/2-1.1,cz+d/2-2.1)&&r.floorAt(cx+w/2-1.1,cz+d/2-2.1)===0);
+});
+
+test('for teaching: five projections that stretch as they should, how maps were made, and maps from elsewhere',async()=>{
+  const {r,player,interactables,notices}=room();player.pos.set(r.door.x,0,r.door.z+3);r.update(1);await flush();
+  const P=key=>r.projections.find(p=>p.key===key),rad=Math.PI/180;
+  assert.equal(r.projections.map(p=>p.key).join(),'equirectangular,mercator,gall-peters,mollweide,azimuthal');
+  for(const p of r.projections)assert.equal(p.card.split(/(?<=[a-z0-9”’)I][.!?])\s+(?=[A-ZÁÉÍÓÚ“])/).length,3,`${p.key}: three sentences`);
+  // Mercator: at 60° a small square is twice as wide as at the equator, and keeps its shape (as tall as it is wide).
+  {const m=P('mercator'),e=.01,cell=lat=>{const [x0,y0]=m.at(0,lat),[x1]=m.at(e,lat),[,y1]=m.at(0,lat+e);return [x1-x0,y1-y0]};
+    const [w0,h0]=cell(0),[w60,h60]=cell(60);assert(Math.abs((w60/h60)/(w0/h0)-Math.cos(60*rad))<.01,'conformal: the cell keeps the globe’s shape');assert(Math.abs(h60/h0-2)<.01,'twice as tall at 60°, and so twice as large across on the globe’s scale')}
+  // Gall–Peters and Mollweide keep areas: a cell of a degree at 60° has half the area of one at the equator, as on the globe.
+  for(const key of ['gall-peters','mollweide','equirectangular']){const p=P(key),e=.5,area=lat=>{const [x0,y0]=p.at(0,lat),[x1]=p.at(e,lat),[,y1]=p.at(0,lat+e);return Math.abs((x1-x0)*(y1-y0))};
+    const ratio=area(60)/area(0);if(key==='equirectangular')assert(Math.abs(ratio-1)<.02,'the plate carrée gives every cell the same area');else assert(Math.abs(ratio-Math.cos(60.25*rad)/Math.cos(.25*rad))<.02,`${key} is equal-area`)}
+  // The azimuthal: the equator is half way out, and distance from the pole is even.
+  {const a=P('azimuthal'),[x,y]=a.at(37,0);assert(Math.abs(Math.hypot(x,y)-.5)<1e-9);assert(Math.abs(Math.hypot(...a.at(0,45))-.25)<1e-9)}
+  // The lectern turns through all five and back.
+  const lectern=interactables.find(o=>o.userData.type==='map-projection');assert(lectern,'the lectern');const seen=new Set([r.projection.key]);
+  for(let i=0;i<5;i++){assert.equal(r.interact(lectern),true);seen.add(r.projection.key);assert.match(notices.at(-1),new RegExp(r.projection.name))}
+  assert.equal(seen.size,5);assert.equal(r.projection.key,'equirectangular');
+  // The case and the plane table: every instrument and way of copying has its card.
+  for(const key of ['Gunter’s chain','The compass and the log line','The mariner’s astrolabe','The theodolite','Drawn by hand','The woodcut','Copper engraving','Lithography','The plane table','The waywiser','How maps were made','Maps from elsewhere','The shape of the world'])
+    assert(interactables.some(o=>o.userData.title===key&&o.userData.author.split(/(?<=[a-z0-9”’)I][.!?])\s+(?=[A-ZÁÉÍÓÚ“])/).length===3),key);
+  // The maps from elsewhere lie on their own table, can be looked at, and say they are not to scale.
+  for(const [key] of r.elsewhere){const f=r.frames.find(f=>f.key===key);assert(f&&f.flat&&!f.real,key);assert.match(r.plateText(key),/not to scale/);
+    assert(interactables.some(o=>o.userData.type==='map-view'&&o.userData.key===key),key)}
+  // Everything stands clear of the way in, the globes, the map table, the stair, the shelves and the Medicine Room's door,
+  // and a reader can stand in front of each.
+  r.interact(interactables.find(o=>o.userData.type==='map-door'));const {cx,cz,d}=r.room;
+  const {lectern:L,made:M,other:O,plane:Q}=r.teaching;
+  for(const [x,z] of [[L.x,L.z],[M.x,M.z],[O.x,O.z],[Q.x,Q.z]])assert(!r.allowed(x,z),'solid');
+  for(const [x,z] of [[L.x,L.z+1.1],[M.x,M.z+1.1],[O.x,O.z+1.4],[Q.x,Q.z+1.2],[O.x-1,O.z+1.4],[O.x+1,O.z+1.4]])assert(r.allowed(x,z),`a reader can stand at ${x.toFixed(1)}, ${z.toFixed(1)}`);
+  for(let z=cz+d/2-1.4;z>cz-5.5;z-=.2)assert(r.allowed(cx,z)||Math.abs(z-(cz+3.2))<2.1,`the way in up the middle is clear at ${z.toFixed(1)}`);
+  for(let z=cz+d/2-1.5;z>cz+1;z-=.2){assert(r.allowed(cx+w2(r),z),`the way to the Medicine Room’s door is clear at ${z.toFixed(1)}`)}
+  function w2(r){return r.room.w/2-1.6}
+  assert.equal(r.teaching.lectern.z<r.stair.z0-1.5,true,'the lectern stands clear of the stair');
 });

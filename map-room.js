@@ -52,6 +52,11 @@
     cantino:['The Cantino planisphere','A Portuguese map, Lisbon, 1502','In 1502 Alberto Cantino, an agent of the Duke of Ferrara, paid twelve gold ducats for this map in Lisbon and smuggled it to Italy. It shows what the Portuguese had just learned: the coast of Brazil, reached by Cabral’s fleet in 1500, and the coast of Africa with the stone crosses set up by Diogo Cão and Bartolomeu Dias. It measures 220 by 105 centimetres and is in the Biblioteca Estense at Modena.'],
     gough:['The Gough Map','England, about 1400','A map of Great Britain with east at the top, London and York in gold, and red lines between the towns marked with distances in Roman numerals: its England and Wales are good, its Scotland very poor. Nobody knows who made it, and recent study finds layers added over years, from about 1390 into the fifteenth century. It is named for Richard Gough, who left it to the Bodleian Library in Oxford in 1809.'],
     nuremberg:['The world in the Nuremberg Chronicle','Hartmann Schedel, printed by Anton Koberger, Nuremberg, 1493','A woodcut map of the world after Ptolemy, printed in Hartmann Schedel’s great illustrated chronicle of the world the year after Columbus sailed, and showing nothing he found. The three sons of Noah hold up its corners, and down one side stand the monstrous peoples that the ancient writers put at the edges of the earth. It is a book map, made to fill a page of a very large book.'],
+    kangnido:['The Kangnido','Made in Korea in 1402; a copy of the Ryūkoku copy, in the Kyujanggak, Seoul','Korean scholars made it in 1402, putting together Chinese maps of the world with their own map of Korea, which they drew far larger than it is. It is the oldest Korean map of the world to survive, and it shows Africa with a southern tip decades before any European ship had rounded it, and more than a hundred names in Europe. Two early copies are left, both in Japan, and this is a copy in colour of the one at Ryūkoku University in Kyoto, kept by the Kyujanggak Institute of Seoul National University.'],
+    tupaia:['Tupaia’s chart','Tupaia of Raʻiātea, with Cook’s officers, 1769; a copy among Cook’s papers','Tupaia, a navigator and priest of Raʻiātea, joined Cook’s Endeavour in July 1769 and in August began this chart of the islands round Tahiti with Cook, Banks and some of the officers. It has puzzled readers ever since, and a study of 2019 argues that each island is set out from the voyager’s own place, with the sun at noon, avatea, as his north: Polynesian wayfinding put into the terms of Cook’s compass. Tupaia sailed on with Cook to New Zealand and Australia, and died at Batavia in December 1770.'],
+    cheonhado:['Cheonhado, a map of all under heaven','Korea, seventeenth century; Yeungnam University','A round world of a kind found only in Korea, drawn from the seventeenth century until the late nineteenth: a continent in the middle, with China and Korea, ringed by an inner sea, an outer ring of lands and an outer sea. Many of its places come from old Chinese books of geography and legend, not from anyone’s travels. It is a map of the world as it was imagined and told, as several maps in this hall are, and it was copied for some two hundred years.'],
+    'stick-chart':['A Marshall Islands stick chart','The Marshall Islands, a rebbelib of the 1920s; the Library of Congress','Marshallese navigators made charts of the ocean from sticks lashed together, with shells for the islands, straight sticks for regular currents and waves and curved ones for the swells as they bend round the atolls. A chart was learned by heart before a voyage, not taken on it. This one is a rebbelib, for both chains of the islands, Ratak and Ralik, with each island’s name typed on a slip of paper and glued to its stick.'],
+    'holm-ammassalik':['The Ammassalik wooden maps','Carved by Kunit of Umivik; sold to Gustav Holm in 1885; Holm’s drawing','Kunit, an Inuk of Umivik on the east coast of Greenland, carved these maps of the coast and its islands in wood and sold them to the Danish explorer Gustav Holm in 1885. They show the land in relief, to be held and turned in the hand, not as lines on a page. The carvings are in the Greenland National Museum in Nuuk; this is the drawing of them in Holm’s report.'],
     't-o':['The first printed map','From Isidore of Seville’s Etymologies, printed by Günther Zainer, Augsburg, 1472','The world as a circle, an O, divided by a T into three parts: Asia above, Europe and Africa below, each with the name of the son of Noah who peopled it. Isidore wrote his encyclopaedia in the seventh century, and this little woodcut from the edition printed at Augsburg in 1472 is usually called the first map printed in Europe. It is the smallest idea of the world in this hall, and one of the oldest.'],
   };
   // Each map's real size, in centimetres across and down as it is shown, from the holding libraries' catalogues and the
@@ -81,7 +86,8 @@
     'fra-mauro':[240,240,'the map in its gilded frame'],
     martellus:[201,122,'the map, about'],
     cantino:[220,105,'the parchment, about'],
-    gough:[115,56,'the parchment, about']
+    gough:[115,56,'the parchment, about'],
+    kangnido:[168,158,'this copy, as the Kyujanggak gives it; the Ryūkoku copy it follows is much the same']
   };
   // Who holds the original (for a map of which there is only one) or the copy photographed, from each file's own Source
   // on Wikimedia Commons (kept in maps.json as `credit`). A link only where the address is the institution's own.
@@ -108,7 +114,12 @@
     cantino:['The original: the Biblioteca Estense Universitaria, Modena'],
     gough:['The original: the Bodleian Library, Oxford','https://www.goughmap.org/'],
     nuremberg:['This copy: the PJ Mode Collection of Persuasive Cartography, Cornell University Library'],
-    't-o':['This copy: from Günther Zainer’s edition of the Etymologies, Augsburg, 1472']
+    't-o':['This copy: from Günther Zainer’s edition of the Etymologies, Augsburg, 1472'],
+    kangnido:['This copy: the Kyujanggak Institute for Korean Studies, Seoul National University; it copies the one at Ryūkoku University, Kyoto'],
+    tupaia:['The original: the British Library, London (Add MS 21593 C)','https://www.bl.uk/collection-items/the-society-islands'],
+    cheonhado:['This copy: Yeungnam University, Gyeongsan'],
+    'stick-chart':['The original: the Library of Congress, Washington (G9461.P5 1920 .M24)','https://www.loc.gov/item/2010586182/'],
+    'holm-ammassalik':['This copy: Gustav Holm’s drawing; the carvings are in the Greenland National Museum, Nuuk']
   };
   const READER=170;   // the reader drawn beside each map, in centimetres
   // A reader standing, as a path 170 units tall (feet at y 170), for the drawings to scale.
@@ -130,14 +141,27 @@
     chest:['A plan chest','Wide, shallow drawers for maps kept flat, as map libraries keep them, because a rolled map wants to stay rolled and a folded one tears along its folds. The drawers are labelled by sea and by century. One is marked TERRA INCOGNITA and is empty.'],
     glass:['A reading glass','For the small print at the edges of old maps, where the sea monsters live. Any map in this hall can be looked at closely: just look at it.'],
     stair:['The gallery stair','Twenty-four oak steps up to the gallery, where the atlases are kept and the maps of no particular size hang at eye level. Mind the handrail; it is older than it looks.'],
-    dividers:['A pair of dividers','Brass map dividers, for walking distances across a chart one step at a time. Set them to a league on the scale and count.']};
+    dividers:['A pair of dividers','Brass map dividers, for walking distances across a chart one step at a time. Set them to a league on the scale and count.'],
+    projections:['The shape of the world','A globe cannot be flattened onto a sheet without stretching it somewhere, and every projection chooses what to keep true: angles, areas, distances or directions. This lectern draws the same coasts five ways, with red circles that are all the same size on the globe, so that the stretching shows. Turn the wheel for the next one.'],
+    case:['How maps were made','On the left are the instruments the land and the sea were measured with; on the right, the four ways a map was made and copied, from the pen to the stone. Every map in this hall was made in one of those four ways. Look at each of them to learn more.'],
+    chain:['Gunter’s chain','Edmund Gunter, an English mathematician, devised the surveyor’s chain about 1620: sixty-six feet long, in a hundred links. Ten square chains make an acre, which made it the easiest way to measure a field, and a cricket pitch is still a chain long. Surveyors measured land with chains like it for some three hundred years.'],
+    compass:['The compass and the log line','At sea a navigator kept track by dead reckoning: the course from the compass, the speed from the log, and the time from a sandglass. The log was a piece of wood on a line knotted at even spaces, thrown over the stern, and the knots that ran out while the glass emptied gave the speed, which is why it is still measured in knots. Columbus crossed the Atlantic by dead reckoning.'],
+    astrolabe:['The mariner’s astrolabe','A heavy brass ring with a sighting rule, made to hang steady on a rolling deck: by measuring the height of the sun at noon, or of the pole star, a pilot could find his latitude. Portuguese pilots used it as they worked their way down the coast of Africa in the fifteenth century. Longitude could not be found at sea until the eighteenth century, with the chronometer.'],
+    theodolite:['The theodolite','A telescope that turns on two graduated circles, to measure angles across the land and up and down; the word is first found in Leonard Digges’s Pantometria, published in 1571. With angles and one carefully measured base line a whole country can be mapped in triangles. Jesse Ramsden’s great theodolite, finished in 1787, measured the triangles that joined Greenwich to Paris and began the Ordnance Survey’s.'],
+    pen:['Drawn by hand','Before printing every map was drawn and painted by hand, on parchment, vellum or paper, and each copy was made from the last, so mistakes crept in with every copying. The maps on the west wall, the Hereford map and the Psalter map on the table were all made this way. A quill, ink made from oak galls and a steady hand were all it took.'],
+    woodcut:['The woodcut','The earliest printed maps were cut in wood: everything that was to print black was left standing and the rest cut away, so lettering was hard and fine lines harder. The first printed map, the little T-O map of 1472 up on the gallery, is a woodcut, and so are the Nuremberg Chronicle’s map and Waldseemüller’s great map of 1507, printed from twelve blocks. The block is cut in mirror image, as this one is.'],
+    copper:['Copper engraving','From the later sixteenth century most maps were engraved in copper: the lines were cut into a polished plate with a burin, ink was rubbed into them and wiped off the surface, and the plate was pressed onto damp paper. The lines could be far finer than in wood, and a mistake could be hammered out from behind and cut again. Mercator’s, Ortelius’s, Hondius’s and Speed’s maps in this hall were printed this way.'],
+    stone:['Lithography','Alois Senefelder found in 1796 that a drawing made in grease on smooth limestone could be printed: the stone was wetted, the greasy ink clung only to the drawing, and the water kept it off the rest. It was quicker and cheaper than engraving, and in the nineteenth century a great many maps were printed this way, many of them in colour. John Snow’s cholera map, on the map table, was lithographed.'],
+    'plane-table':['The plane table','A drawing board on a tripod, set level and turned the same way at every station, with a sighting rule, the alidade, laid on the paper: the surveyor sights each church tower or tree and rules a line towards it. Do the same from a second station a measured distance away, and where the lines cross is the place, drawn there and then. It was in use by the end of the sixteenth century, and it was still being used to map in the field in the twentieth.'],
+    waywiser:['The waywiser','A wheel pushed along the road that counts its own turns, and so the distance. John Ogilby measured the roads of England with one for his Britannia of 1675, a road atlas drawn as long strips, each road unrolled like a scroll from town to town. He measured in statute miles of 1,760 yards, which helped to make that the mile used across England.'],
+    elsewhere:['Maps from elsewhere','Europe was not the only place where maps were made, and not every map is drawn on paper. Here are a Korean world in the circle of old Chinese geography, a chart of the islands drawn by a Polynesian navigator for Cook’s officers, a Marshallese chart of the swells made of sticks and shells, and wooden maps carved on the east coast of Greenland. The Kangnido, a Korean map of the whole known world made in 1402, hangs on the north wall at its real size.']};
 
   // Where each map hangs: [key, wall, its centre along the wall from the room's middle, and, for the maps above the
   // gallery and the Catalan detail only, the height of its centre and the largest it may be]. Every other map hangs at
   // its real size (SIZES), its foot on the line just above the dado, or centred at eye height if it is small.
   const HANG=[
     // the north wall: the wall maps, in the order they were made
-    ['hereford','north',-10],['waldseemuller','north',-5],['mercator','north',0],['ricci','north',5],['smith','north',10],
+    ['hereford','north',-11.2],['kangnido','north',-9.05],['waldseemuller','north',-5],['mercator','north',0],['ricci','north',5],['smith','north',10],
     // the west wall: one of a kind, drawn by hand, in the order they were made from the south end to the north (the
     // kit locker is in its north end): the Catalan Atlas in its case, the Gough map, Fra Mauro's, Martellus's, Juan de
     // la Cosa's, the Cantino planisphere and Piri Reis's
@@ -152,7 +176,57 @@
   ];
   // Three maps from books, laid flat on the map table under glass at their real size.
   const TABLE=[['snow',-.42],['psalter',.02],['treasure-island',.42]];
-  const ORDER=[...HANG.map(h=>h[0]),...TABLE.map(t=>t[0])];
+  // Four maps from beyond Europe, not all on paper, flat on a table of their own west of the way in: [key, across the
+  // table from its middle, the largest each may be]. Their sizes are not given here, so they are not to scale.
+  const ELSEWHERE=[['tupaia',-1.02,.62,.5],['cheonhado',-.34,.56,.5],['stick-chart',.34,.56,.5],['holm-ammassalik',1.02,.5,.5]];
+  const ORDER=[...HANG.map(h=>h[0]),...TABLE.map(t=>t[0]),...ELSEWHERE.map(e=>e[0])];
+
+  // ---------- one world, five ways ----------
+  // The projections on the lectern in the hall's south-east: the same coasts (antipodes.js's ATHENAEUM_LAND) drawn five
+  // ways, with Tissot's circles, all the same size on the globe, to show where each projection stretches the world.
+  // Each `at` takes longitude and latitude in degrees and gives x and y (y up) in its own units; `box` is its extent.
+  const rad=Math.PI/180;
+  function mollweideTheta(lat){const target=Math.PI*Math.sin(lat*rad);if(Math.abs(lat)>=89.999)return Math.sign(lat)*Math.PI/2;let t=lat*rad;
+    for(let i=0;i<30;i++){const f=2*t+Math.sin(2*t)-target,df=2+2*Math.cos(2*t);if(Math.abs(df)<1e-12)break;const step=f/df;t-=step;if(Math.abs(step)<1e-12)break}return t}
+  const PROJECTIONS=[
+    {key:'equirectangular',name:'The plate carrée',when:'An even grid of degrees, as old as Marinus of Tyre',box:[Math.PI,Math.PI/2],outline:'rect',
+      at:(lon,lat)=>[lon*rad,lat*rad],
+      card:'The simplest projection of all: degrees of longitude and latitude laid out as an even square grid, so that a map can be plotted straight from a table of places. Ptolemy says that Marinus of Tyre drew the world this way, and found fault with it. Away from the equator it stretches everything east and west, more and more towards the poles, as the red circles show.'},
+    {key:'mercator',name:'Mercator’s projection',when:'Gerardus Mercator, 1569',box:[Math.PI,Math.log(Math.tan(Math.PI/4+80*rad/2))],outline:'rect',limit:80,
+      at:(lon,lat)=>{const f=Math.max(-80,Math.min(80,lat))*rad;return [lon*rad,Math.log(Math.tan(Math.PI/4+f/2))]},
+      card:'Mercator spaced his parallels further apart towards the poles, by just as much as each degree of longitude is stretched there, so that every small shape keeps its angles and a course of constant compass bearing is a straight line. The circles stay round but grow: at sixty degrees north they are twice as wide as at the equator, and the poles cannot be shown at all. His great map of 1569 hangs on the north wall, and the projection is still used for sea charts and most maps on screens.'},
+    {key:'gall-peters',name:'The Gall–Peters projection',when:'James Gall, 1855; Arno Peters, 1973',box:[Math.PI/Math.SQRT2,Math.SQRT2],outline:'rect',
+      at:(lon,lat)=>[lon*rad/Math.SQRT2,Math.SQRT2*Math.sin(lat*rad)],
+      card:'James Gall described it in 1855, and Arno Peters put it forward again in 1973 as a fairer map for the countries of the south. Every area is in its true proportion, so Africa is shown fourteen times as large as Greenland, which it is; the price is that shapes are pulled long near the equator and squashed flat near the poles. Cartographers answered that equal-area maps were long known, and the argument made a great many people ask what a map of the world ought to show.'},
+    {key:'mollweide',name:'Mollweide’s projection',when:'Karl Mollweide, 1805',box:[2*Math.SQRT2,Math.SQRT2],outline:'ellipse',
+      at:(lon,lat)=>{const t=mollweideTheta(lat);return [2*Math.SQRT2/Math.PI*lon*rad*Math.cos(t),Math.SQRT2*Math.sin(t)]},
+      card:'Karl Mollweide, a German mathematician, published it in 1805: the whole world in an ellipse twice as wide as it is high, with every area in its true proportion. Shapes are sheared towards the edges, but the middle of the world looks much as it does on a globe. Maps of how much of something there is, people or forest or rain, want an equal-area projection like this one, so that no region seems to have more than it has.'},
+    {key:'azimuthal',name:'The azimuthal equidistant projection',when:'Centred on the North Pole',box:[1,1],outline:'circle',
+      at:(lon,lat)=>{const r=(90-lat)/180;return [r*Math.sin(lon*rad),-r*Math.cos(lon*rad)]},
+      card:'Centred on the North Pole, it shows every place at its true distance and in its true direction from the centre, so a straight line out from the pole is a real route on the globe. The rest pays for it: the far south is spread right round the rim, and Antarctica becomes a ring about the world. The emblem of the United Nations is drawn on this projection, cut off at sixty degrees south.'}];
+  const projectionOf=key=>PROJECTIONS.find(p=>p.key===key);
+  // A circle of `r` degrees on the globe about a point, as points of longitude and latitude (Tissot's indicatrix, drawn
+  // at a finite size: Nicolas Tissot's device of 1859 and 1871).
+  function smallCircle(lon,lat,r,n=36){const out=[],f=lat*rad,d=r*rad;for(let i=0;i<=n;i++){const a=i/n*Math.PI*2;
+    const f2=Math.asin(Math.sin(f)*Math.cos(d)+Math.cos(f)*Math.sin(d)*Math.cos(a));const l2=lon*rad+Math.atan2(Math.sin(a)*Math.sin(d)*Math.cos(f),Math.cos(d)-Math.sin(f)*Math.sin(f2));out.push([l2/rad,f2/rad])}return out}
+  const TISSOT=[];for(const lat of [-60,-30,0,30,60])for(const lon of [-150,-90,-30,30,90,150])TISSOT.push([lon,lat]);
+  // Draws one projection on a canvas: its title, the graticule, the coasts and the circles.
+  function drawProjection(c,W,H,proj){
+    c.fillStyle='#d6c49a';c.fillRect(0,0,W,H);c.strokeStyle='#6b5228';c.lineWidth=6;c.strokeRect(10,10,W-20,H-20);
+    c.fillStyle='#2a1b0a';c.textAlign='center';c.font='bold 40px Georgia';c.fillText(proj.name,W/2,64);c.font='italic 24px Georgia';c.fillText(proj.when,W/2,98);
+    const top=118,bottom=H-58,[bx,by]=proj.box,k=Math.min((W-80)/(2*bx),(bottom-top)/(2*by)),ox=W/2,oy=(top+bottom)/2;
+    const P=(lon,lat)=>{const [x,y]=proj.at(lon,lat);return [ox+x*k,oy-y*k]};
+    c.save();c.beginPath();if(proj.outline==='rect')c.rect(ox-bx*k,oy-by*k,2*bx*k,2*by*k);else c.ellipse(ox,oy,bx*k,by*k,0,0,Math.PI*2);c.fillStyle='#86a9a8';c.fill();c.clip();
+    const lim=proj.limit||90;c.strokeStyle='rgba(60,80,80,.45)';c.lineWidth=1.5;
+    for(let lat=-60;lat<=60;lat+=30){c.beginPath();for(let lon=-180;lon<=180;lon+=3){const [x,y]=P(lon,lat);lon===-180?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()}
+    for(let lon=-180;lon<=180;lon+=30){c.beginPath();for(let lat=-lim;lat<=lim;lat+=2){const [x,y]=P(lon,lat);lat===-lim?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()}
+    c.fillStyle='#c79d55';c.strokeStyle='#5a3a16';c.lineWidth=1.6;
+    for(const poly of (window.ATHENAEUM_LAND||[])){c.beginPath();poly.forEach(([lon,lat],i)=>{const [x,y]=P(lon,lat);i?c.lineTo(x,y):c.moveTo(x,y)});c.closePath();c.fill();c.stroke()}
+    c.fillStyle='rgba(175,30,22,.55)';c.strokeStyle='rgba(120,15,10,.95)';c.lineWidth=1.4;
+    for(const [lon,lat] of TISSOT){c.beginPath();smallCircle(lon,lat,7.5).forEach(([l,f],i)=>{const [x,y]=P(l,f);i?c.lineTo(x,y):c.moveTo(x,y)});c.closePath();c.fill();c.stroke()}
+    c.restore();c.lineWidth=3;c.strokeStyle='#3a2a14';c.beginPath();if(proj.outline==='rect')c.rect(ox-bx*k,oy-by*k,2*bx*k,2*by*k);else c.ellipse(ox,oy,bx*k,by*k,0,0,Math.PI*2);c.stroke();
+    c.fillStyle='#4a3418';c.font='italic 20px Georgia';c.fillText('Every red circle is the same size on the globe.',W/2,H-24);
+  }
 
   // ---------- the map viewer ----------
   // A page over the library: the map as large as the screen allows, to be zoomed (wheel, pinch, + and −, a double
@@ -291,6 +365,9 @@
     // The two great globes, either side of the world laid in the floor, and the table of maps from books.
     const GLOBES=[{key:'terrestrial',dx:-6.5,dz:-2},{key:'celestial',dx:6.5,dz:-2}],GLOBE_R=1.935,GLOBE_Y=BASE-.12+GLOBE_R;
     const TABLE_AT={dz:3.2},BENCH_AT={dz:-6.6},CHEST_AT={along:-3.4},CASE_AT={along:7.82};
+    // For teaching, either side of the way in: the projections lectern and the case of how maps were made in the
+    // south-east, the table of maps from elsewhere and the plane table in the south-west.
+    const LECTERN={x:ROOM.cx+5.5,z:ROOM.cz+3.0},MADE={x:ROOM.cx+8.5,z:ROOM.cz+3.0},OTHER={x:ROOM.cx-7.2,z:ROOM.cz+4.3},PLANE={x:ROOM.cx-4.6,z:ROOM.cz+4.0};
     // Its own side of the door: oak, with a fanlight lit warm from the hall.
     const DOOR_LOOK={style:'walnut',color:0x6b4a2a,fanColor:0xffc878,width:1.9,height:3.1};
     const through=(data,go)=>doorKit&&data.kit?doorKit.pass(data.kit,data,go):go();
@@ -372,17 +449,20 @@
       f.texture=true;(loadTexture||((url,ok,fail)=>new THREE.TextureLoader().load(url,ok,undefined,fail)))(`${base}${f.key}-wall.jpg`,done,()=>{f.texture=null});
     }
 
-    // The brass plates under the maps: every one on one drawn sheet, two columns of ten.
+    // The brass plates under the maps: every one on one drawn sheet, in two columns.
     const PLATE_KEYS=[...HANG.filter(e=>centreY(e)<4).map(e=>e[0]),...TABLE.map(t=>t[0])];
+    // (The keys of the maps from elsewhere come last; the sheet has as many rows as it needs.)
+    PLATE_KEYS.push(...ELSEWHERE.map(e=>e[0]));
+    const PLATE_ROWS=Math.ceil(PLATE_KEYS.length/2);
     function plates(){
-      const tex=own(canvasTexture((c,W,H)=>{const cw=W/2,ch=H/10;
+      const tex=own(canvasTexture((c,W,H)=>{const cw=W/2,ch=H/PLATE_ROWS;
         PLATE_KEYS.forEach((key,i)=>{const x=(i%2)*cw,y=Math.floor(i/2)*ch;const g=c.createLinearGradient(0,y,0,y+ch);g.addColorStop(0,'#c9a45a');g.addColorStop(1,'#8f6c32');c.fillStyle=g;c.fillRect(x+2,y+2,cw-4,ch-4);
           c.strokeStyle='#5b4320';c.lineWidth=3;c.strokeRect(x+8,y+8,cw-16,ch-16);c.fillStyle='#2a1b0a';c.textAlign='center';
           const title=MAPS[key][0],when=shortMaker(key);let s=26;c.font=`bold ${s}px Georgia`;while(c.measureText(title).width>cw-40&&s>13){s--;c.font=`bold ${s}px Georgia`}c.fillText(title,x+cw/2,y+38);
-          c.font='italic 19px Georgia';let line=(when?when+' · ':'')+plateText(key);let t=19;while(c.measureText(line).width>cw-36&&t>11){t--;c.font=`italic ${t}px Georgia`}c.fillText(line,x+cw/2,y+72)})},1024,1024));
+          c.font='italic 19px Georgia';let line=(when?when+' · ':'')+plateText(key);let t=19;while(c.measureText(line).width>cw-36&&t>11){t--;c.font=`italic ${t}px Georgia`}c.fillText(line,x+cw/2,y+72)})},1024,PLATE_ROWS*102));
       const mat=own(new THREE.MeshStandardMaterial({map:tex,metalness:.35,roughness:.5,emissive:0xffffff,emissiveMap:tex,emissiveIntensity:.08}));
       return (key,parent,x,y,z,yaw,flat)=>{const i=PLATE_KEYS.indexOf(key);if(i<0)return null;const geo=own(new THREE.PlaneGeometry(.6,.117)),uv=geo.attributes?.uv;
-        if(uv){const u0=(i%2)*.5,v1=1-Math.floor(i/2)*.1;uv.setXY(0,u0,v1);uv.setXY(1,u0+.5,v1);uv.setXY(2,u0,v1-.1);uv.setXY(3,u0+.5,v1-.1);uv.needsUpdate=true}
+        if(uv){const u0=(i%2)*.5,step=1/PLATE_ROWS,v1=1-Math.floor(i/2)*step;uv.setXY(0,u0,v1);uv.setXY(1,u0+.5,v1);uv.setXY(2,u0,v1-step);uv.setXY(3,u0+.5,v1-step);uv.needsUpdate=true}
         const m=add(geo,mat,x,y,z,parent);m.rotation.y=yaw;if(flat)m.rotation.x=-Math.PI/2;return m};
     }
 
@@ -518,6 +598,7 @@
         mark(ring2,card('glass'));mark(handle,card('glass'));
         const div=new THREE.Group();div.position.set(-.5,1.07,.55);div.rotation.y=-.4;g.add(div);for(const s of [-1,1]){const leg=add(own(new THREE.CylinderGeometry(.008,.012,.36,6)),MAT.brass,s*.04,0,0,div);leg.rotation.set(Math.PI/2,0,s*.22);mark(leg,card('dividers'))}
         block(p.x,p.z-.6,2.4,1.3)}
+      buildTeaching(oak,plate);
       // The two great globes on their stands.
       for(const globe of GLOBES){const gx=cx+globe.dx,gz=cz+globe.dz,g=new THREE.Group();g.position.set(gx,0,gz);root.add(g);
         const data=card(globe.key);data.action='TURN IT';data.type='map-globe';data.globe=globe.key;
@@ -569,6 +650,92 @@
       if(!doorKit?.hang(root,{data:exit,mark,x:cx,z:cz+d/2-.2,yaw:Math.PI,onward:'towards the Grand Hall',label:'THE WEST WING',own,...DOOR_LOOK}))mark(box(1.9,3.1,.16,own(new THREE.MeshStandardMaterial({color:DOOR_LOOK.color,roughness:.7})),cx,1.55,cz+d/2-.2,root),exit);
       scene.add(root);
     }
+    // ---------- for teaching: the projections, how maps were made, and maps from elsewhere ----------
+    // In the open floor either side of the way in: the projections lectern and the case of instruments and printing in the
+    // south-east (clear of the stair, the mapmakers' shelf and the way to the Medicine Room's door), the table of maps from
+    // elsewhere, the plane table and the waywiser in the south-west (clear of the globe and the charts on the west wall).
+    let projectionIndex=0,projectionMat=null;const projectionTextures={},projectionData={type:'map-projection',title:'',author:'',action:'NEXT PROJECTION'};
+    function showProjection(i){projectionIndex=(i+PROJECTIONS.length)%PROJECTIONS.length;const proj=PROJECTIONS[projectionIndex];
+      projectionTextures[proj.key]=projectionTextures[proj.key]||own(canvasTexture((c,W,H)=>drawProjection(c,W,H,proj),1024,640));
+      if(projectionMat){projectionMat.map=projectionTextures[proj.key];projectionMat.emissiveMap=projectionMat.map;projectionMat.needsUpdate=true}
+      projectionData.title=`${proj.name} (${projectionIndex+1} of ${PROJECTIONS.length})`;projectionData.author=proj.card;return proj}
+    function buildTeaching(oak,plate){
+      const mat=(color,o={})=>own(new THREE.MeshStandardMaterial({color,roughness:.6,...o})),brass=MAT.brass,copper=mat(0xb06a3a,{metalness:.7,roughness:.35});
+      const lift=(m,data)=>{mark(m,data);return m};
+      // The projections lectern: a sloping board on a column, facing a reader coming in, with a brass wheel to turn.
+      {const g=new THREE.Group();g.position.set(LECTERN.x,0,LECTERN.z);root.add(g);
+        add(own(new THREE.CylinderGeometry(.32,.38,.08,20)),MAT.darkWood,0,.04,0,g);add(own(new THREE.CylinderGeometry(.07,.09,1.0,10)),MAT.darkWood,0,.55,0,g);
+        const board=new THREE.Group();board.position.set(0,1.18,0);board.rotation.x=-.55;g.add(board);
+        box(1.74,1.1,.05,MAT.darkWood,0,0,-.03,board);projectionMat=own(new THREE.MeshStandardMaterial({roughness:.85,emissive:0xffffff,emissiveIntensity:.035}));
+        lift(add(own(new THREE.PlaneGeometry(1.6,1)),projectionMat,0,0,.001,board),projectionData);
+        const wheel=add(own(new THREE.TorusGeometry(.15,.018,8,28)),brass,.98,0,.02,board);wheel.rotation.y=Math.PI/2;lift(wheel,projectionData);
+        for(let i=0;i<3;i++){const spoke=box(.02,.3,.02,brass,.98,0,.02,board);spoke.rotation.x=i*Math.PI/3}
+        lift(add(own(new THREE.CylinderGeometry(.03,.03,.1,8)),brass,.92,0,.02,board),projectionData).rotation.z=Math.PI/2;
+        const s=sign(root,'THE SHAPE OF THE WORLD','One world, five projections: turn the wheel',1.7,.32,LECTERN.x,2.05,LECTERN.z-.5);mark(s,card('projections'));
+        block(LECTERN.x,LECTERN.z,1.9,.9);showProjection(0)}
+      // How maps were made: a glazed case on a cabinet, the instruments on its left and the four ways of copying on its right.
+      {const g=new THREE.Group();g.position.set(MADE.x,0,MADE.z);root.add(g);
+        box(2.7,.85,.8,oak,0,.425,0,g);box(2.76,.05,.86,MAT.darkWood,0,.875,0,g);box(.02,.5,.7,brass,0,1.15,0,g);
+        add(own(new THREE.BoxGeometry(2.64,.6,.74)),own(new THREE.MeshStandardMaterial({color:0xcfe0e8,transparent:true,opacity:.1,roughness:.05,metalness:.2,depthWrite:false})),0,1.2,0,g);
+        const at=i=>-1.12+i*.32,y=.9,c=key=>card(key);
+        // Gunter's chain, coiled: its links as one InstancedMesh.
+        {const links=new THREE.InstancedMesh(own(new THREE.TorusGeometry(.016,.004,4,10)),brass,40),dm=new THREE.Object3D();
+          for(let i=0;i<40;i++){const a=i/40*Math.PI*6,r=.04+i*.0018;dm.position.set(at(0)+Math.cos(a)*r,y+.006+i*.0004,Math.sin(a)*r);dm.rotation.set(Math.PI/2,0,a+(i%2)*Math.PI/2);dm.updateMatrix();links.setMatrixAt(i,dm.matrix)}
+          links.instanceMatrix.needsUpdate=true;g.add(own(links));const handle=box(.12,.02,.02,brass,at(0),y+.02,.13,g);lift(handle,c('chain'));lift(links,c('chain'))}
+        // The compass in its bowl, and a reel of log line with its chip.
+        {const bowl=add(own(new THREE.CylinderGeometry(.08,.07,.05,20)),MAT.darkWood,at(1),y+.025,-.06,g);lift(bowl,c('compass'));
+          const face=add(own(new THREE.CircleGeometry(.065,20)),mat(0xeee3c4),at(1),y+.052,-.06,g);face.rotation.x=-Math.PI/2;lift(face,c('compass'));
+          const needle=box(.11,.004,.012,mat(0xa02a20),at(1),y+.056,-.06,g);needle.rotation.y=.4;
+          const reel=add(own(new THREE.CylinderGeometry(.045,.045,.06,14)),mat(0xc8b48a),at(1),y+.05,.12,g);reel.rotation.z=Math.PI/2;lift(reel,c('compass'))}
+        // The mariner's astrolabe, upright on a little stand.
+        {const ring=add(own(new THREE.TorusGeometry(.1,.014,8,32)),brass,at(2),y+.14,0,g);lift(ring,c('astrolabe'));box(.2,.012,.012,brass,at(2),y+.14,0,g);box(.012,.2,.012,brass,at(2),y+.14,0,g);
+          const rule=box(.2,.016,.01,brass,at(2),y+.14,.012,g);rule.rotation.z=.5;lift(rule,c('astrolabe'));box(.08,.03,.08,MAT.darkWood,at(2),y+.015,0,g);box(.012,.04,.012,brass,at(2),y+.04,0,g)}
+        // A model theodolite on its tripod.
+        {for(let i=0;i<3;i++){const a=i/3*Math.PI*2,leg=add(own(new THREE.CylinderGeometry(.005,.007,.2,5)),MAT.darkWood,at(3)+Math.cos(a)*.04,y+.09,Math.sin(a)*.04,g);leg.rotation.set(-Math.sin(a)*.35,0,Math.cos(a)*.35)}
+          const circle=add(own(new THREE.CylinderGeometry(.05,.05,.012,20)),brass,at(3),y+.19,0,g);lift(circle,c('theodolite'));
+          const scope=add(own(new THREE.CylinderGeometry(.014,.018,.17,10)),brass,at(3),y+.24,0,g);scope.rotation.z=Math.PI/2;lift(scope,c('theodolite'));
+          const arc=add(own(new THREE.TorusGeometry(.04,.005,4,16,Math.PI)),brass,at(3),y+.2,0,g);lift(arc,c('theodolite'))}
+        // The pen: a sheet of vellum with a map begun on it, and a quill.
+        {const sheet=add(own(new THREE.PlaneGeometry(.26,.2)),own(new THREE.MeshStandardMaterial({roughness:.95,map:own(canvasTexture((cv,W,H)=>{cv.fillStyle='#e2d2a8';cv.fillRect(0,0,W,H);cv.strokeStyle='#5a3a1a';cv.lineWidth=3;cv.beginPath();cv.moveTo(30,150);for(let x=30;x<230;x+=10)cv.lineTo(x,150-Math.sin(x/22)*30-x*.2);cv.stroke();cv.strokeStyle='rgba(150,40,30,.7)';cv.lineWidth=1.5;for(let i=0;i<8;i++){cv.beginPath();cv.moveTo(128,100);cv.lineTo(128+Math.cos(i*Math.PI/4)*120,100+Math.sin(i*Math.PI/4)*120);cv.stroke()}},256,200))})),at(4),y+.003,0,g);sheet.rotation.x=-Math.PI/2;lift(sheet,c('pen'));
+          const quill=add(own(new THREE.ConeGeometry(.012,.24,6)),mat(0xf0ead8),at(4)+.05,y+.02,.03,g);quill.rotation.set(0,.6,Math.PI/2-.12);lift(quill,c('pen'))}
+        // The woodblock, cut in mirror image; the copper plate with its burin; the lithographic stone with its drawing.
+        const drawn=(fn,w2=256,h2=200)=>own(new THREE.MeshStandardMaterial({roughness:.6,map:own(canvasTexture(fn,w2,h2))}));
+        {const block2=box(.25,.05,.19,mat(0x9b7a4e),at(5),y+.025,0,g);lift(block2,c('woodcut'));
+          const top=add(own(new THREE.PlaneGeometry(.23,.17)),drawn((cv,W,H)=>{cv.fillStyle='#8a6a40';cv.fillRect(0,0,W,H);cv.fillStyle='#2a1a0a';cv.save();cv.translate(W,0);cv.scale(-1,1);cv.lineWidth=10;cv.strokeStyle='#2a1a0a';cv.beginPath();cv.arc(W/2,H/2,70,0,Math.PI*2);cv.stroke();cv.beginPath();cv.moveTo(W/2-70,H/2);cv.lineTo(W/2+70,H/2);cv.moveTo(W/2,H/2);cv.lineTo(W/2,H/2+70);cv.stroke();cv.font='bold 22px Georgia';cv.textAlign='center';cv.fillText('ASIA',W/2,H/2-25);cv.fillText('EVROPA',W/2-36,H/2+40);cv.fillText('AFFRICA',W/2+38,H/2+40);cv.restore()}),at(5),y+.051,0,g);top.rotation.x=-Math.PI/2;lift(top,c('woodcut'))}
+        {const plate2=box(.25,.008,.19,copper,at(6),y+.004,0,g);lift(plate2,c('copper'));
+          const lines=add(own(new THREE.PlaneGeometry(.23,.17)),own(new THREE.MeshStandardMaterial({color:0xc47a48,metalness:.7,roughness:.35,map:own(canvasTexture((cv,W,H)=>{cv.fillStyle='#e8b08a';cv.fillRect(0,0,W,H);cv.strokeStyle='#5a2a10';cv.lineWidth=1.2;for(let i=0;i<9;i++){cv.beginPath();cv.ellipse(W/2,H/2,110,80,0,Math.PI*(i/9),Math.PI*(i/9)+.01);cv.stroke()}cv.beginPath();cv.ellipse(W/2,H/2,110,80,0,0,Math.PI*2);cv.stroke();for(let x=-100;x<=100;x+=25){cv.beginPath();cv.ellipse(W/2,H/2,Math.abs(x)+1,80,0,0,Math.PI*2);cv.stroke()}for(let y2=-60;y2<=60;y2+=20){cv.beginPath();cv.moveTo(W/2-110*Math.sqrt(1-(y2/80)**2),H/2+y2);cv.lineTo(W/2+110*Math.sqrt(1-(y2/80)**2),H/2+y2);cv.stroke()}},256,200))})),at(6),y+.009,0,g);lines.rotation.x=-Math.PI/2;lift(lines,c('copper'));
+          const burin=add(own(new THREE.CylinderGeometry(.004,.006,.11,6)),mat(0x777777,{metalness:.8}),at(6)+.04,y+.02,.13,g);burin.rotation.set(0,.5,Math.PI/2);lift(burin,c('copper'))}
+        {const stone=box(.27,.07,.21,mat(0xb8b09a,{roughness:.9}),at(7),y+.035,0,g);lift(stone,c('stone'));
+          const face2=add(own(new THREE.PlaneGeometry(.25,.19)),drawn((cv,W,H)=>{cv.fillStyle='#c9c1a8';cv.fillRect(0,0,W,H);cv.fillStyle='#222';const r=seeded(5);for(let i=0;i<60;i++)cv.fillRect(20+r()*216,20+r()*160,6,2);cv.strokeStyle='#333';cv.lineWidth=2;for(let i=0;i<6;i++){cv.beginPath();cv.moveTo(20,30+i*28);cv.lineTo(236,30+i*28+(i%2?6:-6));cv.stroke()}}),at(7),y+.071,0,g);face2.rotation.x=-Math.PI/2;lift(face2,c('stone'))}
+        // The labels along the case's front edge, and its sign above.
+        const labels=add(own(new THREE.PlaneGeometry(2.6,.08)),own(new THREE.MeshStandardMaterial({roughness:.6,map:own(canvasTexture((cv,W,H)=>{cv.fillStyle='#b8914a';cv.fillRect(0,0,W,H);cv.fillStyle='#2a1b0a';cv.textAlign='center';cv.font='bold 15px Georgia';
+          ['GUNTER’S CHAIN','COMPASS & LOG','ASTROLABE','THEODOLITE','THE PEN','THE WOODCUT','COPPER','THE STONE'].forEach((t,i)=>cv.fillText(t,(i+.5)/8*W,H/2+5));cv.fillRect(W/2-1,0,2,H)},1024,32))})),0,.84,.405,g);mark(labels,c('case'));
+        const s=sign(root,'HOW MAPS WERE MADE','Measured with these · copied with these',2.2,.36,MADE.x,1.86,MADE.z-.42);mark(s,c('case'));
+        block(MADE.x,MADE.z,2.9,1.0)}
+      // The plane table on its tripod, with a survey begun, and the waywiser leaning beside it.
+      {const g=new THREE.Group();g.position.set(PLANE.x,0,PLANE.z);root.add(g);
+        for(let i=0;i<3;i++){const a=i/3*Math.PI*2+.4,leg=add(own(new THREE.CylinderGeometry(.018,.025,1.02,6)),MAT.darkWood,Math.cos(a)*.17,.48,Math.sin(a)*.17,g);leg.rotation.set(-Math.sin(a)*.32,0,Math.cos(a)*.32)}
+        const board=box(.66,.03,.52,oak,0,.98,0,g);lift(board,card('plane-table'));
+        const sheet=add(own(new THREE.PlaneGeometry(.6,.46)),own(new THREE.MeshStandardMaterial({roughness:.95,map:own(canvasTexture((cv,W,H)=>{cv.fillStyle='#ece2c6';cv.fillRect(0,0,W,H);cv.strokeStyle='#3a2a18';cv.lineWidth=1.5;
+          const A=[90,300],B=[420,320];cv.beginPath();cv.moveTo(...A);cv.lineTo(...B);cv.stroke();cv.fillStyle='#3a2a18';cv.font='italic 16px Georgia';cv.fillText('base line',220,345);
+          for(const [x,y2,name] of [[200,90,'church'],[350,60,'mill'],[470,140,'oak'],[120,150,'cairn']]){cv.setLineDash([6,5]);cv.beginPath();cv.moveTo(...A);cv.lineTo(x,y2);cv.moveTo(...B);cv.lineTo(x,y2);cv.stroke();cv.setLineDash([]);cv.beginPath();cv.arc(x,y2,4,0,Math.PI*2);cv.fill();cv.fillText(name,x+8,y2-6)}},512,390))})),0,.997,0,g);sheet.rotation.x=-Math.PI/2;lift(sheet,card('plane-table'));
+        const alidade=box(.42,.02,.03,brass,.02,1.01,.08,g);alidade.rotation.y=.35;lift(alidade,card('plane-table'));for(const sx of [-.2,.2]){const v=box(.01,.07,.025,brass,.02+sx*Math.cos(.35),1.05,.08-sx*Math.sin(.35),g);v.rotation.y=.35}
+        // The waywiser: a wheel of a pole and a half round, with its counter and handle.
+        const w=new THREE.Group();w.position.set(.85,0,.25);w.rotation.y=-.3;g.add(w);
+        const wheel=add(own(new THREE.TorusGeometry(.4,.025,8,36)),MAT.darkWood,0,.42,0,w);lift(wheel,card('waywiser'));const tyre=add(own(new THREE.TorusGeometry(.42,.01,6,36)),mat(0x444444,{metalness:.6}),0,.42,0,w);
+        for(let i=0;i<4;i++){const spoke=box(.025,.8,.025,MAT.darkWood,0,.42,0,w);spoke.rotation.z=i*Math.PI/4}
+        add(own(new THREE.CylinderGeometry(.05,.05,.08,12)),MAT.darkWood,0,.42,0,w).rotation.x=Math.PI/2;
+        const handle=add(own(new THREE.CylinderGeometry(.018,.022,1.1,8)),MAT.darkWood,.3,.81,0,w);handle.rotation.z=-.6;lift(handle,card('waywiser'));
+        const dial=add(own(new THREE.CylinderGeometry(.07,.07,.02,18)),brass,.18,.62,.03,w);dial.rotation.x=Math.PI/2;lift(dial,card('waywiser'));
+        block(PLANE.x+.4,PLANE.z+.1,1.9,1.3)}
+      // The table of maps from elsewhere: four maps flat under glass, not to scale, with their plates and a sign.
+      {const tx=OTHER.x,tz=OTHER.z,top=1.0;box(2.8,.08,1.3,oak,tx,top-.04,tz,root);for(const sx of [-1.25,1.25])for(const sz of [-.5,.5])box(.1,top-.08,.1,MAT.darkWood,tx+sx,(top-.08)/2,tz+sz,root);
+        box(2.6,.05,1.1,MAT.darkWood,tx,.18,tz,root);block(tx,tz,3.1,1.6);
+        for(const [key,dx,mw,mh] of ELSEWHERE){hangMap(key,{x:tx+dx,y:top+.005,z:tz-.1,yaw:0},mw,mh,{flat:true});const m=plate(key,root,tx+dx,top+.006,tz+.42,0,true);if(m){m.scale.set(1.1,1,1);mark(m,{type:'map-view',key,title:MAPS[key][0],author:plateText(key),action:'LOOK CLOSELY'})}}
+        const glassTop=add(own(new THREE.PlaneGeometry(2.6,1.1)),own(new THREE.MeshStandardMaterial({color:0xcfe0e8,transparent:true,opacity:.08,roughness:.05,metalness:.3,depthWrite:false})),tx,top+.06,tz,root);glassTop.rotation.x=-Math.PI/2;
+        box(.05,.75,.05,MAT.darkWood,tx-1.1,top+.37,tz-.6,root);box(.05,.75,.05,MAT.darkWood,tx+1.1,top+.37,tz-.6,root);
+        const s=sign(root,'MAPS FROM ELSEWHERE','Korea, the Pacific, the Marshall Islands and Greenland: not to scale',2.4,.42,tx,top+.62,tz-.6);mark(s,card('elsewhere'))}
+    }
     function placeBook(book,spot,geometry,group){
       if(!spot)return null;
       const mesh=add(geometry,own(bookMaterial(book)),spot.x,spot.y,spot.z,root);mesh.rotation.order='YXZ';mesh.rotation.y=spot.yaw;mesh.rotation.x=-.08;
@@ -598,7 +765,7 @@
     // ---------- doing things ----------
     function enter(){
       activate();move(ROOM.cx,ROOM.cz+ROOM.d/2-1.4,0);playSample?.('doorOpen',.8,.96);
-      showNotice('The Map Room. Below the gallery every map hangs at its real size: the wall maps ahead, the maps from books on the right, the charts drawn by hand on the left. The stair on the right goes up to the gallery. Look at any map to see it closely.',10);
+      showNotice('The Map Room. Below the gallery every map hangs at its real size: the wall maps ahead, the maps from books on the right, the charts drawn by hand on the left. The stair on the right goes up to the gallery. Near the door, the projections and the case of how maps were made on the right, maps from beyond Europe on the left. Look at any map to see it closely.',12);
       analytics?.track('Room Explored',{room:'map-room'});
     }
     function interact(object){
@@ -608,6 +775,7 @@
       if(data.type==='map-view'){viewer.open(data.key);playSample?.('pageTurn',.6,1);return true}
       if(data.type==='map-globe'){const i=GLOBES.findIndex(g=>g.key===data.globe);if(spinning[i])spinning[i].speed=1.6;showNotice(`${data.title}: ${data.author}`,10);return true}
       if(data.type==='map-card'){showNotice(`${data.title}: ${data.author}`,10);return true}
+      if(data.type==='map-projection'){const proj=showProjection(projectionIndex+1);playSample?.('pageTurn',.5,.9);showNotice(`${proj.name}, ${proj.when}: ${proj.card}`,12);analytics?.track('Map Viewed',{map:'projection-'+proj.key});return true}
       return false;
     }
 
@@ -628,7 +796,8 @@
       for(const s of spinning)if(s.speed>0){s.sphere.rotation.y+=s.speed*dt;s.speed=Math.max(0,s.speed-dt*.35)}
     }
     buildDoor();
-    return {contains,floorAt,allowed,interact,update,enter,unload,catalogue,viewer,door:DOOR,room:ROOM,eastShelf:EAST_SHELF,groups:GROUPS,records:RECORDS,maps:MAPS,sizes:SIZES,holders:HOLDERS,hang:HANG,table:TABLE,
+    return {contains,floorAt,allowed,interact,update,enter,unload,catalogue,viewer,door:DOOR,room:ROOM,eastShelf:EAST_SHELF,groups:GROUPS,records:RECORDS,maps:MAPS,sizes:SIZES,holders:HOLDERS,hang:HANG,table:TABLE,elsewhere:ELSEWHERE,projections:PROJECTIONS,teaching:{lectern:LECTERN,made:MADE,other:OTHER,plane:PLANE},
+      get projection(){return PROJECTIONS[projectionIndex]},
       gallery:GALLERY,stair:STAIR,galleryFloor:UP,globes:GLOBES,realSize,space,centreY,plateText,blockers:()=>blockers.slice(),
       get built(){return !!root},get books(){return books.slice()},get frames(){return frames.slice()},get manifest(){return manifest},zoneAt:(x,z)=>contains(x,z)?'map-room':null};
   };

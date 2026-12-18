@@ -1,4 +1,12 @@
-wp Psalter map
-wp Hereford Mappa Mundi
-commons? Cantino planisphere 1502
-page https://www.bl.uk/collection-items/psalter-world-map
+page https://www.loc.gov/item/2010586182/
+page https://www.loc.gov/item/93684246/
+page https://commons.wikimedia.org/wiki/File:Korean_World_Map_(1402).jpg
+page https://commons.wikimedia.org/wiki/File:Tupaia%27s_map,_c._1769.jpg
+page https://commons.wikimedia.org/wiki/File:Cheonhado_%E5%A4%A9%E4%B8%8B%E5%9C%96_Color.jpg
+page https://commons.wikimedia.org/wiki/File:Holm1887p250_Tr%C3%A6kort.png
+page https://commons.wikimedia.org/wiki/File:Marshall_Islands_stick_chart,_Rebbelib_type._LOC_2010586182.jpg
+wp Tupaia (navigator)
+wp Gall–Peters projection
+wp Mollweide projection
+wp Azimuthal equidistant projection
+wp Equirectangular projection
