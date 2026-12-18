@@ -12,13 +12,14 @@
 
   // Three shelves. The new arrivals for each (data/new-books.js, rooms map-*) are added to the books listed here.
   const GROUPS=[
-    {key:'voyages',name:'VOYAGES OF DISCOVERY',sub:'The journeys the maps were made from',ids:[10636,8106,24777]},
+    {key:'voyages',name:'VOYAGES OF DISCOVERY',sub:'The journeys the maps were made from',ids:[10636,8106,24777,77820,12929]},
     {key:'makers',name:'MAPS AND THEIR MAKERS',sub:'Geographers, surveyors and the history of the map',ids:[]},
-    {key:'lands',name:'NOT ON ANY MAP',sub:'Imaginary lands, most of them with maps',ids:[120,2166,829,2130,13,12,16,1906,201,55,139]}
+    {key:'lands',name:'NOT ON ANY MAP',sub:'Imaginary lands, most of them with maps',ids:[120,2166,829,2130,13,12,16,1906,201,55,139,32,1951,4032,95]}
   ];
-  const RECORDS={10636:['The Travels of Marco Polo — Volume 1','Marco Polo'],8106:['Captain Cook’s Journal During His First Voyage Round the World','James Cook'],24777:['Celebrated Travels and Travellers, Part 1','Jules Verne'],
+  const RECORDS={10636:['The Travels of Marco Polo — Volume 1','Marco Polo'],8106:['Captain Cook’s Journal During His First Voyage Round the World','James Cook'],24777:['Celebrated Travels and Travellers, Part 1','Jules Verne'],77820:['Select Letters of Christopher Columbus','Christopher Columbus'],12929:['A Voyage to Terra Australis','Matthew Flinders'],
     120:['Treasure Island','Robert Louis Stevenson'],2166:['King Solomon’s Mines','H. Rider Haggard'],829:['Gulliver’s Travels','Jonathan Swift'],2130:['Utopia','Thomas More'],13:['The Hunting of the Snark','Lewis Carroll'],
-    12:['Through the Looking-Glass','Lewis Carroll'],16:['Peter Pan','J. M. Barrie'],1906:['Erewhon','Samuel Butler'],201:['Flatland','Edwin A. Abbott'],55:['The Wonderful Wizard of Oz','L. Frank Baum'],139:['The Lost World','Arthur Conan Doyle']};
+    12:['Through the Looking-Glass','Lewis Carroll'],16:['Peter Pan','J. M. Barrie'],1906:['Erewhon','Samuel Butler'],201:['Flatland','Edwin A. Abbott'],55:['The Wonderful Wizard of Oz','L. Frank Baum'],139:['The Lost World','Arthur Conan Doyle'],
+    32:['Herland','Charlotte Perkins Gilman'],1951:['The Coming Race','Edward Bulwer-Lytton'],4032:['Atlantis','Ignatius Donnelly'],95:['The Prisoner of Zenda','Anthony Hope']};
 
   // The maps: [title, maker and date, the card]. Their images are assets/maps/<key>.jpg (and <key>-wall.jpg for the
   // frame); assets/maps/maps.json says which Commons file each is, who made it and its licence.
@@ -42,7 +43,16 @@
     snark:['The Bellman’s map','After Henry Holiday’s chart for Lewis Carroll’s The Hunting of the Snark, 1876','“He had bought a large map representing the sea, / Without the least vestige of land: / And the crew were much pleased when they found it to be / A map they could all understand,” Carroll wrote of the Bellman. Henry Holiday drew it for the first edition, and this copy was made for the library from the poem. It is the only map in this room that is entirely accurate.'],
     mars:['A map of Mars','Giovanni Schiaparelli’s map of 1888, from a book of the time','In 1877 the Italian astronomer Giovanni Schiaparelli mapped Mars, naming its seas and lands from classical myth and geography, and crossing them with fine dark lines he called canali, channels. In English they became canals, and Percival Lowell spent years arguing that Martians had dug them. The Reading Room of Helium, on Mars itself, has the rest of the argument.'],
     riccioli:['The Moon','Giovanni Battista Riccioli and Francesco Maria Grimaldi, Bologna, 1651','Two Jesuit astronomers at Bologna drew this map of the Moon for Riccioli’s Almagestum Novum, and named its craters after astronomers and philosophers and its dark plains after the weather. Most of their names are still in use. Apollo 11 came down in their Sea of Tranquillity.'],
-    cellarius:['The Copernican system','Andreas Cellarius, Harmonia Macrocosmica, Amsterdam, 1660–61','Andreas Cellarius, a schoolmaster in Hoorn, made the most beautiful celestial atlas of his age. This plate shows the Sun at the centre with the planets around it, as Copernicus had argued; other plates in the same book put the Earth at the centre, so readers could take their pick. It is a map of the heavens, the one map nobody has finished.']
+    cellarius:['The Copernican system','Andreas Cellarius, Harmonia Macrocosmica, Amsterdam, 1660–61','Andreas Cellarius, a schoolmaster in Hoorn, made the most beautiful celestial atlas of his age. This plate shows the Sun at the centre with the planets around it, as Copernicus had argued; other plates in the same book put the Earth at the centre, so readers could take their pick. It is a map of the heavens, the one map nobody has finished.'],
+    peutinger:['The Peutinger Table','A medieval copy of a Roman map of the roads; drawn again by Konrad Miller, 1887','Thought to be the only map of the Roman roads to survive, copied on a scroll in the Middle Ages from a Roman original: eleven sheets of parchment, 6.75 metres long and only 35 centimetres high, from the Atlantic to India. The world is pulled out sideways to fit, and what matters is the roads, the stopping places along them and the distances between. It is named for Konrad Peutinger of Augsburg, who was left it in 1508, and it is in Vienna now.'],
+    ebstorf:['The Ebstorf Map','Made in northern Germany, perhaps between 1234 and 1240; destroyed in 1943; a facsimile','Painted on thirty sheets of parchment sewn together, about 3.6 metres square, it was larger even than the Hereford map: Christ’s head at the top, his hands at either side and his feet at the bottom, with Jerusalem in the middle and east at the top. It was found in the convent at Ebstorf in 1843. The original was destroyed in the bombing of Hanover in 1943, and it is known now from photographs taken in 1891 and from the facsimiles made before then.'],
+    psalter:['The Psalter map','Made in England between 1262 and 1280; the British Library','This little map of the world, 17 centimetres high, was painted in a psalter, a book of psalms, and it has as much in it as maps a hundred times its size: Christ blessing at the top, Jerusalem at the centre, east at the top and the strange peoples of the world along its edge. No other psalter of the Middle Ages is known to have one. Set it beside the Hereford map and the Ebstorf: the same world, made to be held in the hand.'],
+    'fra-mauro':['The world map of Fra Mauro','Fra Mauro, Murano, about 1450; Carlo Naya’s photograph of 1873','Fra Mauro, a monk of the monastery of San Michele on the island of Murano, made this map of the world on vellum in a gilded frame 2.4 metres square, with south at the top and some three thousand notes. It is the largest map to survive from early modern Europe. He drew on old maps and books and on what travellers told him in Venice, and he believed, rightly, that the Indian Ocean was no closed sea and that a ship could sail round Africa.'],
+    martellus:['A map of the world','Henricus Martellus, Florence, about 1491','Henricus Martellus, a German mapmaker in Florence, drew this great map of the world, 201 by 122 centimetres, about 1491, the year before Columbus sailed. Its writing had faded past reading until it was photographed in many wavelengths of light in 2014, which brought back names, creatures and the peoples of its edges. It was found again in the 1960s and given to Yale, where it is in the Beinecke Library.'],
+    cantino:['The Cantino planisphere','A Portuguese map, Lisbon, 1502','In 1502 Alberto Cantino, an agent of the Duke of Ferrara, paid twelve gold ducats for this map in Lisbon and smuggled it to Italy. It shows what the Portuguese had just learned: the coast of Brazil, reached by Cabral’s fleet in 1500, and the coast of Africa with the stone crosses set up by Diogo Cão and Bartolomeu Dias. It measures 220 by 105 centimetres and is in the Biblioteca Estense at Modena.'],
+    gough:['The Gough Map','England, about 1400','A map of Great Britain with east at the top, London and York in gold, and red lines between the towns marked with distances in Roman numerals: its England and Wales are good, its Scotland very poor. Nobody knows who made it, and recent study finds layers added over years, from about 1390 into the fifteenth century. It is named for Richard Gough, who left it to the Bodleian Library in Oxford in 1809.'],
+    nuremberg:['The world in the Nuremberg Chronicle','Hartmann Schedel, printed by Anton Koberger, Nuremberg, 1493','A woodcut map of the world after Ptolemy, printed in Hartmann Schedel’s great illustrated chronicle of the world the year after Columbus sailed, and showing nothing he found. The three sons of Noah hold up its corners, and down one side stand the monstrous peoples that the ancient writers put at the edges of the earth. It is a book map, made to fill a page of a very large book.'],
+    't-o':['The first printed map','From Isidore of Seville’s Etymologies, printed by Günther Zainer, Augsburg, 1472','The world as a circle, an O, divided by a T into three parts: Asia above, Europe and Africa below, each with the name of the son of Noah who peopled it. Isidore wrote his encyclopaedia in the seventh century, and this little woodcut from the edition printed at Augsburg in 1472 is usually called the first map printed in Europe. It is the smallest idea of the world in this hall, and one of the oldest.'],
   };
   // Each map's real size, in centimetres across and down as it is shown, from the holding libraries' catalogues and the
   // standard accounts, so that the viewer can show how small Snow's map is and how large Smith's. `part` marks a
@@ -64,7 +74,14 @@
     smith:[183,259,'its fifteen sheets together: more than six feet by eight'],
     'speed-ireland':[51,39,'the sheet, about'],
     'treasure-island':[12.5,19,'no larger than a page of the first edition, which is 19 by 12.5 cm'],
-    cellarius:[53,44,'the plate, about']
+    cellarius:[53,44,'the plate, about'],
+    peutinger:[675,35,'its eleven sheets of parchment together'],
+    ebstorf:[360,360,'its thirty sheets of parchment sewn together, about; the original was destroyed in 1943'],
+    psalter:[12.5,17,'the map on its page of the psalter'],
+    'fra-mauro':[240,240,'the map in its gilded frame'],
+    martellus:[201,122,'the map, about'],
+    cantino:[220,105,'the parchment, about'],
+    gough:[115,56,'the parchment, about']
   };
   // Who holds the original (for a map of which there is only one) or the copy photographed, from each file's own Source
   // on Wikimedia Commons (kept in maps.json as `credit`). A link only where the address is the institution's own.
@@ -82,7 +99,16 @@
     catalan:['The original: the Bibliothèque nationale de France, Paris','https://gallica.bnf.fr/ark:/12148/btv1b55002481n'],
     ricci:['This copy: the Kano Collection, Tohoku University Library','https://www.library.tohoku.ac.jp/en/'],
     'speed-ireland':['This copy: the British Museum, London','https://www.britishmuseum.org/collection/object/P_1870-0514-2830-'],
-    'de-la-cosa':['The original: the Museo Naval, Madrid']
+    'de-la-cosa':['The original: the Museo Naval, Madrid'],
+    peutinger:['Konrad Miller’s facsimile of 1887; the original is in the Austrian National Library, Vienna'],
+    ebstorf:['This copy: a facsimile of the destroyed original, from Leuphana University, Lüneburg'],
+    psalter:['The original: the British Library, London (Add MS 28681)'],
+    'fra-mauro':['This copy: Carlo Naya’s life-size photograph of 1873; the original is in the Biblioteca Nazionale Marciana, Venice'],
+    martellus:['The original: the Beinecke Rare Book and Manuscript Library, Yale','https://beinecke.library.yale.edu/'],
+    cantino:['The original: the Biblioteca Estense Universitaria, Modena'],
+    gough:['The original: the Bodleian Library, Oxford','https://www.goughmap.org/'],
+    nuremberg:['This copy: the PJ Mode Collection of Persuasive Cartography, Cornell University Library'],
+    't-o':['This copy: from Günther Zainer’s edition of the Etymologies, Augsburg, 1472']
   };
   const READER=170;   // the reader drawn beside each map, in centimetres
   // A reader standing, as a path 170 units tall (feet at y 170), for the drawings to scale.
@@ -90,17 +116,17 @@
   const CARDS={
     sign:['The Map Room','Maps of the world as it was known and as it was imagined, from the Middle Ages to the age of the surveyors. Below the gallery every map hangs at its real size, so the great wall maps can be set against the maps from books. Look at any map and it will come down for you to read closely.'],
     wall:['Wall maps','Wall maps were made to be seen from across a room: printed ones came on many sheets, engraved or cut in wood, to be pasted together and hung, Waldseemüller’s on twelve, Mercator’s on eighteen and Smith’s on fifteen. The Hereford map was drawn on a single skin to hang in its cathedral. Maps that hang on walls fade, crack and are thrown away, which is why Waldseemüller’s is known from one copy.'],
-    manuscript:['One of a kind','Drawn and painted by hand, each of these is the only one of its kind. Juan de la Cosa and Piri Reis drew theirs on skins, and the Catalan Atlas was painted on leaves of vellum. They were made for kings, admirals and pilots, not for sale.'],
+    manuscript:['One of a kind','Drawn and painted by hand, each of these is the only one of its kind, from the Catalan Atlas of 1375 to Piri Reis’s map of 1513, in the order they were made. Most were drawn on parchment or vellum, and Fra Mauro’s fills a frame taller than a reader. They were made for kings, dukes, admirals and pilots, not for sale, and one of them, the Cantino map, was smuggled.'],
     book:['Maps from books','Atlas maps were printed to be bound into books, a sheet folded down the middle, so none could be much larger than the book opened flat. Ortelius’s Theatrum of 1570, often called the first modern atlas, put maps of one size together as a volume, and his two maps here hang at that size. Set them beside the wall maps across the hall: the difference is the difference between a book and a wall.'],
-    upper:['Not to scale','These maps hang at no particular size, because their own is not given here: a plate from a book whose edition is uncertain, a copy pieced together from a manuscript’s pages, a chart drawn for the library. Below the gallery every map is at its real size. Look at any of them closely all the same.'],
-    rule:['At their real size','Every map below the gallery hangs at its real size, and a brass rule marked in tenths of a metre runs along the dado under them to measure them by. The maps on the table are at their real size too. A reader standing in front of one is the best scale of all.'],
+    upper:['Not to scale','Most maps up here hang at no particular size, because their own is not given here: a plate from a book whose edition is uncertain, a copy pieced together from a manuscript’s pages, a woodcut from a book, a chart drawn for the library. Two are here because they are too large to hang below, and they are at their real size: the Ebstorf map on the north wall, and the Peutinger table, 6.75 metres long, on the east. Below the gallery every map is at its real size.'],
+    rule:['At their real size','Every map below the gallery hangs at its real size, and a brass rule marked in tenths of a metre runs along the dado under them to measure them by. The maps on the table are at their real size too, and so are the two largest, up on the gallery. A reader standing in front of one is the best scale of all.'],
     catalan:['The Catalan Atlas, at its real size','The Catalan Atlas is six leaves of vellum, each about fifty centimetres wide and sixty-five high, mounted on boards that fold like a screen; this case shows them at that size, left plain. The photograph above is a detail of one leaf, Mansa Musa and the Sahara, and is not to scale. The atlas is in the Bibliothèque nationale de France.'],
     terrestrial:['The terrestrial globe','Vincenzo Coronelli made a pair of globes for Louis XIV, finished in 1683, each 3.87 metres across; they are now in the Bibliothèque nationale de France. This one is made to the same size, with the coasts as the library knows them today. Give it a turn.'],
     celestial:['The celestial globe','Coronelli’s pair had a celestial globe as well as a terrestrial one, of the same size. This one shows the stars the library’s ceiling shows, with the ecliptic in gold and the hours of right ascension in brass. Give it a turn and the heavens go round.'],
     floor:['The world in the floor','In the Citizens’ Hall of Amsterdam’s town hall, now the Royal Palace, the world is laid in the marble floor for everyone to walk across. This one is the library’s own, two hemispheres in marble and brass. The coasts are those of today, which no map on these walls quite agrees with.'],
     dome:['The dome','Painted with the night sky, a rose of thirty-two points at its crown, as on the old charts, and the names of the eight winds of the Mediterranean round its foot. Tramontana blows from the north, Levante from the east, Ostro from the south and Ponente from the west. The others come between.'],
-    gallery:['The gallery','The atlases are kept up here, closed and flat, as atlases should be, with the lands that are not on any map on the west wall. The stair in the south-east corner comes up to it, and the maps of no particular size hang at eye level along it. Their atlas maps are the ones below, at the size their pages allow.'],
-    table:['The map table','Two maps folded into books, laid under glass at their real size: Snow’s cholera map, and the map of Treasure Island. Snow’s is not much larger than a page; Stevenson’s is smaller than a hand.'],
+    gallery:['The gallery','The atlases are kept up here, closed and flat, as atlases should be, with the lands that are not on any map on the west wall. The stair in the south-east corner comes up to it, and the maps of no particular size hang at eye level along it, with the Ebstorf map and the Peutinger table at their real size. Their atlas maps are the ones below, at the size their pages allow.'],
+    table:['The map table','Three maps from books, laid under glass at their real size: Snow’s cholera map, the Psalter map and the map of Treasure Island. Snow’s is not much larger than a page; the other two would fit in a hand. The Psalter map shows the whole world, and the Ebstorf map up on the gallery shows the same world more than twenty times as wide.'],
     chest:['A plan chest','Wide, shallow drawers for maps kept flat, as map libraries keep them, because a rolled map wants to stay rolled and a folded one tears along its folds. The drawers are labelled by sea and by century. One is marked TERRA INCOGNITA and is empty.'],
     glass:['A reading glass','For the small print at the edges of old maps, where the sea monsters live. Any map in this hall can be looked at closely: just look at it.'],
     stair:['The gallery stair','Twenty-four oak steps up to the gallery, where the atlases are kept and the maps of no particular size hang at eye level. Mind the handrail; it is older than it looks.'],
@@ -112,15 +138,20 @@
   const HANG=[
     // the north wall: the wall maps, in the order they were made
     ['hereford','north',-10],['waldseemuller','north',-5],['mercator','north',0],['ricci','north',5],['smith','north',10],
-    // the west wall: one of a kind, drawn by hand (the kit locker is in its north end)
-    ['de-la-cosa','west',-4.5],['piri-reis','west',-1.3],['catalan','west',2.5,2.42,.9,.68],
+    // the west wall: one of a kind, drawn by hand, in the order they were made from the south end to the north (the
+    // kit locker is in its north end): the Catalan Atlas in its case, the Gough map, Fra Mauro's, Martellus's, Juan de
+    // la Cosa's, the Cantino planisphere and Piri Reis's
+    ['catalan','west',7.82,2.42,.9,.68],['gough','west',5.215],['fra-mauro','west',3.09],['martellus','west',.535],['de-la-cosa','west',-1.75],['cantino','west',-4.13],['piri-reis','west',-5.895],
     // the east wall: maps from atlases (its south end holds the mapmakers' shelf and the Medicine Room's door)
     ['ptolemy','east',8.4],['ortelius','east',7.15],['pacific','east',5.9],['hondius','east',4.65],['speed-ireland','east',3.4],['cellarius','east',2.15],
-    // above the gallery: the maps whose size is not given here
-    ['idrisi','north',-6.5,7.1,3.8,1.9],['mars','north',6.5,7.1,3,1.9],['riccioli','south',-6.5,7.1,2.2,2.2],['snark','south',6.5,7.1,2.8,2]
+    // above the gallery: the maps whose size is not given here, and the two too large to hang below it, which are at
+    // their real size: the Ebstorf map between al-Idrisi's and Mars, the Peutinger table along the east gallery between
+    // two book maps
+    ['idrisi','north',-6.5,7.1,3.8,1.9],['ebstorf','north',0,6.98],['mars','north',6.5,7.1,3,1.9],['riccioli','south',-6.5,7.1,2.2,2.2],['snark','south',6.5,7.1,2.8,2],
+    ['nuremberg','east',5.6,6.6,1.6,1.2],['peutinger','east',0,6.45],['t-o','east',-5.2,6.5,.9,.9]
   ];
-  // Two maps folded into books, laid flat on the map table under glass at their real size.
-  const TABLE=[['snow',-.42],['treasure-island',.42]];
+  // Three maps from books, laid flat on the map table under glass at their real size.
+  const TABLE=[['snow',-.42],['psalter',.02],['treasure-island',.42]];
   const ORDER=[...HANG.map(h=>h[0]),...TABLE.map(t=>t[0])];
 
   // ---------- the map viewer ----------
@@ -259,7 +290,7 @@
     const EAST_SHELF={z:2.2,length:5.4};
     // The two great globes, either side of the world laid in the floor, and the table of maps from books.
     const GLOBES=[{key:'terrestrial',dx:-6.5,dz:-2},{key:'celestial',dx:6.5,dz:-2}],GLOBE_R=1.935,GLOBE_Y=BASE-.12+GLOBE_R;
-    const TABLE_AT={dz:3.2},BENCH_AT={dz:-6.6},CHEST_AT={along:6.6},CASE_AT={along:2.5};
+    const TABLE_AT={dz:3.2},BENCH_AT={dz:-6.6},CHEST_AT={along:-3.4},CASE_AT={along:7.82};
     // Its own side of the door: oak, with a fanlight lit warm from the hall.
     const DOOR_LOOK={style:'walnut',color:0x6b4a2a,fanColor:0xffc878,width:1.9,height:3.1};
     const through=(data,go)=>doorKit&&data.kit?doorKit.pass(data.kit,data,go):go();
@@ -285,7 +316,7 @@
     }
 
     // The books for each shelf: those listed, then the new arrivals; a book the library does not hold is left out.
-    const ROOM_FOR={voyages:14,makers:8,lands:16};
+    const ROOM_FOR={voyages:24,makers:15,lands:24};
     function catalogue(){
       return GROUPS.map(group=>({...group,books:[...new Set([...group.ids,...(arrivals[group.key]||[])])].map(id=>{const [title,author]=RECORDS[id]||[];return findBook(id,title?{id,title,author}:null)}).filter(Boolean).slice(0,ROOM_FOR[group.key])}));
     }
@@ -294,6 +325,7 @@
     // A map with a size in SIZES hangs at that size (the Ricci copy at the size of the 1602 printing); the Catalan Atlas's
     // photograph is a detail, and the maps hung above the gallery have no size given here: those carry their own space.
     const realSize=key=>!!SIZES[key]&&key!=='catalan';
+    const TOO_LARGE=['ebstorf','peutinger'];   // at their real size, above the gallery
     function space(entry){const [key,,,,mw,mh]=entry;if(mw)return [mw,mh];const [w,h]=SIZES[key];return [w/100,h/100]}
     function centreY(entry){const [,,,y]=entry;return y!=null?y:Math.max(1.62,BASE+space(entry)[1]/2)}
     const fmt=n=>n>=100?`${(n/100).toFixed(2).replace(/\.?0+$/,'')} m`:`${n} cm`;
@@ -328,14 +360,14 @@
       // Layers a few centimetres apart, so the gilt never shows through the map at a distance.
       const moulding=add(u.moulding,u.frame,0,0,0,g),slip=add(u.slip,u.gilt,0,0,.045,g),face=add(u.face,u.parchment,0,0,.08,g);
       const data={type:'map-view',key,title:MAPS[key][0],author:MAPS[key][1],action:'LOOK CLOSELY'};if(high)data.reach=11;mark(face,data);mark(moulding,data);
-      const frame={key,g,moulding,slip,face,maxW,maxH,flat,high,real:realSize(key)&&!high,material:null,texture:null};frames.push(frame);fitFrame(frame,maxW/maxH);dress(frame);return frame;
+      const frame={key,g,moulding,slip,face,maxW,maxH,flat,high,real:realSize(key)&&(!high||TOO_LARGE.includes(key)),material:null,texture:null};frames.push(frame);fitFrame(frame,maxW/maxH);dress(frame);return frame;
     }
-    function fitFrame(f,aspect){let w=f.maxW,h=w/aspect;if(h>f.maxH){h=f.maxH;w=h*aspect}const b=Math.min(.12,.03+.035*Math.max(w,h));
+    function fitFrame(f,aspect){let w=f.maxW,h=w/aspect;if(h>f.maxH){h=f.maxH;w=h*aspect}const b=Math.min(.12,.03+.035*Math.max(w,h),.02+.12*Math.min(w,h));
       f.face.scale.set(w,h,1);f.slip.scale.set(w+b*.5,h+b*.5,1);f.moulding.scale.set(w+b*2,h+b*2,1)}
     function dress(f){
       const info=manifest[f.key];if(!info||f.texture)return;if(info.width&&info.height)fitFrame(f,info.width/info.height);
       const done=texture=>{if(!root||!frames.includes(f)){texture.dispose?.();return}texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;f.texture=own(texture);
-        f.material=own(new THREE.MeshStandardMaterial({map:texture,roughness:.9,emissive:0xffffff,emissiveMap:texture,emissiveIntensity:f.flat?.05:f.high?.16:.11}));f.face.material=f.material;
+        f.material=own(new THREE.MeshStandardMaterial({map:texture,roughness:.9,emissive:0xffffff,emissiveMap:texture,emissiveIntensity:f.flat?.05:f.high?(f.real?.07:.16):.11}));f.face.material=f.material;
         const img=texture.image;if(img?.width&&img?.height)fitFrame(f,img.width/img.height)};
       f.texture=true;(loadTexture||((url,ok,fail)=>new THREE.TextureLoader().load(url,ok,undefined,fail)))(`${base}${f.key}-wall.jpg`,done,()=>{f.texture=null});
     }
@@ -432,7 +464,7 @@
       bracketAt.forEach((p,i)=>{dummy.position.set(p.x,p.y,p.z+Math.cos(p.yaw)*.05);dummy.updateMatrix();brackets.setMatrixAt(i,dummy.matrix)});brackets.instanceMatrix.needsUpdate=true;root.add(own(brackets));
       // The atlases' cases on the gallery's east wall, and either side of the lands' shelf on its west wall.
       const caseMat=n=>own(new THREE.MeshStandardMaterial({map:shelvesMap(n/3),roughness:.85}));
-      for(const [wallName,along,len] of [['east',0,d-2.2],['west',-(d-2.2)/2+1.8,3.6],['west',(d-2.2)/2-1.8,3.6]]){const p=wallPose(wallName,along,UP+1.4),m=add(own(new THREE.PlaneGeometry(len,2.6)),caseMat(len),p.x,p.y,p.z,root);m.rotation.y=p.yaw;mark(m,card('gallery'))}
+      for(const [wallName,along,len] of [['east',7.75,2.2],['west',-(d-2.2)/2+1.8,3.6],['west',(d-2.2)/2-1.8,3.6]]){const p=wallPose(wallName,along,UP+1.4),m=add(own(new THREE.PlaneGeometry(len,2.6)),caseMat(len),p.x,p.y,p.z,root);m.rotation.y=p.yaw;mark(m,card('gallery'))}
       // The stair: solid oak steps, a string and a handrail on the open side, and the soffit of the gallery above its foot.
       {const tread=own(new THREE.MeshStandardMaterial({color:0x5a3a20,roughness:.7,map:MAT.wood?.map||null})),zc=(STAIR.z0+STAIR.z1)/2;
         for(let i=0;i<STAIR.steps;i++){const hgt=(i+1)*STAIR.rise,x=STAIR.x0+(i+.5)*STAIR.run;const step=box(STAIR.run+.01,hgt,STAIR.width,tread,x,hgt/2,zc,root);if(!i)mark(step,card('stair'));box(STAIR.run+.03,.035,STAIR.width+.04,oak,x,hgt+.017,zc,root)}
@@ -462,9 +494,9 @@
       const floor=add(own(new THREE.PlaneGeometry(8,4)),own(new THREE.MeshStandardMaterial({map:floorMap(),roughness:.3,metalness:.1})),cx,.004,cz-2,root);floor.rotation.x=-Math.PI/2;mark(floor,card('floor'));
       // The signs: over the door, over each wall's maps under the gallery, and the two that say what is to scale.
       mark(sign(root,'THE MAP ROOM','The world as it was known and as it was imagined',3.6,.67,cx,4.0,cz+d/2-.2),card('sign')).rotation.y=Math.PI;
-      const sections=[['north',0,'WALL MAPS','Printed or painted to be seen across a room','wall'],['west',CASE_AT.along-1.5,'ONE OF A KIND','Charts and manuscripts, drawn by hand','manuscript'],['east',5.3,'MAPS FROM BOOKS','Atlases, and the pages of books','book']];
+      const sections=[['north',0,'WALL MAPS','Printed or painted to be seen across a room','wall'],['west',.535,'ONE OF A KIND','Charts and manuscripts, drawn by hand, 1375 to 1513','manuscript'],['east',5.3,'MAPS FROM BOOKS','Atlases, and the pages of books','book']];
       for(const [wallName,along,name,sub,key] of sections){const p=wallPose(wallName,along,4.05),s=sign(root,name,sub,wallName==='north'?3.2:2.9,wallName==='north'?.6:.54,p.x,p.y,p.z);s.rotation.y=p.yaw;mark(s,card(key))}
-      {const p=wallPose('north',0,7.1),s=sign(root,'NOT TO SCALE','Up here, the maps whose own size is not given',3.6,.67,p.x,p.y,p.z);s.rotation.y=p.yaw;mark(s,{...card('upper'),reach:11})}
+      {const p=wallPose('south',0,7.85),s=sign(root,'NOT TO SCALE','Up here, the maps whose own size is not given',3.6,.67,p.x,p.y,p.z);s.rotation.y=p.yaw;mark(s,{...card('upper'),reach:11})}
       {const p=wallPose('south',0,6.6),s=sign(root,'BELOW THE GALLERY','Every map is hung at its real size',3.6,.67,p.x,p.y,p.z);s.rotation.y=p.yaw;mark(s,{...card('rule'),reach:11})}
       // The maps, and their plates.
       const plate=plates();
@@ -479,12 +511,13 @@
         box(3.1,.04,.3,MAT.darkWood,0,.9,.14,g);const glass=add(own(new THREE.BoxGeometry(3.24,.78,.36)),own(new THREE.MeshStandardMaterial({color:0xcfe0e8,transparent:true,opacity:.1,roughness:.05,metalness:.2,depthWrite:false})),0,1.29,.2,g);mark(glass,card('catalan'));
         block(p.x+.3,p.z,.8,3.5)}
       // A plan chest, as map libraries keep maps flat, with the reading glass and the dividers on it.
-      {const p=wallPose('west',CHEST_AT.along,0),g=new THREE.Group();g.position.set(p.x,0,p.z);g.rotation.y=p.yaw;root.add(g);const chest=box(2.1,1,1,oak,0,.5,.6,g);mark(chest,card('chest'));
+      // It stands against the south wall east of the door, behind the foot of the stair.
+      {const p=wallPose('south',CHEST_AT.along,0),g=new THREE.Group();g.position.set(p.x,0,p.z);g.rotation.y=p.yaw;root.add(g);const chest=box(2.1,1,1,oak,0,.5,.6,g);mark(chest,card('chest'));
         for(let i=0;i<5;i++){box(2.0,.15,.02,MAT.darkWood,0,.14+i*.18,1.105,g);box(.24,.03,.03,MAT.brass,0,.17+i*.18,1.12,g)}box(2.16,.05,1.06,MAT.darkWood,0,1.025,.6,g);
         const lens=new THREE.Group();lens.position.set(.5,1.07,.75);lens.rotation.y=.5;g.add(lens);const ring2=add(own(new THREE.TorusGeometry(.11,.014,8,24)),MAT.brass,0,0,0,lens);ring2.rotation.x=-Math.PI/2;const handle=add(own(new THREE.CylinderGeometry(.016,.02,.22,8)),MAT.darkWood,.21,0,0,lens);handle.rotation.z=Math.PI/2;
         mark(ring2,card('glass'));mark(handle,card('glass'));
         const div=new THREE.Group();div.position.set(-.5,1.07,.55);div.rotation.y=-.4;g.add(div);for(const s of [-1,1]){const leg=add(own(new THREE.CylinderGeometry(.008,.012,.36,6)),MAT.brass,s*.04,0,0,div);leg.rotation.set(Math.PI/2,0,s*.22);mark(leg,card('dividers'))}
-        block(p.x+.6,p.z,1.3,2.4)}
+        block(p.x,p.z-.6,2.4,1.3)}
       // The two great globes on their stands.
       for(const globe of GLOBES){const gx=cx+globe.dx,gz=cz+globe.dz,g=new THREE.Group();g.position.set(gx,0,gz);root.add(g);
         const data=card(globe.key);data.action='TURN IT';data.type='map-globe';data.globe=globe.key;
@@ -509,20 +542,21 @@
       for(const dx of [-.6,.6])seat(tx+dx,tz+1.25,0,.62,'A chair at the map table','Sit and read one of the Map Room’s books.');
       seat(cx,cz+BENCH_AT.dz,0,3,'A bench before the wall maps','Sit with the great maps, and one of the Map Room’s books.');
       // The books: voyages and lands not on any map either side of the door, the mapmakers on the east wall.
-      const groups=catalogue(),geometry=own(new THREE.BoxGeometry(.72,.96,.13)),ROWS=[1.35,2.5];
-      const southSpots=(side,count)=>{const per=Math.ceil(count/2),out=[];for(let i=0;i<count;i++){const row=i<per?0:1,col=row?i-per:i;out.push({x:cx+side*(2.6+col*1.2),z:cz+d/2-.3,y:ROWS[row],yaw:Math.PI})}return out};
-      const eastSpots=count=>{const per=Math.ceil(count/2),out=[],x=cx+w/2-.3,gap=Math.min(1.25,(EAST_SHELF.length-.6)/Math.max(1,per-1));for(let i=0;i<count;i++){const row=i<per?0:1,col=row?i-per:i,n=row?count-per:per;out.push({x,z:cz+EAST_SHELF.z+(col-(n-1)/2)*gap,y:ROWS[row],yaw:-Math.PI/2})}return out};
-      const westSpots=count=>{const per=Math.ceil(count/2),out=[],x=cx-w/2+.3;for(let i=0;i<count;i++){const row=i<per?0:1,col=row?i-per:i,n=row?count-per:per;out.push({x,z:cz+(col-(n-1)/2)*1.2,y:UP+ROWS[row],yaw:Math.PI/2})}return out};
+      const groups=catalogue(),geometry=own(new THREE.BoxGeometry(.72,.96,.13)),ROWS=[1.1,2.08,3.06];
+      const per=count=>Math.ceil(count/ROWS.length),place=(i,count)=>{const n=per(count),row=Math.floor(i/n),col=i%n;return {row,col,n:row<ROWS.length-1?n:count-n*(ROWS.length-1)}};
+      const southSpots=(side,count)=>{const out=[];for(let i=0;i<count;i++){const {row,col}=place(i,count);out.push({x:cx+side*(2.6+col*1.2),z:cz+d/2-.3,y:ROWS[row],yaw:Math.PI})}return out};
+      const eastSpots=count=>{const out=[],x=cx+w/2-.3,gap=Math.min(1.25,(EAST_SHELF.length-.6)/Math.max(1,per(count)-1));for(let i=0;i<count;i++){const {row,col,n}=place(i,count);out.push({x,z:cz+EAST_SHELF.z+(col-(n-1)/2)*gap,y:ROWS[row],yaw:-Math.PI/2})}return out};
+      const westSpots=count=>{const out=[],x=cx-w/2+.3;for(let i=0;i<count;i++){const {row,col,n}=place(i,count);out.push({x,z:cz+(col-(n-1)/2)*1.2,y:UP+ROWS[row],yaw:Math.PI/2})}return out};
       const spots={voyages:southSpots(-1,groups[0].books.length),makers:eastSpots(groups[1].books.length),lands:westSpots(groups[2].books.length)};
       for(const group of groups){
         group.books.forEach((book,i)=>placeBook(book,spots[group.key][i],geometry,group.key));
         const info={type:'map-card',title:group.name,author:group.sub+'.',action:'READ'};
         if(group.key==='makers'){const x=cx+w/2-.3;for(const y of ROWS)box(.34,.05,EAST_SHELF.length,MAT.darkWood,x,y-.5,cz+EAST_SHELF.z,root);
-          const label=sign(root,group.name,group.sub,2.9,.46,x-.08,3.36,cz+EAST_SHELF.z);label.rotation.y=-Math.PI/2;mark(label,info);block(x,cz+EAST_SHELF.z,.7,EAST_SHELF.length+.4)}
+          const label=sign(root,group.name,group.sub,2.9,.4,x-.08,3.8,cz+EAST_SHELF.z);label.rotation.y=-Math.PI/2;mark(label,info);block(x,cz+EAST_SHELF.z,.7,EAST_SHELF.length+.4)}
         else if(group.key==='lands'){const x=cx-w/2+.3;for(const y of ROWS)box(.34,.05,10.2,MAT.darkWood,x,UP+y-.5,cz,root);
-          const label=sign(root,group.name,group.sub,2.8,.46,x+.08,UP+3.1,cz);label.rotation.y=Math.PI/2;mark(label,info);block(x,cz,.7,10.4,true)}
+          const label=sign(root,group.name,group.sub,2.8,.4,x+.08,UP+3.8,cz);label.rotation.y=Math.PI/2;mark(label,info);block(x,cz,.7,10.4,true)}
         else{const mid=cx-6.95;for(const y of ROWS)box(9.7,.05,.34,MAT.darkWood,mid,y-.5,cz+d/2-.34,root);
-          const label=sign(root,group.name,group.sub,2.8,.46,mid,3.36,cz+d/2-.2);label.rotation.y=Math.PI;mark(label,info);block(mid,cz+d/2-.4,9.9,.6)}
+          const label=sign(root,group.name,group.sub,2.8,.4,mid,3.75,cz+d/2-.2);label.rotation.y=Math.PI;mark(label,info);block(mid,cz+d/2-.4,9.9,.6)}
       }
       // The kit locker in the north-west corner (exploration.js hangs it) is solid.
       block(cx-w/2+.55,cz-d/2+2,.8,1.3);
