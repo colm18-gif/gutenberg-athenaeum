@@ -3804,6 +3804,7 @@ var verneVoyages;
     // The Grand Hall's ceiling (hall-ceiling.js): coffers, signs over the doors, and the sky over Waterford as it is now.
     // Lamps, a line of light and a sign at each room's door off the hall and its wings (door-lamps.js).
     var doorLamps=null;try{doorLamps=window.createDoorLamps?.({THREE,MAT,scene,canvasTexture})||null}catch(e){console.warn('door-lamps',e)}
+    if(doorLamps){const preDoorLampWorld=updateWorld;updateWorld=function(t,dt){preDoorLampWorld(t,dt);if(Math.abs(player.pos.x)<40&&Math.abs(player.pos.z)<40)doorLamps.update(t,placeKnown)}}
     var hallCeiling=null;try{hallCeiling=window.createHallCeiling?.({THREE,scene,interactables,canvasTexture,showNotice})||null}catch(e){console.warn('hall-ceiling',e)}
     if(hallCeiling){
       const preCeilingInteract=interact;interact=function(){if(focus&&!selected&&hallCeiling.interact(focus)){focus=null;ui.prompt.style.opacity=0;return}return preCeilingInteract()};
