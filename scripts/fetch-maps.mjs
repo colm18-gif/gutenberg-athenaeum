@@ -9,40 +9,47 @@
 // usual, `exclude` passes over results whose names match, and `rotate` turns a scan the right way up. One map, the
 // Bellman's chart from The Hunting of the Snark, is only on Commons inside scanned books, so it is drawn here instead
 // (`drawn`), after the poem, and credited as the library's own copy.
-import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
+//
+// `deep`: a map to be looked at closely also gets a copy that wide (or as wide as the original, if that is smaller), cut
+// into TILE-pixel squares, assets/maps/deep/<key>/<col>-<row>.jpg, each a pixel wider and taller than its place so no
+// seam shows; maps.json records `deep: {w, h, tile, want}`, and the viewer fetches only the squares on the screen once
+// the reader has zoomed past what the 2048-pixel copy can show. `crop` ([left, top, width, height] as fractions of the
+// scan) is the crop the 2048-pixel copy was given by hand (the Peutinger Table's margins, the Kangnido's printed
+// caption), so the squares line up with it; a deep copy whose shape does not match is refused and logged.
+import { mkdir, readFile, writeFile, access, rm } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
 export const MAPS = [
-  { key: 'mercator', files: ['Mercator 1569 world map composite.jpg', 'Mercator World Map 1569.jpg', 'Mercator 1569 world map.jpg', 'Mercator 1569.png'], search: 'Mercator 1569 world map', exclude: /\bof \d+\)|detail|crop|projection|globe|portrait/i },
-  { key: 'waldseemuller', file: 'Waldseemuller map 2.jpg', search: 'Waldseemüller 1507 Universalis Cosmographia' },
-  { key: 'ortelius', file: 'OrteliusWorldMap1570.jpg', search: 'Ortelius Typus Orbis Terrarum 1570' },
-  { key: 'hereford', file: 'Hereford-Karte.jpg', search: 'Hereford Mappa Mundi' },
-  { key: 'piri-reis', file: 'Piri reis world map 01.jpg', search: 'Piri Reis map 1513' },
+  { key: 'mercator', files: ['Mercator 1569 world map composite.jpg', 'Mercator World Map 1569.jpg', 'Mercator 1569 world map.jpg', 'Mercator 1569.png'], search: 'Mercator 1569 world map', exclude: /\bof \d+\)|detail|crop|projection|globe|portrait/i, deep: 6144 },
+  { key: 'waldseemuller', file: 'Waldseemuller map 2.jpg', search: 'Waldseemüller 1507 Universalis Cosmographia', deep: 6144 },
+  { key: 'ortelius', file: 'OrteliusWorldMap1570.jpg', search: 'Ortelius Typus Orbis Terrarum 1570', deep: 5120 },
+  { key: 'hereford', file: 'Hereford-Karte.jpg', search: 'Hereford Mappa Mundi', deep: 6144 },
+  { key: 'piri-reis', file: 'Piri reis world map 01.jpg', search: 'Piri Reis map 1513', deep: 4096 },
   { key: 'idrisi', file: 'TabulaRogeriana.jpg', search: 'Tabula Rogeriana al-Idrisi' },
-  { key: 'hondius', file: 'Nova totius Terrarum Orbis geographica ac hydrographica tabula (Hendrik Hondius) balanced.jpg', search: 'Hondius Nova totius terrarum orbis 1630' },
-  { key: 'snow', file: 'Snow-cholera-map-1.jpg', search: 'John Snow cholera map 1854' },
+  { key: 'hondius', file: 'Nova totius Terrarum Orbis geographica ac hydrographica tabula (Hendrik Hondius) balanced.jpg', search: 'Hondius Nova totius terrarum orbis 1630', deep: 5120 },
+  { key: 'snow', file: 'Snow-cholera-map-1.jpg', search: 'John Snow cholera map 1854', deep: 4096 },
   { key: 'cellarius', file: 'Cellarius Harmonia Macrocosmica - Planisphaerium Copernicanum.jpg', search: 'Cellarius Harmonia Macrocosmica Planisphaerium Copernicanum' },
   { key: 'treasure-island', file: 'Treasure-island-map.jpg', search: 'Treasure Island map Stevenson 1883' },
   { key: 'snark', drawn: true },
-  { key: 'catalan', file: 'Catalan Atlas BNF Sheet 6 Western Sahara.jpg', search: 'Catalan Atlas Mansa Musa' },
-  { key: 'ricci', file: 'Kunyu Wanguo Quantu by Matteo Ricci.jpg', search: 'Kunyu Wanguo Quantu Ricci 1602' },
+  { key: 'catalan', file: 'Catalan Atlas BNF Sheet 6 Western Sahara.jpg', search: 'Catalan Atlas Mansa Musa', deep: 5120 },
+  { key: 'ricci', file: 'Kunyu Wanguo Quantu by Matteo Ricci.jpg', search: 'Kunyu Wanguo Quantu Ricci 1602', deep: 6144 },
   { key: 'pacific', file: 'Ortelius - Maris Pacifici 1589.jpg', search: 'Ortelius Maris Pacifici 1589' },
   { key: 'mars', file: 'Karte Mars Schiaparelli MKL1888.png', search: 'Schiaparelli map of Mars' },
-  { key: 'smith', file: 'Geological map Britain William Smith 1815.jpg', search: 'William Smith 1815 delineation of the strata of England and Wales', exclude: /Woodward|1904/i },
+  { key: 'smith', file: 'Geological map Britain William Smith 1815.jpg', search: 'William Smith 1815 delineation of the strata of England and Wales', exclude: /Woodward|1904/i, deep: 4096 },
   { key: 'speed-ireland', file: 'John Speed - The Kingdome of Irland, 1610.jpg', search: 'John Speed Kingdome of Irland' },
   { key: 'ptolemy', file: 'Claudius Ptolemy- The World.jpg', search: 'Ptolemy world map Ulm 1482' },
   { key: 'riccioli', file: 'Riccioli1651MoonMap.jpg', search: 'Riccioli 1651 moon map Almagestum Novum' },
-  { key: 'de-la-cosa', file: '1500 map by Juan de la Cosa.jpg', search: 'Juan de la Cosa map 1500', rotate: -90 },
+  { key: 'de-la-cosa', file: '1500 map by Juan de la Cosa.jpg', search: 'Juan de la Cosa map 1500', rotate: -90, deep: 6144 },
   // Added 18 December 2026, for maps of very different sizes side by side (Matthew Edney's suggestion). The Peutinger
   // table is 6.75 m long and 35 cm high, so its copies are wider than the rest (`full`, `wall`: the widths wanted).
-  { key: 'peutinger', files: ['TabulaPeutingeriana.jpg', 'Tabula Peutingeriana - Miller.jpg'], search: 'Tabula Peutingeriana complete', exclude: /detail|part|fragment|rubicon|roma|serbia|emona/i, minSize: 8000, full: 6144, wall: 3072 },
-  { key: 'ebstorf', files: ['Ebstorfer Weltkarte 2.jpg', 'Ebstorfer-stich2.jpg'], search: 'Ebstorfer Weltkarte', exclude: /detail|fragment|zoom|kloster|bahnhof/i, minSize: 3000 },
+  { key: 'peutinger', files: ['TabulaPeutingeriana.jpg', 'Tabula Peutingeriana - Miller.jpg'], search: 'Tabula Peutingeriana complete', exclude: /detail|part|fragment|rubicon|roma|serbia|emona/i, minSize: 8000, full: 6144, wall: 3072, deep: 24000, crop: [100 / 6144, 72 / 469, 6010 / 6144, 326 / 469] },
+  { key: 'ebstorf', files: ['Ebstorfer Weltkarte 2.jpg', 'Ebstorfer-stich2.jpg'], search: 'Ebstorfer Weltkarte', exclude: /detail|fragment|zoom|kloster|bahnhof/i, minSize: 3000, deep: 6144 },
   { key: 'psalter', files: ['Psalter World Map, c.1265.jpg', 'Psalter Mappa mundi.jpg', 'Psalter world map.jpg'], search: 'Psalter world map 1265', exclude: /dragons|center|paradise|roma|noe|delta|ethiopia/i, minSize: 1500 },
-  { key: 'fra-mauro', files: ['The Carlo Naya Facsimile of the Fra Mauro Mappa Mundi.jpg', 'FraMauroDetailedMap.jpg', 'Fra Mauro World Map, c.1450 (1806 copy).jpg'], search: 'Fra Mauro mappa mundi', exclude: /detail|sector|satellite|caucasus|rossia|mogadishu|museo|inverted|rotated|orientation/i, minSize: 3000 },
-  { key: 'martellus', files: ['Henricus Martellus - Map of the world - 1489 - Yale archive.jpg', 'Martellus-Yale.jpg'], search: 'Henricus Martellus world map Yale', exclude: /inscription|insularium|lacerda/i, minSize: 1300 },
-  { key: 'cantino', files: ['Cantino planisphere (1502).jpg', 'Cantino Planisphere 1502.jpg', 'Cantino planisphere.jpg', 'Planisferio de Cantino.jpg'], search: 'Cantino planisphere 1502', exclude: /detail|crop|brazil|africa|india/i, minSize: 2000 },
-  { key: 'gough', files: ['Gough Kaart (hoge resolutie).jpg', 'GoughMap ca 1360.jpg'], search: 'Gough Map Britain', exclude: /Birmingham|Ordnance|Berkshire/i, minSize: 1000 },
+  { key: 'fra-mauro', files: ['The Carlo Naya Facsimile of the Fra Mauro Mappa Mundi.jpg', 'FraMauroDetailedMap.jpg', 'Fra Mauro World Map, c.1450 (1806 copy).jpg'], search: 'Fra Mauro mappa mundi', exclude: /detail|sector|satellite|caucasus|rossia|mogadishu|museo|inverted|rotated|orientation/i, minSize: 3000, deep: 6144 },
+  { key: 'martellus', files: ['Henricus Martellus - Map of the world - 1489 - Yale archive.jpg', 'Martellus-Yale.jpg'], search: 'Henricus Martellus world map Yale', exclude: /inscription|insularium|lacerda/i, minSize: 1300, deep: 5120 },
+  { key: 'cantino', files: ['Cantino planisphere (1502).jpg', 'Cantino Planisphere 1502.jpg', 'Cantino planisphere.jpg', 'Planisferio de Cantino.jpg'], search: 'Cantino planisphere 1502', exclude: /detail|crop|brazil|africa|india/i, minSize: 2000, deep: 6144 },
+  { key: 'gough', files: ['Gough Kaart (hoge resolutie).jpg', 'GoughMap ca 1360.jpg'], search: 'Gough Map Britain', exclude: /Birmingham|Ordnance|Berkshire/i, minSize: 1000, deep: 6144 },
   { key: 'nuremberg', files: ['Nuremberg Chronicle World Map 1493 Cornell CUL PJM 1002 02.jpg', '1493 map of the world by Hartmann Schedel.jpg', 'Schedel weltkarte.jpg'], search: 'Nuremberg Chronicle world map 1493', exclude: /secunda|asia|india|venice|florence|jerusalem|hierosolima/i, minSize: 3000 },
   { key: 't-o', files: ['T and O map Guntherus Ziner 1472.jpg', 'Etymologiae Guntherus Ziner 1472.jpg'], search: 'T and O map Guntherus Ziner 1472', exclude: /bw\b/i, minSize: 600 },
   // Added 18 December 2026, for teaching: maps from beyond Europe, and not all on paper. The Kangnido (the Ryūkoku copy,
@@ -50,7 +57,7 @@ export const MAPS = [
   // Ammassalik wooden maps lie on the table of maps from elsewhere. Each file's page was read through the Catalogue lookup.
   // (The Kangnido photograph is the Kyujanggak's copy, with its printed caption: 158 × 168 cm. The caption was cut off by
   // hand after the download.)
-  { key: 'kangnido', file: 'Korean World Map (1402).jpg', minSize: 2000 },
+  { key: 'kangnido', file: 'Korean World Map (1402).jpg', minSize: 2000, deep: 5120, crop: [0, 0, 1, 1916 / 2004] },
   { key: 'tupaia', file: "Tupaia's map, c. 1769.jpg", minSize: 2000 },
   { key: 'cheonhado', file: 'Cheonhado 天下圖 Color.jpg', minSize: 2000 },
   { key: 'stick-chart', file: 'Marshall Islands stick chart, Rebbelib type. LOC 2010586182.jpg', minSize: 2000 },
@@ -58,13 +65,13 @@ export const MAPS = [
   // The Drawing Office, the Map Room's annex (18 December 2026): maps of things (thematic maps) on its east wall and the
   // survey of Ireland on its west. Each file's page was read through the Catalogue lookup.
   { key: 'hondius-religions', file: 'Designatio orbis christiani, 1607.jpg', minSize: 2000 },
-  { key: 'halley-1701', file: 'Halley isogonic 1701.jpg', minSize: 2000 },
+  { key: 'halley-1701', file: 'Halley isogonic 1701.jpg', minSize: 2000, deep: 4096 },
   { key: 'woodbridge-1823', file: 'Woodbridge isothermal chart3.jpg', minSize: 1500 },
-  { key: 'minard-1869', file: 'Minard.png', minSize: 1800 },
-  { key: 'booth-1898', file: 'London Poverty Map, 1898-9 - Sheet 06 - west central district - lse-library-16q-Yo-rCns-unsplash.jpg', minSize: 2000 },
-  { key: 'petty-1685', file: 'Hiberniae delineatio quoad hactenus licuit perfectissima - studio Guilielmi Petty, Eqtis Aurati - btv1b53287617g (1 of 2).jpg', minSize: 1500 },
+  { key: 'minard-1869', file: 'Minard.png', minSize: 1800, deep: 4096 },
+  { key: 'booth-1898', file: 'London Poverty Map, 1898-9 - Sheet 06 - west central district - lse-library-16q-Yo-rCns-unsplash.jpg', minSize: 2000, deep: 5120 },
+  { key: 'petty-1685', file: 'Hiberniae delineatio quoad hactenus licuit perfectissima - studio Guilielmi Petty, Eqtis Aurati - btv1b53287617g (1 of 2).jpg', minSize: 1500, deep: 4096 },
   { key: 'petty-waterford', file: 'The County of Waterford - btv1b53057019m.jpg', minSize: 1500 },
-  { key: 'os-tyrone-46', file: 'Ordnance Survey Six-Inch Sheet 46 Tyrone, Published 1837.jpg', minSize: 2000 },
+  { key: 'os-tyrone-46', file: 'Ordnance Survey Six-Inch Sheet 46 Tyrone, Published 1837.jpg', minSize: 2000, deep: 5120 },
   { key: 'os-londonderry', file: 'Londonderry. 1835. Ordnance Survey Office. The Hills by Lieut. Dawson, R.E. Engraved by J. Duncan. (IA dr londonderry-1835-ordnance-survey-office-the-hills-by-lieut-dawson-re-7853014).jpg', minSize: 2000 },
   { key: 'hull-geology', file: 'Geological map of Ireland founded on the maps of the Geological Survey of Sir Richard Griffith and of Profr. J. Beete Jukes - by Edward Hull... - btv1b53102506r.jpg', minSize: 1500 }
 ];
@@ -220,6 +227,7 @@ const API = 'https://commons.wikimedia.org/w/api.php';
 // Wikimedia asks for a User-Agent that says who is asking.
 const HEADERS = { 'User-Agent': 'LibraryAfterDark-map-room/1.0 (https://libraryafterdark.space; map images for a public-domain library)' };
 const FULL = 2048, WALL = 768;
+const TILE = 1024;
 
 const strip = html => String(html || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, '’').replace(/\s+/g, ' ').trim();
 export const isPublicDomain = meta => /public domain|^pd\b|^pd-|cc0/i.test(strip(meta?.LicenseShortName?.value)) || /^pd/i.test(strip(meta?.License?.value));
@@ -278,6 +286,37 @@ async function drawSnark(full, wall) {
   return { file: null, page: null, drawn: true, width: big.info.width, height: big.info.height, artist: 'Drawn for the library, after the poem and Henry Holiday’s chart of 1876', date: '1876', licence: 'Public domain', description: 'The Bellman’s map from The Hunting of the Snark: a perfect and absolute blank.' };
 }
 
+async function makeDeep(map, title, record) {
+  const want = map.deep;
+  const data = await api({ ...INFO, iiurlwidth: String(Math.min(want, 3840)), titles: title });
+  const li = data.query?.pages?.[0]?.imageinfo?.[0];
+  if (!li) throw new Error('no image info');
+  const from = want > 3840 && li.width > 3840 ? li.url : li.thumburl || li.url;
+  const got = await fetch(from, { headers: HEADERS });
+  if (!got.ok) throw new Error(`${got.status} downloading ${from}`);
+  let image = sharp(await sharp(Buffer.from(await got.arrayBuffer()), { limitInputPixels: false }).rotate(map.rotate || 0).flatten({ background: '#e8dcc0' }).png({ compressionLevel: 0 }).toBuffer(), { limitInputPixels: false });
+  const meta = await image.metadata();
+  if (map.crop) {
+    const [l, t, w, h] = map.crop;
+    image = sharp(await image.extract({ left: Math.round(l * meta.width), top: Math.round(t * meta.height), width: Math.round(w * meta.width), height: Math.round(h * meta.height) }).png({ compressionLevel: 0 }).toBuffer(), { limitInputPixels: false });
+  }
+  const { data: raw, info } = await image.resize({ width: want, height: want, fit: 'inside', withoutEnlargement: true }).raw().toBuffer({ resolveWithObject: true });
+  const W = info.width, H = info.height;
+  if (W < record.width * 1.3) { console.log(`    deep: refused, the original (${W}x${H}) is little larger than the copy`); return null }
+  const shape = (W / H) / (record.width / record.height);
+  if (Math.abs(shape - 1) > .012) { console.log(`    deep: refused, ${W}x${H} is not the shape of the ${record.width}x${record.height} copy`); return null }
+  const dir = path.join(OUT, 'deep', map.key);
+  await rm(dir, { recursive: true, force: true }); await mkdir(dir, { recursive: true });
+  const whole = sharp(raw, { raw: { width: W, height: H, channels: info.channels }, limitInputPixels: false });
+  let bytes = 0, count = 0;
+  for (let row = 0; row * TILE < H; row++) for (let col = 0; col * TILE < W; col++) {
+    const left = col * TILE, top = row * TILE, width = Math.min(TILE + 1, W - left), height = Math.min(TILE + 1, H - top);
+    const out = await whole.clone().extract({ left, top, width, height }).jpeg({ quality: 70, mozjpeg: true }).toBuffer();
+    await writeFile(path.join(dir, `${col}-${row}.jpg`), out); bytes += out.length; count++;
+  }
+  console.log(`    deep: ${W}x${H} in ${count} squares, ${Math.round(bytes / 1024)} KB (original ${li.width}x${li.height})`);
+  return { w: W, h: H, tile: TILE, want };
+}
 async function exists(file) { try { await access(file); return true } catch { return false } }
 async function main() {
   const failed = await fetchAll(MAPS, 'assets/maps', 'maps.json', 'maps') + await fetchAll(PICTURES, 'assets/pictures', 'pictures.json', 'pictures');
@@ -304,6 +343,10 @@ async function fetchAll(MAPS, dir, manifestName, what) {
           manifest[map.key].credit = strip(meta.Credit?.value).slice(0, 400);
           console.log(`${map.key}: source recorded: ${manifest[map.key].credit}`);
         } catch (error) { console.log(`${map.key}: source not read (${error.message})`) }
+      }
+      if (map.deep && manifest[map.key].file && manifest[map.key].deep?.want !== map.deep) {
+        try { const deep = await makeDeep(map, `File:${manifest[map.key].file}`, manifest[map.key]); manifest[map.key].deep = deep || { want: map.deep, refused: true } }
+        catch (error) { console.log(`${map.key}: deep copy FAILED ${error.message}`) }
       }
       console.log(`${map.key}: kept (${manifest[map.key].file})`); continue
     }
@@ -354,6 +397,10 @@ async function fetchAll(MAPS, dir, manifestName, what) {
       };
       console.log(`${map.key}: ${page.title} -> ${big.info.width}x${big.info.height}, ${Math.round(big.data.length / 1024)} KB (wall ${Math.round(small.length / 1024)} KB) · ${manifest[map.key].licence} · ${manifest[map.key].artist} · ${manifest[map.key].date}`);
       console.log(`    ${manifest[map.key].description}`);
+      if (map.deep) {
+        try { const deep = await makeDeep(map, page.title, manifest[map.key]); manifest[map.key].deep = deep || { want: map.deep, refused: true } }
+        catch (error) { console.log(`${map.key}: deep copy FAILED ${error.message}`) }
+      }
     } catch (error) { console.log(`${map.key}: FAILED ${error.message}`); failed++ }
   }
   const ordered = Object.fromEntries(MAPS.filter(m => manifest[m.key]).map(m => [m.key, manifest[m.key]]));
