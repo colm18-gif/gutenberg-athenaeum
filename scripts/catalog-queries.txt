@@ -1,47 +1,43 @@
-commons? Halley 1701 variations compass chart
-commons? Halley isogonic
-commons? Dupin carte figurative instruction populaire 1826
-commons? Minard carte figurative 1869 Napoleon
-commons? Booth descriptive map London poverty 1889
-commons? Du Bois Georgia Negro 1900 map
-commons? Woodbridge isothermal chart 1823
-commons? Humboldt isothermes 1817
-commons? Harness railway commissioners Ireland 1838 map
-commons? Hiberniae Delineatio Petty
-commons? Down Survey Petty barony map
-commons? Ordnance Survey Ireland six-inch 1840
-commons? Griffith geological map Ireland
-commons? Lough Foyle base Colby
-commons? Thomas Larcom
-commons? Halley 1715 eclipse map
-commons? Berghaus Physikalischer Atlas
-commons? Playfair commercial political atlas
-wp Thematic map
-wp Charles Joseph Minard
-wp Ordnance Survey Ireland
-wp Down Survey
-wp Lough Foyle Basis
-wp Thomas Colby
-wp Choropleth map
-wp Edmond Halley
-Graphic Methods ; Brinton
-Irish Names of Places ; Joyce
-Mode of Communication of Cholera ; Snow
-Life and Labour ; Booth
-Political Anatomy ; Petty
-Thomas Drummond
-Ordnance Survey
-Larcom
-Cosmos ; Humboldt
-Statistical ; Playfair
-Survey ; Ireland
-Triangulation
-Geodesy|Geodetic
-Map Projection|projection
-Charts and Graphs|Graphic
-Colby
-Topograph ; Ireland
-subject? Surveying
-subject? Ireland -- Maps|Ireland -- Historical geography
-subject? Cartography|Maps
-subject? Statistics -- Graphic
+commons? Minard Napoleon
+commons? Minard 1869
+commons? Halley 1701
+commons? Halley magnetic variation chart
+commons? Dupin 1826
+commons? instruction populaire France 1826
+commons? Booth poverty map
+commons? Charles Booth map
+commons? Du Bois Georgia
+commons? Woodbridge isothermal
+commons? isothermal chart 1823
+commons? Railway Commissioners Ireland passengers
+commons? Railway Commissioners Ireland population
+commons? Harness 1837 Ireland
+commons? Ordnance Survey Ireland sheet
+commons? Ordnance Survey Dublin 1838
+commons? Mountjoy Phoenix Park Ordnance Survey
+commons? Thomas Colby Ordnance
+commons? Larcom
+commons? John O'Donovan scholar
+commons? Hondius Designatio orbis christiani
+commons? Guerry statistique morale
+page https://commons.wikimedia.org/wiki/File:(Composite_map_of)_A_General_Map_Of_Ireland_to_Accompany_the_Report_of_the_Railway_Commissioners_shewing_the_Principal_Physical_(IA_dr_composite-map-of-a-general-map-of-ireland-to-accompany-the-report-of-the-0337006).jpg
+page https://commons.wikimedia.org/wiki/File:Hiberniae_delineatio_quoad_hactenus_licuit_perfectissima_-_studio_Guilielmi_Petty,_Eqtis_Aurati_-_btv1b53287617g_(1_of_2).jpg
+page https://commons.wikimedia.org/wiki/Category:Charles_Joseph_Minard
+page https://commons.wikimedia.org/wiki/Category:Thematic_maps
+wp Henry Drury Harness
+wp Thomas Frederick Colby
+wp Thomas Larcom
+wp John O'Donovan (scholar)
+wp Richard Griffith
+wp Isogonic line
+wp Charles Booth's London poverty map
+wp W. E. B. Du Bois's data portraits
+Origin and History of Irish Names ; Joyce
+Irish Names ; Joyce
+; Petty, William
+; Joyce, P. W.
+; Graunt
+; Booth, Charles
+; Halley
+; Guerry
+; Larcom|Colby, Thomas|Drummond, Thomas|O'Donovan|Petrie, George
