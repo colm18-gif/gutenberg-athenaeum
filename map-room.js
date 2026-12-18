@@ -280,13 +280,14 @@
   // A page over the library: the map as large as the screen allows, to be zoomed (wheel, pinch, + and −, a double
   // click) and dragged, with its card beside it and arrows to walk round the room's other maps.
   function createViewer({base,manifest,onOpen,onClose,onView}){
-    let root=null,img=null,stage=null,caption=null,pin=null,index=0,open=false,scale=1,x=0,y=0,fitScale=1,lining=false,markIndex=-1,pendingMark=null;
-    const pointers=new Map();let pinch=null,drag=null;
+    let root=null,img=null,stage=null,caption=null,pin=null,deep=null,deepInfo=null,deepKey='',index=0,open=false,scale=1,x=0,y=0,fitScale=1,lining=false,markIndex=-1,pendingMark=null;
+    const pointers=new Map(),tiles=new Map();let pinch=null,drag=null;
     function style(){
       if(document.getElementById('mapViewerStyle'))return;const s=document.createElement('style');s.id='mapViewerStyle';
       s.textContent=`#mapViewer{position:fixed;inset:0;z-index:42;display:grid;grid-template-columns:1fr minmax(260px,340px);background:rgba(8,9,8,.94);color:#e8dcc0;font-family:Georgia,serif}
 #mapViewer.hidden{display:none}#mapViewer .mv-stage{position:relative;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(circle at 50% 50%,#2a2218,#0b0a08)}
 #mapViewer .mv-stage.dragging{cursor:grabbing}#mapViewer img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none;box-shadow:0 10px 60px #000}
+#mapViewer .mv-deep{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}#mapViewer .mv-deep img{box-shadow:none}
 #mapViewer .mv-missing{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;font-style:italic;color:#bfae8e}
 #mapViewer aside{padding:28px 24px 20px;overflow:auto;border-left:1px solid #5a4528;background:linear-gradient(160deg,#241a10,#121512)}
 #mapViewer small{color:#c9a46b;letter-spacing:.2em;font-size:12px}#mapViewer h2{font-weight:normal;font-size:25px;line-height:1.2;color:#f3e3bf;margin:10px 0 6px}
@@ -309,13 +310,13 @@
     }
     function build(){
       style();root=document.createElement('div');root.id='mapViewer';root.className='hidden';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-labelledby','mvTitle');
-      root.innerHTML=`<div class="mv-stage" aria-label="The map. Drag to move it, scroll or pinch to zoom."><img alt=""><div class="mv-missing hidden">This map has not arrived yet. Its card is beside it.</div><div class="mv-lineup hidden" role="list" aria-label="The maps to one scale"></div><span class="mv-pin hidden" aria-hidden="true"></span></div>
+      root.innerHTML=`<div class="mv-stage" aria-label="The map. Drag to move it, scroll or pinch to zoom."><img alt=""><div class="mv-deep" hidden></div><div class="mv-missing hidden">This map has not arrived yet. Its card is beside it.</div><div class="mv-lineup hidden" role="list" aria-label="The maps to one scale"></div><span class="mv-pin hidden" aria-hidden="true"></span></div>
         <aside><small>THE MAP ROOM</small><h2 id="mvTitle"></h2><p class="mv-maker"></p><p class="mv-note"></p><div class="mv-marks"></div><div class="mv-size"></div><p class="mv-credit"></p>
         <div class="mv-tools"><button type="button" data-act="prev" aria-label="The previous map">← Previous</button><button type="button" data-act="next" aria-label="The next map">Next →</button>
         <button type="button" data-act="out" aria-label="Zoom out">−</button><button type="button" data-act="in" aria-label="Zoom in">+</button><button type="button" data-act="fit">Whole map</button><button type="button" data-act="scale" aria-pressed="false">All to scale</button></div>
         <p class="mv-hint">Drag to move the map; scroll, pinch or double-click to look closer. Escape puts it back.</p></aside>
         <button type="button" class="mv-close" data-act="close">Back to the room</button>`;
-      document.body.appendChild(root);stage=root.querySelector('.mv-stage');img=root.querySelector('img');caption=root.querySelector('aside');pin=root.querySelector('.mv-pin');
+      document.body.appendChild(root);stage=root.querySelector('.mv-stage');img=root.querySelector('img');caption=root.querySelector('aside');pin=root.querySelector('.mv-pin');deep=root.querySelector('.mv-deep');
       root.addEventListener('click',e=>{const act=e.target.closest('[data-act]')?.dataset.act;if(!act)return;if(act==='close')close();else if(act==='prev')show(index-1);else if(act==='next')show(index+1);else if(act==='in')zoom(1.6);else if(act==='out')zoom(1/1.6);else if(act==='fit'){lineup(false);fit()}else if(act==='scale')lineup(!lining);else if(act==='pick')show(ORDER.indexOf(e.target.closest('[data-key]').dataset.key));else if(act==='mark')goMark(Number(e.target.closest('[data-i]').dataset.i))});
       img.addEventListener('load',()=>{root.querySelector('.mv-missing').classList.add('hidden');fit();if(pendingMark!=null){const m=pendingMark;pendingMark=null;goMark(m)}});
       img.addEventListener('error',()=>{root.querySelector('.mv-missing').classList.remove('hidden');img.style.visibility='hidden'});
@@ -337,15 +338,33 @@
     function apply(){if(!img.naturalWidth)return;const r=stage.getBoundingClientRect(),w=img.naturalWidth*scale,h=img.naturalHeight*scale;
       // Keep some of the map on the screen however far it is dragged.
       const m=60;x=Math.min(r.width-m,Math.max(m-w,x));y=Math.min(r.height-m,Math.max(m-h,y));img.style.transform=`translate(${x}px,${y}px) scale(${scale})`;
+      deepTiles();
       const mark=(MARKS[ORDER[index]]||[])[markIndex];pin.classList.toggle('hidden',!mark||lining);if(mark){pin.style.left=`${x+mark[0]*w}px`;pin.style.top=`${y+mark[1]*h}px`}}
+    // Deep zoom: a map with squares of a larger copy (`deep` in maps.json, cut by scripts/fetch-maps.mjs) shows them over
+    // the 2048-pixel copy once that is magnified past its own pixels, fetching only the squares on the screen.
+    function maxScale(){return Math.max(fitScale*14,deepInfo?2*deepInfo.w/(img.naturalWidth||deepInfo.w):0)}
+    function deepTiles(){
+      if(!deep)return;const d=deepInfo,dpr=window.devicePixelRatio||1;
+      if(!d||lining||!img.naturalWidth||scale*dpr<=1.1){deep.hidden=true;return}
+      const kx=scale*img.naturalWidth/d.w,ky=scale*img.naturalHeight/d.h,T=d.tile,r=stage.getBoundingClientRect();
+      deep.hidden=false;deep.style.transform=`translate(${x}px,${y}px) scale(${kx},${ky})`;
+      const cols=Math.ceil(d.w/T),rows=Math.ceil(d.h/T),c0=Math.max(0,Math.floor(-x/kx/T)),c1=Math.min(cols-1,Math.floor((r.width-x)/kx/T)),
+        r0=Math.max(0,Math.floor(-y/ky/T)),r1=Math.min(rows-1,Math.floor((r.height-y)/ky/T)),seen=new Set();
+      for(let row=r0;row<=r1;row++)for(let col=c0;col<=c1;col++){const id=`${col}-${row}`;seen.add(id);if(tiles.has(id))continue;
+        const t=new Image(),w=Math.min(T+1,d.w-col*T),h=Math.min(T+1,d.h-row*T);t.alt='';t.decoding='async';
+        Object.assign(t.style,{left:`${col*T}px`,top:`${row*T}px`,width:`${w}px`,height:`${h}px`,visibility:'hidden'});
+        t.onload=()=>{t.style.visibility='visible'};t.onerror=()=>t.remove();t.src=`${base}deep/${deepKey}/${id}.jpg`;deep.append(t);tiles.set(id,t)}
+      // Let go of squares well off the screen once there are many.
+      if(tiles.size>120)for(const [id,t] of tiles)if(!seen.has(id)){t.remove();tiles.delete(id)}
+    }
     function fit(){if(!img.naturalWidth)return;const r=stage.getBoundingClientRect();fitScale=Math.min((r.width-24)/img.naturalWidth,(r.height-24)/img.naturalHeight);scale=fitScale;x=(r.width-img.naturalWidth*scale)/2;y=(r.height-img.naturalHeight*scale)/2;apply()}
-    function zoomTo(next,cx,cy){const r=stage.getBoundingClientRect();if(cx==null){cx=r.width/2;cy=r.height/2}next=Math.max(fitScale*.8,Math.min(fitScale*14,Math.max(next,.02)));x=cx-(cx-x)*next/scale;y=cy-(cy-y)*next/scale;scale=next;apply()}
+    function zoomTo(next,cx,cy){const r=stage.getBoundingClientRect();if(cx==null){cx=r.width/2;cy=r.height/2}next=Math.max(fitScale*.8,Math.min(maxScale(),Math.max(next,.02)));x=cx-(cx-x)*next/scale;y=cy-(cy-y)*next/scale;scale=next;apply()}
     function zoom(f,cx,cy){zoomTo(scale*f,cx,cy)}
     // A place marked on the map: the view closes in on it, a ring is drawn round it, and its sentence is shown.
     function goMark(i){const marks=MARKS[ORDER[index]]||[],mark=marks[i];if(!mark)return;markIndex=i;lineup(false);
       for(const b of caption.querySelectorAll('.mv-marks button'))b.setAttribute('aria-pressed',String(Number(b.dataset.i)===i));
       const note=caption.querySelector('.mv-marknote');if(note)note.textContent=`${mark[2]}: ${mark[3]}`;
-      if(!img.naturalWidth){pendingMark=i;return}const r=stage.getBoundingClientRect();scale=Math.min(fitScale*14,Math.max(fitScale*3.2,scale));
+      if(!img.naturalWidth){pendingMark=i;return}const r=stage.getBoundingClientRect();scale=Math.min(maxScale(),Math.max(fitScale*3.2,scale));
       x=r.width/2-mark[0]*img.naturalWidth*scale;y=r.height/2-mark[1]*img.naturalHeight*scale;apply()}
     function marksParts(key){const marks=MARKS[key];if(!marks)return [];const label=document.createElement('span');label.textContent='MARKED ON IT';
       const buttons=marks.map(([,,name],i)=>{const b=document.createElement('button');b.type='button';b.dataset.act='mark';b.dataset.i=String(i);b.setAttribute('aria-pressed','false');b.textContent=name;return b});
@@ -359,6 +378,7 @@
       if(held){if(held[1]&&!held[2]){const a=link(held[1],held[0]);credit.append(a,'. ')}else credit.append(held[0]+'. ');if(held[2]){credit.append(link(held[1],held[2]),'. ')}}
       if(info?.drawn)credit.append('Drawn for the library after the poem; the chart itself is in the public domain.');
       else if(info){credit.append('Image: ');const a=document.createElement('a');a.href=info.page;a.target='_blank';a.rel='noopener';a.textContent='Wikimedia Commons';credit.append(a,`, ${/public domain|^pd/i.test(info.licence)?'in the public domain':info.licence}.`)}
+      deep.replaceChildren();tiles.clear();deep.hidden=true;deepKey=key;deepInfo=info?.deep?.w?info.deep:null;
       img.style.visibility='visible';root.querySelector('.mv-missing').classList.add('hidden');img.removeAttribute('src');img.alt=`${title}, ${maker}`;
       if(info)img.src=`${base}${key}.jpg`;else{img.style.visibility='hidden';root.querySelector('.mv-missing').classList.remove('hidden')}
       const trailText=onView?.(key);let slip=caption.querySelector('.mv-trail');if(trailText){if(!slip){slip=document.createElement('p');slip.className='mv-note mv-trail';caption.querySelector('.mv-note').after(slip)}slip.textContent='A loose slip — '+trailText+' (Kept in your journal.)'}else slip?.remove();
@@ -381,7 +401,7 @@
     }
     // Every map with a known size, side by side at one scale with a reader among them; choosing one opens it.
     function lineup(on){
-      if(!root)return;lining=on;if(on)pin.classList.add('hidden');const box=root.querySelector('.mv-lineup');box.classList.toggle('hidden',!on);
+      if(!root)return;lining=on;if(on){pin.classList.add('hidden');if(deep)deep.hidden=true}const box=root.querySelector('.mv-lineup');box.classList.toggle('hidden',!on);
       root.querySelector('[data-act="scale"]').setAttribute('aria-pressed',String(on));
       img.style.visibility=on?'hidden':(img.getAttribute('src')?'visible':'hidden');
       if(!on)return;

@@ -8,7 +8,13 @@
   "date": "2012-03-19",
   "licence": "Public domain",
   "description": "Mercator 1569 world map composite of all 18 sheets",
-  "credit": "Basel copy of the 1569 world map photographed by Wilhelm Krucken . He holds the copyright for the high definition photographs but he permits use of these medium resolution scans."
+  "credit": "Basel copy of the 1569 world map photographed by Wilhelm Krucken . He holds the copyright for the high definition photographs but he permits use of these medium resolution scans.",
+  "deep": {
+   "w": 5433,
+   "h": 3450,
+   "tile": 1024,
+   "want": 6144
+  }
  },
  "waldseemuller": {
   "file": "Waldseemuller map 2.jpg",
@@ -19,7 +25,13 @@
   "date": "1507",
   "licence": "Public domain",
   "description": "Waldseemüller map from 1507 is the first map to include the name \"America\" and the first to depict the Americas as separate from Asia. There is only one surviving copy of the map, which was purchased by the Library of Congress in 2001 for $10 million.",
-  "credit": "https://www.loc.gov/resource/g3200.ct000725"
+  "credit": "https://www.loc.gov/resource/g3200.ct000725",
+  "deep": {
+   "w": 6144,
+   "h": 3402,
+   "tile": 1024,
+   "want": 6144
+  }
  },
  "ortelius": {
   "file": "OrteliusWorldMap1570.jpg",
@@ -30,7 +42,13 @@
   "date": "1570",
   "licence": "Public domain",
   "description": "Ortelius World Map Typvs Orbis Terrarvm , 1570.",
-  "credit": "The Library of Congress"
+  "credit": "The Library of Congress",
+  "deep": {
+   "w": 5120,
+   "h": 3487,
+   "tile": 1024,
+   "want": 5120
+  }
  },
  "hereford": {
   "file": "Hereford-Karte.jpg",
@@ -41,7 +59,13 @@
   "date": "13 th century date QS:P,+1250-00-00T00:00:00Z/7",
   "licence": "Public domain",
   "description": "Hereford Mappa Mundi (world map), displayed at the Hereford Cathedral , England.",
-  "credit": "unesco.org.uk"
+  "credit": "unesco.org.uk",
+  "deep": {
+   "w": 4606,
+   "h": 5355,
+   "tile": 1024,
+   "want": 6144
+  }
  },
  "piri-reis": {
   "file": "Piri reis world map 01.jpg",
@@ -52,7 +76,11 @@
   "date": "1513",
   "licence": "Public domain",
   "description": "Map of the world by Ottoman admiral Piri Reis, drawn in 1513. Only part of the original map survives and is held at the Topkapi Museum in Istanbul. The map synthesizes information from many maps, including one drawn by Christopher Columbus of the Caribbean.",
-  "credit": "Library of Topkapi Palace Museum, No. H 1824 Bilkent University (lo res) , erisi.com (hi res)"
+  "credit": "Library of Topkapi Palace Museum, No. H 1824 Bilkent University (lo res) , erisi.com (hi res)",
+  "deep": {
+   "want": 4096,
+   "refused": true
+  }
  },
  "idrisi": {
   "file": "TabulaRogeriana.jpg",
@@ -74,7 +102,13 @@
   "date": "The original map was executed in 1630, and published in 1631.",
   "licence": "Public domain",
   "description": "This is an image of Nova totius Terrarum Orbis geographica ac hydrographica tabula , a map of the world created by Hendrik Hondius in 1630, and published the following year in the atlas Atlantis Maioris Appendix . Among its claims to notability is the fact that it was the first dated map published in an atlas, and therefore the first widely available map, to show any part of Australia , the only p",
-  "credit": "This is a scan of the copy belonging to the State Library of New South Wales. Access to it is available at http://image.sl.nsw.gov.au/cgi-bin/ebindshow.pl?doc=heritage/a1439;seq=13 . The graphical user interface provided does not support downloading the full image at full resolution, but the back end can be cajoled to do so by manually editing the CGI arguments in the url, to http://image.sl.nsw.g"
+  "credit": "This is a scan of the copy belonging to the State Library of New South Wales. Access to it is available at http://image.sl.nsw.gov.au/cgi-bin/ebindshow.pl?doc=heritage/a1439;seq=13 . The graphical user interface provided does not support downloading the full image at full resolution, but the back end can be cajoled to do so by manually editing the CGI arguments in the url, to http://image.sl.nsw.g",
+  "deep": {
+   "w": 5120,
+   "h": 3598,
+   "tile": 1024,
+   "want": 5120
+  }
  },
  "snow": {
   "file": "Snow-cholera-map-1.jpg",
@@ -85,7 +119,13 @@
   "date": "1854",
   "licence": "Public domain",
   "description": "Original map made by John Snow in 1854. Cholera cases are highlighted in black, showing the clusters of cholera cases (indicated by stacked rectangles) in the London epidemic of 1854. The map was created in order to better understand the pattern of cholera spread in the 1854 Broad Street cholera outbreak, which Snow would use as an example of how cholera spread via the fecal-oral route through wat",
-  "credit": "Map of the book \"On the Mode of Communication of Cholera\" by John Snow, originally published in 1854 by C.F. Cheffins, Lith, Southhampton Buildings, London, England. The uploaded images is a digitally enhanced version found on the UCLA Department of Epidemiology website ."
+  "credit": "Map of the book \"On the Mode of Communication of Cholera\" by John Snow, originally published in 1854 by C.F. Cheffins, Lith, Southhampton Buildings, London, England. The uploaded images is a digitally enhanced version found on the UCLA Department of Epidemiology website .",
+  "deep": {
+   "w": 4096,
+   "h": 3842,
+   "tile": 1024,
+   "want": 4096
+  }
  },
  "cellarius": {
   "file": "Cellarius Harmonia Macrocosmica - Planisphaerium Copernicanum.jpg",
@@ -129,7 +169,13 @@
   "date": "1375 date QS:P571,+1375-00-00T00:00:00Z/9",
   "licence": "Public domain",
   "description": "Sheet 6 out of 12. This is the lower portion of the sheet and shows the Western Sahara. The Atlas Mountains are at the top and the River Niger at the bottom. Mansa Musa is shown sitting on a throne and holding a gold coin.",
-  "credit": "This file comes from Gallica Digital Library and is available under the digital ID btv1b55002481n"
+  "credit": "This file comes from Gallica Digital Library and is available under the digital ID btv1b55002481n",
+  "deep": {
+   "w": 5120,
+   "h": 3822,
+   "tile": 1024,
+   "want": 5120
+  }
  },
  "ricci": {
   "file": "Kunyu Wanguo Quantu (坤輿萬國全圖).jpg",
@@ -140,7 +186,13 @@
   "date": "17 th century date QS:P,+1650-00-00T00:00:00Z/7",
   "licence": "Public domain",
   "description": "Unattributed, very detailed, two page colored edition (1604?), copy of the 1602 map Kunyu Wanguo Quantu by Matteo Ricci at the request of the Wanli Emperor . This digitalization of the map is of a Japanese export copy of the original Chinese version, with phonetic annotations in Katakana for foreign place names outside of the Sinic world, predominantly around Europe, Russia and the Near East. Note",
-  "credit": "Image Database of the Kano Collection, Tohoku University Library [1]"
+  "credit": "Image Database of the Kano Collection, Tohoku University Library [1]",
+  "deep": {
+   "w": 6144,
+   "h": 2759,
+   "tile": 1024,
+   "want": 6144
+  }
  },
  "pacific": {
   "file": "Ortelius - Maris Pacifici 1589.jpg",
@@ -173,7 +225,11 @@
   "date": "1815",
   "licence": "Public domain",
   "description": "A delineation of the strata of England and Wales with part of Scotland. (The first geological map of Britain, published by William Smith in 1815)",
-  "credit": "خريطةُ وليام سميث الجيولوجية لإنجلترا وويلز وجنوب اسكتلندا، والتي تم الانتهاء منها في عام 1815م، وتُعتبر ثاني خريطة جيولوجيّة على النطاق الوطني، وكانت أدقَّ خريطةٍ في وقتها"
+  "credit": "خريطةُ وليام سميث الجيولوجية لإنجلترا وويلز وجنوب اسكتلندا، والتي تم الانتهاء منها في عام 1815م، وتُعتبر ثاني خريطة جيولوجيّة على النطاق الوطني، وكانت أدقَّ خريطةٍ في وقتها",
+  "deep": {
+   "want": 4096,
+   "refused": true
+  }
  },
  "speed-ireland": {
   "file": "The Kingdome of Irland (BM 1870,0514.2830.+).jpg",
@@ -217,7 +273,11 @@
   "date": "1500 date QS:P571,+1500-00-00T00:00:00Z/9",
   "licence": "Public domain",
   "description": "",
-  "credit": "http://tonova.typepad.com/thesuddencurve/historical_blogs/"
+  "credit": "http://tonova.typepad.com/thesuddencurve/historical_blogs/",
+  "deep": {
+   "want": 6144,
+   "refused": true
+  }
  },
  "peutinger": {
   "file": "TabulaPeutingeriana.jpg",
@@ -228,7 +288,13 @@
   "date": "1887",
   "licence": "Public domain",
   "description": "Tabula Peutingeriana, 1-4th century CE. Facsimile edition by Konrad Miller , 1887/1888",
-  "credit": "Previously uploaded version: Ulrich Harsch Bibliotheca Augustana"
+  "credit": "Previously uploaded version: Ulrich Harsch Bibliotheca Augustana",
+  "deep": {
+   "w": 24000,
+   "h": 1302,
+   "tile": 1024,
+   "want": 24000
+  }
  },
  "ebstorf": {
   "file": "Ebstorfer Weltkarte 2.jpg",
@@ -239,7 +305,13 @@
   "date": "circa 1235 date QS:P571,+1235-00-00T00:00:00Z/9,P1480,Q5727902",
   "licence": "Public domain",
   "description": "",
-  "credit": "https://warnke.web.leuphana.de/hyperimage/EbsKart/index.html#O9999/"
+  "credit": "https://warnke.web.leuphana.de/hyperimage/EbsKart/index.html#O9999/",
+  "deep": {
+   "w": 6144,
+   "h": 6104,
+   "tile": 1024,
+   "want": 6144
+  }
  },
  "psalter": {
   "file": "Psalter World Map, c.1265.jpg",
@@ -261,7 +333,13 @@
   "date": "circa 1873 date QS:P,+1873-00-00T00:00:00Z/9,P1480,Q5727902 (photograph). The ma",
   "licence": "Public domain",
   "description": "The Carlo Naya Facsimile of the Fra Mauro Mappa Mundi. Life-Size 1873 Photograph of the Fra Mauro Map of the World. Seven-foot by seven-foot hand-colored photograph of the ca. 1450 Fra Mauro Mappamundi, the greatest medieval map of the world, published by Carlo Naya in Venice in 1873.",
-  "credit": "https://www.raremaps.com/gallery/detail/64919/the-carlo-naya-facsimile-of-the-fra-mauro-mappa-mundi-naya"
+  "credit": "https://www.raremaps.com/gallery/detail/64919/the-carlo-naya-facsimile-of-the-fra-mauro-mappa-mundi-naya",
+  "deep": {
+   "w": 6144,
+   "h": 6125,
+   "tile": 1024,
+   "want": 6144
+  }
  },
  "martellus": {
   "file": "Henricus Martellus - Map of the world - 1489 - Yale archive.jpg",
@@ -272,7 +350,13 @@
   "date": "undated, ca. 1489",
   "licence": "Public domain",
   "description": "\"Map of the world of Christopher Columbus\" ( This version was digitally stitched together from two separate files )",
-  "credit": "Yale Library Archives"
+  "credit": "Yale Library Archives",
+  "deep": {
+   "w": 5120,
+   "h": 2951,
+   "tile": 1024,
+   "want": 5120
+  }
  },
  "cantino": {
   "file": "Cantino planisphere (1502).jpg",
@@ -283,7 +367,13 @@
   "date": "1502",
   "licence": "Public domain",
   "description": "The Cantino planisphere , completed by an unknown Portuguese cartographer in 1502, is one of the most precious cartographic documents of all time. It depicts the world, as it became known to the Europeans after the great exploration voyages at the end of the fifteenth and beginning of the sixteenth century to the Americas, Africa and India. It is now kept in the Biblioteca Universitaria Estense, M",
-  "credit": "Biblioteca Estense Universitaria, Modena, Italy"
+  "credit": "Biblioteca Estense Universitaria, Modena, Italy",
+  "deep": {
+   "w": 6144,
+   "h": 2885,
+   "tile": 1024,
+   "want": 6144
+  }
  },
  "gough": {
   "file": "Gough Kaart (hoge resolutie).jpg",
@@ -294,7 +384,13 @@
   "date": "2011-06-13",
   "licence": "Public domain",
   "description": "The Gough Map . Due to the high resolution of this image, the file turned out rather large. However, this cannot be helped because due to the nature of the image even a downscaling of a factor of two would cause a considerable loss of information. Text would for example become as good as illegible. I am well aware of the fact that the method I had to use to download this map from the Internet may ",
-  "credit": "www.goughmap.org"
+  "credit": "www.goughmap.org",
+  "deep": {
+   "w": 6144,
+   "h": 3026,
+   "tile": 1024,
+   "want": 6144
+  }
  },
  "nuremberg": {
   "file": "Nuremberg Chronicle World Map 1493 Cornell CUL PJM 1002 02.jpg",
@@ -328,7 +424,13 @@
   "licence": "Public domain",
   "description": "Korean World Map (1402)",
   "credit": "https://i.redd.it/7x8ybwtu0lxz.jpg",
-  "cropped": "the photograph’s printed caption cut away"
+  "cropped": "the photograph’s printed caption cut away",
+  "deep": {
+   "w": 3663,
+   "h": 3427,
+   "tile": 1024,
+   "want": 5120
+  }
  },
  "tupaia": {
   "file": "Tupaia's map, c. 1769.jpg",
@@ -394,7 +496,13 @@
   "date": "1701",
   "licence": "Public domain",
   "description": "A new and correct chart shewing the variations of the compass in the Western & Southern Oceans as observed in ye year 1700 by his Majesties command by Edm. Halley. - Sir Edmond Halley, best known for his computation of the orbit of what would come to be known as Halley's Comet, pioneered understanding of trade winds, tides, cartography, naval navigation, mortality tables, and stellar proper motion",
-  "credit": ""
+  "credit": "",
+  "deep": {
+   "w": 3498,
+   "h": 4096,
+   "tile": 1024,
+   "want": 4096
+  }
  },
  "woodbridge-1823": {
   "file": "Woodbridge isothermal chart3.jpg",
@@ -416,7 +524,11 @@
   "date": "Published November 20, 1869",
   "licence": "Public domain",
   "description": "Charles Minard's 1869 chart showing the number of men in Napoleon’s 1812 Russian campaign army, their movements, as well as the temperature they encountered on the return path. Lithograph, 62 × 30 cm",
-  "credit": "see upload log"
+  "credit": "see upload log",
+  "deep": {
+   "want": 4096,
+   "refused": true
+  }
  },
  "booth-1898": {
   "file": "London Poverty Map, 1898-9 - Sheet 06 - west central district - lse-library-16q-Yo-rCns-unsplash.jpg",
@@ -427,7 +539,13 @@
   "date": "between 1898 and 1899 date QS:P571,+1898-00-00T00:00:00Z/8,P1319,+1898-00-00T00:",
   "licence": "Public domain",
   "description": "Sheet from Charles Booth's Descriptive Map of London Poverty",
-  "credit": "Unsplash"
+  "credit": "Unsplash",
+  "deep": {
+   "w": 5000,
+   "h": 4162,
+   "tile": 1024,
+   "want": 5120
+  }
  },
  "petty-1685": {
   "file": "Hiberniae delineatio quoad hactenus licuit perfectissima - studio Guilielmi Petty, Eqtis Aurati - btv1b53287617g (1 of 2).jpg",
@@ -438,7 +556,13 @@
   "date": "1685 date QS:P571,+1685-00-00T00:00:00Z/9",
   "licence": "Public domain",
   "description": "Sujet : Divisions politiques et administratives Irlande, Île d' -- Divisions politiques et administratives Échelle(s) : Miliarium Hibernicorum 10 [= 0m041] ; Miliarium Anglicorum 10 [= 0m033 ; 1:535 000 ca] Couverture : Irlande Langue : latin Éditeur : [s.n.]",
-  "credit": "Bibliothèque nationale de France"
+  "credit": "Bibliothèque nationale de France",
+  "deep": {
+   "w": 3727,
+   "h": 4096,
+   "tile": 1024,
+   "want": 4096
+  }
  },
  "petty-waterford": {
   "file": "The County of Waterford - btv1b53057019m.jpg",
@@ -460,7 +584,13 @@
   "date": "1837-12-31",
   "licence": "Public domain",
   "description": "OS map of Tyrone at a scale of 1:10560 or six inches to one mile",
-  "credit": "https://maps.nls.uk/view/246840352"
+  "credit": "https://maps.nls.uk/view/246840352",
+  "deep": {
+   "w": 5120,
+   "h": 3463,
+   "tile": 1024,
+   "want": 5120
+  }
  },
  "os-londonderry": {
   "file": "Londonderry. 1835. Ordnance Survey Office. The Hills by Lieut. Dawson, R.E. Engraved by J. Duncan. (IA dr londonderry-1835-ordnance-survey-office-the-hills-by-lieut-dawson-re-7853014).jpg",

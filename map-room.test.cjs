@@ -273,3 +273,16 @@ test('a globe given a turn is heard: a rumble, a creak and the bearing ticking s
   assert.equal(quiet.r.interact(quiet.interactables.find(o=>o.userData.type==='map-globe')),true);
   assert.match(game,/createMapRoom\?\.\([\s\S]{0,900}audio:\(\)=>/,'game.js hands the room its audio');
 });
+
+test('maps looked at closely have deep squares, all present, the shape of the copy they sharpen',()=>{
+  const script=fs.readFileSync('scripts/fetch-maps.mjs','utf8'),wanted=[...script.matchAll(/key: '([a-z0-9-]+)'[^\n]*deep: (\d+)/g)].map(m=>[m[1],Number(m[2])]);
+  assert(wanted.length>=20&&wanted.some(([k])=>k==='peutinger'),'the Peutinger Table and the great maps are wanted deep');
+  assert.match(script,/key: 'peutinger'[^\n]*crop: \[/,'the Peutinger squares are cropped as its copy was');
+  const manifest=JSON.parse(fs.readFileSync('assets/maps/maps.json','utf8'));let made=0;
+  for(const [key] of wanted){const d=manifest[key]?.deep;if(!d?.w)continue;made++;const info=manifest[key];
+    assert(Math.abs((d.w/d.h)/(info.width/info.height)-1)<.013,`${key}'s squares are the shape of its copy`);
+    for(let r=0;r*d.tile<d.h;r++)for(let c=0;c*d.tile<d.w;c++)assert(fs.existsSync(`assets/maps/deep/${key}/${c}-${r}.jpg`),`${key} ${c}-${r}`)}
+  // The viewer fetches only the squares on the screen, and only past the copy's own pixels.
+  assert.match(source,/function deepTiles\(\)/);assert.match(source,/scale\*dpr<=1\.1/);assert.match(source,/deep\/\$\{deepKey\}\/\$\{id\}\.jpg/);
+  console.log(`deep maps made: ${made} of ${wanted.length}`);
+});

@@ -1010,7 +1010,14 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Mundi Trust's own site (29 November 2026, suggested by a map curator). The images are public-domain files from
   Wikimedia Commons, fetched by `scripts/fetch-maps.mjs` (Map images workflow) into `assets/maps` (`<key>.jpg` for the
   viewer, `<key>-wall.jpg` for the frame, `maps.json` for the credits); the Bellman's blank chart from the Snark is
-  drawn there instead. New maps: add them to the script, then to `MAPS`, `HANG` and, with a well-attested size, `SIZES`
+  drawn there instead. Deep zoom (18 December 2026, the owner's wish: the Peutinger Table was blurred close up): a
+  map given `deep: <width>` in `scripts/fetch-maps.mjs` also gets a copy that wide cut into 1024-pixel squares
+  (`assets/maps/deep/<key>/<col>-<row>.jpg`, each a pixel over its place so no seam shows; `deep` in `maps.json`), and
+  the viewer's `deepTiles` lays only the squares on the screen over the 2048-pixel copy once that is magnified past its
+  own pixels (zoom then goes to twice the deep copy's pixels, `maxScale`). `crop` gives the deep copy the crop the
+  2048-pixel one had by hand (Peutinger's margins, the Kangnido's caption); one whose shape does not match, or whose
+  original is little larger, is refused (`refused` in `maps.json`: Smith, Piri Reis, de la Cosa, Minard). Nineteen maps
+  have them, the Peutinger Table at 24000 by 1302 (about 60 MB in all). New maps: add them to the script, then to `MAPS`, `HANG` and, with a well-attested size, `SIZES`
   (`map-room.test.cjs` checks real sizes, overlaps, pilasters, the Medicine Room's door and that a reader can stand
   before each). The kit locker to the explorers' anteroom is in its north-west corner (exploration.js `LOCKER`).
   The gallery is walkable (18 December 2026, the owner's wish): a stair of twenty-four steps (`STAIR`) climbs eastwards
