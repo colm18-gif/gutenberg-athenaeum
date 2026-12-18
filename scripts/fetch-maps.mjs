@@ -54,7 +54,19 @@ export const MAPS = [
   { key: 'tupaia', file: "Tupaia's map, c. 1769.jpg", minSize: 2000 },
   { key: 'cheonhado', file: 'Cheonhado 天下圖 Color.jpg', minSize: 2000 },
   { key: 'stick-chart', file: 'Marshall Islands stick chart, Rebbelib type. LOC 2010586182.jpg', minSize: 2000 },
-  { key: 'holm-ammassalik', file: 'Holm1887p250 Trækort.png', minSize: 1200 }
+  { key: 'holm-ammassalik', file: 'Holm1887p250 Trækort.png', minSize: 1200 },
+  // The Drawing Office, the Map Room's annex (18 December 2026): maps of things (thematic maps) on its east wall and the
+  // survey of Ireland on its west. Each file's page was read through the Catalogue lookup.
+  { key: 'hondius-religions', file: 'Designatio orbis christiani, 1607.jpg', minSize: 2000 },
+  { key: 'halley-1701', file: 'Halley isogonic 1701.jpg', minSize: 2000 },
+  { key: 'woodbridge-1823', file: 'Woodbridge isothermal chart3.jpg', minSize: 1500 },
+  { key: 'minard-1869', file: 'Minard.png', minSize: 1800 },
+  { key: 'booth-1898', file: 'London Poverty Map, 1898-9 - Sheet 06 - west central district - lse-library-16q-Yo-rCns-unsplash.jpg', minSize: 2000 },
+  { key: 'petty-1685', file: 'Hiberniae delineatio quoad hactenus licuit perfectissima - studio Guilielmi Petty, Eqtis Aurati - btv1b53287617g (1 of 2).jpg', minSize: 1500 },
+  { key: 'petty-waterford', file: 'The County of Waterford - btv1b53057019m.jpg', minSize: 1500 },
+  { key: 'os-tyrone-46', file: 'Ordnance Survey Six-Inch Sheet 46 Tyrone, Published 1837.jpg', minSize: 2000 },
+  { key: 'os-londonderry', file: 'Londonderry. 1835. Ordnance Survey Office. The Hills by Lieut. Dawson, R.E. Engraved by J. Duncan. (IA dr londonderry-1835-ordnance-survey-office-the-hills-by-lieut-dawson-re-7853014).jpg', minSize: 2000 },
+  { key: 'hull-geology', file: 'Geological map of Ireland founded on the maps of the Geological Survey of Sir Richard Griffith and of Profr. J. Beete Jukes - by Edward Hull... - btv1b53102506r.jpg', minSize: 1500 }
 ];
 
 // Pictures for the reading rooms' walls, fetched the same way into assets/pictures (pictures.json for the credits).
