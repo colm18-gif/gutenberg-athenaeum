@@ -99,10 +99,11 @@
     celestial:['The celestial globe','Coronelli’s pair had a celestial globe as well as a terrestrial one, of the same size. This one shows the stars the library’s ceiling shows, with the ecliptic in gold and the hours of right ascension in brass. Give it a turn and the heavens go round.'],
     floor:['The world in the floor','In the Citizens’ Hall of Amsterdam’s town hall, now the Royal Palace, the world is laid in the marble floor for everyone to walk across. This one is the library’s own, two hemispheres in marble and brass. The coasts are those of today, which no map on these walls quite agrees with.'],
     dome:['The dome','Painted with the night sky, a rose of thirty-two points at its crown, as on the old charts, and the names of the eight winds of the Mediterranean round its foot. Tramontana blows from the north, Levante from the east, Ostro from the south and Ponente from the west. The others come between.'],
-    gallery:['The gallery','The atlases are kept up here, closed and flat, as atlases should be. There is no stair for readers; the librarian has the only ladder. Their maps are the ones below, at the size their pages allow.'],
+    gallery:['The gallery','The atlases are kept up here, closed and flat, as atlases should be, with the lands that are not on any map on the west wall. The stair in the south-east corner comes up to it, and the maps of no particular size hang at eye level along it. Their atlas maps are the ones below, at the size their pages allow.'],
     table:['The map table','Two maps folded into books, laid under glass at their real size: Snow’s cholera map, and the map of Treasure Island. Snow’s is not much larger than a page; Stevenson’s is smaller than a hand.'],
     chest:['A plan chest','Wide, shallow drawers for maps kept flat, as map libraries keep them, because a rolled map wants to stay rolled and a folded one tears along its folds. The drawers are labelled by sea and by century. One is marked TERRA INCOGNITA and is empty.'],
     glass:['A reading glass','For the small print at the edges of old maps, where the sea monsters live. Any map in this hall can be looked at closely: just look at it.'],
+    stair:['The gallery stair','Twenty-four oak steps up to the gallery, where the atlases are kept and the maps of no particular size hang at eye level. Mind the handrail; it is older than it looks.'],
     dividers:['A pair of dividers','Brass map dividers, for walking distances across a chart one step at a time. Set them to a league on the scale and count.']};
 
   // Where each map hangs: [key, wall, its centre along the wall from the room's middle, and, for the maps above the
@@ -247,7 +248,11 @@
     // The hall: 26 m by 20, its walls 10 m high under a coffered ceiling, with a dome over the middle and a gallery
     // all round at 4.5 m (for the atlases; no reader goes up). Below the gallery every map hangs at its real size.
     const ROOM={cx:-420,cz:-60,w:26,d:20,h:10};
-    const GALLERY={y:4.5,depth:1.1},DOME={r:5.5},BASE=1.12;
+    const GALLERY={y:4.5,depth:2},DOME={r:5.5},BASE=1.12;
+    // The gallery's floor is at 4.8 m. A stair of twenty-four steps climbs to it along the south gallery's edge, eastwards
+    // from the middle of the hall, and lands on the east gallery (whose balustrade is open there).
+    const UP=GALLERY.y+.3,STAIR={steps:24,rise:.2,run:.27,width:1.5};
+    STAIR.x1=ROOM.cx+ROOM.w/2-GALLERY.depth;STAIR.x0=STAIR.x1-STAIR.steps*STAIR.run;STAIR.z1=ROOM.cz+ROOM.d/2-GALLERY.depth;STAIR.z0=STAIR.z1-STAIR.width;
     const PRELOAD=8,KEEP=25;
     // The east wall's shelf, from its middle (along the wall from the room's centre, southwards) and its length: it leaves
     // the wall's south end clear for the door to the Medicine Room.
@@ -266,7 +271,7 @@
     function mark(object,data){object.userData=data;interactables.push(object);ours.push(object);return object}
     // The door in the wing stays when the room is freed, so its parts are not among the room's own.
     function markDoor(object,data){object.userData=data;interactables.push(object);return object}
-    function block(x,z,w,d){blockers.push({minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2})}
+    function block(x,z,w,d,up=false){blockers.push({minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2,up})}
     const card=key=>({type:'map-card',title:CARDS[key][0],author:CARDS[key][1],action:'READ'});
     const viewer=createViewer({base,manifest:()=>manifest,onOpen:onViewerOpen,onClose:onViewerClose,onView:key=>{analytics?.track('Map Viewed',{map:key});return onMapViewed?.(key)}});
     function askManifest(){if(manifestAsked)return;manifestAsked=true;Promise.resolve().then(()=>fetchJson(`${base}maps.json`)).then(data=>{manifest=data&&typeof data==='object'?data:{};if(root)for(const f of frames)dress(f)}).catch(()=>{manifestAsked=false})}
@@ -418,15 +423,26 @@
       // The gallery all round at 4.5 m: a floor on brackets, a balustrade, and the atlases' cases on its east and west walls.
       const gy=GALLERY.y,gd=GALLERY.depth;
       for(const [x,z,sw,sd] of [[cx,cz-d/2+gd/2,w,gd],[cx,cz+d/2-gd/2,w,gd],[cx-w/2+gd/2,cz,gd,d-2*gd],[cx+w/2-gd/2,cz,gd,d-2*gd]]){box(sw,.3,sd,MAT.darkWood,x,gy+.15,z,root)}
-      for(const [x,z,sw,sd] of [[cx,cz-d/2+gd,w-2*gd+.1,.08],[cx,cz+d/2-gd,w-2*gd+.1,.08],[cx-w/2+gd,cz,.08,d-2*gd+.1],[cx+w/2-gd,cz,.08,d-2*gd+.1]]){box(sw,.34,sd,gilt,x,gy+.14,z,root);box(sw+.02,.08,sd+.04,oak,x,gy+1.08,z,root);box(sw,.06,sd,oak,x,gy+.36,z,root)}
+      const eastLen=STAIR.z0-(cz-d/2+gd);for(const [x,z,sw,sd] of [[cx,cz-d/2+gd,w-2*gd+.1,.08],[cx,cz+d/2-gd,w-2*gd+.1,.08],[cx-w/2+gd,cz,.08,d-2*gd+.1],[cx+w/2-gd,cz-d/2+gd+eastLen/2,.08,eastLen+.05]]){box(sw,.34,sd,gilt,x,gy+.14,z,root);box(sw+.02,.08,sd+.04,oak,x,gy+1.08,z,root);box(sw,.06,sd,oak,x,gy+.36,z,root)}
       const baluster=own(new THREE.CylinderGeometry(.035,.05,.66,8)),posts=[];
-      const ix=w/2-gd,iz=d/2-gd;for(let x=-ix;x<=ix+1e-6;x+=.36)posts.push([cx+x,cz-iz],[cx+x,cz+iz]);for(let z=-iz+.36;z<iz-1e-6;z+=.36)posts.push([cx-ix,cz+z],[cx+ix,cz+z]);
+      const ix=w/2-gd,iz=d/2-gd;for(let x=-ix;x<=ix+1e-6;x+=.36)posts.push([cx+x,cz-iz],[cx+x,cz+iz]);for(let z=-iz+.36;z<iz-1e-6;z+=.36){posts.push([cx-ix,cz+z]);if(cz+z<STAIR.z0-.05)posts.push([cx+ix,cz+z])}
       const balusters=new THREE.InstancedMesh(baluster,oak,posts.length),dummy=new THREE.Object3D();posts.forEach(([x,z],i)=>{dummy.position.set(x,gy+.71,z);dummy.updateMatrix();balusters.setMatrixAt(i,dummy.matrix)});balusters.instanceMatrix.needsUpdate=true;root.add(own(balusters));
       const bracketAt=[];for(const along of [-7.5,-2.5,2.5,7.5])for(const wallName of ['north','south'])bracketAt.push(wallPose(wallName,along,gy-.25));
       const brackets=new THREE.InstancedMesh(own(new THREE.BoxGeometry(.18,.5,.22)),MAT.darkWood,bracketAt.length);
       bracketAt.forEach((p,i)=>{dummy.position.set(p.x,p.y,p.z+Math.cos(p.yaw)*.05);dummy.updateMatrix();brackets.setMatrixAt(i,dummy.matrix)});brackets.instanceMatrix.needsUpdate=true;root.add(own(brackets));
-      const cases=own(new THREE.MeshStandardMaterial({map:shelvesMap((d-2.2)/3),roughness:.85}));cases.emissive?.set?.(0x2a1a0e);
-      for(const side of [-1,1]){const p=wallPose(side<0?'west':'east',0,gy+1.7),m=add(own(new THREE.PlaneGeometry(d-2.2,2.6)),cases,p.x,p.y,p.z,root);m.rotation.y=p.yaw;mark(m,card('gallery'))}
+      // The atlases' cases on the gallery's east wall, and either side of the lands' shelf on its west wall.
+      const caseMat=n=>own(new THREE.MeshStandardMaterial({map:shelvesMap(n/3),roughness:.85}));
+      for(const [wallName,along,len] of [['east',0,d-2.2],['west',-(d-2.2)/2+1.8,3.6],['west',(d-2.2)/2-1.8,3.6]]){const p=wallPose(wallName,along,UP+1.4),m=add(own(new THREE.PlaneGeometry(len,2.6)),caseMat(len),p.x,p.y,p.z,root);m.rotation.y=p.yaw;mark(m,card('gallery'))}
+      // The stair: solid oak steps, a string and a handrail on the open side, and the soffit of the gallery above its foot.
+      {const tread=own(new THREE.MeshStandardMaterial({color:0x5a3a20,roughness:.7,map:MAT.wood?.map||null})),zc=(STAIR.z0+STAIR.z1)/2;
+        for(let i=0;i<STAIR.steps;i++){const hgt=(i+1)*STAIR.rise,x=STAIR.x0+(i+.5)*STAIR.run;const step=box(STAIR.run+.01,hgt,STAIR.width,tread,x,hgt/2,zc,root);if(!i)mark(step,card('stair'));box(STAIR.run+.03,.035,STAIR.width+.04,oak,x,hgt+.017,zc,root)}
+        const len=Math.hypot(STAIR.steps*STAIR.run,UP),ang=Math.atan2(UP,STAIR.steps*STAIR.run),mx=STAIR.x0+STAIR.steps*STAIR.run/2;
+        const rail=add(own(new THREE.BoxGeometry(len,.07,.07)),oak,mx,UP/2+.95,STAIR.z0-.03,root);rail.rotation.z=ang;
+        const string=add(own(new THREE.BoxGeometry(len,.3,.06)),MAT.darkWood,mx,UP/2+.05,STAIR.z0-.03,root);string.rotation.z=ang;
+        const stairPosts=[];for(let i=0;i<STAIR.steps;i+=2)stairPosts.push(i);const sp=new THREE.InstancedMesh(own(new THREE.CylinderGeometry(.025,.03,.9,6)),oak,stairPosts.length);
+        stairPosts.forEach((i,k)=>{dummy.position.set(STAIR.x0+(i+.5)*STAIR.run,(i+1)*STAIR.rise+.47,STAIR.z0-.03);dummy.updateMatrix();sp.setMatrixAt(k,dummy.matrix)});sp.instanceMatrix.needsUpdate=true;root.add(own(sp));
+        box(.12,1.2,.12,oak,STAIR.x0-.06,.6,STAIR.z0-.03,root);add(own(new THREE.SphereGeometry(.09,10,8)),MAT.brass,STAIR.x0-.06,1.25,STAIR.z0-.03,root);
+        const s=sign(root,'THE GALLERY','Up the stair: the maps of no particular size',1.7,.32,STAIR.x0-.06,1.55,STAIR.z0-.1);mark(s,card('gallery'))}
       // Pilasters between the bays of the north wall and framing the south door, below and above the gallery; a cornice.
       const pil=own(new THREE.BoxGeometry(.5,1,.14)),pils=[];
       for(const along of [-12.55,-7.5,-2.5,2.5,7.5,12.55]){pils.push(['north',along,1,gy]);pils.push(['north',along,gy+.3,9.2]);pils.push(['south',along,gy+.3,9.2])}
@@ -496,13 +512,16 @@
       const groups=catalogue(),geometry=own(new THREE.BoxGeometry(.72,.96,.13)),ROWS=[1.35,2.5];
       const southSpots=(side,count)=>{const per=Math.ceil(count/2),out=[];for(let i=0;i<count;i++){const row=i<per?0:1,col=row?i-per:i;out.push({x:cx+side*(2.6+col*1.2),z:cz+d/2-.3,y:ROWS[row],yaw:Math.PI})}return out};
       const eastSpots=count=>{const per=Math.ceil(count/2),out=[],x=cx+w/2-.3,gap=Math.min(1.25,(EAST_SHELF.length-.6)/Math.max(1,per-1));for(let i=0;i<count;i++){const row=i<per?0:1,col=row?i-per:i,n=row?count-per:per;out.push({x,z:cz+EAST_SHELF.z+(col-(n-1)/2)*gap,y:ROWS[row],yaw:-Math.PI/2})}return out};
-      const spots={voyages:southSpots(-1,groups[0].books.length),makers:eastSpots(groups[1].books.length),lands:southSpots(1,groups[2].books.length)};
+      const westSpots=count=>{const per=Math.ceil(count/2),out=[],x=cx-w/2+.3;for(let i=0;i<count;i++){const row=i<per?0:1,col=row?i-per:i,n=row?count-per:per;out.push({x,z:cz+(col-(n-1)/2)*1.2,y:UP+ROWS[row],yaw:Math.PI/2})}return out};
+      const spots={voyages:southSpots(-1,groups[0].books.length),makers:eastSpots(groups[1].books.length),lands:westSpots(groups[2].books.length)};
       for(const group of groups){
         group.books.forEach((book,i)=>placeBook(book,spots[group.key][i],geometry,group.key));
         const info={type:'map-card',title:group.name,author:group.sub+'.',action:'READ'};
         if(group.key==='makers'){const x=cx+w/2-.3;for(const y of ROWS)box(.34,.05,EAST_SHELF.length,MAT.darkWood,x,y-.5,cz+EAST_SHELF.z,root);
           const label=sign(root,group.name,group.sub,2.9,.46,x-.08,3.36,cz+EAST_SHELF.z);label.rotation.y=-Math.PI/2;mark(label,info);block(x,cz+EAST_SHELF.z,.7,EAST_SHELF.length+.4)}
-        else{const side=group.key==='voyages'?-1:1,mid=cx+side*6.95;for(const y of ROWS)box(9.7,.05,.34,MAT.darkWood,mid,y-.5,cz+d/2-.34,root);
+        else if(group.key==='lands'){const x=cx-w/2+.3;for(const y of ROWS)box(.34,.05,10.2,MAT.darkWood,x,UP+y-.5,cz,root);
+          const label=sign(root,group.name,group.sub,2.8,.46,x+.08,UP+3.1,cz);label.rotation.y=Math.PI/2;mark(label,info);block(x,cz,.7,10.4,true)}
+        else{const mid=cx-6.95;for(const y of ROWS)box(9.7,.05,.34,MAT.darkWood,mid,y-.5,cz+d/2-.34,root);
           const label=sign(root,group.name,group.sub,2.8,.46,mid,3.36,cz+d/2-.2);label.rotation.y=Math.PI;mark(label,info);block(mid,cz+d/2-.4,9.9,.6)}
       }
       // The kit locker in the north-west corner (exploration.js hangs it) is solid.
@@ -525,17 +544,27 @@
 
     // ---------- walking ----------
     function contains(x,z){return x>ROOM.cx-ROOM.w/2&&x<ROOM.cx+ROOM.w/2&&z>ROOM.cz-ROOM.d/2&&z<ROOM.cz+ROOM.d/2}
-    function floorAt(x,z){return contains(x,z)?0:null}
+    // The floor: the step underfoot on the stair; on the gallery's ring, the gallery's for a reader up there and the hall's
+    // for one underneath it (by the reader's own height, as under the Grand Hall's gallery).
+    const upHere=()=>(player.pos?.y||0)>2.5;
+    function inStair(x,z){return x>=STAIR.x0&&x<STAIR.x1&&z>=STAIR.z0&&z<=STAIR.z1}
+    function stairAt(x,z){return inStair(x,z)?Math.min(STAIR.steps,Math.floor((x-STAIR.x0)/STAIR.run)+1)*STAIR.rise:null}
+    function inGallery(x,z,m=0){const {cx,cz,w,d}=ROOM,g=GALLERY.depth-m;return x<cx-w/2+g||x>cx+w/2-g||z<cz-d/2+g||z>cz+d/2-g}
+    function floorAt(x,z){if(!contains(x,z))return null;const s=stairAt(x,z);if(s!=null)return s;return upHere()&&inGallery(x,z)?UP:0}
     function allowed(x,z){
-      if(!contains(x,z))return false;const r=player.radius||.42;
+      if(!contains(x,z))return false;const r=player.radius||.42,up=upHere();
       if(x-r<ROOM.cx-ROOM.w/2+.45||x+r>ROOM.cx+ROOM.w/2-.45||z-r<ROOM.cz-ROOM.d/2+.45||z+r>ROOM.cz+ROOM.d/2-.45)return false;
-      return !blockers.some(b=>x+r>b.minX&&x-r<b.maxX&&z+r>b.minZ&&z-r<b.maxZ);
+      // A change of floor of much more than a step is refused, so the stair is climbed from its foot and nobody walks off the gallery.
+      const here=player.pos?.y||0,there=floorAt(x,z)??0;if(Math.abs(there-here)>STAIR.rise*2.5)return false;
+      // Up there, the reader keeps to the gallery's ring (or the stair), clear of the balustrade, except where it opens on the stair.
+      if(up&&!inStair(x,z)&&!inGallery(x,z,r)&&!(x>=STAIR.x1&&z>STAIR.z0+r&&z<STAIR.z1))return false;
+      return !blockers.some(b=>!!b.up===up&&x+r>b.minX&&x-r<b.maxX&&z+r>b.minZ&&z-r<b.maxZ);
     }
 
     // ---------- doing things ----------
     function enter(){
       activate();move(ROOM.cx,ROOM.cz+ROOM.d/2-1.4,0);playSample?.('doorOpen',.8,.96);
-      showNotice('The Map Room. Below the gallery every map hangs at its real size: the wall maps ahead, the maps from books on the right, the charts drawn by hand on the left. Look at any map to see it closely.',10);
+      showNotice('The Map Room. Below the gallery every map hangs at its real size: the wall maps ahead, the maps from books on the right, the charts drawn by hand on the left. The stair on the right goes up to the gallery. Look at any map to see it closely.',10);
       analytics?.track('Room Explored',{room:'map-room'});
     }
     function interact(object){
@@ -566,7 +595,7 @@
     }
     buildDoor();
     return {contains,floorAt,allowed,interact,update,enter,unload,catalogue,viewer,door:DOOR,room:ROOM,eastShelf:EAST_SHELF,groups:GROUPS,records:RECORDS,maps:MAPS,sizes:SIZES,holders:HOLDERS,hang:HANG,table:TABLE,
-      gallery:GALLERY,globes:GLOBES,realSize,space,centreY,plateText,blockers:()=>blockers.slice(),
+      gallery:GALLERY,stair:STAIR,galleryFloor:UP,globes:GLOBES,realSize,space,centreY,plateText,blockers:()=>blockers.slice(),
       get built(){return !!root},get books(){return books.slice()},get frames(){return frames.slice()},get manifest(){return manifest},zoneAt:(x,z)=>contains(x,z)?'map-room':null};
   };
 })();

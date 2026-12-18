@@ -150,3 +150,32 @@ test('the hall’s maps hang clear of one another, the gallery, the pilasters an
   const globe=interactables.find(o=>o.userData.type==='map-globe');assert(globe);assert.equal(r.interact(globe),true);
   for(const key of ['rule','upper','wall','book','manuscript'])assert(interactables.some(o=>o.userData.type==='map-card'&&o.userData.title&&o.userData.author&&o.userData.author.length>40),key);
 });
+
+test('the gallery can be walked: up the stair from its foot, round the ring, and down again, and not by any other way',async()=>{
+  const {r,player,interactables}=room();player.pos.set(r.door.x,0,r.door.z+3);r.update(1);await flush();
+  r.interact(interactables.find(o=>o.userData.type==='map-door'));
+  const {cx,cz,w,d}=r.room,s=r.stair,zc=(s.z0+s.z1)/2,go=(x,z)=>{if(!r.allowed(x,z))return false;player.pos.x=x;player.pos.z=z;player.pos.y=r.floorAt(x,z);return true};
+  // Walk to the foot of the stair, then up it a little at a time, as game.js moves a reader.
+  assert(go(s.x0-.8,zc),'the foot of the stair is clear');
+  for(let x=s.x0-.8;x<s.x1+.9;x+=.08)assert(go(x,zc),`the stair can be climbed at x ${x.toFixed(2)}`);
+  assert(Math.abs(player.pos.y-r.galleryFloor)<1e-9,'at the top, the gallery’s floor');
+  // Along the east gallery to the north wall, then west along it to the lands' shelf: the ring is walkable.
+  for(let z=player.pos.z;z>cz-d/2+1.2;z-=.1)assert(go(player.pos.x,z),`the east gallery at z ${z.toFixed(2)}`);
+  for(let x=player.pos.x;x>cx-w/2+1.3;x-=.1)assert(go(x,player.pos.z),`the north gallery at x ${x.toFixed(2)}`);
+  for(let z=player.pos.z;z<cz;z+=.1)assert(go(player.pos.x,z),`the west gallery at z ${z.toFixed(2)}`);
+  assert.equal(player.pos.y,r.galleryFloor);
+  assert(!r.allowed(player.pos.x+1.2,player.pos.z),'nobody steps off the gallery into the hall');
+  assert(r.books.some(b=>b.userData.shelf==='lands'&&b.position.y>r.galleryFloor),'the lands not on any map are up here');
+  // The maps of no particular size are at eye level up here (the eye is 1.72 m above the floor).
+  for(const f of r.frames.filter(f=>f.high))assert(Math.abs(f.g.position.y-(r.galleryFloor+1.72))<1.2,`${f.key} is at a gallery reader’s eye level`);
+  // Back down, the same way.
+  for(let z=player.pos.z;z>cz-d/2+1.2;z-=.1)go(player.pos.x,z);for(let x=player.pos.x;x<cx+w/2-1.3;x+=.1)go(x,player.pos.z);
+  for(let z=player.pos.z;z<zc;z+=.1)assert(go(player.pos.x,z));for(let x=player.pos.x;x>s.x0-.8;x-=.08)assert(go(x,zc),`down at x ${x.toFixed(2)}`);
+  assert.equal(player.pos.y,0);
+  // From the floor: under the gallery is the hall's floor, and the stair cannot be climbed from its side or its top.
+  assert(go(cx+w/2-1.2,cz-4)&&player.pos.y===0,'under the east gallery is the hall');
+  player.pos.set(cx+w/2-1.2,0,s.z0-.6);assert(!r.allowed(s.x1-.3,zc),'not onto the top of the stair from the floor');
+  player.pos.set((s.x0+s.x1)/2,0,s.z0-.7);assert(!r.allowed((s.x0+s.x1)/2,s.z0+.2),'not onto the stair from its side');
+  // The Medicine Room's door, under the stair's landing, is still reached from the floor.
+  player.pos.set(cx+w/2-1.1,0,cz+d/2-2.1);assert(r.allowed(cx+w/2-1.1,cz+d/2-2.1)&&r.floorAt(cx+w/2-1.1,cz+d/2-2.1)===0);
+});

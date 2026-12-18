@@ -988,7 +988,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
 - The Map Room (`map-room.js`, x −420, z −60, 26 m by 20, walls 10 m; `?room=maps`): a great hall behind a door in the west
   wing's north wall (x −21.4), rebuilt on 18 December 2026 (the owner's wish, for it to be the library's jewel, and Matthew
   Edney's suggestion that the maps be shown at their correct relative sizes, to show wall maps against atlas maps). Below
-  its gallery (y 4.5, all round, no stair: the atlases' cases are painted on its east and west walls) every map with a
+  its gallery (floor at 4.8 m, 2 m deep, all round; the atlases' cases are painted on its east and west walls) every map with a
   size in `SIZES` hangs at its real size (`realSize`; the Ricci copy at the 1602 printing's size), foot just above the
   dado or centred at eye height if small, with a brass plate saying its size, and a brass rule in tenths of a metre along
   the dado: the north wall holds the wall maps in the order they were made (Hereford, Waldseemüller, Mercator, Ricci,
@@ -1013,7 +1013,13 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   drawn there instead. New maps: add them to the script, then to `MAPS`, `HANG` and, with a well-attested size, `SIZES`
   (`map-room.test.cjs` checks real sizes, overlaps, pilasters, the Medicine Room's door and that a reader can stand
   before each). The kit locker to the explorers' anteroom is in its north-west corner (exploration.js `LOCKER`).
-  Shelves `map-voyages` and `map-lands` either side of the door, `map-makers` on the east wall, in `data/new-books.js`.
+  The gallery is walkable (18 December 2026, the owner's wish): a stair of twenty-four steps (`STAIR`) climbs eastwards
+  along the south gallery's edge from the middle of the hall and lands on the east gallery, whose balustrade opens there;
+  `floorAt` gives the step underfoot, and on the gallery's ring the gallery's floor to a reader up there and the hall's
+  to one underneath (by `player.pos.y`, as under the Grand Hall's gallery); `allowed` refuses a change of floor of more
+  than about two steps and keeps a reader upstairs on the ring; blockers carry `up`. Up there the NOT TO SCALE maps are
+  at eye level. Shelves `map-voyages` south-west of the door and `map-makers` on the east wall below; `map-lands` on
+  the west gallery, in `data/new-books.js`. The Medicine Room's door is under the stair's landing, reached from the floor.
 - The Antipodes (`antipodes.js`, x −330, z −290; the well at x −330, z −420) is reached through the Earth, not a door: turn
   the great globe in the middle of the Grand Hall (x 0, z −9.6) and a trapdoor opens at its foot; stepping in, the reader
   falls down a well like Alice's (shelves, cupboards, maps on pegs, the marmalade jar) past the glowing centre, turns over,
