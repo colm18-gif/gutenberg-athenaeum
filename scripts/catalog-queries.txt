@@ -1,31 +1,12 @@
-commons? Gangnido
-commons? Kangnido map 1402
-commons? Honilgangni
-commons? Tenochtitlan map 1524
-commons? Map of Tenochtitlan Cortes
-commons? Ammassalik
-commons? Tasiilaq wooden
-commons? Inuit wooden map
-commons? Tupaia map
-commons? Tupaia's chart
-commons? Cheonhado
-commons? Gyoki
-commons? Nansenbushu
-commons? Mappa Mundi Japan Buddhist
-commons? Codex Mendoza folio 2
-commons? Minard Napoleon
-commons? Booth descriptive map poverty
-commons? Humboldt isothermes
-wp Gangnido
-wp Da Ming Hun Yi Tu
-wp Marshall Islands stick chart
-wp Ammassalik wooden maps
-wp Halley's isogonic map
-wp Cheonhado
-wp Map projection
-wp Tissot's indicatrix
-wp Gunter's chain
-wp Plane table
-wp Theodolite
-wp Copperplate engraving
-wp Lithography
+page https://www.loc.gov/item/2010586182/
+page https://www.loc.gov/item/93684246/
+page https://commons.wikimedia.org/wiki/File:Korean_World_Map_(1402).jpg
+page https://commons.wikimedia.org/wiki/File:Tupaia%27s_map,_c._1769.jpg
+page https://commons.wikimedia.org/wiki/File:Cheonhado_%E5%A4%A9%E4%B8%8B%E5%9C%96_Color.jpg
+page https://commons.wikimedia.org/wiki/File:Holm1887p250_Tr%C3%A6kort.png
+page https://commons.wikimedia.org/wiki/File:Marshall_Islands_stick_chart,_Rebbelib_type._LOC_2010586182.jpg
+wp Tupaia (navigator)
+wp Gall–Peters projection
+wp Mollweide projection
+wp Azimuthal equidistant projection
+wp Equirectangular projection
