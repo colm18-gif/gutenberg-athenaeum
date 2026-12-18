@@ -1007,7 +1007,13 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   to scale lays every sized map out at one scale (a picture of only part of a thing, `part`, is a plain sheet there).
   Its credit names who holds the original or the copy photographed (`HOLDERS`, from each file's Source on Commons,
   which `scripts/fetch-maps.mjs` keeps in `maps.json` as `credit`), and the Hereford Mappa Mundi's points to the Mappa
-  Mundi Trust's own site (29 November 2026, suggested by a map curator). The images are public-domain files from
+  Mundi Trust's own site (29 November 2026, suggested by a map curator).
+  Signposted from the Grand Hall (18 December 2026, the owner's wish: its door is in the west wing, out of the hall's sight):
+  Waldseemüller's map hangs at its real size on the hall's west wall above the card catalogue, south of the wing's door
+  (`HALL_MAP`, `buildHallMap`, built at startup and kept; its brass plate and card say how many more hang within and the way;
+  LOOK CLOSELY opens it in the viewer), a glazed sidelight beside the room's door in the wing shows a drawn glimpse of the
+  hall (`SIDELIGHT`, no light), the ceiling's folded-map sign, Treasure Island among the fallen book's `LURES`, a line on the
+  cover, and the globe's rumble in the room's ambience (`globe` in room-ambience.js), heard through the door until it is found. The images are public-domain files from
   Wikimedia Commons, fetched by `scripts/fetch-maps.mjs` (Map images workflow) into `assets/maps` (`<key>.jpg` for the
   viewer, `<key>-wall.jpg` for the frame, `maps.json` for the credits); the Bellman's blank chart from the Snark is
   drawn there instead. Deep zoom (18 December 2026, the owner's wish: the Peutinger Table was blurred close up): a
@@ -1350,7 +1356,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   approach against `floorHeight`).
 - The fallen book (`fallenBook` in game.js, 4 December 2026): a new reader's first seconds begin with something
   happening, not instructions. As the first-visit tour starts, a book (one of `LURES`: Alice, Pride and Prejudice, The
-  Celtic Twilight, an Arabian Nights) falls through the lamplight onto the entrance rug ahead (`AT`, clear of the tour
+  Celtic Twilight, an Arabian Nights, Treasure Island, whose line sends the reader to its map in the Map Room) falls through the lamplight onto the entrance rug ahead (`AT`, clear of the tour
   box and of Clio's path), with a thump, a breath of dust and a soft pool of light (no light of its own); Clio goes and
   sits beyond it, and the tour's first step is "Something fell. Go and see". Its cover holds a pencilled line to a room
   off this hall, shown in the tour's own box (`tour.aside`), so the first book hands the reader a first door. The
@@ -1396,8 +1402,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   gilt-framed opening on the sky over Waterford as it is now: the bright stars and their figures (`FIGURES`, J2000
   catalogue positions) placed for the real time (`altAz`; the zenith in the middle, north to the north wall, east to the
   right of a reader facing north, `onCeiling`), redrawn every minute, with their names; the faint stars and the Milky Way
-  are the library's own. Twelve coffers over the hall's doors carry that door's sign (`SIGNS`: the harp over the Irish
-  Room, the sunflower over the International Wing, the cat over Clio's corner…), each with a card saying where it leads.
+  are the library's own. Thirteen coffers over the hall's doors carry that door's sign (`SIGNS`: the harp over the Irish
+  Room, the sunflower over the International Wing, the cat over Clio's corner, the folded map over the west wing's door for
+  the Map Room beyond it…), each with a card saying where it leads.
   The hall's focus looks only at things within 7.6 m of their own position, so the signs and the sky's four picking
   planes stand at y 5 with their geometry raised to the ceiling, and carry `reach` 20.
 - Whimsy (13 December 2026, the owner's choice of touches; the game played a move a night was taken out on 14 December 2026, at the owner's wish; each a startup module, no lights). Authors' birthdays

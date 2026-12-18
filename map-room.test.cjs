@@ -68,7 +68,7 @@ test('the room builds on approach, hangs its maps, and is freed after',async()=>
   player.pos.set(r.door.x,0,r.door.z+3);r.update(1);assert.equal(r.built,true);await flush();
   let lights=0;scene.traverse(o=>{if(o.isPointLight)lights++});assert(lights<=4,'the chandelier, a lamp before the wall maps, one by the door and one in the Drawing Office');
   assert.deepEqual([...new Set(r.books.map(b=>b.userData.shelf))].sort(),['lands','makers','survey','voyages']);
-  assert.equal(r.frames.length,Object.keys(r.maps).length);assert.equal(loads.length,Object.keys(manifest).length,'each wall copy is loaded once');assert(loads.every(u=>/-wall\.jpg$/.test(u)));
+  assert.equal(r.frames.length,Object.keys(r.maps).length);assert.equal(loads.length,Object.keys(manifest).length+1,'each wall copy is loaded once, and Waldseemüller’s once more for the Grand Hall');assert(loads.every(u=>/-wall\.jpg$/.test(u)));
   for(const f of r.frames.filter(f=>!f.annex)){const {cx,cz,w,d,h}=r.room,p=f.g.position;assert(Math.abs(p.x-cx)<=w/2&&Math.abs(p.z-cz)<=d/2&&p.y>.9&&p.y+f.face.scale.y/2<h-.1,`${f.key} fits on its wall`);
     assert(f.face.scale.x<=f.maxW+1e-9&&f.face.scale.y<=f.maxH+1e-9,`${f.key} keeps within its space`)}
   r.interact(interactables.find(o=>o.userData.type==='map-door'));assert(r.contains(player.pos.x,player.pos.z));assert.match(notices.at(-1),/^The Map Room/);assert(r.allowed(player.pos.x,player.pos.z));
@@ -285,4 +285,18 @@ test('maps looked at closely have deep squares, all present, the shape of the co
   // The viewer fetches only the squares on the screen, and only past the copy's own pixels.
   assert.match(source,/function deepTiles\(\)/);assert.match(source,/scale\*dpr<=1\.1/);assert.match(source,/deep\/\$\{deepKey\}\/\$\{id\}\.jpg/);
   console.log(`deep maps made: ${made} of ${wanted.length}`);
+});
+
+test('the Map Room is signposted from the Grand Hall: a real-size map on its west wall, a lit sidelight, a ceiling sign, a fallen book, a cover line and the globe heard through the door',async()=>{
+  const {r,interactables,viewed}=room();const hall=r.hallMap,at=r.hallMapAt,[w,h]=r.sizes.waldseemuller.map(n=>n/100);
+  // On the hall's west wall (x −18.72), facing into the hall, south of the west wing's door (z ±3.72 and its casing),
+  // above the card catalogue (z 7.3), and below the gallery-free height of the wall.
+  assert(Math.abs(at.x+18.7)<.1&&hall.g.rotation.y===Math.PI/2);assert(at.z-w/2-.1>4.4&&at.z+w/2+.1<8.6,'between the wing door and the gramophone');
+  assert(at.y-h/2-.1>1.6,'clear of the card catalogue below');assert.equal(hall.face.geometry.constructor.name,'G');
+  assert(interactables.includes(hall.face),'it can be looked at');assert.match(hall.data.author,/real size/);assert.match(hall.data.author,new RegExp(`${Object.keys(r.maps).length-1} more`));assert.match(hall.data.author,/west wing/);
+  assert(!r.built,'hanging it builds nothing of the room');const opened=[];r.viewer.open=key=>opened.push(key);assert(r.interact(hall.face));await flush();await flush();assert.deepEqual(opened,['waldseemuller']);assert(viewed.some(([n,p])=>n==='Map Viewed'&&p.from==='grand-hall'));
+  assert(r.sidelight.x<-1.2,'the sidelight is beside the door, not on it');
+  const ceiling=fs.readFileSync('hall-ceiling.js','utf8');assert.match(ceiling,/\['map-room',-17\.8,0,'map'/);
+  assert.match(game,/\[120,'Its map lies on a table in the Map Room/);assert.match(html,/'A hall of old maps, the great ones at their real size\.'/);
+  const ambience=fs.readFileSync('room-ambience.js','utf8');assert.match(ambience,/globe:\(\)=>buffer\(/);assert.match(ambience,/'map-room':\{[^}]*\['globe',/);
 });

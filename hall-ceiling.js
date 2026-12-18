@@ -60,6 +60,7 @@
     ['austen-room',-17.8,12.9,'quill','The quill','The door below in the west wall is the Austen Room.'],
     ['within-room',-17.8,7.3,'key','The key','The card catalogue below. Pull more than one drawer.'],
     ['daily-room',-17.8,-14.5,'moon','The moon','The door below at the north end of the west wall is a different room every day.'],
+    ['map-room',-17.8,0,'map','The map','Through the west wing below, the door in its north wall: the Map Room, where every map hangs at its real size.'],
     ['clio',-17.8,-20.2,'cat','The cat','Below is Clio’s corner: her basket, her milk, her scratching post and her tin of treats. She is a princess.'],
     ['nights-courtyard',-11.5,-14,'lamp','The lamp','Below, by the fire, a carpet lies rolled and tied. Untie it.'],
     ['mountain',-7.78,-28.3,'mountain','The mountain','The painting below, on the north wall, is of a mountain by moonlight. Look closely.'],
@@ -107,6 +108,7 @@
       lamp:c=>{c.beginPath();c.ellipse(0,20,70,28,0,0,7);c.fill();c.beginPath();c.moveTo(60,10);c.lineTo(95,-5);c.lineTo(70,25);c.fill();c.beginPath();c.moveTo(95,-8);c.quadraticCurveTo(85,-50,100,-70);c.quadraticCurveTo(115,-45,95,-8);c.fill();c.fillRect(-70,15,30,8)},
       mountain:c=>{c.beginPath();c.moveTo(-85,60);c.lineTo(-20,-60);c.lineTo(10,-10);c.lineTo(35,-40);c.lineTo(85,60);c.closePath();c.fill();c.fillStyle='#f4ead2';c.beginPath();c.moveTo(-20,-60);c.lineTo(-38,-27);c.lineTo(-2,-27);c.closePath();c.fill()},
       globe:c=>{c.beginPath();c.arc(0,0,72,0,7);c.stroke();for(const e of [25,50]){c.beginPath();c.ellipse(0,0,e,72,0,0,7);c.stroke()}for(const y of [-36,0,36]){const w=Math.sqrt(72*72-y*y);c.beginPath();c.moveTo(-w,y);c.lineTo(w,y);c.stroke()}},
+      map:c=>{c.beginPath();c.moveTo(-85,-55);c.lineTo(-30,-70);c.lineTo(30,-55);c.lineTo(85,-70);c.lineTo(85,55);c.lineTo(30,70);c.lineTo(-30,55);c.lineTo(-85,70);c.closePath();c.stroke();for(const x of [-30,30]){c.beginPath();c.moveTo(x,x<0?-70:-55);c.lineTo(x,x<0?55:70);c.stroke()}for(const [x,y] of [[-65,40],[-52,22],[-38,6],[-22,-4],[-6,-2],[10,6],[25,12],[40,8],[50,-8]]){c.beginPath();c.arc(x,y,4.5,0,7);c.fill()}c.lineWidth=11;c.beginPath();c.moveTo(45,-35);c.lineTo(65,-15);c.moveTo(65,-35);c.lineTo(45,-15);c.stroke()},
       compass:c=>{c.beginPath();c.arc(0,0,72,0,7);c.stroke();for(let k=0;k<4;k++){c.save();c.rotate(k*Math.PI/2);c.beginPath();c.moveTo(0,-70);c.lineTo(14,0);c.lineTo(-14,0);c.fill();c.restore()}}
     };
     const PICK_Y=5,signs=[];

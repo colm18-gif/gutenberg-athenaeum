@@ -3583,7 +3583,8 @@ var verneVoyages;
         [11,'Turn the great globe in the middle of this hall, and fall, as she did.'],
         [1342,'There is a whole room of her. A door in the west wall of this hall, by the gramophone.'],
         [10459,'A green door in the south wall of this hall, behind you as you came in. There is a turf fire.'],
-        [/Arabian Nights/,'The carpet rolled up by the fire flies. Untie it.']];
+        [/Arabian Nights/,'The carpet rolled up by the fire flies. Untie it.'],
+        [120,'Its map lies on a table in the Map Room, at its real size. Through the great green book in the west wall of this hall, then the door in the wing’s north wall.']];
       let mesh=null,dust=null,pool=null;
       function choose(){const found=LURES.map(([want,note])=>[typeof want==='number'?books.find(b=>b.id===want):books.find(b=>want.test(b.title)),note]).filter(([b])=>b);return found[Math.floor(Math.random()*found.length)]||null}
       function drop(){if(mesh)return mesh;const pick=choose();if(!pick)return null;const [book,note]=pick,scale=.42,thick=.22*scale/2;

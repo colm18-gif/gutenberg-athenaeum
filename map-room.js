@@ -540,6 +540,40 @@
       const g=new THREE.Group();g.name='map-room-door';g.position.set(DOOR.x,0,DOOR.z);g.rotation.y=DOOR.yaw;scene.add(g);
       const data={type:'map-door',title:'The Map Room',author:'A great hall of old maps, each hung at its real size, and the books of the voyages they came from.',action:'ENTER'};
       if(!doorKit?.hang(g,{data,mark:markDoor,...DOOR_LOOK,...doorKit.readingRoom?.('THE MAP ROOM','A hall of maps at their real size')}))markDoor(add(new THREE.BoxGeometry(1.9,3.1,.14),new THREE.MeshStandardMaterial({color:DOOR_LOOK.color,roughness:.7}),0,1.55,.08,g),data);
+      // A glazed sidelight beside it, lit from within: a glimpse of the hall beyond (its chandelier, a wall of maps in
+      // their frames, a globe), drawn, so a reader in the wing sees there is something there. No light of its own.
+      const glimpse=canvasTexture((c,W,H)=>{const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#5a3418');sky.addColorStop(.55,'#b97a3c');sky.addColorStop(1,'#6b4422');c.fillStyle=sky;c.fillRect(0,0,W,H);
+        const glow=c.createRadialGradient(W*.5,H*.18,4,W*.5,H*.18,W*.9);glow.addColorStop(0,'rgba(255,228,160,.95)');glow.addColorStop(1,'rgba(255,200,120,0)');c.fillStyle=glow;c.fillRect(0,0,W,H);
+        c.fillStyle='#e9c77e';for(let k=-2;k<=2;k++){c.beginPath();c.arc(W*.5+k*W*.12,H*.17+Math.abs(k)*4,5,0,7);c.fill()}c.fillRect(W*.5-1,0,2,H*.15);
+        const maps=[[.08,.34,.36,.2,'#d9c08a'],[.56,.3,.36,.26,'#cdb07a'],[.12,.6,.22,.14,'#e0caa0'],[.5,.62,.4,.12,'#c8aa72']];
+        for(const [x,y,w,h,col] of maps){c.fillStyle='#3a2410';c.fillRect(x*W-4,y*H-4,w*W+8,h*H+8);c.fillStyle=col;c.fillRect(x*W,y*H,w*W,h*H);c.strokeStyle='rgba(90,60,30,.55)';c.lineWidth=2;
+          c.beginPath();c.ellipse((x+w*.3)*W,(y+h*.5)*H,w*W*.18,h*H*.32,.4,0,7);c.ellipse((x+w*.7)*W,(y+h*.45)*H,w*W*.16,h*H*.28,-.3,0,7);c.stroke()}
+        c.fillStyle='#2f2014';c.beginPath();c.arc(W*.5,H*.86,W*.16,0,7);c.fill();c.strokeStyle='#d8b464';c.lineWidth=3;c.beginPath();c.arc(W*.5,H*.86,W*.2,Math.PI*1.1,Math.PI*1.9);c.stroke();
+        c.strokeStyle='#2a1a0c';c.lineWidth=7;c.beginPath();c.moveTo(W/2,0);c.lineTo(W/2,H);for(const y of [.33,.66]){c.moveTo(0,y*H);c.lineTo(W,y*H)}c.stroke()},128,384);
+      const pane=add(new THREE.PlaneGeometry(.46,1.38),new THREE.MeshStandardMaterial({map:glimpse,emissive:0xffffff,emissiveMap:glimpse,emissiveIntensity:.55,roughness:.3}),SIDELIGHT.x,SIDELIGHT.y,.075,g);
+      add(new THREE.BoxGeometry(.6,1.52,.07),new THREE.MeshStandardMaterial({color:0x4a2f18,roughness:.6}),SIDELIGHT.x,SIDELIGHT.y,.035,g);
+      markDoor(pane,data);
+    }
+    const SIDELIGHT={x:-1.72,y:1.75};
+
+    // ---------- a foretaste in the Grand Hall ----------
+    // The door is in the west wing, out of sight of the hall, so one map hangs in the hall itself: Waldseemüller's, at its
+    // real size, on the west wall south of the wing's door, above the card catalogue, with a brass plate saying where the
+    // rest are. Built at startup and kept (its materials are not the room's own, so freeing the room leaves it).
+    const HALL_MAP={key:'waldseemuller',x:-18.66,y:2.78,z:5.95};
+    function buildHallMap(){
+      const key=HALL_MAP.key,[w,h]=SIZES[key].map(n=>n/100),b=.1,g=new THREE.Group();g.name='map-room-foretaste';g.position.set(HALL_MAP.x,HALL_MAP.y,HALL_MAP.z);g.rotation.y=Math.PI/2;scene.add(g);
+      const more=Object.keys(MAPS).length-1;
+      const data={type:'map-hall',key,title:'Waldseemüller’s world map, 1507, at its real size',author:`${MAPS[key][2]} It hangs here at its real size, ${fmt(w*100)} × ${fmt(h*100)}. ${more} more hang in the Map Room, a great hall of maps: through the great green book in this wall, the west wing, then the door in the wing’s north wall.`,action:'LOOK CLOSELY'};
+      const moulding=markDoor(add(new THREE.BoxGeometry(w+b*2,h+b*2,.06),new THREE.MeshStandardMaterial({color:0x2a1a0e,roughness:.6}),0,0,.03,g),data);
+      add(new THREE.BoxGeometry(w+b*.5,h+b*.5,.02),new THREE.MeshStandardMaterial({color:0xb08a44,roughness:.4,metalness:.6}),0,0,.065,g);
+      const faceMat=new THREE.MeshStandardMaterial({color:0xcdb88c,roughness:.95}),face=markDoor(add(new THREE.PlaneGeometry(w,h),faceMat,0,0,.08,g),data);
+      (loadTexture||((url,ok,fail)=>new THREE.TextureLoader().load(url,ok,undefined,fail)))(`${base}${key}-wall.jpg`,texture=>{texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;
+        face.material=new THREE.MeshStandardMaterial({map:texture,roughness:.9,emissive:0xffffff,emissiveMap:texture,emissiveIntensity:.11});faceMat.dispose()},()=>{});
+      const plate=canvasTexture((c,W,H)=>{const brass=c.createLinearGradient(0,0,0,H);brass.addColorStop(0,'#c9a45a');brass.addColorStop(1,'#8f6c2e');c.fillStyle=brass;c.fillRect(0,0,W,H);c.strokeStyle='#5a4018';c.lineWidth=5;c.strokeRect(7,7,W-14,H-14);
+        c.fillStyle='#2b1d0c';c.textAlign='center';c.font='bold 34px Georgia';c.fillText('THE MAP ROOM · THROUGH THE WEST WING',W/2,52);c.font='italic 23px Georgia';c.fillText(`Waldseemüller, 1507, at its real size, ${fmt(w*100)} × ${fmt(h*100)}. ${more} more hang within.`,W/2,92)},1024,120);
+      markDoor(add(new THREE.PlaneGeometry(1.9,.22),new THREE.MeshStandardMaterial({map:plate,roughness:.45,metalness:.35}),0,-h/2-b-.2,.04,g),data);
+      return {g,face,moulding,data};
     }
 
     // ---------- the maps ----------
@@ -991,6 +1025,7 @@
       const data=object?.userData;if(!data||typeof data.type!=='string'||!data.type.startsWith('map-'))return false;
       if(data.type==='map-door'){through(data,enter);return true}
       if(data.type==='map-exit'){through(data,()=>{move(DOOR.x+Math.sin(DOOR.yaw)*1.9,DOOR.z+Math.cos(DOOR.yaw)*1.9,DOOR.yaw+Math.PI);playSample?.('doorOpen',.8,1);showNotice('The west wing again.',3)});return true}
+      if(data.type==='map-hall'){Promise.resolve(askManifest()).then(()=>viewer.open(data.key));playSample?.('pageTurn',.6,1);analytics?.track('Map Viewed',{map:data.key,from:'grand-hall'});return true}
       if(data.type==='map-view'){viewer.open(data.key);playSample?.('pageTurn',.6,1);return true}
       if(data.type==='map-globe'){const i=GLOBES.findIndex(g=>g.key===data.globe);if(spinning[i])spinning[i].speed=1.6;globeSound(data.globe);showNotice(`${data.title}: ${data.author}`,10);return true}
       if(data.type==='map-card'){showNotice(`${data.title}: ${data.author}`,10);return true}
@@ -1015,8 +1050,8 @@
       // A globe given a turn slows to a stop.
       for(const s of spinning)if(s.speed>0){s.sphere.rotation.y+=s.speed*dt;s.speed=Math.max(0,s.speed-dt*.35)}
     }
-    buildDoor();
-    return {contains,floorAt,allowed,interact,update,enter,unload,catalogue,viewer,door:DOOR,room:ROOM,eastShelf:EAST_SHELF,groups:GROUPS,records:RECORDS,maps:MAPS,sizes:SIZES,holders:HOLDERS,hang:HANG,table:TABLE,elsewhere:ELSEWHERE,projections:PROJECTIONS,teaching:{lectern:LECTERN,made:MADE,other:OTHER,plane:PLANE},annex:ANNEX,arch:ARCH,annexHang:ANNEX_HANG,office:OFFICE,marks:MARKS,order:ORDER,cards:CARDS,
+    buildDoor();const hallMap=buildHallMap();
+    return {hallMap,hallMapAt:HALL_MAP,sidelight:SIDELIGHT,contains,floorAt,allowed,interact,update,enter,unload,catalogue,viewer,door:DOOR,room:ROOM,eastShelf:EAST_SHELF,groups:GROUPS,records:RECORDS,maps:MAPS,sizes:SIZES,holders:HOLDERS,hang:HANG,table:TABLE,elsewhere:ELSEWHERE,projections:PROJECTIONS,teaching:{lectern:LECTERN,made:MADE,other:OTHER,plane:PLANE},annex:ANNEX,arch:ARCH,annexHang:ANNEX_HANG,office:OFFICE,marks:MARKS,order:ORDER,cards:CARDS,
       get projection(){return PROJECTIONS[projectionIndex]},
       gallery:GALLERY,stair:STAIR,galleryFloor:UP,globes:GLOBES,realSize,space,centreY,plateText,blockers:()=>blockers.slice(),
       get built(){return !!root},get books(){return books.slice()},get frames(){return frames.slice()},get manifest(){return manifest},zoneAt:(x,z)=>contains(x,z)?'map-room':null};
