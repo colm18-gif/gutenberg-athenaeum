@@ -25,11 +25,16 @@
     ['staff',-36.72,8.5,H,null,'',null,{lampY:2.6}],
     ['departures',36.72,8.5,-H,null,'',null,{lampY:2.6}]
   ];
+  // The journal's name for the place each door opens on (game.js's placeKnown). Until the reader has been through, the
+  // light under the door is warmer and brighter and breathes, and its lamps glow stronger; once they have, it settles.
+  const PLACES={austen:'austen-room',daily:'daily-room',corridor:'long-corridor',periodicals:'periodicals-room',boathouse:'boathouse',
+    irish:'irish-room',international:'international-wing','map-room':'map-room',english:'learners-room',evening:'evening-room',
+    office:'librarian-office',staff:'afterdark-sorting',departures:'afterdark-departures'};
   // Colours of the leaves on the hall side, read by library-doors.js's readingRoom().
   window.LIBRARY_DOOR_COLOURS=Object.assign(window.LIBRARY_DOOR_COLOURS||{},{
-    'THE AUSTEN ROOM':0x3f5d6b,'THE PERIODICALS ROOM':0x4f201b,'THE BOATHOUSE':0x183a52,'IRELAND & SCOTLAND':0x18472c,
-    'THE INTERNATIONAL WING':0x1f3760,'THE MAP ROOM':0x183f44,'THE ENGLISH\nREADING ROOM':0x481b26,'THE EVENING ROOM':0x2b2240,
-    'THE LONG\nCORRIDOR':0x343d20
+    'THE AUSTEN ROOM':0x2b4350,'THE PERIODICALS ROOM':0x3d1814,'THE BOATHOUSE':0x122c40,'IRELAND & SCOTLAND':0x123821,
+    'THE INTERNATIONAL WING':0x172a4b,'THE MAP ROOM':0x113034,'THE ENGLISH\nREADING ROOM':0x38141d,'THE EVENING ROOM':0x211a32,
+    'THE LONG\nCORRIDOR':0x282e18
   });
 
   // The signs, drawn in gold on the room's colour.
@@ -57,13 +62,18 @@
       c.fillStyle=g;c.beginPath();c.arc(s/2,s/2,s*.47,0,7);c.fill();c.lineWidth=s*.04;c.strokeStyle='#c9a24f';c.beginPath();c.arc(s/2,s/2,s*.45,0,7);c.stroke();c.lineWidth=s*.012;c.strokeStyle='#e6c879';c.beginPath();c.arc(s/2,s/2,s*.4,0,7);c.stroke();
       const gold=c.createLinearGradient(0,s*.2,0,s*.8);gold.addColorStop(0,'#f7df9a');gold.addColorStop(.5,'#d3a547');gold.addColorStop(1,'#f0cf7a');c.fillStyle=gold;c.back=shade(d[6],1.1);SIGNS[d[4]](c,s);c.restore()})},cells*cell,cell);
     const names=canvasTexture((c,w,h)=>{const rh=h/cells;signed.forEach((d,i)=>{const y0=i*rh;c.fillStyle=shade(d[6],.7);c.fillRect(0,y0,w,rh);c.strokeStyle='#c9a24f';c.lineWidth=4;c.strokeRect(4,y0+4,w-8,rh-8);
-      let size=rh*.56;c.font=`bold ${size}px Georgia`;while(c.measureText(d[5]).width>w*.88&&size>10){size-=1;c.font=`bold ${size}px Georgia`}c.textAlign='center';c.textBaseline='middle';c.fillStyle='#f0d48a';c.fillText(d[5],w/2,y0+rh/2+2)})},1024,cells*128);
+      let size=rh*.64;c.font=`bold ${size}px Georgia`;while(c.measureText(d[5]).width>w*.88&&size>10){size-=1;c.font=`bold ${size}px Georgia`}c.textAlign='center';c.textBaseline='middle';c.fillStyle='#f0d48a';c.fillText(d[5],w/2,y0+rh/2+3)})},1536,cells*256);
     const glowTex=canvasTexture((c,w,h)=>{const g=c.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);g.addColorStop(0,'rgba(255,214,150,1)');g.addColorStop(.25,'rgba(255,190,110,.45)');g.addColorStop(1,'rgba(255,170,90,0)');c.fillStyle=g;c.fillRect(0,0,w,h)},128,128);
     const fanTex=canvasTexture((c,w,h)=>{const g=c.createRadialGradient(w/2,0,0,w/2,0,h);g.addColorStop(0,'rgba(255,200,130,.9)');g.addColorStop(.5,'rgba(255,180,100,.25)');g.addColorStop(1,'rgba(255,170,90,0)');c.fillStyle=g;c.fillRect(0,0,w,h)},128,128);
     const add=(o,parent)=>{parent.add(o);return o};
     const glow=new THREE.MeshBasicMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.55,fog:false});
     const fan=new THREE.MeshBasicMaterial({map:fanTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.5,polygonOffset:true,polygonOffsetFactor:-2});
     const line=new THREE.MeshBasicMaterial({color:0xffc983,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.95,polygonOffset:true,polygonOffsetFactor:-3});
+    // The unvisited door's light: the same planes in warmer, stronger materials whose opacity breathes (shared, so one
+    // number a frame moves them all).
+    const lineNew=line.clone();lineNew.color.set(0xffa64d);lineNew.opacity=1;
+    const fanNew=fan.clone();fanNew.opacity=.9;fanNew.color=new THREE.Color(0xffc07a);
+    const glowNew=glow.clone();glowNew.opacity=.85;glow.opacity=.38;fan.opacity=.38;line.opacity=.75;
     const shadeMat=new THREE.MeshStandardMaterial({color:0xfff0d0,emissive:0xffc27a,emissiveIntensity:1.6,roughness:.4});
     const brass=MAT.brass||new THREE.MeshStandardMaterial({color:0xb08a44,metalness:.6,roughness:.4});
     const medalMat=new THREE.MeshStandardMaterial({map:medallions,emissive:0xffffff,emissiveMap:medallions,emissiveIntensity:.42,roughness:.6});
@@ -77,20 +87,45 @@
     function lamp(g,x,y){const plate=new THREE.Mesh(G.plate,brass);plate.position.set(x,y,.03);const arm=new THREE.Mesh(G.arm,brass);arm.position.set(x,y-.02,.17);const cup=new THREE.Mesh(G.cup,brass);cup.position.set(x,y+.02,.3);
       const sh=new THREE.Mesh(G.shade,shadeMat);sh.position.set(x,y+.17,.3);const bulb=new THREE.Mesh(G.bulb,shadeMat);bulb.position.set(x,y+.12,.3);
       const halo=new THREE.Mesh(G.halo,glow);halo.position.set(x,y+.18,.04);halo.renderOrder=2;const spot=new THREE.Mesh(G.small,glow);spot.position.set(x,y+.16,.32);spot.renderOrder=3;spot.userData.billboardless=true;
-      for(const m of [plate,arm,cup,sh,bulb,halo,spot])g.add(m)}
+      for(const m of [plate,arm,cup,sh,bulb,halo,spot])g.add(m);return [halo,spot]}
     signed.forEach((d,i)=>d.atlas=i);
-    for(const d of DOORS){const [key,x,z,yaw,sign,,,o]=d;const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=yaw;g.name='door-lamps:'+key;scene.add(g);
-      const lampsAt=o.lamps??1.38,lampY=o.lampY??2.95;
-      if(lampsAt)for(const s of [-1,1])lamp(g,s*lampsAt,lampY);
-      if(o.under!==false){const l=new THREE.Mesh(G.line,line);l.position.set(0,.012,.16);l.renderOrder=2;g.add(l);const f=new THREE.Mesh(G.fan,fan);f.position.set(0,.011,.2+.75);f.renderOrder=2;g.add(f)}
+    // Each door is built in a group of its own, but none of these groups is in the scene: their pieces are merged below
+    // into one mesh a material, about a dozen draw calls for every door together (a door's own group would have kept
+    // the static batcher from merging across doors, and it merges nothing transparent).
+    for(const d of DOORS){const [key,x,z,yaw,sign,,,o]=d;const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=yaw;g.name='door-lamps:'+key;
+      const lampsAt=o.lamps??1.38,lampY=o.lampY??2.95,halos=[];let under=null,spill=null;
+      if(lampsAt)for(const s of [-1,1])halos.push(...lamp(g,s*lampsAt,lampY));
+      if(o.under!==false){under=new THREE.Mesh(G.line,line);under.position.set(0,.012,.16);under.renderOrder=2;g.add(under);spill=new THREE.Mesh(G.fan,fan);spill.position.set(0,.011,.2+.75);spill.renderOrder=2;g.add(spill)}
       if(sign){const r=o.r??.58,y=o.y??4.4,i=d.atlas;
         const disc=new THREE.Mesh(uvRange(new THREE.CircleGeometry(r,40),i/cells,(i+1)/cells,0,1),medalMat);disc.position.set(0,y,.1);g.add(disc);
         const back=new THREE.Mesh(new THREE.CylinderGeometry(r+.05,r+.05,.06,40).rotateX(H),backing);back.position.set(0,y,.06);g.add(back);
-        const bw=r*3.3,bh=bw/8,ribbon=new THREE.Mesh(uvRange(new THREE.PlaneGeometry(bw,bh),0,1,1-(i+1)/cells,1-i/cells),nameMat);ribbon.position.set(0,y-r-bh/2-.06,.1);g.add(ribbon);
+        const bw=r*3.3,bh=bw/6,ribbon=new THREE.Mesh(uvRange(new THREE.PlaneGeometry(bw,bh),0,1,1-(i+1)/cells,1-i/cells),nameMat);ribbon.position.set(0,y-r-bh/2-.06,.1);g.add(ribbon);
         const rb=new THREE.Mesh(new THREE.BoxGeometry(bw+.08,bh+.08,.05),backing);rb.position.set(0,ribbon.position.y,.065);g.add(rb)}
-      built.push({key,group:g,sign,alley:!!o.alley})}
+      built.push({key,place:PLACES[key],group:g,sign,alley:!!o.alley,halos,under,spill,fresh:null})}
+    const root=new THREE.Group();root.name='door-lamps';scene.add(root);
+    function merged(meshes,material){let verts=0,count=0;for(const m of meshes){verts+=m.geometry.attributes.position.count;count+=m.geometry.index?m.geometry.index.count:m.geometry.attributes.position.count}
+      const pos=new Float32Array(verts*3),nor=new Float32Array(verts*3),uv=new Float32Array(verts*2),index=new (verts>65535?Uint32Array:Uint16Array)(count),v=new THREE.Vector3(),nm=new THREE.Matrix3();let vo=0,io=0;
+      for(const m of meshes){m.updateWorldMatrix(true,false);nm.getNormalMatrix(m.matrixWorld);const a=m.geometry.attributes,n=a.position.count;
+        for(let i=0;i<n;i++){v.fromBufferAttribute(a.position,i).applyMatrix4(m.matrixWorld);pos.set([v.x,v.y,v.z],(vo+i)*3);if(a.normal){v.fromBufferAttribute(a.normal,i).applyMatrix3(nm).normalize();nor.set([v.x,v.y,v.z],(vo+i)*3)}if(a.uv)uv.set([a.uv.getX(i),a.uv.getY(i)],(vo+i)*2)}
+        const idx=m.geometry.index;if(idx)for(let i=0;i<idx.count;i++)index[io+i]=idx.getX(i)+vo;else for(let i=0;i<n;i++)index[io+i]=vo+i;io+=idx?idx.count:n;vo+=n}
+      const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.BufferAttribute(nor,3));geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));geo.setIndex(new THREE.BufferAttribute(index,1));geo.computeBoundingSphere();
+      const mesh=new THREE.Mesh(geo,material);mesh.renderOrder=Math.max(...meshes.map(m=>m.renderOrder));mesh.userData.doorLamps=true;return mesh}
+    function byMaterial(test){const sets=new Map();for(const d of built)d.group.traverse(o=>{if(o.isMesh&&test(o.material)){if(!sets.has(o.material))sets.set(o.material,[]);sets.get(o.material).push(o)}});return sets}
+    for(const [material,meshes] of byMaterial(m=>!m.transparent))root.add(merged(meshes,material));
+    // The light under the doors and the halos change with what the reader has found, so they are merged again then.
+    let lit=[];
+    function relight(){for(const m of lit){root.remove(m);m.geometry.dispose()}lit=[];for(const [material,meshes] of byMaterial(m=>m.transparent)){const m=merged(meshes,material);lit.push(m);root.add(m)}}
+    relight();
     function shade(hex,k){const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*k)));return `rgb(${f(n>>16&255)},${f(n>>8&255)},${f(n&255)})`}
-    return {doors:built,DOORS};
+    // Doors the reader has not yet been through (`known` is game.js's placeKnown), checked every two seconds; the fresh
+    // light breathes a little every frame.
+    let checked=-1;
+    function mark(d,fresh){if(d.fresh===fresh)return;d.fresh=fresh;if(d.under){d.under.material=fresh?lineNew:line;d.spill.material=fresh?fanNew:fan;const k=fresh?1.4:1;d.spill.scale.set(k,1,k);d.spill.position.z=.2+.75*k}
+      for(const h of d.halos)h.material=fresh?glowNew:glow}
+    function update(t,known){
+      if(known&&(checked<0||t-checked>2)){checked=t;let changed=false;for(const d of built){const fresh=!!d.place&&!known(d.place);if(d.fresh!==fresh){mark(d,fresh);changed=true}}if(changed)relight()}
+      const b=.5+.5*Math.sin(t*1.6);lineNew.opacity=.85+.15*b;fanNew.opacity=.75+.25*b;glowNew.opacity=.7+.3*b}
+    return {doors:built,DOORS,PLACES,update,root,fresh:()=>built.filter(d=>d.fresh).map(d=>d.key)};
   };
   window.DOOR_LAMPS=DOORS;
 })();

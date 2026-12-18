@@ -1436,6 +1436,11 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   two colliders), so the north wall shows from the rug through it, over the globe; the two side cases were moved in from
   x ±15 to x ±12.4, clear of the doors along the side walls. The tour has a step after the first book, "Now turn round",
   done when the reader faces south, since readers arrive with the south wall's doors behind them (`door-lamps.test.cjs`).
+  A door the reader has not yet been through (`PLACES`, checked with game.js's `placeKnown` every 2 s) has warmer, brighter
+  light under it, a wider pool on the boards and stronger halos, breathing slowly; once they have, it settles (`fresh()`
+  lists them). Every door's pieces are merged into one mesh a material under `root` (8 draw calls for the lot, measured
+  against 40-odd unmerged; the glows are merged again when a door changes), and the names' ribbons are 6:1 so they read
+  from the rug on a phone held sideways (checked in iPhone 13 landscape, 18 December 2026).
 - The Grand Hall has no columns (all sixteen were taken out on 14 November 2026, at the owner's wish: they cluttered the
   floor and half blocked the Gastronomic Athenaeum's door). Don't put them back; hang things on the walls instead.
 - Doors come from the shared kit in `library-doors.js`. A room behind a door is given `doorKit` and hangs both sides of
