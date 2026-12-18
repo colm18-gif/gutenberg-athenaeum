@@ -39,7 +39,7 @@
             'Every room keeps a secret. Some keep two.','Some rooms are behind doors. Some are behind books.',
             'A sleeping cat, a night porter and a great many doors.','Read anything. Get a little lost.',
             'Open after hours, for readers who wander.','Every book on these shelves can be opened and read.',
-            'Further in than the building ought to go.','The books stay up late. So may you.'];
+            'Further in than the building ought to go.','A hall of old maps, the great ones at their real size.','The books stay up late. So may you.'];
           const line=document.getElementById('tagline'),veil=document.getElementById('veil');if(!line||!veil)return;
           let i=Math.floor(Math.random()*LINES.length);line.textContent=LINES[i];
           // Room for two lines where a line may wrap, so the card does not jump as they change.
@@ -199,7 +199,7 @@
     const applyEntryAppearance=()=>{document.body.classList.toggle('reduced-motion',document.getElementById('entryReducedMotion').checked);document.body.classList.toggle('high-contrast',document.getElementById('entryHighContrast').checked);document.body.classList.toggle('large-text',document.getElementById('entryLargeText').checked)};
     for(const [kind,[id,key]] of Object.entries(preferences)){const input=document.getElementById(id),saved=localStorage.getItem(key);if(kind==='volume')input.value=saved??13;else input.checked=saved==='1';input.addEventListener('input',()=>{localStorage.setItem(key,kind==='volume'?input.value:input.checked?'1':'0');applyEntryAppearance()})}applyEntryAppearance();
     const webglAvailable=()=>{try{const canvas=document.createElement('canvas');return !!(canvas.getContext('webgl2')||canvas.getContext('webgl'))}catch(error){return false}};
-    const BUILD='20261218-deep-maps';
+    const BUILD='20261218-map-signposts';
     // Files the jobs rewrite without a new BUILD (new Room of the Day books, new recordings, new arrivals): their address
     // changes every hour, so a browser holding an older copy picks up the new one within the hour.
     const LIVE_DATA=new Set(['data/daily-rooms-resolved.js','data/audiobooks.js','data/visitors-book-config.js','data/new-books-resolved.js']);

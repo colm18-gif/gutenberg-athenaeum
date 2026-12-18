@@ -51,6 +51,10 @@
       cricket:()=>buffer(.2,(d,n)=>{for(let i=0;i<n;i++){const t=i/sr,pulse=t%.045<.022?Math.sin(Math.PI*(t%.045)/.022):0;d[i]=Math.sin(t*2*Math.PI*4700)*pulse*(t<.14?1:0)*.6}}),
       bird:()=>buffer(.5,(d,n)=>{let phase=0;for(let i=0;i<n;i++){const t=i/sr,k=Math.floor(t/.12),u=(t%.12)/.12,on=k<3&&u<.75?Math.sin(Math.PI*u/.75):0,f=2600+k*260+1400*u;phase+=2*Math.PI*f/sr;d[i]=Math.sin(phase+Math.sin(t*2*Math.PI*55)*.8)*on*.45}}),
       owl:()=>buffer(1.3,(d,n)=>{let phase=0;for(let i=0;i<n;i++){const t=i/sr,first=t<.45?Math.sin(Math.PI*t/.45):0,second=t>.65&&t<1.25?Math.sin(Math.PI*(t-.65)/.6):0,f=390-(t>.65?25:0)+Math.sin(t*2*Math.PI*6)*4;phase+=2*Math.PI*f/sr;d[i]=Math.sin(phase)*(first*.8+second)*.45}}),
+      // A great globe given a turn: a low rumble of its bearing, and the ticks of the meridian ring slowing to a stop (the
+      // Map Room's, heard through its door by a reader who has not yet gone in).
+      globe:()=>buffer(4.5,(d,n)=>{let lp=0,lp2=0,next=0,gap=.26,tick=0;for(let i=0;i<n;i++){const t=i/sr,w=Math.random()*2-1;lp+=(w-lp)*.02;lp2+=(lp-lp2)*.05;const env=Math.min(1,t/.25)*Math.max(0,1-t/4.4);
+        if(i>=next&&t<3.9){tick=1;next=i+Math.floor(sr*gap);gap*=1.13}tick*=.9965;d[i]=lp2*9*env+Math.sin(t*2*Math.PI*520)*tick*.35*env}}),
       // A floorboard or shelf taking weight: slow, irregular stick-slip catches exciting a low wooden body.
       // (An earlier, higher and faster version read as crickets.)
       creak:()=>buffer(1.1,(d,n)=>{let next=0,lp=0,b1=0,v1=0,b2=0,v2=0,hp=0,prev=0;const w1=2*Math.PI*190/sr,w2=2*Math.PI*310/sr;for(let i=0;i<n;i++){const t=i/sr,env=Math.pow(Math.sin(Math.PI*t/1.1),1.5);let kick=0;if(i>=next){kick=.6+Math.random()*.4;next=i+Math.floor(sr/(16+22*Math.sin(Math.PI*t/1.1)+Math.random()*9))}const w=Math.random()*2-1;lp+=(w-lp)*.08;const drive=kick+lp*.05;v1=v1*.9985-b1*w1*w1+drive*.02;b1+=v1;v2=v2*.998-b2*w2*w2+drive*.012;b2+=v2;const x=b1*1.4+b2*.8;hp=x-prev+.96*hp;prev=x;d[i]=hp*env}let peak=0;for(let i=0;i<n;i++)peak=Math.max(peak,Math.abs(d[i]));for(let i=0;i<n;i++)d[i]*=.45/Math.max(1e-6,peak)}),
@@ -167,7 +171,7 @@
       'uncatalogued':{beds:[['air',.035]],events:[['rustle',1.5,.05],['thump',.35,.03],['creak',.7,.04]]},
       'lost-property':{beds:[['air',.03]],events:[['creak',1.1,.05],['rustle',1.2,.04]]},
       // The Map Room: a quiet room, a clock, and big sheets of paper being turned over.
-      'map-room':{beds:[['air',.035]],ticks:[[1.6,'tock',.025]],events:[['rustle',1.4,.04]]},
+      'map-room':{beds:[['air',.035]],ticks:[[1.6,'tock',.025]],events:[['rustle',1.4,.04],['globe',.4,.07]]},
       // The explorers' anteroom: a store room with the wind outside it, and the timbers of a ship's locker creaking.
       'explorers-anteroom':{beds:[['wind',.035],['air',.04]],events:[['creak',.7,.03]]},
       // The Arctic Room: a ship's cabin in the ice, the wind over the housing, the timbers working, the stove ticking.
