@@ -1,12 +1,47 @@
-page https://www.loc.gov/item/2010586182/
-page https://www.loc.gov/item/93684246/
-page https://commons.wikimedia.org/wiki/File:Korean_World_Map_(1402).jpg
-page https://commons.wikimedia.org/wiki/File:Tupaia%27s_map,_c._1769.jpg
-page https://commons.wikimedia.org/wiki/File:Cheonhado_%E5%A4%A9%E4%B8%8B%E5%9C%96_Color.jpg
-page https://commons.wikimedia.org/wiki/File:Holm1887p250_Tr%C3%A6kort.png
-page https://commons.wikimedia.org/wiki/File:Marshall_Islands_stick_chart,_Rebbelib_type._LOC_2010586182.jpg
-wp Tupaia (navigator)
-wp Gall–Peters projection
-wp Mollweide projection
-wp Azimuthal equidistant projection
-wp Equirectangular projection
+commons? Halley 1701 variations compass chart
+commons? Halley isogonic
+commons? Dupin carte figurative instruction populaire 1826
+commons? Minard carte figurative 1869 Napoleon
+commons? Booth descriptive map London poverty 1889
+commons? Du Bois Georgia Negro 1900 map
+commons? Woodbridge isothermal chart 1823
+commons? Humboldt isothermes 1817
+commons? Harness railway commissioners Ireland 1838 map
+commons? Hiberniae Delineatio Petty
+commons? Down Survey Petty barony map
+commons? Ordnance Survey Ireland six-inch 1840
+commons? Griffith geological map Ireland
+commons? Lough Foyle base Colby
+commons? Thomas Larcom
+commons? Halley 1715 eclipse map
+commons? Berghaus Physikalischer Atlas
+commons? Playfair commercial political atlas
+wp Thematic map
+wp Charles Joseph Minard
+wp Ordnance Survey Ireland
+wp Down Survey
+wp Lough Foyle Basis
+wp Thomas Colby
+wp Choropleth map
+wp Edmond Halley
+Graphic Methods ; Brinton
+Irish Names of Places ; Joyce
+Mode of Communication of Cholera ; Snow
+Life and Labour ; Booth
+Political Anatomy ; Petty
+Thomas Drummond
+Ordnance Survey
+Larcom
+Cosmos ; Humboldt
+Statistical ; Playfair
+Survey ; Ireland
+Triangulation
+Geodesy|Geodetic
+Map Projection|projection
+Charts and Graphs|Graphic
+Colby
+Topograph ; Ireland
+subject? Surveying
+subject? Ireland -- Maps|Ireland -- Historical geography
+subject? Cartography|Maps
+subject? Statistics -- Graphic
