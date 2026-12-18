@@ -1,7 +1,7 @@
 // Written by scripts/new-books.mjs (the "New books" workflow): the checked Gutenberg number and word count of
 // each book in data/new-books.js, keyed by title. Books listed as missing could not be found. Do not edit by hand.
 window.ATHENAEUM_NEW_BOOKS_RESOLVED={
- "updated": "2026-12-14",
+ "updated": "2026-12-18",
  "books": {
   "The Moonstone": {
    "id": 155,
@@ -957,6 +957,30 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 66063,
    "words": 136871
   },
+  "The Travels of Marco Polo — Volume 2": {
+   "id": 12410,
+   "words": 368487
+  },
+  "Travels in the Interior of Africa — Volume 01": {
+   "id": 5266,
+   "words": 45698
+  },
+  "A Voyage to New Holland": {
+   "id": 15675,
+   "words": 39821
+  },
+  "The Itinerary of Benjamin of Tudela": {
+   "id": 14981,
+   "words": 45265
+  },
+  "A Description of the Coasts of East Africa and Malabar": {
+   "id": 38253,
+   "words": 84246
+  },
+  "Mirabilia descripta: The Wonders of the East": {
+   "id": 65474,
+   "words": 32936
+  },
   "Select Letters of Christopher Columbus": {
    "id": 77820,
    "words": 136176
@@ -1005,6 +1029,38 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 14999,
    "words": 12310
   },
+  "The Leardo Map of the World": {
+   "id": 53480,
+   "words": 16284
+  },
+  "Terrestrial and Celestial Globes": {
+   "id": 39866,
+   "words": 77160
+  },
+  "Nautical Charts": {
+   "id": 44175,
+   "words": 33588
+  },
+  "Maps of Old London": {
+   "id": 40274,
+   "words": 11015
+  },
+  "Essays in the Art of Writing": {
+   "id": 492,
+   "words": 21872
+  },
+  "The History of Herodotus — Volume 1": {
+   "id": 2707,
+   "words": 160130
+  },
+  "The Discovery of America": {
+   "id": 27253,
+   "words": 155214
+  },
+  "The First Discovery of Australia and New Guinea": {
+   "id": 17022,
+   "words": 27931
+  },
   "New Atlantis": {
    "id": 2434,
    "words": 15757
@@ -1020,6 +1076,18 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "The Travels of Sir John Mandeville": {
    "id": 782,
    "words": 84314
+  },
+  "News from Nowhere": {
+   "id": 3261,
+   "words": 78650
+  },
+  "Niels Klim’s Journey Under the Ground": {
+   "id": 27884,
+   "words": 35544
+  },
+  "A Crystal Age": {
+   "id": 7401,
+   "words": 60206
   },
   "Macbeth": {
    "id": 1533,

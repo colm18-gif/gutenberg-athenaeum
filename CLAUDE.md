@@ -1020,6 +1020,16 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   than about two steps and keeps a reader upstairs on the ring; blockers carry `up`. Up there the NOT TO SCALE maps are
   at eye level. Shelves `map-voyages` south-west of the door and `map-makers` on the east wall below; `map-lands` on
   the west gallery, in `data/new-books.js`. The Medicine Room's door is under the stair's landing, reached from the floor.
+  More maps and books (18 December 2026, the owner's wish): the west wall now holds the maps drawn by hand in the order
+  made (the Catalan case, Gough, Fra Mauro, Martellus, de la Cosa, Cantino, Piri Reis; ONE OF A KIND); the Ebstorf map
+  (3.6 m, destroyed 1943) on the north wall and the Peutinger Table (6.75 m by 0.35, Miller's facsimile) on the east
+  hang at real size above the gallery (`TOO_LARGE`, the only real-size maps up there); the Nuremberg Chronicle's map and
+  a printed T-O map are NOT TO SCALE there too; the Psalter map (17 cm) lies on the map table between Snow and the
+  treasure map; the plan chest is on the south wall east of the door. `scripts/fetch-maps.mjs` takes `full` and `wall`
+  widths per map (Peutinger's are wider); peutinger.jpg was cropped to the facsimile's parchment, and ebstorf.jpg and
+  fra-mauro.jpg recompressed under 1.2 MB. Shelves stand three rows high, with new books (Wright's Leardo map,
+  Stevenson's globes, Putnam's charts, Marco Polo, Benjamin of Tudela, Barbosa, Jordanus, Dampier, Park, News from
+  Nowhere, Niels Klim…) and some of the library's own (Cook, Darwin, Gulliver, Treasure Island…).
 - The Antipodes (`antipodes.js`, x −330, z −290; the well at x −330, z −420) is reached through the Earth, not a door: turn
   the great globe in the middle of the Grand Hall (x 0, z −9.6) and a trapdoor opens at its foot; stepping in, the reader
   falls down a well like Alice's (shelves, cupboards, maps on pegs, the marmalade jar) past the glowing centre, turns over,

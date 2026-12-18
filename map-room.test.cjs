@@ -47,13 +47,13 @@ test('every map has a card, a public-domain image in two sizes, and a place in t
     assert(info.drawn||/^https:\/\/commons\.wikimedia\.org\//.test(info.page),`${key}: credited to its Commons page`);
     for(const file of [`assets/maps/${key}.jpg`,`assets/maps/${key}-wall.jpg`]){assert(fs.existsSync(file),file);assert(fs.statSync(file).size<1.2e6,`${file} is small enough for phones`)}
   }
-  const total=fs.readdirSync('assets/maps').reduce((n,f)=>n+fs.statSync('assets/maps/'+f).size,0);assert(total<16e6,'all the maps together stay modest');
+  const total=fs.readdirSync('assets/maps').reduce((n,f)=>n+fs.statSync('assets/maps/'+f).size,0);assert(total<21e6,'all the maps together stay modest (only the wall copies load with the room; a large copy only when looked at)');
 });
 
 test('every new book on its shelves has a note of three sentences, and each shelf fits',()=>{
   const maps=arrivals.filter(e=>/^map-/.test(e[4]));assert(maps.length>=20);
   for(const [,title,,,,note] of maps)assert.equal(note.split(/(?<=[a-z0-9”’)I][.!?])\s+(?=[A-ZÁÉÍÓÚŒ“])/).length,3,`${title}: three sentences`);
-  const {r}=room();for(const group of r.groups){const all=new Set([...group.ids,...byRoom('map-'+group.key).map(e=>e[0])]);assert(all.size<=({voyages:14,makers:8,lands:16})[group.key],group.key);
+  const {r}=room();for(const group of r.groups){const all=new Set([...group.ids,...byRoom('map-'+group.key).map(e=>e[0])]);assert(all.size<=({voyages:24,makers:15,lands:24})[group.key],group.key);
     for(const id of group.ids)assert(fs.readdirSync('book').some(f=>f.startsWith(id+'-')),`${id} is already in the library`)}
 });
 
@@ -91,7 +91,7 @@ test('the viewer gives each map its real size and the holder of the copy shown, 
   const {r}=room();
   for(const [key,[w,h,how,part]] of Object.entries(r.sizes)){
     assert(r.maps[key],`${key} is a map in the room`);
-    assert(w>5&&w<400&&h>5&&h<400,`${key}'s size is in centimetres`);assert(how.length>5,`${key} says what was measured`);
+    assert(w>5&&w<700&&h>5&&h<400,`${key}'s size is in centimetres`);assert(how.length>5,`${key} says what was measured`);
     // The size is the thing as pictured: a whole sheet should have the photograph's shape, near enough.
     if(!part&&manifest[key]&&key!=='treasure-island'){const a=w/h,b=manifest[key].width/manifest[key].height;assert(Math.abs(a/b-1)<.12,`${key}: ${w}×${h} is the shape of its picture`)}
   }
@@ -114,7 +114,7 @@ test('below the gallery every map of known size hangs at its real size, as Matth
   for(const f of r.frames){const [w,h]=r.space(r.hang.find(e=>e[0]===f.key)||[f.key]);
     if(f.real){const [sw,sh]=r.sizes[f.key].map(v=>v/100);assert(Math.abs(f.maxW-sw)<eps&&Math.abs(f.maxH-sh)<eps,`${f.key} is given its own size`);
       assert(f.face.scale.x<=sw+eps&&f.face.scale.y<=sh+eps&&(Math.abs(f.face.scale.x-sw)<eps||Math.abs(f.face.scale.y-sh)<eps),`${f.key} fills its real size one way`);
-      assert(f.g.position.y<4.4,`${f.key} hangs below the gallery`)}
+      if(f.high)assert(['ebstorf','peutinger'].includes(f.key),`${f.key}: only the two too large for below the gallery hang at their real size above it`);else assert(f.g.position.y<4.4,`${f.key} hangs below the gallery`)}
     else assert(f.high||f.key==='catalan',`${f.key}: only the maps above the gallery and the Catalan detail are not to scale`)}
   for(const key of Object.keys(r.sizes))if(key!=='catalan')assert(r.frames.find(f=>f.key===key).real,`${key} has a size, so it hangs at it`);
   // His example: Waldseemüller's of 1507 is larger than Mercator's of 1569, and both are wall maps, beside each other.
@@ -122,12 +122,14 @@ test('below the gallery every map of known size hangs at its real size, as Matth
   const north=r.hang.filter(e=>e[1]==='north'&&!e[3]).map(e=>e[0]);assert.equal(north.join(),'hereford,waldseemuller,mercator,ricci,smith');
   assert(Math.abs(north.indexOf('waldseemuller')-north.indexOf('mercator'))===1);
   // The atlas maps across the hall are all smaller than any printed wall map.
-  const atlas=r.hang.filter(e=>e[1]==='east').map(e=>e[0]);assert(atlas.length>=6);
+  const atlas=r.hang.filter(e=>e[1]==='east'&&!e[3]).map(e=>e[0]);assert(atlas.length>=6);
   for(const a of atlas)for(const wmap of ['waldseemuller','mercator','ricci','smith'])assert(face(a).x*face(a).y<face(wmap).x*face(wmap).y/4,`${a} is an atlas map, much smaller than ${wmap}`);
   for(const [key] of r.table)assert(r.frames.find(f=>f.key===key).real,`${key} on the table is at its real size`);
   // Every map below the gallery has a plate that says so, or says it is not to scale.
   for(const f of r.frames.filter(f=>!f.high))assert.match(r.plateText(f.key),/real size|not to scale|1602 printing/);
-  for(const f of r.frames.filter(f=>f.high))assert.match(r.plateText(f.key),/not to scale/);
+  for(const f of r.frames.filter(f=>f.high))assert.match(r.plateText(f.key),f.real?/real size/:/not to scale/);
+  // The Peutinger table, 6.75 m long, against a book map that would fit in a hand: the point again.
+  {const frame=key=>r.frames.find(f=>f.key===key);assert(frame('peutinger').maxW>6.7&&frame('psalter').maxH<.18)}
 });
 
 test('the hall’s maps hang clear of one another, the gallery, the pilasters and the doors, and a reader can stand before each',async()=>{
@@ -136,7 +138,7 @@ test('the hall’s maps hang clear of one another, the gallery, the pilasters an
   const along=f=>{const p=f.g.position;return Math.abs(p.z-(cz-d/2+.2))<.01?['north',p.x-cx]:Math.abs(p.z-(cz+d/2-.2))<.01?['south',cx-p.x]:Math.abs(p.x-(cx-w/2+.2))<.01?['west',p.z-cz]:Math.abs(p.x-(cx+w/2-.2))<.01?['east',cz-p.z]:['table',0]};
   const hung=r.frames.filter(f=>!f.flat).map(f=>{const [wall,a]=along(f),m=f.moulding.scale;return {key:f.key,wall,a0:a-m.x/2,a1:a+m.x/2,y0:f.g.position.y-m.y/2,y1:f.g.position.y+m.y/2}});
   for(const f of hung){assert(walls.includes(f.wall),`${f.key} is on a wall`);
-    if(f.y1<r.gallery.y)assert(f.y0>=.99&&f.y1<r.gallery.y-.5,`${f.key} keeps to the wall between the dado and the gallery`);else assert(f.y0>r.gallery.y+1.15&&f.y1<9.1,`${f.key} is above the balustrade and below the cornice`);
+    if(f.y1<r.gallery.y)assert(f.y0>=.99&&f.y1<r.gallery.y-.5,`${f.key} keeps to the wall between the dado and the gallery`);else assert((f.y0>r.gallery.y+1.15||f.key==='ebstorf'&&f.y0>r.galleryFloor+.2)&&f.y1<9.1,`${f.key} is above the balustrade (the Ebstorf map, 3.6 m high, above the gallery’s floor) and below the cornice`);
     for(const g of hung)if(g!==f&&g.wall===f.wall&&f.a0<g.a1&&g.a0<f.a1)assert(f.y1<g.y0||g.y1<f.y0,`${f.key} and ${g.key} do not overlap`);
     if(f.wall==='north'&&f.y1<r.gallery.y)for(const p of [-7.5,-2.5,2.5,7.5])assert(f.a1<p-.25||f.a0>p+.25,`${f.key} is between the pilasters`)}
   // The Medicine Room's door at the south end of the east wall, the kit locker in the north-west corner.
