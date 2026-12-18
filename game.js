@@ -2331,7 +2331,7 @@ var verneVoyages;
     // The Map Room (map-room.js), behind a door in the west wing's north wall: old maps of the world on every wall, each
     // to be taken down and looked at closely, and shelves of voyages, mapmakers and lands that are not on any map.
     const mapRoom=window.createMapRoom?.({onMapViewed:key=>rememberPaper('map-'+key,false)?.text||'',doorKit:getDoorKit(),THREE,scene,MAT,player,interactables,registerSeat,canvasTexture,bookMaterial,showNotice,playSample,
-      findBook:id=>books.find(b=>b.id===id),arrivals:{voyages:arrivalIds('map-voyages'),makers:arrivalIds('map-makers'),lands:arrivalIds('map-lands'),survey:arrivalIds('map-survey')},openLink:card=>openLinkCard(card),
+      findBook:id=>books.find(b=>b.id===id),arrivals:{voyages:arrivalIds('map-voyages'),makers:arrivalIds('map-makers'),lands:arrivalIds('map-lands'),survey:arrivalIds('map-survey')},openLink:card=>openLinkCard(card),audio:()=>{startAudio();return audioCtx&&!muted?{ctx:audioCtx,master}:null},
       analytics:window.libraryAnalytics,isHolding:()=>!!selected,
       onViewerOpen:()=>{dragging=false;for(const k in keys)keys[k]=false;touchMoveX=touchMoveY=0;player.vel.set(0,0,0);document.exitPointerLock?.()},onViewerClose:()=>requestLookLock(),
       move:(x,z,yaw)=>{finishTrainPass();for(const k in keys)keys[k]=false;touchMoveX=touchMoveY=0;touchSprint=false;player.pos.set(x,0,z);player.vel.set(0,0,0);player.yaw=yaw;player.pitch=0;lastSafePosition.copy(player.pos);camera.position.set(x,1.72,z);camera.rotation.set(0,yaw,0,'YXZ');camera.updateMatrixWorld();focus=null}

@@ -17,13 +17,13 @@ const THREE={Group:O,Mesh,InstancedMesh:IM,Object3D:O3,RepeatWrapping:1000,BackS
   PointLight:class extends O{constructor(c,i){super();this.isPointLight=true;this.intensity=i}}};
 const byRoom=room=>arrivals.filter(e=>e[4]===room);
 const flush=()=>new Promise(r=>setTimeout(r,0));
-function room(){
+function room(extra={}){
   const context={window:{},Math,Promise,setTimeout};vm.runInNewContext(source,context);
   const scene=new O(),interactables=[],notices=[],player={pos:new V(),radius:.42},loads=[],viewed=[];
   const r=context.window.createMapRoom({THREE,scene,MAT:{wood:new M({}),darkWood:new M({}),brass:new M({})},player,interactables,canvasTexture:()=>({dispose(){disposed++}}),bookMaterial:()=>new M({}),
     findBook:id=>({id,title:'Book '+id,author:'A'}),arrivals:{voyages:byRoom('map-voyages').map(e=>e[0]),makers:byRoom('map-makers').map(e=>e[0]),lands:byRoom('map-lands').map(e=>e[0]),survey:byRoom('map-survey').map(e=>e[0])},
     showNotice:t=>notices.push(t),playSample:()=>{},move:(x,z)=>player.pos.set(x,0,z),analytics:{track:(name,props)=>viewed.push([name,props])},
-    fetchJson:()=>Promise.resolve(manifest),loadTexture:(url,ok)=>{loads.push(url);ok({image:{width:400,height:300},dispose(){disposed++}})}});
+    fetchJson:()=>Promise.resolve(manifest),loadTexture:(url,ok)=>{loads.push(url);ok({image:{width:400,height:300},dispose(){disposed++}})},...extra});
   return {r,scene,interactables,notices,player,loads,viewed};
 }
 
@@ -254,4 +254,22 @@ test('places marked on maps in the viewer are on the picture, named and explaine
   for(const [key,marks] of Object.entries(r.marks)){assert(r.maps[key],key);assert(marks.length>=3,key);
     for(const [fx,fy,name,note] of marks){assert(fx>0&&fx<1&&fy>0&&fy<1,`${key}: ${name} is on the picture`);assert(name.length>2);assert.match(note,/^[A-Z].*[.]$/,`${key}: ${name}`)}}
   assert.match(source,/data-act','mark'|dataset\.act='mark'/);assert.match(source,/function goMark\(/);assert.match(source,/map:q\.get\('map'\)/,'a link can open a map');
+});
+
+test('a globe given a turn is heard: a rumble, a creak and the bearing ticking slower as it stops',()=>{
+  const started=[],param=()=>({value:0,setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){}});
+  const node=kind=>({kind,frequency:param(),gain:param(),Q:param(),type:'',buffer:null,connect(n){return n},start(at){started.push([kind,at])},stop(){}});
+  const ctx={currentTime:10,sampleRate:8000,resume(){},createBuffer:(c,len)=>({getChannelData:()=>new Float32Array(len)}),
+    createBufferSource:()=>node('noise'),createBiquadFilter:()=>node('filter'),createGain:()=>node('gain'),createOscillator:()=>node('tone')};
+  const {r,player,interactables}=room({audio:()=>({ctx,master:node('master')})});
+  player.pos.set(r.door.x,0,r.door.z+3);r.update(1);r.interact(interactables.find(o=>o.userData.type==='map-door'));
+  for(const kind of ['terrestrial','celestial']){started.length=0;
+    assert.equal(r.interact(interactables.find(o=>o.userData.type==='map-globe'&&o.userData.globe===kind)),true);
+    assert(started.some(s=>s[0]==='noise'),'the rumble');const ticks=started.filter(s=>s[0]==='tone').map(s=>s[1]);
+    assert(ticks.length>6,'a creak and the ticks');const gaps=ticks.slice(2).map((t,i)=>t-ticks[i+1]);
+    assert(gaps.every((g,i)=>i===0||g>=gaps[i-1]-1e-9),'the ticks slow down');assert(Math.max(...ticks)-10<4.6)}
+  // Without sound it turns quietly.
+  const quiet=room();quiet.player.pos.set(quiet.r.door.x,0,quiet.r.door.z+3);quiet.r.update(1);quiet.r.interact(quiet.interactables.find(o=>o.userData.type==='map-door'));
+  assert.equal(quiet.r.interact(quiet.interactables.find(o=>o.userData.type==='map-globe')),true);
+  assert.match(game,/createMapRoom\?\.\([\s\S]{0,900}audio:\(\)=>/,'game.js hands the room its audio');
 });
