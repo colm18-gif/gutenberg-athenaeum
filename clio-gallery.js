@@ -44,6 +44,9 @@
     {key:'yawn',r:.877,wall:'south',at:1.15,y:1.75,w:.66,title:'A smile',text:'Stretched out in the sun on the landing, mouth wide open. Anyone else would call it a yawn; she maintains it is a smile, and it is her gallery.'},
     {key:'mat',r:.914,wall:'south',at:-1.65,y:1.75,w:.66,title:'Hello, goodbye',text:'On the mat by the door, which says HELLO to people coming in and GOODBYE to people going out. She says whichever she likes, and mostly nothing.'}
   ];
+  // Clio's private door, low in the east wall south of the case (`at` along the wall, as for the photographs).
+  const PRIVATE={at:-2.95,w:.62,h:1.02};
+  const KNOCKS=['No answer. A good deal of scratching about, very busily, and then silence. It is private.','A small, offended silence from inside. It is private.','Nothing. Then, rather pointedly, more scratching. Try somewhere else.'];
   const HIDDEN={key:'washing',r:.96,wall:'east',at:3.35,y:2.1,w:.66,title:'Washing',text:'On the garden table in the sun, under the parasol, one leg straight up in the air and her face in her fur, with the clothes pegs beside her. The one photograph she did not approve: a princess washes in private.'};
   const ALICE='she sits purring so nicely by the fire, licking her paws and washing her face';
   const RULES=['All boxes are mine.','All laps are mine, when I want them.','The blanket is mine.','A door is to be opened. Then I will decide.','Breakfast is at dawn, whatever the clock says.','I am a princess.'];
@@ -75,7 +78,7 @@
     const PRELOAD=6,KEEP=25;
     const wasFound=()=>{try{return storage?.getItem(FOUND_KEY)==='1'||/[?&](yawn|washing)\b/.test(search)}catch(e){return false}};
     let root=null,time=0,lastNeeded=-1e9,flap=null,flapSwing=0,innerHinge=null,turned=null,lampMat=null;
-    const owned=[],ours=[],books=[],blockers=[],seatIds=[];
+    const owned=[],ours=[],books=[],blockers=[],seatIds=[];let privateLeaf=null,knocks=0;
     const own=thing=>{owned.push(thing);return thing};
     const std=params=>own(new THREE.MeshStandardMaterial(params));
     function add(geometry,material,x,y,z,parent){const m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);parent.add(m);return m}
@@ -174,6 +177,7 @@
       buildCase(x1,cz+.75,rail,gilt);
       buildRules(cx-2.4,z1);
       buildPangur(x1,cz+.75,gilt);
+      buildPrivate(gilt);
       buildAbout(cx+3,z1,gilt);
       buildLamp(cx,h,cz,gilt);
       buildShelf(x0,rail);
@@ -330,6 +334,31 @@
         c.font='italic 24px Georgia';c.fillStyle='#3a2a1a';c.fillText('An Irish scholar and his white cat, ninth century',W/2,H-62);c.font='italic 17px Georgia';c.fillText('drawn for the library',W/2,H-36)},880,560));
       const g=new THREE.Group();g.position.set(x1-.16,2.35,z);g.rotation.y=-Math.PI/2;root.add(g);
       box(1.42,.94,.04,gilt,0,0,0,g);mark(add(own(new THREE.PlaneGeometry(1.32,.84)),std({map:tex,roughness:.9,emissive:0xffffff,emissiveMap:tex,emissiveIntensity:.14}),0,0,.022,g),card('pangur'))}
+    // Her own little room, where her tray is kept (18 December 2026, the owner's wish): a small cream door low in the east
+    // wall, under the photographs and south of the case, with a pussycat on a round brass plate and PRIVATE hung on the
+    // knob. Nobody goes in. KNOCK gets an answer of a kind, never an invitation.
+    function buildPrivate(gilt){
+      const s=onWall('east',PRIVATE.at),g=new THREE.Group();g.position.set(s.x,0,s.z);g.rotation.y=s.yaw;g.name='clio-private';root.add(g);
+      const data={type:'cliogallery-private',title:'Private',author:'Clio’s own little room, where her tray is kept. It is private: nobody goes in, not even the librarian. The pussycat on the door says so, and so would she.',action:'KNOCK'};
+      const {w,h}=PRIVATE,paint=std({color:0xe8dcc0,roughness:.7}),trim=MAT.darkWood||std({color:0x3a2616,roughness:.6});
+      for(const sx of [-1,1])box(.06,h+.06,.05,trim,sx*(w/2+.03),(h+.06)/2,.025,g);box(w+.18,.07,.06,trim,0,h+.06,.03,g);
+      const leaf=mark(box(w,h,.04,paint,0,h/2,.03,g),data);
+      for(const [py,ph] of [[.27,.3],[.74,.42]])box(w-.16,ph,.012,std({color:0xdccfb0,roughness:.75}),0,py,.056,g);
+      const knob=add(own(new THREE.SphereGeometry(.035,12,8)),gilt,w/2-.1,.5,.08,g);mark(knob,data);
+      // The pussycat: a sitting cat in black on a round brass plate, like the sign on any door that is nobody else's business.
+      const cat=own(canvasTexture((c,W,H)=>{const r=W/2;c.fillStyle='#c9a24a';c.beginPath();c.arc(r,r,r-2,0,7);c.fill();c.strokeStyle='#7a5a1e';c.lineWidth=6;c.beginPath();c.arc(r,r,r-6,0,7);c.stroke();
+        c.fillStyle='#1a1410';c.beginPath();c.ellipse(r,r+22,30,38,0,0,7);c.fill();c.beginPath();c.arc(r,r-28,21,0,7);c.fill();
+        for(const sx of [-1,1]){c.beginPath();c.moveTo(r+sx*20,r-36);c.lineTo(r+sx*16,r-60);c.lineTo(r+sx*4,r-46);c.closePath();c.fill()}
+        c.lineWidth=9;c.lineCap='round';c.strokeStyle='#1a1410';c.beginPath();c.moveTo(r+24,r+50);c.quadraticCurveTo(r+58,r+46,r+50,r+10);c.stroke();
+        c.fillStyle='#f1ede4';for(const sx of [-1,1]){c.beginPath();c.ellipse(r+sx*11,r+58,8,5,0,0,7);c.fill()}},128,128));
+      const plate=add(own(new THREE.CircleGeometry(.11,28)),std({map:cat,metalness:.25,roughness:.5,emissive:0xffffff,emissiveMap:cat,emissiveIntensity:.35}),0,h-.2,.068,g);mark(plate,data);
+      // PRIVATE on a card hung from the knob by a string.
+      const sign=own(canvasTexture((c,W,H)=>{c.fillStyle='#f4ecd8';c.fillRect(0,0,W,H);c.strokeStyle='#8a2a1a';c.lineWidth=4;c.strokeRect(5,5,W-10,H-10);c.fillStyle='#8a2a1a';c.textAlign='center';c.font='bold 30px Georgia';c.fillText('PRIVATE',W/2,H/2+11)},192,64));
+      const card=add(own(new THREE.PlaneGeometry(.21,.07)),std({map:sign,roughness:.9,emissive:0xffffff,emissiveMap:sign,emissiveIntensity:.25}),w/2-.12,.38,.07,g);card.rotation.z=.12;mark(card,data);
+      const string=new THREE.LineSegments(own(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([w/2-.1,.5,.075,w/2-.17,.415,.07,w/2-.1,.5,.075,w/2-.07,.415,.07],3))),own(new THREE.LineBasicMaterial({color:0x8a2a1a})));g.add(string);
+      // A little light under it: somebody may be in.
+      const glow=add(own(new THREE.PlaneGeometry(w-.06,.12)),own(new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:.16,depthWrite:false,blending:THREE.AdditiveBlending})),0,.006,.1,g);glow.rotation.x=-Math.PI/2;
+      privateLeaf=leaf}
     function buildAbout(x,z1,gilt){
       const tex=own(canvasTexture((c,W,H)=>{c.fillStyle='#c9a24a';c.fillRect(0,0,W,H);c.strokeStyle='#5a3d16';c.lineWidth=5;c.strokeRect(6,6,W-12,H-12);c.fillStyle='#2a1a08';c.textAlign='center';
         c.font='bold 34px Georgia';c.fillText('CLIO',W/2,56);c.font='italic 20px Georgia';c.fillText('the library cat',W/2,88);c.font='18px Georgia';c.fillText('Photographs lent by her family',W/2,128)},360,160));
@@ -371,6 +400,7 @@
       if(data.type==='cliogallery-flap'){if(isHolding()){showNotice('Not with a book in your hands: there is barely room for you.',4);return true}flapSwing=1;enter();return true}
       if(data.type==='cliogallery-exit'){if(isHolding()){showNotice('Not with a book in your hands: there is barely room for you.',4);return true}leave();return true}
       if(data.type==='cliogallery-turned'){turnRound(true);return true}
+      if(data.type==='cliogallery-private'){showNotice(KNOCKS[knocks++%KNOCKS.length],6);return true}
       if(data.type==='cliogallery-photo'){
         const p=[...PHOTOS,HIDDEN].find(p=>p.key===data.key);if(!p)return false;
         if(showPicture)showPicture({kicker:'CLIO’S GALLERY',title:p.title,src:`${pictures}clio-${p.key}.jpg`,caption:p.text,credit:'Clio, photographed at home, and lent to the library by her family.'});
@@ -380,7 +410,7 @@
     // ---------- lifecycle ----------
     function activate(){if(!root)buildRoom();lastNeeded=time}
     function unload(){
-      if(!root)return;root.removeFromParent();innerHinge=null;root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;turned=null;lampMat=null;
+      if(!root)return;root.removeFromParent();innerHinge=null;root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;turned=null;lampMat=null;privateLeaf=null;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;books.length=0;blockers.length=0}
     function update(t){
@@ -393,7 +423,7 @@
       if(turned&&turned.want){turned.at=Math.min(1,turned.at+dt*1.2);turned.spin.rotation.y=Math.PI*(1-(1-Math.pow(1-turned.at,3)))}
     }
     hangFlap();
-    return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,flap:FLAP,room:ROOM,photos:PHOTOS,hidden:HIDDEN,alice:ALICE,rules:RULES,cards:CARDS,own:OWN,seatBooks:seatIds,
+    return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,flap:FLAP,room:ROOM,photos:PHOTOS,hidden:HIDDEN,private:PRIVATE,knocks:KNOCKS,alice:ALICE,rules:RULES,cards:CARDS,own:OWN,seatBooks:seatIds,
       turnRound:()=>turnRound(true),
       get built(){return !!root},get books(){return books.slice()},get found(){return wasFound()},get flapData(){return flap?.data||null},
       zoneAt:(x,z)=>contains(x,z)?'clio-gallery':null};

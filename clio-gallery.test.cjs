@@ -87,3 +87,21 @@ test('Clio herself is found asleep in her gallery, under her portrait, one time 
   assert.match(src,/zone==='clio-gallery'&&clioGallery\?\.built/,'a spot in the gallery');assert.match(src,/chance:\.25,line:'Clio is asleep under her own portrait/,'one time in four');
   assert.match(src,/clioGallery\?\.contains\(player\.pos\.x,player\.pos\.z\)\?'clio-gallery'/,'the gallery is one of her haunts');
 });
+
+test('her private room has a little door with a pussycat on it, under the photographs, and nobody goes in',()=>{
+  const {g,interactables,notices,player}=gallery();g.enter();
+  const door=interactables.filter(o=>o.userData.type==='cliogallery-private');assert.ok(door.length>=3,'the leaf, the pussycat plate and the PRIVATE card');
+  assert.equal(door[0].userData.action,'KNOCK');assert.match(door[0].userData.author,/private/i);assert.match(source,/pussycat/i);
+  // Below every photograph on the east wall, and clear of the case (cz to cz+1.5) and the tower in the north-east corner.
+  const p=g.private,top=p.h+.1;for(const ph of [...g.photos,g.hidden].filter(x=>x.wall==='east'))if(Math.abs(ph.at-p.at)<ph.w/2+p.w/2)assert.ok(ph.y-ph.w*ph.r/2>top,ph.key);
+  const z=g.room.cz-p.at;assert.ok(z-p.w/2>g.room.cz+1.6&&z+p.w/2<g.room.cz+g.room.d/2-.2,'between the case and the south-east corner');
+  const before=player.pos.clone(),already=notices.length;for(const d of door)g.interact(d);assert.equal(notices.length-already,door.length);assert.ok(notices.slice(already).every(n=>/private|somewhere else/i.test(n)));
+  assert.deepEqual([player.pos.x,player.pos.z],[before.x,before.z],'knocking takes nobody in');
+  assert.ok(!g.allowed(g.room.cx+g.room.w/2+.3,z),'the wall behind it is solid');
+});
+
+test('Clio wears a Christmas hat in the season, on her head',()=>{
+  assert.match(game,/christmasSeason\?\.inSeason\?\.\(new Date\(\)\)\|\|new URLSearchParams\(location\.search\)\.has\('christmas'\)/);
+  assert.match(game,/hat\.name='clio-hat'[^]*?head\.add\(hat\)/);
+  assert.match(game,/const catParts=\[body,head,bib,\.\.\.catHat\]/,'petting the hat pets her');
+});

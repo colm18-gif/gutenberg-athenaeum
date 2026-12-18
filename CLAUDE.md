@@ -74,6 +74,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   yawn now hangs on the south wall as "a smile"), and Alice is offered at Dinah licking her paws by the fire (`ALICE`, checked against
   pg11), found for good (`athenaeum-clio-yawn`, the name kept; `?yawn`, `?washing`). The one photograph showing a family member's face was left out;
   captions keep to what each photograph shows.
+  Her private room (18 December 2026, the owner's wish): a small cream door low in the east wall, under the photographs
+  and south of the case (`PRIVATE`, `buildPrivate`), with a pussycat on a round brass plate and PRIVATE hung on the knob,
+  where her tray is kept. Nobody goes in: KNOCK gets only an answer of a kind (`KNOCKS`), and the wall behind it is solid.
 - The Restricted Catalogue (game.js, x 37–57, z −12–8, built at startup) has the Voynich Manuscript (`voynich-book.js`,
   Beinecke MS 408) lying open on its lectern at the pansy of folio 9v facing 10r, chained, its padlock open (moved aside to
   x 47.95): the one book there nobody has needed to forbid. Anything on it, or its card, opens the facsimile (`?room=voynich`
@@ -1143,6 +1146,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   brave (she guards a door rather than refusing it), fond of climbing (an errand, `perch`, takes her to the top of her
   scratching post to survey the hall) and of her Avoca blanket (a drawn throw of colour blocks in her basket), and sure she
   is a princess. Keep what she says and does to that.
+  From 1 December to Twelfth Night (christmas.js's `christmasSeason`, or `?christmas`) she wears a Christmas hat, red with
+  a white brim and bobble, between her ears (`clio-hat`, a child of her head, so it goes where her head goes; part of
+  `catParts`, so petting it pets her).
 - Clio has a corner under the portrait on the Grand Hall's west wall by the fire
   (`clioCorner` in game.js, x −18, z −21 to −19): a wicker basket she sometimes sleeps in, a saucer of milk she drinks
   from (the jug beside it fills it), a scratching post, and a tin of treats on a shelf. Her errands to them are run
