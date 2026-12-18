@@ -11,7 +11,9 @@ class O{constructor(){this.children=[];this.parent=null;this.position=new V();th
   add(c){c.parent=this;this.children.push(c);return this}removeFromParent(){if(this.parent)this.parent.children.splice(this.parent.children.indexOf(this),1);this.parent=null}traverse(fn){fn(this);for(const c of this.children)c.traverse(fn)}}
 class Mesh extends O{constructor(g,m){super();this.geometry=g;this.material=m}}
 let disposed=0;const G=class{dispose(){disposed++}},M=class{constructor(p){Object.assign(this,p)}dispose(){disposed++}};
-const THREE={Group:O,Mesh,Vector3:V,BoxGeometry:G,CylinderGeometry:G,SphereGeometry:G,PlaneGeometry:G,ConeGeometry:G,CircleGeometry:G,TorusGeometry:G,MeshStandardMaterial:M,MeshBasicMaterial:M,DoubleSide:2,SRGBColorSpace:'srgb',
+class IM extends Mesh{constructor(g,m,n){super(g,m);this.count=n;this.instanceMatrix={};this.matrices=[]}setMatrixAt(i,m){this.matrices[i]=m}dispose(){disposed++}}
+class O3 extends O{constructor(){super();this.matrix={}}updateMatrix(){}}
+const THREE={Group:O,Mesh,InstancedMesh:IM,Object3D:O3,RepeatWrapping:1000,BackSide:1,Vector3:V,BoxGeometry:G,CylinderGeometry:G,SphereGeometry:G,PlaneGeometry:G,ConeGeometry:G,CircleGeometry:G,TorusGeometry:G,MeshStandardMaterial:M,MeshBasicMaterial:M,DoubleSide:2,SRGBColorSpace:'srgb',
   PointLight:class extends O{constructor(c,i){super();this.isPointLight=true;this.intensity=i}}};
 const byRoom=room=>arrivals.filter(e=>e[4]===room);
 const flush=()=>new Promise(r=>setTimeout(r,0));
@@ -64,7 +66,7 @@ test('the door is in the west wing’s north wall, clear of its bookcase and doo
 test('the room builds on approach, hangs its maps, and is freed after',async()=>{
   const {r,scene,interactables,notices,player,loads}=room();const doorOnly=scene.children.length;
   player.pos.set(r.door.x,0,r.door.z+3);r.update(1);assert.equal(r.built,true);await flush();
-  let lights=0;scene.traverse(o=>{if(o.isPointLight)lights++});assert(lights<=2,'a lamp over the table and one before the north wall');
+  let lights=0;scene.traverse(o=>{if(o.isPointLight)lights++});assert(lights<=3,'the chandelier, a lamp before the wall maps and one by the door');
   assert.deepEqual([...new Set(r.books.map(b=>b.userData.shelf))].sort(),['lands','makers','voyages']);
   assert.equal(r.frames.length,Object.keys(r.maps).length);assert.equal(loads.length,Object.keys(manifest).length,'each wall copy is loaded once');assert(loads.every(u=>/-wall\.jpg$/.test(u)));
   for(const f of r.frames){const {cx,cz,w,d,h}=r.room,p=f.g.position;assert(Math.abs(p.x-cx)<=w/2&&Math.abs(p.z-cz)<=d/2&&p.y>.9&&p.y+f.face.scale.y/2<h-.1,`${f.key} fits on its wall`);
@@ -104,4 +106,47 @@ test('the viewer gives each map its real size and the holder of the copy shown, 
   for(const [key,pattern] of [['waldseemuller',/loc\.gov/],['hondius',/New South Wales/],['catalan',/Gallica/],['ricci',/Tohoku/],['speed-ireland',/britishmuseum/],['treasure-island',/Bei[dn]ecke/],['mercator',/Basel/],['piri-reis',/Topkapi/]])
     assert.match(manifest[key].credit,pattern,key);
   assert.match(source,/data-act="scale"/);assert.match(source,/function lineup\(/);assert.match(source,/function sizeParts\(/);
+});
+
+test('below the gallery every map of known size hangs at its real size, as Matthew Edney suggested',async()=>{
+  const {r,player}=room();player.pos.set(r.door.x,0,r.door.z+3);r.update(1);await flush();
+  const face=key=>r.frames.find(f=>f.key===key).face.scale,eps=1e-6;
+  for(const f of r.frames){const [w,h]=r.space(r.hang.find(e=>e[0]===f.key)||[f.key]);
+    if(f.real){const [sw,sh]=r.sizes[f.key].map(v=>v/100);assert(Math.abs(f.maxW-sw)<eps&&Math.abs(f.maxH-sh)<eps,`${f.key} is given its own size`);
+      assert(f.face.scale.x<=sw+eps&&f.face.scale.y<=sh+eps&&(Math.abs(f.face.scale.x-sw)<eps||Math.abs(f.face.scale.y-sh)<eps),`${f.key} fills its real size one way`);
+      assert(f.g.position.y<4.4,`${f.key} hangs below the gallery`)}
+    else assert(f.high||f.key==='catalan',`${f.key}: only the maps above the gallery and the Catalan detail are not to scale`)}
+  for(const key of Object.keys(r.sizes))if(key!=='catalan')assert(r.frames.find(f=>f.key===key).real,`${key} has a size, so it hangs at it`);
+  // His example: Waldseemüller's of 1507 is larger than Mercator's of 1569, and both are wall maps, beside each other.
+  assert(face('waldseemuller').x>face('mercator').x);
+  const north=r.hang.filter(e=>e[1]==='north'&&!e[3]).map(e=>e[0]);assert.equal(north.join(),'hereford,waldseemuller,mercator,ricci,smith');
+  assert(Math.abs(north.indexOf('waldseemuller')-north.indexOf('mercator'))===1);
+  // The atlas maps across the hall are all smaller than any printed wall map.
+  const atlas=r.hang.filter(e=>e[1]==='east').map(e=>e[0]);assert(atlas.length>=6);
+  for(const a of atlas)for(const wmap of ['waldseemuller','mercator','ricci','smith'])assert(face(a).x*face(a).y<face(wmap).x*face(wmap).y/4,`${a} is an atlas map, much smaller than ${wmap}`);
+  for(const [key] of r.table)assert(r.frames.find(f=>f.key===key).real,`${key} on the table is at its real size`);
+  // Every map below the gallery has a plate that says so, or says it is not to scale.
+  for(const f of r.frames.filter(f=>!f.high))assert.match(r.plateText(f.key),/real size|not to scale|1602 printing/);
+  for(const f of r.frames.filter(f=>f.high))assert.match(r.plateText(f.key),/not to scale/);
+});
+
+test('the hall’s maps hang clear of one another, the gallery, the pilasters and the doors, and a reader can stand before each',async()=>{
+  const {r,player,interactables}=room();player.pos.set(r.door.x,0,r.door.z+3);r.update(1);await flush();
+  const {cx,cz,w,d}=r.room,walls=['north','south','east','west'];
+  const along=f=>{const p=f.g.position;return Math.abs(p.z-(cz-d/2+.2))<.01?['north',p.x-cx]:Math.abs(p.z-(cz+d/2-.2))<.01?['south',cx-p.x]:Math.abs(p.x-(cx-w/2+.2))<.01?['west',p.z-cz]:Math.abs(p.x-(cx+w/2-.2))<.01?['east',cz-p.z]:['table',0]};
+  const hung=r.frames.filter(f=>!f.flat).map(f=>{const [wall,a]=along(f),m=f.moulding.scale;return {key:f.key,wall,a0:a-m.x/2,a1:a+m.x/2,y0:f.g.position.y-m.y/2,y1:f.g.position.y+m.y/2}});
+  for(const f of hung){assert(walls.includes(f.wall),`${f.key} is on a wall`);
+    if(f.y1<r.gallery.y)assert(f.y0>=.99&&f.y1<r.gallery.y-.5,`${f.key} keeps to the wall between the dado and the gallery`);else assert(f.y0>r.gallery.y+1.15&&f.y1<9.1,`${f.key} is above the balustrade and below the cornice`);
+    for(const g of hung)if(g!==f&&g.wall===f.wall&&f.a0<g.a1&&g.a0<f.a1)assert(f.y1<g.y0||g.y1<f.y0,`${f.key} and ${g.key} do not overlap`);
+    if(f.wall==='north'&&f.y1<r.gallery.y)for(const p of [-7.5,-2.5,2.5,7.5])assert(f.a1<p-.25||f.a0>p+.25,`${f.key} is between the pilasters`)}
+  // The Medicine Room's door at the south end of the east wall, the kit locker in the north-west corner.
+  const door={z:cz+d/2-2.1};for(const f of hung.filter(f=>f.wall==='east'))assert(cz-f.a1>door.z+1.4||cz-f.a0<door.z-1.4||f.y0>3.5);
+  assert(cz+r.eastShelf.z+r.eastShelf.length/2<door.z-1.4,'the mapmakers’ shelf stops short of the door');
+  for(const f of hung.filter(f=>f.wall==='west'))assert(cz+f.a0>cz-d/2+2.7,`${f.key} is clear of the kit locker`);
+  // The reader arrives clear, and can stand 1.6 m in front of every map below the gallery.
+  r.interact(interactables.find(o=>o.userData.type==='map-door'));assert(r.allowed(player.pos.x,player.pos.z));
+  for(const f of r.frames.filter(f=>!f.high&&!f.flat)){const p=f.g.position,yaw=f.g.rotation.y,x=p.x+Math.sin(yaw)*1.6,z=p.z+Math.cos(yaw)*1.6;assert(r.allowed(x,z),`a reader can stand before ${f.key}`)}
+  for(const g of r.globes)assert(!r.allowed(cx+g.dx,cz+g.dz),'the globes are solid');
+  const globe=interactables.find(o=>o.userData.type==='map-globe');assert(globe);assert.equal(r.interact(globe),true);
+  for(const key of ['rule','upper','wall','book','manuscript'])assert(interactables.some(o=>o.userData.type==='map-card'&&o.userData.title&&o.userData.author&&o.userData.author.length>40),key);
 });

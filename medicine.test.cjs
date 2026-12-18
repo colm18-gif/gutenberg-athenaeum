@@ -24,7 +24,7 @@ function room(){
   const r=context.window.createMedicineRoom({THREE,scene,MAT:{wood:new M({}),darkWood:new M({}),brass:new M({})},player,interactables,canvasTexture:()=>({dispose(){disposed++}}),bookMaterial:()=>new M({}),
     findBook:id=>({id,title:'Book '+id,author:'A'}),arrivals:{physic:byRoom('medicine-physic').map(e=>e[0]),discovery:byRoom('medicine-discovery').map(e=>e[0]),healers:byRoom('medicine-healers').map(e=>e[0])},
     showNotice:t=>notices.push(t),playSample:()=>{},move:(x,z)=>player.pos.set(x,0,z),analytics:{track:(n,p)=>tracked.push([n,p])},
-    registerSeat:(parts,group)=>{const data={};seats.push(data);return data},vesalius:{open:()=>opened.push(1),folios:book.folios},mapRoom:{cx:-420,cz:-60,w:18,d:14}});
+    registerSeat:(parts,group)=>{const data={};seats.push(data);return data},vesalius:{open:()=>opened.push(1),folios:book.folios},mapRoom:{cx:-420,cz:-60,w:26,d:20}});
   return {r,scene,interactables,notices,player,opened,tracked,seats};
 }
 
@@ -60,13 +60,13 @@ test('every page of the Fabrica has a card and a public-domain photograph, and t
 
 test('the door is at the south end of the Map Room’s east wall, clear of its shelf and its maps, and the room stands apart',()=>{
   const {r}=room(),map=fs.readFileSync('map-room.js','utf8');
-  assert.equal(r.door.x,-420+9-.15);assert.equal(r.door.yaw,-Math.PI/2);
+  assert.equal(r.door.x,-420+13-.15);assert.equal(r.door.yaw,-Math.PI/2);
   const shelf=map.match(/const EAST_SHELF=\{z:(-?[\d.]+),length:([\d.]+)\}/);assert(shelf,'the Map Room’s east shelf is set back');
-  const shelfEnd=-60+Number(shelf[1])+Number(shelf[2])/2;assert(r.door.z-1.2>shelfEnd+.2,'clear of the east shelf');assert(r.door.z+1.2<-60+7-.15,'inside the wall’s south end');
+  const shelfEnd=-60+Number(shelf[1])+Number(shelf[2])/2;assert(r.door.z-1.2>shelfEnd+.2,'clear of the east shelf');assert(r.door.z+1.2<-60+10-.15,'inside the wall’s south end');
   // The east wall's maps hang above 3.7 m; the door with its cornice reaches about 3.4 m.
   for(const [,along,y,,mh] of [...map.matchAll(/\['[a-z-]+','east',(-?[\d.]+),([\d.]+),([\d.]+),([\d.]+)\]/g)].map(m=>m.map(Number)))assert(y-mh/2>3.5||Math.abs(-60-along-r.door.z)>2.5,'no map comes down to the door');
   const {cx,cz,w,d}=r.room;
-  for(const [ox,oz,ow,od] of [[-420,-60,18,14],[-330,-140,14,12],[-330,-205,16,14],[-330,-60,16,14],[-330,-290,30,14]])
+  for(const [ox,oz,ow,od] of [[-420,-60,26,20],[-330,-140,14,12],[-330,-205,16,14],[-330,-60,16,14],[-330,-290,30,14]])
     assert(Math.abs(cx-ox)>(w+ow)/2+20||Math.abs(cz-oz)>(d+od)/2+20,`well clear of the room at ${ox}, ${oz}`);
 });
 

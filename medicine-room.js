@@ -25,7 +25,7 @@
 
   window.createMedicineRoom=function(options){
     const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,doorKit=null,vesalius=null,
-      mapRoom={cx:-420,cz:-60,w:18,d:14}}=options;
+      mapRoom={cx:-420,cz:-60,w:26,d:20}}=options;
     // At the south end of the Map Room's east wall, facing into the Map Room (map-room.js keeps that end of the wall clear).
     const DOOR={x:mapRoom.cx+mapRoom.w/2-.15,z:mapRoom.cz+mapRoom.d/2-2.1,yaw:-Math.PI/2};
     const ROOM={cx:-420,cz:-140,w:16,d:14,h:5.4};
