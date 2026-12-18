@@ -373,5 +373,115 @@
   "licence": "Public domain",
   "description": "Wooden maps of the east coast of Greenland collected by Gustav Holm's expedition circa 1883. Original caption: \"Trækort.\"",
   "credit": "https://books.google.com/books?id=iDspAAAAYAAJ"
+ },
+ "hondius-religions": {
+  "file": "Designatio orbis christiani, 1607.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Designatio_orbis_christiani,_1607.jpg",
+  "width": 2048,
+  "height": 1606,
+  "artist": "Jodocus Hondius",
+  "date": "1607",
+  "licence": "Public domain",
+  "description": "Map of the world, showing the different religions in the different parts of the World",
+  "credit": "David Rumsey Map Collection, list no 11201.471"
+ },
+ "halley-1701": {
+  "file": "Halley isogonic 1701.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Halley_isogonic_1701.jpg",
+  "width": 1749,
+  "height": 2048,
+  "artist": "London, [W. and J. Mount, and T. Page]",
+  "date": "1701",
+  "licence": "Public domain",
+  "description": "A new and correct chart shewing the variations of the compass in the Western & Southern Oceans as observed in ye year 1700 by his Majesties command by Edm. Halley. - Sir Edmond Halley, best known for his computation of the orbit of what would come to be known as Halley's Comet, pioneered understanding of trade winds, tides, cartography, naval navigation, mortality tables, and stellar proper motion",
+  "credit": ""
+ },
+ "woodbridge-1823": {
+  "file": "Woodbridge isothermal chart3.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Woodbridge_isothermal_chart3.jpg",
+  "width": 2048,
+  "height": 1480,
+  "artist": "William Channing Woodbridge (Cartographer), Alexander von Humboldt (Author). Restoration by Jujutacular and Durova.",
+  "date": "1823",
+  "licence": "Public domain",
+  "description": "Isothermal chart, or, View of climates & productions / drawn from the accounts of Humboldt & others, by W.C. Woodbridge. Notes: Relief shown by hachures. Note 2.) \"Entered according to Act of Congress the 15th day of January, 1823, by William C. Woodbridge of the state of Connecticut.\" Note 3.) Covers most of the world; does not cover northwestern North America, northeastern Asia, Australia, polar",
+  "credit": "This image is available from the New York Public Library 's Digital Library under the digital ID 465012: digitalgallery.nypl.org → digitalcollections.nypl.org"
+ },
+ "minard-1869": {
+  "file": "Minard.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Minard.png",
+  "width": 2003,
+  "height": 955,
+  "artist": "Charles Minard (1781–1870)",
+  "date": "Published November 20, 1869",
+  "licence": "Public domain",
+  "description": "Charles Minard's 1869 chart showing the number of men in Napoleon’s 1812 Russian campaign army, their movements, as well as the temperature they encountered on the return path. Lithograph, 62 × 30 cm",
+  "credit": "see upload log"
+ },
+ "booth-1898": {
+  "file": "London Poverty Map, 1898-9 - Sheet 06 - west central district - lse-library-16q-Yo-rCns-unsplash.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:London_Poverty_Map,_1898-9_-_Sheet_06_-_west_central_district_-_lse-library-16q-Yo-rCns-unsplash.jpg",
+  "width": 2048,
+  "height": 1705,
+  "artist": "Charles Booth",
+  "date": "between 1898 and 1899 date QS:P571,+1898-00-00T00:00:00Z/8,P1319,+1898-00-00T00:",
+  "licence": "Public domain",
+  "description": "Sheet from Charles Booth's Descriptive Map of London Poverty",
+  "credit": "Unsplash"
+ },
+ "petty-1685": {
+  "file": "Hiberniae delineatio quoad hactenus licuit perfectissima - studio Guilielmi Petty, Eqtis Aurati - btv1b53287617g (1 of 2).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hiberniae_delineatio_quoad_hactenus_licuit_perfectissima_-_studio_Guilielmi_Petty,_Eqtis_Aurati_-_btv1b53287617g_(1_of_2).jpg",
+  "width": 1864,
+  "height": 2048,
+  "artist": "Petty, William (1623-1687). Cartographe",
+  "date": "1685 date QS:P571,+1685-00-00T00:00:00Z/9",
+  "licence": "Public domain",
+  "description": "Sujet : Divisions politiques et administratives Irlande, Île d' -- Divisions politiques et administratives Échelle(s) : Miliarium Hibernicorum 10 [= 0m041] ; Miliarium Anglicorum 10 [= 0m033 ; 1:535 000 ca] Couverture : Irlande Langue : latin Éditeur : [s.n.]",
+  "credit": "Bibliothèque nationale de France"
+ },
+ "petty-waterford": {
+  "file": "The County of Waterford - btv1b53057019m.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:The_County_of_Waterford_-_btv1b53057019m.jpg",
+  "width": 2048,
+  "height": 1547,
+  "artist": "Petty, William (1623-1687). Cartographe",
+  "date": "1685 date QS:P571,+1685-00-00T00:00:00Z/9",
+  "licence": "Public domain",
+  "description": "Sujet : Cartouches (ornement) Divisions politiques et administratives Waterford, Comté de -- Divisions politiques et administratives Navires à voiles Échelle(s) : Scala Miliarium Hibernicorum : 5 [= 6,3 cm] Appartient à l’ensemble documentaire : AnvilEur Couverture : Irlande Langue : anglais Éditeur : [W. Petty] (London)",
+  "credit": "Bibliothèque nationale de France"
+ },
+ "os-tyrone-46": {
+  "file": "Ordnance Survey Six-Inch Sheet 46 Tyrone, Published 1837.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Six-Inch_Sheet_46_Tyrone,_Published_1837.jpg",
+  "width": 2048,
+  "height": 1385,
+  "artist": "Superintendent of the Ordnance Survey, Dublin",
+  "date": "1837-12-31",
+  "licence": "Public domain",
+  "description": "OS map of Tyrone at a scale of 1:10560 or six inches to one mile",
+  "credit": "https://maps.nls.uk/view/246840352"
+ },
+ "os-londonderry": {
+  "file": "Londonderry. 1835. Ordnance Survey Office. The Hills by Lieut. Dawson, R.E. Engraved by J. Duncan. (IA dr londonderry-1835-ordnance-survey-office-the-hills-by-lieut-dawson-re-7853014).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Londonderry._1835._Ordnance_Survey_Office._The_Hills_by_Lieut._Dawson,_R.E._Engraved_by_J._Duncan._(IA_dr_londonderry-1835-ordnance-survey-office-the-hills-by-lieut-dawson-re-7853014).jpg",
+  "width": 1774,
+  "height": 2048,
+  "artist": "Colby, Thomas",
+  "date": "",
+  "licence": "Public domain",
+  "description": "Zoomable full resolution image available at davidrumsey.com . This image 7853.014 is a part of image group 7853.000 . Relief shown by hachures. Facsimile. Companion volume to Ordnance Survey maps. Includes later map bound into back of volume, Sheet 11, Londonderry, Ordnance Survey of Ireland, One Inch to a Mile, date thought to be 1879. See volume text at Internet Archive: https://archive.org Subj",
+  "credit": "Internet Archive identifier: dr_londonderry-1835-ordnance-survey-office-the-hills-by-lieut-dawson-re-7853014 https://archive.org/download/dr_londonderry-1835-ordnance-survey-office-the-hills-by-lieut-dawson-re-7853014/7853014.jpg"
+ },
+ "hull-geology": {
+  "file": "Geological map of Ireland founded on the maps of the Geological Survey of Sir Richard Griffith and of Profr. J. Beete Jukes - by Edward Hull... - btv1b53102506r.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Geological_map_of_Ireland_founded_on_the_maps_of_the_Geological_Survey_of_Sir_Richard_Griffith_and_of_Profr._J._Beete_Jukes_-_by_Edward_Hull..._-_btv1b53102506r.jpg",
+  "width": 1553,
+  "height": 2048,
+  "artist": "Hull, Edward (18..-19..). Auteur du texte Stanford, Edward (1827-1904). Auteur du texte",
+  "date": "1878 date QS:P571,+1878-00-00T00:00:00Z/9",
+  "licence": "Public domain",
+  "description": "Sujet : Géologie Irlande, Île d' Échelle(s) : Scale British Statute Miles 25 [=Om. 080 ; 1:500 000 ca] Couverture : Irlande Langue : anglais Éditeur : Edward Stanford (London)",
+  "credit": "Bibliothèque nationale de France"
  }
 }

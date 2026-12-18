@@ -1089,6 +1089,26 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 7401,
    "words": 60206
   },
+  "Essays on Mankind and Political Arithmetic": {
+   "id": 5619,
+   "words": 29581
+  },
+  "A Treatise of Taxes and Contributions": {
+   "id": 61588,
+   "words": 30551
+  },
+  "Cosmos": {
+   "id": 14565,
+   "words": 171656
+  },
+  "Surveying and Levelling Instruments": {
+   "id": 63834,
+   "words": 165970
+  },
+  "The Face of the Earth as Seen from the Air": {
+   "id": 62068,
+   "words": 21589
+  },
   "Macbeth": {
    "id": 1533,
    "words": 18566

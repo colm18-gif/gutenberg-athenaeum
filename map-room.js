@@ -14,9 +14,11 @@
   const GROUPS=[
     {key:'voyages',name:'VOYAGES OF DISCOVERY',sub:'The journeys the maps were made from',ids:[10636,8106,24777,77820,12929]},
     {key:'makers',name:'MAPS AND THEIR MAKERS',sub:'Geographers, surveyors and the history of the map',ids:[]},
-    {key:'lands',name:'NOT ON ANY MAP',sub:'Imaginary lands, most of them with maps',ids:[120,2166,829,2130,13,12,16,1906,201,55,139,32,1951,4032,95]}
+    {key:'lands',name:'NOT ON ANY MAP',sub:'Imaginary lands, most of them with maps',ids:[120,2166,829,2130,13,12,16,1906,201,55,139,32,1951,4032,95]},
+    // In the Drawing Office, the annex south of the hall.
+    {key:'survey',name:'MEASURING THE WORLD',sub:'Surveys, statistics and the maps of things',ids:[72894]}
   ];
-  const RECORDS={10636:['The Travels of Marco Polo — Volume 1','Marco Polo'],8106:['Captain Cook’s Journal During His First Voyage Round the World','James Cook'],24777:['Celebrated Travels and Travellers, Part 1','Jules Verne'],77820:['Select Letters of Christopher Columbus','Christopher Columbus'],12929:['A Voyage to Terra Australis','Matthew Flinders'],
+  const RECORDS={72894:['On the Mode of Communication of Cholera','John Snow'],10636:['The Travels of Marco Polo — Volume 1','Marco Polo'],8106:['Captain Cook’s Journal During His First Voyage Round the World','James Cook'],24777:['Celebrated Travels and Travellers, Part 1','Jules Verne'],77820:['Select Letters of Christopher Columbus','Christopher Columbus'],12929:['A Voyage to Terra Australis','Matthew Flinders'],
     120:['Treasure Island','Robert Louis Stevenson'],2166:['King Solomon’s Mines','H. Rider Haggard'],829:['Gulliver’s Travels','Jonathan Swift'],2130:['Utopia','Thomas More'],13:['The Hunting of the Snark','Lewis Carroll'],
     12:['Through the Looking-Glass','Lewis Carroll'],16:['Peter Pan','J. M. Barrie'],1906:['Erewhon','Samuel Butler'],201:['Flatland','Edwin A. Abbott'],55:['The Wonderful Wizard of Oz','L. Frank Baum'],139:['The Lost World','Arthur Conan Doyle'],
     32:['Herland','Charlotte Perkins Gilman'],1951:['The Coming Race','Edward Bulwer-Lytton'],4032:['Atlantis','Ignatius Donnelly'],95:['The Prisoner of Zenda','Anthony Hope']};
@@ -58,6 +60,18 @@
     'stick-chart':['A Marshall Islands stick chart','The Marshall Islands, a rebbelib of the 1920s; the Library of Congress','Marshallese navigators made charts of the ocean from sticks lashed together, with shells for the islands, straight sticks for regular currents and waves and curved ones for the swells as they bend round the atolls. A chart was learned by heart before a voyage, not taken on it. This one is a rebbelib, for both chains of the islands, Ratak and Ralik, with each island’s name typed on a slip of paper and glued to its stick.'],
     'holm-ammassalik':['The Ammassalik wooden maps','Carved by Kunit of Umivik; sold to Gustav Holm in 1885; Holm’s drawing','Kunit, an Inuk of Umivik on the east coast of Greenland, carved these maps of the coast and its islands in wood and sold them to the Danish explorer Gustav Holm in 1885. They show the land in relief, to be held and turned in the hand, not as lines on a page. The carvings are in the Greenland National Museum in Nuuk; this is the drawing of them in Holm’s report.'],
     't-o':['The first printed map','From Isidore of Seville’s Etymologies, printed by Günther Zainer, Augsburg, 1472','The world as a circle, an O, divided by a T into three parts: Asia above, Europe and Africa below, each with the name of the son of Noah who peopled it. Isidore wrote his encyclopaedia in the seventh century, and this little woodcut from the edition printed at Augsburg in 1472 is usually called the first map printed in Europe. It is the smallest idea of the world in this hall, and one of the oldest.'],
+    // The Drawing Office, the annex through the arch in the south wall: maps of things (thematic maps) on its east wall,
+    // the survey of Ireland on its west (18 December 2026).
+    'hondius-religions':['The religions of the world','Jodocus Hondius, from the French edition of the Atlas Minor, Amsterdam, 1607','Hondius marked each land of the world by its religion, with a sign for each and a key at the foot of the map. A map that shows how something is spread over the world, and not only where places are, is called a thematic map, and this is often named among the earliest. Every map on this wall is a map of something: a faith, the compass, the climate, an army and the poor.'],
+    'halley-1701':['The variations of the compass','Edmond Halley, A new and correct chart shewing the variations of the compass, London, 1701','Halley sailed the Atlantic in the Paramour from 1698, measuring how far the compass needle pointed away from true north, and on this chart he joined the places where it pointed away by the same amount with curved lines. Lines that join equal values are called isolines, and this is one of the first maps drawn with them; the contours of the six-inch maps across the room are isolines of height. Sailors could correct their compass by it, and Halley hoped it would help them find their longitude too.'],
+    'woodbridge-1823':['An isothermal chart','William C. Woodbridge, Isothermal Chart, or View of Climates & Productions, entered 1823','Alexander von Humboldt drew the first map of isotherms, lines joining places of the same mean temperature, in Paris in 1817. William Woodbridge, an American who wrote geographies for schools, put Humboldt’s lines on a map of the world with what grows and is grown in each belt between them. The climates of the world are shown as belts that bend over land and sea, not as the straight zones of older maps.'],
+    'minard-1869':['Napoleon’s army in Russia','Charles Joseph Minard, Carte figurative, Paris, 20 November 1869','Minard drew Napoleon’s march on Moscow in 1812 as a band as wide as the army, a millimetre for every ten thousand men, tan on the way there and black on the way back, with the cold of the retreat in a graph along its foot. A map that shows how much moved where, by the width of its lines, is called a flow map, and Minard, a civil engineer, drew dozens of them. It hangs here at its real size, and Edward Tufte called it perhaps the best statistical graphic ever drawn.'],
+    'booth-1898':['Poverty in London','Charles Booth’s Descriptive Map of London Poverty, sheet 6, the west central district, 1898–99','Charles Booth, a Liverpool shipowner, set out to find how many Londoners were poor, and his researchers walked the streets with policemen, colouring each one by the class of the people who lived in it, from black for the lowest to yellow for the wealthy. Colouring areas by a value is the idea of the choropleth map, which Charles Dupin first drew for France in 1826, and Booth did it street by street. His notebooks and maps are kept at the London School of Economics.'],
+    'petty-1685':['Ireland, by William Petty','Hiberniae Delineatio, William Petty, 1685','William Petty, physician to Cromwell’s army in Ireland, undertook in the 1650s to survey the lands confiscated from their owners so that they could be shared out among soldiers and the men who had lent money for the war, and he did it with about a thousand men. The survey was laid down on maps, parish by parish, and so it was called the Down Survey. Thirty years later he published this map of the whole island with maps of its counties, the first atlas of Ireland.'],
+    'petty-waterford':['The County of Waterford','From William Petty’s Hiberniae Delineatio, 1685','One of the county maps in Petty’s atlas, drawn from the Down Survey: its rivers, its coast and the places of its parishes, with a ship off the shore. The library has a room for the county of Waterford at the end of the Britain and Ireland quarter, off the Long Corridor. Set it beside the six-inch sheet along this wall, made a century and a half later, to see what a theodolite and a chain of triangles can add.'],
+    'os-tyrone-46':['A six-inch sheet','Ordnance Survey of Ireland, County Tyrone, sheet 46, published 1837','The Ordnance Survey mapped the whole of Ireland at six inches to the mile under Thomas Colby, county by county, beginning in 1825, so that the land could be valued fairly for the local tax. Every townland is on it with its boundary, which no map of the whole country had shown before, and this sheet of County Tyrone was published in 1837. The whole country took 1,939 sheets.'],
+    'os-londonderry':['Londonderry in 1835','Ordnance Survey plan, the hills by Lieutenant Dawson, R.E., engraved by J. Duncan; in Colby’s Memoir of Templemore, Dublin, 1837','The survey’s maps of the county of Londonderry were the first to be published, in 1833, and Colby meant every county to have a memoir describing it as well. Only one memoir was printed, for Templemore, the parish of the city, in 1837, with this plan of the city and its hills shaded by hand. The rest were set aside as too costly, and were not published until the end of the twentieth century.'],
+    'hull-geology':['The geology of Ireland','Edward Hull, after the maps of Sir Richard Griffith and of the Geological Survey under J. Beete Jukes; published by Stanford','Each colour here is a kind of rock, so it is a map of what lies under the land, coloured by kind and not by amount. Richard Griffith, who valued all of Ireland for tax on the Ordnance Survey’s maps, also made the first geological map of the whole island, and the Geological Survey under Joseph Beete Jukes mapped it again more closely; Edward Hull drew this from both. William Smith’s geological map of England and Wales hangs on the Map Room’s north wall.'],
   };
   // Each map's real size, in centimetres across and down as it is shown, from the holding libraries' catalogues and the
   // standard accounts, so that the viewer can show how small Snow's map is and how large Smith's. `part` marks a
@@ -87,7 +101,8 @@
     martellus:[201,122,'the map, about'],
     cantino:[220,105,'the parchment, about'],
     gough:[115,56,'the parchment, about'],
-    kangnido:[168,158,'this copy, as the Kyujanggak gives it; the Ryūkoku copy it follows is much the same']
+    kangnido:[168,158,'this copy, as the Kyujanggak gives it; the Ryūkoku copy it follows is much the same'],
+    'minard-1869':[62,30,'the lithograph, as its page on Wikimedia Commons gives it']
   };
   // Who holds the original (for a map of which there is only one) or the copy photographed, from each file's own Source
   // on Wikimedia Commons (kept in maps.json as `credit`). A link only where the address is the institution's own.
@@ -119,7 +134,15 @@
     tupaia:['The original: the British Library, London (Add MS 21593 C)','https://www.bl.uk/collection-items/the-society-islands'],
     cheonhado:['This copy: Yeungnam University, Gyeongsan'],
     'stick-chart':['The original: the Library of Congress, Washington (G9461.P5 1920 .M24)','https://www.loc.gov/item/2010586182/'],
-    'holm-ammassalik':['This copy: Gustav Holm’s drawing; the carvings are in the Greenland National Museum, Nuuk']
+    'holm-ammassalik':['This copy: Gustav Holm’s drawing; the carvings are in the Greenland National Museum, Nuuk'],
+    'hondius-religions':['This copy: the David Rumsey Map Collection, Stanford','https://www.davidrumsey.com/'],
+    'woodbridge-1823':['This copy: the New York Public Library','https://digitalcollections.nypl.org/'],
+    'booth-1898':['This copy: the Library of the London School of Economics','https://booth.lse.ac.uk/'],
+    'petty-1685':['This copy: the Bibliothèque nationale de France, Paris','https://gallica.bnf.fr/'],
+    'petty-waterford':['This copy: the Bibliothèque nationale de France, Paris','https://gallica.bnf.fr/'],
+    'hull-geology':['This copy: the Bibliothèque nationale de France, Paris','https://gallica.bnf.fr/'],
+    'os-tyrone-46':['This copy: the National Library of Scotland, Edinburgh','https://maps.nls.uk/view/246840352'],
+    'os-londonderry':['This copy: the David Rumsey Map Collection, from Colby’s Memoir of Templemore','https://www.davidrumsey.com/']
   };
   const READER=170;   // the reader drawn beside each map, in centimetres
   // A reader standing, as a path 170 units tall (feet at y 170), for the drawings to scale.
@@ -154,6 +177,15 @@
     stone:['Lithography','Alois Senefelder found in 1796 that a drawing made in grease on smooth limestone could be printed: the stone was wetted, the greasy ink clung only to the drawing, and the water kept it off the rest. It was quicker and cheaper than engraving, and in the nineteenth century a great many maps were printed this way, many of them in colour. John Snow’s cholera map, on the map table, was lithographed.'],
     'plane-table':['The plane table','A drawing board on a tripod, set level and turned the same way at every station, with a sighting rule, the alidade, laid on the paper: the surveyor sights each church tower or tree and rules a line towards it. Do the same from a second station a measured distance away, and where the lines cross is the place, drawn there and then. It was in use by the end of the sixteenth century, and it was still being used to map in the field in the twentieth.'],
     waywiser:['The waywiser','A wheel pushed along the road that counts its own turns, and so the distance. John Ogilby measured the roads of England with one for his Britannia of 1675, a road atlas drawn as long strips, each road unrolled like a scroll from town to town. He measured in statute miles of 1,760 yards, which helped to make that the mile used across England.'],
+    office:['The Drawing Office','Through the arch in the Map Room’s south wall: a room for maps that measure and maps that count. On the east wall are maps of things, a faith, the compass, the climate, an army and the poor, and on the west the survey of Ireland, from William Petty to the rocks under the land. The brass line across the floor stands for the base the Irish survey was measured from.'],
+    survey:['The survey of Ireland','Ireland was surveyed twice over in two centuries: by William Petty’s Down Survey in the 1650s, to give confiscated land away, and by the Ordnance Survey from 1825, county by county at six inches to the mile, to value it for tax. The second survey also gathered the names of some sixty thousand townlands, and Brian Friel’s play Translations, first staged in Derry in 1980, is set among its sappers. The maps here run from Petty’s Ireland to the rocks beneath it.'],
+    things:['Maps of things','A thematic map shows how something is spread over the world, and not only where places are: a faith, a force, a temperature, a crowd, a disease. The ways of showing it have names: lines of equal value (isolines), areas coloured by value (the choropleth), bands as wide as a flow, dots, and areas coloured by kind. John Snow’s cholera map, a dot map, is on the map table in the hall, and William Smith’s geological map, coloured by kind, is on its north wall.'],
+    base:['The base line','A survey by triangles needs one side measured on the ground with the greatest care, and the rest follow from angles. In 1827 and 1828 the Ordnance Survey measured a base of about eight miles on the flat strand on the southern side of Lough Foyle, from Magilligan towards Ballykelly, and the triangles of all Ireland were hung from it. This brass line stands for it, not to scale.'],
+    bars:['Colby’s compensation bars','To measure the base Colby needed bars that would not grow and shrink with the weather, so he made the compensation bar: a bar of brass and a bar of iron joined at their middles, with short arms across their ends. Brass expands more than iron, and a mark on each arm was set where the difference cancelled out, so the marks stayed the same distance apart in heat and cold. The base on Lough Foyle was measured with them in 1827 and 1828.'],
+    namebook:['A name book','The survey’s men wrote down every townland’s name as they heard it spoken and found it written, in name books, and John O’Donovan, an Irish scholar taken on in 1830, went through them to settle how each should be spelt on the map. Some sixty thousand names passed through his hands. A name was put into English spelling for the map, and Friel’s Translations asks what was lost when it was.'],
+    drawing:['A six-inch sheet on the drawing board','A plan being drawn up from the surveyors’ field books: roads, field and townland boundaries inked, and lines of height pencilled in. Colby brought contours to the six-inch maps, lines that join the places of the same height, the same idea as Halley’s lines on the east wall. The survey’s maps were drawn and engraved in Dublin, at its office in the Phoenix Park.'],
+    colouring:['A map half coloured','A plan of a town coloured street by street, the key not yet finished and a box of watercolours beside it. Before colour printing was cheap, many maps were coloured by hand, one copy at a time. Choose what to count, choose a colour for each step of it, and keep to it: that is the whole art of the choropleth.'],
+    teachers:['For teachers','The library keeps a page for those who teach or study the history of maps: the themes this hall can be used for, every map in it with its size and who holds it, and a link that opens each one here in the map viewer. A class can be sent straight to a map, and to a place marked on it. The page is at libraryafterdark.space/map-room/.'],
     elsewhere:['Maps from elsewhere','Europe was not the only place where maps were made, and not every map is drawn on paper. Here are a Korean world in the circle of old Chinese geography, a chart of the islands drawn by a Polynesian navigator for Cook’s officers, a Marshallese chart of the swells made of sticks and shells, and wooden maps carved on the east coast of Greenland. The Kangnido, a Korean map of the whole known world made in 1402, hangs on the north wall at its real size.']};
 
   // Where each map hangs: [key, wall, its centre along the wall from the room's middle, and, for the maps above the
@@ -179,7 +211,23 @@
   // Four maps from beyond Europe, not all on paper, flat on a table of their own west of the way in: [key, across the
   // table from its middle, the largest each may be]. Their sizes are not given here, so they are not to scale.
   const ELSEWHERE=[['tupaia',-1.02,.62,.5],['cheonhado',-.34,.56,.5],['stick-chart',.34,.56,.5],['holm-ammassalik',1.02,.5,.5]];
-  const ORDER=[...HANG.map(h=>h[0]),...TABLE.map(t=>t[0]),...ELSEWHERE.map(e=>e[0])];
+  // The Drawing Office's maps: [key, wall (west or east), its centre north (−) or south (+) of the room's middle, the
+  // largest it may be]. The survey of Ireland on the west wall, the maps of things on the east, each in the order made.
+  // Minard's, whose size is given, hangs at its real size; the rest have none given here and are not to scale.
+  const ANNEX_HANG=[
+    ['petty-1685','west',-4.6,1.5,1.65],['petty-waterford','west',-2,1.9,1.45],['os-londonderry','west',.6,1.4,1.6],['os-tyrone-46','west',3.2,2,1.4],['hull-geology','west',5.6,1.3,1.65],
+    ['hondius-religions','east',-5.1,1.75,1.4],['halley-1701','east',-2.6,1.25,1.45],['woodbridge-1823','east',0,1.9,1.4],['minard-1869','east',2.1],['booth-1898','east',4.6,1.9,1.6]
+  ];
+  const ORDER=[...HANG.map(h=>h[0]),...TABLE.map(t=>t[0]),...ELSEWHERE.map(e=>e[0]),...ANNEX_HANG.map(a=>a[0])];
+  // Places marked in the viewer, for teaching: [across, down (as fractions of the picture), name, a sentence]. Read off
+  // the pictures in assets/maps by eye; each sentence says only what is well attested.
+  const MARKS={
+    hereford:[[.5,.565,'Jerusalem','At the centre of the world, as on most medieval world maps, with east at the top.'],[.5,.25,'Paradise','The Garden of Eden, an island ringed by a wall of fire at the top of the world, the far east.'],[.49,.1,'Christ in judgement','Above the world, the Last Judgement: the map is a picture of history and faith as much as of places.'],[.7,.33,'The Red Sea','Coloured red, as the medieval maps coloured it, with the crossing of the Israelites drawn across it.'],[.17,.82,'Britain and Ireland','Squeezed into the lower left edge of the world, which is where they lay for a map made at Hereford.'],[.53,.93,'The Pillars of Hercules','The strait at Gibraltar, at the foot of the map, the western end of the known world.']],
+    waldseemuller:[[.159,.708,'America','The first map to name the new lands America, after Amerigo Vespucci: the word is written on the southern continent.'],[.35,.1,'Ptolemy','Ptolemy the geographer, looking over the Old World he knew, at the top of the map.'],[.66,.08,'Vespucci','Amerigo Vespucci, looking over the New World, facing Ptolemy across the top of the map.']],
+    snow:[[.564,.455,'The Broad Street pump','The pump at the heart of the deaths: Snow went to the parish’s Board of Guardians, and its handle was taken off the next day, 8 September 1854.'],[.49,.36,'The workhouse','In Poland Street, nearly surrounded by deaths, but with a well of its own: of its 535 inmates only five died of cholera.'],[.645,.445,'The brewery','Its seventy-odd workmen were allowed malt liquor, the brewery had a deep well of its own, and none of them was badly ill.'],[.51,.67,'Golden Square','Each black bar is a death in a house; south of Golden Square, nearer other pumps, they thin out.']],
+    'minard-1869':[[.06,.43,'Crossing the Niemen','The army, at its widest, crosses into Russia in June 1812.'],[.965,.12,'Moscow','The band at Moscow is a fraction of what crossed the Niemen.'],[.37,.66,'The Berezina','The crossing of the Berezina in November: the black band narrows sharply.'],[.5,.86,'The cold','The temperature of the retreat, in degrees Réaumur below zero, with the dates, along the foot of the map.']],
+    'treasure-island':[[.33,.52,'The treasure','Flint’s red cross, where the bulk of the treasure was said to lie.'],[.13,.44,'Spy-glass Hill','The highest hill on the island, where Flint’s tall tree stood.'],[.65,.615,'Skeleton Island','The little island off the south of the main one, at the entrance to the anchorage.']]
+  };
 
   // ---------- one world, five ways ----------
   // The projections on the lectern in the hall's south-east: the same coasts (antipodes.js's ATHENAEUM_LAND) drawn five
@@ -232,7 +280,7 @@
   // A page over the library: the map as large as the screen allows, to be zoomed (wheel, pinch, + and −, a double
   // click) and dragged, with its card beside it and arrows to walk round the room's other maps.
   function createViewer({base,manifest,onOpen,onClose,onView}){
-    let root=null,img=null,stage=null,caption=null,index=0,open=false,scale=1,x=0,y=0,fitScale=1,lining=false;
+    let root=null,img=null,stage=null,caption=null,pin=null,index=0,open=false,scale=1,x=0,y=0,fitScale=1,lining=false,markIndex=-1,pendingMark=null;
     const pointers=new Map();let pinch=null,drag=null;
     function style(){
       if(document.getElementById('mapViewerStyle'))return;const s=document.createElement('style');s.id='mapViewerStyle';
@@ -252,6 +300,8 @@
 #mapViewer .mv-lineup button>span:last-child{max-width:150px;text-align:center;line-height:1.3}#mapViewer .mv-lineup button:hover,#mapViewer .mv-lineup button:focus-visible{background:none;color:#f3e3bf}#mapViewer .mv-lineup button:focus-visible .mv-sheet{outline:2px solid #d9b97a}
 #mapViewer .mv-sheet{display:block;background:#b79a6a center/100% 100% no-repeat;box-shadow:0 6px 24px #000;border:1px solid #6b5432}#mapViewer .mv-sheet.part{background-image:none;background-color:#bba277}
 #mapViewer .mv-lineup .mv-reader{display:flex;flex-direction:column;align-items:center;gap:6px;color:#8f826a;font-size:12px}
+#mapViewer .mv-marks{margin:0 0 14px}#mapViewer .mv-marks>span{display:block;font-size:12px;letter-spacing:.15em;color:#c9a46b;margin-bottom:6px}#mapViewer .mv-marks button{font-size:13px;padding:4px 9px;margin:0 6px 6px 0}#mapViewer .mv-marks button[aria-pressed="true"]{background:#6a4a22}#mapViewer .mv-marknote{font-size:14px;font-style:italic;color:#e8d6ae;line-height:1.45;margin:2px 0 0}
+#mapViewer .mv-pin{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid #ffd27a;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.6),0 0 18px #ffd27a;pointer-events:none}#mapViewer .mv-pin.hidden{display:none}
 #mapViewer .mv-close{position:absolute;top:10px;right:12px}#mapViewer .mv-hint{font-size:13px;color:#8f826a;margin-top:14px;font-style:italic}
 @media (max-height:520px) and (min-width:761px){#mapViewer{grid-template-columns:1fr minmax(220px,36vw)}#mapViewer aside{padding:14px 16px}#mapViewer h2{font-size:19px;margin-top:4px}#mapViewer .mv-note{font-size:14px;line-height:1.45}#mapViewer .mv-hint{display:none}}
 @media (max-width:760px){#mapViewer{grid-template-columns:1fr;grid-template-rows:1fr auto}#mapViewer aside{max-height:42vh;border-left:0;border-top:1px solid #5a4528;padding:16px 16px 14px}#mapViewer h2{font-size:20px;margin-top:6px}#mapViewer .mv-close{top:auto;bottom:calc(42vh + 10px)}}`;
@@ -259,15 +309,15 @@
     }
     function build(){
       style();root=document.createElement('div');root.id='mapViewer';root.className='hidden';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-labelledby','mvTitle');
-      root.innerHTML=`<div class="mv-stage" aria-label="The map. Drag to move it, scroll or pinch to zoom."><img alt=""><div class="mv-missing hidden">This map has not arrived yet. Its card is beside it.</div><div class="mv-lineup hidden" role="list" aria-label="The maps to one scale"></div></div>
-        <aside><small>THE MAP ROOM</small><h2 id="mvTitle"></h2><p class="mv-maker"></p><p class="mv-note"></p><div class="mv-size"></div><p class="mv-credit"></p>
+      root.innerHTML=`<div class="mv-stage" aria-label="The map. Drag to move it, scroll or pinch to zoom."><img alt=""><div class="mv-missing hidden">This map has not arrived yet. Its card is beside it.</div><div class="mv-lineup hidden" role="list" aria-label="The maps to one scale"></div><span class="mv-pin hidden" aria-hidden="true"></span></div>
+        <aside><small>THE MAP ROOM</small><h2 id="mvTitle"></h2><p class="mv-maker"></p><p class="mv-note"></p><div class="mv-marks"></div><div class="mv-size"></div><p class="mv-credit"></p>
         <div class="mv-tools"><button type="button" data-act="prev" aria-label="The previous map">← Previous</button><button type="button" data-act="next" aria-label="The next map">Next →</button>
         <button type="button" data-act="out" aria-label="Zoom out">−</button><button type="button" data-act="in" aria-label="Zoom in">+</button><button type="button" data-act="fit">Whole map</button><button type="button" data-act="scale" aria-pressed="false">All to scale</button></div>
         <p class="mv-hint">Drag to move the map; scroll, pinch or double-click to look closer. Escape puts it back.</p></aside>
         <button type="button" class="mv-close" data-act="close">Back to the room</button>`;
-      document.body.appendChild(root);stage=root.querySelector('.mv-stage');img=root.querySelector('img');caption=root.querySelector('aside');
-      root.addEventListener('click',e=>{const act=e.target.closest('[data-act]')?.dataset.act;if(!act)return;if(act==='close')close();else if(act==='prev')show(index-1);else if(act==='next')show(index+1);else if(act==='in')zoom(1.6);else if(act==='out')zoom(1/1.6);else if(act==='fit'){lineup(false);fit()}else if(act==='scale')lineup(!lining);else if(act==='pick')show(ORDER.indexOf(e.target.closest('[data-key]').dataset.key))});
-      img.addEventListener('load',()=>{root.querySelector('.mv-missing').classList.add('hidden');fit()});
+      document.body.appendChild(root);stage=root.querySelector('.mv-stage');img=root.querySelector('img');caption=root.querySelector('aside');pin=root.querySelector('.mv-pin');
+      root.addEventListener('click',e=>{const act=e.target.closest('[data-act]')?.dataset.act;if(!act)return;if(act==='close')close();else if(act==='prev')show(index-1);else if(act==='next')show(index+1);else if(act==='in')zoom(1.6);else if(act==='out')zoom(1/1.6);else if(act==='fit'){lineup(false);fit()}else if(act==='scale')lineup(!lining);else if(act==='pick')show(ORDER.indexOf(e.target.closest('[data-key]').dataset.key));else if(act==='mark')goMark(Number(e.target.closest('[data-i]').dataset.i))});
+      img.addEventListener('load',()=>{root.querySelector('.mv-missing').classList.add('hidden');fit();if(pendingMark!=null){const m=pendingMark;pendingMark=null;goMark(m)}});
       img.addEventListener('error',()=>{root.querySelector('.mv-missing').classList.remove('hidden');img.style.visibility='hidden'});
       stage.addEventListener('wheel',e=>{if(lining)return;e.preventDefault();const r=stage.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
       stage.addEventListener('dblclick',e=>{if(lining)return;const r=stage.getBoundingClientRect();if(scale>fitScale*1.5)fit();else zoom(2.5,e.clientX-r.left,e.clientY-r.top)});
@@ -286,14 +336,24 @@
     }
     function apply(){if(!img.naturalWidth)return;const r=stage.getBoundingClientRect(),w=img.naturalWidth*scale,h=img.naturalHeight*scale;
       // Keep some of the map on the screen however far it is dragged.
-      const m=60;x=Math.min(r.width-m,Math.max(m-w,x));y=Math.min(r.height-m,Math.max(m-h,y));img.style.transform=`translate(${x}px,${y}px) scale(${scale})`}
+      const m=60;x=Math.min(r.width-m,Math.max(m-w,x));y=Math.min(r.height-m,Math.max(m-h,y));img.style.transform=`translate(${x}px,${y}px) scale(${scale})`;
+      const mark=(MARKS[ORDER[index]]||[])[markIndex];pin.classList.toggle('hidden',!mark||lining);if(mark){pin.style.left=`${x+mark[0]*w}px`;pin.style.top=`${y+mark[1]*h}px`}}
     function fit(){if(!img.naturalWidth)return;const r=stage.getBoundingClientRect();fitScale=Math.min((r.width-24)/img.naturalWidth,(r.height-24)/img.naturalHeight);scale=fitScale;x=(r.width-img.naturalWidth*scale)/2;y=(r.height-img.naturalHeight*scale)/2;apply()}
     function zoomTo(next,cx,cy){const r=stage.getBoundingClientRect();if(cx==null){cx=r.width/2;cy=r.height/2}next=Math.max(fitScale*.8,Math.min(fitScale*14,Math.max(next,.02)));x=cx-(cx-x)*next/scale;y=cy-(cy-y)*next/scale;scale=next;apply()}
     function zoom(f,cx,cy){zoomTo(scale*f,cx,cy)}
-    function show(i){
-      index=(i+ORDER.length)%ORDER.length;const key=ORDER[index],[title,maker,note]=MAPS[key],info=manifest()[key];
+    // A place marked on the map: the view closes in on it, a ring is drawn round it, and its sentence is shown.
+    function goMark(i){const marks=MARKS[ORDER[index]]||[],mark=marks[i];if(!mark)return;markIndex=i;lineup(false);
+      for(const b of caption.querySelectorAll('.mv-marks button'))b.setAttribute('aria-pressed',String(Number(b.dataset.i)===i));
+      const note=caption.querySelector('.mv-marknote');if(note)note.textContent=`${mark[2]}: ${mark[3]}`;
+      if(!img.naturalWidth){pendingMark=i;return}const r=stage.getBoundingClientRect();scale=Math.min(fitScale*14,Math.max(fitScale*3.2,scale));
+      x=r.width/2-mark[0]*img.naturalWidth*scale;y=r.height/2-mark[1]*img.naturalHeight*scale;apply()}
+    function marksParts(key){const marks=MARKS[key];if(!marks)return [];const label=document.createElement('span');label.textContent='MARKED ON IT';
+      const buttons=marks.map(([,,name],i)=>{const b=document.createElement('button');b.type='button';b.dataset.act='mark';b.dataset.i=String(i);b.setAttribute('aria-pressed','false');b.textContent=name;return b});
+      const note=document.createElement('p');note.className='mv-marknote';note.setAttribute('aria-live','polite');return [label,...buttons,note]}
+    function show(i,mark=null){
+      index=(i+ORDER.length)%ORDER.length;markIndex=-1;pendingMark=mark;const key=ORDER[index],[title,maker,note]=MAPS[key],info=manifest()[key];
       caption.querySelector('h2').textContent=title;caption.querySelector('.mv-maker').textContent=maker;caption.querySelector('.mv-note').textContent=note;
-      lineup(false);caption.querySelector('.mv-size').replaceChildren(...sizeParts(key));
+      lineup(false);caption.querySelector('.mv-marks').replaceChildren(...marksParts(key));caption.querySelector('.mv-size').replaceChildren(...sizeParts(key));
       const credit=caption.querySelector('.mv-credit');credit.replaceChildren();
       const held=HOLDERS[key];
       if(held){if(held[1]&&!held[2]){const a=link(held[1],held[0]);credit.append(a,'. ')}else credit.append(held[0]+'. ');if(held[2]){credit.append(link(held[1],held[2]),'. ')}}
@@ -321,7 +381,7 @@
     }
     // Every map with a known size, side by side at one scale with a reader among them; choosing one opens it.
     function lineup(on){
-      if(!root)return;lining=on;const box=root.querySelector('.mv-lineup');box.classList.toggle('hidden',!on);
+      if(!root)return;lining=on;if(on)pin.classList.add('hidden');const box=root.querySelector('.mv-lineup');box.classList.toggle('hidden',!on);
       root.querySelector('[data-act="scale"]').setAttribute('aria-pressed',String(on));
       img.style.visibility=on?'hidden':(img.getAttribute('src')?'visible':'hidden');
       if(!on)return;
@@ -340,14 +400,16 @@
       }
       box.scrollTop=0;
     }
-    function openAt(key){if(!root)build();open=true;root.classList.remove('hidden');onOpen?.();show(Math.max(0,ORDER.indexOf(key)));setTimeout(()=>root.querySelector('.mv-close').focus(),30)}
+    function openAt(key,mark=null){if(!root)build();open=true;root.classList.remove('hidden');onOpen?.();show(Math.max(0,ORDER.indexOf(key)),mark!=null&&(MARKS[key]||[])[mark]?mark:null);setTimeout(()=>root.querySelector('.mv-close').focus(),30)}
     function close(){if(!open)return;lineup(false);open=false;root.classList.add('hidden');img.removeAttribute('src');onClose?.()}
     return {open:openAt,close,get isOpen(){return open},get current(){return ORDER[index]}};
   }
 
+  // The room's catalogue, for the page for teachers (scripts/book-pages.mjs reads it, as the room does).
+  window.ATHENAEUM_MAP_ROOM={MAPS,SIZES,HOLDERS,CARDS,HANG,TABLE,ELSEWHERE,ANNEX_HANG,MARKS,PROJECTIONS,GROUPS};
   window.createMapRoom=function(options){
     const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,doorKit=null,
-      base='assets/maps/',fetchJson=url=>fetch(url).then(r=>r.ok?r.json():{}),loadTexture=null,onViewerOpen=null,onViewerClose=null,onMapViewed=null}=options;
+      base='assets/maps/',fetchJson=url=>fetch(url).then(r=>r.ok?r.json():{}),loadTexture=null,onViewerOpen=null,onViewerClose=null,onMapViewed=null,openLink=null}=options;
     // In the west wing's north wall, between the wing's doorway from the Grand Hall and its bookcase.
     const DOOR={x:-21.4,z:-13.45,yaw:0};
     // The hall: 26 m by 20, its walls 10 m high under a coffered ceiling, with a dome over the middle and a gallery
@@ -364,10 +426,18 @@
     const EAST_SHELF={z:2.2,length:5.4};
     // The two great globes, either side of the world laid in the floor, and the table of maps from books.
     const GLOBES=[{key:'terrestrial',dx:-6.5,dz:-2},{key:'celestial',dx:6.5,dz:-2}],GLOBE_R=1.935,GLOBE_Y=BASE-.12+GLOBE_R;
-    const TABLE_AT={dz:3.2},BENCH_AT={dz:-6.6},CHEST_AT={along:-3.4},CASE_AT={along:7.82};
+    const TABLE_AT={dz:3.2},BENCH_AT={dz:-6.6},CASE_AT={along:7.82};
     // For teaching, either side of the way in: the projections lectern and the case of how maps were made in the
     // south-east, the table of maps from elsewhere and the plane table in the south-west.
     const LECTERN={x:ROOM.cx+5.5,z:ROOM.cz+3.0},MADE={x:ROOM.cx+8.5,z:ROOM.cz+3.0},OTHER={x:ROOM.cx-7.2,z:ROOM.cz+4.3},PLANE={x:ROOM.cx-4.6,z:ROOM.cz+4.0};
+    // The Drawing Office, 18 m by 14, south of the hall through an arch in its south wall, east of the door (under the
+    // south gallery, between the door's pilaster and the stair's foot); the plan chest moved there from the hall.
+    const ARCH={x0:ROOM.cx+2.1,x1:ROOM.cx+4.5,h:3.2};
+    const ANNEX={cx:ROOM.cx+3.3,cz:ROOM.cz+ROOM.d/2+7,w:18,d:14,h:6};Object.assign(ANNEX,{x0:ANNEX.cx-ANNEX.w/2,x1:ANNEX.cx+ANNEX.w/2,z0:ROOM.cz+ROOM.d/2,z1:ROOM.cz+ROOM.d/2+ANNEX.d});
+    // Its furniture, from its middle: two drawing tables, Colby's bars on a trestle, the base line in the floor, the name
+    // book on its lectern, the shelf on the south wall, the plan chest on the north wall east of the arch.
+    const OFFICE={tables:[{key:'drawing',dx:-4.2,dz:-3.2},{key:'colouring',dx:4.2,dz:-3.2}],bars:{dx:0,dz:3.4},base:{dz:.6,len:8},namebook:{dx:5.4,dz:5.4},shelf:{dx:-4.6,len:6.6},teachers:{dx:1.1},chest:{dx:5.6}};
+    const TEACHERS_URL='https://libraryafterdark.space/map-room/';
     // Its own side of the door: oak, with a fanlight lit warm from the hall.
     const DOOR_LOOK={style:'walnut',color:0x6b4a2a,fanColor:0xffc878,width:1.9,height:3.1};
     const through=(data,go)=>doorKit&&data.kit?doorKit.pass(data.kit,data,go):go();
@@ -382,7 +452,12 @@
     function block(x,z,w,d,up=false){blockers.push({minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2,up})}
     const card=key=>({type:'map-card',title:CARDS[key][0],author:CARDS[key][1],action:'READ'});
     const viewer=createViewer({base,manifest:()=>manifest,onOpen:onViewerOpen,onClose:onViewerClose,onView:key=>{analytics?.track('Map Viewed',{map:key});return onMapViewed?.(key)}});
-    function askManifest(){if(manifestAsked)return;manifestAsked=true;Promise.resolve().then(()=>fetchJson(`${base}maps.json`)).then(data=>{manifest=data&&typeof data==='object'?data:{};if(root)for(const f of frames)dress(f)}).catch(()=>{manifestAsked=false})}
+    let manifestWait=null;
+    function askManifest(){if(manifestAsked)return manifestWait;manifestAsked=true;return manifestWait=Promise.resolve().then(()=>fetchJson(`${base}maps.json`)).then(data=>{manifest=data&&typeof data==='object'?data:{};if(root)for(const f of frames)dress(f)}).catch(()=>{manifestAsked=false})}
+    // A link may name a map, and a place marked on it (?room=maps&map=snow&mark=1), or the Drawing Office itself
+    // (?room=drawing-office); used once, on the first way in.
+    const OFFICE_ROOMS=['drawing-office','thematic-maps','survey-of-ireland'];
+    const LINK=(()=>{try{const q=new URLSearchParams(location.search);return {room:(q.get('room')||'').toLowerCase(),map:q.get('map'),mark:q.get('mark')}}catch(e){return {}}})();let linkUsed=false;
     // A little seeded randomness, so the drawn things look the same on every visit.
     const seeded=seed=>()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
     const repeat=(texture,x,y)=>{if(!texture)return texture;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat?.set(x,y);return texture};
@@ -393,7 +468,7 @@
     }
 
     // The books for each shelf: those listed, then the new arrivals; a book the library does not hold is left out.
-    const ROOM_FOR={voyages:24,makers:15,lands:24};
+    const ROOM_FOR={voyages:24,makers:15,lands:24,survey:15};
     function catalogue(){
       return GROUPS.map(group=>({...group,books:[...new Set([...group.ids,...(arrivals[group.key]||[])])].map(id=>{const [title,author]=RECORDS[id]||[];return findBook(id,title?{id,title,author}:null)}).filter(Boolean).slice(0,ROOM_FOR[group.key])}));
     }
@@ -452,7 +527,7 @@
     // The brass plates under the maps: every one on one drawn sheet, in two columns.
     const PLATE_KEYS=[...HANG.filter(e=>centreY(e)<4).map(e=>e[0]),...TABLE.map(t=>t[0])];
     // (The keys of the maps from elsewhere come last; the sheet has as many rows as it needs.)
-    PLATE_KEYS.push(...ELSEWHERE.map(e=>e[0]));
+    PLATE_KEYS.push(...ELSEWHERE.map(e=>e[0]),...ANNEX_HANG.map(e=>e[0]));
     const PLATE_ROWS=Math.ceil(PLATE_KEYS.length/2);
     function plates(){
       const tex=own(canvasTexture((c,W,H)=>{const cw=W/2,ch=H/PLATE_ROWS;
@@ -527,8 +602,11 @@
       const wall=own(new THREE.MeshStandardMaterial({color:0x2f4438,roughness:.95,emissive:0x0c1410,emissiveIntensity:.6})),oak=own(new THREE.MeshStandardMaterial({color:0x6b4a2a,roughness:.7,map:MAT.wood?.map||null}));
       const gilt=own(new THREE.MeshStandardMaterial({color:0xb08a44,roughness:.4,metalness:.6}));
       box(w,.3,d,own(new THREE.MeshStandardMaterial({map:marbleFloor(),roughness:.35,metalness:.05})),cx,-.15,cz,root);
-      box(w,h,.3,wall,cx,h/2,cz-d/2,root);box(w,h,.3,wall,cx,h/2,cz+d/2,root);box(.3,h,d,wall,cx-w/2,h/2,cz,root);box(.3,h,d,wall,cx+w/2,h/2,cz,root);
-      for(const [x,z,sw,sd] of [[cx,cz-d/2+.17,w-.4,.05],[cx,cz+d/2-.17,w-.4,.05],[cx-w/2+.17,cz,.05,d-.4],[cx+w/2-.17,cz,.05,d-.4]]){box(sw,.95,sd,oak,x,.47,z,root);box(sw+.02,.06,sd+.03,MAT.darkWood,x,.97,z,root)}
+      box(w,h,.3,wall,cx,h/2,cz-d/2,root);box(.3,h,d,wall,cx-w/2,h/2,cz,root);box(.3,h,d,wall,cx+w/2,h/2,cz,root);
+      // The south wall in three pieces round the arch to the Drawing Office, and its dado either side of it.
+      {const a0=ARCH.x0,a1=ARCH.x1,west=a0-(cx-w/2),east=cx+w/2-a1;box(west,h,.3,wall,cx-w/2+west/2,h/2,cz+d/2,root);box(east,h,.3,wall,a1+east/2,h/2,cz+d/2,root);box(a1-a0,h-ARCH.h,.3,wall,(a0+a1)/2,(h+ARCH.h)/2,cz+d/2,root)}
+      const southWest=ARCH.x0-(cx-w/2+.2),southEast=cx+w/2-.2-ARCH.x1;
+      for(const [x,z,sw,sd] of [[cx,cz-d/2+.17,w-.4,.05],[cx-w/2+.2+southWest/2,cz+d/2-.17,southWest,.05],[ARCH.x1+southEast/2,cz+d/2-.17,southEast,.05],[cx-w/2+.17,cz,.05,d-.4],[cx+w/2-.17,cz,.05,d-.4]]){box(sw,.95,sd,oak,x,.47,z,root);box(sw+.02,.06,sd+.03,MAT.darkWood,x,.97,z,root)}
       // The brass rule along the dado's cap under the maps of the north, east and west walls, marked in tenths of a metre.
       for(const [wallName,len] of [['north',w-.5],['west',d-.5],['east',d-.5]]){const p=wallPose(wallName,0,.915),rule=own(new THREE.MeshStandardMaterial({map:ruleMap(len),metalness:.5,roughness:.45,emissive:0x3a2a10,emissiveIntensity:.4}));
         const m=add(own(new THREE.PlaneGeometry(len,.05)),rule,p.x+Math.sin(p.yaw)*.02,p.y,p.z+Math.cos(p.yaw)*.02,root);m.rotation.y=p.yaw;mark(m,card('rule'))}
@@ -590,14 +668,14 @@
         for(let i=0;i<6;i++){const leaf=box(.5,.65,.012,vellum,-1.25+i*.5,1.25,.12+(i%2)*.06,g);leaf.rotation.y=(i%2?-1:1)*.12;mark(leaf,card('catalan'))}
         box(3.1,.04,.3,MAT.darkWood,0,.9,.14,g);const glass=add(own(new THREE.BoxGeometry(3.24,.78,.36)),own(new THREE.MeshStandardMaterial({color:0xcfe0e8,transparent:true,opacity:.1,roughness:.05,metalness:.2,depthWrite:false})),0,1.29,.2,g);mark(glass,card('catalan'));
         block(p.x+.3,p.z,.8,3.5)}
-      // A plan chest, as map libraries keep maps flat, with the reading glass and the dividers on it.
-      // It stands against the south wall east of the door, behind the foot of the stair.
-      {const p=wallPose('south',CHEST_AT.along,0),g=new THREE.Group();g.position.set(p.x,0,p.z);g.rotation.y=p.yaw;root.add(g);const chest=box(2.1,1,1,oak,0,.5,.6,g);mark(chest,card('chest'));
+      // A plan chest, as map libraries keep maps flat, with the reading glass and the dividers on it. It stands in the
+      // Drawing Office, against its north wall east of the arch.
+      {const p={x:ANNEX.cx+OFFICE.chest.dx,z:ANNEX.z0+.17,yaw:0},g=new THREE.Group();g.position.set(p.x,0,p.z);g.rotation.y=p.yaw;root.add(g);const chest=box(2.1,1,1,oak,0,.5,.6,g);mark(chest,card('chest'));
         for(let i=0;i<5;i++){box(2.0,.15,.02,MAT.darkWood,0,.14+i*.18,1.105,g);box(.24,.03,.03,MAT.brass,0,.17+i*.18,1.12,g)}box(2.16,.05,1.06,MAT.darkWood,0,1.025,.6,g);
         const lens=new THREE.Group();lens.position.set(.5,1.07,.75);lens.rotation.y=.5;g.add(lens);const ring2=add(own(new THREE.TorusGeometry(.11,.014,8,24)),MAT.brass,0,0,0,lens);ring2.rotation.x=-Math.PI/2;const handle=add(own(new THREE.CylinderGeometry(.016,.02,.22,8)),MAT.darkWood,.21,0,0,lens);handle.rotation.z=Math.PI/2;
         mark(ring2,card('glass'));mark(handle,card('glass'));
         const div=new THREE.Group();div.position.set(-.5,1.07,.55);div.rotation.y=-.4;g.add(div);for(const s of [-1,1]){const leg=add(own(new THREE.CylinderGeometry(.008,.012,.36,6)),MAT.brass,s*.04,0,0,div);leg.rotation.set(Math.PI/2,0,s*.22);mark(leg,card('dividers'))}
-        block(p.x,p.z-.6,2.4,1.3)}
+        block(p.x,p.z+.6,2.4,1.3)}
       buildTeaching(oak,plate);
       // The two great globes on their stands.
       for(const globe of GLOBES){const gx=cx+globe.dx,gz=cz+globe.dz,g=new THREE.Group();g.position.set(gx,0,gz);root.add(g);
@@ -621,6 +699,7 @@
         if(registerSeat){const data=registerSeat([s,back],chair,new THREE.Vector3(0,1.25,.05),yaw,{title,author});
           Object.defineProperty(data,'bookIds',{get:()=>books.map(mesh=>mesh.userData.book.id),configurable:true});ours.push(s,back)}};
       for(const dx of [-.6,.6])seat(tx+dx,tz+1.25,0,.62,'A chair at the map table','Sit and read one of the Map Room’s books.');
+      buildAnnex(oak,gilt,plate,seat);
       seat(cx,cz+BENCH_AT.dz,0,3,'A bench before the wall maps','Sit with the great maps, and one of the Map Room’s books.');
       // The books: voyages and lands not on any map either side of the door, the mapmakers on the east wall.
       const groups=catalogue(),geometry=own(new THREE.BoxGeometry(.72,.96,.13)),ROWS=[1.1,2.08,3.06];
@@ -628,7 +707,8 @@
       const southSpots=(side,count)=>{const out=[];for(let i=0;i<count;i++){const {row,col}=place(i,count);out.push({x:cx+side*(2.6+col*1.2),z:cz+d/2-.3,y:ROWS[row],yaw:Math.PI})}return out};
       const eastSpots=count=>{const out=[],x=cx+w/2-.3,gap=Math.min(1.25,(EAST_SHELF.length-.6)/Math.max(1,per(count)-1));for(let i=0;i<count;i++){const {row,col,n}=place(i,count);out.push({x,z:cz+EAST_SHELF.z+(col-(n-1)/2)*gap,y:ROWS[row],yaw:-Math.PI/2})}return out};
       const westSpots=count=>{const out=[],x=cx-w/2+.3;for(let i=0;i<count;i++){const {row,col,n}=place(i,count);out.push({x,z:cz+(col-(n-1)/2)*1.2,y:UP+ROWS[row],yaw:Math.PI/2})}return out};
-      const spots={voyages:southSpots(-1,groups[0].books.length),makers:eastSpots(groups[1].books.length),lands:westSpots(groups[2].books.length)};
+      const annexSpots=count=>{const out=[];for(let i=0;i<count;i++){const {row,col,n}=place(i,count);out.push({x:ANNEX.cx+OFFICE.shelf.dx+(col-(n-1)/2)*1.2,z:ANNEX.z1-.3,y:ROWS[row],yaw:Math.PI})}return out};
+      const spots={voyages:southSpots(-1,groups[0].books.length),makers:eastSpots(groups[1].books.length),lands:westSpots(groups[2].books.length),survey:annexSpots(groups[3].books.length)};
       for(const group of groups){
         group.books.forEach((book,i)=>placeBook(book,spots[group.key][i],geometry,group.key));
         const info={type:'map-card',title:group.name,author:group.sub+'.',action:'READ'};
@@ -636,6 +716,8 @@
           const label=sign(root,group.name,group.sub,2.9,.4,x-.08,3.8,cz+EAST_SHELF.z);label.rotation.y=-Math.PI/2;mark(label,info);block(x,cz+EAST_SHELF.z,.7,EAST_SHELF.length+.4)}
         else if(group.key==='lands'){const x=cx-w/2+.3;for(const y of ROWS)box(.34,.05,10.2,MAT.darkWood,x,UP+y-.5,cz,root);
           const label=sign(root,group.name,group.sub,2.8,.4,x+.08,UP+3.8,cz);label.rotation.y=Math.PI/2;mark(label,info);block(x,cz,.7,10.4,true)}
+        else if(group.key==='survey'){const mid=ANNEX.cx+OFFICE.shelf.dx;for(const y of ROWS)box(OFFICE.shelf.len,.05,.34,MAT.darkWood,mid,y-.5,ANNEX.z1-.34,root);
+          const label=sign(root,group.name,group.sub,2.8,.4,mid,3.75,ANNEX.z1-.2);label.rotation.y=Math.PI;mark(label,info);block(mid,ANNEX.z1-.4,OFFICE.shelf.len+.2,.6)}
         else{const mid=cx-6.95;for(const y of ROWS)box(9.7,.05,.34,MAT.darkWood,mid,y-.5,cz+d/2-.34,root);
           const label=sign(root,group.name,group.sub,2.8,.4,mid,3.75,cz+d/2-.2);label.rotation.y=Math.PI;mark(label,info);block(mid,cz+d/2-.4,9.9,.6)}
       }
@@ -736,6 +818,88 @@
         box(.05,.75,.05,MAT.darkWood,tx-1.1,top+.37,tz-.6,root);box(.05,.75,.05,MAT.darkWood,tx+1.1,top+.37,tz-.6,root);
         const s=sign(root,'MAPS FROM ELSEWHERE','Korea, the Pacific, the Marshall Islands and Greenland: not to scale',2.4,.42,tx,top+.62,tz-.6);mark(s,card('elsewhere'))}
     }
+    // ---------- the Drawing Office ----------
+    // Through the arch in the hall's south wall: maps of things on the east wall, the survey of Ireland on the west, two
+    // drawing tables, Colby's compensation bars on a trestle, the Lough Foyle base in brass across the floor, O'Donovan's
+    // name book, the plan chest, the shelf of books on measuring the world and a board for teachers. One lamp.
+    function annexPose(wallName,t,y){const a=ANNEX;
+      if(wallName==='west')return {x:a.x0+.2,y,z:a.cz+t,yaw:Math.PI/2};if(wallName==='east')return {x:a.x1-.2,y,z:a.cz+t,yaw:-Math.PI/2};
+      if(wallName==='south')return {x:a.cx+t,y,z:a.z1-.2,yaw:Math.PI};return {x:a.cx+t,y,z:a.z0+.2,yaw:0}}
+    function buildAnnex(oak,gilt,plate,seat){
+      const a=ANNEX,{cx:ax,cz:az,w:aw,d:ad,h:ah}=a,mat=(color,o={})=>own(new THREE.MeshStandardMaterial({color,roughness:.85,...o}));
+      const paint=mat(0x8f9c88,{roughness:.95,emissive:0x141a12,emissiveIntensity:.5}),plaster=mat(0xd9d2bd,{roughness:.95,emissive:0x2a2618,emissiveIntensity:.3});
+      // Boards, walls, and the north wall's lining either side of the arch (the hall's own wall stands behind it).
+      box(aw,.3,ad,own(new THREE.MeshStandardMaterial({color:0x7a5634,roughness:.75,map:MAT.wood?.map||null})),ax,-.15,az,root);
+      box(.3,ah,ad,paint,a.x0,ah/2,az,root);box(.3,ah,ad,paint,a.x1,ah/2,az,root);box(aw+.3,ah,.3,paint,ax,ah/2,a.z1,root);
+      const left=ARCH.x0-a.x0-.15,right=a.x1-.15-ARCH.x1;box(left,ah,.04,paint,a.x0+.15+left/2,ah/2,a.z0+.17,root);box(right,ah,.04,paint,ARCH.x1+right/2,ah/2,a.z0+.17,root);box(ARCH.x1-ARCH.x0,ah-ARCH.h,.04,paint,ax,(ah+ARCH.h)/2,a.z0+.17,root);
+      for(const [x,z,sw,sd] of [[a.x0+.17,az,.05,ad-.3],[a.x1-.17,az,.05,ad-.3],[ax,a.z1-.17,aw-.3,.05],[a.x0+.15+left/2,a.z0+.21,left,.05],[ARCH.x1+right/2,a.z0+.21,right,.05]]){box(sw,.95,sd,oak,x,.47,z,root);box(sw+.02,.06,sd+.03,MAT.darkWood,x,.97,z,root)}
+      // The ceiling, with a long north light (drawn bright; no light of its own).
+      const ceiling=add(own(new THREE.PlaneGeometry(aw,ad)),plaster,ax,ah,az,root);ceiling.rotation.x=Math.PI/2;
+      const sky=add(own(new THREE.PlaneGeometry(aw-4,1.6)),own(new THREE.MeshBasicMaterial({color:0xb8c4cc})),ax,ah-.02,az-2.5,root);sky.rotation.x=Math.PI/2;
+      for(let i=-6;i<=6;i+=1.5)box(.06,.06,1.62,MAT.darkWood,ax+i,ah-.05,az-2.5,root);
+      // The arch: oak jambs and a lintel through the wall, and a sign over it on each side.
+      for(const x of [ARCH.x0-.07,ARCH.x1+.07])box(.14,ARCH.h+.1,.44,oak,x,(ARCH.h+.1)/2,a.z0,root);box(ARCH.x1-ARCH.x0+.28,.2,.44,oak,ax,ARCH.h+.1,a.z0,root);
+      mark(sign(root,'THE DRAWING OFFICE','Maps of things · the survey of Ireland',2.3,.42,ax,3.62,a.z0-.24),card('office')).rotation.y=Math.PI;
+      mark(sign(root,'THE MAP ROOM','Through the arch, the hall of maps',2.3,.42,ax,3.62,a.z0+.24),card('sign'));
+      // The maps, with their plates, and a sign over each wall.
+      for(const entry of ANNEX_HANG){const [key,wallName,t,mw,mh]=entry,real=!mw,[sw,sh]=real?SIZES[key].map(v=>v/100):[mw,mh],y=real?1.62:1.95;
+        const f=hangMap(key,annexPose(wallName,t,y),sw,sh);f.annex=true;
+        const below=y-sh/2-.14,p=annexPose(wallName,t,below>1.05?below-.02:Math.min(.8,below-.08)),m=plate(key,root,p.x,p.y,p.z,p.yaw);
+        if(m){const k=below>1.05?.025:.055;m.position.x+=Math.sin(p.yaw)*k;m.position.z+=Math.cos(p.yaw)*k;mark(m,{type:'map-view',key,title:MAPS[key][0],author:plateText(key),action:'LOOK CLOSELY'})}}
+      for(const [wallName,name,sub,key] of [['west','THE SURVEY OF IRELAND','From William Petty’s Down Survey to the Ordnance Survey','survey'],['east','MAPS OF THINGS','Thematic maps: a faith, a force, a climate, an army, the poor','things']]){
+        const p=annexPose(wallName,.5,3.55),s=sign(root,name,sub,3.2,.58,p.x,p.y,p.z);s.rotation.y=p.yaw;mark(s,card(key))}
+      // The base line, in brass across the floor, with a station at each end.
+      {const z=az+OFFICE.base.dz,len=OFFICE.base.len,brass=own(new THREE.MeshStandardMaterial({color:0xc9a45a,metalness:.7,roughness:.35,emissive:0x3a2a10,emissiveIntensity:.5}));
+        const line=add(own(new THREE.PlaneGeometry(len,.06)),brass,ax,.006,z,root);line.rotation.x=-Math.PI/2;mark(line,card('base'));
+        for(const [dx,name] of [[-len/2,'MAGILLIGAN'],[len/2,'BALLYKELLY']]){const disc=add(own(new THREE.CircleGeometry(.2,24)),brass,ax+dx,.007,z,root);disc.rotation.x=-Math.PI/2;mark(disc,card('base'));
+          const label=add(own(new THREE.PlaneGeometry(1.2,.2)),own(new THREE.MeshStandardMaterial({transparent:true,roughness:.5,map:own(canvasTexture((c,W,H)=>{c.fillStyle='#c9a45a';c.font='bold 40px Georgia';c.textAlign='center';c.fillText(name,W/2,H/2+14)},512,84))})),ax+dx,.008,z+.38,root);label.rotation.x=-Math.PI/2;mark(label,card('base'))}
+        const words=add(own(new THREE.PlaneGeometry(3.2,.22)),own(new THREE.MeshStandardMaterial({transparent:true,roughness:.5,map:own(canvasTexture((c,W,H)=>{c.fillStyle='#c9a45a';c.font='italic 36px Georgia';c.textAlign='center';c.fillText('THE LOUGH FOYLE BASE · MEASURED 1827–28',W/2,H/2+12)},1024,72))})),ax,.008,z-.3,root);words.rotation.x=-Math.PI/2;mark(words,card('base'))}
+      // Colby's compensation bars, a pair of brass and iron, on a trestle.
+      {const x=ax+OFFICE.bars.dx,z=az+OFFICE.bars.dz,iron=mat(0x4a4a4e,{metalness:.7,roughness:.4});
+        for(const dx of [-1.3,1.3]){for(const dz of [-.22,.22])box(.06,.86,.06,MAT.darkWood,x+dx,.43,z+dz,root);box(.06,.06,.5,MAT.darkWood,x+dx,.84,z,root)}
+        box(3.1,.05,.56,oak,x,.89,z,root);
+        const b1=box(3,.05,.04,MAT.brass,x,.94,z-.06,root),b2=box(3,.05,.04,iron,x,.94,z+.06,root);mark(b1,card('bars'));mark(b2,card('bars'));
+        for(const dx of [-1.5,1.5]){const arm=box(.03,.02,.3,MAT.brass,x+dx,.975,z,root);mark(arm,card('bars'))}
+        block(x,z,3.3,.8)}
+      // Two drawing tables, sloped, each with a chair: a six-inch sheet being drawn, and a map being coloured.
+      for(const t of OFFICE.tables){const x=ax+t.dx,z=az+t.dz,g=new THREE.Group();g.position.set(x,0,z);root.add(g);
+        for(const sx of [-.72,.72])for(const sz of [-.42,.42])box(.06,.9,.06,MAT.darkWood,sx,.45,sz,g);
+        const top=new THREE.Group();top.position.set(0,.95,0);top.rotation.x=.2;g.add(top);box(1.6,.04,1,oak,0,0,0,top);
+        const sheet=add(own(new THREE.PlaneGeometry(1.4,.86)),own(new THREE.MeshStandardMaterial({roughness:.95,map:own(canvasTexture((c,W,H)=>drawSheet(c,W,H,t.key),768,472))})),0,.022,0,top);sheet.rotation.x=-Math.PI/2;mark(sheet,card(t.key));
+        if(t.key==='colouring'){const tin=box(.26,.02,.12,mat(0x2a2a30,{metalness:.5}),.55,.035,.36,top);mark(tin,card(t.key));
+          [0xc23a2a,0xe0a030,0x3a6aa8,0x2a2a2a,0xe8d040,0x7a4a2a].forEach((colour,i)=>box(.03,.006,.04,mat(colour),.44+i*.04,.048,.36,top))}
+        else{const pen=add(own(new THREE.CylinderGeometry(.006,.008,.18,6)),MAT.darkWood,.5,.04,.3,top);pen.rotation.z=Math.PI/2;mark(pen,card(t.key))}
+        block(x,z,1.7,1.1);seat(x,z+.95,0,.62,t.key==='drawing'?'A chair at the drawing table':'A chair at the colouring table','Sit and read one of the Drawing Office’s books.')}
+      // O'Donovan's name book, open on a lectern: ruled columns of names, none of them legible but the title.
+      {const x=ax+OFFICE.namebook.dx,z=az+OFFICE.namebook.dz,g=new THREE.Group();g.position.set(x,0,z);root.add(g);
+        add(own(new THREE.CylinderGeometry(.06,.08,1.05,10)),MAT.darkWood,0,.52,0,g);add(own(new THREE.CylinderGeometry(.26,.3,.06,16)),MAT.darkWood,0,.03,0,g);
+        const top=new THREE.Group();top.position.set(0,1.1,0);top.rotation.x=-.45;g.add(top);box(.7,.03,.5,oak,0,0,0,top);
+        const book=add(own(new THREE.PlaneGeometry(.62,.42)),own(new THREE.MeshStandardMaterial({roughness:.95,map:own(canvasTexture((c,W,H)=>{c.fillStyle='#e9dcb8';c.fillRect(0,0,W,H);c.fillStyle='#5a4a30';c.fillRect(W/2-1,0,2,H);
+          c.strokeStyle='rgba(120,60,50,.5)';c.lineWidth=1;for(const x0 of [0,W/2]){for(let y=70;y<H-12;y+=22){c.beginPath();c.moveTo(x0+14,y);c.lineTo(x0+W/2-14,y);c.stroke()}for(const fx of [.36,.62,.82]){c.beginPath();c.moveTo(x0+W/2*fx,52);c.lineTo(x0+W/2*fx,H-12);c.stroke()}}
+          c.fillStyle='#3a2a18';c.font='bold 24px Georgia';c.textAlign='center';c.fillText('NAME BOOK',W/4,36);c.font='italic 20px Georgia';c.fillText('Townlands',W*3/4,36);
+          const r=seeded(41);c.strokeStyle='rgba(40,30,20,.75)';c.lineWidth=1.6;for(const x0 of [0,W/2])for(let y=66;y<H-14;y+=22){let x=x0+18;const end=x0+W/2*(.3+r()*.05);c.beginPath();c.moveTo(x,y);while(x<end){x+=4+r()*5;c.lineTo(x,y-3-r()*6);x+=3;c.lineTo(x,y)}c.stroke()}},512,344))})),0,.016,0,top);
+        book.rotation.x=-Math.PI/2;mark(book,card('namebook'));block(x,z,.8,.8)}
+      // The board for teachers, on the south wall: its card opens the library's page for them.
+      {const p=annexPose('south',OFFICE.teachers.dx,1.75),board=add(own(new THREE.PlaneGeometry(1.1,.78)),own(new THREE.MeshStandardMaterial({roughness:.8,emissive:0xffffff,emissiveIntensity:.06,map:own(canvasTexture((c,W,H)=>{c.fillStyle='#1d2a24';c.fillRect(0,0,W,H);c.strokeStyle='#c9a45a';c.lineWidth=8;c.strokeRect(10,10,W-20,H-20);
+          c.fillStyle='#f1e2b8';c.textAlign='center';c.font='bold 46px Georgia';c.fillText('FOR TEACHERS',W/2,92);c.font='italic 28px Georgia';
+          ['The Map Room’s page for those who teach','and study the history of maps: its themes,','every map with its size and its holder,','and links that open each one here.'].forEach((t,i)=>c.fillText(t,W/2,160+i*40));c.font='bold 26px Georgia';c.fillStyle='#d9b97a';c.fillText('libraryafterdark.space/map-room/',W/2,H-46)},640,454))})),p.x,p.y,p.z,root);
+        board.rotation.y=p.yaw;board.position.z-=.02;mark(board,{type:'map-link',title:CARDS.teachers[0],author:CARDS.teachers[1],url:TEACHERS_URL,action:'READ'});box(1.2,.88,.04,MAT.darkWood,p.x,p.y,p.z+.01,root)}
+      mark(sign(root,'THE DRAWING OFFICE','Where the surveys were drawn, and the maps of things',3.2,.6,ax+3.4,4.5,a.z1-.2),card('office')).rotation.y=Math.PI;
+      // One lamp, over the middle of the room.
+      const lamp=new THREE.PointLight(0xffe2b8,3.4,20,2);lamp.position.set(ax,4.6,az);root.add(lamp);
+      add(own(new THREE.CylinderGeometry(.01,.01,1.3,6)),MAT.brass,ax,ah-.65,az,root);add(own(new THREE.SphereGeometry(.22,14,10)),own(new THREE.MeshBasicMaterial({color:0xffe6b8})),ax,4.6,az,root);
+    }
+    // The two sheets on the drawing tables, drawn for the library: a survey with its lines of height being drawn, and
+    // a town being coloured street by street (invented places, no names).
+    function drawSheet(c,W,H,kind){
+      c.fillStyle='#efe6cf';c.fillRect(0,0,W,H);c.strokeStyle='#5a4a30';c.lineWidth=3;c.strokeRect(14,14,W-28,H-28);const r=seeded(kind==='drawing'?13:17);
+      if(kind==='drawing'){c.strokeStyle='rgba(150,90,50,.55)';c.lineWidth=1.4;for(let k=1;k<9;k++){c.beginPath();for(let a=0;a<=Math.PI*2+.01;a+=.08){const rr=k*24*(1+.18*Math.sin(a*3+k)),x=W*.62+Math.cos(a)*rr*1.3,y=H*.48+Math.sin(a)*rr;a?c.lineTo(x,y):c.moveTo(x,y)}if(k<6)c.stroke();else{c.setLineDash([5,5]);c.stroke();c.setLineDash([])}}
+        c.strokeStyle='#2a2018';c.lineWidth=2;for(let i=0;i<14;i++){c.beginPath();let x=30+r()*(W-60),y=30+r()*(H-60);c.moveTo(x,y);for(let j=0;j<4;j++){x+=(r()-.5)*160;y+=(r()-.5)*120;c.lineTo(Math.max(20,Math.min(W-20,x)),Math.max(20,Math.min(H-20,y)))}c.stroke()}
+        c.lineWidth=4;c.beginPath();c.moveTo(20,H*.7);c.bezierCurveTo(W*.3,H*.5,W*.5,H*.9,W-20,H*.65);c.stroke();c.setLineDash([12,4,2,4]);c.lineWidth=2;c.beginPath();c.moveTo(W*.2,20);c.bezierCurveTo(W*.25,H*.4,W*.1,H*.6,W*.3,H-20);c.stroke();c.setLineDash([])}
+      else{for(let i=0;i<8;i++)for(let j=0;j<5;j++){const x=40+i*(W-80)/8,y=40+j*(H-80)/5,w=(W-80)/8-12,h=(H-80)/5-12;c.strokeStyle='#3a2a18';c.lineWidth=1.5;c.strokeRect(x,y,w,h);
+          if(i<5||j<2){c.fillStyle=['#c23a2a','#e0a030','#3a6aa8','#2a2a2a','#e8d040','#d07050'][Math.floor(r()*6)];c.globalAlpha=.75;c.fillRect(x+2,y+2,w-4,h-4);c.globalAlpha=1}}
+        c.fillStyle='#efe6cf';c.fillRect(W-150,H-80,130,60);c.strokeRect(W-150,H-80,130,60);['#2a2a2a','#3a6aa8','#e8d040'].forEach((col,i)=>{c.fillStyle=col;c.fillRect(W-140+i*40,H-70,26,18)})}
+    }
     function placeBook(book,spot,geometry,group){
       if(!spot)return null;
       const mesh=add(geometry,own(bookMaterial(book)),spot.x,spot.y,spot.z,root);mesh.rotation.order='YXZ';mesh.rotation.y=spot.yaw;mesh.rotation.x=-.08;
@@ -744,17 +908,22 @@
     }
 
     // ---------- walking ----------
-    function contains(x,z){return x>ROOM.cx-ROOM.w/2&&x<ROOM.cx+ROOM.w/2&&z>ROOM.cz-ROOM.d/2&&z<ROOM.cz+ROOM.d/2}
+    function inHall(x,z){return x>ROOM.cx-ROOM.w/2&&x<ROOM.cx+ROOM.w/2&&z>ROOM.cz-ROOM.d/2&&z<ROOM.cz+ROOM.d/2}
+    function inAnnex(x,z){return x>ANNEX.x0&&x<ANNEX.x1&&z>=ANNEX.z0&&z<ANNEX.z1}
+    function contains(x,z){return inHall(x,z)||inAnnex(x,z)}
     // The floor: the step underfoot on the stair; on the gallery's ring, the gallery's for a reader up there and the hall's
     // for one underneath it (by the reader's own height, as under the Grand Hall's gallery).
     const upHere=()=>(player.pos?.y||0)>2.5;
     function inStair(x,z){return x>=STAIR.x0&&x<STAIR.x1&&z>=STAIR.z0&&z<=STAIR.z1}
     function stairAt(x,z){return inStair(x,z)?Math.min(STAIR.steps,Math.floor((x-STAIR.x0)/STAIR.run)+1)*STAIR.rise:null}
     function inGallery(x,z,m=0){const {cx,cz,w,d}=ROOM,g=GALLERY.depth-m;return x<cx-w/2+g||x>cx+w/2-g||z<cz-d/2+g||z>cz+d/2-g}
-    function floorAt(x,z){if(!contains(x,z))return null;const s=stairAt(x,z);if(s!=null)return s;return upHere()&&inGallery(x,z)?UP:0}
+    function floorAt(x,z){if(inAnnex(x,z))return 0;if(!inHall(x,z))return null;const s=stairAt(x,z);if(s!=null)return s;return upHere()&&inGallery(x,z)?UP:0}
     function allowed(x,z){
       if(!contains(x,z))return false;const r=player.radius||.42,up=upHere();
-      if(x-r<ROOM.cx-ROOM.w/2+.45||x+r>ROOM.cx+ROOM.w/2-.45||z-r<ROOM.cz-ROOM.d/2+.45||z+r>ROOM.cz+ROOM.d/2-.45)return false;
+      // Through the arch to the Drawing Office, on the floor, between its jambs.
+      const arch=!up&&x-r>ARCH.x0+.02&&x+r<ARCH.x1-.02;
+      if(inAnnex(x,z)){if(x-r<ANNEX.x0+.45||x+r>ANNEX.x1-.45||z+r>ANNEX.z1-.45||!arch&&z-r<ANNEX.z0+.45)return false}
+      else if(x-r<ROOM.cx-ROOM.w/2+.45||x+r>ROOM.cx+ROOM.w/2-.45||z-r<ROOM.cz-ROOM.d/2+.45||!arch&&z+r>ROOM.cz+ROOM.d/2-.45)return false;
       // A change of floor of much more than a step is refused, so the stair is climbed from its foot and nobody walks off the gallery.
       const here=player.pos?.y||0,there=floorAt(x,z)??0;if(Math.abs(there-here)>STAIR.rise*2.5)return false;
       // Up there, the reader keeps to the gallery's ring (or the stair), clear of the balustrade, except where it opens on the stair.
@@ -764,8 +933,11 @@
 
     // ---------- doing things ----------
     function enter(){
-      activate();move(ROOM.cx,ROOM.cz+ROOM.d/2-1.4,0);playSample?.('doorOpen',.8,.96);
-      showNotice('The Map Room. Below the gallery every map hangs at its real size: the wall maps ahead, the maps from books on the right, the charts drawn by hand on the left. The stair on the right goes up to the gallery. Near the door, the projections and the case of how maps were made on the right, maps from beyond Europe on the left. Look at any map to see it closely.',12);
+      activate();const link=linkUsed?{}:LINK;linkUsed=true;playSample?.('doorOpen',.8,.96);
+      if(OFFICE_ROOMS.includes(link.room)){move(ANNEX.cx,ANNEX.z0+1.6,Math.PI);showNotice('The Drawing Office, off the Map Room. On the left, maps of things: a faith, the compass, the climate, an army and the poor. On the right, the survey of Ireland. The arch behind you opens on the hall of maps.',11)}
+      else{move(ROOM.cx,ROOM.cz+ROOM.d/2-1.4,0);
+        showNotice('The Map Room. Below the gallery every map hangs at its real size: the wall maps ahead, the maps from books on the right, the charts drawn by hand on the left. The stair on the right goes up to the gallery, and the arch beside it to the Drawing Office. Near the door, the projections and the case of how maps were made on the right, maps from beyond Europe on the left. Look at any map to see it closely.',12)}
+      if(link.map&&MAPS[link.map]){const n=Number(link.mark),mark=Number.isInteger(n)&&n>0?n-1:null;Promise.resolve(askManifest()).then(()=>setTimeout(()=>viewer.open(link.map,mark),700))}
       analytics?.track('Room Explored',{room:'map-room'});
     }
     function interact(object){
@@ -775,6 +947,7 @@
       if(data.type==='map-view'){viewer.open(data.key);playSample?.('pageTurn',.6,1);return true}
       if(data.type==='map-globe'){const i=GLOBES.findIndex(g=>g.key===data.globe);if(spinning[i])spinning[i].speed=1.6;showNotice(`${data.title}: ${data.author}`,10);return true}
       if(data.type==='map-card'){showNotice(`${data.title}: ${data.author}`,10);return true}
+      if(data.type==='map-link'){if(openLink)openLink({kicker:'THE MAP ROOM',title:data.title,text:data.author,url:data.url,label:'Open the page for teachers'});else showNotice(`${data.title}: ${data.author}`,10);return true}
       if(data.type==='map-projection'){const proj=showProjection(projectionIndex+1);playSample?.('pageTurn',.5,.9);showNotice(`${proj.name}, ${proj.when}: ${proj.card}`,12);analytics?.track('Map Viewed',{map:'projection-'+proj.key});return true}
       return false;
     }
@@ -796,7 +969,7 @@
       for(const s of spinning)if(s.speed>0){s.sphere.rotation.y+=s.speed*dt;s.speed=Math.max(0,s.speed-dt*.35)}
     }
     buildDoor();
-    return {contains,floorAt,allowed,interact,update,enter,unload,catalogue,viewer,door:DOOR,room:ROOM,eastShelf:EAST_SHELF,groups:GROUPS,records:RECORDS,maps:MAPS,sizes:SIZES,holders:HOLDERS,hang:HANG,table:TABLE,elsewhere:ELSEWHERE,projections:PROJECTIONS,teaching:{lectern:LECTERN,made:MADE,other:OTHER,plane:PLANE},
+    return {contains,floorAt,allowed,interact,update,enter,unload,catalogue,viewer,door:DOOR,room:ROOM,eastShelf:EAST_SHELF,groups:GROUPS,records:RECORDS,maps:MAPS,sizes:SIZES,holders:HOLDERS,hang:HANG,table:TABLE,elsewhere:ELSEWHERE,projections:PROJECTIONS,teaching:{lectern:LECTERN,made:MADE,other:OTHER,plane:PLANE},annex:ANNEX,arch:ARCH,annexHang:ANNEX_HANG,office:OFFICE,marks:MARKS,order:ORDER,cards:CARDS,
       get projection(){return PROJECTIONS[projectionIndex]},
       gallery:GALLERY,stair:STAIR,galleryFloor:UP,globes:GLOBES,realSize,space,centreY,plateText,blockers:()=>blockers.slice(),
       get built(){return !!root},get books(){return books.slice()},get frames(){return frames.slice()},get manifest(){return manifest},zoneAt:(x,z)=>contains(x,z)?'map-room':null};

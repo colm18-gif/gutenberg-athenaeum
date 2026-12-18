@@ -52,3 +52,13 @@ test('room links take the reader straight to a room, and book pages use them',()
   const page=fs.readFileSync(path.join(out,'book/62-a-princess-of-mars.html'),'utf8');
   assert.match(page,/<a href="\/\?room=mars">The Reading Room of Helium, on Mars<\/a>/);
 });
+
+test('the Map Room’s page for teachers is up to date, in the sitemap, and links every map into the room',()=>{
+  const page=fs.readFileSync(path.join(out,'map-room/index.html'),'utf8');
+  assert.equal(fs.readFileSync('map-room/index.html','utf8'),page,'run: node scripts/book-pages.mjs');
+  assert.match(fs.readFileSync(path.join(out,'sitemap.xml'),'utf8'),/<loc>https:\/\/libraryafterdark\.space\/map-room\/<\/loc>/);
+  const vm=require('node:vm'),c={window:{},Math};vm.runInNewContext(fs.readFileSync('map-room.js','utf8'),c);const {MAPS,MARKS}=c.window.ATHENAEUM_MAP_ROOM;
+  for(const key of Object.keys(MAPS))assert.ok(page.includes(`href="/?room=maps&amp;map=${key}"`),`${key} has a link into the room`);
+  for(const [key,marks] of Object.entries(MARKS))marks.forEach((m,i)=>assert.ok(page.includes(`map=${key}&amp;mark=${i+1}"`),`${key}: ${m[2]}`));
+  assert.match(page,/href="\/\?room=drawing-office"/);assert.doesNotMatch(page,/\/read\.html|gutenberg\.org/,'a page about the maps, not a way round the rooms to the books');
+});

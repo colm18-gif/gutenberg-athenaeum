@@ -21,7 +21,7 @@ function room(){
   const context={window:{},Math,Promise,setTimeout};vm.runInNewContext(source,context);
   const scene=new O(),interactables=[],notices=[],player={pos:new V(),radius:.42},loads=[],viewed=[];
   const r=context.window.createMapRoom({THREE,scene,MAT:{wood:new M({}),darkWood:new M({}),brass:new M({})},player,interactables,canvasTexture:()=>({dispose(){disposed++}}),bookMaterial:()=>new M({}),
-    findBook:id=>({id,title:'Book '+id,author:'A'}),arrivals:{voyages:byRoom('map-voyages').map(e=>e[0]),makers:byRoom('map-makers').map(e=>e[0]),lands:byRoom('map-lands').map(e=>e[0])},
+    findBook:id=>({id,title:'Book '+id,author:'A'}),arrivals:{voyages:byRoom('map-voyages').map(e=>e[0]),makers:byRoom('map-makers').map(e=>e[0]),lands:byRoom('map-lands').map(e=>e[0]),survey:byRoom('map-survey').map(e=>e[0])},
     showNotice:t=>notices.push(t),playSample:()=>{},move:(x,z)=>player.pos.set(x,0,z),analytics:{track:(name,props)=>viewed.push([name,props])},
     fetchJson:()=>Promise.resolve(manifest),loadTexture:(url,ok)=>{loads.push(url);ok({image:{width:400,height:300},dispose(){disposed++}})}});
   return {r,scene,interactables,notices,player,loads,viewed};
@@ -37,9 +37,9 @@ test('the Map Room loads before the game and is wired in like the other rooms be
 });
 
 test('every map has a card, a public-domain image in two sizes, and a place in the room',()=>{
-  const {r}=room(),keys=[...r.hang.map(h=>h[0]),...r.table.map(t=>t[0]),...r.elsewhere.map(e=>e[0])];
+  const {r}=room(),keys=[...r.hang.map(h=>h[0]),...r.table.map(t=>t[0]),...r.elsewhere.map(e=>e[0]),...r.annexHang.map(a=>a[0])];
   assert.equal(new Set(keys).size,keys.length,'each map hangs once');assert.deepEqual([...keys].sort(),Object.keys(r.maps).sort());
-  const fetched=[...fetcher.slice(fetcher.indexOf('export const MAPS'),fetcher.indexOf('export const PICTURES')).matchAll(/key: '([a-z-]+)'/g)].map(m=>m[1]);assert.deepEqual([...fetched].sort(),[...keys].sort(),'scripts/fetch-maps.mjs fetches each of them');
+  const fetched=[...fetcher.slice(fetcher.indexOf('export const MAPS'),fetcher.indexOf('export const PICTURES')).matchAll(/key: '([a-z0-9-]+)'/g)].map(m=>m[1]);assert.deepEqual([...fetched].sort(),[...keys].sort(),'scripts/fetch-maps.mjs fetches each of them');
   for(const key of keys){
     const [title,maker,note]=r.maps[key];assert(title&&maker,key);
     assert.equal(note.split(/(?<=[a-z0-9”’)I][.!?])\s+(?=[A-ZÁÉÍÓÚ“])/).length,3,`${key}: a card of three sentences`);
@@ -47,13 +47,13 @@ test('every map has a card, a public-domain image in two sizes, and a place in t
     assert(info.drawn||/^https:\/\/commons\.wikimedia\.org\//.test(info.page),`${key}: credited to its Commons page`);
     for(const file of [`assets/maps/${key}.jpg`,`assets/maps/${key}-wall.jpg`]){assert(fs.existsSync(file),file);assert(fs.statSync(file).size<1.2e6,`${file} is small enough for phones`)}
   }
-  const total=fs.readdirSync('assets/maps').reduce((n,f)=>n+fs.statSync('assets/maps/'+f).size,0);assert(total<23e6,'all the maps together stay modest (only the wall copies load with the room; a large copy only when looked at)');
+  const total=fs.readdirSync('assets/maps').reduce((n,f)=>n+fs.statSync('assets/maps/'+f).size,0);assert(total<28e6,'all the maps together stay modest (only the wall copies load with the room; a large copy only when looked at)');
 });
 
 test('every new book on its shelves has a note of three sentences, and each shelf fits',()=>{
   const maps=arrivals.filter(e=>/^map-/.test(e[4]));assert(maps.length>=20);
   for(const [,title,,,,note] of maps)assert.equal(note.split(/(?<=[a-z0-9”’)I][.!?])\s+(?=[A-ZÁÉÍÓÚŒ“])/).length,3,`${title}: three sentences`);
-  const {r}=room();for(const group of r.groups){const all=new Set([...group.ids,...byRoom('map-'+group.key).map(e=>e[0])]);assert(all.size<=({voyages:24,makers:15,lands:24})[group.key],group.key);
+  const {r}=room();for(const group of r.groups){const all=new Set([...group.ids,...byRoom('map-'+group.key).map(e=>e[0])]);assert(all.size<=({voyages:24,makers:15,lands:24,survey:15})[group.key],group.key);
     for(const id of group.ids)assert(fs.readdirSync('book').some(f=>f.startsWith(id+'-')),`${id} is already in the library`)}
 });
 
@@ -66,10 +66,10 @@ test('the door is in the west wing’s north wall, clear of its bookcase and doo
 test('the room builds on approach, hangs its maps, and is freed after',async()=>{
   const {r,scene,interactables,notices,player,loads}=room();const doorOnly=scene.children.length;
   player.pos.set(r.door.x,0,r.door.z+3);r.update(1);assert.equal(r.built,true);await flush();
-  let lights=0;scene.traverse(o=>{if(o.isPointLight)lights++});assert(lights<=3,'the chandelier, a lamp before the wall maps and one by the door');
-  assert.deepEqual([...new Set(r.books.map(b=>b.userData.shelf))].sort(),['lands','makers','voyages']);
+  let lights=0;scene.traverse(o=>{if(o.isPointLight)lights++});assert(lights<=4,'the chandelier, a lamp before the wall maps, one by the door and one in the Drawing Office');
+  assert.deepEqual([...new Set(r.books.map(b=>b.userData.shelf))].sort(),['lands','makers','survey','voyages']);
   assert.equal(r.frames.length,Object.keys(r.maps).length);assert.equal(loads.length,Object.keys(manifest).length,'each wall copy is loaded once');assert(loads.every(u=>/-wall\.jpg$/.test(u)));
-  for(const f of r.frames){const {cx,cz,w,d,h}=r.room,p=f.g.position;assert(Math.abs(p.x-cx)<=w/2&&Math.abs(p.z-cz)<=d/2&&p.y>.9&&p.y+f.face.scale.y/2<h-.1,`${f.key} fits on its wall`);
+  for(const f of r.frames.filter(f=>!f.annex)){const {cx,cz,w,d,h}=r.room,p=f.g.position;assert(Math.abs(p.x-cx)<=w/2&&Math.abs(p.z-cz)<=d/2&&p.y>.9&&p.y+f.face.scale.y/2<h-.1,`${f.key} fits on its wall`);
     assert(f.face.scale.x<=f.maxW+1e-9&&f.face.scale.y<=f.maxH+1e-9,`${f.key} keeps within its space`)}
   r.interact(interactables.find(o=>o.userData.type==='map-door'));assert(r.contains(player.pos.x,player.pos.z));assert.match(notices.at(-1),/^The Map Room/);assert(r.allowed(player.pos.x,player.pos.z));
   r.interact(interactables.find(o=>o.userData.type==='map-exit'));assert(!r.contains(player.pos.x,player.pos.z));player.pos.set(0,0,0);disposed=0;r.update(40);
@@ -111,7 +111,7 @@ test('the viewer gives each map its real size and the holder of the copy shown, 
 test('below the gallery every map of known size hangs at its real size, as Matthew Edney suggested',async()=>{
   const {r,player}=room();player.pos.set(r.door.x,0,r.door.z+3);r.update(1);await flush();
   const face=key=>r.frames.find(f=>f.key===key).face.scale,eps=1e-6;
-  for(const f of r.frames){
+  for(const f of r.frames.filter(f=>!f.annex)){
     if(f.real){const [sw,sh]=r.sizes[f.key].map(v=>v/100);assert(Math.abs(f.maxW-sw)<eps&&Math.abs(f.maxH-sh)<eps,`${f.key} is given its own size`);
       assert(f.face.scale.x<=sw+eps&&f.face.scale.y<=sh+eps&&(Math.abs(f.face.scale.x-sw)<eps||Math.abs(f.face.scale.y-sh)<eps),`${f.key} fills its real size one way`);
       if(f.high)assert(['ebstorf','peutinger'].includes(f.key),`${f.key}: only the two too large for below the gallery hang at their real size above it`);else assert(f.g.position.y<4.4,`${f.key} hangs below the gallery`)}
@@ -136,7 +136,7 @@ test('the hall’s maps hang clear of one another, the gallery, the pilasters an
   const {r,player,interactables}=room();player.pos.set(r.door.x,0,r.door.z+3);r.update(1);await flush();
   const {cx,cz,w,d}=r.room,walls=['north','south','east','west'];
   const along=f=>{const p=f.g.position;return Math.abs(p.z-(cz-d/2+.2))<.01?['north',p.x-cx]:Math.abs(p.z-(cz+d/2-.2))<.01?['south',cx-p.x]:Math.abs(p.x-(cx-w/2+.2))<.01?['west',p.z-cz]:Math.abs(p.x-(cx+w/2-.2))<.01?['east',cz-p.z]:['table',0]};
-  const hung=r.frames.filter(f=>!f.flat).map(f=>{const [wall,a]=along(f),m=f.moulding.scale;return {key:f.key,wall,a0:a-m.x/2,a1:a+m.x/2,y0:f.g.position.y-m.y/2,y1:f.g.position.y+m.y/2}});
+  const hung=r.frames.filter(f=>!f.flat&&!f.annex).map(f=>{const [wall,a]=along(f),m=f.moulding.scale;return {key:f.key,wall,a0:a-m.x/2,a1:a+m.x/2,y0:f.g.position.y-m.y/2,y1:f.g.position.y+m.y/2}});
   for(const f of hung){assert(walls.includes(f.wall),`${f.key} is on a wall`);
     if(f.y1<r.gallery.y)assert(f.y0>=.99&&f.y1<r.gallery.y-.5,`${f.key} keeps to the wall between the dado and the gallery`);else assert((f.y0>r.gallery.y+1.15||f.key==='ebstorf'&&f.y0>r.galleryFloor+.2)&&f.y1<9.1,`${f.key} is above the balustrade (the Ebstorf map, 3.6 m high, above the gallery’s floor) and below the cornice`);
     for(const g of hung)if(g!==f&&g.wall===f.wall&&f.a0<g.a1&&g.a0<f.a1)assert(f.y1<g.y0||g.y1<f.y0,`${f.key} and ${g.key} do not overlap`);
@@ -215,4 +215,43 @@ test('for teaching: five projections that stretch as they should, how maps were 
   for(let z=cz+d/2-1.5;z>cz+1;z-=.2){assert(r.allowed(cx+w2(r),z),`the way to the Medicine Room’s door is clear at ${z.toFixed(1)}`)}
   function w2(r){return r.room.w/2-1.6}
   assert.equal(r.teaching.lectern.z<r.stair.z0-1.5,true,'the lectern stands clear of the stair');
+});
+
+test('the Drawing Office: through the arch in the south wall, maps of things and the survey of Ireland, walkable and solid where it should be',async()=>{
+  const {r,player,interactables}=room();player.pos.set(r.door.x,0,r.door.z+3);r.update(1);await flush();
+  r.interact(interactables.find(o=>o.userData.type==='map-door'));
+  const {cx,cz,d}=r.room,a=r.annex,arch=r.arch,ax=(arch.x0+arch.x1)/2,go=(x,z)=>{if(!r.allowed(x,z))return false;player.pos.x=x;player.pos.z=z;player.pos.y=r.floorAt(x,z);return true};
+  // The arch is between the door's pilaster and the foot of the stair, under the south gallery, and the office is south of the hall.
+  assert(arch.x0>cx+1.95&&arch.x1<r.stair.x0,'clear of the pilaster and the stair');assert(arch.h<r.gallery.y-.5);
+  assert.equal(a.z0,cz+d/2);assert(a.x0>=cx-13&&a.x1<=cx+13);
+  // Walk from the door to the arch and through it, and on to the far wall.
+  assert(go(ax,cz+d/2-1.4));for(let z=cz+d/2-1.4;z<a.cz;z+=.1)assert(go(ax,z),`through the arch at z ${z.toFixed(2)}`);
+  for(let x=ax;x>ax-2.4;x-=.1)assert(go(x,player.pos.z));for(let z=player.pos.z;z<a.z1-1.2;z+=.1)assert(go(player.pos.x,z),`round the trestle to the south wall at z ${z.toFixed(2)}`);
+  assert(r.contains(player.pos.x,player.pos.z)&&player.pos.y===0);
+  // Not through the wall beside the arch, from either side.
+  player.pos.set(arch.x0-.9,0,a.z0+1);assert(!r.allowed(arch.x0-.9,a.z0-.3));player.pos.set(arch.x0-.9,0,a.z0-1);assert(!r.allowed(arch.x0-.9,a.z0+.3));
+  for(const [x,z] of [[a.x0+.2,a.cz],[a.x1-.2,a.cz],[a.cx,a.z1-.2]])assert(!r.allowed(x,z),'the office’s walls are solid');
+  // Every map in it is on its walls, within it, and a reader can stand before each; Minard's at its real size.
+  const frames=r.frames.filter(f=>f.annex);assert.equal(frames.length,r.annexHang.length);
+  for(const f of frames){const p=f.g.position;assert(p.x>a.x0&&p.x<a.x1&&p.z>a.z0&&p.z<a.z1&&p.y>1&&p.y+f.face.scale.y/2<a.h-.5,f.key);
+    const x=p.x+Math.sin(f.g.rotation.y)*1.6,z=p.z+Math.cos(f.g.rotation.y)*1.6;player.pos.set(x,0,z);assert(r.allowed(x,z),`a reader can stand before ${f.key}`)}
+  for(const wall of ['west','east']){const on=r.annexHang.filter(e=>e[1]===wall).map(e=>{const f=frames.find(f=>f.key===e[0]);return [e[2]-f.moulding.scale.x/2,e[2]+f.moulding.scale.x/2]});
+    on.forEach(([a0,a1],i)=>{assert(a0>-a.d/2+.4&&a1<a.d/2-.4);if(i)assert(a0>on[i-1][1]+.3,'the maps hang apart')})}
+  const minard=frames.find(f=>f.key==='minard-1869');assert(minard.real&&Math.abs(minard.maxW-.62)<1e-6&&Math.abs(minard.maxH-.3)<1e-6);
+  assert(r.annexHang.filter(e=>e[1]==='west').every(e=>/^(petty|os-|hull)/.test(e[0])),'the survey of Ireland on the west');
+  // The plan chest moved in from the hall; the furniture is solid; the shelf and its books; the cards.
+  for(const t of r.office.tables)assert(!r.allowed(a.cx+t.dx,a.cz+t.dz));assert(!r.allowed(a.cx+r.office.bars.dx,a.cz+r.office.bars.dz));assert(!r.allowed(a.cx+r.office.chest.dx,a.z0+.8));
+  assert(r.allowed(a.cx,a.cz+r.office.base.dz),'the base line is in the floor, walked over');
+  const survey=r.books.filter(b=>b.userData.shelf==='survey');assert(survey.length>=6);for(const b of survey)assert(b.position.z>a.z0&&b.position.z<a.z1);
+  for(const key of ['office','survey','things','base','bars','namebook','drawing','colouring','teachers'])
+    assert.equal(r.cards[key][1].split(/(?<=[a-z0-9”’)I][.!?])\s+(?=[A-ZÁÉÍÓÚ“])/).length,3,`${key}: three sentences`);
+  const link=interactables.find(o=>o.userData.type==='map-link');assert.equal(link.userData.url,'https://libraryafterdark.space/map-room/');
+  assert.match(game,/'drawing-office':'map-room'/);assert.match(game,/survey:arrivalIds\('map-survey'\)/);assert.match(game,/openLink:card=>openLinkCard\(card\)/);
+});
+
+test('places marked on maps in the viewer are on the picture, named and explained',()=>{
+  const {r}=room();assert(Object.keys(r.marks).length>=5);
+  for(const [key,marks] of Object.entries(r.marks)){assert(r.maps[key],key);assert(marks.length>=3,key);
+    for(const [fx,fy,name,note] of marks){assert(fx>0&&fx<1&&fy>0&&fy<1,`${key}: ${name} is on the picture`);assert(name.length>2);assert.match(note,/^[A-Z].*[.]$/,`${key}: ${name}`)}}
+  assert.match(source,/data-act','mark'|dataset\.act='mark'/);assert.match(source,/function goMark\(/);assert.match(source,/map:q\.get\('map'\)/,'a link can open a map');
 });
