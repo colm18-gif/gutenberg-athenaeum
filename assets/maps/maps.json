@@ -322,12 +322,13 @@
   "file": "Korean World Map (1402).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Korean_World_Map_(1402).jpg",
   "width": 2048,
-  "height": 2004,
+  "height": 1916,
   "artist": "Joseon dynasty",
   "date": "1402",
   "licence": "Public domain",
   "description": "Korean World Map (1402)",
-  "credit": "https://i.redd.it/7x8ybwtu0lxz.jpg"
+  "credit": "https://i.redd.it/7x8ybwtu0lxz.jpg",
+  "cropped": "the photograph’s printed caption cut away"
  },
  "tupaia": {
   "file": "Tupaia's map, c. 1769.jpg",

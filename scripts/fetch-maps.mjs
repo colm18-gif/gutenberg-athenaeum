@@ -48,6 +48,8 @@ export const MAPS = [
   // Added 18 December 2026, for teaching: maps from beyond Europe, and not all on paper. The Kangnido (the Ryūkoku copy,
   // 1402) hangs at its real size; Tupaia's chart, a Cheonhado, a Marshallese stick chart and Holm's drawing of the
   // Ammassalik wooden maps lie on the table of maps from elsewhere. Each file's page was read through the Catalogue lookup.
+  // (The Kangnido photograph is the Kyujanggak's copy, with its printed caption: 158 × 168 cm. The caption was cut off by
+  // hand after the download.)
   { key: 'kangnido', file: 'Korean World Map (1402).jpg', minSize: 2000 },
   { key: 'tupaia', file: "Tupaia's map, c. 1769.jpg", minSize: 2000 },
   { key: 'cheonhado', file: 'Cheonhado 天下圖 Color.jpg', minSize: 2000 },
