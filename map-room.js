@@ -408,7 +408,7 @@
   // The room's catalogue, for the page for teachers (scripts/book-pages.mjs reads it, as the room does).
   window.ATHENAEUM_MAP_ROOM={MAPS,SIZES,HOLDERS,CARDS,HANG,TABLE,ELSEWHERE,ANNEX_HANG,MARKS,PROJECTIONS,GROUPS};
   window.createMapRoom=function(options){
-    const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,doorKit=null,
+    const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,doorKit=null,audio=()=>null,
       base='assets/maps/',fetchJson=url=>fetch(url).then(r=>r.ok?r.json():{}),loadTexture=null,onViewerOpen=null,onViewerClose=null,onMapViewed=null,openLink=null}=options;
     // In the west wing's north wall, between the wing's doorway from the Grand Hall and its bookcase.
     const DOOR={x:-21.4,z:-13.45,yaw:0};
@@ -432,6 +432,31 @@
     const LECTERN={x:ROOM.cx+5.5,z:ROOM.cz+3.0},MADE={x:ROOM.cx+8.5,z:ROOM.cz+3.0},OTHER={x:ROOM.cx-7.2,z:ROOM.cz+4.3},PLANE={x:ROOM.cx-4.6,z:ROOM.cz+4.0};
     // The Drawing Office, 18 m by 14, south of the hall through an arch in its south wall, east of the door (under the
     // south gallery, between the door's pilaster and the stair's foot); the plan chest moved there from the hall.
+    // A globe given a turn is heard as it goes round and slows: the rumble of a great ball on its brass meridian, the
+    // tick of the axle's bearing coming slower and slower, and a creak of the stand as it starts. The celestial globe's
+    // ticks ring a little, like the hour circle. Made here from noise and tones, no file.
+    function globeSound(kind){
+      const a=audio();if(!a)return;const {ctx,master}=a;ctx.resume?.();const t0=ctx.currentTime,dur=4.6,rate=ctx.sampleRate;
+      const len=Math.floor(rate*dur),buf=ctx.createBuffer(1,len,rate),d=buf.getChannelData(0);let lo=0;
+      for(let i=0;i<len;i++){lo+=(Math.random()*2-1-lo)*.035;d[i]=lo*3}
+      const src=ctx.createBufferSource();src.buffer=buf;const band=ctx.createBiquadFilter();band.type='lowpass';
+      band.frequency.setValueAtTime(420,t0);band.frequency.exponentialRampToValueAtTime(90,t0+dur);
+      const g=ctx.createGain();g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.32,t0+.25);
+      g.gain.exponentialRampToValueAtTime(.0001,t0+dur);src.connect(band).connect(g).connect(master);src.start(t0);src.stop(t0+dur);
+      // The creak of the stand.
+      const c=ctx.createOscillator(),cg=ctx.createGain();c.type='sawtooth';c.frequency.setValueAtTime(140,t0);
+      c.frequency.linearRampToValueAtTime(95,t0+.45);const cf=ctx.createBiquadFilter();cf.type='bandpass';cf.frequency.value=700;cf.Q.value=6;
+      cg.gain.setValueAtTime(.0001,t0);cg.gain.exponentialRampToValueAtTime(.06,t0+.08);cg.gain.exponentialRampToValueAtTime(.0001,t0+.5);
+      c.connect(cf).connect(cg).connect(master);c.start(t0);c.stop(t0+.55);
+      // The bearing's ticks, slowing with the globe (its speed falls from 1.6 by .35 a second).
+      const ring=kind==='celestial';let at=.3,speed=1.6;
+      while(at<dur-.1&&speed>.12){
+        const o=ctx.createOscillator(),og=ctx.createGain(),when=t0+at;o.type=ring?'sine':'triangle';
+        o.frequency.setValueAtTime(ring?1320:520,when);const v=.05*speed/1.6+.01;
+        og.gain.setValueAtTime(.0001,when);og.gain.exponentialRampToValueAtTime(v,when+.005);og.gain.exponentialRampToValueAtTime(.0001,when+(ring?.35:.06));
+        o.connect(og).connect(master);o.start(when);o.stop(when+(ring?.4:.08));
+        const gap=.42/speed;at+=gap;speed=Math.max(0,1.6-.35*at)}
+    }
     const ARCH={x0:ROOM.cx+2.1,x1:ROOM.cx+4.5,h:3.2};
     const ANNEX={cx:ROOM.cx+3.3,cz:ROOM.cz+ROOM.d/2+7,w:18,d:14,h:6};Object.assign(ANNEX,{x0:ANNEX.cx-ANNEX.w/2,x1:ANNEX.cx+ANNEX.w/2,z0:ROOM.cz+ROOM.d/2,z1:ROOM.cz+ROOM.d/2+ANNEX.d});
     // Its furniture, from its middle: two drawing tables, Colby's bars on a trestle, the base line in the floor, the name
@@ -838,7 +863,9 @@
       const sky=add(own(new THREE.PlaneGeometry(aw-4,1.6)),own(new THREE.MeshBasicMaterial({color:0xb8c4cc})),ax,ah-.02,az-2.5,root);sky.rotation.x=Math.PI/2;
       for(let i=-6;i<=6;i+=1.5)box(.06,.06,1.62,MAT.darkWood,ax+i,ah-.05,az-2.5,root);
       // The arch: oak jambs and a lintel through the wall, and a sign over it on each side.
-      for(const x of [ARCH.x0-.07,ARCH.x1+.07])box(.14,ARCH.h+.1,.44,oak,x,(ARCH.h+.1)/2,a.z0,root);box(ARCH.x1-ARCH.x0+.28,.2,.44,oak,ax,ARCH.h+.1,a.z0,root);
+      // The frame stands a little into the opening and below the lintel's wall, so no face of it lies in a face of the wall
+      // (they flickered against each other).
+      for(const x of [ARCH.x0-.06,ARCH.x1+.06])box(.16,ARCH.h+.08,.46,oak,x,(ARCH.h+.08)/2,a.z0,root);box(ARCH.x1-ARCH.x0+.32,.24,.46,oak,ax,ARCH.h+.06,a.z0,root);
       mark(sign(root,'THE DRAWING OFFICE','Maps of things · the survey of Ireland',2.3,.42,ax,3.62,a.z0-.24),card('office')).rotation.y=Math.PI;
       mark(sign(root,'THE MAP ROOM','Through the arch, the hall of maps',2.3,.42,ax,3.62,a.z0+.24),card('sign'));
       // The maps, with their plates, and a sign over each wall.
@@ -945,7 +972,7 @@
       if(data.type==='map-door'){through(data,enter);return true}
       if(data.type==='map-exit'){through(data,()=>{move(DOOR.x+Math.sin(DOOR.yaw)*1.9,DOOR.z+Math.cos(DOOR.yaw)*1.9,DOOR.yaw+Math.PI);playSample?.('doorOpen',.8,1);showNotice('The west wing again.',3)});return true}
       if(data.type==='map-view'){viewer.open(data.key);playSample?.('pageTurn',.6,1);return true}
-      if(data.type==='map-globe'){const i=GLOBES.findIndex(g=>g.key===data.globe);if(spinning[i])spinning[i].speed=1.6;showNotice(`${data.title}: ${data.author}`,10);return true}
+      if(data.type==='map-globe'){const i=GLOBES.findIndex(g=>g.key===data.globe);if(spinning[i])spinning[i].speed=1.6;globeSound(data.globe);showNotice(`${data.title}: ${data.author}`,10);return true}
       if(data.type==='map-card'){showNotice(`${data.title}: ${data.author}`,10);return true}
       if(data.type==='map-link'){if(openLink)openLink({kicker:'THE MAP ROOM',title:data.title,text:data.author,url:data.url,label:'Open the page for teachers'});else showNotice(`${data.title}: ${data.author}`,10);return true}
       if(data.type==='map-projection'){const proj=showProjection(projectionIndex+1);playSample?.('pageTurn',.5,.9);showNotice(`${proj.name}, ${proj.when}: ${proj.card}`,12);analytics?.track('Map Viewed',{map:'projection-'+proj.key});return true}

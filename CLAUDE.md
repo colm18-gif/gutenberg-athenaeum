@@ -997,7 +997,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   (Ptolemy, the two Orteliuses, Hondius, Speed, Cellarius), and the map table Snow's and Stevenson's at real size. Above
   the gallery, under a sign NOT TO SCALE, hang the maps with no size given (al-Idrisi, Schiaparelli, Riccioli, the
   Bellman's; `reach` 11). Two globes at the size of Coronelli's for Louis XIV (3.87 m; terrestrial with today's coasts,
-  celestial with hall-ceiling.js's `FIGURES`; TURN IT spins them), the world in two hemispheres laid in the floor
+  celestial with hall-ceiling.js's `FIGURES`; TURN IT spins them, heard as they go: `globeSound`, a rumble, a creak of the stand and the bearing ticking slower as the globe stops, the celestial's ticks ringing; made from noise and tones on the `audio` game.js passes in, no file), the world in two hemispheres laid in the floor
   between them, a dome over the middle (night sky, a rose at the crown, the eight Mediterranean winds round its foot),
   a chandelier (three lights in all), a bench before the wall maps and two chairs at the table (seats), a plan chest.
   Each map's card is in `MAPS`; looking at one opens the map viewer (zoom, drag, pinch; arrows walk round the room's
@@ -1046,7 +1046,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   for teachers): an annex 18 m by 14 south of the hall (`ANNEX`, x −425.7 to −407.7, z −50 to −36), built and freed with
   the room, through an arch (`ARCH`, 2.4 m wide, 3.2 high) in the hall's south wall between the door's pilaster and the
   stair's foot; the hall's south wall and dado are built in pieces round it, and `contains`, `floorAt` and `allowed` take
-  in the annex (the reader crosses only between the jambs, on the floor). `?room=drawing-office` (`thematic-maps`,
+  in the annex (the reader crosses only between the jambs, on the floor). The arch's oak frame stands 2 cm into the opening and below the wall over it, so none of its faces lies in a face of the wall (they flickered). `?room=drawing-office` (`thematic-maps`,
   `survey-of-ireland`) arrives inside it. East wall, MAPS OF THINGS (`ANNEX_HANG`, in the order made): Hondius's map of
   religions (1607), Halley's isogonic chart (1701), Woodbridge's isothermal chart (1823), Minard's Russian campaign (1869,
   62 × 30 cm, at its real size) and Booth's poverty map (sheet 6, LSE); west wall, THE SURVEY OF IRELAND: Petty's
