@@ -1490,7 +1490,10 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   library-visitors-book.colm18.workers.dev with KV storage. Never touch the owner's other worker, `theaijournal-mcp`.
   Secrets live in GitHub (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, optionally `VISITORS_BOOK_ADMIN_TOKEN`);
   never ask for tokens to be pasted into chat.
-- Analytics: Plausible, with an allow-list of event names in `analytics.js`.
+- Analytics: Umami Cloud (events, from an allow-list of names in `analytics.js`) and Cloudflare Web Analytics (page views).
+  The library is one page, so each place a reader settles in for three seconds is also sent to Umami as a page view at
+  `/room/<place>` (`libraryAnalytics.view`, from game.js's room timer, 18 December 2026): without them every visit read
+  as a bounce of 0 s. Bounce rate, visit duration and the Pages report follow rooms from that day on.
 
 ## Owner's wishes
 
