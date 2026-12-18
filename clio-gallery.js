@@ -340,10 +340,10 @@
     function buildPrivate(gilt){
       const s=onWall('east',PRIVATE.at),g=new THREE.Group();g.position.set(s.x,0,s.z);g.rotation.y=s.yaw;g.name='clio-private';root.add(g);
       const data={type:'cliogallery-private',title:'Private',author:'Clio’s own little room, where her tray is kept. It is private: nobody goes in, not even the librarian. The pussycat on the door says so, and so would she.',action:'KNOCK'};
-      const {w,h}=PRIVATE,paint=std({color:0xe8dcc0,roughness:.7}),trim=MAT.darkWood||std({color:0x3a2616,roughness:.6});
+      const {w,h}=PRIVATE,paint=std({color:0x76664a,roughness:.85}),trim=MAT.darkWood||std({color:0x3a2616,roughness:.6});
       for(const sx of [-1,1])box(.06,h+.06,.05,trim,sx*(w/2+.03),(h+.06)/2,.025,g);box(w+.18,.07,.06,trim,0,h+.06,.03,g);
       const leaf=mark(box(w,h,.04,paint,0,h/2,.03,g),data);
-      for(const [py,ph] of [[.27,.3],[.74,.42]])box(w-.16,ph,.012,std({color:0xdccfb0,roughness:.75}),0,py,.056,g);
+      for(const [py,ph] of [[.27,.3],[.74,.42]])box(w-.16,ph,.012,std({color:0x6a5a40,roughness:.9}),0,py,.056,g);
       const knob=add(own(new THREE.SphereGeometry(.035,12,8)),gilt,w/2-.1,.5,.08,g);mark(knob,data);
       // The pussycat: a sitting cat in black on a round brass plate, like the sign on any door that is nobody else's business.
       const cat=own(canvasTexture((c,W,H)=>{const r=W/2;c.fillStyle='#c9a24a';c.beginPath();c.arc(r,r,r-2,0,7);c.fill();c.strokeStyle='#7a5a1e';c.lineWidth=6;c.beginPath();c.arc(r,r,r-6,0,7);c.stroke();
@@ -353,11 +353,11 @@
         c.fillStyle='#f1ede4';for(const sx of [-1,1]){c.beginPath();c.ellipse(r+sx*11,r+58,8,5,0,0,7);c.fill()}},128,128));
       const plate=add(own(new THREE.CircleGeometry(.11,28)),std({map:cat,metalness:.25,roughness:.5,emissive:0xffffff,emissiveMap:cat,emissiveIntensity:.35}),0,h-.2,.068,g);mark(plate,data);
       // PRIVATE on a card hung from the knob by a string.
-      const sign=own(canvasTexture((c,W,H)=>{c.fillStyle='#f4ecd8';c.fillRect(0,0,W,H);c.strokeStyle='#8a2a1a';c.lineWidth=4;c.strokeRect(5,5,W-10,H-10);c.fillStyle='#8a2a1a';c.textAlign='center';c.font='bold 30px Georgia';c.fillText('PRIVATE',W/2,H/2+11)},192,64));
-      const card=add(own(new THREE.PlaneGeometry(.21,.07)),std({map:sign,roughness:.9,emissive:0xffffff,emissiveMap:sign,emissiveIntensity:.25}),w/2-.12,.38,.07,g);card.rotation.z=.12;mark(card,data);
-      const string=new THREE.LineSegments(own(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([w/2-.1,.5,.075,w/2-.17,.415,.07,w/2-.1,.5,.075,w/2-.07,.415,.07],3))),own(new THREE.LineBasicMaterial({color:0x8a2a1a})));g.add(string);
+      const sign=own(canvasTexture((c,W,H)=>{c.fillStyle='#fbf6ea';c.fillRect(0,0,W,H);c.strokeStyle='#5e1408';c.lineWidth=6;c.strokeRect(6,6,W-12,H-12);c.fillStyle='#5e1408';c.textAlign='center';c.textBaseline='middle';c.font='bold 66px Arial, Helvetica, sans-serif';c.fillText('PRIVATE',W/2,H/2+3)},320,96));
+      const card=add(own(new THREE.PlaneGeometry(.34,.102)),std({map:sign,roughness:.95,emissive:0xffffff,emissiveMap:sign,emissiveIntensity:.08}),w/2-.2,.37,.07,g);card.rotation.z=.04;mark(card,data);
+      const string=new THREE.LineSegments(own(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([w/2-.1,.5,.075,w/2-.28,.42,.07,w/2-.1,.5,.075,w/2-.12,.42,.07],3))),own(new THREE.LineBasicMaterial({color:0x8a2a1a})));g.add(string);
       // A little light under it: somebody may be in.
-      const glow=add(own(new THREE.PlaneGeometry(w-.06,.12)),own(new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:.16,depthWrite:false,blending:THREE.AdditiveBlending})),0,.006,.1,g);glow.rotation.x=-Math.PI/2;
+      const glow=add(own(new THREE.PlaneGeometry(w-.06,.12)),own(new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:.05,depthWrite:false,blending:THREE.AdditiveBlending})),0,.006,.1,g);glow.rotation.x=-Math.PI/2;
       privateLeaf=leaf}
     function buildAbout(x,z1,gilt){
       const tex=own(canvasTexture((c,W,H)=>{c.fillStyle='#c9a24a';c.fillRect(0,0,W,H);c.strokeStyle='#5a3d16';c.lineWidth=5;c.strokeRect(6,6,W-12,H-12);c.fillStyle='#2a1a08';c.textAlign='center';
