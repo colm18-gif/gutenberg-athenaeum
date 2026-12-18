@@ -1,16 +1,4 @@
-wp Tabula Peutingeriana
-wp Ebstorf Map
-wp Psalter World Map
-wp Fra Mauro map
-wp Cantino planisphere
-wp Henricus Martellus Germanus
-wp Gough Map
-wp Nuremberg Chronicle
-wp T and O map
-wp Leardo map
-commons? Cantino
-commons? Planisfero di Cantino
-commons? Gough Map Bodleian
-commons? Map of Great Britain Gough 1360
-commons? Leardo
-commons? Giovanni Leardo mappamundi
+wp Psalter map
+wp Hereford Mappa Mundi
+commons? Cantino planisphere 1502
+page https://www.bl.uk/collection-items/psalter-world-map

@@ -33,7 +33,18 @@ export const MAPS = [
   { key: 'speed-ireland', file: 'John Speed - The Kingdome of Irland, 1610.jpg', search: 'John Speed Kingdome of Irland' },
   { key: 'ptolemy', file: 'Claudius Ptolemy- The World.jpg', search: 'Ptolemy world map Ulm 1482' },
   { key: 'riccioli', file: 'Riccioli1651MoonMap.jpg', search: 'Riccioli 1651 moon map Almagestum Novum' },
-  { key: 'de-la-cosa', file: '1500 map by Juan de la Cosa.jpg', search: 'Juan de la Cosa map 1500', rotate: -90 }
+  { key: 'de-la-cosa', file: '1500 map by Juan de la Cosa.jpg', search: 'Juan de la Cosa map 1500', rotate: -90 },
+  // Added 18 December 2026, for maps of very different sizes side by side (Matthew Edney's suggestion). The Peutinger
+  // table is 6.75 m long and 35 cm high, so its copies are wider than the rest (`full`, `wall`: the widths wanted).
+  { key: 'peutinger', files: ['TabulaPeutingeriana.jpg', 'Tabula Peutingeriana - Miller.jpg'], search: 'Tabula Peutingeriana complete', exclude: /detail|part|fragment|rubicon|roma|serbia|emona/i, minSize: 8000, full: 6144, wall: 3072 },
+  { key: 'ebstorf', files: ['Ebstorfer Weltkarte 2.jpg', 'Ebstorfer-stich2.jpg'], search: 'Ebstorfer Weltkarte', exclude: /detail|fragment|zoom|kloster|bahnhof/i, minSize: 3000 },
+  { key: 'psalter', files: ['Psalter World Map, c.1265.jpg', 'Psalter Mappa mundi.jpg', 'Psalter world map.jpg'], search: 'Psalter world map 1265', exclude: /dragons|center|paradise|roma|noe|delta|ethiopia/i, minSize: 1500 },
+  { key: 'fra-mauro', files: ['The Carlo Naya Facsimile of the Fra Mauro Mappa Mundi.jpg', 'FraMauroDetailedMap.jpg', 'Fra Mauro World Map, c.1450 (1806 copy).jpg'], search: 'Fra Mauro mappa mundi', exclude: /detail|sector|satellite|caucasus|rossia|mogadishu|museo|inverted|rotated|orientation/i, minSize: 3000 },
+  { key: 'martellus', files: ['Henricus Martellus - Map of the world - 1489 - Yale archive.jpg', 'Martellus-Yale.jpg'], search: 'Henricus Martellus world map Yale', exclude: /inscription|insularium|lacerda/i, minSize: 1300 },
+  { key: 'cantino', files: ['Cantino planisphere (1502).jpg', 'Cantino Planisphere 1502.jpg', 'Cantino planisphere.jpg', 'Planisferio de Cantino.jpg'], search: 'Cantino planisphere 1502', exclude: /detail|crop|brazil|africa|india/i, minSize: 2000 },
+  { key: 'gough', files: ['Gough Kaart (hoge resolutie).jpg', 'GoughMap ca 1360.jpg'], search: 'Gough Map Britain', exclude: /Birmingham|Ordnance|Berkshire/i, minSize: 1000 },
+  { key: 'nuremberg', files: ['Nuremberg Chronicle World Map 1493 Cornell CUL PJM 1002 02.jpg', '1493 map of the world by Hartmann Schedel.jpg', 'Schedel weltkarte.jpg'], search: 'Nuremberg Chronicle world map 1493', exclude: /secunda|asia|india|venice|florence|jerusalem|hierosolima/i, minSize: 3000 },
+  { key: 't-o', files: ['T and O map Guntherus Ziner 1472.jpg', 'Etymologiae Guntherus Ziner 1472.jpg'], search: 'T and O map Guntherus Ziner 1472', exclude: /bw\b/i, minSize: 600 }
 ];
 
 // Pictures for the reading rooms' walls, fetched the same way into assets/pictures (pictures.json for the credits).
@@ -284,8 +295,18 @@ async function fetchAll(MAPS, dir, manifestName, what) {
       if (!response.ok) throw new Error(`${response.status} downloading ${source}`);
       const bytes = Buffer.from(await response.arrayBuffer());
       const image = sharp(bytes, { limitInputPixels: false }).rotate(map.rotate || 0).flatten({ background: '#e8dcc0' });
-      const big = await image.clone().resize({ width: FULL, height: FULL, fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 74, mozjpeg: true }).toBuffer({ resolveWithObject: true });
-      const small = await image.clone().resize({ width: WALL, height: WALL, fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 74, mozjpeg: true }).toBuffer();
+      // A map that asks for wider copies (`full`, `wall`) is fetched again at that width (past Commons's 3840, the original).
+      let image2 = image;
+      if (map.full > FULL) {
+        const data = await api({ ...INFO, iiurlwidth: String(Math.min(map.full, 3840)), titles: page.title });
+        const li = data.query?.pages?.[0]?.imageinfo?.[0], from = map.full > 3840 && li?.width > 3840 ? li.url : li?.thumburl || li?.url;
+        const got = await fetch(from, { headers: HEADERS });
+        if (!got.ok) throw new Error(`${got.status} downloading ${from}`);
+        image2 = sharp(Buffer.from(await got.arrayBuffer()), { limitInputPixels: false }).rotate(map.rotate || 0).flatten({ background: '#e8dcc0' });
+      }
+      const fullWidth = map.full || FULL, wallWidth = map.wall || WALL;
+      const big = await image2.clone().resize({ width: fullWidth, height: fullWidth, fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 74, mozjpeg: true }).toBuffer({ resolveWithObject: true });
+      const small = await image2.clone().resize({ width: wallWidth, height: wallWidth, fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 74, mozjpeg: true }).toBuffer();
       await writeFile(full, big.data); await writeFile(wall, small);
       // A larger copy for zooming, from Commons at that width (or the original, if it is smaller).
       let largeWidth, originalWidth;
