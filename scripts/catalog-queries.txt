@@ -1,17 +1,31 @@
-commons? Kangnido
-commons? Honil Gangni Yeokdae Gukdo Jido
-commons? Da Ming Hun Yi Tu
-commons? Marshall Islands stick chart
-commons? Ammassalik wooden map
-commons? Tenochtitlan 1524 map Nuremberg
-commons? Gyoki map Japan
-commons? Tupaia chart
-commons? Halley isogonic 1701
-commons? Minard Napoleon map 1869
-commons? Booth poverty map London
-commons? Humboldt isotherm map
-commons? Harness 1837 railway Ireland map
-commons? Down Survey Petty map
-commons? Gunter's chain
-commons? theodolite 18th century
-commons? Mollweide projection Tissot
+commons? Gangnido
+commons? Kangnido map 1402
+commons? Honilgangni
+commons? Tenochtitlan map 1524
+commons? Map of Tenochtitlan Cortes
+commons? Ammassalik
+commons? Tasiilaq wooden
+commons? Inuit wooden map
+commons? Tupaia map
+commons? Tupaia's chart
+commons? Cheonhado
+commons? Gyoki
+commons? Nansenbushu
+commons? Mappa Mundi Japan Buddhist
+commons? Codex Mendoza folio 2
+commons? Minard Napoleon
+commons? Booth descriptive map poverty
+commons? Humboldt isothermes
+wp Gangnido
+wp Da Ming Hun Yi Tu
+wp Marshall Islands stick chart
+wp Ammassalik wooden maps
+wp Halley's isogonic map
+wp Cheonhado
+wp Map projection
+wp Tissot's indicatrix
+wp Gunter's chain
+wp Plane table
+wp Theodolite
+wp Copperplate engraving
+wp Lithography
