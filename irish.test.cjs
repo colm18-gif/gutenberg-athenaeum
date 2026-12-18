@@ -80,8 +80,9 @@ test('now and then the White Rabbit runs close by Clio and she chases it to the 
   assert(fs.readFileSync('analytics.js','utf8').includes("'Clio Chases Rabbit'"));
 });
 
-test('the Grand Hall side of every room behind a door is the library’s walnut, with the room’s name gilded on the glass',()=>{
-  const kit=fs.readFileSync('library-doors.js','utf8');assert.match(kit,/const readingRoom=\(title,sub=''\)=>\(\{style:'walnut',color:null/);assert.match(kit,/if\(label&&!gilt\)/,'no brass plate over the gilding');
+test('the Grand Hall side of every room behind a door has the room’s name gilded on the glass, in the room’s colour',()=>{
+  // Walnut until 18 December 2026; since then painted in the colour door-lamps.js gives the room, if it gives one.
+  const kit=fs.readFileSync('library-doors.js','utf8');assert.match(kit,/const readingRoom=\(title,sub=''\)=>\(\{style:'walnut',color:window\.LIBRARY_DOOR_COLOURS\?\.\[title\]\?\?null/);assert.match(kit,/if\(label&&!gilt\)/,'no brass plate over the gilding');
   for(const [file,name] of [['irish-room.js','IRELAND & SCOTLAND'],['periodicals-room.js','THE PERIODICALS ROOM'],['crusoe-island.js','THE BOATHOUSE'],['evening-room.js','THE EVENING ROOM'],['learners-room.js','THE ENGLISH\\nREADING ROOM'],['international-wing.js','THE INTERNATIONAL WING']])
     assert(fs.readFileSync(file,'utf8').includes(`readingRoom?.('${name}'`),file);
 });
