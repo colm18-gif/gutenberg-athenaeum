@@ -129,8 +129,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   on the table; the first time, O'Brien's The Diamond Lens (`obscura-figure`) is left on the table's rim, found for good
   (`athenaeum-obscura-figure`; `?figure`). Its card names Edinburgh's camera obscura on Castlehill (since 1853).
 - The Medicine Room (`medicine-room.js`, x −420, z −140) is behind a door at the south end of the Map Room's east wall
-  (`?room=medicine`), a few steps from Snow's cholera map; `map-room.js` stops its east shelf short (`EAST_SHELF`) to leave
-  that end of the wall clear. A history of medicine on three shelves, `medicine-physic`, `medicine-discovery` and
+  (`?room=medicine`); `map-room.js` stops its east shelf short (`EAST_SHELF`) to leave that end of the wall clear. A history of medicine on three shelves, `medicine-physic`, `medicine-discovery` and
   `medicine-healers` in `data/new-books.js`. In the middle, under glass, the
   facsimile of Vesalius's Fabrica of 1543 (`vesalius-book.js`) lies open at the skeletons of pages 164 and 165: its title,
   the portrait and eleven pages from Wikimedia Commons (`assets/vesalius`, chosen from a survey), named for their page in
@@ -986,20 +985,35 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
 - The Kipling bookcase (`kipling-shelf.js`) stands against the Grand Hall's west wall in the south-west corner (x −18.54,
   z 29.1, south of the Horologist's round door; `?room=kipling`): Rudyard Kipling's books face-out in the order he
   published them, four shelves of three, from the shelf `kipling` in `data/new-books.js`, under a brass plate whose card says where his other books are. Added after the Kipling Society wrote in.
-- The Map Room (`map-room.js`, x −420, z −60) is behind a door in the west wing's north wall (x −21.4; `?room=maps`): twenty
-  old maps hung edge to edge (Mercator, Waldseemüller, the Hereford Mappa Mundi, Piri Reis, the Catalan Atlas, Ricci,
-  John Snow's cholera map and William Smith's on the map table…), each with a card in `MAPS`. Looking at one opens the
-  map viewer (zoom, drag, pinch; arrows walk round the room's maps; Escape puts it back). The viewer gives each map its real
+- The Map Room (`map-room.js`, x −420, z −60, 26 m by 20, walls 10 m; `?room=maps`): a great hall behind a door in the west
+  wing's north wall (x −21.4), rebuilt on 18 December 2026 (the owner's wish, for it to be the library's jewel, and Matthew
+  Edney's suggestion that the maps be shown at their correct relative sizes, to show wall maps against atlas maps). Below
+  its gallery (y 4.5, all round, no stair: the atlases' cases are painted on its east and west walls) every map with a
+  size in `SIZES` hangs at its real size (`realSize`; the Ricci copy at the 1602 printing's size), foot just above the
+  dado or centred at eye height if small, with a brass plate saying its size, and a brass rule in tenths of a metre along
+  the dado: the north wall holds the wall maps in the order they were made (Hereford, Waldseemüller, Mercator, Ricci,
+  Smith, between pilasters), the west the maps drawn by hand (de la Cosa, Piri Reis, and the Catalan Atlas's six leaves
+  at their real size, left plain, in a case under its photograph, a detail not to scale), the east the atlas maps
+  (Ptolemy, the two Orteliuses, Hondius, Speed, Cellarius), and the map table Snow's and Stevenson's at real size. Above
+  the gallery, under a sign NOT TO SCALE, hang the maps with no size given (al-Idrisi, Schiaparelli, Riccioli, the
+  Bellman's; `reach` 11). Two globes at the size of Coronelli's for Louis XIV (3.87 m; terrestrial with today's coasts,
+  celestial with hall-ceiling.js's `FIGURES`; TURN IT spins them), the world in two hemispheres laid in the floor
+  between them, a dome over the middle (night sky, a rose at the crown, the eight Mediterranean winds round its foot),
+  a chandelier (three lights in all), a bench before the wall maps and two chairs at the table (seats), a plan chest.
+  Each map's card is in `MAPS`; looking at one opens the map viewer (zoom, drag, pinch; arrows walk round the room's
+  maps; Escape puts it back). The viewer gives each map its real
   size (`SIZES`, centimetres across and down, from the holders' catalogues and standard accounts; a map with no
-  well-attested size is left out) with a drawing of it beside a reader 1.7 m tall, and All to scale lays every sized map
-  out at one scale (a picture of only part of a thing, `part`, is a plain sheet there). Its credit names who holds the
-  original or the copy photographed (`HOLDERS`, from each file's Source on Commons, which `scripts/fetch-maps.mjs` now
-  keeps in `maps.json` as `credit`), and the Hereford Mappa Mundi's points to the Mappa Mundi Trust's own site
-  (29 November 2026, suggested by a map curator). The images are public-domain
-  files from Wikimedia Commons, fetched by `scripts/fetch-maps.mjs` (Map images workflow) into `assets/maps`
-  (`<key>.jpg` for the viewer, `<key>-wall.jpg` for the frame, `maps.json` for the credits); the Bellman's blank chart
-  from the Snark is drawn there instead. New maps: add them to the script, then to `MAPS` and `HANG`. Shelves
-  `map-voyages`, `map-makers` and `map-lands` in `data/new-books.js`.
+  well-attested size is left out, and hangs above the gallery) with a drawing of it beside a reader 1.7 m tall, and All
+  to scale lays every sized map out at one scale (a picture of only part of a thing, `part`, is a plain sheet there).
+  Its credit names who holds the original or the copy photographed (`HOLDERS`, from each file's Source on Commons,
+  which `scripts/fetch-maps.mjs` keeps in `maps.json` as `credit`), and the Hereford Mappa Mundi's points to the Mappa
+  Mundi Trust's own site (29 November 2026, suggested by a map curator). The images are public-domain files from
+  Wikimedia Commons, fetched by `scripts/fetch-maps.mjs` (Map images workflow) into `assets/maps` (`<key>.jpg` for the
+  viewer, `<key>-wall.jpg` for the frame, `maps.json` for the credits); the Bellman's blank chart from the Snark is
+  drawn there instead. New maps: add them to the script, then to `MAPS`, `HANG` and, with a well-attested size, `SIZES`
+  (`map-room.test.cjs` checks real sizes, overlaps, pilasters, the Medicine Room's door and that a reader can stand
+  before each). The kit locker to the explorers' anteroom is in its north-west corner (exploration.js `LOCKER`).
+  Shelves `map-voyages` and `map-lands` either side of the door, `map-makers` on the east wall, in `data/new-books.js`.
 - The Antipodes (`antipodes.js`, x −330, z −290; the well at x −330, z −420) is reached through the Earth, not a door: turn
   the great globe in the middle of the Grand Hall (x 0, z −9.6) and a trapdoor opens at its foot; stepping in, the reader
   falls down a well like Alice's (shelves, cupboards, maps on pegs, the marmalade jar) past the glowing centre, turns over,

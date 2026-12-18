@@ -39,7 +39,7 @@
     'austen-room':['The Grand Hall’s west wall, between the gramophone and the botanist’s portrait.'],
     'within-room':['The card catalogue against the Grand Hall’s west wall. Pull more than one drawer.'],
     'daily-room':['The door at the north end of the Grand Hall’s west wall. It is a different room every day.'],
-    'map-room':['The west wing’s north wall. Twenty maps, edge to edge.'],
+    'map-room':['The west wing’s north wall. A great hall of maps, each at its real size.'],
     'learners-room':['The west wing’s south wall, the green door.'],
     'lost-property':['Ring the bell at the book lift in the west wing’s south wall.'],
     'evening-room':['The east wing’s south wall, the red door.'],
@@ -104,7 +104,7 @@
   ];
   // ---------- The explorers' anteroom ----------
   const ANTE={cx:1320,cz:320,w:12,d:9,h:5};
-  const LOCKER={x:-428.45,z:-66.2,yaw:Math.PI/2};
+  const LOCKER={x:-432.45,z:-68,yaw:Math.PI/2};
   const DEPARTURES=[
     ['20 September 1519','Sanlúcar de Barrameda','Magellan’s five ships, Antonio Pigafetta aboard to keep the account'],
     ['14 May 1804','Camp Dubois, on the Mississippi','Lewis and Clark’s Corps of Discovery, up the Missouri'],

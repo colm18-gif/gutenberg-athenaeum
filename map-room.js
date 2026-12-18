@@ -1,9 +1,12 @@
-// The Map Room: a room off the west wing, behind a door in its north wall, hung edge to edge with old maps of the world
-// (public-domain images from Wikimedia Commons, fetched by scripts/fetch-maps.mjs into assets/maps). Any map can be
-// taken down and looked at closely in the map viewer, zoomed and panned, with a card on who made it and why it
-// matters. Three shelves: voyages of discovery, maps and their makers, and lands that are not on any map. A great
-// map table in the middle with two maps that changed things laid on it, and two chairs. Like the other rooms behind
-// doors, nothing is built until the reader walks up to it, and it is freed a little while after they leave.
+// The Map Room: a great hall off the west wing, behind a door in its north wall (public-domain images from Wikimedia
+// Commons, fetched by scripts/fetch-maps.mjs into assets/maps). Below its gallery every map whose size is known hangs at
+// its real size, so that a wall map can be seen beside an atlas map (Matthew Edney's suggestion, December 2026): the
+// printed and painted wall maps on the north wall, the charts and manuscripts drawn by hand on the west, the maps from
+// atlases and books on the east and on the table, and above the gallery, marked NOT TO SCALE, the maps whose size is not
+// given here. Two great globes stand either side of the world laid in the floor, under a dome. Any map can be taken down
+// and looked at closely in the map viewer. Three shelves: voyages of discovery, maps and their makers, and lands that
+// are not on any map. Like the other rooms behind doors, nothing is built until the reader walks up to it, and it is
+// freed a little while after they leave.
 (function(){
   'use strict';
 
@@ -85,26 +88,38 @@
   // A reader standing, as a path 170 units tall (feet at y 170), for the drawings to scale.
   const FIGURE='M50 0a12 12 0 1 1 0 24a12 12 0 1 1 0-24M38 29h24l8 60h-8l-5-38v119h-10v-70h-2v70h-10V51l-5 38h-8z';
   const CARDS={
-    sign:['The Map Room','Maps of the world as it was known, and as it was imagined, from the Middle Ages to the age of the surveyors. Look at any map and it will come down for you to read closely.'],
-    glass:['A reading glass','For the small print at the edges of old maps, where the sea monsters live. Any map on these walls can be looked at closely: just look at it.'],
-    dividers:['A pair of dividers','Brass map dividers, for walking distances across a chart one step at a time. Set them to a league on the scale and count.'],
-    rose:['The compass rose','Painted on the ceiling, as on the old charts: thirty-two points, north marked with a fleur-de-lis, east with a cross for Jerusalem.']};
+    sign:['The Map Room','Maps of the world as it was known and as it was imagined, from the Middle Ages to the age of the surveyors. Below the gallery every map hangs at its real size, so the great wall maps can be set against the maps from books. Look at any map and it will come down for you to read closely.'],
+    wall:['Wall maps','Wall maps were made to be seen from across a room: printed ones came on many sheets, engraved or cut in wood, to be pasted together and hung, Waldseemüller’s on twelve, Mercator’s on eighteen and Smith’s on fifteen. The Hereford map was drawn on a single skin to hang in its cathedral. Maps that hang on walls fade, crack and are thrown away, which is why Waldseemüller’s is known from one copy.'],
+    manuscript:['One of a kind','Drawn and painted by hand, each of these is the only one of its kind. Juan de la Cosa and Piri Reis drew theirs on skins, and the Catalan Atlas was painted on leaves of vellum. They were made for kings, admirals and pilots, not for sale.'],
+    book:['Maps from books','Atlas maps were printed to be bound into books, a sheet folded down the middle, so none could be much larger than the book opened flat. Ortelius’s Theatrum of 1570, often called the first modern atlas, put maps of one size together as a volume, and his two maps here hang at that size. Set them beside the wall maps across the hall: the difference is the difference between a book and a wall.'],
+    upper:['Not to scale','These maps hang at no particular size, because their own is not given here: a plate from a book whose edition is uncertain, a copy pieced together from a manuscript’s pages, a chart drawn for the library. Below the gallery every map is at its real size. Look at any of them closely all the same.'],
+    rule:['At their real size','Every map below the gallery hangs at its real size, and a brass rule marked in tenths of a metre runs along the dado under them to measure them by. The maps on the table are at their real size too. A reader standing in front of one is the best scale of all.'],
+    catalan:['The Catalan Atlas, at its real size','The Catalan Atlas is six leaves of vellum, each about fifty centimetres wide and sixty-five high, mounted on boards that fold like a screen; this case shows them at that size, left plain. The photograph above is a detail of one leaf, Mansa Musa and the Sahara, and is not to scale. The atlas is in the Bibliothèque nationale de France.'],
+    terrestrial:['The terrestrial globe','Vincenzo Coronelli made a pair of globes for Louis XIV, finished in 1683, each 3.87 metres across; they are now in the Bibliothèque nationale de France. This one is made to the same size, with the coasts as the library knows them today. Give it a turn.'],
+    celestial:['The celestial globe','Coronelli’s pair had a celestial globe as well as a terrestrial one, of the same size. This one shows the stars the library’s ceiling shows, with the ecliptic in gold and the hours of right ascension in brass. Give it a turn and the heavens go round.'],
+    floor:['The world in the floor','In the Citizens’ Hall of Amsterdam’s town hall, now the Royal Palace, the world is laid in the marble floor for everyone to walk across. This one is the library’s own, two hemispheres in marble and brass. The coasts are those of today, which no map on these walls quite agrees with.'],
+    dome:['The dome','Painted with the night sky, a rose of thirty-two points at its crown, as on the old charts, and the names of the eight winds of the Mediterranean round its foot. Tramontana blows from the north, Levante from the east, Ostro from the south and Ponente from the west. The others come between.'],
+    gallery:['The gallery','The atlases are kept up here, closed and flat, as atlases should be. There is no stair for readers; the librarian has the only ladder. Their maps are the ones below, at the size their pages allow.'],
+    table:['The map table','Two maps folded into books, laid under glass at their real size: Snow’s cholera map, and the map of Treasure Island. Snow’s is not much larger than a page; Stevenson’s is smaller than a hand.'],
+    chest:['A plan chest','Wide, shallow drawers for maps kept flat, as map libraries keep them, because a rolled map wants to stay rolled and a folded one tears along its folds. The drawers are labelled by sea and by century. One is marked TERRA INCOGNITA and is empty.'],
+    glass:['A reading glass','For the small print at the edges of old maps, where the sea monsters live. Any map in this hall can be looked at closely: just look at it.'],
+    dividers:['A pair of dividers','Brass map dividers, for walking distances across a chart one step at a time. Set them to a league on the scale and count.']};
 
-  // Where each map hangs: the wall, its centre along the wall (offset from the room's middle), its height, and the
-  // largest it may be. Each is fitted to its own shape once its image arrives.
+  // Where each map hangs: [key, wall, its centre along the wall from the room's middle, and, for the maps above the
+  // gallery and the Catalan detail only, the height of its centre and the largest it may be]. Every other map hangs at
+  // its real size (SIZES), its foot on the line just above the dado, or centred at eye height if it is small.
   const HANG=[
-    // the north wall: the great world maps, in two tiers
-    ['mercator','north',0,2.55,5.2,2.9],['waldseemuller','north',-5.7,2.55,4,2.7],['hondius','north',5.7,2.55,4,2.7],
-    ['ortelius','north',-4.6,5.05,3.4,1.55],['ptolemy','north',0,5.05,3.4,1.55],['de-la-cosa','north',4.6,5.05,3.4,1.55],
-    // the west wall, above the voyages: maps of the oceans and of the world seen from elsewhere
-    ['piri-reis','west',-4.2,4.6,2.6,1.8],['catalan','west',-1.4,4.6,2.6,1.8],['pacific','west',1.4,4.6,2.6,1.8],['ricci','west',4.2,4.6,2.6,1.8],
-    // the east wall, above the mapmakers: the older ways of drawing the world
-    ['hereford','east',-4.2,4.6,2.6,1.8],['idrisi','east',-1.4,4.6,2.6,1.8],['speed-ireland','east',1.4,4.6,2.6,1.8],['cellarius','east',4.2,4.6,2.6,1.8],
-    // the south wall, either side of the door, above the lands not on any map
-    ['treasure-island','south',-6.2,4.6,2.4,1.8],['snark','south',-3.4,4.6,2.4,1.8],['mars','south',3.4,4.6,2.4,1.8],['riccioli','south',6.2,4.6,2.4,1.8]
+    // the north wall: the wall maps, in the order they were made
+    ['hereford','north',-10],['waldseemuller','north',-5],['mercator','north',0],['ricci','north',5],['smith','north',10],
+    // the west wall: one of a kind, drawn by hand (the kit locker is in its north end)
+    ['de-la-cosa','west',-4.5],['piri-reis','west',-1.3],['catalan','west',2.5,2.42,.9,.68],
+    // the east wall: maps from atlases (its south end holds the mapmakers' shelf and the Medicine Room's door)
+    ['ptolemy','east',8.4],['ortelius','east',7.15],['pacific','east',5.9],['hondius','east',4.65],['speed-ireland','east',3.4],['cellarius','east',2.15],
+    // above the gallery: the maps whose size is not given here
+    ['idrisi','north',-6.5,7.1,3.8,1.9],['mars','north',6.5,7.1,3,1.9],['riccioli','south',-6.5,7.1,2.2,2.2],['snark','south',6.5,7.1,2.8,2]
   ];
-  // Two maps that changed things, laid flat on the map table under glass.
-  const TABLE=[['snow',-.95],['smith',.95]];
+  // Two maps folded into books, laid flat on the map table under glass at their real size.
+  const TABLE=[['snow',-.42],['treasure-island',.42]];
   const ORDER=[...HANG.map(h=>h[0]),...TABLE.map(t=>t[0])];
 
   // ---------- the map viewer ----------
@@ -229,16 +244,22 @@
       base='assets/maps/',fetchJson=url=>fetch(url).then(r=>r.ok?r.json():{}),loadTexture=null,onViewerOpen=null,onViewerClose=null,onMapViewed=null}=options;
     // In the west wing's north wall, between the wing's doorway from the Grand Hall and its bookcase.
     const DOOR={x:-21.4,z:-13.45,yaw:0};
-    const ROOM={cx:-420,cz:-60,w:18,d:14,h:6};
+    // The hall: 26 m by 20, its walls 10 m high under a coffered ceiling, with a dome over the middle and a gallery
+    // all round at 4.5 m (for the atlases; no reader goes up). Below the gallery every map hangs at its real size.
+    const ROOM={cx:-420,cz:-60,w:26,d:20,h:10};
+    const GALLERY={y:4.5,depth:1.1},DOME={r:5.5},BASE=1.12;
     const PRELOAD=8,KEEP=25;
     // The east wall's shelf, from its middle (along the wall from the room's centre, southwards) and its length: it leaves
     // the wall's south end clear for the door to the Medicine Room.
-    const EAST_SHELF={z:-1.3,length:7};
-    // Its own side of the door: oak, with a fanlight lit warm from the map table.
+    const EAST_SHELF={z:2.2,length:5.4};
+    // The two great globes, either side of the world laid in the floor, and the table of maps from books.
+    const GLOBES=[{key:'terrestrial',dx:-6.5,dz:-2},{key:'celestial',dx:6.5,dz:-2}],GLOBE_R=1.935,GLOBE_Y=BASE-.12+GLOBE_R;
+    const TABLE_AT={dz:3.2},BENCH_AT={dz:-6.6},CHEST_AT={along:6.6},CASE_AT={along:2.5};
+    // Its own side of the door: oak, with a fanlight lit warm from the hall.
     const DOOR_LOOK={style:'walnut',color:0x6b4a2a,fanColor:0xffc878,width:1.9,height:3.1};
     const through=(data,go)=>doorKit&&data.kit?doorKit.pass(data.kit,data,go):go();
     let root=null,time=0,lastNeeded=-1e9,manifest={},manifestAsked=false;
-    const owned=[],ours=[],books=[],blockers=[],frames=[];
+    const owned=[],ours=[],books=[],blockers=[],frames=[],spinning=[];
     const own=thing=>{owned.push(thing);return thing};
     function add(geometry,material,x,y,z,parent){const m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);parent.add(m);return m}
     const box=(w,h,d,material,x,y,z,parent)=>add(own(new THREE.BoxGeometry(w,h,d)),material,x,y,z,parent);
@@ -249,9 +270,12 @@
     const card=key=>({type:'map-card',title:CARDS[key][0],author:CARDS[key][1],action:'READ'});
     const viewer=createViewer({base,manifest:()=>manifest,onOpen:onViewerOpen,onClose:onViewerClose,onView:key=>{analytics?.track('Map Viewed',{map:key});return onMapViewed?.(key)}});
     function askManifest(){if(manifestAsked)return;manifestAsked=true;Promise.resolve().then(()=>fetchJson(`${base}maps.json`)).then(data=>{manifest=data&&typeof data==='object'?data:{};if(root)for(const f of frames)dress(f)}).catch(()=>{manifestAsked=false})}
+    // A little seeded randomness, so the drawn things look the same on every visit.
+    const seeded=seed=>()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+    const repeat=(texture,x,y)=>{if(!texture)return texture;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat?.set(x,y);return texture};
 
     function sign(parent,text,sub,w,h,x,y,z){
-      const map=own(canvasTexture((c,W,H)=>{c.fillStyle='#1d2a24';c.fillRect(0,0,W,H);c.strokeStyle='#c9a45a';c.lineWidth=4;c.strokeRect(8,8,W-16,H-16);c.fillStyle='#f1e2b8';c.textAlign='center';let size=30;c.font=`bold ${size}px Georgia`;while(c.measureText(text).width>W-40&&size>14){size-=2;c.font=`bold ${size}px Georgia`}c.fillText(text,W/2,sub?50:H/2+11);if(sub){c.font='italic 20px Georgia';c.fillText(sub,W/2,82)}},560,sub?104:72));
+      const map=own(canvasTexture((c,W,H)=>{c.fillStyle='#1d2a24';c.fillRect(0,0,W,H);c.strokeStyle='#c9a45a';c.lineWidth=4;c.strokeRect(8,8,W-16,H-16);c.fillStyle='#f1e2b8';c.textAlign='center';let size=30;c.font=`bold ${size}px Georgia`;while(c.measureText(text).width>W-40&&size>14){size-=2;c.font=`bold ${size}px Georgia`}c.fillText(text,W/2,sub?50:H/2+11);if(sub){let s=20;c.font=`italic ${s}px Georgia`;while(c.measureText(sub).width>W-40&&s>11){s-=1;c.font=`italic ${s}px Georgia`}c.fillText(sub,W/2,82)}},560,sub?104:72));
       return add(own(new THREE.PlaneGeometry(w,h)),own(new THREE.MeshStandardMaterial({map,emissive:0x2a2414,emissiveIntensity:.3,roughness:.85})),x,y,z,parent);
     }
 
@@ -261,15 +285,32 @@
       return GROUPS.map(group=>({...group,books:[...new Set([...group.ids,...(arrivals[group.key]||[])])].map(id=>{const [title,author]=RECORDS[id]||[];return findBook(id,title?{id,title,author}:null)}).filter(Boolean).slice(0,ROOM_FOR[group.key])}));
     }
 
+    // ---------- each map's size in the hall ----------
+    // A map with a size in SIZES hangs at that size (the Ricci copy at the size of the 1602 printing); the Catalan Atlas's
+    // photograph is a detail, and the maps hung above the gallery have no size given here: those carry their own space.
+    const realSize=key=>!!SIZES[key]&&key!=='catalan';
+    function space(entry){const [key,,,,mw,mh]=entry;if(mw)return [mw,mh];const [w,h]=SIZES[key];return [w/100,h/100]}
+    function centreY(entry){const [,,,y]=entry;return y!=null?y:Math.max(1.62,BASE+space(entry)[1]/2)}
+    const fmt=n=>n>=100?`${(n/100).toFixed(2).replace(/\.?0+$/,'')} m`:`${n} cm`;
+    function plateText(key){
+      const size=SIZES[key];
+      if(key==='ricci')return 'The 1602 printing’s size, 3.65 × 1.82 m; the copy is later';
+      if(key==='catalan')return 'A detail of one leaf: not to scale';
+      if(!realSize(key))return 'Its size is not given here: not to scale';
+      return `${fmt(size[0])} × ${fmt(size[1])}: its real size`;
+    }
+    const shortMaker=key=>MAPS[key][1].split(/[;,]/).filter(s=>/\d{3,4}/.test(s)).slice(-1)[0]?.trim()||'';
+
     // ---------- the door, in the west wing ----------
     function buildDoor(){
       const g=new THREE.Group();g.name='map-room-door';g.position.set(DOOR.x,0,DOOR.z);g.rotation.y=DOOR.yaw;scene.add(g);
-      const data={type:'map-door',title:'The Map Room',author:'Old maps of the world, to be looked at closely, and the books of the voyages they came from.',action:'ENTER'};
-      if(!doorKit?.hang(g,{data,mark:markDoor,...DOOR_LOOK,...doorKit.readingRoom?.('THE MAP ROOM','Charts, atlases and voyages')}))markDoor(add(new THREE.BoxGeometry(1.9,3.1,.14),new THREE.MeshStandardMaterial({color:DOOR_LOOK.color,roughness:.7}),0,1.55,.08,g),data);
+      const data={type:'map-door',title:'The Map Room',author:'A great hall of old maps, each hung at its real size, and the books of the voyages they came from.',action:'ENTER'};
+      if(!doorKit?.hang(g,{data,mark:markDoor,...DOOR_LOOK,...doorKit.readingRoom?.('THE MAP ROOM','A hall of maps at their real size')}))markDoor(add(new THREE.BoxGeometry(1.9,3.1,.14),new THREE.MeshStandardMaterial({color:DOOR_LOOK.color,roughness:.7}),0,1.55,.08,g),data);
     }
 
-    // ---------- the maps on the walls ----------
-    // A frame is a dark moulding, a gilt slip and the map, all from unit shapes stretched to the map's own proportions.
+    // ---------- the maps ----------
+    // A frame is a dark moulding, a gilt slip and the map, all from unit shapes stretched to the map's own proportions;
+    // the moulding is narrower round a small map, so Stevenson's is not lost in its frame.
     let unit=null;
     function unitParts(){if(unit)return unit;unit={moulding:own(new THREE.BoxGeometry(1,1,.06)),slip:own(new THREE.BoxGeometry(1,1,.02)),face:own(new THREE.PlaneGeometry(1,1)),
       frame:own(new THREE.MeshStandardMaterial({color:0x2a1a0e,roughness:.6,map:MAT.darkWood?.map||null})),gilt:own(new THREE.MeshStandardMaterial({color:0xb08a44,roughness:.4,metalness:.6})),
@@ -277,83 +318,199 @@
     function wallPose(wall,along,y){const {cx,cz,w,d}=ROOM;
       if(wall==='north')return {x:cx+along,y,z:cz-d/2+.2,yaw:0};if(wall==='south')return {x:cx-along,y,z:cz+d/2-.2,yaw:Math.PI};
       if(wall==='west')return {x:cx-w/2+.2,y,z:cz+along,yaw:Math.PI/2};return {x:cx+w/2-.2,y,z:cz-along,yaw:-Math.PI/2}}
-    function hangMap(key,pose,maxW,maxH,flat=false){
+    function hangMap(key,pose,maxW,maxH,{flat=false,high=false}={}){
       const u=unitParts(),g=new THREE.Group();g.position.set(pose.x,pose.y,pose.z);g.rotation.y=pose.yaw;if(flat)g.rotation.x=-Math.PI/2;root.add(g);
       // Layers a few centimetres apart, so the gilt never shows through the map at a distance.
       const moulding=add(u.moulding,u.frame,0,0,0,g),slip=add(u.slip,u.gilt,0,0,.045,g),face=add(u.face,u.parchment,0,0,.08,g);
-      const data={type:'map-view',key,title:MAPS[key][0],author:MAPS[key][1],action:'LOOK CLOSELY'};mark(face,data);mark(moulding,data);
-      const frame={key,g,moulding,slip,face,maxW,maxH,flat,material:null,texture:null};frames.push(frame);fitFrame(frame,maxW/maxH);dress(frame);return frame;
+      const data={type:'map-view',key,title:MAPS[key][0],author:MAPS[key][1],action:'LOOK CLOSELY'};if(high)data.reach=11;mark(face,data);mark(moulding,data);
+      const frame={key,g,moulding,slip,face,maxW,maxH,flat,high,real:realSize(key)&&!high,material:null,texture:null};frames.push(frame);fitFrame(frame,maxW/maxH);dress(frame);return frame;
     }
-    function fitFrame(f,aspect){let w=f.maxW,h=w/aspect;if(h>f.maxH){h=f.maxH;w=h*aspect}f.face.scale.set(w,h,1);f.slip.scale.set(w+.06,h+.06,1);f.moulding.scale.set(w+.24,h+.24,1)}
+    function fitFrame(f,aspect){let w=f.maxW,h=w/aspect;if(h>f.maxH){h=f.maxH;w=h*aspect}const b=Math.min(.12,.03+.035*Math.max(w,h));
+      f.face.scale.set(w,h,1);f.slip.scale.set(w+b*.5,h+b*.5,1);f.moulding.scale.set(w+b*2,h+b*2,1)}
     function dress(f){
       const info=manifest[f.key];if(!info||f.texture)return;if(info.width&&info.height)fitFrame(f,info.width/info.height);
       const done=texture=>{if(!root||!frames.includes(f)){texture.dispose?.();return}texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;f.texture=own(texture);
-        f.material=own(new THREE.MeshStandardMaterial({map:texture,roughness:.9,emissive:0xffffff,emissiveMap:texture,emissiveIntensity:f.flat?.03:.1}));f.face.material=f.material;
+        f.material=own(new THREE.MeshStandardMaterial({map:texture,roughness:.9,emissive:0xffffff,emissiveMap:texture,emissiveIntensity:f.flat?.05:f.high?.16:.11}));f.face.material=f.material;
         const img=texture.image;if(img?.width&&img?.height)fitFrame(f,img.width/img.height)};
       f.texture=true;(loadTexture||((url,ok,fail)=>new THREE.TextureLoader().load(url,ok,undefined,fail)))(`${base}${f.key}-wall.jpg`,done,()=>{f.texture=null});
     }
 
+    // The brass plates under the maps: every one on one drawn sheet, two columns of ten.
+    const PLATE_KEYS=[...HANG.filter(e=>centreY(e)<4).map(e=>e[0]),...TABLE.map(t=>t[0])];
+    function plates(){
+      const tex=own(canvasTexture((c,W,H)=>{const cw=W/2,ch=H/10;
+        PLATE_KEYS.forEach((key,i)=>{const x=(i%2)*cw,y=Math.floor(i/2)*ch;const g=c.createLinearGradient(0,y,0,y+ch);g.addColorStop(0,'#c9a45a');g.addColorStop(1,'#8f6c32');c.fillStyle=g;c.fillRect(x+2,y+2,cw-4,ch-4);
+          c.strokeStyle='#5b4320';c.lineWidth=3;c.strokeRect(x+8,y+8,cw-16,ch-16);c.fillStyle='#2a1b0a';c.textAlign='center';
+          const title=MAPS[key][0],when=shortMaker(key);let s=26;c.font=`bold ${s}px Georgia`;while(c.measureText(title).width>cw-40&&s>13){s--;c.font=`bold ${s}px Georgia`}c.fillText(title,x+cw/2,y+38);
+          c.font='italic 19px Georgia';let line=(when?when+' · ':'')+plateText(key);let t=19;while(c.measureText(line).width>cw-36&&t>11){t--;c.font=`italic ${t}px Georgia`}c.fillText(line,x+cw/2,y+72)})},1024,1024));
+      const mat=own(new THREE.MeshStandardMaterial({map:tex,metalness:.35,roughness:.5,emissive:0xffffff,emissiveMap:tex,emissiveIntensity:.08}));
+      return (key,parent,x,y,z,yaw,flat)=>{const i=PLATE_KEYS.indexOf(key);if(i<0)return null;const geo=own(new THREE.PlaneGeometry(.6,.117)),uv=geo.attributes?.uv;
+        if(uv){const u0=(i%2)*.5,v1=1-Math.floor(i/2)*.1;uv.setXY(0,u0,v1);uv.setXY(1,u0+.5,v1);uv.setXY(2,u0,v1-.1);uv.setXY(3,u0+.5,v1-.1);uv.needsUpdate=true}
+        const m=add(geo,mat,x,y,z,parent);m.rotation.y=yaw;if(flat)m.rotation.x=-Math.PI/2;return m};
+    }
+
+    // ---------- drawn things ----------
+    function marbleFloor(){return repeat(own(canvasTexture((c,W,H)=>{const r=seeded(7),n=4,s=W/n;
+      for(let i=0;i<n;i++)for(let j=0;j<n;j++){c.fillStyle=(i+j)%2?'#cfc5ae':'#8a8473';c.fillRect(i*s,j*s,s,s);c.strokeStyle=(i+j)%2?'rgba(120,110,95,.22)':'rgba(220,210,190,.16)';c.lineWidth=1.2;
+        for(let k=0;k<5;k++){c.beginPath();let x=i*s+r()*s,y=j*s;c.moveTo(x,y);for(let t=0;t<6;t++){x+=(r()-.5)*s*.35;y+=s/6;c.lineTo(x,y)}c.stroke()}}
+      c.strokeStyle='#a08758';c.lineWidth=2;for(let i=0;i<=n;i++){c.beginPath();c.moveTo(i*s,0);c.lineTo(i*s,H);c.stroke();c.beginPath();c.moveTo(0,i*s);c.lineTo(W,i*s);c.stroke()}},512,512)),ROOM.w/2.4,ROOM.d/2.4)}
+    // The coasts as the library knows them (antipodes.js's ATHENAEUM_LAND), in an orthographic hemisphere.
+    function hemisphere(c,cx,cy,R,lon0,{sea,land,edge,grid}){
+      const rad=Math.PI/180,P=(lon,lat)=>{const dl=(lon-lon0)*rad,f=lat*rad;let x=Math.cos(f)*Math.sin(dl),y=Math.sin(f);const front=Math.cos(f)*Math.cos(dl);if(front<0){const k=Math.hypot(x,y)||1;x/=k;y/=k}return [cx+x*R,cy-y*R]};
+      c.save();c.beginPath();c.arc(cx,cy,R,0,Math.PI*2);c.fillStyle=sea;c.fill();c.clip();
+      c.strokeStyle=grid;c.lineWidth=R/220;for(let lat=-60;lat<=60;lat+=30){c.beginPath();for(let lon=lon0-90;lon<=lon0+90;lon+=3){const [x,y]=P(lon,lat);lon===lon0-90?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()}
+      for(let lon=lon0-90;lon<=lon0+90;lon+=30){c.beginPath();for(let lat=-90;lat<=90;lat+=3){const [x,y]=P(lon,lat);lat===-90?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()}
+      c.fillStyle=land;c.strokeStyle=edge;c.lineWidth=R/180;
+      for(const poly of (window.ATHENAEUM_LAND||[])){const vis=poly.some(([lon,lat])=>Math.cos(lat*rad)*Math.cos((lon-lon0)*rad)>0);if(!vis)continue;c.beginPath();poly.forEach(([lon,lat],i)=>{const [x,y]=P(lon,lat);i?c.lineTo(x,y):c.moveTo(x,y)});c.closePath();c.fill();c.stroke()}
+      c.restore();c.lineWidth=R/40;c.strokeStyle='#c9a45a';c.beginPath();c.arc(cx,cy,R,0,Math.PI*2);c.stroke();c.lineWidth=R/140;c.strokeStyle='#6b5228';c.beginPath();c.arc(cx,cy,R*1.03,0,Math.PI*2);c.stroke();
+    }
+    function floorMap(){return own(canvasTexture((c,W,H)=>{c.fillStyle='#2c2a26';c.fillRect(0,0,W,H);c.strokeStyle='#c9a45a';c.lineWidth=10;c.strokeRect(14,14,W-28,H-28);
+      const R=H*.42,style={sea:'#9fb2b4',land:'#d8c49a',edge:'#7a5a2a',grid:'rgba(90,70,40,.35)'};hemisphere(c,W*.27,H*.5,R,-110,style);hemisphere(c,W*.73,H*.5,R,70,style);
+      c.fillStyle='#c9a45a';c.font=`italic ${H*.045}px Georgia`;c.textAlign='center';c.fillText('the western hemisphere',W*.27,H*.975);c.fillText('the eastern hemisphere',W*.73,H*.975)},2048,1024))}
+    function globeMap(kind){return own(canvasTexture((c,W,H)=>{
+      const lon=x=>(x+180)/360*W,lat=y=>(90-y)/180*H;
+      if(kind==='terrestrial'){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#cdbb8f');g.addColorStop(.5,'#d9c79c');g.addColorStop(1,'#cdbb8f');c.fillStyle=g;c.fillRect(0,0,W,H);
+        c.strokeStyle='rgba(110,80,40,.35)';c.lineWidth=1.5;for(let a=-180;a<=180;a+=15){c.beginPath();c.moveTo(lon(a),0);c.lineTo(lon(a),H);c.stroke()}for(let b=-75;b<=75;b+=15){c.beginPath();c.moveTo(0,lat(b));c.lineTo(W,lat(b));c.stroke()}
+        c.strokeStyle='rgba(150,40,30,.5)';c.lineWidth=3;c.beginPath();c.moveTo(0,lat(0));c.lineTo(W,lat(0));c.stroke();for(const t of [23.44,-23.44]){c.setLineDash([12,10]);c.beginPath();c.moveTo(0,lat(t));c.lineTo(W,lat(t));c.stroke()}c.setLineDash([]);
+        c.fillStyle='#c4a06a';c.strokeStyle='#6b4a22';c.lineWidth=2.5;for(const poly of (window.ATHENAEUM_LAND||[])){c.beginPath();poly.forEach(([x,y],i)=>i?c.lineTo(lon(x),lat(y)):c.moveTo(lon(x),lat(y)));c.closePath();c.fill();c.stroke()}
+        c.fillStyle='rgba(70,50,25,.75)';c.textAlign='center';c.font='italic 38px Georgia';for(const [t,x,y] of [['OCEANUS ATLANTICUS',-35,20],['MARE PACIFICUM',-145,0],['OCEANUS INDICUS',78,-22],['MARE PACIFICUM',165,22]])c.fillText(t,lon(x),lat(y));
+      }else{c.fillStyle='#14233f';c.fillRect(0,0,W,H);const r=seeded(31);c.fillStyle='rgba(235,225,190,.55)';for(let i=0;i<1600;i++){const x=r()*W,y=Math.acos(r()*2-1)/Math.PI*H;c.fillRect(x,y,1.6,1.6)}
+        c.strokeStyle='rgba(201,164,90,.45)';c.lineWidth=1.5;for(let a=0;a<=24;a+=2){c.beginPath();c.moveTo(a/24*W,0);c.lineTo(a/24*W,H);c.stroke()}c.beginPath();c.moveTo(0,H/2);c.lineTo(W,H/2);c.stroke();
+        // The ecliptic, as a gilt band.
+        c.strokeStyle='rgba(222,190,110,.8)';c.lineWidth=5;c.beginPath();for(let a=0;a<=360;a+=3){const e=23.44*Math.PI/180,l=a*Math.PI/180,ra=Math.atan2(Math.sin(l)*Math.cos(e),Math.cos(l)),dec=Math.asin(Math.sin(e)*Math.sin(l)),x=((ra+2*Math.PI)%(2*Math.PI))/(2*Math.PI)*W,y=(Math.PI/2-dec)/Math.PI*H;a?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();
+        const figures=window.createHallCeiling?.FIGURES||[],at=([ra,dec])=>[(1-ra/24)*W,(90-dec)/180*H];
+        for(const [name,stars,lines] of figures){c.strokeStyle='rgba(222,200,140,.6)';c.lineWidth=2;for(const [a,b] of lines){const p=at(stars[a]),q=at(stars[b]);if(Math.abs(p[0]-q[0])>W/2)continue;c.beginPath();c.moveTo(...p);c.lineTo(...q);c.stroke()}
+          for(const s of stars){const [x,y]=at(s),m=Math.max(1.5,6-s[2]*1.3);c.fillStyle='#fff3cf';c.beginPath();c.arc(x,y,m,0,Math.PI*2);c.fill()}
+          const [x,y]=at(stars[0]);c.fillStyle='rgba(230,210,160,.85)';c.font='italic 26px Georgia';c.textAlign='center';c.fillText(name,x,y-18)}
+      }},2048,1024))}
+    // The dome: a night sky, the eight winds of the old charts round its foot, and a rose at the crown. Seen from inside, the
+    // canvas runs from west through south, east and north (u = 0, .25, .5, .75), and its words are drawn mirrored.
+    function domeMap(){return own(canvasTexture((c,W,H)=>{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1a2b4a');g.addColorStop(.8,'#22385a');g.addColorStop(1,'#2f4438');c.fillStyle=g;c.fillRect(0,0,W,H);
+      const r=seeded(11);c.fillStyle='rgba(255,240,200,.7)';for(let i=0;i<900;i++){const y=r()*H*.78;c.fillRect(r()*W,y,1.5,1.5)}
+      c.fillStyle='#c9a45a';c.fillRect(0,H*.84,W,3);c.fillRect(0,H*.95,W,3);
+      const WINDS=[['TRAMONTANA',.75],['GRECO',.625],['LEVANTE',.5],['SCIROCCO',.375],['OSTRO',.25],['LIBECCIO',.125],['PONENTE',0],['MAESTRO',.875]];
+      c.font='bold 30px Georgia';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#e7d29c';for(const [word,u] of WINDS)for(const x of [u*W-W,u*W,u*W+W]){c.save();c.translate(x,H*.895);c.scale(-1,1);c.fillText(word,0,0);c.restore()}
+      // The rose: thirty-two points from the crown (the canvas's top edge), the north one lily-tipped.
+      for(let i=0;i<32;i++){const u=(.75-i/32+1)%1,len=i%8===0?.36:i%4===0?.27:i%2===0?.2:.15,wd=(i%8===0?.02:i%4===0?.014:.009);
+        for(const shift of [0,1,-1]){const x=(u+shift)*W;c.beginPath();c.moveTo(x-wd*W,0);c.lineTo(x,len*H);c.lineTo(x+wd*W,0);c.closePath();c.fillStyle=i%8===0?'#e7d29c':i%4===0?'#b8955a':'#8a6e44';c.fill()}}
+      c.strokeStyle='rgba(201,164,90,.6)';c.lineWidth=3;for(const y of [.06,.4,.43])c.beginPath(),c.moveTo(0,y*H),c.lineTo(W,y*H),c.stroke()},2048,512))}
+    function ceilingMap(){return own(canvasTexture((c,W,H)=>{c.fillStyle='#22302a';c.fillRect(0,0,W,H);const n=13,m=10,cw=W/n,ch=H/m;
+      for(let i=0;i<n;i++)for(let j=0;j<m;j++){const x=i*cw,y=j*ch;c.fillStyle='#3b2a18';c.fillRect(x,y,cw,ch);c.fillStyle='#1d2a24';c.fillRect(x+6,y+6,cw-12,ch-12);c.fillStyle='#2a3a32';c.fillRect(x+12,y+12,cw-24,ch-24);c.fillStyle='#c9a45a';c.beginPath();c.arc(x+cw/2,y+ch/2,5,0,Math.PI*2);c.fill()}
+      // The opening for the dome is cut out, and ringed in gilt.
+      const R=DOME.r/ROOM.w*W;c.globalCompositeOperation='destination-out';c.beginPath();c.arc(W/2,H/2,R,0,Math.PI*2);c.fill();c.globalCompositeOperation='source-over';c.strokeStyle='#c9a45a';c.lineWidth=8;c.beginPath();c.arc(W/2,H/2,R+4,0,Math.PI*2);c.stroke()},1300,1000))}
+    function shelvesMap(n){return repeat(own(canvasTexture((c,W,H)=>{const r=seeded(23);c.fillStyle='#2a1a0e';c.fillRect(0,0,W,H);const rows=3,rh=H/rows;
+      for(let k=0;k<rows;k++){let x=4;const base=(k+1)*rh-10;while(x<W-6){const w=10+r()*16,h=rh*(.62+r()*.3),hue=[[110,40,30],[40,60,45],[60,45,30],[30,40,70],[120,90,40]][Math.floor(r()*5)];c.fillStyle=`rgb(${hue.map(v=>v+Math.floor(r()*25)).join(',')})`;c.fillRect(x,base-h,w,h);c.fillStyle='rgba(201,164,90,.7)';c.fillRect(x+2,base-h+8,w-4,3);c.fillRect(x+2,base-14,w-4,3);x+=w+1}
+        c.fillStyle='#4a3018';c.fillRect(0,base,W,10)}},1024,256)),n,1)}
+    function ruleMap(len){return repeat(own(canvasTexture((c,W,H)=>{c.fillStyle='#b8914a';c.fillRect(0,0,W,H);c.fillStyle='#3a2610';for(let i=0;i<10;i++){const x=i/10*W,len=i===0?H:i===5?H*.7:H*.45;c.fillRect(x,0,3,len)}},512,32)),len,1)}
+
     // ---------- the room ----------
     function buildRoom(){
       root=new THREE.Group();root.name='map-room';const {cx,cz,w,d,h}=ROOM;
-      // Deep green walls above an oak dado, as in the old map rooms, a boarded floor and a coffered ceiling.
-      const wall=own(new THREE.MeshStandardMaterial({color:0x2f4438,roughness:.95})),oak=own(new THREE.MeshStandardMaterial({color:0x6b4a2a,roughness:.7,map:MAT.wood?.map||null}));
-      box(w,.3,d,MAT.wood,cx,-.15,cz,root);box(w,.25,d,MAT.darkWood,cx,h+.12,cz,root);
+      // Deep green walls above an oak dado, a marble floor and a coffered ceiling.
+      const wall=own(new THREE.MeshStandardMaterial({color:0x2f4438,roughness:.95,emissive:0x0c1410,emissiveIntensity:.6})),oak=own(new THREE.MeshStandardMaterial({color:0x6b4a2a,roughness:.7,map:MAT.wood?.map||null}));
+      const gilt=own(new THREE.MeshStandardMaterial({color:0xb08a44,roughness:.4,metalness:.6}));
+      box(w,.3,d,own(new THREE.MeshStandardMaterial({map:marbleFloor(),roughness:.35,metalness:.05})),cx,-.15,cz,root);
       box(w,h,.3,wall,cx,h/2,cz-d/2,root);box(w,h,.3,wall,cx,h/2,cz+d/2,root);box(.3,h,d,wall,cx-w/2,h/2,cz,root);box(.3,h,d,wall,cx+w/2,h/2,cz,root);
       for(const [x,z,sw,sd] of [[cx,cz-d/2+.17,w-.4,.05],[cx,cz+d/2-.17,w-.4,.05],[cx-w/2+.17,cz,.05,d-.4],[cx+w/2-.17,cz,.05,d-.4]]){box(sw,.95,sd,oak,x,.47,z,root);box(sw+.02,.06,sd+.03,MAT.darkWood,x,.97,z,root)}
-      // A cornice, and beams across the ceiling.
-      for(const [x,z,sw,sd] of [[cx,cz-d/2+.2,w-.4,.12],[cx,cz+d/2-.2,w-.4,.12],[cx-w/2+.2,cz,.12,d-.4],[cx+w/2-.2,cz,.12,d-.4]])box(sw,.2,sd,MAT.darkWood,x,h-.12,z,root);
-      for(const dx of [-6,6])box(.3,.22,d-.3,MAT.darkWood,cx+dx,h-.1,cz,root);
-      // The compass rose painted on the ceiling between the beams.
-      const roseMap=own(canvasTexture((c,W,H)=>{const r=W/2;c.fillStyle='#22302a';c.fillRect(0,0,W,H);c.translate(r,r);
-        c.strokeStyle='rgba(201,164,90,.55)';c.lineWidth=3;for(const rr of [r*.92,r*.86,r*.3]){c.beginPath();c.arc(0,0,rr,0,Math.PI*2);c.stroke()}
-        for(let i=0;i<32;i++){const a=i/32*Math.PI*2,len=i%8===0?r*.86:i%4===0?r*.62:i%2===0?r*.48:r*.38,wd=i%8===0?r*.09:i%4===0?r*.06:r*.035;
-          c.save();c.rotate(a);c.beginPath();c.moveTo(0,-len);c.lineTo(wd,0);c.lineTo(0,0);c.closePath();c.fillStyle=i%8===0?'#e7d29c':i%4===0?'#b8955a':'#8a6e44';c.fill();
-          c.beginPath();c.moveTo(0,-len);c.lineTo(-wd,0);c.lineTo(0,0);c.closePath();c.fillStyle=i%8===0?'#9c7a42':'#5e4a2e';c.fill();c.restore()}
-        c.fillStyle='#e7d29c';c.font='bold 40px Georgia';c.textAlign='center';c.textBaseline='middle';[['N',0],['E',1],['S',2],['W',3]].forEach(([l,k])=>{const a=k*Math.PI/2;c.fillText(l,Math.sin(a)*r*.95*.97,-Math.cos(a)*r*.95*.97)})},512,512));
-      const rose=add(own(new THREE.CircleGeometry(4.6,48)),own(new THREE.MeshStandardMaterial({map:roseMap,emissive:0xffffff,emissiveMap:roseMap,emissiveIntensity:.12,roughness:.9})),cx,h-.02,cz,root);rose.rotation.x=Math.PI/2;rose.rotation.z=Math.PI;mark(rose,card('rose'));
-      // The room's sign, over the door.
-      mark(sign(root,'THE MAP ROOM','Charts, atlases and voyages',3,.56,cx,5.2,cz+d/2-.2),card('sign')).rotation.y=Math.PI;
-      // The maps.
-      for(const [key,wallName,along,y,mw,mh] of HANG)hangMap(key,wallPose(wallName,along,y),mw,mh);
-      // The map table: a long oak table with two maps laid on it under glass, a reading glass and a pair of dividers.
-      const tz=cz+.6,top=1.0;box(4.6,.1,2.2,oak,cx,top-.05,tz,root);for(const sx of [-2.1,2.1])for(const sz of [-.9,.9])box(.14,top-.1,.14,MAT.darkWood,cx+sx,(top-.1)/2,tz+sz,root);
-      box(4.3,.05,1.9,MAT.darkWood,cx,.18,tz,root);block(cx,tz,4.9,2.5);
-      for(const [key,dx] of TABLE)hangMap(key,{x:cx+dx,y:top+.005,z:tz,yaw:0},1.75,1.6,true);
-      const glassTop=add(own(new THREE.PlaneGeometry(4.3,1.9)),own(new THREE.MeshStandardMaterial({color:0xcfe0e8,transparent:true,opacity:.08,roughness:.05,metalness:.3,depthWrite:false})),cx,top+.06,tz,root);glassTop.rotation.x=-Math.PI/2;
-      const lens=new THREE.Group();lens.position.set(cx+1.6,top+.08,tz+.75);lens.rotation.y=.5;root.add(lens);
-      const ring=add(own(new THREE.TorusGeometry(.11,.014,8,24)),MAT.brass,0,0,0,lens);ring.rotation.x=-Math.PI/2;const handle=add(own(new THREE.CylinderGeometry(.016,.02,.22,8)),MAT.darkWood,.21,0,0,lens);handle.rotation.z=Math.PI/2;
-      mark(ring,card('glass'));mark(handle,card('glass'));
-      const div=new THREE.Group();div.position.set(cx-1.7,top+.08,tz-.7);div.rotation.y=-.4;root.add(div);
-      for(const s of [-1,1]){const leg=add(own(new THREE.CylinderGeometry(.008,.012,.36,6)),MAT.brass,s*.04,0,0,div);leg.rotation.set(Math.PI/2,0,s*.22);mark(leg,card('dividers'))}
-      // Two chairs at the table, the library's own seats, each opening one of the room's books.
+      // The brass rule along the dado's cap under the maps of the north, east and west walls, marked in tenths of a metre.
+      for(const [wallName,len] of [['north',w-.5],['west',d-.5],['east',d-.5]]){const p=wallPose(wallName,0,.915),rule=own(new THREE.MeshStandardMaterial({map:ruleMap(len),metalness:.5,roughness:.45,emissive:0x3a2a10,emissiveIntensity:.4}));
+        const m=add(own(new THREE.PlaneGeometry(len,.05)),rule,p.x+Math.sin(p.yaw)*.02,p.y,p.z+Math.cos(p.yaw)*.02,root);m.rotation.y=p.yaw;mark(m,card('rule'))}
+      // The gallery all round at 4.5 m: a floor on brackets, a balustrade, and the atlases' cases on its east and west walls.
+      const gy=GALLERY.y,gd=GALLERY.depth;
+      for(const [x,z,sw,sd] of [[cx,cz-d/2+gd/2,w,gd],[cx,cz+d/2-gd/2,w,gd],[cx-w/2+gd/2,cz,gd,d-2*gd],[cx+w/2-gd/2,cz,gd,d-2*gd]]){box(sw,.3,sd,MAT.darkWood,x,gy+.15,z,root)}
+      for(const [x,z,sw,sd] of [[cx,cz-d/2+gd,w-2*gd+.1,.08],[cx,cz+d/2-gd,w-2*gd+.1,.08],[cx-w/2+gd,cz,.08,d-2*gd+.1],[cx+w/2-gd,cz,.08,d-2*gd+.1]]){box(sw,.34,sd,gilt,x,gy+.14,z,root);box(sw+.02,.08,sd+.04,oak,x,gy+1.08,z,root);box(sw,.06,sd,oak,x,gy+.36,z,root)}
+      const baluster=own(new THREE.CylinderGeometry(.035,.05,.66,8)),posts=[];
+      const ix=w/2-gd,iz=d/2-gd;for(let x=-ix;x<=ix+1e-6;x+=.36)posts.push([cx+x,cz-iz],[cx+x,cz+iz]);for(let z=-iz+.36;z<iz-1e-6;z+=.36)posts.push([cx-ix,cz+z],[cx+ix,cz+z]);
+      const balusters=new THREE.InstancedMesh(baluster,oak,posts.length),dummy=new THREE.Object3D();posts.forEach(([x,z],i)=>{dummy.position.set(x,gy+.71,z);dummy.updateMatrix();balusters.setMatrixAt(i,dummy.matrix)});balusters.instanceMatrix.needsUpdate=true;root.add(own(balusters));
+      const bracketAt=[];for(const along of [-7.5,-2.5,2.5,7.5])for(const wallName of ['north','south'])bracketAt.push(wallPose(wallName,along,gy-.25));
+      const brackets=new THREE.InstancedMesh(own(new THREE.BoxGeometry(.18,.5,.22)),MAT.darkWood,bracketAt.length);
+      bracketAt.forEach((p,i)=>{dummy.position.set(p.x,p.y,p.z+Math.cos(p.yaw)*.05);dummy.updateMatrix();brackets.setMatrixAt(i,dummy.matrix)});brackets.instanceMatrix.needsUpdate=true;root.add(own(brackets));
+      const cases=own(new THREE.MeshStandardMaterial({map:shelvesMap((d-2.2)/3),roughness:.85}));cases.emissive?.set?.(0x2a1a0e);
+      for(const side of [-1,1]){const p=wallPose(side<0?'west':'east',0,gy+1.7),m=add(own(new THREE.PlaneGeometry(d-2.2,2.6)),cases,p.x,p.y,p.z,root);m.rotation.y=p.yaw;mark(m,card('gallery'))}
+      // Pilasters between the bays of the north wall and framing the south door, below and above the gallery; a cornice.
+      const pil=own(new THREE.BoxGeometry(.5,1,.14)),pils=[];
+      for(const along of [-12.55,-7.5,-2.5,2.5,7.5,12.55]){pils.push(['north',along,1,gy]);pils.push(['north',along,gy+.3,9.2]);pils.push(['south',along,gy+.3,9.2])}
+      for(const along of [-1.7,1.7,-12.55,12.55])pils.push(['south',along,1,gy]);
+      const pilMesh=new THREE.InstancedMesh(pil,oak,pils.length);pils.forEach(([wallName,along,y0,y1],i)=>{const p=wallPose(wallName,along,(y0+y1)/2);dummy.position.set(p.x,p.y,p.z+(wallName==='north'?-.1:.1));dummy.rotation.set(0,p.yaw,0);dummy.scale.set(1,y1-y0,1);dummy.updateMatrix();pilMesh.setMatrixAt(i,dummy.matrix)});
+      pilMesh.instanceMatrix.needsUpdate=true;root.add(own(pilMesh));dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
+      for(const [x,z,sw,sd] of [[cx,cz-d/2+.22,w-.4,.16],[cx,cz+d/2-.22,w-.4,.16],[cx-w/2+.22,cz,.16,d-.4],[cx+w/2-.22,cz,.16,d-.4]]){box(sw,.3,sd,MAT.darkWood,x,9.35,z,root);box(sw,.06,sd+.06,gilt,x,9.18,z,root)}
+      // The coffered ceiling, open in the middle on the dome.
+      const ceiling=add(own(new THREE.PlaneGeometry(w,d)),own(new THREE.MeshStandardMaterial({map:ceilingMap(),roughness:.9,alphaTest:.5,side:THREE.DoubleSide})),cx,h-.02,cz,root);ceiling.rotation.x=Math.PI/2;
+      const dome=add(own(new THREE.SphereGeometry(DOME.r,48,16,0,Math.PI*2,0,Math.PI/2)),own(new THREE.MeshStandardMaterial({map:domeMap(),side:THREE.BackSide,roughness:.9,emissive:0xffffff,emissiveMap:null,emissiveIntensity:0})),cx,h-.05,cz,root);
+      dome.material.emissiveMap=dome.material.map;dome.material.emissiveIntensity=.22;mark(dome,{...card('dome'),reach:16});
+      // A chandelier of candles hung from the crown: drawn flames, one light among them.
+      const ring=add(own(new THREE.TorusGeometry(1.3,.05,8,40)),MAT.brass,cx,7.4,cz,root);ring.rotation.x=Math.PI/2;add(own(new THREE.CylinderGeometry(.02,.02,h+DOME.r-7.4,6)),MAT.brass,cx,(7.4+h+DOME.r)/2,cz,root);
+      const flames=new THREE.InstancedMesh(own(new THREE.SphereGeometry(.05,8,6)),own(new THREE.MeshBasicMaterial({color:0xffd48a})),16);for(let i=0;i<16;i++){const a=i/16*Math.PI*2;dummy.position.set(cx+Math.cos(a)*1.3,7.55,cz+Math.sin(a)*1.3);dummy.scale.set(1,1.6,1);dummy.updateMatrix();flames.setMatrixAt(i,dummy.matrix)}
+      flames.instanceMatrix.needsUpdate=true;root.add(own(flames));dummy.scale.set(1,1,1);
+      // The world laid in the floor, between the globes.
+      const floor=add(own(new THREE.PlaneGeometry(8,4)),own(new THREE.MeshStandardMaterial({map:floorMap(),roughness:.3,metalness:.1})),cx,.004,cz-2,root);floor.rotation.x=-Math.PI/2;mark(floor,card('floor'));
+      // The signs: over the door, over each wall's maps under the gallery, and the two that say what is to scale.
+      mark(sign(root,'THE MAP ROOM','The world as it was known and as it was imagined',3.6,.67,cx,4.0,cz+d/2-.2),card('sign')).rotation.y=Math.PI;
+      const sections=[['north',0,'WALL MAPS','Printed or painted to be seen across a room','wall'],['west',CASE_AT.along-1.5,'ONE OF A KIND','Charts and manuscripts, drawn by hand','manuscript'],['east',5.3,'MAPS FROM BOOKS','Atlases, and the pages of books','book']];
+      for(const [wallName,along,name,sub,key] of sections){const p=wallPose(wallName,along,4.05),s=sign(root,name,sub,wallName==='north'?3.2:2.9,wallName==='north'?.6:.54,p.x,p.y,p.z);s.rotation.y=p.yaw;mark(s,card(key))}
+      {const p=wallPose('north',0,7.1),s=sign(root,'NOT TO SCALE','Up here, the maps whose own size is not given',3.6,.67,p.x,p.y,p.z);s.rotation.y=p.yaw;mark(s,{...card('upper'),reach:11})}
+      {const p=wallPose('south',0,6.6),s=sign(root,'BELOW THE GALLERY','Every map is hung at its real size',3.6,.67,p.x,p.y,p.z);s.rotation.y=p.yaw;mark(s,{...card('rule'),reach:11})}
+      // The maps, and their plates.
+      const plate=plates();
+      for(const entry of HANG){const [key,wallName,along]=entry,[mw,mh]=space(entry),y=centreY(entry),high=y>4.6;const f=hangMap(key,wallPose(wallName,along,y),mw,mh,{high});
+        if(!high){const below=y-mh/2-.14,py=Math.min(.8,below-.08);const p=wallPose(wallName,along,below>1.05?below-.02:py),m=plate(key,root,p.x,p.y,p.z,p.yaw);if(m){const nx=Math.sin(p.yaw)*.025,nz=Math.cos(p.yaw)*.025;m.position.x+=nx;m.position.z+=nz;
+          if(below<=1.05){m.position.x+=Math.sin(p.yaw)*.03;m.position.z+=Math.cos(p.yaw)*.03}mark(m,{type:'map-view',key,title:MAPS[key][0],author:plateText(key),action:'LOOK CLOSELY'})}}}
+      // The Catalan Atlas's six leaves at their real size in a glazed case under the photograph of its detail.
+      {const p=wallPose('west',CASE_AT.along,0),g=new THREE.Group();g.position.set(p.x,0,p.z);g.rotation.y=p.yaw;root.add(g);
+        box(3.3,.85,.5,oak,0,.425,.25,g);box(3.36,.05,.56,MAT.darkWood,0,.875,.25,g);
+        const vellum=own(new THREE.MeshStandardMaterial({map:own(canvasTexture((c,W,H)=>{c.fillStyle='#d9c69c';c.fillRect(0,0,W,H);c.strokeStyle='rgba(120,60,40,.28)';c.lineWidth=1.2;const k=[W/2,H/2];for(let i=0;i<16;i++){const a=i/16*Math.PI*2;c.beginPath();c.moveTo(...k);c.lineTo(k[0]+Math.cos(a)*W,k[1]+Math.sin(a)*W);c.stroke()}c.strokeStyle='rgba(90,60,30,.5)';c.lineWidth=4;c.strokeRect(6,6,W-12,H-12)},256,332)),roughness:.95}));
+        for(let i=0;i<6;i++){const leaf=box(.5,.65,.012,vellum,-1.25+i*.5,1.25,.12+(i%2)*.06,g);leaf.rotation.y=(i%2?-1:1)*.12;mark(leaf,card('catalan'))}
+        box(3.1,.04,.3,MAT.darkWood,0,.9,.14,g);const glass=add(own(new THREE.BoxGeometry(3.24,.78,.36)),own(new THREE.MeshStandardMaterial({color:0xcfe0e8,transparent:true,opacity:.1,roughness:.05,metalness:.2,depthWrite:false})),0,1.29,.2,g);mark(glass,card('catalan'));
+        block(p.x+.3,p.z,.8,3.5)}
+      // A plan chest, as map libraries keep maps flat, with the reading glass and the dividers on it.
+      {const p=wallPose('west',CHEST_AT.along,0),g=new THREE.Group();g.position.set(p.x,0,p.z);g.rotation.y=p.yaw;root.add(g);const chest=box(2.1,1,1,oak,0,.5,.6,g);mark(chest,card('chest'));
+        for(let i=0;i<5;i++){box(2.0,.15,.02,MAT.darkWood,0,.14+i*.18,1.105,g);box(.24,.03,.03,MAT.brass,0,.17+i*.18,1.12,g)}box(2.16,.05,1.06,MAT.darkWood,0,1.025,.6,g);
+        const lens=new THREE.Group();lens.position.set(.5,1.07,.75);lens.rotation.y=.5;g.add(lens);const ring2=add(own(new THREE.TorusGeometry(.11,.014,8,24)),MAT.brass,0,0,0,lens);ring2.rotation.x=-Math.PI/2;const handle=add(own(new THREE.CylinderGeometry(.016,.02,.22,8)),MAT.darkWood,.21,0,0,lens);handle.rotation.z=Math.PI/2;
+        mark(ring2,card('glass'));mark(handle,card('glass'));
+        const div=new THREE.Group();div.position.set(-.5,1.07,.55);div.rotation.y=-.4;g.add(div);for(const s of [-1,1]){const leg=add(own(new THREE.CylinderGeometry(.008,.012,.36,6)),MAT.brass,s*.04,0,0,div);leg.rotation.set(Math.PI/2,0,s*.22);mark(leg,card('dividers'))}
+        block(p.x+.6,p.z,1.3,2.4)}
+      // The two great globes on their stands.
+      for(const globe of GLOBES){const gx=cx+globe.dx,gz=cz+globe.dz,g=new THREE.Group();g.position.set(gx,0,gz);root.add(g);
+        const data=card(globe.key);data.action='TURN IT';data.type='map-globe';data.globe=globe.key;
+        const tilt=new THREE.Group();tilt.position.y=GLOBE_Y;tilt.rotation.z=23.44*Math.PI/180;g.add(tilt);
+        const tex=globeMap(globe.key),sphere=add(own(new THREE.SphereGeometry(GLOBE_R,64,32)),own(new THREE.MeshStandardMaterial({map:tex,roughness:.55,emissive:0xffffff,emissiveMap:tex,emissiveIntensity:globe.key==='celestial'?.25:.1})),0,0,0,tilt);mark(sphere,data);
+        const meridian=add(own(new THREE.TorusGeometry(GLOBE_R+.08,.035,8,96)),MAT.brass,0,0,0,tilt);meridian.rotation.y=Math.PI/2;
+        const horizon=add(own(new THREE.TorusGeometry(GLOBE_R+.2,.09,6,96)),oak,0,GLOBE_Y,0,g);horizon.rotation.x=Math.PI/2;mark(horizon,data);
+        const legGeo=own(new THREE.CylinderGeometry(.09,.13,GLOBE_Y,10));for(let i=0;i<4;i++){const a=Math.PI/4+i*Math.PI/2;add(legGeo,MAT.darkWood,Math.cos(a)*(GLOBE_R+.2),GLOBE_Y/2,Math.sin(a)*(GLOBE_R+.2),g)}
+        for(const a of [Math.PI/4,-Math.PI/4]){const s=box((GLOBE_R+.2)*2*1.414*.72,.1,.12,MAT.darkWood,0,.45,0,g);s.rotation.y=a}
+        add(own(new THREE.CylinderGeometry(.1,.16,.5,10)),MAT.darkWood,0,.75,0,g);
+        spinning.push({sphere,speed:0});block(gx,gz,(GLOBE_R+.35)*2,(GLOBE_R+.35)*2)}
+      // The table of maps from books, under glass, with two chairs.
+      const tx=cx,tz=cz+TABLE_AT.dz,top=1.0;box(2.4,.08,1.3,oak,tx,top-.04,tz,root);for(const sx of [-1.05,1.05])for(const sz of [-.5,.5])box(.1,top-.08,.1,MAT.darkWood,tx+sx,(top-.08)/2,tz+sz,root);
+      box(2.2,.05,1.1,MAT.darkWood,tx,.18,tz,root);block(tx,tz,2.7,1.6);
+      for(const [key,dx] of TABLE){const [sw,sh]=SIZES[key].map(v=>v/100);hangMap(key,{x:tx+dx,y:top+.005,z:tz-.08,yaw:0},sw,sh,{flat:true});const m=plate(key,root,tx+dx,top+.006,tz+.42,0,true);if(m)mark(m,{type:'map-view',key,title:MAPS[key][0],author:plateText(key),action:'LOOK CLOSELY'})}
+      const glassTop=add(own(new THREE.PlaneGeometry(2.2,1.1)),own(new THREE.MeshStandardMaterial({color:0xcfe0e8,transparent:true,opacity:.08,roughness:.05,metalness:.3,depthWrite:false})),tx,top+.06,tz,root);glassTop.rotation.x=-Math.PI/2;mark(glassTop,card('table'));
       const leather=own(new THREE.MeshStandardMaterial({color:0x4a2a1a,roughness:.65}));
-      for(const [x,z,yaw] of [[cx-1.2,tz+1.75,0],[cx+1.2,tz+1.75,0]]){
-        const chair=new THREE.Group();chair.position.set(x,0,z);chair.rotation.y=yaw;root.add(chair);
-        const seat=box(.62,.1,.6,leather,0,.5,0,chair),back=box(.62,.7,.08,leather,0,.9,.28,chair);for(const sx of [-.27,.27])for(const sz of [-.25,.25])box(.06,.48,.06,MAT.darkWood,sx,.24,sz,chair);block(x,z,.8,.8);
-        if(registerSeat){const data=registerSeat([seat,back],chair,new THREE.Vector3(0,1.25,.05),yaw,{title:'A chair at the map table',author:'Sit and read one of the Map Room’s books.'});
-          Object.defineProperty(data,'bookIds',{get:()=>books.map(mesh=>mesh.userData.book.id),configurable:true});ours.push(seat,back)}
-      }
-      // The books: west wall (voyages), east wall (maps and their makers), and either side of the door (not on any map).
-      const groups=catalogue(),geometry=own(new THREE.BoxGeometry(.72,.96,.13));
-      const ROWS=[1.35,2.5];
-      // The east wall's shelf stops short of its south end, where the door to the Medicine Room is (medicine-room.js).
-      const SHELF={voyages:{z:cz,length:10.4},makers:{z:cz+EAST_SHELF.z,length:EAST_SHELF.length}};
-      const sideSpots=(side,count)=>{const out=[],x=side<0?cx-w/2+.3:cx+w/2-.3,yaw=side<0?Math.PI/2:-Math.PI/2,shelf=SHELF[side<0?'voyages':'makers'],per=Math.ceil(count/2),gap=Math.min(1.4,(shelf.length-.4)/per);for(let i=0;i<count;i++){const row=i<per?0:1,col=row?i-per:i,n=row?count-per:per;out.push({x,z:shelf.z+(col-(n-1)/2)*gap*-side,y:ROWS[row],yaw})}return out};
-      const southSpots=count=>{const out=[];for(let i=0;i<count;i++){const half=i%2,k=Math.floor(i/2),row=k<4?0:1,col=k%4;out.push({x:half?cx+2.4+col*1.3:cx-2.4-col*1.3,z:cz+d/2-.3,y:ROWS[row],yaw:Math.PI})}return out};
-      const spots={voyages:sideSpots(-1,groups[0].books.length),makers:sideSpots(1,groups[1].books.length),lands:southSpots(16)};
+      const seat=(x,z,yaw,width,title,author)=>{const chair=new THREE.Group();chair.position.set(x,0,z);chair.rotation.y=yaw;root.add(chair);
+        const s=box(width,.1,.6,leather,0,.5,0,chair),back=box(width,.7,.08,leather,0,.9,.28,chair);for(const sx of [-width/2+.05,width/2-.05])for(const sz of [-.25,.25])box(.06,.48,.06,MAT.darkWood,sx,.24,sz,chair);block(x,z,width+.2,.8);
+        if(registerSeat){const data=registerSeat([s,back],chair,new THREE.Vector3(0,1.25,.05),yaw,{title,author});
+          Object.defineProperty(data,'bookIds',{get:()=>books.map(mesh=>mesh.userData.book.id),configurable:true});ours.push(s,back)}};
+      for(const dx of [-.6,.6])seat(tx+dx,tz+1.25,0,.62,'A chair at the map table','Sit and read one of the Map Room’s books.');
+      seat(cx,cz+BENCH_AT.dz,0,3,'A bench before the wall maps','Sit with the great maps, and one of the Map Room’s books.');
+      // The books: voyages and lands not on any map either side of the door, the mapmakers on the east wall.
+      const groups=catalogue(),geometry=own(new THREE.BoxGeometry(.72,.96,.13)),ROWS=[1.35,2.5];
+      const southSpots=(side,count)=>{const per=Math.ceil(count/2),out=[];for(let i=0;i<count;i++){const row=i<per?0:1,col=row?i-per:i;out.push({x:cx+side*(2.6+col*1.2),z:cz+d/2-.3,y:ROWS[row],yaw:Math.PI})}return out};
+      const eastSpots=count=>{const per=Math.ceil(count/2),out=[],x=cx+w/2-.3,gap=Math.min(1.25,(EAST_SHELF.length-.6)/Math.max(1,per-1));for(let i=0;i<count;i++){const row=i<per?0:1,col=row?i-per:i,n=row?count-per:per;out.push({x,z:cz+EAST_SHELF.z+(col-(n-1)/2)*gap,y:ROWS[row],yaw:-Math.PI/2})}return out};
+      const spots={voyages:southSpots(-1,groups[0].books.length),makers:eastSpots(groups[1].books.length),lands:southSpots(1,groups[2].books.length)};
       for(const group of groups){
         group.books.forEach((book,i)=>placeBook(book,spots[group.key][i],geometry,group.key));
         const info={type:'map-card',title:group.name,author:group.sub+'.',action:'READ'};
-        if(group.key!=='lands'){const s=spots[group.key][0],x=s?.x??(group.key==='voyages'?cx-w/2+.3:cx+w/2-.3),shelf=SHELF[group.key];for(const y of ROWS)box(.34,.05,shelf.length,MAT.darkWood,x,y-.5,shelf.z,root);
-          const label=sign(root,group.name,group.sub,2.9,.46,x+(group.key==='voyages'?.08:-.08),3.36,shelf.z);label.rotation.y=group.key==='voyages'?Math.PI/2:-Math.PI/2;mark(label,info);block(x,shelf.z,.7,shelf.length+.4)}
-        else{for(const side of [-1,1])for(const y of ROWS)box(5.4,.05,.34,MAT.darkWood,cx+side*4.35,y-.5,cz+d/2-.34,root);const label=sign(root,group.name,group.sub,2.6,.44,cx-4.35,3.36,cz+d/2-.2);label.rotation.y=Math.PI;mark(label,info);block(cx-4.35,cz+d/2-.4,5.6,.6);block(cx+4.35,cz+d/2-.4,5.6,.6)}
+        if(group.key==='makers'){const x=cx+w/2-.3;for(const y of ROWS)box(.34,.05,EAST_SHELF.length,MAT.darkWood,x,y-.5,cz+EAST_SHELF.z,root);
+          const label=sign(root,group.name,group.sub,2.9,.46,x-.08,3.36,cz+EAST_SHELF.z);label.rotation.y=-Math.PI/2;mark(label,info);block(x,cz+EAST_SHELF.z,.7,EAST_SHELF.length+.4)}
+        else{const side=group.key==='voyages'?-1:1,mid=cx+side*6.95;for(const y of ROWS)box(9.7,.05,.34,MAT.darkWood,mid,y-.5,cz+d/2-.34,root);
+          const label=sign(root,group.name,group.sub,2.8,.46,mid,3.36,cz+d/2-.2);label.rotation.y=Math.PI;mark(label,info);block(mid,cz+d/2-.4,9.9,.6)}
       }
-      // A lamp hung over the map table, and one before the great maps of the north wall.
-      const lamp=new THREE.PointLight(0xffd49a,3.6,16,2);lamp.position.set(cx,h-1.4,tz);root.add(lamp);
-      add(own(new THREE.CylinderGeometry(.5,.32,.3,16,1,true)),own(new THREE.MeshStandardMaterial({color:0x1f3a2c,emissive:0x5a3a10,emissiveIntensity:.5,roughness:.6,side:THREE.DoubleSide})),cx,h-1.25,tz,root);
-      add(own(new THREE.CylinderGeometry(.008,.008,1.1,4)),MAT.brass,cx,h-.55,tz,root);
-      const wallLamp=new THREE.PointLight(0xffe0b0,3.2,14,2);wallLamp.position.set(cx,4.2,cz-d/2+3.2);root.add(wallLamp);
+      // The kit locker in the north-west corner (exploration.js hangs it) is solid.
+      block(cx-w/2+.55,cz-d/2+2,.8,1.3);
+      // Three lamps: one in the chandelier, one before the wall maps, one by the door.
+      const lamp=new THREE.PointLight(0xffd49a,5.2,26,2);lamp.position.set(cx,7,cz);root.add(lamp);
+      const wallLamp=new THREE.PointLight(0xffe0b0,3.6,16,2);wallLamp.position.set(cx,3.6,cz-d/2+3.4);root.add(wallLamp);
+      const doorLamp=new THREE.PointLight(0xffd8a8,3,16,2);doorLamp.position.set(cx,3.4,cz+d/2-3.6);root.add(doorLamp);
       // The door back to the west wing.
       const exit={type:'map-exit',title:'Back to the west wing',author:'The wing, and the Grand Hall beyond it.',action:'RETURN'};
       if(!doorKit?.hang(root,{data:exit,mark,x:cx,z:cz+d/2-.2,yaw:Math.PI,onward:'towards the Grand Hall',label:'THE WEST WING',own,...DOOR_LOOK}))mark(box(1.9,3.1,.16,own(new THREE.MeshStandardMaterial({color:DOOR_LOOK.color,roughness:.7})),cx,1.55,cz+d/2-.2,root),exit);
@@ -378,7 +535,7 @@
     // ---------- doing things ----------
     function enter(){
       activate();move(ROOM.cx,ROOM.cz+ROOM.d/2-1.4,0);playSample?.('doorOpen',.8,.96);
-      showNotice('The Map Room. The world as it was known and as it was imagined, edge to edge on the walls. Look at any map to see it closely.',9);
+      showNotice('The Map Room. Below the gallery every map hangs at its real size: the wall maps ahead, the maps from books on the right, the charts drawn by hand on the left. Look at any map to see it closely.',10);
       analytics?.track('Room Explored',{room:'map-room'});
     }
     function interact(object){
@@ -386,7 +543,8 @@
       if(data.type==='map-door'){through(data,enter);return true}
       if(data.type==='map-exit'){through(data,()=>{move(DOOR.x+Math.sin(DOOR.yaw)*1.9,DOOR.z+Math.cos(DOOR.yaw)*1.9,DOOR.yaw+Math.PI);playSample?.('doorOpen',.8,1);showNotice('The west wing again.',3)});return true}
       if(data.type==='map-view'){viewer.open(data.key);playSample?.('pageTurn',.6,1);return true}
-      if(data.type==='map-card'){showNotice(`${data.title}: ${data.author}`,9);return true}
+      if(data.type==='map-globe'){const i=GLOBES.findIndex(g=>g.key===data.globe);if(spinning[i])spinning[i].speed=1.6;showNotice(`${data.title}: ${data.author}`,10);return true}
+      if(data.type==='map-card'){showNotice(`${data.title}: ${data.author}`,10);return true}
       return false;
     }
 
@@ -394,17 +552,21 @@
     function activate(){askManifest();if(!root)buildRoom();lastNeeded=time}
     function unload(){
       // Its lamps are marked freed, so the light budget lets them go.
-      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;unit=null;frames.length=0;
+      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;unit=null;frames.length=0;spinning.length=0;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;books.length=0;blockers.length=0;
     }
     function update(t){
-      time=t;const inside=contains(player.pos.x,player.pos.z),near=Math.hypot(player.pos.x-DOOR.x,player.pos.z-DOOR.z)<PRELOAD;
-      if(inside||near||viewer.isOpen)activate();
+      const dt=Math.min(.1,Math.max(0,t-time));time=t;const inside=contains(player.pos.x,player.pos.z),near=Math.hypot(player.pos.x-DOOR.x,player.pos.z-DOOR.z)<PRELOAD;
+      if(viewer.isOpen)activate();
+      else if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate();
       else if(root&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==root))unload();
+      // A globe given a turn slows to a stop.
+      for(const s of spinning)if(s.speed>0){s.sphere.rotation.y+=s.speed*dt;s.speed=Math.max(0,s.speed-dt*.35)}
     }
     buildDoor();
     return {contains,floorAt,allowed,interact,update,enter,unload,catalogue,viewer,door:DOOR,room:ROOM,eastShelf:EAST_SHELF,groups:GROUPS,records:RECORDS,maps:MAPS,sizes:SIZES,holders:HOLDERS,hang:HANG,table:TABLE,
+      gallery:GALLERY,globes:GLOBES,realSize,space,centreY,plateText,blockers:()=>blockers.slice(),
       get built(){return !!root},get books(){return books.slice()},get frames(){return frames.slice()},get manifest(){return manifest},zoneAt:(x,z)=>contains(x,z)?'map-room':null};
   };
 })();
