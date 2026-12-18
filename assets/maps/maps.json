@@ -218,5 +218,104 @@
   "licence": "Public domain",
   "description": "",
   "credit": "http://tonova.typepad.com/thesuddencurve/historical_blogs/"
+ },
+ "peutinger": {
+  "file": "TabulaPeutingeriana.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:TabulaPeutingeriana.jpg",
+  "width": 6144,
+  "height": 469,
+  "artist": "Konrad Miller",
+  "date": "1887",
+  "licence": "Public domain",
+  "description": "Tabula Peutingeriana, 1-4th century CE. Facsimile edition by Konrad Miller , 1887/1888",
+  "credit": "Previously uploaded version: Ulrich Harsch Bibliotheca Augustana"
+ },
+ "ebstorf": {
+  "file": "Ebstorfer Weltkarte 2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ebstorfer_Weltkarte_2.jpg",
+  "width": 2048,
+  "height": 2035,
+  "artist": "Unknown author Unknown author",
+  "date": "circa 1235 date QS:P571,+1235-00-00T00:00:00Z/9,P1480,Q5727902",
+  "licence": "Public domain",
+  "description": "",
+  "credit": "https://warnke.web.leuphana.de/hyperimage/EbsKart/index.html#O9999/"
+ },
+ "psalter": {
+  "file": "Psalter World Map, c.1265.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Psalter_World_Map,_c.1265.jpg",
+  "width": 1413,
+  "height": 2048,
+  "artist": "Unknown author Unknown author",
+  "date": "1265",
+  "licence": "Public domain",
+  "description": "Considered one of the great medieval world maps. Probably a copy of the map that adorned King Henry III bed chamber",
+  "credit": "British Library Add. MS 28681 ( http://www.bl.uk/magnificentmaps/map1.html )"
+ },
+ "fra-mauro": {
+  "file": "The Carlo Naya Facsimile of the Fra Mauro Mappa Mundi.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Carlo_Naya_Facsimile_of_the_Fra_Mauro_Mappa_Mundi.jpg",
+  "width": 2048,
+  "height": 2042,
+  "artist": "Carlo Naya",
+  "date": "circa 1873 date QS:P,+1873-00-00T00:00:00Z/9,P1480,Q5727902 (photograph). The ma",
+  "licence": "Public domain",
+  "description": "The Carlo Naya Facsimile of the Fra Mauro Mappa Mundi. Life-Size 1873 Photograph of the Fra Mauro Map of the World. Seven-foot by seven-foot hand-colored photograph of the ca. 1450 Fra Mauro Mappamundi, the greatest medieval map of the world, published by Carlo Naya in Venice in 1873.",
+  "credit": "https://www.raremaps.com/gallery/detail/64919/the-carlo-naya-facsimile-of-the-fra-mauro-mappa-mundi-naya"
+ },
+ "martellus": {
+  "file": "Henricus Martellus - Map of the world - 1489 - Yale archive.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Henricus_Martellus_-_Map_of_the_world_-_1489_-_Yale_archive.jpg",
+  "width": 2048,
+  "height": 1180,
+  "artist": "Henricus Martellus / Heinrich Hammer",
+  "date": "undated, ca. 1489",
+  "licence": "Public domain",
+  "description": "\"Map of the world of Christopher Columbus\" ( This version was digitally stitched together from two separate files )",
+  "credit": "Yale Library Archives"
+ },
+ "cantino": {
+  "file": "Cantino planisphere (1502).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cantino_planisphere_(1502).jpg",
+  "width": 2048,
+  "height": 962,
+  "artist": "anonymous Portuguese (1502)",
+  "date": "1502",
+  "licence": "Public domain",
+  "description": "The Cantino planisphere , completed by an unknown Portuguese cartographer in 1502, is one of the most precious cartographic documents of all time. It depicts the world, as it became known to the Europeans after the great exploration voyages at the end of the fifteenth and beginning of the sixteenth century to the Americas, Africa and India. It is now kept in the Biblioteca Universitaria Estense, M",
+  "credit": "Biblioteca Estense Universitaria, Modena, Italy"
+ },
+ "gough": {
+  "file": "Gough Kaart (hoge resolutie).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gough_Kaart_(hoge_resolutie).jpg",
+  "width": 2048,
+  "height": 1009,
+  "artist": "Unknown author Unknown author",
+  "date": "2011-06-13",
+  "licence": "Public domain",
+  "description": "The Gough Map . Due to the high resolution of this image, the file turned out rather large. However, this cannot be helped because due to the nature of the image even a downscaling of a factor of two would cause a considerable loss of information. Text would for example become as good as illegible. I am well aware of the fact that the method I had to use to download this map from the Internet may ",
+  "credit": "www.goughmap.org"
+ },
+ "nuremberg": {
+  "file": "Nuremberg Chronicle World Map 1493 Cornell CUL PJM 1002 02.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Nuremberg_Chronicle_World_Map_1493_Cornell_CUL_PJM_1002_02.jpg",
+  "width": 2048,
+  "height": 1535,
+  "artist": "Hartmann Schedel",
+  "date": "1493 date QS:P571,+1493-00-00T00:00:00Z/9",
+  "licence": "Public domain",
+  "description": "Uncolored Nuremberg Chronicle World Map (1493).",
+  "credit": "Schedel, Hartmann, Liber Chronicarum, Nuremberg, 1493. Cornell University: Persuasive Cartography, The PJ Mode Collection"
+ },
+ "t-o": {
+  "file": "T and O map Guntherus Ziner 1472.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:T_and_O_map_Guntherus_Ziner_1472.jpg",
+  "width": 864,
+  "height": 864,
+  "artist": "Isidore of Seville",
+  "date": "",
+  "licence": "Public domain",
+  "description": "T and O style mappa mundi (map of the known world) from the first printed version of Isidorus' Etymologiae (Kraus 13). The book was written in 623 and first printed in 1472 at Augsburg by one Günther Zainer (Guntherus Ziner), Isidor's sketch thus becoming the oldest printed map of the occident. Note: T-O-maps are typically displayed \"East-up\", show Jerusalem at the center and the paradise at the o",
+  "credit": "This image has been extracted from another file"
  }
 }
