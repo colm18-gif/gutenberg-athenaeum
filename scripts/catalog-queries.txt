@@ -1,4 +1,17 @@
-wp Psalter map
-wp Hereford Mappa Mundi
-commons? Cantino planisphere 1502
-page https://www.bl.uk/collection-items/psalter-world-map
+commons? Kangnido
+commons? Honil Gangni Yeokdae Gukdo Jido
+commons? Da Ming Hun Yi Tu
+commons? Marshall Islands stick chart
+commons? Ammassalik wooden map
+commons? Tenochtitlan 1524 map Nuremberg
+commons? Gyoki map Japan
+commons? Tupaia chart
+commons? Halley isogonic 1701
+commons? Minard Napoleon map 1869
+commons? Booth poverty map London
+commons? Humboldt isotherm map
+commons? Harness 1837 railway Ireland map
+commons? Down Survey Petty map
+commons? Gunter's chain
+commons? theodolite 18th century
+commons? Mollweide projection Tissot
