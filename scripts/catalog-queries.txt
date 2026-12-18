@@ -1,43 +1,23 @@
-commons? Minard Napoleon
-commons? Minard 1869
-commons? Halley 1701
-commons? Halley magnetic variation chart
-commons? Dupin 1826
-commons? instruction populaire France 1826
-commons? Booth poverty map
-commons? Charles Booth map
-commons? Du Bois Georgia
-commons? Woodbridge isothermal
-commons? isothermal chart 1823
-commons? Railway Commissioners Ireland passengers
-commons? Railway Commissioners Ireland population
-commons? Harness 1837 Ireland
-commons? Ordnance Survey Ireland sheet
-commons? Ordnance Survey Dublin 1838
-commons? Mountjoy Phoenix Park Ordnance Survey
-commons? Thomas Colby Ordnance
-commons? Larcom
-commons? John O'Donovan scholar
-commons? Hondius Designatio orbis christiani
-commons? Guerry statistique morale
-page https://commons.wikimedia.org/wiki/File:(Composite_map_of)_A_General_Map_Of_Ireland_to_Accompany_the_Report_of_the_Railway_Commissioners_shewing_the_Principal_Physical_(IA_dr_composite-map-of-a-general-map-of-ireland-to-accompany-the-report-of-the-0337006).jpg
-page https://commons.wikimedia.org/wiki/File:Hiberniae_delineatio_quoad_hactenus_licuit_perfectissima_-_studio_Guilielmi_Petty,_Eqtis_Aurati_-_btv1b53287617g_(1_of_2).jpg
-page https://commons.wikimedia.org/wiki/Category:Charles_Joseph_Minard
-page https://commons.wikimedia.org/wiki/Category:Thematic_maps
-wp Henry Drury Harness
-wp Thomas Frederick Colby
-wp Thomas Larcom
-wp John O'Donovan (scholar)
-wp Richard Griffith
-wp Isogonic line
-wp Charles Booth's London poverty map
-wp W. E. B. Du Bois's data portraits
-Origin and History of Irish Names ; Joyce
-Irish Names ; Joyce
-; Petty, William
-; Joyce, P. W.
-; Graunt
-; Booth, Charles
-; Halley
-; Guerry
-; Larcom|Colby, Thomas|Drummond, Thomas|O'Donovan|Petrie, George
+commons? London Poverty Map 1898-9 Sheet
+commons? Descriptive map of London poverty
+commons? Petty Waterford 1685
+commons? Ordnance Survey Ireland six inch
+page https://commons.wikimedia.org/wiki/File:The_Georgia_Negro_LCCN2013650448.jpg
+page https://commons.wikimedia.org/wiki/File:The_Georgia_Negro_LCCN2013650449.jpg
+page https://commons.wikimedia.org/wiki/File:The_County_of_Waterford_-_btv1b53057019m.jpg
+page https://commons.wikimedia.org/wiki/File:Geological_map_of_Ireland_founded_on_the_maps_of_the_Geological_Survey_of_Sir_Richard_Griffith_and_of_Profr._J._Beete_Jukes_-_by_Edward_Hull..._-_btv1b53102506r.jpg
+page https://commons.wikimedia.org/wiki/File:Sheet_11._Londonderry._Ordnance_Survey_of_Ireland._(One_Inch_to_a_Mile)._(IA_dr_sheet-11-londonderry-ordnance-survey-of-ireland-one-inch-to-a-mile-7853026).jpg
+page https://commons.wikimedia.org/wiki/File:Londonderry._1835._Ordnance_Survey_Office._The_Hills_by_Lieut._Dawson,_R.E._Engraved_by_J._Duncan._(IA_dr_londonderry-1835-ordnance-survey-office-the-hills-by-lieut-dawson-re-7853014).jpg
+page https://commons.wikimedia.org/wiki/File:Halley_isogonic_1701.jpg
+page https://commons.wikimedia.org/wiki/File:Woodbridge_isothermal_chart.jpg
+page https://commons.wikimedia.org/wiki/File:Designatio_orbis_christiani,_1607.jpg
+page https://commons.wikimedia.org/wiki/File:Carte_figurative_des_pertes_successives_en_hommes_de_l'armée_française_dans_la_Campagne_de_Russie_1812-13.jpg
+page https://commons.wikimedia.org/wiki/File:Minard.png
+page https://commons.wikimedia.org/wiki/File:Hiberniae_delineatio_quoad_hactenus_licuit_perfectissima_-_studio_Guilielmi_Petty,_Eqtis_Aurati_-_btv1b53287617g_(2_of_2).jpg
+page https://commons.wikimedia.org/wiki/File:London_Poverty_Map,_1898-9_-_Sheet_03_-_northern_district_-_lse-library-Jc07YmTitlQ-unsplash.jpg
+page https://en.wikisource.org/wiki/The_History_of_the_Survey_of_Ireland
+wp Translations (play)
+wp Lough Foyle
+wp Magilligan Point
+wp Alexander von Humboldt
+ws-try@en The History of the Survey of Ireland ; Petty
