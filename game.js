@@ -4160,7 +4160,7 @@ var verneVoyages;
           /* Where compiling blocks the page, wait for the reader to stand still (or look away) before each piece. */
           /* Nor while a tap is being answered. */while(whenIdle&&(playerIsMoving()||document.hidden)||heavyWorkWaits())await new Promise(resolve=>setTimeout(resolve,whenIdle?250:50));
           const batch=pending.slice(i,i+chunk),hidden=hideLamps();visual?.bindSceneTarget?.();
-          try{for(const object of batch)if(!detached.length||object.parent)renderer.compile(object,camera,scene)}finally{for(const light of hidden)light.visible=true}
+          /* One compile for the whole piece: each call walks the entire scene to count its lamps, and a call an object (seven hundred of them at startup) walked it seven hundred times. The stand-in visits just these objects and brings no lamps of its own: the scene's are counted once. */try{const live=batch.filter(object=>!detached.length||object.parent);if(live.length)renderer.compile({traverse:visit=>{for(const object of live)visit(object)},traverseVisible(){}},camera,scene)}finally{for(const light of hidden)light.visible=true}
           /* Without parallel compilation the driver finishes linking on first use; do that now, here. */
           if(!parallel)for(const object of batch)for(const material of materialsOf(object))renderer.properties.get(material).currentProgram?.getUniforms();
           renderer.setRenderTarget(previousTarget);progress?.((i+batch.length)/pending.length*(parallel?.3:1));
@@ -4295,6 +4295,6 @@ var verneVoyages;
     // moving, then keep warming the materials of rooms that are built later, before they are seen.
     singleCopyLibrary.sync();
     const bootProgress=document.querySelector('#entryProgress i');
-    warmShaders(fraction=>{if(bootProgress)bootProgress.style.width=`${80+Math.round(fraction*20)}%`}).catch(error=>console.warn('Shader warm-up skipped',error)).finally(()=>{shadersWarm=true;animate();if(window.__ATHENAEUM_ENTERED__)enterLibrary();/* Then the wings and rooms not yet visited, so walking into them later does not stall (see warmUnvisitedAreas). */setTimeout(warmUnvisitedAreas,4000);setInterval(warmUnvisitedAreas,6000);let warmedStamp=sceneStamp();setInterval(()=>{const stamp=sceneStamp();if(warmingShaders||stamp===warmedStamp)return;warmedStamp=stamp;warmShaders().catch(()=>{})},1500)});
+    warmShaders(fraction=>{if(bootProgress)bootProgress.style.width=`${80+Math.round(fraction*20)}%`},{chunkSize:16}/* behind the loading bar, so larger pieces: each compile walks the scene once */).catch(error=>console.warn('Shader warm-up skipped',error)).finally(()=>{shadersWarm=true;animate();if(window.__ATHENAEUM_ENTERED__)enterLibrary();/* Then the wings and rooms not yet visited, so walking into them later does not stall (see warmUnvisitedAreas). */setTimeout(warmUnvisitedAreas,4000);setInterval(warmUnvisitedAreas,6000);let warmedStamp=sceneStamp();setInterval(()=>{const stamp=sceneStamp();if(warmingShaders||stamp===warmedStamp)return;warmedStamp=stamp;warmShaders().catch(()=>{})},1500)});
   })();
 

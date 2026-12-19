@@ -1526,6 +1526,12 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   batched original is hidden, and shows it again past `RATIO_BACK`. Glows, flames, labels, instanced and batched meshes
   are left alone; other cameras (the camera obscura's, a headset's) and the telescope see everything; `?nocull` turns
   it off, and `userData.noDetailCull` exempts a mesh. Batched originals no longer recompose their matrices each frame.
+  Startup (19 December 2026): measured at four times slower CPU, the ~100 room scripts together cost well under a
+  second; the time to the first tour box went on the shader warm-up. `warmShaders` compiles each piece in one
+  `renderer.compile` call (every call walks the whole scene for its lamps, and it was called once an object, seven
+  hundred times), and behind the loading bar its pieces are 16 objects. Lazy-loading the room scripts was weighed and
+  not done: about 1 MB compressed and little CPU, against rewiring every room's creation in game.js. The hall holds
+  about 58 megapixels of textures, 40 of them drawn canvases: the next place to look for memory on phones.
 - Taps are answered first (Cloudflare showed slow taps on phones, November 2026): for 300 ms after a tap, click or
   non-movement key (`heavyWorkWaits` in game.js) work that can wait holds off, and at most one room is built ahead of
   the reader per frame. A room that preloads near its door asks first: `if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate()`
