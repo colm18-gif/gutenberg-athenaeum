@@ -1460,6 +1460,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   on a moonlit sea (its waves drift), a ship's bell and a plate PAST THE LAST WINDOW; `study` (east wing, x 30): buttoned
   oxblood leather with brass nails, a THINKING card, a lit transom of book spines, and Minerva's owl on three books, who
   blinks now and then.
+  Both stood in aisles a metre wide behind the wings' bookcases, out of sight, so the same day the west wing's south case
+  moved 4 m east (x −24) and the east wing's north case became a narrow one of two columns (`shelf(..., narrow)`, x 25.65,
+  between the hinged Doyle case and the study door); the wainscot is broken round each door.
 - The Grand Hall has no columns (all sixteen were taken out on 14 November 2026, at the owner's wish: they cluttered the
   floor and half blocked the Gastronomic Athenaeum's door). Don't put them back; hang things on the walls instead.
 - Doors come from the shared kit in `library-doors.js`. A room behind a door is given `doorKit` and hangs both sides of

@@ -98,6 +98,7 @@ test('the east wing panelling stops at the descent doorway and the office door i
   assert.doesNotMatch(game,/publicDado\(28,9\.62,17\.6\)/);assert.doesNotMatch(game,/publicDado\(28,-13\.62,17\.6\)/);
   // x 19.2 to 32 and 36 to 36.8 on the south wall; the descent opens between x 32 and 36.
   assert.match(game,/publicDado\(25\.6,9\.62,12\.8\);publicDado\(36\.4,9\.62,\.8\)/);
-  // x 19.2 to 33.8 and 36.2 to 36.8 on the north wall, either side of the Librarian's Office door.
-  assert.match(game,/publicDado\(26\.5,-13\.62,14\.6\);publicDado\(36\.5,-13\.62,\.6\)/);
+  // x 19.2 to 33.8 and 36.2 to 36.8 on the north wall, either side of the Librarian's Office door, and broken
+  // round the study door (x 28.7 to 31.3) since 19 December 2026.
+  assert.match(game,/publicDado\(23\.95,-13\.62,9\.5\);publicDado\(32\.55,-13\.62,2\.5\);publicDado\(36\.5,-13\.62,\.6\)/);
 });
