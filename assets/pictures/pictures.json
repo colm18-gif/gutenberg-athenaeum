@@ -1067,5 +1067,16 @@
   "licence": "Public domain",
   "description": "This file is a reproduction of the original work painted circa 1850 and housed at the Museum Georg Schäfer (Schweinfurt, Germany). A second exemplar of the work, painted circa 1851, is housed at the Central Library of Milwaukee (Wisconsin, USA). A 3rd exemplar, painted in 1854, is believed to be housed in a private collection.",
   "credit": "https://img.nzz.ch/2017/5/30/f4c7775a-04f1-4880-bb21-a0d9903fa054.jpeg"
+ },
+ "paget-holmes": {
+  "file": "Strand paget.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Strand_paget.jpg",
+  "width": 2048,
+  "height": 1930,
+  "artist": "Sidney Paget",
+  "date": "1892-12",
+  "licence": "Public domain",
+  "description": "Sherlock Holmes and Doctor Watson. Published in The Adventure of Silver Blaze , which appeared in The Strand Magazine in December 1892, with the caption \"HOLMES GAVE ME A SKETCH OF THE EVENTS.\"",
+  "credit": "Strand Magazine"
  }
 }
