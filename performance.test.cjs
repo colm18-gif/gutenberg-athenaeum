@@ -100,7 +100,8 @@ test('distant animation systems pause outside their zones',()=>{
 
 test('shaders are compiled behind the entrance veil before the first frame is drawn',()=>{
   assert.match(game,/async function warmShaders\(progress,\{roots=\[scene\],chunkSize=3,pause=0,whenIdle=false\}=\{\}\)/);
-  assert.match(game,/renderer\.compile\(object,camera,scene\)/);
+  assert.match(game,/renderer\.compile\(\{traverse:visit=>\{for\(const object of live\)visit\(object\)\},traverseVisible\(\)\{\}\},camera,scene\)/,'one compile a piece, so the scene is walked for its lamps once a piece, not once an object');
+  assert.match(game,/\{chunkSize:16\}/,'behind the loading bar the pieces are larger');
   assert.match(game,/renderer\.properties\.get\(material\)\.currentProgram\?\.getUniforms\(\)/,'without parallel compile, linking is finished during warm-up');
   assert.match(game,/warmShaders\([^)]*\)[^;]*\.finally\(\(\)=>\{shadersWarm=true;animate\(\);if\(window\.__ATHENAEUM_ENTERED__\)enterLibrary\(\);/);
   assert.doesNotMatch(game,/\n    animate\(\);\n/,'the render loop must not start before warm-up');
@@ -154,7 +155,7 @@ test('rooms and wings are compiled before the reader reaches them',()=>{
   assert.match(game,/while\(whenIdle&&\(playerIsMoving\(\)\|\|document\.hidden\)\|\|heavyWorkWaits\(\)\)await/);
   assert.match(game,/setTimeout\(warmUnvisitedAreas,4000\);setInterval\(warmUnvisitedAreas,6000\)/);
   // An area's lamps are only switched off for the moment its pieces compile.
-  assert.match(game,/try\{for\(const object of batch\)if\(!detached\.length\|\|object\.parent\)renderer\.compile\(object,camera,scene\)\}finally\{for\(const light of hidden\)light\.visible=true\}/);
+  assert.match(game,/try\{const live=batch\.filter\(object=>!detached\.length\|\|object\.parent\);if\(live\.length\)renderer\.compile\([^;]*camera,scene\)\}finally\{for\(const light of hidden\)light\.visible=true\}/);
   assert.match(game,/hideLamps=\(\)=>\{const hidden=\[\];for\(const root of detached\)root\.traverse\(object=>\{if\(object\.isLight&&object\.visible\)\{object\.visible=false;hidden\.push\(object\)\}\}\);return hidden\}/);
   assert.match(game,/refreshBudgetLights\.stamp=null;budgetRefreshTimer=0;applyLightBudget\(\);/,'warming uses the light count that will be drawn');
   // Door rooms are built as the reader approaches, so the regular warm-up catches them before they are seen.
