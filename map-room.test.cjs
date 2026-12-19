@@ -292,7 +292,7 @@ test('the Map Room is signposted from the Grand Hall: a real-size map on its wes
   // On the hall's west wall (x −18.72), facing into the hall, south of the west wing's door (z ±3.72 and its casing),
   // above the card catalogue (z 7.3), and below the gallery-free height of the wall.
   assert(Math.abs(at.x+18.7)<.1&&hall.g.rotation.y===Math.PI/2);assert(at.z-w/2-.1>4.4&&at.z+w/2+.1<8.6,'between the wing door and the gramophone');
-  assert(at.y-h/2-.1>1.6,'clear of the card catalogue below');assert.equal(hall.face.geometry.constructor.name,'G');
+  assert(at.y-h/2-.1>1.6,'clear of the card catalogue below');assert(hall.plaque.position.y>h/2&&at.y+hall.plaque.position.y-.11>2.3,'its plate hangs over the map, clear of the catalogue’s sign (top about 2.2 m)');assert.equal(hall.face.geometry.constructor.name,'G');
   assert(interactables.includes(hall.face),'it can be looked at');assert.match(hall.data.author,/real size/);assert.match(hall.data.author,new RegExp(`${Object.keys(r.maps).length-1} more`));assert.match(hall.data.author,/west wing/);
   assert(!r.built,'hanging it builds nothing of the room');const opened=[];r.viewer.open=key=>opened.push(key);assert(r.interact(hall.face));await flush();await flush();assert.deepEqual(opened,['waldseemuller']);assert(viewed.some(([n,p])=>n==='Map Viewed'&&p.from==='grand-hall'));
   assert(r.sidelight.x<-1.2,'the sidelight is beside the door, not on it');
