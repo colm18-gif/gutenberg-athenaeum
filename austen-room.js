@@ -40,7 +40,7 @@
 
   window.createAustenRoom=function(options){
     const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,doorKit=null,tone=null,storage=window.localStorage}=options;
-    // In the Grand Hall's west wall, between the gramophone's listening corner (z 10) and the botanist's portrait (from
+    // In the Grand Hall's west wall, between the gramophone's listening corner (z 10) and Spitzweg's Bookworm (from
     // z 17.25), on the hall floor. (Not the east side south of the stair: the upper gallery runs over it, and the floor
     // there is the gallery's.)
     const DOOR={x:-18.72,z:12.9,yaw:Math.PI/2};

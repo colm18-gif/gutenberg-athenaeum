@@ -152,7 +152,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   the plate does (the plates were printed on one side only), with a title page and a colophon. Cards keep to what is
   attested (Lizars's first ten plates, the Bird of Washington now taken as a young bald eagle, Martha, 1 September 1914).
 - The Austen Room (`austen-room.js`, x 500, z −160) is behind a door in the Grand Hall's west wall (x −18.72, z 12.9), between
-  the gramophone and the botanist's portrait (`?room=austen`): a Regency drawing room for Jane Austen. Her six novels stand
+  the gramophone and Spitzweg's Bookworm (`?room=austen`): a Regency drawing room for Jane Austen. Her six novels stand
   face-out on the north wall in the order they were published (`NOVELS`: five are the hall's own copies; Northanger Abbey is
   the shelf `austen-novels`), under a silhouette; shelves `austen-writings`, `austen-lives` and `austen-read` in
   `data/new-books.js`. A writing table by the window, a sofa and its chair are
@@ -1149,7 +1149,8 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   From 1 December to Twelfth Night (christmas.js's `christmasSeason`, or `?christmas`) she wears a Christmas hat, red with
   a white brim and bobble, between her ears (`clio-hat`, a child of her head, so it goes where her head goes; part of
   `catParts`, so petting it pets her).
-- Clio has a corner under the portrait on the Grand Hall's west wall by the fire
+- Clio has a corner on the Grand Hall's west wall by the fire (the Veiled Widow's portrait over it was taken down on 19
+  December 2026, at the owner's wish: the corner was cluttered)
   (`clioCorner` in game.js, x −18, z −21 to −19): a wicker basket she sometimes sleeps in, a saucer of milk she drinks
   from (the jug beside it fills it), a scratching post, and a tin of treats on a shelf. Her errands to them are run
   after her haunts ("Clio's errands", wrapping `updateCat`, `guideCat` and `interact`); shaking the tin brings her at a
@@ -1195,7 +1196,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
 - Christmas (`christmas.js`, 4 December 2026, the owner's wish): from 1 December to Twelfth Night (6 January), or any
   day with `?christmas` (`?room=christmas`, `advent`, `christmas-tree`, `advent-calendar`), in the Grand Hall's
   south-west quarter, left of a reader coming in: the tree in the floor south of the round door (from the rug it hides
-  neither the botanist's portrait nor that door), the calendar against the south wall between the Time Machine's and
+  neither Spitzweg's Bookworm nor that door), the calendar against the south wall between the Time Machine's and
   the Irish Room's doors (spread out on 5 December 2026: bunched in the floor with the toy cupboard, they looked cramped). A tree dressed as in the 1840s after the Illustrated London
   News's Windsor engraving of December 1848 (drawn candles whose flames flicker, gilt walnuts, apples, paper cornucopias,
   little books, all InstancedMeshes; a star; parcels; a red baize skirt; no light); a second look offers Andersen's The
@@ -1213,7 +1214,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
 - The Christmas parlour (`christmas-parlour.js`, x 3600, z 0; `?room=christmas-parlour`, `nutcracker`, `stahlbaum`,
   `mouse-king`, `christmas-room`; 4 December 2026, the owner's wish): the Stahlbaums' parlour on Christmas Eve in
   Hoffmann's Nutcracker and the King of Mice. In season (as `christmas.js`, or `?christmas`) a glass-fronted toy cupboard
-  stands in the hall (`HALL`, against the west wall under the Hatter's stopped clock, between the Austen door and the botanist's portrait): the
+  stands in the hall (`HALL`, against the west wall under the Hatter's stopped clock, between the Austen door and Spitzweg's Bookworm): the
   nutcracker on its shelf bows, the doors open and the reader steps through; in the room, Marie's cupboard on the south
   wall (THE GRAND HALL) leads back. Inside: striped paper, a tall tree hung with gold and silver apples, sugared almonds
   and tapers (instanced; the story's tree stood on a table, and the card says so), a fire (flickering) and a candle

@@ -655,13 +655,13 @@ box(.45,.12,.45,MAT.paper,-27,1.72,-3,false);cylinder(.22,.18,.35,16,new THREE.M
     // Each now shows its painted placeholder until the reader comes within about thirty metres, then loads.
     const PAINTING_LOAD_DISTANCE=30,paintingSpot=new THREE.Vector3();let nextPaintingCheck=0;
     function loadNearbyPaintings(t){if(t<nextPaintingCheck||!pendingPaintings.length)return;nextPaintingCheck=t+.5;for(let i=pendingPaintings.length-1;i>=0;i--){const entry=pendingPaintings[i];entry.group.getWorldPosition(paintingSpot);if(paintingSpot.distanceTo(player.pos)<PAINTING_LOAD_DISTANCE){pendingPaintings.splice(i,1);entry.load()}}}
-    painting(8,5,-30.05,2.6,3.5,0,['#263324','#b58249'],'assets/moonlit-bay.jpg');const secretPortrait=painting(18.65,5,17.175,5.65,9.4,-Math.PI/2,['#201f38','#8a6240'],'assets/secret-librarian-portrait.jpg',true);painting(-18.65,4,19,3.5,4.5,Math.PI/2,['#3b1717','#9b7748'],'assets/botanist.jpg');
+    painting(8,5,-30.05,2.6,3.5,0,['#263324','#b58249'],'assets/moonlit-bay.jpg');const secretPortrait=painting(18.65,5,17.175,5.65,9.4,-Math.PI/2,['#201f38','#8a6240'],'assets/secret-librarian-portrait.jpg',true);galleryPicture(-18.65,4,19,2.42,4.5,Math.PI/2,'assets/spitzweg-bookworm.jpg','The Bookworm','Carl Spitzweg, about 1850, in the Museum Georg Schäfer at Schweinfurt: a scholar at the top of the library steps, too taken with his books to come down. It hangs in place of a botanist (19 December 2026).');
     secretPortrait.panel.userData={type:'portrait',title:'A portrait hung slightly askew',author:'A cold thread of air touches the frame.',action:'OPEN'};interactables.push(secretPortrait.panel);const portraitDoorCollider=collider(19,20,.6,6,'portrait door');
     // The passage's stone surround stands a few centimetres back from the hall wall's face: flush, the two
     // fought for the same plane beside the portrait and flickered.
     addBox(.44,10,1,MAT.stone,19.02,5,17,false);addBox(.44,10,1,MAT.stone,19.02,5,23,false);addBox(.44,1,6,MAT.stone,19.02,9.6,20,false);addBox(.44,1,6,MAT.stone,19.02,.4,20,false);
     function galleryPicture(x,y,z,w,h,rot,image,title,inscription){const art=painting(x,y,z,w,h,rot,['#17120f','#8d6b3e'],image);art.panel.userData={type:'object',title,author:inscription,action:'EXAMINE'};interactables.push(art.panel);return art}
-    const veiledWidow=galleryPicture(-18.65,4,-20,3.4,4.8,Math.PI/2,'assets/portrait-veiled-widow.jpg','The Veiled Widow','The plaque is warm. Her painted eyes are not.');
+
     // The listening corner: a gramophone that reads aloud the last book you opened (or any recorded book).
     const gramophone=(()=>{const g=new THREE.Group();g.position.set(-18.25,0,10);g.rotation.y=Math.PI/2;scene.add(g);
       const part=(geometry,material,x,y,z)=>{const mesh=new THREE.Mesh(geometry,material);mesh.position.set(x,y,z);g.add(mesh);return mesh};
@@ -1249,7 +1249,7 @@ const verneEngraving=plateTexture('assets/plates/verne-nautilus-window.jpg',vern
     const tail=new THREE.Mesh(new THREE.TorusGeometry(.62,.115,8,18,Math.PI*1.25),catMat);tail.rotation.y=Math.PI/2;tail.position.set(-.65,.95,0);cat.add(tail);const catPath=[new THREE.Vector3(-9,0,-22),new THREE.Vector3(-16,0,-6),new THREE.Vector3(-18,0,-3),new THREE.Vector3(-8,0,13),new THREE.Vector3(8,0,8),new THREE.Vector3(14,0,-10),new THREE.Vector3(0,0,20)];let catTarget=1,catPause=0,petTime=0,petCount=0;cat.position.set(0,0,20);
 
     for(const eye of [...scene.children].filter(o=>o.userData.catEye))cat.add(eye);
-    // Clio's corner, under the portrait on the west wall, within sight of the fire: her basket, a saucer of milk with its
+    // Clio's corner, on the west wall (its portrait taken down, 19 December 2026, as the corner was cluttered), within sight of the fire: her basket, a saucer of milk with its
     // jug, a scratching post, and a tin of treats on a little shelf. Her errands to them are run after her haunts, below.
     const clioCorner={bed:new THREE.Vector3(-18.1,.1,-21.25),bowl:new THREE.Vector3(-17.55,0,-19.95),post:new THREE.Vector3(-18.45,0,-19.05),mid:new THREE.Vector3(-2,0,-1),north:new THREE.Vector3(-13.8,0,-15),spot:new THREE.Vector3(),milk:1};
     {const {bed,bowl,post}=clioCorner,wicker=new THREE.MeshStandardMaterial({color:0x8a6236,roughness:.92}),red=new THREE.MeshStandardMaterial({color:0x7a2f2a,roughness:.95}),sisal=new THREE.MeshStandardMaterial({color:0xb39663,roughness:1}),china=new THREE.MeshStandardMaterial({color:0xf1ede2,roughness:.35}),willow=new THREE.MeshStandardMaterial({color:0x4f6f9a,roughness:.3}),milkMat=new THREE.MeshStandardMaterial({color:0xfbf8f0,roughness:.2});

@@ -36,7 +36,7 @@ source page. Open each link and record the licence shown there.
 | `train-rumble-distant.ogg` | `vadim_makes_sound-underground-subway-station-distant-train-rumble-1-546578.mp3` | Pixabay sound 546578 | As above |
 | `page-turn.ogg` | `mixkit-single-book-paging-1101.wav` | mixkit.co, sound 1101 | Mixkit Sound Effects Free License: free in projects, no credit needed |
 | `machine-flap.ogg` | `split-flap-display-announcement-…-crooner.mp3` | Unknown. The name suggests a Freesound or Pixabay upload by “crooner” | Find the original page. If it can't be found, replace the file with a CC0 split-flap recording |
-| `botanist.jpg`, `moonlit-bay.jpg`, `painting-adventure-storm.jpg`, `painting-journey-caravan.jpg`, `painting-wonder-garden.jpg`, `portrait-impossible-stairs.jpg`, `portrait-lantern-librarian.jpg`, `portrait-veiled-widow.jpg`, `secret-librarian-portrait.jpg` | No source recorded | Your own records | Where each came from: generated, public-domain scan or purchased. Add the answer to `ASSET_CREDITS.md` |
+| `moonlit-bay.jpg`, `painting-adventure-storm.jpg`, `painting-journey-caravan.jpg`, `painting-wonder-garden.jpg`, `portrait-impossible-stairs.jpg`, `portrait-lantern-librarian.jpg`, `secret-librarian-portrait.jpg` | No source recorded | Your own records | Where each came from: generated, public-domain scan or purchased. Add the answer to `ASSET_CREDITS.md` |
 | `painting-haggard-lost-kingdom.jpg`, `painting-doyle-consulting-room.jpg` | Generated with OpenAI image generation (recorded) | — | Nothing further |
 | Open Library cover scans (12 IDs in `ASSET_CREDITS.md`) | Open Library Covers API | openlibrary.org | Covers are publisher images. Open Library allows reasonable use but recommends a courtesy link |
 
