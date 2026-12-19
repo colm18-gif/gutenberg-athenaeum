@@ -1447,6 +1447,13 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   lists them). Every door's pieces are merged into one mesh a material under `root` (8 draw calls for the lot, measured
   against 40-odd unmerged; the glows are merged again when a door changes), and the names' ribbons are 6:1 so they read
   from the rug on a phone held sideways (checked in iPhone 13 landscape, 18 December 2026).
+- The hidden doors dressed (19 December 2026, the owner's wish: two were plain panels). `hiddenDoor(...,{style})` hands a
+  door to `dressHiddenDoor` in game.js; moving parts go in `hiddenDoorTicks`, ticked only within 22 m. `gothic` (the
+  Gothic Parlour's, north wall between the frosted windows): a pointed stone lancet doorway, a tympanum of night sky with
+  a moon and a raven, an oak plank leaf with iron strap hinges and studs, a candlelit grille (it flickers) and a ring
+  knocker. `time` (the Time Laboratory's, south wall behind the Christmas tree): brass rivets up the jambs, a clock over
+  it marked A.D. 802,701 whose hands turn opposite ways, three turning cogs, a porthole with a violet swirl, and a brass
+  plate. No lights. The chart and study doors keep the plain look.
 - The Grand Hall has no columns (all sixteen were taken out on 14 November 2026, at the owner's wish: they cluttered the
   floor and half blocked the Gastronomic Athenaeum's door). Don't put them back; hang things on the walls instead.
 - Doors come from the shared kit in `library-doors.js`. A room behind a door is given `doorKit` and hangs both sides of
