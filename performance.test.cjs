@@ -116,9 +116,9 @@ test('static pieces are batched per material without breaking collision rays or 
   assert.match(game,/window\.createStaticBatcher\?\.\(\{THREE,scene,exclusions:\(\)=>interactables,changeStamp:sceneStamp\}\)/);
   assert.match(batching,/if\(stamp===undefined\|\|stamp!==lastStamp\)\{lastStamp=stamp;scansLeft=3\}if\(scansLeft>0\)\{scansLeft--;startScan\(\);/,'the scene is only walked after it changes');
   assert.match(game,/if\(warmingShaders\|\|stamp===warmedStamp\)return;/,'shader warm-up also waits for a change');
-  assert.match(game,/staticBatcher\?\.update\(dt,heavyWorkWaits\(\)\);if\(visual\)/,'the batch check runs right before rendering, so a moved piece is never drawn stale');
+  assert.match(game,/staticBatcher\?\.update\(dt,heavyWorkWaits\(\)\);if\(detailCulling\)staticBatcher\?\.updateDetail\(camera,camera\.getWorldPosition\(detailEye\)\);if\(visual\)/,'the batch check runs right before rendering, so a moved piece is never drawn stale');
   // Originals must stay raycastable: hide them from the camera only, never via layers or visibility.
-  assert.match(batching,/function hide\(mesh\)\{mesh\.boundingSphere=hiddenSphere\}/);
+  assert.match(batching,/function hide\(mesh\)\{mesh\.boundingSphere=hiddenSphere;mesh\.updateMatrix\(\);mesh\.matrixAutoUpdate=false\}/);
   assert.doesNotMatch(batching,/layers\.mask=|\.visible=false/);
   for(const rule of [/material\.transparent/,/excluded\.has\(mesh\)/,/for\(const key in mesh\.userData\)return false/,/material\.stencilWrite/])assert.match(batching,rule);
   // A piece with a draw order (door leaves, 1002) joins only a batch of the same order, and the batch keeps it.
@@ -205,7 +205,7 @@ test('shader error checks, which stall the first frames, run only with ?debug',(
 
 test('a lamp added anywhere is budgeted before the next frame, so the lamp count never jumps',()=>{
   assert.match(game,/THREE\.Object3D\.prototype\.add=function\(\.\.\.objects\)\{if\(!lampsAdded&&objects\.some\(holdsLight\)\)lampsAdded=true;return add\.apply\(this,objects\)\}/);
-  assert.match(game,/if\(lampsAdded\)\{lampsAdded=false;refreshBudgetLights\.stamp=null;budgetRefreshTimer=0;applyLightBudget\(\)\}staticBatcher\?\.update\(dt,heavyWorkWaits\(\)\);if\(visual\)/);
+  assert.match(game,/if\(lampsAdded\)\{lampsAdded=false;refreshBudgetLights\.stamp=null;budgetRefreshTimer=0;applyLightBudget\(\)\}staticBatcher\?\.update\(dt,heavyWorkWaits\(\)\);if\(detailCulling\)staticBatcher\?\.updateDetail\(camera,camera\.getWorldPosition\(detailEye\)\);if\(visual\)/);
 });
 
 test('shared wood and leather keep one shader while their textures load',()=>{
@@ -261,4 +261,16 @@ test('a phone downloads colour textures only for the shared wood and leather and
   const json=colourOnlyGltf({materials:[{normalTexture:{index:1},occlusionTexture:{index:2},pbrMetallicRoughness:{baseColorTexture:{index:0},metallicRoughnessTexture:{index:2}}}]});
   assert.deepEqual(JSON.parse(JSON.stringify(json.materials[0])),{pbrMetallicRoughness:{baseColorTexture:{index:0}}});
   assert.match(game,/phoneScreen\?fetch\(asset\.url\)[\s\S]{0,200}loader\.parse\(JSON\.stringify\(colourOnlyGltf\(json\)\)/);
+});
+
+test('small things far away are not drawn, and come back before they could be seen',()=>{
+  const batching=fs.readFileSync('static-batching.js','utf8');
+  const ratio=+batching.match(/const RATIO=([\d.]+)/)[1],back=+batching.match(/RATIO_BACK=([\d.]+)/)[1];
+  assert.ok(ratio<=.006&&back>ratio,'only a few pixels tall, and shown again a little nearer, so nothing flickers at the edge');
+  assert.match(batching,/function cullable\(o\)\{[^]*members\.has\(o\)/,'a batched original is the batcher\'s, never culled here');
+  assert.match(batching,/m\.blending!==THREE\.NormalBlending\)return false/,'glows and flames stay');
+  assert.match(batching,/mesh\.boundingSphere!==undefined&&mesh\.boundingSphere!==cullSphere/,'a culled piece can still be batched');
+  assert.match(batching,/scene\.onBeforeRender=\(renderer,s,cam\)=>\{if\(cam===mainCamera/,'other cameras (the camera obscura, a headset) see everything');
+  assert.match(game,/beforeRender:view=>\{staticBatcher\?\.restoreDetail\(\);/,'the telescope sees everything');
+  assert.match(game,/has\('nocull'\)/,'?nocull turns it off');
 });

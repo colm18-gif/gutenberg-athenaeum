@@ -1520,6 +1520,12 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Grand Hall, pass `onward:'towards the Grand Hall'` too, for a second line beneath (a test lists them).
 - Performance matters (many visitors are on phones): merge static parts by material, use `InstancedMesh`, avoid
   adding lights where the library's own can be borrowed.
+  Small things far away are not drawn (19 December 2026, after a performance audit found 670 to 1,000 draw calls
+  from the hall's ends, a fifth to a third of them on objects a few pixels tall): `updateDetail` in static-batching.js
+  hides, a slice a frame, any opaque lit mesh whose bounding sphere is under `RATIO` (0.005) of its distance, the way a
+  batched original is hidden, and shows it again past `RATIO_BACK`. Glows, flames, labels, instanced and batched meshes
+  are left alone; other cameras (the camera obscura's, a headset's) and the telescope see everything; `?nocull` turns
+  it off, and `userData.noDetailCull` exempts a mesh. Batched originals no longer recompose their matrices each frame.
 - Taps are answered first (Cloudflare showed slow taps on phones, November 2026): for 300 ms after a tap, click or
   non-movement key (`heavyWorkWaits` in game.js) work that can wait holds off, and at most one room is built ahead of
   the reader per frame. A room that preloads near its door asks first: `if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate()`

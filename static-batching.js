@@ -23,8 +23,11 @@ window.createStaticBatcher=function({THREE,scene,exclusions=()=>[],cell=14,scanE
   const urgent=new Set();        // batches that lost a piece and must be rebuilt this frame
   let nextScan=performance.now()+500,enabled=true,lastStamp=null,scansLeft=3;
   const matrix=new THREE.Matrix3(),vector=new THREE.Vector3(),hiddenSphere=new THREE.Sphere(new THREE.Vector3(0,-1e9,0),0);
-  function hide(mesh){mesh.boundingSphere=hiddenSphere}
-  function show(mesh){delete mesh.boundingSphere}
+  const cullSphere=new THREE.Sphere(new THREE.Vector3(0,-2e9,0),0); // a small thing too far away to see (`updateDetail`)
+  // A hidden original's local matrix is not recomposed every frame (about two thousand of them): `unchanged` watches
+  // its position, rotation and scale, not its matrix, so a moved piece is still caught and handed back, recomposed.
+  function hide(mesh){mesh.boundingSphere=hiddenSphere;mesh.updateMatrix();mesh.matrixAutoUpdate=false}
+  function show(mesh){delete mesh.boundingSphere;if(!mesh.matrixAutoUpdate){mesh.matrixAutoUpdate=true;mesh.updateMatrix()}}
 
   function state(mesh){const p=mesh.position,q=mesh.quaternion,s=mesh.scale;return [p.x,p.y,p.z,q.x,q.y,q.z,q.w,s.x,s.y,s.z,mesh.visible,mesh.parent,mesh.material,mesh.geometry,mesh.geometry?.attributes.position?.version,mesh.renderOrder,mesh.castShadow,mesh.receiveShadow]}
   function sameState(a,b){for(let i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true}
@@ -33,7 +36,7 @@ window.createStaticBatcher=function({THREE,scene,exclusions=()=>[],cell=14,scanE
   function attributeSignature(geometry){const names=Object.keys(geometry.attributes).sort();for(const name of names)if(!ALLOWED_ATTRIBUTES.has(name))return null;if(!geometry.attributes.position||!geometry.attributes.normal||geometry.attributes.position.itemSize!==3)return null;return names.map(name=>name+geometry.attributes[name].itemSize).join('|')}
   function eligible(mesh,excluded){
     if(!mesh.isMesh||mesh.isInstancedMesh||mesh.isSkinnedMesh||mesh.type!=='Mesh'||!mesh.parent||mesh.parent.isCamera||mesh.children.length)return false;
-    if(released.has(mesh)||excluded.has(mesh)||!mesh.visible||mesh.layers.mask!==1||!mesh.frustumCulled||mesh.boundingSphere!==undefined||!Number.isFinite(mesh.renderOrder)||mesh.onBeforeRender!==defaultBeforeRender)return false;
+    if(released.has(mesh)||excluded.has(mesh)||!mesh.visible||mesh.layers.mask!==1||!mesh.frustumCulled||mesh.boundingSphere!==undefined&&mesh.boundingSphere!==cullSphere||!Number.isFinite(mesh.renderOrder)||mesh.onBeforeRender!==defaultBeforeRender)return false;
     for(const key in mesh.userData)return false;
     const material=mesh.material;if(!material||Array.isArray(material)||!MERGEABLE.has(material.type)||material.transparent||!material.visible||material.colorWrite===false||material.depthTest===false||material.depthWrite===false||material.stencilWrite)return false;
     const geometry=mesh.geometry;if(!geometry?.isBufferGeometry||Object.keys(geometry.morphAttributes).length||geometry.drawRange.start!==0||geometry.drawRange.count!==Infinity||mesh.morphTargetInfluences)return false;
@@ -121,6 +124,38 @@ window.createStaticBatcher=function({THREE,scene,exclusions=()=>[],cell=14,scanE
     for(const batch of dirty){dirty.delete(batch);rebuild(batch);if(performance.now()>until)break}
   }
   function setEnabled(on){enabled=on;if(!on){for(const mesh of members.keys())show(mesh);members.clear();for(const batch of batches.values())if(batch.mesh){batch.mesh.parent?.remove(batch.mesh);batch.mesh.geometry.dispose()}batches.clear();sightings.clear();dirty.clear();urgent.clear();scanning=null}}
-  return {update,setEnabled,release,get stats(){let meshes=0;for(const batch of batches.values())if(batch.mesh)meshes++;return {batches:meshes,pieces:members.size}}};
+  // Small things far away. From one end of the Grand Hall a fifth to a quarter of the draw calls went on
+  // objects a few pixels tall at the other (a cup, a pen, a book on a far table), and a phone pays for every
+  // draw call whatever its size. Each is checked a slice at a time; one whose bounding sphere is smaller than
+  // `RATIO` of its distance (about six pixels tall on a laptop) is hidden from the camera the same way a
+  // batched original is, and comes back a little nearer than that (`RATIO_BACK`), so nothing flickers at the
+  // edge. Rays and focus use the geometry, so picking is untouched. Only lit, opaque materials with no glow:
+  // a far lamp, flame or label is left alone. Other cameras (the camera obscura's, a headset's) see everything.
+  const RATIO=.005,RATIO_BACK=.00625,PER_FRAME=350;
+  const CULLABLE=new Set(['MeshStandardMaterial','MeshPhysicalMaterial','MeshLambertMaterial','MeshPhongMaterial']);
+  const culled=new Set(),eyeWas=new THREE.Vector3(1e9,0,0),worldSphere=new THREE.Sphere();
+  let detailQueue=[],detailAt=0,mainCamera=null,suspended=false;
+  function cullable(o){
+    if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||o.name==='static-batch'||!o.frustumCulled||!o.geometry||members.has(o)||o.userData.noDetailCull)return false;
+    for(const m of Array.isArray(o.material)?o.material:[o.material]){if(!m||!CULLABLE.has(m.type)||m.blending!==THREE.NormalBlending)return false;if(m.emissive&&m.emissiveIntensity>0&&m.emissive.r+m.emissive.g+m.emissive.b>.05)return false}
+    return true}
+  function uncull(o){if(o.boundingSphere===cullSphere)delete o.boundingSphere;culled.delete(o)}
+  function restoreDetail(){for(const o of [...culled])uncull(o)}
+  function installHooks(camera){mainCamera=camera;
+    scene.onBeforeRender=(renderer,s,cam)=>{if(cam===mainCamera||!culled.size)return;for(const o of culled)if(o.boundingSphere===cullSphere)delete o.boundingSphere;suspended=true};
+    scene.onAfterRender=()=>{if(!suspended)return;suspended=false;for(const o of culled)if(o.boundingSphere===undefined)o.boundingSphere=cullSphere}}
+  function updateDetail(camera,eye){
+    if(mainCamera!==camera)installHooks(camera);
+    // A jump (a teleport, a lift, a room's way out) shows everything again at once; the next pass hides what is small.
+    if(eye.distanceToSquared(eyeWas)>9){restoreDetail();detailAt=detailQueue.length}eyeWas.copy(eye);
+    if(detailAt>=detailQueue.length){detailQueue=[];scene.traverseVisible(o=>{if(o.isMesh)detailQueue.push(o)});detailAt=0;for(const o of [...culled])if(!o.parent||o.boundingSphere!==cullSphere)uncull(o)}
+    const end=Math.min(detailQueue.length,detailAt+PER_FRAME);
+    for(;detailAt<end;detailAt++){const o=detailQueue[detailAt];if(!o.parent)continue;const mine=o.boundingSphere===cullSphere;if(!mine&&o.boundingSphere!==undefined)continue;
+      if(!cullable(o)){if(mine)uncull(o);continue}
+      const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();worldSphere.copy(g.boundingSphere).applyMatrix4(o.matrixWorld);if(!Number.isFinite(worldSphere.radius))continue;
+      const ratio=worldSphere.radius/Math.max(.5,worldSphere.center.distanceTo(eye)-worldSphere.radius);
+      if(mine){if(ratio>RATIO_BACK)uncull(o)}else if(ratio<RATIO){o.boundingSphere=cullSphere;culled.add(o)}}
+  }
+  return {update,setEnabled,release,updateDetail,restoreDetail,get stats(){let meshes=0;for(const batch of batches.values())if(batch.mesh)meshes++;return {batches:meshes,pieces:members.size,culled:culled.size}}};
 };
 })();
