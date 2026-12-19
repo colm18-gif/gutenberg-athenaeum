@@ -1195,8 +1195,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   `showNotice` keeps her news to the hall).
 - Christmas (`christmas.js`, 4 December 2026, the owner's wish): from 1 December to Twelfth Night (6 January), or any
   day with `?christmas` (`?room=christmas`, `advent`, `christmas-tree`, `advent-calendar`), in the Grand Hall's
-  south-west quarter, left of a reader coming in: the tree in the floor south of the round door (from the rug it hides
-  neither Spitzweg's Bookworm nor that door), the calendar against the south wall between the Time Machine's and
+  west half, left of a reader coming in: the tree in the floor at x −13, z 13.5, between the Austen Room's door and the
+  west wing's (moved on 19 December 2026 from before the Time Laboratory's door, which it hid; from the rug it hides
+  neither Spitzweg's Bookworm nor the round door), the calendar against the south wall between the Time Machine's and
   the Irish Room's doors (spread out on 5 December 2026: bunched in the floor with the toy cupboard, they looked cramped). A tree dressed as in the 1840s after the Illustrated London
   News's Windsor engraving of December 1848 (drawn candles whose flames flicker, gilt walnuts, apples, paper cornucopias,
   little books, all InstancedMeshes; a star; parcels; a red baize skirt; no light); a second look offers Andersen's The
@@ -1454,7 +1455,11 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   a moon and a raven, an oak plank leaf with iron strap hinges and studs, a candlelit grille (it flickers) and a ring
   knocker. `time` (the Time Laboratory's, south wall behind the Christmas tree): brass rivets up the jambs, a clock over
   it marked A.D. 802,701 whose hands turn opposite ways, three turning cogs, a porthole with a violet swirl, and a brass
-  plate. No lights. The chart and study doors keep the plain look.
+  plate. No lights. The wing doors were dressed the same day: `chart` (west wing, south wall at x −30, behind a shelf):
+  a leaf painted as an old sea chart, a rope moulding, a compass rose over it whose needle swings and settles, a porthole
+  on a moonlit sea (its waves drift), a ship's bell and a plate PAST THE LAST WINDOW; `study` (east wing, x 30): buttoned
+  oxblood leather with brass nails, a THINKING card, a lit transom of book spines, and Minerva's owl on three books, who
+  blinks now and then.
 - The Grand Hall has no columns (all sixteen were taken out on 14 November 2026, at the owner's wish: they cluttered the
   floor and half blocked the Gastronomic Athenaeum's door). Don't put them back; hang things on the walls instead.
 - Doors come from the shared kit in `library-doors.js`. A room behind a door is given `doorKit` and hangs both sides of

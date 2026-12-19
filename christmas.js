@@ -17,7 +17,7 @@
 (function(){
   'use strict';
 
-  const TREE={x:-14,z:26.4,tub:.62,foot:.66,height:4.3,radius:1.65};
+  const TREE={x:-13,z:13.5,tub:.62,foot:.66,height:4.3,radius:1.65};
   const CALENDAR={x:-11.2,z:30.2,yaw:Math.PI,w:1.34,h:2.36,d:.38,cols:4,rows:6};
   // Clio's stocking, on the chimney breast west of the hall's fire (its stone face is at z −28.2, the opening x −15.4 to −10.6),
   // and the four tall windows of the hall's north wall (game.js: x −12, −4, 4 and 12, glass at z −30.62, 5 m by 5.8 m).
