@@ -1539,7 +1539,8 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   three.js reading `image` to upload it again, or code reading it. Drawing on it (getContext) or needsUpdate marks it as
   changing and it is never let go again. The hall's canvases held went from 40 to about 14 megapixels. Use it only for a
   drawing whose code keeps no context of its own to draw on later (the map room's projections, clocks, the visitors' book
-  and plateTexture do), and whose draw function can be run again.
+  and plateTexture do), and whose draw function can be run again. The door glass's gilt lettering is drawn at 384 by 336 and door-lamps.js's name ribbons at 768
+  by 128 (halved on 19 December 2026, looked at nose to the glass and from the rug: no visible loss).
 - Taps are answered first (Cloudflare showed slow taps on phones, November 2026): for 300 ms after a tap, click or
   non-movement key (`heavyWorkWaits` in game.js) work that can wait holds off, and at most one room is built ahead of
   the reader per frame. A room that preloads near its door asks first: `if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate()`

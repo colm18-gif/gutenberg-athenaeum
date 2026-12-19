@@ -90,7 +90,7 @@
     // Gilt lettering on a glazed reading-room door: gold-leaf capitals with a fine rule, on glass lit warm from the room
     // beyond, as on the doors of the old institutional reading rooms. One texture per name, shared by every door using it.
     function giltTexture(title,sub){return keep('gilt'+title+'|'+sub,()=>canvasTexture((c,w,h)=>{
-      const g=c.createRadialGradient(w/2,h*.55,10,w/2,h*.55,w*.7);g.addColorStop(0,'#8a5a26');g.addColorStop(.55,'#4a2c12');g.addColorStop(1,'#1c1008');c.fillStyle=g;c.fillRect(0,0,w,h);
+      const g=c.createRadialGradient(w/2,h*.55,w*.02,w/2,h*.55,w*.7);g.addColorStop(0,'#8a5a26');g.addColorStop(.55,'#4a2c12');g.addColorStop(1,'#1c1008');c.fillStyle=g;c.fillRect(0,0,w,h);
       c.fillStyle='rgba(255,230,180,.05)';c.beginPath();c.moveTo(w*.08,0);c.lineTo(w*.3,0);c.lineTo(w*.12,h);c.lineTo(0,h);c.closePath();c.fill();// a sheen across the glass
       const gold=c.createLinearGradient(0,h*.25,0,h*.75);gold.addColorStop(0,'#f7df9a');gold.addColorStop(.5,'#c9953d');gold.addColorStop(1,'#f0cf7a');
       c.textAlign='center';c.textBaseline='middle';const lines=String(title).split('\n'),fit=(text,size,style)=>{do{c.font=`${style} ${size}px Georgia`;size-=2}while(c.measureText(text).width>w*.84&&size>12);return size+2};
@@ -99,7 +99,7 @@
       lines.forEach((l,i)=>{c.font=`bold ${size}px Georgia`;c.strokeText(l,w/2,top+i*lineH);c.fillStyle=gold;c.fillText(l,w/2,top+i*lineH)});
       const ruleY=top+(lines.length-1)*lineH+size*.78;c.fillStyle=gold;c.fillRect(w*.3,ruleY,w*.4,Math.max(2,h*.008));c.beginPath();c.arc(w/2,ruleY+1,h*.014,0,7);c.fill();
       if(sub){const s2=fit(sub,Math.round(h*.085),'italic');c.font=`italic ${s2}px Georgia`;c.fillStyle='#e9c77e';c.fillText(sub,w/2,ruleY+h*.1)}
-      c.strokeStyle='rgba(240,200,120,.55)';c.lineWidth=3;c.strokeRect(w*.04,h*.05,w*.92,h*.9)},512,448))}
+      c.strokeStyle='rgba(240,200,120,.55)';c.lineWidth=Math.max(2,w*.006);c.strokeRect(w*.04,h*.05,w*.92,h*.9)},384,336))}/* 384 by 336 (it was 512 by 448): the pane is under a metre across, and the lettering stays sharp from a step away. */
 
     // A painted passage beyond every door: a lamplit corridor receding to a warm glow.
     let passageTexture=null;
