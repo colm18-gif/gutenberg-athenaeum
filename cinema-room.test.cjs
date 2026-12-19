@@ -160,3 +160,19 @@ test('the room adds two lights and no more, and the canopy’s bulbs are drawn',
   assert.doesNotMatch(source,/SpotLight|DirectionalLight/);
   assert.match(source,/if\(inside\|\|near&&\(root\|\|window\.libraryMayBuild\?\.\(\)!==false\)\)activate\(\)/);
 });
+
+test('looking at the screen writes nothing over the picture: only the key shows, and it fades',()=>{
+  assert.match(source,/type:'cinema-screen',action:'STOP',reach:9,quiet:true/);
+  assert.match(game,/\.prompt-title'\)\.textContent=d\.quiet\?'':/);
+  assert.match(game,/\.prompt-by'\)\.textContent=d\.quiet\?'':/);
+  assert.match(game,/ui\.prompt\.style\.opacity=d\.quiet&&performance\.now\(\)-quietSince>1800\?0:1/);
+});
+
+test('sitting in the stalls watches the film, from the seat looked at; walking or E stands the reader up',()=>{
+  assert.match(source,/action:'SIT & WATCH',watch:true,eyeFor,onSit:watchFilm,bookIds/);
+  assert.match(source,/function watchFilm\(\)\{if\(!\['playing','loading','title','lost'\]\.includes\(state\)\)toggle\(\)\}/);
+  assert.match(game,/if\(seat\.watch&&!carryingBook&&!selected\)\{if\(!watching\)sitToWatch\(seat\);return\}/);
+  assert.match(game,/seat\.eyeFor\(new THREE\.Vector3\(player\.pos\.x-Math\.sin\(player\.yaw\)\*1\.4/);
+  assert.match(game,/if\(watching\)\{if\(keys\.KeyW\|\|keys\.KeyS\|\|keys\.KeyA\|\|keys\.KeyD/);
+  assert.match(game,/function interact\(\)\{if\(watching&&!\['cinema-screen','cinema-choose','cinema-projector','cinema-pianola'\]/);
+});

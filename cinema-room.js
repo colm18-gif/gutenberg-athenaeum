@@ -220,7 +220,7 @@
       box(12,STAGE.h,STAGE.d,dado,cx,STAGE.h/2,z0+STAGE.d/2,root);box(12,.06,.06,goldM,cx,STAGE.h,z0+STAGE.d,root);block(cx,z0+STAGE.d/2,12.2,STAGE.d+.2);
       // The screen: the video, or a drawn card, on a plane that takes no light.
       screen=add(own(new THREE.PlaneGeometry(SCREEN.w,SCREEN.h)),own(new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false})),cx,SCREEN.y,z0+.4,root);
-      mark(screen,{...card('screen'),type:'cinema-screen',action:'STOP',reach:9});
+      mark(screen,{...card('screen'),type:'cinema-screen',action:'STOP',reach:9,quiet:true});
       box(SCREEN.w+.3,SCREEN.h+.3,.04,own(new THREE.MeshBasicMaterial({color:0x050404})),cx,SCREEN.y,z0+.37,root);
       // The proscenium: gilt columns, a moulded arch and a pelmet of velvet with a gold fringe.
       const PW=8.6,PH=7.1;
@@ -247,7 +247,10 @@
           for(let i=0;i<SEATS;i++){const x=start+s*(step/2+i*step);put(x,.46,.05,step-.1,.14,.46,red);put(x,.82,.27,step-.1,.62,.1,red);put(x,.2,.05,step-.14,.4,.3,dark)}
           for(let i=0;i<=SEATS;i++){const x=start+s*i*step;put(x,.62,.08,.06,.08,.52,dark)}}
         m.count=n;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;g.add(m);
-        registerSeat?.([m],g,new THREE.Vector3(-(AISLE+BLOCK/SEATS/2),1.15,.05),0,{title:'A seat in the stalls',author:'Sit, and read one of the books these films were made from.',bookIds});ours.push(m);
+        // Sitting here watches the film (from the seat nearest the reader, and starts it if none is running); a reader who
+        // brings a book can still sit and read it.
+        const eyeFor=p=>{const step=BLOCK/SEATS;let best=null;for(const s of [-1,1])for(let i=0;i<SEATS;i++){const x=cx+s*(AISLE+step/2+i*step);if(!best||Math.abs(x-p.x)<Math.abs(best.x-p.x))best=new THREE.Vector3(x,1.32,z+.08)}return best};
+        registerSeat?.([m],g,new THREE.Vector3(-(AISLE+BLOCK/SEATS/2),1.15,.05),0,{title:'A seat in the stalls',author:'Sit back and watch the picture.',action:'SIT & WATCH',watch:true,eyeFor,onSit:watchFilm,bookIds});ours.push(m);
       }
       const zA=z0+ROW0-.3,zB=z0+ROW0+(ROWS-1)*PITCH+.6;
       for(const s of [-1,1])block(cx+s*(AISLE+BLOCK/2),(zA+zB)/2,BLOCK+.1,zB-zA);
@@ -419,6 +422,7 @@
       intertitle(['THE FILM HAS JAMMED'],{small:[why==='cors'?'The film came, but could not be shown here.':'This browser could not play this film from Wikimedia Commons.','Choose another from the programme.']});
       showNotice(`${f?f.title+': ':''}the projector has jammed. This browser could not play the film from Wikimedia Commons; another may work.`,8)}
     function afterFilm(){const f=FILMS[film];resume.delete(f.key);state='end';stateUntil=time+5;intertitle(['THE END'],{small:[f.title]})}
+    function watchFilm(){if(!['playing','loading','title','lost'].includes(state))toggle()}
     function toggle(){
       if(state==='playing'){video.pause();state='paused';resume.set(FILMS[film].key,video.currentTime);showNotice('The film stops. Look again to start it.',3);return}
       if(state==='paused'&&videoTexture){roll();return}
