@@ -28,9 +28,9 @@ test('the room is a sitting-room, not a hall, and adds no light',()=>{
   assert.match(game,/destination:'doyle',spawn:\[140,0,95\],yaw:Math\.PI,/);
 });
 
-test('the picture into the room is dimmed and has a sound of its own',()=>{
+test('the picture into the room is Paget’s Holmes, lit like its neighbours, with a sound of its own',()=>{
   assert.match(game,/function evidenceCaseSound\(\)\{[^\n]*pianoTone\([^\n]*'fiddle'\)/);
   assert.match(game,/passageSound:evidenceCaseSound,/);
   assert.match(game,/if\(typeof hp\.passageSound==='function'\)hp\.passageSound\(\)/);
-  assert.match(game,/art\.panel\.material\.emissiveIntensity=\.06/);
+  assert.match(game,/art\.panel\.material\.emissiveIntensity=\.2/);assert.match(game,/image:'assets\/pictures\/paget-holmes-portrait\.jpg'/);assert.ok(fs.statSync('assets/pictures/paget-holmes-portrait.jpg').size>50000);
 });

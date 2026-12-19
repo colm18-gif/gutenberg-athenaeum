@@ -1426,6 +1426,12 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   rail trolley's wheels, and `ladder-squeal.ogg`, a hinge, lazy in game.js's `sampleDefinitions` and fetched when a reader
   comes near; game.js's `sound` stands in until they load), and sets the reader down there
   (`travelling` locks walking and the module moves the camera, as the book lift does; its feet are solid, `blocks`).
+- The letter corner (`letterCorner` in game.js, 19 December 2026, the owner's wish; no title yet): the correspondence desk
+  moved from west of the rug to the south-east corner under the gallery, beside the Restoration Fund box and facing it
+  (`LETTER_DESK`, x 14.4, z 25.6, turned to face east; `writingDesk` takes a rotation, and the seat's yaw and collider
+  follow it), on a rug of its own, with a pigeonhole cabinet of letters against the east wall south of the box (clear of
+  the cupboard door's swing). Nothing stands north of z 23 there: the secret portrait swings open over that floor. Clio's
+  pen errand now walks there on the porter's grid (`route`), and other-readers.js's spot on the desk moved with it.
 - The Library Restoration Fund box (`supportBox` in game.js, Light Another Lamp, three candles on its lid; its card sends readers to Ko-fi, `KOFI_URL`, since 14 December 2026 (suggested by the first donor; it was a direct Stripe link before, and Ko-fi takes cards through the same Stripe account)) stands against
   the hall's east wall under the gallery, beside Poe's ebony clock (x 17.95, z 25.6, facing the hall; 6 December 2026, the
   owner's wish: it stood on the rug's west side). The serendipity machine (by the west long bookcase, its dial to the fire)
@@ -1466,7 +1472,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   between the hinged Doyle case and the study door); the wainscot is broken round each door.
 - The Consulting Room (theme room `doyle`, x 128–152, z 91–109; `?room=consulting-room`): the sitting-room at 221B
   Baker Street, made a room's size on 19 December 2026 (the owner's wish; it was a hall 56 m by 38). Its way in is the
-  glazed painting on the east wing's north wall (`hiddenEvidenceCase`, toned down the same day, and with a sound of its
+  glazed picture on the east wing's north wall (`hiddenEvidenceCase`): since 19 December 2026 Sidney Paget's Holmes,
+  cropped from his Silver Blaze plate (The Strand, December 1892; `paget-holmes` in `scripts/fetch-maps.mjs`, cropped and
+  toned by hand as `assets/pictures/paget-holmes-portrait.jpg`), lit like its neighbours behind clear glass, with a sound of its
   own, `evidenceCaseSound`: two catches click and Holmes's violin plays a few notes on `pianoTone`'s fiddle voice; a
   hidden passage's `passageSound` may be a function). The eighty-nine Doyle books stand face out in three cases of five
   shelves (`doyleCase`, books in a group drawn at half size), two on the north wall and one on the west. The room is
