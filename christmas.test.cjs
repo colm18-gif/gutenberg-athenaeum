@@ -48,6 +48,8 @@ test('the tree and calendar are wired into the hall, Clio climbs the tree, and ?
   const tree=src.match(/const TREE=\{x:(-?[\d.]+),z:(-?[\d.]+)/).slice(1).map(Number),cal=src.match(/const CALENDAR=\{x:(-?[\d.]+),z:(-?[\d.]+)/).slice(1).map(Number);
   for(const [x,z] of [tree,cal]){assert.ok(Math.abs(x)<17&&z<30.3,'inside the hall');assert.ok(Math.hypot(x+7,z-22)>2.5,'clear of the support box');assert.ok(z>8.5,'south of the return tables')}
   assert.ok(Math.hypot(tree[0]-cal[0],tree[1]-cal[1])>2.6,'the tree and the calendar do not touch');
+  // Moved on 19 December 2026: it stood before the Time Laboratory's door (x -14 on the south wall) and hid it.
+  assert.ok(Math.abs(tree[0]+14)>3||tree[1]<26,'the tree stands clear of the Time Laboratory’s door');
   // Spread out, not bunched (5 December 2026): the calendar stands against the south wall between the Time Machine's
   // door and the Irish Room's, and from the arrival on the rug the tree hides neither Spitzweg's Bookworm nor the
   // round door. (The hall's west wall is at x -18.75; the portrait spans z 17.3 to 20.8, the round door 21.1 to 24.7.)
