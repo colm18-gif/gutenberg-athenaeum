@@ -1470,7 +1470,8 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Riddle of the Sands, Slocum, Cook's journal, the Beagle, The Coral Island, In Search of the Castaways; each must be in
   the core list or resolved, `chart-room.test.cjs`) under a fishing net with glass floats; a ship in full sail under glass
   before the gap between the north cases; a chart table with a drawn chart (the coast is the library's own), dividers, a
-  parallel rule, a sextant, a lamp that only glows and the navigator's chair (a seat); the ship's wheel on the east wall
+  parallel rule, a sextant, a lamp that only glows and the navigator's chair (a seat; it and the room's reading chair
+  are drawn at 0.72 by `shrinkChair`, which keeps the seated eye height and shrinks the collider: at full size they hid the room); the ship's wheel on the east wall
   (TURN THE WHEEL spins it) over a sea chest and a coil of rope; a banjo barometer north of the painting; two portholes
   on a moving sea either side of the door, a lifebuoy, and a telescope on a tripod (LOOK THROUGH); two ship's lanterns
   that sway; signal flags strung corner to corner under the ceiling. No lights. Wood and brass are merged; the moving
