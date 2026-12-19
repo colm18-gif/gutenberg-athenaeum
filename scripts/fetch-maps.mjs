@@ -218,7 +218,9 @@ export const PICTURES = [
   { key: 'binding-grolier', file: 'Begin. Aldus Romanus omnibus una cum græcis literis, sanctos etiam mores discere cupientibus. S. P. D. Gregorii episcopi Nazanzeni carmina ... nuper e greco in latinum ad verbum fere tralata - Upper cover (c19c4).jpg' },
   { key: 'binding-embroidered', file: 'Book of Common Prayer -bound with Bible and Psalms- - Upper cover (Davis77).jpg' },
   { key: 'binding-cottage', file: 'Book of Common Prayer-- - Upper cover (c24b19).jpg' },
-  { key: 'binding-sangorski', file: 'Binding by Sangorski & Sutcliffe, 1913.jpg' }
+  { key: 'binding-sangorski', file: 'Binding by Sangorski & Sutcliffe, 1913.jpg' },
+  // The Grand Hall's west wall, in place of the botanist (19 December 2026, the owner's wish): Spitzweg's Bookworm.
+  { key: 'spitzweg-bookworm', files: ['Carl Spitzweg - Der Bücherwurm (Museum Georg Schäfer).jpg', 'Carl Spitzweg 021.jpg', 'Spitzweg-Bücherwurm.jpg'], search: 'Spitzweg Bücherwurm', minSize: 900 }
 ];
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
