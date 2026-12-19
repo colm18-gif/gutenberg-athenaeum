@@ -9,6 +9,7 @@
 #   ws? <words>     a search of Ukrainian Wikisource's texts
 #   ws! <page>      every link on a Ukrainian Wikisource page, in every namespace (author pages too), and its categories
 #   commons? <words>  a search of Wikimedia Commons's files, with each file's size and licence
+#   film? <words>     a search of Commons's video files: length, size, licence and the playable copies (derivatives) Commons makes
 #   page <url>      the readable text of a web page (or a PDF's address, noted only), to check what a card says against
 #                   a source the cloud sessions cannot reach (5 December 2026, for the Basque Room's handball card)
 #   wp <title>      a Wikipedia article's text (wp@<lang> for another Wikipedia), to check what a card says
@@ -138,6 +139,7 @@ WS = re.compile(r'^(ws-index|ws-survey|ws\?|ws!|ws)(?:@([a-z-]+))?(?:\s+(.*))?$'
 def wikimedia(line):
     try:
         if line.startswith('commons? '): return commons(line)
+        if line.startswith('film? '): return film(line)
         m = WS.match(line)
         cmd, lang, arg = m.group(1), m.group(2) or 'uk', (m.group(3) or '').strip()
         host = f'{lang}.wikisource.org'
@@ -180,6 +182,18 @@ def wikipedia(line):
         for para in text.split('\n'):
             if para.strip(): print('  ' + para.strip())
     except Exception as error: print(f'\n== {line}  failed: {error}')
+def film(line):
+    data = api('commons.wikimedia.org', action='query', generator='search', gsrsearch='filetype:video '+line[6:], gsrnamespace=6, gsrlimit=12,
+               prop='videoinfo', viprop='size|mime|url|derivatives|extmetadata', viextmetadatafilter='LicenseShortName|DateTimeOriginal')
+    pages = sorted(data.get('query', {}).get('pages', []), key=lambda p: p.get('index', 0))
+    print(f'\n== {line}  ({len(pages)})')
+    for p in pages:
+        info = (p.get('videoinfo') or [{}])[0]; meta = info.get('extmetadata', {})
+        lic = meta.get('LicenseShortName', {}).get('value', '?'); date = re.sub('<[^>]+>', '', meta.get('DateTimeOriginal', {}).get('value', ''))[:30]
+        print(f"  {p['title']}  |  {info.get('width')}x{info.get('height')}  |  {round(float(info.get('duration') or 0))} s  |  {round((info.get('size') or 0)/1e6)} MB  |  {lic}  |  {date}")
+        print(f"      {info.get('url')}")
+        for d in info.get('derivatives') or []:
+            if d.get('transcodekey') or d.get('shorttitle'): print(f"      - {d.get('type','')[:40]}  {d.get('width')}x{d.get('height')}  {d.get('src')}")
 def commons(line):
     data = api('commons.wikimedia.org', action='query', generator='search', gsrsearch=line[9:], gsrnamespace=6, gsrlimit=20,
                prop='imageinfo', iiprop='size|extmetadata', iiextmetadatafilter='LicenseShortName|Artist|DateTimeOriginal')
@@ -227,7 +241,7 @@ def webpage(line):
 # Only Gutenberg's own lines need the catalogue: a list of Wikisource and Commons lines alone runs without it, so a day
 # when gutenberg.org refuses the runners (29 November 2026) does not stop them.
 QUERIES = [l.strip() for l in open('scripts/catalog-queries.txt', encoding='utf-8') if l.strip() and not l.strip().startswith('#')]
-needs_catalogue = any(not (q.startswith('commons? ') or q.startswith('page ') or WS.match(q) or WP.match(q)) for q in QUERIES)
+needs_catalogue = any(not (q.startswith('commons? ') or q.startswith('film? ') or q.startswith('page ') or WS.match(q) or WP.match(q)) for q in QUERIES)
 raw = fetch_catalogue() if needs_catalogue else 'Text#,Type,Title,Authors,Language\n'
 every = list(csv.DictReader(io.StringIO(raw)))
 rows = [r for r in every if r.get('Type') == 'Text']
@@ -238,7 +252,7 @@ for line in open('scripts/catalog-queries.txt', encoding='utf-8'):
     if not line or line.startswith('#') or line.startswith('ws-try'): continue
     if line.startswith('page '): webpage(line); continue
     if WP.match(line): wikipedia(line); continue
-    if line.startswith('commons? ') or WS.match(line): wikimedia(line); continue
+    if line.startswith('commons? ') or line.startswith('film? ') or WS.match(line): wikimedia(line); continue
     if line.startswith('subject? '):
         # Gutenberg's own subject headings and bookshelves, for books about a place whose titles don't name it
         pattern = line[9:].strip()

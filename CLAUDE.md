@@ -14,7 +14,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   (`styles.css?v=` in `index.html`): bump it whenever the stylesheet changes, or readers keep the old one from their cache.
 - Rooms behind doors (`evening-room.js`, `learners-room.js`, `periodicals-room.js`, `international-wing.js`,
   `crusoe-island.js`, `mars.js`, `poe-room.js`, `house-of-wisdom.js`, `irish-room.js`, `map-room.js`, `medicine-room.js`, `set-texts-room.js`,
-  `austen-room.js`, `burns-room.js`, `canada-room.js`, `long-corridor.js`, `basque-room.js`, `dickinson-room.js`, `gulliver-room.js`, `nemo-room.js`, `within-room.js`, `naturalist-room.js`, `forest.js`, `walden.js`, `uncatalogued-room.js`, `bindery-room.js`, `camera-obscura.js`, `railway-room.js`)
+  `austen-room.js`, `burns-room.js`, `cinema-room.js`, `canada-room.js`, `long-corridor.js`, `basque-room.js`, `dickinson-room.js`, `gulliver-room.js`, `nemo-room.js`, `within-room.js`, `naturalist-room.js`, `forest.js`, `walden.js`, `uncatalogued-room.js`, `bindery-room.js`, `camera-obscura.js`, `railway-room.js`)
   are built only when the reader approaches and freed ~25 s after they leave. So are the Room of Chance (its portrait
   stays), the Lost Property Office (its hatch stays) and the high staircase, Rocket Hall, Moon and rocket cabin (`high-staircase.js`: only its door in the west wing
   is built at startup; a stair book carried away keeps it). The basement and the roof garden, built in `game.js` on a first visit, are
@@ -357,8 +357,8 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   scaffolding with rope lashings against the branch's north wall and its south-west bay, bays stripped back to their
   laths, dust sheets, ladders, trestles, bricks, a lime tub, lanterns with no light, and the clerk of works' notice
   (WORKS IN PROGRESS) on an easel at the branch's west end (it stood before the arch until the House of Wisdom's
-  screen took the middle of the north wall, 6 December 2026); the corridor's own last empty bay (west, sixth) has steps and a
-  sheet. Poles, boards and bricks are InstancedMeshes; everything stands against the walls and is solid (`WORKS`), so
+  screen took the middle of the north wall, 6 December 2026); the corridor's own bays are all taken since the Picture Palace took the last (west, sixth,
+  19 December 2026). Poles, boards and bricks are InstancedMeshes; everything stands against the walls and is solid (`WORKS`), so
   the centre of the branch stays clear (a test walks it). When a room takes a bay, clear that bay's works first.
   Kept light (28 November 2026, after readers felt it stutter): its fixed boxes are merged into one mesh a material as
   it is built (`mergeStatic`; anything marked stays separate), the plan is 1024 pixels and redrawn only when the rooms
@@ -757,6 +757,38 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Three Ghost Stories (`railway-signalman`) is on the bench under the window, found for good (`athenaeum-railway-signalman`;
   `?signalman`). Every word given to the Signal-Man (`QUOTES`) is checked against `texts/pg27924.txt` by a test, and
   every “quotation” on a card must be one of them. Cards keep to what is well attested.
+- The Picture Palace (`cinema-room.js`, x 4200, z 300, 14 m by 22 m, walls 8 m; `?room=cinema`, `picture-palace`,
+  `picture-house`, `films`, `film`, `movies`, `silent-films`; 19 December 2026, the owner's wish): a cinema of about 1925
+  for the silent films on Wikimedia Commons, through a red door in the Long Corridor's west sixth bay (`corridor.cinemaDoor`;
+  the bay's works were cleared), under a canopy, THE PICTURE PALACE · NOW SHOWING, ringed with drawn bulbs that chase
+  (instance colours, no light) while the reader is within 14 m, with a poster either side (Méliès's Moon, Edison's
+  Frankenstein). Inside: red flock between gilt pilasters, a stage with a proscenium and velvet curtains drawn back, the
+  screen, a gilt box on each side wall above the side aisles, eight rows of plush seats either side of the middle aisle
+  (each row one InstancedMesh of a unit box and one of the library's seats, offering the books the films came from; the
+  blocks are solid, so readers keep to the aisles), a pianola in the pit, the projection box at the back (its door in its
+  south side, a passage behind it), the beam (a four-sided additive pyramid from the lens to the screen with dust in it;
+  it shows only while a film runs), a box office by the door, the programme board on the east wall, posters for the films
+  made from books (each card opens the book, game.js's `openLinkCard` and `openBookAt`), and two shelves: FROM THE BOOK on
+  the south wall (`OWN`, the books the films came from) and ON THE PICTURES on the west wall (`cinema-books`: Münsterberg,
+  Talbot, Esenwein and Leeds, Horstmann and Tousley). Two lights: the house lamp and the screen's spill, which flickers
+  while a film runs. The films (`FILMS`: the Lumières' train, Scrooge 1901, four Méliès, Hepworth's Alice, the Edison
+  Carol and Frankenstein, Gertie, the 1916 Twenty Thousand Leagues, Caligari, Barrymore's Jekyll, Chaney's Hunchback, the
+  1924 Peter Pan, The Lost World and Dovzhenko's Zvenyhora) were found with the Catalogue lookup's `film? <words>` line,
+  which lists Commons's videos with their licences and transcodes. They stream from upload.wikimedia.org as the reader
+  watches, never kept in the repository: Commons's 480p VP9 transcode (`hash` is the file's MD5 folder), or the file
+  itself for small ones (`original`), with the 360p QuickTime copy as a second source; muted (they are silent). The video
+  becomes a VideoTexture only after a frame can be drawn (`canDraw`, which catches a refused cross-origin load), is
+  paused while the reader is out of the room, and is let go when it is freed; a film that cannot be played shows THE FILM
+  HAS JAMMED on the screen. Looking at a line of the programme shows that film; the screen and the projector stop and
+  start it; a short ends with THE END and the next comes on. In the Christmas season the programme starts with Scrooge.
+  The pianola plays the library's own music to each film's mood (`MOODS`: bright, tender, eerie; a bar at a time on
+  `pianoTone`, only while a film runs and the reader is in); looking at it stops and starts it. The secret: on the rack
+  in the projection box, a can marked LOST; threaded, the screen goes white and shows what is known of London After
+  Midnight (1927, Browning, Chaney; no print is known to survive, the last believed lost in the MGM vault fire of 1965),
+  and Lindsay's The Art of the Moving Picture (`cinema-lost`) is left on the rewind bench, found for good
+  (`athenaeum-cinema-lost`; `?lostfilm`). Cards say only what is well attested and quote nobody. The notice board in the
+  hall gives tonight's programme (`lived-in.js`, `pictures`, in place of the found glasses). Looked at in a browser with a
+  stand-in reel (19 December 2026); Commons itself could not be reached from the session.
 - The Basque Room (`basque-room.js`, x 4200, z −300, 11 m by 9 m; `?room=basque`, `euskara`, `euskal-herria`, `baserri`,
   `axular`, `gero`, `txalaparta`, `etxepare`; 5 December 2026): the first room off the Long Corridor's north branch, through
   the fifth bay of its north wall (`corridor.basqueDoor`, x 1706, where a dust sheet hung: `buildWorks` and the bay's panel
@@ -1400,7 +1432,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   is the night before). On the gallery, a side table with the librarian's cardigan over its edge (the Gothic chair that stood in the way of the
   roof stair was taken out, 11 December 2026), a kettle, biscuit tin, a desk calendar and date stamp at today's date, sometimes Back in 5 minutes). A notice board on
   the south wall between the Periodicals door and the Ukrainian sign (`NOTICES`: the Thursday circle on The Moonstone,
-  a glove lost in the Map Room, a chess mate in one, glasses found, a seasonal notice, volunteers for the Uncatalogued);
+  a glove lost in the Map Room, a chess mate in one, tonight at the Picture Palace, a seasonal notice, volunteers for the Uncatalogued);
   a notice that leads somewhere opens game.js's link card. Worn patches on the floor before the most-used doors, and a
   standing lamp left on between the north window seats (a lit shade and a pool), which SWITCH OFF puts out for the night
   (`athenaeum-lamp-left-on`). Traces of other readers here are invented, like the rest.
@@ -1647,7 +1679,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   is often slow; Project Gutenberg's `cache/epub/feeds/pg_catalog.csv` (fetched in a workflow) is the reliable way
   to find a book's number in a given language.
 - `/?book=ID` opens a book in the reader; `/?room=mars` (international-wing or es, portuguese-room or pt, chinese-room or zh, french-room or fr, latin-room or la, italian-room or it, ukrainian-room or uk, evening-room, periodicals-room, learners-room, subway, boathouse,
-  daily-room, long-corridor, bindery, camera-obscura, arctic, ships-in-bottles, montserrat, pitcairn, tristan, st-helena, norfolk, faroe, galapagos, tahiti, boullee, dickinson, scrooge, poe, irish, maps, medicine, naturalist, walden, mountain, austen, burns, canada, nemo, forest, carpathians, within, set-texts, voynich, chance, uncatalogued, antipodes, australia, nz, africa, moon, rocket-hall, consulting-room, time-laboratory, lost-kingdoms, verne-rooms, kipling, forest-song, attic, waterford, christmas, christmas-parlour, railway-room, basque, house-of-wisdom, clio-gallery) goes to a room.
+  daily-room, long-corridor, bindery, camera-obscura, arctic, ships-in-bottles, montserrat, pitcairn, tristan, st-helena, norfolk, faroe, galapagos, tahiti, boullee, dickinson, scrooge, poe, irish, maps, medicine, naturalist, walden, mountain, austen, burns, canada, nemo, forest, carpathians, within, set-texts, voynich, chance, uncatalogued, antipodes, australia, nz, africa, moon, rocket-hall, consulting-room, time-laboratory, lost-kingdoms, verne-rooms, kipling, forest-song, attic, waterford, christmas, christmas-parlour, railway-room, basque, house-of-wisdom, clio-gallery, cinema) goes to a room.
 - `scripts/repair-texts.mjs` (weekly Repair texts workflow) replaces any damaged bundled text, then bundles any catalogue
   book from Gutenberg that has no text of its own (`--missing` lists them). A book without one is fetched live from
   gutenberg.org in the reader's browser, and when that fails the reader gets an "offline shelf copy": keep them bundled.

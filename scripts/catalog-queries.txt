@@ -1,23 +1,37 @@
-commons? London Poverty Map 1898-9 Sheet
-commons? Descriptive map of London poverty
-commons? Petty Waterford 1685
-commons? Ordnance Survey Ireland six inch
-page https://commons.wikimedia.org/wiki/File:The_Georgia_Negro_LCCN2013650448.jpg
-page https://commons.wikimedia.org/wiki/File:The_Georgia_Negro_LCCN2013650449.jpg
-page https://commons.wikimedia.org/wiki/File:The_County_of_Waterford_-_btv1b53057019m.jpg
-page https://commons.wikimedia.org/wiki/File:Geological_map_of_Ireland_founded_on_the_maps_of_the_Geological_Survey_of_Sir_Richard_Griffith_and_of_Profr._J._Beete_Jukes_-_by_Edward_Hull..._-_btv1b53102506r.jpg
-page https://commons.wikimedia.org/wiki/File:Sheet_11._Londonderry._Ordnance_Survey_of_Ireland._(One_Inch_to_a_Mile)._(IA_dr_sheet-11-londonderry-ordnance-survey-of-ireland-one-inch-to-a-mile-7853026).jpg
-page https://commons.wikimedia.org/wiki/File:Londonderry._1835._Ordnance_Survey_Office._The_Hills_by_Lieut._Dawson,_R.E._Engraved_by_J._Duncan._(IA_dr_londonderry-1835-ordnance-survey-office-the-hills-by-lieut-dawson-re-7853014).jpg
-page https://commons.wikimedia.org/wiki/File:Halley_isogonic_1701.jpg
-page https://commons.wikimedia.org/wiki/File:Woodbridge_isothermal_chart.jpg
-page https://commons.wikimedia.org/wiki/File:Designatio_orbis_christiani,_1607.jpg
-page https://commons.wikimedia.org/wiki/File:Carte_figurative_des_pertes_successives_en_hommes_de_l'armée_française_dans_la_Campagne_de_Russie_1812-13.jpg
-page https://commons.wikimedia.org/wiki/File:Minard.png
-page https://commons.wikimedia.org/wiki/File:Hiberniae_delineatio_quoad_hactenus_licuit_perfectissima_-_studio_Guilielmi_Petty,_Eqtis_Aurati_-_btv1b53287617g_(2_of_2).jpg
-page https://commons.wikimedia.org/wiki/File:London_Poverty_Map,_1898-9_-_Sheet_03_-_northern_district_-_lse-library-Jc07YmTitlQ-unsplash.jpg
-page https://en.wikisource.org/wiki/The_History_of_the_Survey_of_Ireland
-wp Translations (play)
-wp Lough Foyle
-wp Magilligan Point
-wp Alexander von Humboldt
-ws-try@en The History of the Survey of Ireland ; Petty
+# The cinema: public-domain films on Commons, and books about the pictures on Gutenberg.
+film? Voyage dans la Lune 1902
+film? Frankenstein 1910 Edison
+film? Alice in Wonderland 1903
+film? Nosferatu 1922
+film? Jekyll Hyde 1920
+film? Lost World 1925
+film? Great Train Robbery 1903
+film? Phantom of the Opera 1925
+film? Twenty Thousand Leagues 1916
+film? Melies
+film? Dovzhenko Earth 1930
+film? Zvenyhora
+film? Little Nemo 1911 McCay
+film? Gertie the Dinosaur
+film? Arrival of a Train Lumiere
+film? A Christmas Carol 1910
+film? Sherlock Jr 1924
+film? Cabinet of Dr Caligari
+film? Rip Van Winkle 1896
+film? Kingdom of the fairies Melies
+film? Robinson Crusoe Melies
+film? Gulliver Melies
+film? Treasure Island 1920
+film? Peter Pan 1924
+film? Oliver Twist 1922
+film? Hunchback of Notre Dame 1923
+film? Last of the Mohicans 1920
+film? Scrooge 1901
+film? Tell-Tale Heart 1928
+film? Fall of the House of Usher 1928
+Art of the Moving Picture ; Lindsay
+Photoplay ; Münsterberg
+Motion Pictures ; Croy
+Moving Pictures ; Talbot
+Photoplay ; 
+Cinema|Kinematograph|Moving Picture|Motion Picture|Photoplay ; 

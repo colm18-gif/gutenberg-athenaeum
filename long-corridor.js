@@ -27,6 +27,8 @@
     const BOTTLE_BAY={side:'east',bay:3};
     // The Indian room (india-room.js): the west wall's fifth bay.
     const INDIA_DOOR={x:ROOM.cx-ROOM.w/2+WALL/2+.02,z:bayZ(4),yaw:Math.PI/2,bay:4,side:'west'};
+    // The Picture Palace (cinema-room.js, 19 December 2026): the west wall's sixth bay, the corridor's last works site.
+    const CINEMA_DOOR={x:ROOM.cx-ROOM.w/2+WALL/2+.02,z:bayZ(5),yaw:Math.PI/2,bay:5,side:'west'};
     // The quarters' doors (passages.js): Britain and Ireland in the east wall's sixth bay, at the far end; the Americas in
     // the west wall's third, beside Emily Dickinson's door. Each opens on a hall with a door into each of its rooms.
     const BRITAIN_DOOR={x:ROOM.cx+ROOM.w/2-WALL/2-.02,z:bayZ(5),yaw:-Math.PI/2,bay:5,side:'east'};
@@ -100,6 +102,7 @@
         if(side===FOOD_DOOR.side&&k===FOOD_DOOR.bay)continue;if(k===0&&side==='east')continue;// the east bay by the door has the corridor's card
         if(side===DICKINSON_DOOR.side&&k===DICKINSON_DOOR.bay)continue;
         if(side===INDIA_DOOR.side&&k===INDIA_DOOR.bay)continue;
+        if(side===CINEMA_DOOR.side&&k===CINEMA_DOOR.bay)continue;
         if(side===PICTURE_BAY.side&&k===PICTURE_BAY.bay)continue;// Boullée's drawing hangs there (boullee-library.js)
         if(side===CELSUS_DOOR.side&&k===CELSUS_DOOR.bay)continue;
         if(side===SCROOGE_DOOR.side&&k===SCROOGE_DOOR.bay)continue;
@@ -177,10 +180,10 @@
       // The north wall, its second and third bays (x 1692–1700), up two lifts; the south wall's west bay, one lift.
       scaffold(x0+3.2,x0+7.4,z0,1);// it ran to x0+11 until the House of Wisdom's screen took the middle of the wall
       scaffold(x0+.6,x0+3.6,z1,-1,[1.9]);
-      // Stripped bays: laths showing through, behind the scaffolding and in the main corridor's last empty bay.
+      // Stripped bays: laths showing through, behind the scaffolding. (The main corridor's last empty bay, the west sixth,
+      // had steps and a sheet until the Picture Palace took it.)
       for(const x of [x0+6])add(own(new THREE.PlaneGeometry(2.4,2)),stripped,x,2.5,z0+.23,root);
       add(own(new THREE.PlaneGeometry(2.4,2)),stripped,x0+2,2.5,z1-.23,root).rotation.y=Math.PI;
-      const mainBay=bayZ(5);add(own(new THREE.PlaneGeometry(2.4,2)),stripped,mainX0+.23,2.5,mainBay,root).rotation.y=Math.PI/2;
       // Dust sheets hung over two bays further east, slack and creased.
       const drape=(x,z,yaw)=>{const g=own(new THREE.PlaneGeometry(2.7,3.4,14,10)),pos=g.attributes.position;for(let i=0;i<pos.count;i++){const px=pos.getX(i),py=pos.getY(i);pos.setZ(i,Math.sin(px*4.1+py*.7)*.05+Math.max(0,-py-1)*.12)}g.computeVertexNormals();
         const m=add(g,sheet,x,2.2,z,root);m.rotation.y=yaw;return m};
@@ -196,12 +199,8 @@
       works(ex,ez,2.4,1.2);works(x1-.6,z1-.9,1.2,.6);
       const tub=add(own(new THREE.CylinderGeometry(.32,.27,.5,16)),timber,x1-2.4,.25,z1-.8,root);works(x1-2.4,z1-.8,.7,.7);
       add(own(new THREE.CircleGeometry(.3,16)),own(new THREE.MeshStandardMaterial({color:0xa8a294,roughness:1})),x1-2.4,.49,z1-.8,root).rotation.x=-Math.PI/2;
-      for(const [bx,bz] of [[x0+8.8,z0+.55],[x1-3.3,z1-.55],[mainX0+.6,mainBay+1.1]])add(own(new THREE.CylinderGeometry(.16,.13,.32,12)),tin,bx,.16,bz,root);
+      for(const [bx,bz] of [[x0+8.8,z0+.55],[x1-3.3,z1-.55]])add(own(new THREE.CylinderGeometry(.16,.13,.32,12)),tin,bx,.16,bz,root);
       plank(x0+4.2,.12,z0+.6,.6,.24,.28);// a toolbox under the scaffold
-      // The main corridor's last empty bay: a pair of steps, a sheet over something on the floor, and a bucket.
-      {const x=mainX0+.55,z=mainBay-.9;for(const s of [-1,1]){const leg=add(POLE,timber,x,.9,z+s*.25,root);leg.scale.set(.8,1.8,.8);leg.rotation.x=s*.12}
-        for(let i=0;i<5;i++)plank(x,.3+i*.32,z,.28,.03,.46);works(x,z,.8,.9)}
-      {const g=own(new THREE.SphereGeometry(.6,14,8,0,Math.PI*2,0,Math.PI/2));const heap=add(g,sheet,mainX0+.75,0,mainBay+.4,root);heap.scale.set(.85,.75,1.4);works(mainX0+.75,mainBay+.4,1.2,1.7)}
       // Lanterns hung on the scaffold and left on the trestle: lit glass, no light.
       const lantern=own(new THREE.MeshStandardMaterial({color:0xffd9a0,emissive:0xffb35c,emissiveIntensity:2,roughness:.4}));
       for(const [lx,ly,lz] of [[x0+5,LIFTS[0]+.55,z0+1.2],[x0+6.6,LIFTS[1]+.55,z0+1.2],[ex+.5,.66,ez]]){add(own(new THREE.BoxGeometry(.16,.22,.16)),lantern,lx,ly,lz,root);box(.2,.04,.2,tin,lx,ly+.13,lz,root)}
@@ -375,7 +374,7 @@
       else if(root&&t-lastNeeded>KEEP)unload();
     }
     buildDoor();
-    return {contains,floorAt,allowed,interact,update,enter,activate,unload,standBefore,door:DOOR,room:ROOM,foodDoor:FOOD_DOOR,pictureBay:PICTURE_BAY,dickinsonDoor:DICKINSON_DOOR,indiaDoor:INDIA_DOOR,celsusDoor:CELSUS_DOOR,scroogeDoor:SCROOGE_DOOR,bottleBay:BOTTLE_BAY,planBay:PLAN_BAY,branch:BRANCH,arch:ARCH,branchBays,britainDoor:BRITAIN_DOOR,basqueDoor:BASQUE_DOOR,wisdomScreen:WISDOM_SCREEN,americasDoor:AMERICAS_DOOR,quarterSigns:QUARTER_SIGNS,bayZ,bays:BAYS,
+    return {contains,floorAt,allowed,interact,update,enter,activate,unload,standBefore,door:DOOR,room:ROOM,foodDoor:FOOD_DOOR,pictureBay:PICTURE_BAY,dickinsonDoor:DICKINSON_DOOR,indiaDoor:INDIA_DOOR,cinemaDoor:CINEMA_DOOR,celsusDoor:CELSUS_DOOR,scroogeDoor:SCROOGE_DOOR,bottleBay:BOTTLE_BAY,planBay:PLAN_BAY,branch:BRANCH,arch:ARCH,branchBays,britainDoor:BRITAIN_DOOR,basqueDoor:BASQUE_DOOR,wisdomScreen:WISDOM_SCREEN,americasDoor:AMERICAS_DOOR,quarterSigns:QUARTER_SIGNS,bayZ,bays:BAYS,
       get built(){return !!root},zoneAt:(x,z)=>contains(x,z)?'long-corridor':null};
   };
 })();
