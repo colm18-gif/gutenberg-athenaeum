@@ -1454,8 +1454,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Gothic Parlour's, north wall between the frosted windows): a pointed stone lancet doorway, a tympanum of night sky with
   a moon and a raven, an oak plank leaf with iron strap hinges and studs, a candlelit grille (it flickers) and a ring
   knocker. `time` (the Time Laboratory's, south wall behind the Christmas tree): brass rivets up the jambs, a clock over
-  it marked A.D. 802,701 whose hands turn opposite ways, three turning cogs, a porthole with a violet swirl, and a brass
-  plate. No lights. The wing doors were dressed the same day: `chart` (west wing, south wall at x −30, behind a shelf):
+  it marked A.D. 802,701 whose hands turn opposite ways, three turning cogs, a porthole on a small movement at work (a balance wheel
+  swinging, the escape wheel ticking round, wheels of the train and rubies behind glass; it was a violet swirl, which the
+  owner found out of keeping), and a brass plate. No lights. The wing doors were dressed the same day: `chart` (west wing, south wall at x −30, behind a shelf):
   a leaf painted as an old sea chart, a rope moulding, a compass rose over it whose needle swings and settles, a porthole
   on a moonlit sea (its waves drift), a ship's bell and a plate PAST THE LAST WINDOW; `study` (east wing, x 30): buttoned
   oxblood leather with brass nails, a THINKING card, a lit transom of book spines, and Minerva's owl on three books, who
@@ -1463,6 +1464,17 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Both stood in aisles a metre wide behind the wings' bookcases, out of sight, so the same day the west wing's south case
   moved 4 m east (x −24) and the east wing's north case became a narrow one of two columns (`shelf(..., narrow)`, x 25.65,
   between the hinged Doyle case and the study door); the wainscot is broken round each door.
+- The Chart Room furnished (19 December 2026, the owner's wish: it was dull). The reading room behind the chart door
+  (theme room `chart`, x 135–155, z 6–22; `?room=chart`) is dressed by `chartRoomDetails` in game.js when it is built: a
+  second case of sea books on the west wall (`CHART_SHELF`: Captains Courageous, Lord Jim, Typhoon, The Sea-Wolf, The
+  Riddle of the Sands, Slocum, Cook's journal, the Beagle, The Coral Island, In Search of the Castaways; each must be in
+  the core list or resolved, `chart-room.test.cjs`) under a fishing net with glass floats; a ship in full sail under glass
+  before the gap between the north cases; a chart table with a drawn chart (the coast is the library's own), dividers, a
+  parallel rule, a sextant, a lamp that only glows and the navigator's chair (a seat); the ship's wheel on the east wall
+  (TURN THE WHEEL spins it) over a sea chest and a coil of rope; a banjo barometer north of the painting; two portholes
+  on a moving sea either side of the door, a lifebuoy, and a telescope on a tripod (LOOK THROUGH); two ship's lanterns
+  that sway; signal flags strung corner to corner under the ceiling. No lights. Wood and brass are merged; the moving
+  things tick through `hiddenDoorTicks`, so only near the room. The usable things are type `chart-room` with a `use`.
 - The Grand Hall has no columns (all sixteen were taken out on 14 November 2026, at the owner's wish: they cluttered the
   floor and half blocked the Gastronomic Athenaeum's door). Don't put them back; hang things on the walls instead.
 - Doors come from the shared kit in `library-doors.js`. A room behind a door is given `doorKit` and hangs both sides of
