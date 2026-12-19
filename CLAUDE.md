@@ -368,7 +368,10 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   the Americas from the library's coasts, crossed snowshoes and a paddle; honeysuckle round Emily Dickinson's and her
   basket on its cord (gingerbread for the children); a marble aedicula with ΒΙΒΛΙΟΘΗΚΗ ΚΕΛΣΟΥ for Celsus; a Georgian
   doorcase and lit fanlight for Britain and Ireland; a coir mat before each. The Indian, Picture Palace and Basque doors
-  dress themselves. The quarters' boards were raised to y 4.55 to clear the overdoors.
+  dress themselves. The quarters' boards were raised to y 4.55 to clear the overdoors. Flicker fixed the same day: the
+  beams are deeper than the cornice (their undersides were one plane), the end beams stand off the end walls, the
+  wainscot, rail and skirting stop at each door, and the drawn faces on the doors use polygonOffset (not the cut-outs,
+  which would show through the dado rail).
   Kept light (28 November 2026, after readers felt it stutter): its fixed boxes are merged into one mesh a material as
   it is built (`mergeStatic`; anything marked stays separate), the plan is 1024 pixels and redrawn only when the rooms
   found change, and game.js's `libraryMayBuild` refuses to build rooms ahead while the reader walks along the corridor
