@@ -10,8 +10,8 @@
 
   // Places to leave things: tops of tables and desks, and the floor by doors that lead somewhere.
   const TABLES=[
-    {x:-9.3,y:1.43,z:13.55,yaw:.2},      // the writing desk (x -8, z 14), left of its page: until 5 December 2026 this spot was
-                                         // where the desk once stood, and what was left there floated in the air
+    {x:14.85,y:1.43,z:24.3,yaw:-1.37},   // the correspondence desk (x 14.4, z 25.6, turned to face east since 19 December 2026), left of its page; until 5 December 2026 a spot like this was
+                                         // left where no desk stood, and floated in the air
     {x:26.7,y:1.62,z:-2.25,yaw:-.3},     // east wing reading table, near its edges so they can be seen
     {x:29.3,y:1.62,z:-3.75,yaw:2.8},
     {x:-26.7,y:1.62,z:-3.75,yaw:2.6},    // west wing reading table

@@ -220,7 +220,9 @@ export const PICTURES = [
   { key: 'binding-cottage', file: 'Book of Common Prayer-- - Upper cover (c24b19).jpg' },
   { key: 'binding-sangorski', file: 'Binding by Sangorski & Sutcliffe, 1913.jpg' },
   // The Grand Hall's west wall, in place of the botanist (19 December 2026, the owner's wish): Spitzweg's Bookworm.
-  { key: 'spitzweg-bookworm', files: ['Carl Spitzweg - Der Bücherwurm (Museum Georg Schäfer).jpg', 'Carl Spitzweg 021.jpg', 'Spitzweg-Bücherwurm.jpg'], search: 'Spitzweg Bücherwurm', minSize: 900 }
+  { key: 'spitzweg-bookworm', files: ['Carl Spitzweg - Der Bücherwurm (Museum Georg Schäfer).jpg', 'Carl Spitzweg 021.jpg', 'Spitzweg-Bücherwurm.jpg'], search: 'Spitzweg Bücherwurm', minSize: 900 },
+  // The way into the Consulting Room (game.js hiddenEvidenceCase, 19 December 2026, the owner's wish): Paget's Holmes.
+  { key: 'paget-holmes', files: ['Paget holmes.png', 'Strand paget.jpg', 'Sherlock Holmes Paget.jpg'], search: 'Paget Holmes Strand', exclude: /watson|moriarty|reichenbach|hound|statue|actor|gillette|rathbone|brett/i, minSize: 500 }
 ];
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');

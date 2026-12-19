@@ -38,6 +38,7 @@ source page. Open each link and record the licence shown there.
 | `machine-flap.ogg` | `split-flap-display-announcement-…-crooner.mp3` | Unknown. The name suggests a Freesound or Pixabay upload by “crooner” | Find the original page. If it can't be found, replace the file with a CC0 split-flap recording |
 | `moonlit-bay.jpg`, `painting-adventure-storm.jpg`, `painting-journey-caravan.jpg`, `painting-wonder-garden.jpg`, `portrait-impossible-stairs.jpg`, `portrait-lantern-librarian.jpg`, `secret-librarian-portrait.jpg` | No source recorded | Your own records | Where each came from: generated, public-domain scan or purchased. Add the answer to `ASSET_CREDITS.md` |
 | `painting-haggard-lost-kingdom.jpg`, `painting-doyle-consulting-room.jpg` | Generated with OpenAI image generation (recorded) | — | Nothing further |
+| `pictures/paget-holmes.jpg`, `pictures/paget-holmes-portrait.jpg` (Holmes cropped from it and toned) | Sidney Paget, The Strand, December 1892, Wikimedia Commons `Strand paget.jpg` | commons.wikimedia.org | Public domain |
 | Open Library cover scans (12 IDs in `ASSET_CREDITS.md`) | Open Library Covers API | openlibrary.org | Covers are publisher images. Open Library allows reasonable use but recommends a courtesy link |
 
 Once a row is confirmed, move it to the **Clear** table and note the date.
