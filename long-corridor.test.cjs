@@ -153,3 +153,9 @@ test('its doors are each painted in their room’s colour and dressed with somet
   // Raised above the overdoors, the quarters' boards stay under the corridor's cornice.
   assert.match(source,/z=bayZ\(q\.bay\),y=4\.55,/);
 });
+
+test('nothing in the corridor shares a plane with what it touches (they flickered)',()=>{
+  assert.match(source,/box\(w,\.27,\.3,panel,cx,h-\.135,z\+\(k===0\?-\.2:k===BAYS\?\.2:0\),root\)/,'beams deeper than the cornice, and the end ones off the end walls');
+  assert.doesNotMatch(source,/box\(\.06,1\.1,d,panel/,'the wainscot stops at each door');
+  assert.match(source,/polygonOffset:true/,'the drawn faces on the doors are pulled forward');
+});

@@ -95,12 +95,15 @@
       // Floor, ceiling and the four walls, with a walnut wainscot to the dado rail.
       box(w,.2,d,MAT.wood,cx,-.1,cz,root);box(w,.2,d,ceiling,cx,h+.1,cz,root);
       box(WALL,h,d,plaster,x0,h/2,cz,root);box(WALL,h,d,plaster,x1,h/2,cz,root);box(w,h,WALL,plaster,cx,h/2,z1,root);
-      for(const [x,s] of [[x0,1],[x1,-1]]){box(.06,1.1,d,panel,x+s*.17,.55,cz,root);box(.1,.08,d,panel,x+s*.19,1.12,cz,root);box(.08,.18,d,panel,x+s*.19,.09,cz,root)}
+      // The wainscot, rail and skirting stop at each door (run across the doorways, they showed through round the leaves).
+      const doorsOn=side=>[FOOD_DOOR,AMERICAS_DOOR,DICKINSON_DOOR,INDIA_DOOR,CINEMA_DOOR,SCROOGE_DOOR,CELSUS_DOOR,BRITAIN_DOOR].filter(o=>o.side===side).map(o=>o.z).sort((p,q)=>p-q);
+      for(const [x,s,side] of [[x0,1,'west'],[x1,-1,'east']]){let from=z0;for(const z of [...doorsOn(side),null]){const to=z==null?z1:z-1;if(to-from>.01){const len=to-from,mid=(from+to)/2;
+        box(.06,1.1,len,panel,x+s*.17,.55,mid,root);box(.1,.08,len,panel,x+s*.19,1.12,mid,root);box(.08,.18,len,panel,x+s*.19,.09,mid,root)}if(z!=null)from=z+1}}
       box(w,1.1,.06,panel,cx,.55,z1-.17,root);
       // A cornice, pilasters between the bays and beams across the ceiling over them.
       for(const [x,s] of [[x0,1],[x1,-1]])box(.22,.24,d,panel,x+s*.22,h-.12,cz,root);
       for(let k=0;k<=BAYS;k++){const z=z1-k*BAY;for(const [x,s] of [[x0,1],[x1,-1]]){box(.14,h,.42,panel,x+s*.22,h/2,z,root);box(.24,.3,.52,panel,x+s*.26,.15,z,root)}
-        box(w,.24,.3,panel,cx,h-.12,z,root)}
+        box(w,.27,.3,panel,cx,h-.135,z+(k===0?-.2:k===BAYS?.2:0),root)}// a little deeper than the cornice, so their undersides are not one plane (they flickered)
       // The empty bays: a raised panel each, waiting for a door, and a brass sconce (no light of its own) on every pilaster.
       const glow=own(new THREE.MeshStandardMaterial({color:0xffd9a0,emissive:0xffb35c,emissiveIntensity:1.2,roughness:.4}));
       for(let k=0;k<BAYS;k++)for(const [x,s,side] of [[x0,1,'west'],[x1,-1,'east']]){
@@ -123,7 +126,7 @@
           c.strokeStyle='#c9a24a';c.lineWidth=5;c.strokeRect(6,6,W-12,H-12);c.fillStyle='#e6c675';c.textAlign='center';c.textBaseline='middle';let size=40;c.font=`bold ${size}px Georgia`;
           while(c.measureText(q.name).width>W-40&&size>18){size-=2;c.font=`bold ${size}px Georgia`}c.fillText(q.name,W/2,H/2+2)},512,92))})));
         const [x,s]=q.side==='west'?[x0,1]:[x1,-1],z=bayZ(q.bay),y=4.55,data={type:'corridor-card',title:q.name.replace('&','and').toLowerCase().replace(/(^|\s)\S/g,m=>m.toUpperCase()),author:q.text,action:'READ'};
-        add(signBoard,panel,x+s*.2,y,z,root);const face=add(signGeo,signMats.get(q.name),x+s*.235,y,z,root);face.rotation.y=s*Math.PI/2;mark(face,data)}
+        add(signBoard,panel,x+s*.2,y,z,root);const face=add(signGeo,signMats.get(q.name),x+s*.25,y,z,root);face.rotation.y=s*Math.PI/2;mark(face,data)}
       // A long runner down the middle of the floor.
       const runner=own(canvasTexture((c,W,H)=>{c.fillStyle='#5a1a16';c.fillRect(0,0,W,H);c.strokeStyle='#c9a24a';c.lineWidth=6;c.strokeRect(14,14,W-28,H-28);c.lineWidth=2;c.strokeRect(26,26,W-52,H-52);
         c.fillStyle='#7a2a20';for(let y=80;y<H-60;y+=120){c.beginPath();c.moveTo(W/2,y);c.lineTo(W/2+40,y+40);c.lineTo(W/2,y+80);c.lineTo(W/2-40,y+40);c.closePath();c.fill()}},160,1280));
@@ -251,7 +254,8 @@
       for(const s of [-1,1])box(side,1.1,.06,panel,cx+s*(ARCH.w/2+side/2),.55,z1-.17,root);
       box(w,.24,.22,panel,cx,h-.12,z0+.22,root);for(const s of [-1,1])box(side,.24,.22,panel,cx+s*(ARCH.w/2+side/2),h-.12,z1-.22,root);
       // Pilasters between the bays, a beam over each, and the bays themselves: a raised panel each, waiting for a door.
-      for(let k=0;k<=6;k++){const x=x0+k*4;if(x===WISDOM_SCREEN.x){box(.3,.24,d,panel,x,h-.12,cz,root);continue}box(.42,h,.14,panel,x,h/2,z0+.22,root);box(.3,.24,d,panel,x,h-.12,cz,root);if(k>0&&k<6)add(own(new THREE.SphereGeometry(.09,10,8)),glow,x,2.85,z0+.46,root)}
+      for(let k=0;k<=6;k++){const x=x0+k*4;const bx=x+(k===0?.2:k===6?-.2:0);// the end beams come off the end walls, whose faces they shared
+        if(x===WISDOM_SCREEN.x){box(.3,.27,d,panel,bx,h-.135,cz,root);continue}box(.42,h,.14,panel,x,h/2,z0+.22,root);box(.3,.27,d,panel,bx,h-.135,cz,root);if(k>0&&k<6)add(own(new THREE.SphereGeometry(.09,10,8)),glow,x,2.85,z0+.46,root)}
       for(const dx of [-12,-8,-4,4,8,12]){const x=cx+dx;box(.42,h,.14,panel,x,h/2,z1-.22,root)}
       for(const x of branchBays('north')){if(x===BASQUE_DOOR.x||behindScreen(x))continue;box(2.6,2.2,.05,panel,x,2.5,z0+.18,root);box(2.4,2,.03,plaster,x,2.5,z0+.2,root)}
       for(const x of branchBays('south')){box(2.6,2.2,.05,panel,x,2.5,z1-.18,root);box(2.4,2,.03,plaster,x,2.5,z1-.2,root)}
@@ -323,9 +327,10 @@
     function dressDoors(panel,brass){
       const W=1024,H=1024,AW=1024,AH=512;
       const atlas=own(canvasTexture((c)=>drawDressAtlas(c),W,H)),alpha=own(canvasTexture((c)=>drawDressAlpha(c),AW,AH));
-      const paintMat=own(new THREE.MeshStandardMaterial({map:atlas,roughness:.75}));
-      const glassMat=own(new THREE.MeshStandardMaterial({map:atlas,emissive:0xffffff,emissiveMap:atlas,emissiveIntensity:.75,roughness:.4}));
-      const cutMat=own(new THREE.MeshStandardMaterial({map:alpha,transparent:true,alphaTest:.35,roughness:.85,depthWrite:false}));
+      const decal={polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4};// drawn faces are pulled forward so they never fight what they hang on
+      const paintMat=own(new THREE.MeshStandardMaterial({map:atlas,roughness:.75,...decal}));
+      const glassMat=own(new THREE.MeshStandardMaterial({map:atlas,emissive:0xffffff,emissiveMap:atlas,emissiveIntensity:.75,roughness:.4,...decal}));
+      const cutMat=own(new THREE.MeshStandardMaterial({map:alpha,transparent:true,alphaTest:.35,roughness:.85,depthWrite:false}));// no offset: it would show through the dado rail in front of it
       const gilt=own(new THREE.MeshStandardMaterial({color:0x9a7836,metalness:.5,roughness:.4})),copper=own(new THREE.MeshStandardMaterial({color:0xa8603a,metalness:.55,roughness:.38}));
       const iron=own(new THREE.MeshStandardMaterial({color:0x1b1c1d,metalness:.6,roughness:.55})),marble=own(new THREE.MeshStandardMaterial({color:0xe6ddcc,roughness:.42}));
       const white=own(new THREE.MeshStandardMaterial({color:0xece6d8,roughness:.55})),wicker=own(new THREE.MeshStandardMaterial({color:0x9c7a45,roughness:.9})),cord=own(new THREE.MeshStandardMaterial({color:0xcbbf9e,roughness:.9}));
@@ -339,29 +344,29 @@
         const right=-s;// the reader's right, facing the door, as a sign on u
         // A coir mat before every door, in the room's colours.
         const mats={FOOD:[0,384],SCROOGE:[256,384],AMERICAS:[512,384],DICKINSON:[768,384],CELSUS:[0,512],BRITAIN:[256,512]}[key];
-        const mat=at(uvs(new THREE.PlaneGeometry(1,.56),[mats[0],mats[1],256,128]).rotateX(-Math.PI/2).rotateY(Math.PI/2),paintMat,.62,.008,0);
+        const mat=at(uvs(new THREE.PlaneGeometry(1,.56),[mats[0],mats[1],256,128]).rotateX(-Math.PI/2).rotateY(Math.PI/2),paintMat,.62,.02,0);
         if(key==='FOOD'){
           // A still life over the door in a gilt frame, and a copper pan hung either side.
-          cube(.06,.76,1.94,gilt,.06,3.8,0);face(1.8,.62,[0,0,512,256],paintMat,.095,3.8,0);
+          cube(.06,.76,1.94,gilt,.06,3.8,0);face(1.8,.62,[0,0,512,256],paintMat,.11,3.8,0);
           for(const u of [-1.5,1.5]){cube(.05,.05,.05,brass,.05,2.62,u);const pan=at(new THREE.CylinderGeometry(.15,.13,.06,20),copper,.06,2.25,u);pan.rotation.z=Math.PI/2;
             cube(.03,.3,.04,copper,.05,2.5,u)}
         }
         if(key==='SCROOGE'){
           // Old Marley's name never painted out over the door; a cobweb in the corner; an iron boot scraper.
-          cube(.05,.46,1.96,panel,.05,3.82,0);const sign=face(1.86,.4,[0,256,512,128],paintMat,.08,3.82,0);
+          cube(.05,.46,1.96,panel,.05,3.82,0);const sign=face(1.86,.4,[0,256,512,128],paintMat,.095,3.82,0);
           mark(sign,{type:'corridor-card',title:'Scrooge and Marley',author:'Seven years after Marley died, his name was still over the warehouse door: Scrooge never painted it out, and answered to either name.',action:'READ'});
           face(.6,.6,[768,0,256,256],cutMat,.25,2.95,right*.82,AW,AH);
           cube(.2,.03,.36,iron,.12,.16,right*1.42);for(const u of [-.17,.17])cube(.2,.16,.03,iron,.12,.08,right*1.42+u);
         }
         if(key==='AMERICAS'){
           // A map of the Americas over the door, drawn from the library's own coasts; crossed snowshoes and a paddle.
-          cube(.06,.8,.8,gilt,.06,3.8,0);face(.72,.72,[512,0,256,256],paintMat,.095,3.8,0);
-          face(.56,1.06,[512,0,256,256],cutMat,.03,2.05,right*1.5,AW,AH);
-          const blade=-right*1.5;cube(.03,1.2,.045,wicker,.05,2.15,blade);cube(.03,.56,.17,wicker,.05,1.3,blade);cube(.03,.08,.12,wicker,.05,1.62,blade);cube(.04,.12,.06,wicker,.05,2.8,blade);
+          cube(.06,.8,.8,gilt,.06,3.8,0);face(.72,.72,[512,0,256,256],paintMat,.11,3.8,0);
+          face(.56,1.06,[512,0,256,256],cutMat,.05,2.05,right*1.5,AW,AH);
+          const blade=-right*1.5;cube(.03,1.2,.045,wicker,.12,2.15,blade);cube(.03,.56,.17,wicker,.12,1.3,blade);cube(.03,.08,.12,wicker,.12,1.62,blade);cube(.04,.12,.06,wicker,.05,2.8,blade);
         }
         if(key==='DICKINSON'){
           // Honeysuckle round the door, and the basket she let down on a cord with gingerbread for the children below.
-          face(3.5,4.2,[0,0,512,512],cutMat,.012,2.1,0,AW,AH);
+          face(3.5,4.2,[0,0,512,512],cutMat,.035,2.1,0,AW,AH);
           cube(.06,.04,.04,iron,.04,2.75,right*1.5);at(new THREE.CylinderGeometry(.006,.006,.95,4),cord,.08,2.27,right*1.5);
           const basket=at(new THREE.CylinderGeometry(.15,.11,.15,14,1,true),wicker,.16,1.72,right*1.5);at(new THREE.CircleGeometry(.11,14).rotateX(-Math.PI/2),wicker,.16,1.65,right*1.5);
           const handle=at(new THREE.TorusGeometry(.14,.008,4,16,Math.PI),wicker,.16,1.79,right*1.5);handle.rotation.y=Math.PI/2;
@@ -371,7 +376,7 @@
           // A marble aedicula as at Ephesus: two columns, an entablature with the library's name in Greek, a pediment.
           for(const u of [-1.52,1.52]){cube(.3,.14,.3,marble,.15,.07,u);at(new THREE.CylinderGeometry(.09,.105,3.04,14),marble,.15,1.66,u);cube(.32,.16,.32,marble,.16,3.26,u);
             for(let k=0;k<6;k++){const a=k/6*Math.PI*2;cube(.012,.12,.012,marble,.15+Math.cos(a)*.13,3.12,u+Math.sin(a)*.13)}}
-          cube(.34,.3,3.42,marble,.17,3.55,0);face(3.2,.18,[512,256,512,64],paintMat,.345,3.55,0);cube(.38,.06,3.56,marble,.19,3.73,0);
+          cube(.34,.3,3.42,marble,.17,3.55,0);face(3.2,.18,[512,256,512,64],paintMat,.36,3.55,0);cube(.38,.06,3.56,marble,.19,3.73,0);
           const tri=new THREE.Shape();tri.moveTo(-1.78,0);tri.lineTo(0,.5);tri.lineTo(1.78,0);tri.lineTo(-1.78,0);
           const ped=at(new THREE.ExtrudeGeometry(tri,{depth:.26,bevelEnabled:false}),marble,.04,3.76,0);ped.rotation.y=s*Math.PI/2;
         }
@@ -379,7 +384,7 @@
           // A Georgian doorcase, as on a Dublin square: white pilasters, and a fanlight lit from the hall behind.
           for(const u of [-1.33,1.33]){cube(.08,3.3,.16,white,.07,1.65,u);cube(.12,.12,.22,white,.08,3.32,u)}
           const arch=at(new THREE.RingGeometry(.74,.86,28,1,0,Math.PI),white,.06,3.42,0);arch.rotation.y=s*Math.PI/2;
-          const fan=at(uvs(new THREE.CircleGeometry(.74,28,0,Math.PI),[768,0,256,256]),glassMat,.05,3.42,0);fan.rotation.y=s*Math.PI/2;
+          const fan=at(uvs(new THREE.CircleGeometry(.74,28,0,Math.PI),[768,0,256,256]),glassMat,.04,3.42,0);fan.rotation.y=s*Math.PI/2;
           cube(.05,.2,.12,white,.08,4.2,0);
           cube(.2,.03,.36,iron,.12,.16,right*1.5);for(const u of [-.17,.17])cube(.2,.16,.03,iron,.12,.08,right*1.5+u);
         }
