@@ -776,8 +776,12 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   (instance colours, no light) while the reader is within 14 m, with a poster either side (Méliès's Moon, Edison's
   Frankenstein). Inside: red flock between gilt pilasters, a stage with a proscenium and velvet curtains drawn back, the
   screen, a gilt box on each side wall above the side aisles, eight rows of seven plush seats either side of the middle aisle (the aisles widened on 19 December 2026, the owner's wish: 2.1 m in the middle, 1.75 m at the sides; a test walks each)
-  (each row one InstancedMesh of a unit box and one of the library's seats, offering the books the films came from; the
-  blocks are solid, so readers keep to the aisles), a pianola in the pit, the projection box at the back (its door in its
+  (each row one InstancedMesh of a unit box and one of the library's seats; the blocks are solid, so readers keep to the
+  aisles). The seats are for watching (19 December 2026, the owner's wish): SIT & WATCH (`watch`, `eyeFor`, `onSit` on
+  the seat; game.js's `sitToWatch`) sits the reader in the seat they look at, facing the screen, with no book, and starts
+  a film if none is running; walking, or E on anything but the screen, programme, projector or pianola, stands them up.
+  A reader carrying a book can still sit and read it. The screen is `quiet`: looking at it shows only its key, which
+  fades after 1.8 s, so nothing is written over the picture (game.js's focus honours `quiet` for any object), a pianola in the pit, the projection box at the back (its door in its
   south side, a passage behind it), the beam (a four-sided additive pyramid from the lens to the screen with dust in it;
   it shows only while a film runs), a box office by the door, the programme board on the east wall, posters for the films
   made from books (each card opens the book, game.js's `openLinkCard` and `openBookAt`), and two shelves: FROM THE BOOK on
