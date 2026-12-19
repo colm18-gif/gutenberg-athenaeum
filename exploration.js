@@ -67,10 +67,11 @@
     'clio-gallery':['Low in the Grand Hall’s west wall, between Clio’s basket and the fireside armchair: a cat flap with her name over it.'],
     'railway-room':['Down the steps to the trains, and halfway along the tiled subway: a green door marked WAITING ROOM, with firelight behind its glass.','station-subway'],
     'house-of-wisdom':['Walk to the far end of the Long Corridor and look through the arch: a carved screen glows there, lamplit from behind. Its leaves fold back.','long-corridor'],
+    'cinema':['Along the Long Corridor to its last bay on the left: a red door under a canopy of bulbs, NOW SHOWING.','long-corridor'],
     'basque-room':['Through the Long Corridor to the arch at its far end, and right along the branch past the carved screen: a green planked door under a carved lintel.','long-corridor']
   };
   // A book’s shelf (its `room` in data/new-books.js), and the room it stands in.
-  const SHELF_PLACES=[[/^irish-/,'irish-room'],[/^basque-(euskara|country|erdaraz|frantsesez)$/,'basque-room'],[/^wisdom-(arabic|translated|history|mahjar)$/,'house-of-wisdom'],[/^burns-(works|lives|scotland)$/,'burns-room'],[/^canada-(stories|north|poets)$/,'canada-room'],[/^waterford-(deise|lismore|people|history)$/,'waterford-room'],[/^lilliput-(swift|small)$/,'lilliput'],[/^brob-/,'brobdingnag'],[/^austen-(writings|lives|read|novels)$/,'austen-room'],
+  const SHELF_PLACES=[[/^irish-/,'irish-room'],[/^basque-(euskara|country|erdaraz|frantsesez)$/,'basque-room'],[/^cinema-books$/,'cinema'],[/^wisdom-(arabic|translated|history|mahjar)$/,'house-of-wisdom'],[/^burns-(works|lives|scotland)$/,'burns-room'],[/^canada-(stories|north|poets)$/,'canada-room'],[/^waterford-(deise|lismore|people|history)$/,'waterford-room'],[/^lilliput-(swift|small)$/,'lilliput'],[/^brob-/,'brobdingnag'],[/^austen-(writings|lives|read|novels)$/,'austen-room'],
     [/^nature-(origin|collectors|observers)$/,'naturalist-room'],[/^medicine-/,'medicine-room'],[/^map-/,'map-room'],[/^walden-(thoreau|concord)$/,'walden'],[/^nights-(tales|poets|echoes)$/,'nights-courtyard'],
     [/^african-/,'african-courtyard'],[/^within-/,'within-room'],[/^contested$/,'contested'],[/^set-texts$/,'set-texts-room'],[/^lost-property$/,'lost-property'],[/^(antipodes|australian|new-zealand)$/,'antipodes'],[/^mountain-valley$/,'mountain']];
   // Pencilled notes: a book by one of these, picked up anywhere, may point to the room kept for them.

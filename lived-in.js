@@ -9,7 +9,7 @@
 //      wing on different nights.
 //   4. The staff: a cardigan over the librarian's chair on the gallery and, beside it, a side table with a kettle, a
 //      biscuit tin, a desk calendar and a date stamp set to today; some nights a card, BACK IN 5 MINUTES.
-//   5. A notice board on the hall's south wall: a reading circle, a lost glove, a chess problem, glasses found, and a
+//   5. A notice board on the hall's south wall: a reading circle, a lost glove, a chess problem, tonight at the Picture Palace, and a
 //      notice for the season. Each opens a book or a room.
 //   6. Wear: paler patches on the floor in front of the doors readers use most.
 //   7. A reading lamp left on by the north windows (a lit shade and a pool of light, no light of its own); it can be
@@ -205,8 +205,8 @@ window.createLivedIn=function({THREE,scene,interactables,canvasTexture,bookMater
     {key:'chess',w:.56,h:.62,at:[.5,.2],paper:'#f6f1e2',tilt:.02,chess:true,
       card:{kicker:'THE NOTICE BOARD',title:'White to play and mate in one',text:'White: king on g1, rook on d1. Black: king on g8, pawns on f7, g7 and h7.',
         note:'Pencilled underneath, upside down: rook to d8, mate. The black king is shut in by his own pawns, and nothing of his can come between.',go:null}},
-    {key:'glasses',w:.44,h:.3,at:[-.2,-.22],paper:'#fdf3c8',tilt:-.07,head:'FOUND',lines:['Reading glasses,','tortoiseshell.','Ask the librarian.'],
-      card:{kicker:'THE NOTICE BOARD',title:'Found: a pair of reading glasses',text:'Tortoiseshell, in no case at all. Ask the librarian; or look about the reading tables, where they are usually found a second time.',go:null}},
+    {key:'pictures',w:.44,h:.34,at:[-.2,-.22],paper:'#fdf3c8',tilt:-.07,head:'TONIGHT',lines:['At the Picture Palace:','the silent years.','Pianola provided.'],
+      card:{kicker:'THE NOTICE BOARD',title:'Tonight at the Picture Palace',text:'Méliès, Edison’s Frankenstein, Gertie the Dinosaur, Peter Pan and more: the films of the silent years, with a pianola playing along. The Picture Palace is at the end of the Long Corridor, the last door on the left, under a canopy of bulbs.',go:roomLink('cinema'),label:'Go to the Picture Palace'}},
     {key:'season',w:.66,h:.44,at:[.7,-.36],paper:'#efe2c4',tilt:-.03,...(()=>{const s=season();return {head:s.head,lines:s.lines,card:{kicker:'THE NOTICE BOARD',title:s.head[0]+s.head.slice(1).toLowerCase(),text:s.card,...(s.go?{go:s.go,label:s.label}:{})}}})()},
     {key:'sort',w:.56,h:.36,at:[-.86,-.33],paper:'#f4ecd6',tilt:.04,head:'VOLUNTEERS WANTED',lines:['A whole house’s library','is waiting to be sorted.','The Uncatalogued.'],
       card:{kicker:'THE NOTICE BOARD',title:'Volunteers wanted',text:'A house’s library has come in and nobody has sorted it. It is through the staff Sorting Room, off the west wing: the plain door marked UNCATALOGUED.',go:roomLink('uncatalogued'),label:'Go to the Uncatalogued'}}];
