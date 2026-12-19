@@ -1432,6 +1432,12 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   follow it), on a rug of its own, with a pigeonhole cabinet of letters against the east wall south of the box (clear of
   the cupboard door's swing). Nothing stands north of z 23 there: the secret portrait swings open over that floor. Clio's
   pen errand now walks there on the porter's grid (`route`), and other-readers.js's spot on the desk moved with it.
+- The reserved chair (`RESERVED` in game.js, 19 December 2026, the owner's wish: the floor east of the rug was cluttered
+  and its translucent ghost unappealing): A chair reserved for someone absent stands against the hall's west wall under
+  Spitzweg's Bookworm, between the toy cupboard's place and the round door, its back to the wall. No ghost: the absent
+  reader shows only by their book, open on a little side table beside the chair with a silver RESERVED card, turning a
+  page now and then while a reader is within 22 m (`reservedBook`, ticked from `updateSeating`; no light). The Continue
+  Reading stand moved a metre nearer the rug (x 7.4, z 18.4) so the letter corner shows from it (`reserved-chair.test.cjs`).
 - The Library Restoration Fund box (`supportBox` in game.js, Light Another Lamp, three candles on its lid; its card sends readers to Ko-fi, `KOFI_URL`, since 14 December 2026 (suggested by the first donor; it was a direct Stripe link before, and Ko-fi takes cards through the same Stripe account)) stands against
   the hall's east wall under the gallery, beside Poe's ebony clock (x 17.95, z 25.6, facing the hall; 6 December 2026, the
   owner's wish: it stood on the rug's west side). The serendipity machine (by the west long bookcase, its dial to the fire)
