@@ -52,6 +52,10 @@ The H. Rider Haggard lost-kingdom painting and Arthur Conan Doyle consulting-roo
 
 Scans used for the twelve newly added Haggard and Doyle covers are cached locally from the Open Library Covers API. Their Open Library cover identifiers are: 830243, 12640128, 8228482, 3064908, 1748730, 6477640, 2009278, 5815386, 5659856, 5788361, 9987819, and 9987794.
 
+## The Bookworm (Grand Hall)
+
+`assets/spitzweg-bookworm.jpg` is Carl Spitzweg's Der Bücherwurm (about 1850, Museum Georg Schäfer, Schweinfurt), public domain, from Wikimedia Commons (`Carl Spitzweg 021.jpg`, fetched by `scripts/fetch-maps.mjs` as `spitzweg-bookworm`), resized for the wall.
+
 ## Typefaces
 
 Self-hosted from `assets/fonts` (Latin subsets, WOFF2, via the Fontsource packages).

@@ -36,7 +36,7 @@
     boathouse:['The planked door in the Grand Hall’s south wall. Mind the tide.'],
     'periodicals-room':['The middle door of the Grand Hall’s south wall. The evening papers are in.'],
     'international-wing':['The door beside the visitors’ book, by the sunflowers.'],
-    'austen-room':['The Grand Hall’s west wall, between the gramophone and the botanist’s portrait.'],
+    'austen-room':['The Grand Hall’s west wall, between the gramophone and Spitzweg’s Bookworm.'],
     'within-room':['The card catalogue against the Grand Hall’s west wall. Pull more than one drawer.'],
     'daily-room':['The door at the north end of the Grand Hall’s west wall. It is a different room every day.'],
     'map-room':['The west wing’s north wall. A great hall of maps, each at its real size.'],

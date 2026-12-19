@@ -15,7 +15,7 @@ test('the toy cupboard stands in the hall only in season, against the west wall 
   assert.match(src,/const season=forced\|\|inSeason\(now\(\)\)/);
   const [,x,z]=src.match(/const HALL=\{x:(-?[\d.]+),z:(-?[\d.]+)/).map(Number);
   // Against the wall (5 December 2026: standing out in the floor beside the tree, it crowded the corner), between the
-  // Austen Room's door (z to 14.3) and the botanist's portrait (from z 17.3), under Hatter's clock; 1.4 m wide.
+  // Austen Room's door (z to 14.3) and Spitzweg's Bookworm (from z 17.3), under Hatter's clock; 1.4 m wide.
   assert(x<-18.3,'against the west wall');
   assert(z-.7>14.4&&z+.7<17.3,'clear of the Austen door and under the clock, not the portrait');
 });
