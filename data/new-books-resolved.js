@@ -1,7 +1,7 @@
 // Written by scripts/new-books.mjs (the "New books" workflow): the checked Gutenberg number and word count of
 // each book in data/new-books.js, keyed by title. Books listed as missing could not be found. Do not edit by hand.
 window.ATHENAEUM_NEW_BOOKS_RESOLVED={
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "books": {
   "The Moonstone": {
    "id": 155,
@@ -3952,6 +3952,26 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "Three Ghost Stories": {
    "id": 1289,
    "words": 21302
+  },
+  "The Photoplay": {
+   "id": 15383,
+   "words": 44709
+  },
+  "Moving Pictures: How They Are Made and Worked": {
+   "id": 67972,
+   "words": 115722
+  },
+  "Writing the Photoplay": {
+   "id": 17903,
+   "words": 103865
+  },
+  "Motion Picture Operation, Stage Electrics and Illusions": {
+   "id": 45231,
+   "words": 85194
+  },
+  "The Art of the Moving Picture": {
+   "id": 13029,
+   "words": 63867
   },
   "Gero [eu]": {
    "id": 968719,
