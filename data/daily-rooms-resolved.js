@@ -1,7 +1,7 @@
 // Written by scripts/daily-room.mjs (the nightly "Room of the Day" workflow): the checked book lists for the
 // days around today, keyed by the schedule date in data/daily-rooms.js. Do not edit by hand.
 window.ATHENAEUM_DAILY_RESOLVED={
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "days": {
   "2026-09-25": {
    "books": [
@@ -388,57 +388,57 @@ window.ATHENAEUM_DAILY_RESOLVED={
    ],
    "missing": []
   },
-  "2026-10-26": {
+  "2026-10-02": {
    "books": [
     {
-     "id": 11,
-     "title": "Alice's Adventures in Wonderland",
-     "author": "Lewis Carroll"
+     "id": 84,
+     "title": "Frankenstein",
+     "author": "Mary Wollstonecraft Shelley"
     },
     {
-     "id": 14838,
-     "title": "The Tale of Peter Rabbit",
-     "author": "Beatrix Potter"
+     "id": 2147,
+     "title": "The Works of Edgar Allan Poe — Volume 1",
+     "author": "Edgar Allan Poe"
     },
     {
-     "id": 1154,
-     "title": "The Voyages of Doctor Dolittle",
-     "author": "Hugh Lofting"
+     "id": 696,
+     "title": "The Castle of Otranto",
+     "author": "Horace Walpole"
     },
     {
-     "id": 28299,
-     "title": "Orbis Pictus",
-     "author": "John Amos Comenius"
+     "id": 521,
+     "title": "Robinson Crusoe",
+     "author": "Daniel Defoe"
     },
     {
-     "id": 1018,
-     "title": "The Water-Babies",
-     "author": "Charles Kingsley"
+     "id": 325,
+     "title": "Phantastes",
+     "author": "George MacDonald"
     },
     {
-     "id": 1480,
-     "title": "Tom Brown's School Days",
-     "author": "Thomas Hughes"
+     "id": 155,
+     "title": "The Moonstone",
+     "author": "Wilkie Collins"
     },
     {
-     "id": 55,
-     "title": "The Wonderful Wizard of Oz",
-     "author": "L. Frank Baum"
+     "id": 6124,
+     "title": "Pamela",
+     "author": "Samuel Richardson"
     },
     {
-     "id": 12116,
-     "title": "Struwwelpeter",
-     "author": "Heinrich Hoffmann"
+     "id": 18247,
+     "title": "The Last Man",
+     "author": "Mary Shelley"
     },
     {
-     "id": 10607,
-     "title": "The Real Mother Goose",
-     "author": "Anonymous"
+     "id": 244,
+     "title": "A Study in Scarlet",
+     "author": "Arthur Conan Doyle"
     },
     {
-     "id": 3836,
-     "title": "The Swiss Family Robinson",
-     "author": "Johann David Wyss"
+     "id": 2130,
+     "title": "Utopia",
+     "author": "Thomas More"
     }
    ],
    "missing": []
