@@ -5,7 +5,7 @@
 // and is freed 25 s after they leave. `?room=cinema` (`picture-palace`, `films`, `movies`, `silent-films`).
 //
 // Inside: red flock between gilt pilasters, a stage with a proscenium and velvet curtains drawn back, the screen, a gilt
-// box on each side wall, eight rows of red plush seats either side of the middle aisle (each row one InstancedMesh and one
+// box on each side wall, eight rows of seven red plush seats either side of the middle aisle (each row one InstancedMesh and one
 // of the library's seats), a pianola in the pit, the projection box at the back with its beam (an additive pyramid with
 // dust in it, no light), a box office by the door, a programme board, posters, and two shelves of books: the books the
 // films were made from (`OWN`) and books about the pictures (`cinema-books`). Two lights: the house lamp and the screen's
@@ -94,7 +94,7 @@
       corridor=null,storage=null,search='',openBook=null,openLink=null,isReduced=()=>false,now=()=>new Date()}=options;
     const DOOR=corridor?.cinemaDoor||{x:1697.67,z:-10,yaw:Math.PI/2};
     const ROOM={cx:4200,cz:300,w:14,d:22,h:8};
-    const PRELOAD=8,KEEP=25,AISLE=.8,BLOCK=4.4,ROWS=8,ROW0=6.5,PITCH=1,SEATS=8;
+    const PRELOAD=8,KEEP=25,AISLE=1.05,BLOCK=3.7,ROWS=8,ROW0=6.5,PITCH=1,SEATS=7;
     const STAGE={d:2.2,h:.9},SCREEN={w:6.4,h:4.8,y:3.75};
     const BOOTH={w:3.6,d:3,h:3,z:ROOM.cz+ROOM.d/2-2.4-1.5};// its centre: 2.4 m off the back wall, so there is a passage behind it to its door
     const ENTRY={x:ROOM.cx+4.5};
