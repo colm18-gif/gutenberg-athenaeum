@@ -571,9 +571,9 @@
       (loadTexture||((url,ok,fail)=>new THREE.TextureLoader().load(url,ok,undefined,fail)))(`${base}${key}-wall.jpg`,texture=>{texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;
         face.material=new THREE.MeshStandardMaterial({map:texture,roughness:.9,emissive:0xffffff,emissiveMap:texture,emissiveIntensity:.11});faceMat.dispose()},()=>{});
       const plate=canvasTexture((c,W,H)=>{const brass=c.createLinearGradient(0,0,0,H);brass.addColorStop(0,'#c9a45a');brass.addColorStop(1,'#8f6c2e');c.fillStyle=brass;c.fillRect(0,0,W,H);c.strokeStyle='#5a4018';c.lineWidth=5;c.strokeRect(7,7,W-14,H-14);
-        c.fillStyle='#2b1d0c';c.textAlign='center';c.font='bold 34px Georgia';c.fillText('THE MAP ROOM · THROUGH THE WEST WING',W/2,52);c.font='italic 23px Georgia';c.fillText(`Waldseemüller, 1507, at its real size, ${fmt(w*100)} × ${fmt(h*100)}. ${more} more hang within.`,W/2,92)},1024,120);
+        c.fillStyle='#2b1d0c';c.textAlign='center';c.font='bold 46px Georgia';c.fillText('THE MAP ROOM · THROUGH THE WEST WING',W/2,64,W-40);c.font='italic 31px Georgia';c.fillText(`Waldseemüller, 1507, at its real size, ${fmt(w*100)} × ${fmt(h*100)}. ${more} more hang within.`,W/2,114,W-40)},1024,146);
       // Over the map, not under it: the card catalogue stands below its south end, and its sign hid the plate's.
-      const plaque=markDoor(add(new THREE.PlaneGeometry(1.9,.22),new THREE.MeshStandardMaterial({map:plate,roughness:.45,metalness:.35,emissive:0xffffff,emissiveMap:plate,emissiveIntensity:.14}),0,h/2+b+.2,.04,g),data);
+      const plaque=markDoor(add(new THREE.PlaneGeometry(2.4,.34),new THREE.MeshStandardMaterial({map:plate,roughness:.45,metalness:.35,emissive:0xffffff,emissiveMap:plate,emissiveIntensity:.14}),0,h/2+b+.26,.04,g),data);
       return {g,face,moulding,data,plaque};
     }
 
