@@ -360,6 +360,15 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   screen took the middle of the north wall, 6 December 2026); the corridor's own bays are all taken since the Picture Palace took the last (west, sixth,
   19 December 2026). Poles, boards and bricks are InstancedMeshes; everything stands against the walls and is solid (`WORKS`), so
   the centre of the branch stays clear (a test walks it). When a room takes a bay, clear that bay's works first.
+  Its doors dressed (19 December 2026, the owner's wish: they were one walnut door after another): long-corridor.js
+  paints each room's door on the corridor side in its own colour (its own `LIBRARY_DOOR_COLOURS` entries, read by the door
+  kit's `readingRoom`) and `dressDoors` hangs something of the room round six of them, drawn on two atlases, no light,
+  merged and freed with the corridor: a still life over the Gastronomic Athenaeum's with copper pans either side; SCROOGE
+  and MARLEY's weathered board over Scrooge's (Marley's name never painted out), a cobweb and a boot scraper; a map of
+  the Americas from the library's coasts, crossed snowshoes and a paddle; honeysuckle round Emily Dickinson's and her
+  basket on its cord (gingerbread for the children); a marble aedicula with ΒΙΒΛΙΟΘΗΚΗ ΚΕΛΣΟΥ for Celsus; a Georgian
+  doorcase and lit fanlight for Britain and Ireland; a coir mat before each. The Indian, Picture Palace and Basque doors
+  dress themselves. The quarters' boards were raised to y 4.55 to clear the overdoors.
   Kept light (28 November 2026, after readers felt it stutter): its fixed boxes are merged into one mesh a material as
   it is built (`mergeStatic`; anything marked stays separate), the plan is 1024 pixels and redrawn only when the rooms
   found change, and game.js's `libraryMayBuild` refuses to build rooms ahead while the reader walks along the corridor
@@ -763,7 +772,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   the bay's works were cleared), under a canopy, THE PICTURE PALACE · NOW SHOWING, ringed with drawn bulbs that chase
   (instance colours, no light) while the reader is within 14 m, with a poster either side (Méliès's Moon, Edison's
   Frankenstein). Inside: red flock between gilt pilasters, a stage with a proscenium and velvet curtains drawn back, the
-  screen, a gilt box on each side wall above the side aisles, eight rows of plush seats either side of the middle aisle
+  screen, a gilt box on each side wall above the side aisles, eight rows of seven plush seats either side of the middle aisle (the aisles widened on 19 December 2026, the owner's wish: 2.1 m in the middle, 1.75 m at the sides; a test walks each)
   (each row one InstancedMesh of a unit box and one of the library's seats, offering the books the films came from; the
   blocks are solid, so readers keep to the aisles), a pianola in the pit, the projection box at the back (its door in its
   south side, a passage behind it), the beam (a four-sided additive pyramid from the lens to the screen with dust in it;

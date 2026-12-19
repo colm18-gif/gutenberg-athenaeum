@@ -88,6 +88,13 @@ test('built: a reader comes in by the door, goes round the seats to the programm
   const here=[player.pos.x,player.pos.z];
   // Up the east aisle to the front, across before the stage, back down the middle aisle, and into the box by its door.
   walk([here,[R.cx+4.5,z1-5],[R.cx+5.9,z1-5],[R.cx+5.9,z0+3.6],[R.cx,z0+3.6],[R.cx,z0+15],[R.cx+2.4,z0+15],[R.cx+2.4,z1-1.6],[R.cx,z1-1.6],[R.cx,z1-2.75]]);
+  // Every aisle, the middle one and both sides, walked from the front of the stalls to the back with room to spare:
+  // at least 0.7 m of open floor across each, all the way (they were 0.4 m and 0.6 m, and readers caught on the seats).
+  const front=z0+3.6,back=z1-7.6;
+  for(const [name,mid] of [['middle',R.cx],['west',R.cx-5.85],['east',R.cx+5.85]]){
+    let lo=mid,hi=mid;while(r.allowed(lo-.05,(front+back)/2))lo-=.05;while(r.allowed(hi+.05,(front+back)/2))hi+=.05;
+    assert.ok(hi-lo>=.7,`the ${name} aisle is ${(hi-lo).toFixed(2)} m of open floor`);
+    for(const dx of [-.3,0,.3])walk([[(lo+hi)/2+dx*(hi-lo)/.8,front],[(lo+hi)/2+dx*(hi-lo)/.8,back]])}
   assert.ok(!r.allowed(R.cx-3,z0+9),'the seats are solid');
   assert.ok(!r.allowed(R.cx,z0+1),'so is the stage');
   assert.equal(seats.length,8,'each row of seats is one of the library’s seats');

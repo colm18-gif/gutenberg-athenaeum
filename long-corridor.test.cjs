@@ -139,3 +139,17 @@ test('the works: scaffolding and dust sheets in the empty bays, solid, and the w
   for(let x=B.cx-B.w/2+1;x<B.cx+B.w/2-1;x+=.5)assert.ok(c.allowed(x,B.cz),`along the branch at x ${x}`);
   assert.ok(!c.allowed(B.cx-B.w/2+7,B.cz-B.d/2+.9),'not into the scaffolding');
 });
+
+test('its doors are each painted in their room’s colour and dressed with something of the room, with no light',()=>{
+  const context={window:{},Math,Object,Array,Number,String};vm.runInNewContext(source,context);
+  const colours=context.window.LIBRARY_DOOR_COLOURS,all=fs.readdirSync('.').filter(f=>f.endsWith('.js')).map(f=>fs.readFileSync(f,'utf8')).join('\n');
+  assert.ok(Object.keys(colours).length>=8);
+  for(const title of Object.keys(colours))assert.ok(all.includes(`readingRoom?.('${title.replace('\n','\\n')}'`)||all.includes(`reading:['${title.replace('\n','\\n')}'`),title);
+  assert.equal(new Set(Object.values(colours)).size,Object.keys(colours).length,'no two alike');
+  const dress=source.slice(source.indexOf('function dressDoors('),source.indexOf('function drawDressAtlas('));
+  for(const key of ['FOOD','SCROOGE','AMERICAS','DICKINSON','CELSUS','BRITAIN'])assert.match(dress,new RegExp(`if\\(key==='${key}'\\)`),key);
+  assert.doesNotMatch(dress,/Light\(/,'drawn, with no light');
+  assert.match(source,/dressDoors\(panel,brass\);[\s\S]*mergeStatic\(\);scene\.add\(root\);/,'merged with the corridor');
+  // Raised above the overdoors, the quarters' boards stay under the corridor's cornice.
+  assert.match(source,/z=bayZ\(q\.bay\),y=4\.55,/);
+});

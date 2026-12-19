@@ -7,6 +7,11 @@
 // freed ~25 s after they leave; the hall side of its door stays. Two lamps of its own, marked freed with the room.
 (function(){
   'use strict';
+  // The rooms' doors on this side are painted in their rooms' colours (library-doors.js's readingRoom reads this map).
+  window.LIBRARY_DOOR_COLOURS=Object.assign(window.LIBRARY_DOOR_COLOURS||{},{
+    'THE GASTRONOMIC\nATHENAEUM':0x260a08,'SCROOGE’S\nCHAMBERS':0x121110,'THE\nAMERICAS':0x101c34,'EMILY DICKINSON':0x9a968a,
+    'THE INDIAN ROOM':0x603208,'THE LIBRARY\nOF CELSUS':0x2e2a1c,'BRITAIN &\nIRELAND':0x3c0906,'THE PICTURE PALACE':0x34050a
+  });
   window.createLongCorridor=function(options){
     const {THREE,scene,MAT,player,interactables,canvasTexture,showNotice,playSample,move,analytics,doorKit=null,plan=null,openPlan=null}=options;
     const DOOR={x:18.72,z:-24.25,yaw:-Math.PI/2};
@@ -117,7 +122,7 @@
         if(!signMats.has(q.name))signMats.set(q.name,own(new THREE.MeshStandardMaterial({roughness:.5,emissive:0x2a1a0c,emissiveIntensity:.5,map:own(canvasTexture((c,W,H)=>{c.fillStyle='#24170d';c.fillRect(0,0,W,H);
           c.strokeStyle='#c9a24a';c.lineWidth=5;c.strokeRect(6,6,W-12,H-12);c.fillStyle='#e6c675';c.textAlign='center';c.textBaseline='middle';let size=40;c.font=`bold ${size}px Georgia`;
           while(c.measureText(q.name).width>W-40&&size>18){size-=2;c.font=`bold ${size}px Georgia`}c.fillText(q.name,W/2,H/2+2)},512,92))})));
-        const [x,s]=q.side==='west'?[x0,1]:[x1,-1],z=bayZ(q.bay),y=3.95,data={type:'corridor-card',title:q.name.replace('&','and').toLowerCase().replace(/(^|\s)\S/g,m=>m.toUpperCase()),author:q.text,action:'READ'};
+        const [x,s]=q.side==='west'?[x0,1]:[x1,-1],z=bayZ(q.bay),y=4.55,data={type:'corridor-card',title:q.name.replace('&','and').toLowerCase().replace(/(^|\s)\S/g,m=>m.toUpperCase()),author:q.text,action:'READ'};
         add(signBoard,panel,x+s*.2,y,z,root);const face=add(signGeo,signMats.get(q.name),x+s*.235,y,z,root);face.rotation.y=s*Math.PI/2;mark(face,data)}
       // A long runner down the middle of the floor.
       const runner=own(canvasTexture((c,W,H)=>{c.fillStyle='#5a1a16';c.fillRect(0,0,W,H);c.strokeStyle='#c9a24a';c.lineWidth=6;c.strokeRect(14,14,W-28,H-28);c.lineWidth=2;c.strokeRect(26,26,W-52,H-52);
@@ -126,6 +131,7 @@
       buildBranch(plaster,panel,ceiling,brass,glow);
       buildWorks(x0);
       buildPlan(x0,panel,brass);
+      dressDoors(panel,brass);
       // The card by the door, on the east wall's first bay.
       const card=own(canvasTexture((c,W,H)=>{c.fillStyle='#efe4cc';c.fillRect(0,0,W,H);c.strokeStyle='#6b4d22';c.lineWidth=6;c.strokeRect(8,8,W-16,H-16);c.fillStyle='#2b1d0e';c.textAlign='center';
         c.font='bold 34px Georgia';c.fillText('THE LONG CORRIDOR',W/2,62);c.font='italic 22px Georgia';
@@ -306,6 +312,126 @@
       box(.24,.06,1.9,brass,x+.2,3.36,z,root);add(own(new THREE.BoxGeometry(.04,.03,1.8)),own(new THREE.MeshStandardMaterial({color:0xffe2b0,emissive:0xffc070,emissiveIntensity:1.6})),x+.3,3.32,z,root);
       for(const dz of [-.7,.7])box(.2,.04,.04,brass,x+.1,3.36,z+dz,root);
       mark(face,{type:'corridor-plan',title:'A plan of the library',author:'Every room you have found is written in, and every one you have not is a blank line. Look closer, and the journal opens at its map.',action:'LOOK'});
+    }
+
+    // ---------- the doors dressed ----------
+    // (19 December 2026, the owner's wish: the corridor's doors were one walnut door after another.) Each room's door is
+    // painted in its own colour on this side too (LIBRARY_DOOR_COLOURS, above), and dressed round about with something of
+    // the room beyond: all drawn, no light, merged with the corridor and freed with it. The Indian room's, the Picture
+    // Palace's and the Basque Room's dress themselves. Everything stands on the wall, inside its bay, clear of the walk.
+    const DRESS={FOOD:FOOD_DOOR,SCROOGE:SCROOGE_DOOR,AMERICAS:AMERICAS_DOOR,DICKINSON:DICKINSON_DOOR,CELSUS:CELSUS_DOOR,BRITAIN:BRITAIN_DOOR};
+    function dressDoors(panel,brass){
+      const W=1024,H=1024,AW=1024,AH=512;
+      const atlas=own(canvasTexture((c)=>drawDressAtlas(c),W,H)),alpha=own(canvasTexture((c)=>drawDressAlpha(c),AW,AH));
+      const paintMat=own(new THREE.MeshStandardMaterial({map:atlas,roughness:.75}));
+      const glassMat=own(new THREE.MeshStandardMaterial({map:atlas,emissive:0xffffff,emissiveMap:atlas,emissiveIntensity:.75,roughness:.4}));
+      const cutMat=own(new THREE.MeshStandardMaterial({map:alpha,transparent:true,alphaTest:.35,roughness:.85,depthWrite:false}));
+      const gilt=own(new THREE.MeshStandardMaterial({color:0x9a7836,metalness:.5,roughness:.4})),copper=own(new THREE.MeshStandardMaterial({color:0xa8603a,metalness:.55,roughness:.38}));
+      const iron=own(new THREE.MeshStandardMaterial({color:0x1b1c1d,metalness:.6,roughness:.55})),marble=own(new THREE.MeshStandardMaterial({color:0xe6ddcc,roughness:.42}));
+      const white=own(new THREE.MeshStandardMaterial({color:0xece6d8,roughness:.55})),wicker=own(new THREE.MeshStandardMaterial({color:0x9c7a45,roughness:.9})),cord=own(new THREE.MeshStandardMaterial({color:0xcbbf9e,roughness:.9}));
+      const uvs=(geometry,[cx,cy,cw,ch],w=W,h=H)=>{const uv=geometry.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,(cx+uv.getX(i)*cw)/w,1-(cy+(1-uv.getY(i))*ch)/h);return geometry};
+      // Each door's frame: n out from the wall, y up, u along it (world z), so a plane at (n,y,u) faces the corridor.
+      for(const [key,D] of Object.entries(DRESS)){
+        const s=D.side==='west'?1:-1,xw=D.x-s*.02,P=(n,y,u)=>[xw+s*n,y,D.z+u];
+        const at=(geometry,material,n,y,u)=>{const m=add(own(geometry),material,...P(n,y,u),root);return m};
+        const cube=(dn,h,du,material,n,y,u)=>at(new THREE.BoxGeometry(dn,h,du),material,n,y,u);
+        const face=(w,h,cell,material,n,y,u,atlasW,atlasH)=>{const m=at(uvs(new THREE.PlaneGeometry(w,h),cell,atlasW,atlasH),material,n,y,u);m.rotation.y=s*Math.PI/2;return m};
+        const right=-s;// the reader's right, facing the door, as a sign on u
+        // A coir mat before every door, in the room's colours.
+        const mats={FOOD:[0,384],SCROOGE:[256,384],AMERICAS:[512,384],DICKINSON:[768,384],CELSUS:[0,512],BRITAIN:[256,512]}[key];
+        const mat=at(uvs(new THREE.PlaneGeometry(1,.56),[mats[0],mats[1],256,128]).rotateX(-Math.PI/2).rotateY(Math.PI/2),paintMat,.62,.008,0);
+        if(key==='FOOD'){
+          // A still life over the door in a gilt frame, and a copper pan hung either side.
+          cube(.06,.76,1.94,gilt,.06,3.8,0);face(1.8,.62,[0,0,512,256],paintMat,.095,3.8,0);
+          for(const u of [-1.5,1.5]){cube(.05,.05,.05,brass,.05,2.62,u);const pan=at(new THREE.CylinderGeometry(.15,.13,.06,20),copper,.06,2.25,u);pan.rotation.z=Math.PI/2;
+            cube(.03,.3,.04,copper,.05,2.5,u)}
+        }
+        if(key==='SCROOGE'){
+          // Old Marley's name never painted out over the door; a cobweb in the corner; an iron boot scraper.
+          cube(.05,.46,1.96,panel,.05,3.82,0);const sign=face(1.86,.4,[0,256,512,128],paintMat,.08,3.82,0);
+          mark(sign,{type:'corridor-card',title:'Scrooge and Marley',author:'Seven years after Marley died, his name was still over the warehouse door: Scrooge never painted it out, and answered to either name.',action:'READ'});
+          face(.6,.6,[768,0,256,256],cutMat,.25,2.95,right*.82,AW,AH);
+          cube(.2,.03,.36,iron,.12,.16,right*1.42);for(const u of [-.17,.17])cube(.2,.16,.03,iron,.12,.08,right*1.42+u);
+        }
+        if(key==='AMERICAS'){
+          // A map of the Americas over the door, drawn from the library's own coasts; crossed snowshoes and a paddle.
+          cube(.06,.8,.8,gilt,.06,3.8,0);face(.72,.72,[512,0,256,256],paintMat,.095,3.8,0);
+          face(.56,1.06,[512,0,256,256],cutMat,.03,2.05,right*1.5,AW,AH);
+          const blade=-right*1.5;cube(.03,1.2,.045,wicker,.05,2.15,blade);cube(.03,.56,.17,wicker,.05,1.3,blade);cube(.03,.08,.12,wicker,.05,1.62,blade);cube(.04,.12,.06,wicker,.05,2.8,blade);
+        }
+        if(key==='DICKINSON'){
+          // Honeysuckle round the door, and the basket she let down on a cord with gingerbread for the children below.
+          face(3.5,4.2,[0,0,512,512],cutMat,.012,2.1,0,AW,AH);
+          cube(.06,.04,.04,iron,.04,2.75,right*1.5);at(new THREE.CylinderGeometry(.006,.006,.95,4),cord,.08,2.27,right*1.5);
+          const basket=at(new THREE.CylinderGeometry(.15,.11,.15,14,1,true),wicker,.16,1.72,right*1.5);at(new THREE.CircleGeometry(.11,14).rotateX(-Math.PI/2),wicker,.16,1.65,right*1.5);
+          const handle=at(new THREE.TorusGeometry(.14,.008,4,16,Math.PI),wicker,.16,1.79,right*1.5);handle.rotation.y=Math.PI/2;
+          mark(basket,{type:'corridor-card',title:'Her basket',author:'Emily Dickinson is remembered for letting gingerbread down in a basket from her window to the neighbourhood children below.',action:'READ'});
+        }
+        if(key==='CELSUS'){
+          // A marble aedicula as at Ephesus: two columns, an entablature with the library's name in Greek, a pediment.
+          for(const u of [-1.52,1.52]){cube(.3,.14,.3,marble,.15,.07,u);at(new THREE.CylinderGeometry(.09,.105,3.04,14),marble,.15,1.66,u);cube(.32,.16,.32,marble,.16,3.26,u);
+            for(let k=0;k<6;k++){const a=k/6*Math.PI*2;cube(.012,.12,.012,marble,.15+Math.cos(a)*.13,3.12,u+Math.sin(a)*.13)}}
+          cube(.34,.3,3.42,marble,.17,3.55,0);face(3.2,.18,[512,256,512,64],paintMat,.345,3.55,0);cube(.38,.06,3.56,marble,.19,3.73,0);
+          const tri=new THREE.Shape();tri.moveTo(-1.78,0);tri.lineTo(0,.5);tri.lineTo(1.78,0);tri.lineTo(-1.78,0);
+          const ped=at(new THREE.ExtrudeGeometry(tri,{depth:.26,bevelEnabled:false}),marble,.04,3.76,0);ped.rotation.y=s*Math.PI/2;
+        }
+        if(key==='BRITAIN'){
+          // A Georgian doorcase, as on a Dublin square: white pilasters, and a fanlight lit from the hall behind.
+          for(const u of [-1.33,1.33]){cube(.08,3.3,.16,white,.07,1.65,u);cube(.12,.12,.22,white,.08,3.32,u)}
+          const arch=at(new THREE.RingGeometry(.74,.86,28,1,0,Math.PI),white,.06,3.42,0);arch.rotation.y=s*Math.PI/2;
+          const fan=at(uvs(new THREE.CircleGeometry(.74,28,0,Math.PI),[768,0,256,256]),glassMat,.05,3.42,0);fan.rotation.y=s*Math.PI/2;
+          cube(.05,.2,.12,white,.08,4.2,0);
+          cube(.2,.03,.36,iron,.12,.16,right*1.5);for(const u of [-.17,.17])cube(.2,.16,.03,iron,.12,.08,right*1.5+u);
+        }
+      }
+    }
+    function drawDressAtlas(c){
+      const W=c.canvas.width;
+      // A: a still life (food). B: the Americas. E: a Georgian fanlight. C: Scrooge and Marley. D: the inscription. F: mats.
+      (function still(){c.save();const g=c.createLinearGradient(0,0,0,256);g.addColorStop(0,'#2a1d12');g.addColorStop(1,'#120c07');c.fillStyle=g;c.fillRect(0,0,512,256);
+        c.fillStyle='#3a2616';c.fillRect(0,190,512,66);c.fillStyle='#5a3a20';c.fillRect(0,188,512,5);
+        c.fillStyle='#b87a3c';c.beginPath();c.ellipse(118,168,64,34,0,0,7);c.fill();c.strokeStyle='#7a4a1e';c.lineWidth=3;for(let i=0;i<4;i++){c.beginPath();c.moveTo(80+i*24,150);c.lineTo(94+i*24,182);c.stroke()}
+        c.fillStyle='#1e3a24';c.beginPath();c.moveTo(220,190);c.lineTo(220,90);c.quadraticCurveTo(222,70,234,66);c.lineTo(234,40);c.lineTo(246,40);c.lineTo(246,66);c.quadraticCurveTo(258,70,260,90);c.lineTo(260,190);c.fill();
+        c.fillStyle='rgba(255,255,255,.18)';c.fillRect(226,96,5,80);c.fillStyle='#e8d6a0';c.fillRect(224,120,32,30);
+        c.fillStyle='#b0683a';c.beginPath();c.ellipse(340,170,60,22,0,0,7);c.fill();c.fillStyle='#7a3e1c';c.fillRect(392,160,70,10);
+        for(const [x,y] of [[300,150],[316,140],[332,150],[310,160],[326,162],[318,128],[340,138],[300,134]]){c.fillStyle='#4a2050';c.beginPath();c.arc(x,y,9,0,7);c.fill();c.fillStyle='rgba(255,255,255,.25)';c.beginPath();c.arc(x-3,y-3,2.5,0,7);c.fill()}
+        c.fillStyle='#4a6a2a';c.beginPath();c.ellipse(330,116,22,9,-.5,0,7);c.fill();
+        c.fillStyle='#c9a640';c.beginPath();c.moveTo(430,186);c.quadraticCurveTo(404,150,420,128);c.quadraticCurveTo(432,110,444,128);c.quadraticCurveTo(460,150,438,186);c.fill();c.fillStyle='#3a2a12';c.fillRect(430,112,3,16);
+        c.fillStyle='#8a2a1e';c.beginPath();c.arc(170,196,17,0,7);c.fill();c.restore()})();
+      (function americas(){const x0=512,y0=0,S=256;c.save();c.fillStyle='#d9c9a0';c.fillRect(x0,y0,S,S);c.strokeStyle='#8a6a3a';c.lineWidth=4;c.strokeRect(x0+5,y0+5,S-10,S-10);
+        const lon=[-168,-28],lat=[-58,80],px=a=>x0+12+(a-lon[0])/(lon[1]-lon[0])*(S-24),py=b=>y0+12+(lat[1]-b)/(lat[1]-lat[0])*(S-24);
+        c.strokeStyle='rgba(120,90,50,.35)';c.lineWidth=1;for(let a=-150;a<=-30;a+=30){c.beginPath();c.moveTo(px(a),y0+10);c.lineTo(px(a),y0+S-10);c.stroke()}for(let b=-40;b<=80;b+=20){c.beginPath();c.moveTo(x0+10,py(b));c.lineTo(x0+S-10,py(b));c.stroke()}
+        c.save();c.beginPath();c.rect(x0+8,y0+8,S-16,S-16);c.clip();c.fillStyle='#7a8a4a';c.strokeStyle='#4a3a1e';c.lineWidth=1.2;
+        for(const ring of (window.ATHENAEUM_LAND||[])){if(!ring.some(([a,b])=>a>lon[0]&&a<lon[1]&&b>lat[0]&&b<lat[1])||ring.some(([,b])=>b<-80))continue;c.beginPath();ring.forEach(([a,b],i)=>i?c.lineTo(px(a),py(b)):c.moveTo(px(a),py(b)));c.closePath();c.fill();c.stroke()}
+        c.restore();c.fillStyle='#4a3418';c.font='italic bold 15px Georgia';c.textAlign='center';c.fillText('THE AMERICAS',x0+S/2,y0+S-16);c.restore()})();
+      (function fanlight(){const x0=768,S=256,cx=x0+S/2,cy=S/2;c.save();const g=c.createRadialGradient(cx,cy,4,cx,cy,S/2);g.addColorStop(0,'#fff1c8');g.addColorStop(1,'#e8a858');c.fillStyle=g;c.fillRect(x0,0,S,S/2);
+        c.strokeStyle='#f4efe4';c.lineWidth=5;for(let i=0;i<=8;i++){const a=Math.PI+i/8*Math.PI;c.beginPath();c.moveTo(cx+Math.cos(a)*22,cy+Math.sin(a)*22);c.lineTo(cx+Math.cos(a)*S/2,cy+Math.sin(a)*S/2);c.stroke()}
+        for(const r of [22,70,112]){c.beginPath();c.arc(cx,cy,r,Math.PI,0);c.stroke()}c.fillStyle='#f4efe4';c.beginPath();c.arc(cx,cy,20,Math.PI,0);c.fill();c.restore()})();
+      (function marley(){const y0=256;c.save();c.fillStyle='#2a2620';c.fillRect(0,y0,512,128);c.fillStyle='rgba(255,255,255,.04)';for(let i=0;i<40;i++)c.fillRect((i*97)%512,y0+(i*37)%128,40,2);
+        c.textAlign='center';c.textBaseline='middle';c.font='bold 46px Georgia';c.fillStyle='#b9a679';c.fillText('SCROOGE',150,y0+66);c.fillText('MARLEY',390,y0+66);c.font='italic 30px Georgia';c.fillText('and',272,y0+66);
+        c.fillStyle='rgba(42,38,32,.55)';for(let i=0;i<26;i++)c.fillRect(300+(i*53)%190,y0+40+(i*29)%50,14+(i%4)*6,4);c.strokeStyle='#6a5a3a';c.lineWidth=4;c.strokeRect(8,y0+8,496,112);c.restore()})();
+      (function inscription(){const y0=256;c.save();c.fillStyle='#e6ddcc';c.fillRect(512,y0,512,64);c.fillStyle='#5a4a36';c.textAlign='center';c.textBaseline='middle';c.font='bold 30px Georgia';c.fillText('ΒΙΒΛΙΟΘΗΚΗ  ΚΕΛΣΟΥ',768,y0+34);c.restore()})();
+      const mats=[[0,384,'#5a1e18','#c9a24a'],[256,384,'#2a2620','#6a5a40'],[512,384,'#1f3150','#d8c890'],[768,384,'#7a6a4a','#e8e0c8'],[0,512,'#b8ab8e','#6a5a40'],[256,512,'#2a4a30','#d8c890']];
+      for(const [x,y,ground,line] of mats){c.save();c.fillStyle='#8a6a3a';c.fillRect(x,y,256,128);c.fillStyle='rgba(0,0,0,.18)';for(let i=0;i<600;i++)c.fillRect(x+(i*37)%256,y+(i*53)%128,2,2);
+        c.fillStyle=ground;c.fillRect(x+16,y+14,224,100);c.strokeStyle=line;c.lineWidth=4;c.strokeRect(x+26,y+24,204,80);c.lineWidth=2;c.beginPath();c.moveTo(x+128,y+38);c.lineTo(x+160,y+64);c.lineTo(x+128,y+90);c.lineTo(x+96,y+64);c.closePath();c.stroke();c.restore()}
+    }
+    function drawDressAlpha(c){
+      c.clearRect(0,0,c.canvas.width,c.canvas.height);
+      // V: honeysuckle round a doorway (the door itself left clear). S: crossed snowshoes. W: a cobweb.
+      (function vine(){const S=512,rand=(()=>{let k=7;return ()=>(k=(k*16807)%2147483647)/2147483647})();c.save();
+        const path=t=>{// up the left jamb, over the top, down the right
+          const L=S*.155,R=S*.845,T=S*.19,B=S*.98;if(t<.38)return [L+Math.sin(t*40)*6,B-(t/.38)*(B-T)];if(t<.62){const u=(t-.38)/.24;return [L+u*(R-L),T-Math.sin(u*Math.PI)*S*.1+Math.sin(u*30)*5]}return [R+Math.sin(t*40)*6,T+((t-.62)/.38)*(B-T)]};
+        c.strokeStyle='#4a3a22';c.lineWidth=5;c.beginPath();for(let t=0;t<=1;t+=.005){const [x,y]=path(t);t?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();
+        for(let i=0;i<170;i++){const t=rand(),[x,y]=path(t),a=rand()*Math.PI*2,d=6+rand()*18;c.fillStyle=rand()<.5?'#3e6a2e':'#2e5424';c.beginPath();c.ellipse(x+Math.cos(a)*d,y+Math.sin(a)*d,9,4.5,a,0,7);c.fill()}
+        for(let i=0;i<46;i++){const t=rand(),[x,y]=path(t),a=rand()*Math.PI*2,d=8+rand()*16;const fx=x+Math.cos(a)*d,fy=y+Math.sin(a)*d;c.strokeStyle=rand()<.5?'#f2e6b8':'#e8b8a0';c.lineWidth=3;for(let k=0;k<4;k++){const b=a+k*.5-.75;c.beginPath();c.moveTo(fx,fy);c.lineTo(fx+Math.cos(b)*11,fy+Math.sin(b)*11);c.stroke()}}
+        c.restore()})();
+      (function shoes(){const x0=512,S=256;c.save();c.translate(x0+S/2,S/2);c.scale(1.5,1);
+        for(const [dx,rot] of [[-22,-.26],[22,.26]]){c.save();c.translate(dx,0);c.rotate(rot);const shape=()=>{c.beginPath();c.moveTo(0,-118);c.bezierCurveTo(34,-110,38,40,5,118);c.lineTo(-5,118);c.bezierCurveTo(-38,40,-34,-110,0,-118);c.closePath()};
+          c.save();shape();c.clip();c.strokeStyle='rgba(214,194,150,.95)';c.lineWidth=1.6;for(let k=-120;k<120;k+=9){c.beginPath();c.moveTo(-40,k);c.lineTo(40,k+9);c.stroke();c.beginPath();c.moveTo(40,k);c.lineTo(-40,k+9);c.stroke()}c.restore();
+          c.strokeStyle='#5a3a1c';c.lineWidth=6;shape();c.stroke();c.lineWidth=4;for(const y of [-40,30]){c.beginPath();c.moveTo(-26,y);c.lineTo(26,y);c.stroke()}c.restore()}
+        c.restore()})();
+      (function web(){const x0=768,S=256;c.save();c.strokeStyle='rgba(230,230,225,.9)';c.lineWidth=1.5;const ox=x0+S-4,oy=4;for(let i=0;i<7;i++){const a=Math.PI/2+i/6*Math.PI/2;c.beginPath();c.moveTo(ox,oy);c.lineTo(ox+Math.cos(a)*S*1.3,oy+Math.sin(a)*S*1.3);c.stroke()}
+        for(let r=24;r<S;r+=26){c.beginPath();for(let i=0;i<=6;i++){const a=Math.PI/2+i/6*Math.PI/2,rr=r*(1+(i%2)*.06);i?c.lineTo(ox+Math.cos(a)*rr,oy+Math.sin(a)*rr):c.moveTo(ox+Math.cos(a)*rr,oy+Math.sin(a)*rr)}c.stroke()}c.restore()})();
     }
 
     // ---------- merging ----------
