@@ -1531,7 +1531,15 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   `renderer.compile` call (every call walks the whole scene for its lamps, and it was called once an object, seven
   hundred times), and behind the loading bar its pieces are 16 objects. Lazy-loading the room scripts was weighed and
   not done: about 1 MB compressed and little CPU, against rewiring every room's creation in game.js. The hall holds
-  about 58 megapixels of textures, 40 of them drawn canvases: the next place to look for memory on phones.
+  about 58 megapixels of textures, 40 of them drawn canvases.
+  Drawn pictures are not kept twice (19 December 2026): `canvasTexture.release(t)` (or `releasedTexture(draw,w,h)`, which
+  game.js passes as `canvasTexture` to the door kit, door-lamps.js, christmas.js, hall-ceiling.js, living-library.js,
+  mountain.js, boullee-library.js and within-room.js, and uses for book covers, the wing doors and signs) shrinks the canvas
+  to a pixel once three.js has uploaded it, or after 20 s if it was never shown, and draws it again whenever it is needed:
+  three.js reading `image` to upload it again, or code reading it. Drawing on it (getContext) or needsUpdate marks it as
+  changing and it is never let go again. The hall's canvases held went from 40 to about 14 megapixels. Use it only for a
+  drawing whose code keeps no context of its own to draw on later (the map room's projections, clocks, the visitors' book
+  and plateTexture do), and whose draw function can be run again.
 - Taps are answered first (Cloudflare showed slow taps on phones, November 2026): for 300 ms after a tap, click or
   non-movement key (`heavyWorkWaits` in game.js) work that can wait holds off, and at most one room is built ahead of
   the reader per frame. A room that preloads near its door asks first: `if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate()`
