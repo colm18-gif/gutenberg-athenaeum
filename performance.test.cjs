@@ -275,3 +275,26 @@ test('small things far away are not drawn, and come back before they could be se
   assert.match(game,/beforeRender:view=>\{staticBatcher\?\.restoreDetail\(\);/,'the telescope sees everything');
   assert.match(game,/has\('nocull'\)/,'?nocull turns it off');
 });
+
+test('a drawing that never changes is not kept twice, and is drawn again whenever it is needed',()=>{
+  const start=game.indexOf('function canvasTexture('),end=game.indexOf('const releasedTexture=');assert.ok(start>0&&end>start);
+  let draws=0;const timers=[];
+  class Source{constructor(data){this.data=data;this.version=0}set needsUpdate(v){if(v)this.version++}}
+  class CanvasTexture{constructor(c){this.source=new Source(c);this.version=0;this.userData={};this.needsUpdate=true}get image(){return this.source.data}set image(v){this.source.data=v}set needsUpdate(v){if(v===true){this.version++;this.source.needsUpdate=true}}}
+  const document={createElement:()=>{const c={width:0,height:0};const ctx={canvas:c};c.getContext=()=>ctx;return c}};
+  const make=new Function('THREE','document','setTimeout',game.slice(start,end)+';return canvasTexture');
+  const canvasTexture=make({CanvasTexture,SRGBColorSpace:'srgb'},document,(f,ms)=>timers.push(f));
+  const upload=t=>{const w=t.image.width;t.onUpdate?.(t);return w};// what three.js does: read image, upload, onUpdate
+  const t=canvasTexture.release(canvasTexture(()=>draws++,512,256));
+  assert.equal(draws,1);assert.equal(upload(t),512,'the first upload has the whole drawing');
+  assert.equal(t.source.data.width,1,'then the canvas is let go');assert.ok(canvasTexture.released.has(t));
+  assert.equal(upload(t),512,'uploaded again (after a dispose), it is drawn again first');assert.equal(draws,2);assert.equal(t.source.data.width,1);
+  t.image.getContext('2d');assert.equal(t.source.data.width,512,'drawing on it brings it back');assert.ok(t.userData.dynamic);
+  upload(t);assert.equal(t.source.data.width,512,'and a drawing that changes is never let go again');
+  const unseen=canvasTexture.release(canvasTexture(()=>draws++,256,256));timers.forEach(f=>f());
+  assert.equal(unseen.source.data.width,1,'one never shown is let go after a while');assert.equal(upload(unseen),256,'and drawn when first shown');
+  const flagged=canvasTexture.release(canvasTexture(()=>{},64,64));upload(flagged);flagged.needsUpdate=true;assert.equal(flagged.source.data.width,64,'needsUpdate brings it back');
+  // Only for drawings no code draws on again later with a context of its own; the tuning pass leaves them alone.
+  assert.match(fs.readFileSync('visual-quality.js','utf8'),/if\(texture\.userData\?\.releasable\)continue;/);
+  for(const m of ['createDoorKit','createDoorLamps','createChristmas','createHallCeiling'])assert.match(game,new RegExp(`window\\.${m}\\?\\.\\(\\{[^}]*canvasTexture:releasedTexture`),m);
+});
