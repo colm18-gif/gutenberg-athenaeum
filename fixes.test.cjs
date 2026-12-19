@@ -53,7 +53,7 @@ test('no one is left stuck on a spot the walls consider solid',()=>{
   assert.match(game,/function nearestWalkable\(x,z,maxRadius=5\)/);
   assert.match(game,/const spot=nearestWalkable\(x,z\)\|\|\{x,z\};x=spot\.x;z=spot\.z;/,'doorway arrivals are set down on open floor');
   assert.match(game,/if\(!allowed\(player\.pos\.x,player\.pos\.z\)\)\{const spot=nearestWalkable/,'a blocked safe position is itself repaired');
-  assert.match(game,/const south=i===2\?\[room\.cx-room\.w\/2\+\.55,room\.cz-5,Math\.PI\/2\]/,'Doyle shelves no longer stand in front of the exit');
+  assert.match(game,/function doyleShelves\(room,bookIds\)\{const n=room\.cz\+room\.d\/2-\.575/,'Doyle shelves stand on the north and west walls, clear of the exit');
 });
 
 test('covers are painted only on book meshes, never on furniture that carries a book to resume',()=>{
