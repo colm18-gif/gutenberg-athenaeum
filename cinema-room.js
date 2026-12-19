@@ -29,43 +29,63 @@
   const FILMS=[
     {key:'train',title:'The Arrival of a Train',year:'1895',maker:'Auguste and Louis Lumière',hash:'1/1a',file:'Arrival of a Train at La Ciotat (The Lumière Brothers, 1895).webm',secs:49,original:true,mood:'bright',
       card:'A train comes into the station at La Ciotat, filmed by the Lumière brothers, whose Cinématographe showed films to a paying audience in Paris in December 1895. The story that the first audiences ran from the train is probably a legend.'},
-    {key:'scrooge',title:'Scrooge, or Marley’s Ghost',year:'1901',maker:'Walter R. Booth, for R. W. Paul',hash:'3/34',file:'Scrooge or Marley\'s Ghost (1901) - yt.webm',secs:300,book:46,mood:'eerie',
+    {key:'cinderella',title:'Cinderella',year:'1899',maker:'Georges Méliès',hash:'4/45',file:'Cendrillon (1899).webm',secs:334,book:29021,mood:'tender',
+      card:'Méliès’s Cendrillon: the fairy godmother, the pumpkin coach, the ball, the clock striking midnight and the slipper, in a run of tableaux on painted sets. It was among the most ambitious films he had yet made.'},
+    {key:'scrooge',short:'Scrooge',title:'Scrooge, or Marley’s Ghost',year:'1901',maker:'Walter R. Booth, for R. W. Paul',hash:'3/34',file:'Scrooge or Marley\'s Ghost (1901) - yt.webm',secs:300,book:46,mood:'eerie',
       card:'The oldest surviving film of A Christmas Carol, made in London by Walter R. Booth for the pioneer R. W. Paul. Marley’s face appears in the knocker, as it does in the book.'},
     {key:'moon',title:'A Trip to the Moon',year:'1902',maker:'Georges Méliès',hash:'6/6d',file:'Le Voyage dans la Lune (1902).webm',secs:766,book:83,mood:'bright',
       card:'Georges Méliès’s Le Voyage dans la Lune: astronomers are fired from a great gun into the eye of the Man in the Moon. It takes its idea loosely from Verne’s From the Earth to the Moon and Wells’s The First Men in the Moon.'},
     {key:'gulliver',title:'Gulliver’s Travels',year:'1902',maker:'Georges Méliès',hash:'2/2d',file:'Le Voyage de Gulliver (1902).webm',secs:256,book:829,mood:'bright',
       card:'Méliès’s Le Voyage de Gulliver à Lilliput et chez les géants: Gulliver among the little people, and then among the giants, in a few minutes of trick photography.'},
-    {key:'crusoe',title:'The Adventures of Robinson Crusoe',year:'1902',maker:'Georges Méliès',hash:'7/7e',file:'Les Aventures de Robinson Crusoe (1902).webm',secs:679,book:521,mood:'tender',
+    {key:'crusoe',short:'Robinson Crusoe',title:'The Adventures of Robinson Crusoe',year:'1902',maker:'Georges Méliès',hash:'7/7e',file:'Les Aventures de Robinson Crusoe (1902).webm',secs:679,book:521,mood:'tender',
       card:'Méliès’s Robinson Crusoe: the wreck, the island, Friday and the rescue, played out on painted sets in his glass studio at Montreuil.'},
     {key:'alice',title:'Alice in Wonderland',year:'1903',maker:'Cecil Hepworth and Percy Stow',hash:'1/18',file:'Alice In Wonderland (1903) - Public Domain Silent Fantasy.webm',secs:501,book:11,original:true,mood:'bright',
       card:'The first film of Alice, made in England by Cecil Hepworth and Percy Stow, with scenes set up after Tenniel’s pictures. Much of the only surviving copy is worn.'},
+    {key:'robbery',short:'The Great Train Robbery',title:'The Great Train Robbery',year:'1903',maker:'Edwin S. Porter, for the Edison company',hash:'d/d7',file:'The Great Train Robbery (1903).webm',secs:808,mood:'bright',
+      card:'Edwin S. Porter’s western, filmed in New Jersey for the Edison company: a hold-up, a chase on horseback and a shoot-out. In its last shot a bandit fires straight at the audience; exhibitors could show it at the start or the end.'},
     {key:'fairies',title:'The Kingdom of the Fairies',year:'1903',maker:'Georges Méliès',hash:'1/1d',file:'Le Royaume des fées (1903).webm',secs:993,mood:'tender',
       card:'Méliès’s Le Royaume des fées: a prince goes after a princess carried off by a witch, by land and under the sea. Some copies were coloured by hand, frame by frame.'},
+    {key:'faces',short:'Funny Faces',title:'Humorous Phases of Funny Faces',year:'1906',maker:'J. Stuart Blackton, for Vitagraph',hash:'2/2c',file:'Humorous Phases of Funny Faces HD.webm',secs:180,noMov:true,mood:'bright',
+      card:'J. Stuart Blackton drew faces in chalk on a blackboard and filmed them a frame at a time, so that they roll their eyes and blow smoke. It is one of the first animated films.'},
+    {key:'oz',short:'The Wizard of Oz',title:'The Wonderful Wizard of Oz',year:'1910',maker:'the Selig Polyscope Company',hash:'f/f4',file:'The Wonderful Wizard of Oz (1910).ogv',secs:794,book:55,original:true,mood:'bright',
+      card:'The Selig company’s one-reel Oz, made from the stage musical of 1902 as much as from Baum’s book: Dorothy goes to Oz with Toto and Imogene the cow, and meets the Scarecrow, the Tin Woodman and the Cowardly Lion.'},
     {key:'carol',title:'A Christmas Carol',year:'1910',maker:'the Edison company',hash:'3/35',file:'A Christmas Carol (1910).webm',secs:780,book:46,mood:'tender',
       card:'Edison’s company filmed the Carol in a single reel in 1910: Scrooge, the three spirits and Christmas morning in about thirteen minutes.'},
     {key:'frankenstein',title:'Frankenstein',year:'1910',maker:'J. Searle Dawley, for the Edison company',hash:'9/9d',file:'Frankenstein - Edison Mfg. Co., 1910.webm',secs:730,book:84,mood:'eerie',
       card:'The first film of Frankenstein, made at the Edison studio with Charles Ogle as the creature, who is made in a cauldron. For decades it was thought lost, until a collector’s print came to light in the 1970s.'},
+    {key:'inferno',title:'L’Inferno',year:'1911',maker:'Francesco Bertolini, Adolfo Padovan and Giuseppe de Liguoro',hash:'a/a1',file:'L\'Inferno (1911).webm',secs:3908,book:8800,noMov:true,mood:'eerie',
+      card:'Milano Films’ Inferno, with Dante and Virgil going down through the circles of Hell in scenes staged after Gustave Doré’s engravings. It is usually counted the first full-length Italian feature film.'},
     {key:'gertie',title:'Gertie the Dinosaur',year:'1914',maker:'Winsor McCay',hash:'3/3b',file:'Gertie the Dinosaur.ogv',secs:831,mood:'bright',
       card:'Winsor McCay drew Gertie by hand, thousands of drawings, and took her on the vaudeville stage, where he talked to her and she seemed to answer. She is one of the first cartoon characters with a personality of her own.'},
-    {key:'leagues',title:'20,000 Leagues Under the Sea',year:'1916',maker:'Stuart Paton, for Universal',hash:'e/e0',file:'20,000 Leagues Under the Sea (1916).webm',secs:5153,book:164,mood:'tender',
+    {key:'leagues',short:'20,000 Leagues',title:'20,000 Leagues Under the Sea',year:'1916',maker:'Stuart Paton, for Universal',hash:'e/e0',file:'20,000 Leagues Under the Sea (1916).webm',secs:5153,book:164,mood:'tender',
       card:'Universal’s Twenty Thousand Leagues, which also borrows from The Mysterious Island. Its scenes under the sea were filmed in the Bahamas by the Williamson brothers, through a tube and chamber of their own.'},
-    {key:'caligari',title:'The Cabinet of Dr. Caligari',year:'1920',maker:'Robert Wiene',hash:'8/88',file:'The Cabinet of Dr. Caligari (1920).webm',secs:4527,mood:'eerie',
+    {key:'snowwhite',title:'Snow White',year:'1916',maker:'J. Searle Dawley, for Famous Players',hash:'9/9a',file:'Snow White (1916).webm',secs:3777,book:2591,mood:'tender',
+      card:'Marguerite Clark as Snow White, for the director J. Searle Dawley, from a stage play of the tale. Walt Disney saw it as a boy in Kansas City, and said later that it gave him the idea for his own Snow White.'},
+    {key:'kidnapped',title:'Kidnapped',year:'1917',maker:'Alan Crosland, for the Edison company',hash:'d/dd',file:'Kidnapped (1917).webm',secs:3729,book:421,noMov:true,mood:'tender',
+      card:'One of the last films of the Edison studio: Stevenson’s David Balfour cheated by his uncle, carried off to sea, and taken across the Highlands by Alan Breck.'},
+    {key:'caligari',short:'Dr. Caligari',title:'The Cabinet of Dr. Caligari',year:'1920',maker:'Robert Wiene',hash:'8/88',file:'The Cabinet of Dr. Caligari (1920).webm',secs:4527,mood:'eerie',
       card:'Robert Wiene’s Das Cabinet des Dr. Caligari: a showman, a sleepwalker and a string of murders, in a town painted all slants and shadows on canvas. It is the best known of the German expressionist films.'},
     {key:'jekyll',title:'Dr. Jekyll and Mr. Hyde',year:'1920',maker:'John S. Robertson',hash:'8/88',file:'Dr. Jekyll and Mr. Hyde (1920) by John S. Robertson.webm',secs:4774,book:43,mood:'eerie',
       card:'John Barrymore as Jekyll and Hyde, for the director John S. Robertson. He made the first change from one to the other by contorting his face, before any make-up was used.'},
-    {key:'hunchback',title:'The Hunchback of Notre Dame',year:'1923',maker:'Wallace Worsley, for Universal',hash:'6/6b',file:'The Hunchback of Notre Dame (1923).webm',secs:6541,book:2610,mood:'eerie',
+    {key:'mohicans',short:'The Last of the Mohicans',title:'The Last of the Mohicans',year:'1920',maker:'Maurice Tourneur and Clarence Brown',hash:'0/0f',file:'The Last of the Mohicans (1920).webm',secs:4266,book:940,original:true,mood:'tender',
+      card:'Cooper’s novel filmed by Maurice Tourneur and Clarence Brown, with Wallace Beery as Magua, among mountains and forests in California. It was added to the United States National Film Registry in 1995.'},
+    {key:'hunchback',short:'The Hunchback',title:'The Hunchback of Notre Dame',year:'1923',maker:'Wallace Worsley, for Universal',hash:'6/6b',file:'The Hunchback of Notre Dame (1923).webm',secs:6541,book:2610,mood:'eerie',
       card:'Lon Chaney as Quasimodo, under a hump and make-up he devised himself, before a great set of the cathedral’s front built at Universal City.'},
     {key:'peter',title:'Peter Pan',year:'1924',maker:'Herbert Brenon',hash:'4/47',file:'Peter Pan (1924).webm',secs:6075,book:16,mood:'bright',
       card:'The first film of Peter Pan, with Betty Bronson as Peter, a part Barrie himself approved her for. Anna May Wong is Tiger Lily.'},
+    {key:'sherlockjr',title:'Sherlock Jr.',year:'1924',maker:'Buster Keaton',hash:'9/95',file:'Sherlock Jr. (1924).webm',secs:2646,mood:'bright',
+      card:'Buster Keaton as a cinema projectionist who would rather be a detective. He falls asleep at his projector, walks down the aisle and into the film on the screen, where the scenes keep changing round him.'},
     {key:'lostworld',title:'The Lost World',year:'1925',maker:'Harry O. Hoyt',hash:'0/0d',file:'The Lost World (1925) (640x480).webm',secs:4085,book:139,mood:'bright',
       card:'Conan Doyle’s plateau and its dinosaurs, which Willis O’Brien made move a frame at a time in stop motion; a brontosaurus ends up loose in London.'},
+    {key:'usher',short:'The House of Usher',title:'The Fall of the House of Usher',year:'1928',maker:'James Sibley Watson and Melville Webber',hash:'1/19',file:'The Fall of the House of Usher (1928).webm',secs:792,book:2148,mood:'eerie',
+      card:'An amateur film made in Rochester, New York, by James Sibley Watson and Melville Webber, who told Poe’s tale with prisms, mirrors and sets of slanted shapes, and almost no words on the screen.'},
     {key:'zvenyhora',title:'Zvenyhora',year:'1928',maker:'Oleksandr Dovzhenko',hash:'c/cc',file:'Zvenigora (1928) by Alexander Dovzhenko.webm',secs:5500,mood:'tender',
       card:'Oleksandr Dovzhenko’s Звенигора, made at the Odesa film studio: an old man, a hidden treasure in the hills and a thousand years of Ukraine’s history. It is the first of his Ukrainian trilogy, with Arsenal and Earth.'}
   ];
   const LOST={title:'London After Midnight',year:'1927',
     card:'Tod Browning’s London After Midnight, with Lon Chaney, was made by MGM in 1927. No copy of it is known to survive: the last print is believed to have been lost in a fire in an MGM vault in 1965. Many of the films of the silent years are lost; these are only some that were kept.'};
   // The books the films were made from, on the shelf FROM THE BOOK; the books about the pictures are `cinema-books`.
-  const OWN=[46,83,829,521,11,84,164,43,2610,16,139];
+  const OWN=[46,83,829,521,11,84,164,43,2610,16,139,29021,55,8800,2591,421,940,2148];
   const CARDS={
     sign:['The Picture Palace','A cinema as they were built in the 1920s, for films that were made without sound and shown with music. Everything showing here is public domain, and comes from Wikimedia Commons as you watch.'],
     screen:['The screen','Silent films ran at between about sixteen and twenty-four frames a second, and the projectionist set the speed by hand. Look at the programme board to choose a film; look at the screen to stop and start it.'],
@@ -79,8 +99,9 @@
   };
   const FOUND_KEY='athenaeum-cinema-lost';
   const urlFor=f=>{const name=encodeURIComponent(f.file.replace(/ /g,'_')).replace(/[()'!*]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase());
-    return f.original?{webm:COMMONS+f.hash+'/'+name,mov:COMMONS+'transcoded/'+f.hash+'/'+name+'/'+name+'.360p.mpeg4.mov'}
-      :{webm:COMMONS+'transcoded/'+f.hash+'/'+name+'/'+name+'.480p.vp9.webm',mov:COMMONS+'transcoded/'+f.hash+'/'+name+'/'+name+'.360p.mpeg4.mov'}};
+    // `noMov`: Commons made no QuickTime copy of this one, so there is no second source.
+    const mov=f.noMov?null:COMMONS+'transcoded/'+f.hash+'/'+name+'/'+name+'.360p.mpeg4.mov';
+    return f.original?{webm:COMMONS+f.hash+'/'+name,mov}:{webm:COMMONS+'transcoded/'+f.hash+'/'+name+'/'+name+'.480p.vp9.webm',mov}};
   const christmas=date=>{const m=date.getMonth()+1,d=date.getDate();return m===12||(m===1&&d<=6)};
   // The pianola's three moods: a key, a chord progression (semitones above the key note) and a pace.
   const MOODS={
@@ -113,7 +134,7 @@
     function block(x,z,w,d){blockers.push({minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2})}
     const card=key=>({type:'cinema-card',title:CARDS[key][0],author:CARDS[key][1],action:'READ'});
     const shelfBooks=(ids,room,max)=>[...new Set([...ids,...(arrivals[room]||[])])].map(id=>findBook(id)).filter(Boolean).slice(0,max);
-    function catalogue(){return {own:shelfBooks(OWN,'-',12),about:shelfBooks([],'cinema-books',10),lost:shelfBooks([],'cinema-lost',1)}}
+    function catalogue(){return {own:shelfBooks(OWN,'-',18),about:shelfBooks([],'cinema-books',10),lost:shelfBooks([],'cinema-lost',1)}}
     const gilt=()=>std({color:0x8e6c32,metalness:.4,roughness:.45,emissive:0x140c04,emissiveIntensity:.3});
 
     // A lobby card, drawn: the title in a frame, the year and maker, and a motif for the film.
@@ -125,7 +146,7 @@
       c.fillStyle='#f4e7c8';let size=44;c.font=`bold ${size}px Georgia`;const words=f.title.toUpperCase().split(' ');let lines=[''];
       for(const w of words){const t=(lines.at(-1)+' '+w).trim();c.font=`bold ${size}px Georgia`;if(c.measureText(t).width>W-60&&lines.at(-1))lines.push(w);else lines[lines.length-1]=t}
       if(lines.length>2)size=34;c.font=`bold ${size}px Georgia`;lines.forEach((l,i)=>c.fillText(l,W/2,H*.72+i*(size+6)));
-      c.font='italic 20px Georgia';c.fillStyle='#d8b25a';c.fillText(f.year+' · '+f.maker.replace(/, for .*/,''),W/2,H-44)},W,H)}
+      c.fillStyle='#d8b25a';const by=f.year+' · '+f.maker.replace(/, for .*/,'');let bs=20;c.font=`italic ${bs}px Georgia`;while(bs>11&&c.measureText(by).width>W-60){bs--;c.font=`italic ${bs}px Georgia`}c.fillText(by,W/2,H-44)},W,H)}
     function motif(c,key){
       c.strokeStyle='#f4e7c8';c.fillStyle='#f4e7c8';c.lineWidth=3;
       if(key==='moon'){c.beginPath();c.arc(0,0,80,0,7);c.fill();c.fillStyle='#2a1612';c.beginPath();c.arc(-26,-14,9,0,7);c.arc(26,-14,9,0,7);c.fill();c.beginPath();c.arc(0,22,26,.2,Math.PI-.2);c.stroke();
@@ -135,11 +156,20 @@
       else if(key==='gertie'||key==='lostworld'){c.beginPath();c.ellipse(0,20,70,36,0,0,7);c.fill();c.beginPath();c.moveTo(40,10);c.quadraticCurveTo(90,-40,74,-80);c.lineWidth=18;c.stroke();c.beginPath();c.arc(74,-86,14,0,7);c.fill();
         c.lineWidth=14;for(const x of [-40,-10,20,44]){c.beginPath();c.moveTo(x,40);c.lineTo(x,86);c.stroke()}c.beginPath();c.moveTo(-66,20);c.quadraticCurveTo(-110,40,-120,10);c.stroke()}
       else if(key==='leagues'){c.beginPath();c.ellipse(0,0,100,26,0,0,7);c.fill();c.fillRect(-20,-44,40,22);c.fillStyle='#2a1612';for(let i=-2;i<=2;i++){c.beginPath();c.arc(i*30,0,6,0,7);c.fill()}}
-      else if(key==='train'){c.fillRect(-90,-10,120,60);c.fillRect(30,-40,50,90);c.fillRect(-70,-50,22,40);c.fillStyle='#2a1612';for(const x of [-60,-10,50])c.beginPath(),c.arc(x,58,18,0,7),c.fill()}
+      else if(key==='train'||key==='robbery'){c.fillRect(-90,-10,120,60);c.fillRect(30,-40,50,90);c.fillRect(-70,-50,22,40);c.fillStyle='#2a1612';for(const x of [-60,-10,50])c.beginPath(),c.arc(x,58,18,0,7),c.fill()}
       else if(key==='scrooge'||key==='carol'){c.beginPath();c.arc(0,-10,64,0,7);c.stroke();c.beginPath();c.arc(0,-10,40,0,7);c.stroke();c.fillRect(-6,54,12,40);c.beginPath();c.arc(-20,-24,6,0,7);c.arc(20,-24,6,0,7);c.fill()}
       else if(key==='peter'||key==='fairies'||key==='alice'){for(let i=0;i<9;i++){const a=i*.7,r=20+i*9;c.beginPath();c.arc(Math.cos(a)*r,Math.sin(a)*r-10,3+i%3,0,7);c.fill()}c.beginPath();c.moveTo(-30,60);c.lineTo(0,10);c.lineTo(30,60);c.closePath();c.fill()}
       else if(key==='hunchback'){c.fillRect(-80,-60,50,150);c.fillRect(30,-60,50,150);c.fillRect(-30,0,60,90);c.fillStyle='#2a1612';c.beginPath();c.arc(0,30,22,0,7);c.fill()}
-      else if(key==='crusoe'||key==='gulliver'){c.beginPath();c.arc(0,60,90,Math.PI,0);c.fill();c.fillRect(-4,-60,8,80);c.beginPath();c.moveTo(4,-60);c.lineTo(60,-30);c.lineTo(4,-10);c.fill()}
+      else if(key==='crusoe'||key==='gulliver'||key==='kidnapped'){c.beginPath();c.arc(0,60,90,Math.PI,0);c.fill();c.fillRect(-4,-60,8,80);c.beginPath();c.moveTo(4,-60);c.lineTo(60,-30);c.lineTo(4,-10);c.fill()}
+      else if(key==='usher'){c.beginPath();c.moveTo(-90,90);c.lineTo(-90,-10);c.lineTo(-50,-60);c.lineTo(50,-60);c.lineTo(90,-10);c.lineTo(90,90);c.closePath();c.fill();c.strokeStyle='#2a1612';c.lineWidth=5;c.beginPath();c.moveTo(4,-60);c.lineTo(-10,-10);c.lineTo(12,30);c.lineTo(-4,90);c.stroke();
+        c.fillStyle='#2a1612';for(const [x,y] of [[-60,0],[40,0],[-60,40],[40,40]])c.fillRect(x,y,22,22)}
+      else if(key==='oz'){for(const [x,h] of [[-50,90],[-20,130],[10,110],[40,150],[70,80]])c.fillRect(x-12,-40-h/2,24,h);c.beginPath();c.moveTo(-100,100);c.quadraticCurveTo(0,40,-10,20);c.lineTo(10,20);c.quadraticCurveTo(20,40,100,100);c.closePath();c.fill()}
+      else if(key==='cinderella'){c.beginPath();c.moveTo(-70,40);c.quadraticCurveTo(-60,0,-10,10);c.lineTo(40,-30);c.quadraticCurveTo(70,-40,70,0);c.lineTo(60,40);c.closePath();c.fill();c.fillRect(48,40,10,40);c.beginPath();c.arc(0,-70,22,0,7);c.stroke();c.beginPath();c.moveTo(0,-70);c.lineTo(0,-84);c.moveTo(0,-70);c.lineTo(12,-70);c.stroke()}
+      else if(key==='snowwhite'){c.beginPath();c.arc(0,10,60,0,7);c.fill();c.fillStyle='#2a1612';c.beginPath();c.arc(0,-48,10,0,7);c.fill();c.fillStyle='#f4e7c8';c.fillRect(-3,-80,6,30);c.beginPath();c.ellipse(22,-70,20,9,-.5,0,7);c.fill()}
+      else if(key==='inferno'){for(let i=-3;i<=3;i++){c.beginPath();c.moveTo(i*28-18,90);c.quadraticCurveTo(i*28-24,10,i*28+6*(i%2?1:-1),-60-30*Math.cos(i));c.quadraticCurveTo(i*28+20,20,i*28+18,90);c.closePath();c.fill()}}
+      else if(key==='mohicans'){for(const [x,h] of [[-70,150],[-25,190],[25,170],[70,140]]){c.beginPath();c.moveTo(x,90-h);c.lineTo(x-34,90);c.lineTo(x+34,90);c.closePath();c.fill()}}
+      else if(key==='sherlockjr'){c.lineWidth=12;c.beginPath();c.arc(-14,-14,50,0,7);c.stroke();c.lineWidth=18;c.beginPath();c.moveTo(22,22);c.lineTo(80,80);c.stroke()}
+      else if(key==='faces'){c.beginPath();c.arc(0,0,70,0,7);c.stroke();c.beginPath();c.arc(-24,-16,8,0,7);c.arc(24,-16,8,0,7);c.fill();c.beginPath();c.arc(0,18,30,.3,Math.PI-.3);c.stroke()}
       else {c.beginPath();c.moveTo(-90,80);c.lineTo(-30,-40);c.lineTo(10,20);c.lineTo(50,-60);c.lineTo(100,80);c.closePath();c.fill()}}
 
     // ---------- the door in the corridor ----------
@@ -314,7 +344,9 @@
 
     // Posters down the side walls for the films made from books on the shelves; each card opens its book.
     function buildPosters(goldM){
-      const {cx,cz,w,d}=ROOM,z0=cz-d/2,withBooks=FILMS.filter(f=>f.book&&findBook(f.book)),spots=[];
+      const {cx,cz,w,d}=ROOM,z0=cz-d/2,spots=[];
+      // More films come from books than there are frames, so the posters change every night (the date picks them).
+      const night=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4-6*36e5)/864e5),withBooks=FILMS.filter(f=>f.book&&findBook(f.book)).map((f,i)=>[f,Math.sin((i+1)*12.9898+night*78.233)*43758.5453%1]).sort((p,q)=>p[1]-q[1]).map(p=>p[0]);
       for(const z of [z0+5.5,z0+8.5,z0+11.5,z0+14.5])for(const [x,s] of [[cx-w/2,1],[cx+w/2,-1]])spots.push([x,s,z]);
       withBooks.slice(0,spots.length).forEach((f,i)=>{const [x,s,z]=spots[i];
         box(.04,1.36,.96,goldM,x+s*.2,2.05,z,root);
@@ -324,18 +356,21 @@
 
     // The programme board, on the east wall near the door: every film, a line each; looking at a line shows it.
     function buildBoard(goldM,dado){
-      const {cx,cz,w,d}=ROOM,x=cx+w/2-.18,z=cz+d/2-4.5,BW=2.2,BH=3.1,top=4.2;
+      // Two columns once the programme is long, so every title stays large enough to read across the aisle.
+      const {cx,cz,w,d}=ROOM,x=cx+w/2-.18,z=cz+d/2-4.5,cols=FILMS.length>16?2:1,BW=cols===2?2.62:2.2,BH=3.1,top=4.2,rows=Math.ceil(FILMS.length/cols);
       box(.06,BH+.16,BW+.16,goldM,x,top-BH/2,z,root);
-      const W=640,H=Math.round(640*BH/BW),lineH=(H-150)/FILMS.length;
+      const W=cols===2?1024:640,H=Math.round(W*BH/BW),lineH=(H-150)/rows,colW=(W-40)/cols,at=i=>({col:Math.floor(i/rows),row:i%rows});
       const tex=own(canvasTexture((c)=>{c.fillStyle='#14100c';c.fillRect(0,0,W,H);c.strokeStyle='#d8b25a';c.lineWidth=4;c.strokeRect(8,8,W-16,H-16);
         c.fillStyle='#f4dc9a';c.textAlign='center';c.font='bold 44px Georgia';c.fillText('PROGRAMME',W/2,70);c.font='italic 22px Georgia';c.fillStyle='#d8b25a';c.fillText('Look at a title to show it',W/2,106);
-        FILMS.forEach((f,i)=>{const y=130+i*lineH+lineH*.68;c.textAlign='left';c.fillStyle='#efe6d0';c.font=`${Math.round(lineH*.5)}px Georgia`;c.fillText(f.title,34,y);
-          c.textAlign='right';c.fillStyle='#d8b25a';c.font=`italic ${Math.round(lineH*.42)}px Georgia`;c.fillText(f.year,W-34,y)})},W,H));
+        if(cols===2){c.strokeStyle='rgba(216,178,90,.45)';c.lineWidth=2;c.beginPath();c.moveTo(W/2,128);c.lineTo(W/2,H-24);c.stroke()}
+        FILMS.forEach((f,i)=>{const {col,row}=at(i),y=130+row*lineH+lineH*.68,left=20+col*colW+14,right=20+(col+1)*colW-14;
+          c.fillStyle='#d8b25a';c.textAlign='right';c.font=`italic ${Math.round(lineH*.42)}px Georgia`;c.fillText(f.year,right,y);const yearW=c.measureText(f.year).width+12;
+          const name=f.short||f.title;c.textAlign='left';c.fillStyle='#efe6d0';let size=Math.round(lineH*.5);c.font=`${size}px Georgia`;while(size>10&&c.measureText(name).width>right-left-yearW){size--;c.font=`${size}px Georgia`}c.fillText(name,left,y)})},W,H));
       const face=add(own(new THREE.PlaneGeometry(BW,BH)),std({map:tex,emissive:0xffffff,emissiveMap:tex,emissiveIntensity:.35,roughness:.7}),x-.04,top-BH/2,z,root);face.rotation.y=-Math.PI/2;
       mark(face,card('board'));
       // A clear strip over each line, to look at.
-      const strip=own(new THREE.PlaneGeometry(BW-.2,BH*lineH/H*.9)),clear=own(new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
-      FILMS.forEach((f,i)=>{const y=top-BH*(130+i*lineH+lineH/2)/H,s=add(strip,clear,x-.06,y,z,root);s.rotation.y=-Math.PI/2;
+      const strip=own(new THREE.PlaneGeometry(BW/cols-.12,BH*lineH/H*.9)),clear=own(new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
+      FILMS.forEach((f,i)=>{const {col,row}=at(i),y=top-BH*(130+row*lineH+lineH/2)/H,along=(cols===2?(col===0?-BW/4:BW/4):0),s=add(strip,clear,x-.06,y,z+along,root);s.rotation.y=-Math.PI/2;
         mark(s,{type:'cinema-choose',title:`${f.title} (${f.year})`,author:`${f.maker}. ${f.secs<1200?Math.max(1,Math.round(f.secs/60))+' minutes':'A feature, '+Math.round(f.secs/60)+' minutes'}.`,action:'SHOW THIS FILM',film:i})});
     }
 
@@ -364,9 +399,9 @@
     // west wall, at the back).
     function buildShelves(dado,goldM){
       const {cx,cz,w,d}=ROOM,x0=cx-w/2,z1=cz+d/2,{own:fromBooks,about}=catalogue(),geometry=own(new THREE.BoxGeometry(.5,.72,.1));
-      const shelf=(list,name,sub,place)=>{if(!list.length)return;const per=Math.ceil(list.length/2),rowsY=[1.25,2.05],len=place.len,step=Math.min(.62,(len-.3)/per);
+      const shelf=(list,name,sub,place)=>{if(!list.length)return;const rowsY=list.length>12?[.45,1.25,2.05]:[1.25,2.05],per=Math.ceil(list.length/rowsY.length),len=place.len,step=Math.min(.62,(len-.3)/per);
         for(const y of rowsY)place.board(y-.39,len);
-        list.forEach((b,i)=>{const row=i<per?0:1,n=row?list.length-per:per,col=row?i-per:i,off=(col-(n-1)/2)*step;placeBook(b,{...place.at(off),y:rowsY[row]},geometry,name)});
+        list.forEach((b,i)=>{const row=Math.floor(i/per),n=Math.min(per,list.length-row*per),col=i-row*per,off=(col-(n-1)/2)*step;placeBook(b,{...place.at(off),y:rowsY[rowsY.length-1-row]},geometry,name)});
         const label=sign(root,name,Math.min(2.6,len),.3,0,2.85,0);const p=place.at(0,.05);label.position.set(p.x,2.85,p.z);label.rotation.y=p.yaw;mark(label,{type:'cinema-card',title:name.charAt(0)+name.slice(1).toLowerCase(),author:sub,action:'READ'});
         place.block()};
       // South wall, from the west wall to the passage behind the box.
@@ -401,7 +436,7 @@
       video.addEventListener('error',()=>{if(state==='loading'||state==='playing')jammed()});
       return video}
     function setSources(f){const v=ensureVideo(),u=urlFor(f);v.pause();while(v.firstChild)v.removeChild(v.firstChild);v.removeAttribute('src');
-      for(const [src,type] of [[u.webm,'video/webm'],[u.mov,'video/quicktime'],[u.mov,'video/mp4']]){const s=document.createElement('source');s.src=src;s.type=type;v.appendChild(s)}
+      for(const [src,type] of [[u.webm,'video/webm'],[u.mov,'video/quicktime'],[u.mov,'video/mp4']]){if(!src)continue;const s=document.createElement('source');s.src=src;s.type=type;v.appendChild(s)}
       const last=v.lastChild;last?.addEventListener('error',()=>{if(state==='loading')jammed()});v.load()}
     function show(i,{announce=true}={}){
       if(!root)return;film=(i+FILMS.length)%FILMS.length;const f=FILMS[film];state='loading';stateUntil=time+25;

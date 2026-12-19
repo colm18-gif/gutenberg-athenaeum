@@ -70,7 +70,7 @@ test('the films are on Wikimedia Commons, at the addresses Commons gives its tra
     assert.doesNotMatch(u.webm,/[ ()']/,`${f.key}: the address is encoded as Commons encodes it`);
     if(f.original)assert.ok(u.webm.endsWith('/'+u.webm.split('/').pop())&&!u.webm.includes('/transcoded/'),f.key);
     else assert.match(u.webm,/\/transcoded\/.+\.480p\.vp9\.webm$/,f.key);
-    assert.match(u.mov,/\.360p\.mpeg4\.mov$/,f.key);
+    if(f.noMov)assert.equal(u.mov,null,`${f.key}: no QuickTime copy, so no second source`);else assert.match(u.mov,/\.360p\.mpeg4\.mov$/,f.key);
   }
   assert.equal(r.urlFor(r.films.find(f=>f.key==='moon')).webm,'https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6d/Le_Voyage_dans_la_Lune_%281902%29.webm/Le_Voyage_dans_la_Lune_%281902%29.webm.480p.vp9.webm');
   // Every film that names a book names one the library has on its shelves.
@@ -102,7 +102,7 @@ test('built: a reader comes in by the door, goes round the seats to the programm
   const choose=interactables.filter(o=>o.userData.type==='cinema-choose');assert.equal(choose.length,r.films.length,'a line on the board for each film');
   assert.ok(interactables.some(o=>o.userData.type==='cinema-lost'),'the can marked LOST');
   assert.ok(videos.length>=1,'the first film is loaded on the way in');
-  assert.equal(r.books.filter(b=>b.userData.shelf==='FROM THE BOOK').length,11);
+  assert.equal(r.books.filter(b=>b.userData.shelf==='FROM THE BOOK').length,18,'a book for each film that came from one');
   assert.equal(r.books.filter(b=>b.userData.shelf==='ON THE PICTURES').length,listed('cinema-books').length);
 });
 
@@ -175,4 +175,14 @@ test('sitting in the stalls watches the film, from the seat looked at; walking o
   assert.match(game,/seat\.eyeFor\(new THREE\.Vector3\(player\.pos\.x-Math\.sin\(player\.yaw\)\*1\.4/);
   assert.match(game,/if\(watching\)\{if\(keys\.KeyW\|\|keys\.KeyS\|\|keys\.KeyA\|\|keys\.KeyD/);
   assert.match(game,/function interact\(\)\{if\(watching&&!\['cinema-screen','cinema-choose','cinema-projector','cinema-pianola'\]/);
+});
+
+test('the programme of twenty-seven runs in two columns, and the posters change each night',()=>{
+  const {r}=room();assert.equal(r.films.length,27);
+  for(let i=1;i<r.films.length;i++)assert.ok(Number(r.films[i].year)>=Number(r.films[i-1].year),`${r.films[i].key} in order of year`);
+  assert.match(source,/cols=FILMS\.length>16\?2:1/);
+  assert.match(source,/the posters change every night/);
+  // Every film made from a book has its book on the FROM THE BOOK shelf.
+  const own=JSON.parse(source.match(/const OWN=(\[[^\]]*\])/)[1]);
+  for(const f of r.films.filter(f=>f.book))assert.ok(own.includes(f.book),`${f.key}: book ${f.book} on the shelf`);
 });
