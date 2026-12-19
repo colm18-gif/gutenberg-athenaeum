@@ -1013,7 +1013,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Mundi Trust's own site (29 November 2026, suggested by a map curator).
   Signposted from the Grand Hall (18 December 2026, the owner's wish: its door is in the west wing, out of the hall's sight):
   Waldseemüller's map hangs at its real size on the hall's west wall above the card catalogue, south of the wing's door
-  (`HALL_MAP`, `buildHallMap`, built at startup and kept; its brass plate and card say how many more hang within and the way;
+  (`HALL_MAP`, `buildHallMap`, built at startup and kept; its brass plate (over it, clear of the catalogue's sign) and card say how many more hang within and the way;
   LOOK CLOSELY opens it in the viewer), a glazed sidelight beside the room's door in the wing shows a drawn glimpse of the
   hall (`SIDELIGHT`, no light), the ceiling's folded-map sign, Treasure Island among the fallen book's `LURES`, a line on the
   cover, and the globe's rumble in the room's ambience (`globe` in room-ambience.js), heard through the door until it is found. The images are public-domain files from
