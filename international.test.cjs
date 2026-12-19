@@ -230,7 +230,8 @@ test('every chair in the rooms can be sat in',()=>{
   }
   for(const key of ['createDailyRoom','createEveningRoom','createPeriodicalsRoom'])assert.match(game,new RegExp(`window\\.${key}\\?\\.\\(\\{doorKit:getDoorKit\\(\\),THREE,scene,MAT,player,interactables,registerSeat,`),key);
   // Watson's chair and the broken chairs of the forgotten rooms are seats too, not only notes.
-  assert.match(game,/registerSeat\(\[chair\],at,new THREE\.Vector3\(-\.1,1\.3,0\),-Math\.PI\/2,\{title:'Watson’s chair'/);
+  assert.match(game,/registerSeat\(\[c\],g,new THREE\.Vector3\(-\.1,1\.3,0\),r-Math\.PI\/2,\{title,author\}\)/);
+  assert.match(game,/armchair\(fx-3\.1,fz-2\.4,-\.85,0x4a2019,'Watson’s chair'/);
   assert.match(game,/const data=registerSeat\(\[seat,back\],g,new THREE\.Vector3\(0,1\.36,\.12\),0,/);
   assert.doesNotMatch(game,/note\(chair,'Watson’s chair'/);
 });

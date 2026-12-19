@@ -1464,6 +1464,21 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Both stood in aisles a metre wide behind the wings' bookcases, out of sight, so the same day the west wing's south case
   moved 4 m east (x −24) and the east wing's north case became a narrow one of two columns (`shelf(..., narrow)`, x 25.65,
   between the hinged Doyle case and the study door); the wainscot is broken round each door.
+- The Consulting Room (theme room `doyle`, x 128–152, z 91–109; `?room=consulting-room`): the sitting-room at 221B
+  Baker Street, made a room's size on 19 December 2026 (the owner's wish; it was a hall 56 m by 38). Its way in is the
+  glazed painting on the east wing's north wall (`hiddenEvidenceCase`, toned down the same day, and with a sound of its
+  own, `evidenceCaseSound`: two catches click and Holmes's violin plays a few notes on `pianoTone`'s fiddle voice; a
+  hidden passage's `passageSound` may be a function). The eighty-nine Doyle books stand face out in three cases of five
+  shelves (`doyleCase`, books in a group drawn at half size), two on the north wall and one on the west. The room is
+  furnished from the stories: the fire on the east wall between Watson's and Holmes's armchairs (seats), the violin on a
+  side table, cigars in the coal-scuttle, the poker Roylott bent and Holmes straightened, letters under the jack-knife,
+  the Persian slipper, V.R. in bullet pocks, the spirit case and gasogene, Dr Mortimer's stick by the door, the
+  Inverness and travelling cap, the chemical bench, the wax bust by the window, the bureau with the commonplace books
+  and Irene Adler's photograph, General Gordon framed and Beecher unframed on top of a case, the dancing men, a Bradshaw
+  and the orange pips on the consulting table, and a glazed case with the blue carbuncle, the empty Agra box, Jabez
+  Wilson's foolscap and Henry Baker's hat. Each relic (`DOYLE_RELICS`) opens a card whose button opens the story at its
+  quotation (`DOYLE_QUOTES`, every one checked against the bundled text by `doyle-room.test.cjs`); likenesses are drawn
+  silhouettes, and cards say only what the stories say. No lights were added.
 - The Chart Room furnished (19 December 2026, the owner's wish: it was dull). The reading room behind the chart door
   (theme room `chart`, x 135–155, z 6–22; `?room=chart`) is dressed by `chartRoomDetails` in game.js when it is built: a
   second case of sea books on the west wall (`CHART_SHELF`: Captains Courageous, Lord Jim, Typhoon, The Sea-Wolf, The

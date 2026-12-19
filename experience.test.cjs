@@ -205,7 +205,7 @@ test('Haggard and Conan Doyle have concealed author rooms with distinct period e
   assert.match(game,/destination:'haggard',spawn:\[120,0,61\]/);
   assert.match(game,/destination:'doyle',spawn:\[140,0,95\]/);
   assert.match(game,/key:'haggard',cx:120,cz:72,w:72,d:30/);
-  assert.match(game,/key:'doyle',cx:140,cz:110,w:56,d:38/);
+  assert.match(game,/key:'doyle',cx:140,cz:100,w:24,d:18/);
   assert.match(game,/authorRooms=\{haggard:'H\. Rider Haggard'\}/);
   assert.match(game,/def\.books=doyleCatalog\.map\(record=>record\[0\]\)/);
   assert.match(game,/function doyleShelves/);
