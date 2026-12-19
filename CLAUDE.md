@@ -787,9 +787,14 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   made from books (each card opens the book, game.js's `openLinkCard` and `openBookAt`), and two shelves: FROM THE BOOK on
   the south wall (`OWN`, the books the films came from) and ON THE PICTURES on the west wall (`cinema-books`: Münsterberg,
   Talbot, Esenwein and Leeds, Horstmann and Tousley). Two lights: the house lamp and the screen's spill, which flickers
-  while a film runs. The films (`FILMS`: the Lumières' train, Scrooge 1901, four Méliès, Hepworth's Alice, the Edison
+  while a film runs. The films (`FILMS`, in order of year: the Lumières' train, Scrooge 1901, five Méliès, Hepworth's Alice, the Edison
   Carol and Frankenstein, Gertie, the 1916 Twenty Thousand Leagues, Caligari, Barrymore's Jekyll, Chaney's Hunchback, the
-  1924 Peter Pan, The Lost World and Dovzhenko's Zvenyhora) were found with the Catalogue lookup's `film? <words>` line,
+  1924 Peter Pan, The Lost World and Dovzhenko's Zvenyhora; and, added 19 December 2026 at the owner's wish, Méliès's
+  Cendrillon, The Great Train Robbery, Funny Faces, Selig's Oz, L'Inferno, Snow White 1916, Edison's Kidnapped, the 1920
+  Mohicans, Sherlock Jr. and Watson and Webber's Usher; twenty-seven in all. The board runs in two columns once there are
+  more than sixteen, between its pilasters, with `short` titles; the posters, eight frames for the nineteen films from
+  books, change every night; FROM THE BOOK is three rows of `OWN`, a book for each such film; `noMov` marks a film with no
+  QuickTime copy on Commons) were found with the Catalogue lookup's `film? <words>` line,
   which lists Commons's videos with their licences and transcodes. They stream from upload.wikimedia.org as the reader
   watches, never kept in the repository: Commons's 480p VP9 transcode (`hash` is the file's MD5 folder), or the file
   itself for small ones (`original`), with the 360p QuickTime copy as a second source; muted (they are silent). The video
