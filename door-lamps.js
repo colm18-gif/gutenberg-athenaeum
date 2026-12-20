@@ -23,7 +23,7 @@
     ['evening',21.8,9.43,Math.PI,'moon','THE EVENING ROOM','#35294f',{y:4.3,r:.48,lamps:0,alley:true}],
     ['office',35,-13.65,0,null,'',null,{lampY:2.6}],
     ['staff',-36.72,8.5,H,null,'',null,{lampY:2.6}],
-    ['departures',36.72,8.5,-H,null,'',null,{lampY:2.6}]
+    ['departures',36.72,7.3,-H,null,'',null,{lampY:2.6}]
   ];
   // The journal's name for the place each door opens on (game.js's placeKnown). Until the reader has been through, the
   // light under the door is warmer and brighter and breathes, and its lamps glow stronger; once they have, it settles.

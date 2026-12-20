@@ -19,13 +19,14 @@ function room(){
 }
 const facing=yaw=>({x:-Math.sin(yaw),z:-Math.cos(yaw)});// where a plane's front, or a bookcase's open side, looks
 
-test('the crooked portrait faces into the east wing, clear of the Verne engraving and the Restricted Catalogue’s gate',()=>{
-  const {r,interactables}=room(),portrait=interactables.find(o=>o.userData.type==='chance-door');
-  assert(portrait,'the portrait hangs');assert.equal(facing(portrait.rotation.y+Math.PI).x<0,true,'its picture faces west, into the wing');
-  const [w]=portrait.geometry.args,lo=portrait.position.z-w/2,hi=portrait.position.z+w/2;
-  const verne=game.match(/hiddenPainting\(36\.65,[\d.]+,([\d.]+),([\d.]+),/);assert(verne,'the Verne engraving is where it was');
-  assert(hi<+verne[1]-+verne[2]/2-.1,'south of the Verne engraving');assert(lo>.95+.1,'north of the gate’s rail');
-  assert(Math.abs(portrait.position.x-36.6)<.1,'on the east wall');
+test('the crooked portrait hangs in the Restricted Catalogue, on its south wall clear of the case of ciphers',()=>{
+  const {interactables}=room(),portrait=interactables.find(o=>o.userData.type==='chance-door');
+  assert(portrait,'the portrait hangs');const f=facing(portrait.rotation.y+Math.PI);assert(f.z<-.99,'its picture faces north, into the room');
+  assert(/addBox\(20,8,\.5,MAT\.stone,47,4,8\)/.test(game),'the Catalogue’s south wall is where it was, at z 8');
+  assert(portrait.position.z<7.75&&portrait.position.z>7.6,'on the inside face of the south wall');
+  const [w]=portrait.geometry.args;assert(portrait.position.x-w/2>37.4,'clear of the west wall');
+  assert(/curatedShelf\(newArrivals\.list\('ciphers'\)[^;]*,47,7\.3,/.test(game),'the ciphers case is at x 47');
+  assert(portrait.position.x+w/2<47-4.5-.3,'clear of the ciphers case, nine metres wide');
 });
 
 test('the room stands clear of the Moon, has its books facing in, and is reached by the portrait or ?room=chance',()=>{
@@ -34,7 +35,7 @@ test('the room stands clear of the Moon, has its books facing in, and is reached
   a.r.interact(a.interactables.find(o=>o.userData.type==='chance-door'));assert.equal(a.r.built,true);assert(a.r.allowed(a.player.pos.x,a.player.pos.z),'the reader arrives on open floor');
   const books=a.interactables.filter(o=>o.userData.chance);assert.equal(books.length,42,'every listed book is shelved');
   for(const b of books){const shelf=b.parent,f=facing(shelf.rotation.y),toCentre={x:R.cx-shelf.position.x,z:R.cz-shelf.position.z};assert(f.x*toCentre.x+f.z*toCentre.z>0,`${b.userData.book.id} faces the room`)}
-  a.r.interact(a.interactables.find(o=>o.userData.type==='chance-exit'));assert(Math.abs(a.player.pos.z-a.r.entrance.z)<.01&&a.player.pos.x<a.r.entrance.x,'back out in front of the portrait');
+  a.r.interact(a.interactables.find(o=>o.userData.type==='chance-exit'));assert(a.player.pos.z<a.r.entrance.z-1.5&&Math.abs(a.player.pos.x-a.r.entrance.x)<.01,'back out in front of the portrait');
   assert.match(game,/chance:'chance-room'/);assert.match(game,/'chance-room':chanceRoom&&\(\(\)=>chanceRoom\.enter\(\)\)/);
 });
 

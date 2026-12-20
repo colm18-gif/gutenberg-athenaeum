@@ -32,8 +32,9 @@ test('staff doors clear the hidden paintings and the office sits on the south wa
   const sorting=expansion.match(/sorting:\{[^\n]*entrance:\{x:([-\d.]+),z:([-\d.]+)/);
   const departures=expansion.match(/departures:\{[^\n]*entrance:\{x:([-\d.]+),z:([-\d.]+)/);
   assert.ok(sorting&&departures);
-  for(const door of [sorting,departures]){
-    assert.ok(Math.abs(Number(door[2])-5)>(3.5+2.45)/2+.4,'service door must clear its portrait');
+  const gameSrc=fs.readFileSync('game.js','utf8'),paintingZ=x=>Number(gameSrc.match(new RegExp(`hiddenPainting\\(${x.replace('.','\\.')},[\\d.]+,([\\d.]+),3\\.5,`))[1]);
+  for(const [door,x] of [[sorting,'-36.65'],[departures,'36.65']]){
+    assert.ok(Math.abs(Number(door[2])-paintingZ(x))>(3.5+2.45)/2+.4,'service door must clear its portrait');
     assert.ok(Number(door[2])+2.85/2<10,'service door frame must fit the wall');
   }
   const office=fs.readFileSync('librarian-office.js','utf8');
