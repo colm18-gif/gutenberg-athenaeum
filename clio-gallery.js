@@ -4,7 +4,7 @@
 // hung at startup and kept. The room stands far out (x 3900, z 300), is built when the reader comes near the flap or goes
 // in, and is freed 25 s after they leave. `?room=clio-gallery` (`clio-room`, `cat-gallery`, `cats`).
 //
-// Inside, a small gallery papered in green with paw prints: eighteen photographs hung salon fashion (`PHOTOS`, files
+// Inside, a small gallery papered in green with paw prints: twenty-four photographs hung salon fashion (`PHOTOS`, files
 // assets/pictures/clio-<key>.jpg and -wall.jpg, cropped of the phone's overlays; LOOK CLOSELY opens each large in the
 // picture card), the princess's portrait in the middle of the north wall over a velvet cushion with a crown, an armchair
 // with her blanket of coloured squares over it (a seat), an empty cardboard box, a climbing tower, a wicker basket, the
@@ -42,6 +42,12 @@
     {key:'garden',r:.927,wall:'east',at:.95,y:2.1,w:.66,title:'In the garden',text:'Out on the grass, with a little stone figure behind her that knows to keep out of her way.'},
     {key:'stair',r:.942,wall:'east',at:2.1,y:2.1,w:.66,title:'Stroked',text:'Stretched across a stair and being stroked, which is permitted, for exactly as long as she says.'},
     {key:'yawn',r:.877,wall:'south',at:1.15,y:1.75,w:.66,title:'A smile',text:'Stretched out in the sun on the landing, mouth wide open. Anyone else would call it a yawn; she maintains it is a smile, and it is her gallery.'},
+    // A row along the top of the south wall (20 December 2026, the owner's photographs).
+    {key:'fireplace',r:1.202,wall:'south',at:-3.1,y:2.7,w:.54,title:'Under the stockings',text:'On the rug before the fireplace at Christmas, under two red stockings and a row of old books on the mantel, looking the other way as if the camera were beneath her notice.'},
+    {key:'bookbox',r:1.147,wall:'south',at:-1.65,y:2.7,w:.56,title:'Volume I',text:'In a box made to look like a row of old leather-bound books, VOL. I among them, with the lid up and one paw over the side. Every library should keep one; this one is hers.'},
+    {key:'diary',r:.95,wall:'south',at:0,y:2.72,w:.6,title:'The diary',text:'On the bed beside an open diary and its pen, eyes half shut, with the look of someone who has read every page and thinks little of it.'},
+    {key:'crossword',r:1.057,wall:'south',at:1.15,y:2.7,w:.58,title:'The crossword',text:'Bent over the crossword on the bed, nose to the newspaper. Whether she is helping with it is not recorded.'},
+    {key:'shelf',r:.942,wall:'south',at:2.4,y:2.72,w:.6,title:'On the shelf',text:'Behind a row of well-thumbed paperbacks on a shelf at home, the one volume there that nobody is allowed to take down.'},
     {key:'mat',r:.914,wall:'south',at:-1.65,y:1.75,w:.66,title:'Hello, goodbye',text:'On the mat by the door, which says HELLO to people coming in and GOODBYE to people going out. She says whichever she likes, and mostly nothing.'}
   ];
   // Clio's private door, low in the east wall south of the case (`at` along the wall, as for the photographs).
