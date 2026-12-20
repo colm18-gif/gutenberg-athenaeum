@@ -6,7 +6,7 @@
     const KEEP_WARM_SECONDS=20,PRELOAD_DISTANCE=8;
     const rooms={
       sorting:{key:'sorting',cx:-180,cz:-24,w:28,d:23,entrance:{x:-36.72,z:8.5,yaw:Math.PI/2},title:'The Sorting Room'},
-      departures:{key:'departures',cx:-180,cz:28,w:32,d:26,entrance:{x:36.72,z:8.5,yaw:-Math.PI/2},title:'Cabinet of Travel & Expeditions'}
+      departures:{key:'departures',cx:-180,cz:28,w:32,d:26,entrance:{x:36.72,z:7.3,yaw:-Math.PI/2},title:'Cabinet of Travel & Expeditions'}
     };
     const roomStates=new Map(),blockers=[],animated=[],sharedGeometries={book:new THREE.BoxGeometry(.82,1.08,.14)};let currentTime=0;
     const emissiveAmber=new THREE.MeshStandardMaterial({color:0xe2b46b,emissive:0xb76d27,emissiveIntensity:2.1,roughness:.8});
@@ -64,8 +64,62 @@
       box(2.85,.18,.28,MAT.brass,0,4.42,.01,group);
       const plaque=mark(sign(group,0,3.2,.13,label,'',0,.72),data);plaque.material.emissive=new THREE.Color(0x3a210d);plaque.material.emissiveIntensity=.35;
       // Dress the entrance with a modelled door from the shared kit; the old slab becomes its hit target.
-      if(doorKit){const hit=new THREE.MeshBasicMaterial({visible:false});for(const child of [...group.children]){if(!child.isMesh)continue;if(interactables.includes(child))child.material=hit;else child.visible=false}const kd=doorKit.build(group,{style:room.key==='sorting'?'painted':'walnut',width:2.3,height:3.5,label});kd.group.position.z=.02;data.kit=kd}
+      if(doorKit){const hit=new THREE.MeshBasicMaterial({visible:false});for(const child of [...group.children]){if(!child.isMesh)continue;if(interactables.includes(child))child.material=hit;else child.visible=false}const chart=room.key==='departures';const kd=doorKit.build(group,{style:room.key==='sorting'?'painted':'walnut',width:2.3,height:3.5,label:chart?'':label,plain:chart});kd.group.position.z=.02;data.kit=kd;if(chart)chartLeaf(kd,data)}
       room.entranceGroup=group;
+    }
+
+    // The Departures door (20 December 2026, the owner's wish: it stood plain among the Verne engraving and the
+    // descent). Its leaf is painted as an old chart of the world in two hemispheres, western over eastern, with dotted
+    // tracks across the oceans, a compass rose, a ship under sail and a cartouche, DEPARTURES, with luggage labels pasted
+    // at its corners. The coasts are the library's own (antipodes.js's ATHENAEUM_LAND); the tracks lead nowhere in
+    // particular and are named for nothing. Drawn once, no light.
+    function chartTexture(){
+      return canvasTexture((c,W,H)=>{
+        const paper=c.createLinearGradient(0,0,W,H);paper.addColorStop(0,'#e3d0a2');paper.addColorStop(1,'#cdb37c');c.fillStyle=paper;c.fillRect(0,0,W,H);
+        for(let i=0;i<900;i++){c.fillStyle=`rgba(${110+(i*37)%60},${80+(i*13)%40},40,${.03+(i%7)*.006})`;c.fillRect((i*197)%W,(i*311)%H,2+(i%3),2+(i%4))}
+        const edge=c.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.72);edge.addColorStop(0,'rgba(0,0,0,0)');edge.addColorStop(1,'rgba(70,40,10,.42)');c.fillStyle=edge;c.fillRect(0,0,W,H);
+        c.strokeStyle='#5a3a1c';c.lineWidth=10;c.strokeRect(14,14,W-28,H-28);c.lineWidth=2;c.strokeRect(30,30,W-60,H-60);
+        const LAND=window.ATHENAEUM_LAND||[],R=W*.255,rad=Math.PI/180;
+        const hemisphere=(cx,cy,lon0)=>{
+          const sea=c.createRadialGradient(cx-R*.3,cy-R*.3,R*.1,cx,cy,R);sea.addColorStop(0,'#d9d6b8');sea.addColorStop(1,'#a9b39a');
+          c.save();c.beginPath();c.arc(cx,cy,R,0,Math.PI*2);c.fillStyle=sea;c.fill();c.clip();
+          const at=(lon,lat)=>{const l=(lon-lon0)*rad,p=lat*rad;let x=Math.cos(p)*Math.sin(l),y=Math.sin(p);const z=Math.cos(p)*Math.cos(l);if(z<0){const n=Math.hypot(x,y)||1;x/=n;y/=n}return [cx+x*R,cy-y*R]};
+          c.strokeStyle='rgba(90,60,30,.35)';c.lineWidth=1;
+          for(let lon=lon0-90;lon<=lon0+90;lon+=30){c.beginPath();for(let lat=-90;lat<=90;lat+=5){const [x,y]=at(lon,lat);lat===-90?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()}
+          for(let lat=-60;lat<=60;lat+=30){c.beginPath();for(let lon=lon0-90;lon<=lon0+90;lon+=5){const [x,y]=at(lon,lat);lon===lon0-90?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()}
+          c.fillStyle='#d8bd84';c.strokeStyle='#6b4a26';c.lineWidth=1.6;
+          for(const poly of LAND){if(!poly.some(([lon])=>Math.abs(((lon-lon0+540)%360)-180)<95))continue;c.beginPath();poly.forEach(([lon,lat],i)=>{const [x,y]=at(lon,lat);i?c.lineTo(x,y):c.moveTo(x,y)});c.closePath();c.fill();c.stroke()}
+          c.restore();c.strokeStyle='#4a2e14';c.lineWidth=4;c.beginPath();c.arc(cx,cy,R,0,Math.PI*2);c.stroke();c.lineWidth=1.5;c.beginPath();c.arc(cx,cy,R+7,0,Math.PI*2);c.stroke();
+          return at;
+        };
+        const top=H*.215,bottom=H*.545,west=hemisphere(W/2,top,-90),east=hemisphere(W/2,bottom,90);
+        // Tracks across the oceans, dotted, as voyages are on old charts.
+        c.strokeStyle='#8e2a1c';c.lineWidth=2.6;c.setLineDash([7,6]);
+        const track=(proj,pts)=>{c.beginPath();pts.forEach(([lon,lat],i)=>{const [x,y]=proj(lon,lat);i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke()};
+        track(west,[[-8,50],[-30,44],[-50,38],[-68,30],[-75,22]]);track(west,[[-30,10],[-34,-10],[-48,-35],[-66,-56],[-90,-50],[-110,-30],[-140,-15]]);track(west,[[-150,-17],[-165,0],[-175,20]]);
+        track(east,[[0,45],[-10,25],[-15,5],[5,-20],[20,-38],[45,-30],[70,-10],[90,5],[103,2]]);track(east,[[110,-10],[115,-40],[150,-45],[170,-40]]);track(east,[[60,15],[70,20]]);
+        c.setLineDash([]);
+        // A ship under sail between the hemispheres, and a compass rose.
+        const ship=(x,y,s)=>{c.save();c.translate(x,y);c.scale(s,s);c.fillStyle='#3a2414';c.beginPath();c.moveTo(-26,0);c.lineTo(26,0);c.lineTo(18,10);c.lineTo(-20,10);c.closePath();c.fill();c.fillRect(-1,-38,2,38);c.fillStyle='#efe2c0';c.strokeStyle='#3a2414';c.lineWidth=1.5;for(const [x0,y0,w,h] of [[-20,-32,17,26],[3,-36,17,30]]){c.beginPath();c.moveTo(x0,y0);c.quadraticCurveTo(x0+w*1.3,y0+h/2,x0,y0+h);c.lineTo(x0+w,y0+h);c.lineTo(x0+w,y0);c.closePath();c.fill();c.stroke()}c.restore()};
+        ship(W*.8,(top+bottom)/2+4,1.15);
+        const rose=(x,y,r)=>{c.save();c.translate(x,y);for(let i=0;i<16;i++){const big=i%4===0,mid=i%2===0,l=big?r:mid?r*.66:r*.42;c.rotate(Math.PI/8);c.fillStyle=i%2?'#7a1f14':'#3a2414';c.beginPath();c.moveTo(0,-l);c.lineTo(r*.09,0);c.lineTo(-r*.09,0);c.closePath();c.fill()}c.fillStyle='#c9a25a';c.beginPath();c.arc(0,0,r*.11,0,Math.PI*2);c.fill();c.fillStyle='#3a2414';c.font=`bold ${r*.28}px Georgia`;c.textAlign='center';c.fillText('N',0,-r-6);c.restore()};
+        rose(W*.17,(top+bottom)/2+6,40);
+        // The cartouche.
+        const cy=H*.80;c.fillStyle='rgba(240,226,190,.95)';c.strokeStyle='#5a3a1c';c.lineWidth=4;c.beginPath();c.moveTo(W*.14,cy-62);c.quadraticCurveTo(W*.5,cy-86,W*.86,cy-62);c.lineTo(W*.9,cy);c.lineTo(W*.86,cy+62);c.quadraticCurveTo(W*.5,cy+86,W*.14,cy+62);c.lineTo(W*.1,cy);c.closePath();c.fill();c.stroke();
+        c.lineWidth=1.5;c.strokeRect(W*.2,cy-48,W*.6,96);
+        c.fillStyle='#3a2414';c.textAlign='center';c.font='bold 46px Georgia';c.fillText('DEPARTURES',W/2,cy+6);
+        c.font='italic 21px Georgia';c.fillText('voyages · expeditions · uncertain returns',W/2,cy+36);c.font='15px Georgia';c.fillText('FOR ALL PARTS',W/2,cy-28);
+        // Luggage labels pasted at the corners, as on a trunk.
+        const label=(x,y,rot,fill,text,sub)=>{c.save();c.translate(x,y);c.rotate(rot);c.fillStyle=fill;c.beginPath();c.ellipse(0,0,58,36,0,0,Math.PI*2);c.fill();c.strokeStyle='#f1e4c4';c.lineWidth=3;c.beginPath();c.ellipse(0,0,50,29,0,0,Math.PI*2);c.stroke();c.fillStyle='#f1e4c4';c.textAlign='center';c.font='bold 13px Georgia';c.fillText(text,0,-2);c.font='italic 11px Georgia';c.fillText(sub,0,14);c.restore()};
+        label(W*.17,H*.93,-.18,'#7a1f14','NOT WANTED','on voyage');label(W*.83,H*.935,.14,'#1f3a5a','PASSENGER’S','luggage');
+        label(W*.82,H*.06+30,.12,'#2f4a2a','CABIN','first class');
+      },512,784);
+    }
+    function chartLeaf(kd,data){
+      const tex=chartTexture(),face=new THREE.MeshStandardMaterial({map:tex,roughness:.7,emissive:0xffffff,emissiveMap:tex,emissiveIntensity:.14});
+      const w=2.3-.16,h=3.5-.3,front=add(new THREE.PlaneGeometry(w,h),face,0,3.5/2,.058,kd.leaf);front.userData=data;kd.hits.push(front);interactables.push(front);
+      for(const [x,y,bw,bh] of [[0,3.5-.13,w+.06,.05],[0,.17,w+.06,.05],[-w/2-.02,3.5/2,.05,h+.06],[w/2+.02,3.5/2,.05,h+.06]])box(bw,bh,.03,MAT.brass,x,y,.06,kd.leaf);
+      doorKit.drawAfterPortal?.(kd.leaf);
     }
 
     function utilityShelf(room,x,z,rotation=0){

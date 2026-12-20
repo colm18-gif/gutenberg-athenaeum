@@ -706,8 +706,8 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   are not built: add them one at a time, each with its own shelf, and keep to cards that say only what the books and
   sound history support (the spices-hid-rotten-meat story is a myth; a test keeps it off the cards).
 - The Room of Chance (`chance-room.js`, x 500, z 60, clear of the Moon at x 340, z 30) is behind a small crooked portrait
-  on the east wing's east wall (x 36.6, z 2.05), between the Restricted Catalogue's gate and the Verne engraving
-  (`?room=chance`): forty-two books shuffled afresh on each visit, a table, and a plaque, NO ORDER GOVERNS THESE SHELVES.
+  in the Restricted Catalogue, on its south wall west of the case of ciphers (x 40.2, z 7.72, facing north; moved there
+  from the east wing's east wall on 20 December 2026, the owner's wish: that wall was crowded) (`?room=chance`): forty-two books shuffled afresh on each visit, a table, and a plaque, NO ORDER GOVERNS THESE SHELVES.
 - The Uncatalogued (`uncatalogued-room.js`, x 1400, z −250) is behind a plain planked door marked UNCATALOGUED in the west
   wall of the staff Sorting Room (`after-dark-expansion.js`, x −180, z −24; the door at x −193.72, z −26.4, between the
   service shelves and the hand truck; `?room=uncatalogued`, `estate`, `heaps`, `piles`, `unsorted`): a house's library
@@ -1571,6 +1571,12 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Ruhmkorff lamps hang on the jambs, a glow lies under the panel with dust rising in it, and a brass plate on a post
   before the west jamb gives the message in English (READ). Both are checked against pg3748. No light; the glow and
   dust tick only within 24 m (`tickEntrance`).
+- The east wing's east wall spaced out (20 December 2026, the owner's wish: the Chance portrait, the Verne engraving and
+  the Departures door stood shoulder to shoulder by Verne's descent). The portrait went next door into the Restricted
+  Catalogue (above); the engraving moved north to z 3 and the Departures door (after-dark-expansion.js, door-lamps.js)
+  to z 7.3. The Departures door's leaf is painted as an old chart (`chartLeaf`): the world in two hemispheres from the
+  library's own coasts, dotted tracks named for nothing, a compass rose, a ship, a cartouche DEPARTURES · voyages ·
+  expeditions · uncertain returns, and luggage labels (NOT WANTED on voyage, PASSENGER'S luggage, CABIN). No light.
 - The Lost Kingdoms made a room's size (20 December 2026, the owner's wish; it was a hall 72 m by 30): theme room
   `haggard`, x 108–132, z 63–81, through A lost kingdom under old varnish on the west wing's west wall (`?room=lost-kingdoms`;
   the reader arrives facing in, at z 66). Haggard's 65 books stand in the Consulting Room's cases (`doyleShelves`).

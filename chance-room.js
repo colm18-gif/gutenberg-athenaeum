@@ -1,14 +1,15 @@
-// The Room of Chance: a concealed east-wall room where no catalogue order is allowed.
+// The Room of Chance: a concealed room behind a portrait in the Restricted Catalogue where no catalogue order is allowed.
 // Books are deliberately shuffled on each visit/session so unrelated works sit beside one another.
 (function(){
   'use strict';
 
   window.createChanceRoom=function(options){
     const {THREE,scene,MAT,player,interactables,bookMaterial,findBook,canvasTexture,showNotice,playSample,move,analytics,isHolding=()=>false}=options;
-    // The portrait hangs on the east wing's east wall, in the plain stretch between the Restricted Catalogue's gate (to
-    // z 0.95) and the Verne engraving (from z 3.1), facing into the wing. The room stands well clear of the Moon
+    // The portrait hangs in the Restricted Catalogue, next door to the east wing, on its south wall west of the case of
+    // ciphers, facing into the room: moved there on 20 December 2026 (the owner's wish) from the east wing's east wall,
+    // where it was crowded between the gate, the Verne engraving and the Departures door. The room stands well clear of the Moon
     // (x 340, z 30, radius 18) and the night railway, beyond the camera's reach from either.
-    const ENTRANCE={x:36.6,z:2.05,yaw:-Math.PI/2};
+    const ENTRANCE={x:40.2,z:7.72,yaw:Math.PI};
     const ROOM={cx:500,cz:60,w:18,d:16,h:5.2};
     const IDS=[1342,84,2701,11,1661,98,174,345,5200,1232,1952,1400,4300,1080,46,768,161,219,16328,6130,19942,55,244,514,1260,2097,1727,5740,1064,145,35,5230,236,1524,10002,389,1695,1934,2005,10897,204,215];
     // Like the other rooms behind doors, the room is built when the reader goes in and freed a while after they leave;
@@ -96,7 +97,7 @@
     function floorAt(x,z){return contains(x,z)?0:null}
     function allowed(x,z){if(!contains(x,z))return false;const r=player.radius||.42;if(x-r<ROOM.cx-ROOM.w/2+.45||x+r>ROOM.cx+ROOM.w/2-.45||z-r<ROOM.cz-ROOM.d/2+.45||z+r>ROOM.cz+ROOM.d/2-.45)return false;return !blockers.some(b=>x+r>b.minX&&x-r<b.maxX&&z+r>b.minZ&&z-r<b.maxZ)}
     function enter(){buildRoom();move(ROOM.cx,ROOM.cz+ROOM.d/2-1.5,0);playSample?.('doorOpen',.75,.9);showNotice('The Room of Chance. No theme, no sequence, no recommendation: only whatever happened to land beside whatever else. The way back is the lit passage behind you.',9);analytics?.track('Room Explored',{room:'room-of-chance'})}
-    function leave(withBook=false){move(ENTRANCE.x-1.9,ENTRANCE.z,Math.PI/2);playSample?.('doorOpen',.7,1);showNotice(withBook?'You leave the book where chance put it, and the portrait settles back into place.':'The portrait settles back into place.',withBook?5:3)}
+    function leave(withBook=false){move(ENTRANCE.x+Math.sin(ENTRANCE.yaw)*1.9,ENTRANCE.z+Math.cos(ENTRANCE.yaw)*1.9,ENTRANCE.yaw+Math.PI);playSample?.('doorOpen',.7,1);showNotice(withBook?'You leave the book where chance put it, and the portrait settles back into place.':'The portrait settles back into place.',withBook?5:3)}
     // Standing at the way back (in the gap between the south bookcases): a reader carrying a book can leave from here too.
     function atExit(x=player.pos.x,z=player.pos.z){return !!root&&Math.abs(x-ROOM.cx)<1.6&&z>ROOM.cz+ROOM.d/2-2.6&&contains(x,z)}
     function interact(object){const d=object?.userData;if(d?.type==='chance-door'){enter();return true}if(d?.type==='chance-exit'){leave();return true}return false}
