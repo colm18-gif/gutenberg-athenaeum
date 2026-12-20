@@ -64,18 +64,68 @@
       c.fillStyle='#6b4a2a';c.font='bold 26px Georgia';c.fillText(found?labelFor(found):'THE ROOM OF THE DAY',w/2,268);
       c.fillStyle='#2a1c12';c.font='italic 30px Georgia';wrap(c,found?found.entry.title:'Opening soon',w/2,310,w-40,34,2);
       c.strokeStyle=p.accent;c.lineWidth=6;c.strokeRect(3,3,w-6,h-6)},360,360)}
+    // The door (20 December 2026, the owner's wish: it was the kit's plain walnut). It changes with the room: the leaf is
+    // painted each day in the colours of that day's kind of room, with ten spines on a lit shelf in its window and the
+    // day's title under them; the fanlight is a dial of the month's days with a gilt sun whose ray points at today; and the
+    // last three days' leaves, torn off the calendar above, lie on the boards at its foot. Redrawn when the day changes. The
+    // leaf swings from the door kit; no light was added (the glow over the door was there before).
+    const LEAF_W=1.9,LEAF_H=3.2,FAN_R=.95;
+    const hex=n=>'#'+n.toString(16).padStart(6,'0');
+    function leafTexture(found){const p=PALETTES[found?.entry.kind]||PALETTES['on-this-day'];return canvasTexture((c,w,h)=>{
+      c.fillStyle=hex(p.wall);c.fillRect(0,0,w,h);const sh=c.createLinearGradient(0,0,w,0);sh.addColorStop(0,'rgba(0,0,0,.35)');sh.addColorStop(.5,'rgba(255,255,255,.04)');sh.addColorStop(1,'rgba(0,0,0,.35)');c.fillStyle=sh;c.fillRect(0,0,w,h);
+      const panel=(x,y,pw,ph)=>{c.fillStyle='rgba(0,0,0,.22)';c.fillRect(x,y,pw,ph);c.strokeStyle=p.accent;c.lineWidth=5;c.strokeRect(x+6,y+6,pw-12,ph-12);c.strokeStyle='rgba(0,0,0,.5)';c.lineWidth=2;c.strokeRect(x+14,y+14,pw-28,ph-28)};
+      // The window on the room: ten spines on a lit shelf.
+      c.fillStyle='#120c08';c.fillRect(46,40,w-92,330);const lamp=c.createRadialGradient(w/2,70,10,w/2,140,260);lamp.addColorStop(0,'rgba(255,214,150,.75)');lamp.addColorStop(1,'rgba(255,214,150,0)');c.fillStyle=lamp;c.fillRect(46,40,w-92,330);
+      c.fillStyle='#3a2414';c.fillRect(60,300,w-120,16);const cols=['#7a2a22','#24435a','#5a6a2a','#6b4a1e','#3e2a4a','#8a5a24','#2a4a3a','#6a1e2e','#2e3a5a','#7a6a3a'];let x=78;
+      for(let i=0;i<10;i++){const bw=28+(i*7)%14,bh=150+(i*37)%70;c.fillStyle=cols[i];c.fillRect(x,300-bh,bw,bh);c.fillStyle=p.accent;c.fillRect(x+3,300-bh+18,bw-6,4);c.fillRect(x+3,300-24,bw-6,3);x+=bw+6}
+      c.strokeStyle=p.accent;c.lineWidth=10;c.strokeRect(46,40,w-92,330);c.lineWidth=4;c.beginPath();c.moveTo(w/2,40);c.lineTo(w/2,370);c.moveTo(46,205);c.lineTo(w-46,205);c.stroke();
+      c.fillStyle=p.accent;c.textAlign='center';c.font='bold 22px Georgia';c.fillText(found?labelFor(found):'THE ROOM OF THE DAY',w/2,412);
+      c.fillStyle=p.ink;c.font='italic 34px Georgia';wrap(c,found?found.entry.title:'Opening soon',w/2,452,w-90,36,2);
+      panel(40,520,(w-100)/2,250);panel(60+(w-100)/2,520,(w-100)/2,250);panel(40,800,w-80,140);
+      c.fillStyle=p.accent;c.font='bold 26px Georgia';c.fillText('OPEN TODAY',w/2,862);c.fillStyle=p.ink;c.font='italic 22px Georgia';c.fillText('tomorrow, another room',w/2,900)},512,980)}
+    function fanTexture(){const d=new Date(utc(todayKey)),day=d.getUTCDate(),days=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();return canvasTexture((c,w,h)=>{
+      // The circle's UVs cover the whole square, so the half disc shows the canvas's upper half: centre in the middle.
+      const cy=h/2;
+      const g=c.createRadialGradient(w/2,cy,20,w/2,cy,w/2);g.addColorStop(0,'#3a3046');g.addColorStop(1,'#141020');c.fillStyle=g;c.fillRect(0,0,w,cy);
+      const R=w/2,angle=i=>Math.PI*(.95-(i-.5)/days*.9);c.textAlign='center';c.textBaseline='middle';
+      for(let i=1;i<=days;i++){const a=angle(i),r=R-30,x=w/2+Math.cos(a)*r,y=cy-Math.sin(a)*r;c.font=i===day?'bold 40px Georgia':'25px Georgia';c.fillStyle=i===day?'#ffe2a0':i<day?'rgba(230,210,170,.6)':'rgba(240,225,190,.8)';c.fillText(String(i),x,y)}
+      c.strokeStyle='#d7ae60';c.lineWidth=3;c.beginPath();c.arc(w/2,cy,R-62,Math.PI,0);c.stroke();
+      // The sun at the hub, its long ray pointing at today.
+      const a=angle(day);c.strokeStyle='#ffd98a';c.lineWidth=7;c.beginPath();c.moveTo(w/2,cy);c.lineTo(w/2+Math.cos(a)*(R-64),cy-Math.sin(a)*(R-64));c.stroke();
+      c.fillStyle='#e6b85a';for(let i=0;i<12;i++){const b=Math.PI-i/11*Math.PI;c.beginPath();c.moveTo(w/2+Math.cos(b-.08)*40,cy-Math.sin(b-.08)*40);c.lineTo(w/2+Math.cos(b)*70,cy-Math.sin(b)*70);c.lineTo(w/2+Math.cos(b+.08)*40,cy-Math.sin(b+.08)*40);c.fill()}
+      c.fillStyle='#ffe2a0';c.beginPath();c.arc(w/2,cy,42,Math.PI,0);c.fill();c.fillStyle='#8a5a1c';c.font='bold 18px Georgia';c.fillText(d.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'}).toUpperCase(),w/2,cy-18)},512,512)}
+    function tornTexture(key){return canvasTexture((c,w,h)=>{c.fillStyle='#e9dec5';c.fillRect(0,0,w,h);c.fillStyle='#8c2a22';c.fillRect(0,0,w,26);c.fillStyle='#f6ead0';c.textAlign='center';c.font='bold 16px Georgia';c.fillText(new Date(utc(key)).toLocaleDateString('en-GB',{month:'long',timeZone:'UTC'}).toUpperCase(),w/2,19);c.fillStyle='#2a1c12';c.font='bold 64px Georgia';c.fillText(String(Number(key.slice(8))),w/2,98);
+      c.fillStyle='#e9dec5';for(let x=0;x<w;x+=10){c.beginPath();c.moveTo(x,0);c.lineTo(x+5,5);c.lineTo(x+10,0);c.fill()}},128,128)}
     function buildDoor(){
       const g=new THREE.Group();g.position.set(door.x,0,door.z);g.rotation.y=door.yaw;scene.add(g);
       const data={type:'daily-door',title:'The Room of the Day',author:'A new room behind this door every day: ten books, chosen for the date.',action:'ENTER'};
-      if(!doorKit?.hang(g,{data,mark,...DOOR_LOOK()})){const doorWood=DOOR_LOOK().color;mark(box(1.9,3.1,.14,doorWood,0,1.55,.08,g),data);for(const px of [-1.07,1.07])box(.22,3.45,.3,MAT.brass,px,1.72,.1,g);box(2.36,.22,.3,MAT.brass,0,3.44,.1,g)}
+      const frameWood=new THREE.MeshStandardMaterial({color:0x2e1a0e,roughness:.7});
+      const kit=doorKit?.hang(g,{data,mark,style:'walnut',plain:true,fanlight:false,cornice:false,pediment:false,color:frameWood,frame:frameWood,width:LEAF_W,height:LEAF_H});
+      let leaf;if(kit)leaf=kit.leaf;else{leaf=new THREE.Group();g.add(leaf);mark(box(LEAF_W,LEAF_H,.1,frameWood,0,LEAF_H/2,0,leaf),data);for(const px of [-1.06,1.06])box(.22,LEAF_H+.1,.16,frameWood,px,LEAF_H/2,.04,g)}
+      const leafMaterial=new THREE.MeshStandardMaterial({map:leafTexture(entryFor(todayKey)),roughness:.62});
+      mark(add(new THREE.PlaneGeometry(LEAF_W-.05,LEAF_H-.05),leafMaterial,0,LEAF_H/2,.052,leaf),data);
+      // The fanlight: the month's days round a gilt sun.
+      const fanMaterial=new THREE.MeshStandardMaterial({map:fanTexture(),emissive:0xffffff,emissiveMap:null,emissiveIntensity:.45,roughness:.35});fanMaterial.emissiveMap=fanMaterial.map;
+      mark(add(new THREE.CircleGeometry(FAN_R,48,0,Math.PI),fanMaterial,0,LEAF_H+.16,.15,g),data);
+      const rim=add(new THREE.RingGeometry(FAN_R,FAN_R+.14,48,1,0,Math.PI),frameWood,0,LEAF_H+.16,.16,g);
+      box(LEAF_W+.44,.16,.16,frameWood,0,LEAF_H+.08,.06,g);
+      const keystone=box(.22,.3,.12,MAT.brass,0,LEAF_H+.16+FAN_R+.06,.18,g);
+      box(LEAF_W+.9,.14,.26,frameWood,0,LEAF_H+FAN_R+.38,.08,g);box(LEAF_W+1.04,.06,.32,MAT.brass,0,LEAF_H+FAN_R+.48,.1,g);
+      // A brass plate and a kick plate on the leaf.
+      box(LEAF_W-.2,.09,.015,MAT.brass,0,.07,.06,leaf);
+      // Yesterday's leaves and the two before, torn off the calendar, on the boards at the door's foot.
+      const torn=[];for(let i=1;i<=3;i++){const m=new THREE.MeshStandardMaterial({map:tornTexture(addDays(todayKey,-i)),roughness:.95,polygonOffset:true,polygonOffsetFactor:-2-i});const t=add(new THREE.PlaneGeometry(.3,.3),m,[-.55,.42,.05][i-1],.018+i*.002,[.62,.9,1.28][i-1],g);t.rotation.set(-Math.PI/2,0,[.5,-.35,1.1][i-1]);torn.push(m);
+        t.userData={type:'daily-detail',title:'A torn-off calendar leaf',author:'Yesterday, and the day before, and the one before that: torn off the calendar over the door and left where they fell. Their rooms are in the day book.',action:'EXAMINE'};interactables.push(t)}
+      if(kit)doorKit.drawAfterPortal?.(leaf);
       const sign=add(new THREE.PlaneGeometry(1.9,.3),new THREE.MeshStandardMaterial({map:canvasTexture((c,w,h)=>{c.fillStyle='#24170d';c.fillRect(0,0,w,h);c.strokeStyle='#d7ae60';c.lineWidth=6;c.strokeRect(5,5,w-10,h-10);c.fillStyle='#ffe2a0';c.textAlign='center';c.font='bold 30px Georgia';c.fillText('THE ROOM OF THE DAY',w/2,44)},560,64),emissive:0x6b461e,emissiveIntensity:.35}),0,4.82,.12,g);mark(sign,data);
       // A tear-off calendar above the door shows today's date and what is behind it.
       const calendarMaterial=new THREE.MeshStandardMaterial({map:calendarTexture(entryFor(todayKey)),roughness:.85});
       const calendar=add(new THREE.PlaneGeometry(1.05,1.05),calendarMaterial,0,5.62,.12,g);mark(calendar,data);box(1.15,.08,.06,MAT.brass,0,6.17,.12,g);
       const glow=light(g,0xffc27a,1.4,5,0,3.9,1.1);
-      doorParts={group:g,calendarMaterial,glow};
+      doorParts={group:g,calendarMaterial,leafMaterial,fanMaterial,torn,glow};
     }
-    function refreshCalendar(){if(!doorParts)return;const old=doorParts.calendarMaterial.map;doorParts.calendarMaterial.map=calendarTexture(entryFor(todayKey));doorParts.calendarMaterial.needsUpdate=true;old?.dispose()}
+    function refreshCalendar(){if(!doorParts)return;const swap=(material,map)=>{const old=material.map;material.map=map;if(material.emissiveMap===old)material.emissiveMap=map;material.needsUpdate=true;old?.dispose?.()};
+      swap(doorParts.calendarMaterial,calendarTexture(entryFor(todayKey)));swap(doorParts.leafMaterial,leafTexture(entryFor(todayKey)));swap(doorParts.fanMaterial,fanTexture());doorParts.torn.forEach((m,i)=>swap(m,tornTexture(addDays(todayKey,-i-1))))}
 
     // ---------- the room ----------
     function buildShell(){

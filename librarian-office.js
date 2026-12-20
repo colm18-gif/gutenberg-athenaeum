@@ -41,7 +41,7 @@
   const ROS=['Sympathise with me, indeed! Ah, no! Cast your sympathy on the chill waves of troubled waters'];
   const KEY_KEY='athenaeum-office-key',CUPBOARD_KEY='athenaeum-office-cupboard',ENEMIES=1302;
   const SNUG_KEY='athenaeum-office-snug',IRENE_KEY='athenaeum-office-irene',IRENE=34181;
-  window.createLibrarianOffice=function({THREE,scene,MAT,publicStone,publicParquet,player,interactables,books,coverTexture,canvasTexture,showNotice,move,playSample,registerSeat=null,storage=window.localStorage,search=location.search,analytics=window.libraryAnalytics}){
+  window.createLibrarianOffice=function({THREE,scene,MAT,publicStone,publicParquet,player,interactables,books,coverTexture,canvasTexture,showNotice,move,playSample,registerSeat=null,doorKit=null,storage=window.localStorage,search=location.search,analytics=window.libraryAnalytics}){
     const cx=300,cz=-70,w=18,d=16,root=new THREE.Group();root.name='librarian-office';let built=false;
     // The snug lies south of the office's south wall (z −62), behind the east bookcase, which slides west to show its door.
     const SNUG={caseX:cx+5.6,slide:2,door0:cx+5.9,door1:cx+7.3,doorH:2.4,x0:cx+4.6,x1:cx+8.6,z0:cz+d/2+.225,z1:cz+d/2+3.1,h:2.7},SEAT_IDS=[1497,3207,5740,103,164,19103];
@@ -52,13 +52,72 @@
     const officeDoorDetails=(parent,x=0,y=0,z=.13)=>{for(const [py,h] of [[1.05,1.32],[-1.05,1.18]]){box(1.72,h,.045,MAT.brass,x,y+py,z,parent);box(1.48,h-.22,.06,py>0?frostedGlass:MAT.wood2,x,y+py,z+.025,parent)}for(const sx of [-.48,0,.48])box(.045,1.08,.04,MAT.brass,x+sx,y+1.05,z+.07,parent);box(.72,.13,.08,MAT.brass,x,y-.15,z+.08,parent);const knob=add(new THREE.SphereGeometry(.11,12,8),MAT.brass,x+.78,y-.42,z+.13,parent);return knob};
     const note=(mesh,title,author,action='EXAMINE')=>{mesh.userData={type:'librarian-office-object',title,author,action};interactables.push(mesh);return mesh};
     const entranceData={type:'librarian-office-door',title:"The Librarian's Office",author:'Appointments are accepted at hours the clock declines to display.',action:'ENTER'};
+    // The door (20 December 2026, the owner's wish: it was the kit's plain walnut). An office door of the old kind, in the
+    // librarian's own dry voice: frosted glass lit from within, lettered in gilt, the coat stand and the cardigan's shadow
+    // behind it; a letterbox with an overdue notice caught in it, a note pinned to the leaf, a bell that is out of order,
+    // an IN/OUT indicator that changes its mind, a clock with every number and no hands over the door, and a doormat. The leaf
+    // swings from the library's door kit; no light was added (the lamp over the door was there before).
     const entrance=new THREE.Group();entrance.position.set(35,0,-13.65);entrance.rotation.y=0;scene.add(entrance);
-    const entranceDoor=box(2.35,4.2,.22,MAT.darkWood,0,2.1,0,entrance);entranceDoor.userData=entranceData;interactables.push(entranceDoor);
-    officeDoorDetails(entrance,0,2.1);
-    for(const x of [-1.28,1.28])box(.18,4.5,.3,MAT.brass,x,2.25,0,entrance);box(2.75,.18,.3,MAT.brass,0,4.48,0,entrance);
+    const LEAF_W=1.9,LEAF_H=3.2,FACE=.11,mahogany=new THREE.MeshStandardMaterial({color:0x3a1a10,roughness:.62,metalness:.04});
+    const officeKit=doorKit?.hang?.(entrance,{data:entranceData,mark:(m,d)=>{m.userData=d;interactables.push(m);return m},z:FACE,style:'walnut',plain:true,fanlight:false,cornice:false,pediment:false,color:mahogany,frame:mahogany,width:LEAF_W,height:LEAF_H});
+    const leaf=officeKit?officeKit.leaf:(()=>{const g=new THREE.Group();g.position.set(0,0,FACE);entrance.add(g);const slab=box(LEAF_W,LEAF_H,.1,mahogany,0,LEAF_H/2,0,g);slab.userData=entranceData;interactables.push(slab);for(const x of [-1.06,1.06])box(.22,LEAF_H+.1,.16,mahogany,x,LEAF_H/2,.04,entrance);return g})();
+    const onLeaf=(mesh)=>{mesh.userData=entranceData;interactables.push(mesh);return mesh};
+    // The leaf's face: raised panels below, the moulded frame of the glass above.
+    const leafTex=canvasTexture((c,cw,ch)=>{const g=c.createLinearGradient(0,0,cw,0);g.addColorStop(0,'#2a120a');g.addColorStop(.5,'#47220f');g.addColorStop(1,'#2a120a');c.fillStyle=g;c.fillRect(0,0,cw,ch);
+      c.globalAlpha=.12;for(let i=0;i<70;i++){c.strokeStyle=i%2?'#1a0905':'#6b3a1c';c.lineWidth=1+(i%3);c.beginPath();const x=(i*37)%cw;c.moveTo(x,0);c.bezierCurveTo(x+12,ch*.3,x-14,ch*.6,x+6,ch);c.stroke()}c.globalAlpha=1;
+      const panel=(x,y,w,h)=>{c.fillStyle='rgba(0,0,0,.28)';c.fillRect(x,y,w,h);c.strokeStyle='#6d3b1d';c.lineWidth=7;c.strokeRect(x+5,y+5,w-10,h-10);c.strokeStyle='#170804';c.lineWidth=3;c.strokeRect(x+12,y+12,w-24,h-24);c.fillStyle='rgba(255,210,150,.05)';c.fillRect(x+16,y+16,w-32,h-32)};
+      panel(40,560,195,330);panel(277,560,195,330);c.strokeStyle='#b58a45';c.lineWidth=6;c.strokeRect(30,32,cw-60,488);c.strokeStyle='#170804';c.lineWidth=3;c.strokeRect(42,44,cw-84,464)},512,960);
+    const face=add(new THREE.PlaneGeometry(LEAF_W-.05,LEAF_H-.05),new THREE.MeshStandardMaterial({map:leafTex,roughness:.6}),0,LEAF_H/2,.052,leaf);onLeaf(face);
+    // The frosted glass, lit from the office: gilt letters, and the coat stand's shadow with the cardigan on it.
+    const glassTex=canvasTexture((c,cw,ch)=>{const g=c.createRadialGradient(cw*.55,ch*.45,20,cw*.5,ch*.5,cw*.8);g.addColorStop(0,'#d9b878');g.addColorStop(.6,'#a8844e');g.addColorStop(1,'#62482a');c.fillStyle=g;c.fillRect(0,0,cw,ch);
+      c.globalAlpha=.08;for(let i=0;i<900;i++){c.fillStyle=i%2?'#fff':'#5a4020';c.fillRect((i*73)%cw,(i*151)%ch,2,2)}c.globalAlpha=.5;c.fillStyle='#2a1a0c';
+      // The coat stand and the cardigan (soft, as through frosted glass).
+      c.filter='blur(5px)';c.fillRect(cw*.78,ch*.12,10,ch*.88);c.beginPath();c.ellipse(cw*.785,ch*.42,44,70,0,0,7);c.fill();c.beginPath();c.arc(cw*.785,ch*.12,16,0,7);c.fill();
+      // The green lamp on the desk, and the edge of the desk.
+      c.fillRect(cw*.08,ch*.82,cw*.5,ch*.18);c.globalAlpha=.25;c.fillStyle='#5f7a3a';c.beginPath();c.ellipse(cw*.22,ch*.74,46,18,0,0,7);c.fill();c.filter='none';c.globalAlpha=1;
+      c.textAlign='center';const gilt=(text,y,size,style='bold')=>{c.font=`${style} ${size}px Georgia`;c.lineWidth=Math.max(3,size/9);c.strokeStyle='#1e1208';c.strokeText(text,cw/2,y);const gg=c.createLinearGradient(0,y-size,0,y);gg.addColorStop(0,'#fff1bf');gg.addColorStop(.5,'#d7a843');gg.addColorStop(1,'#8a5c1c');c.fillStyle=gg;c.fillText(text,cw/2,y)};
+      gilt('THE',ch*.2,34);gilt('LIBRARIAN',ch*.36,70);c.fillStyle='#2a1a0c';c.fillRect(cw*.22,ch*.41,cw*.56,3);
+      gilt('Enquiries · Overdues · Lost Afternoons',ch*.52,24,'italic');gilt('KNOCK, AND WAIT.',ch*.66,30);gilt('THEN WAIT.',ch*.76,30)},512,448);
+    const glass=add(new THREE.PlaneGeometry(LEAF_W*.78,LEAF_W*.78*448/512),new THREE.MeshStandardMaterial({map:glassTex,emissive:0xffffff,emissiveMap:glassTex,emissiveIntensity:.24,roughness:.3,metalness:.05}),0,LEAF_H-.25-LEAF_W*.78*224/512,.058,leaf);onLeaf(glass);
+    // The letterbox, with an overdue notice caught in its flap.
+    onLeaf(box(.56,.15,.025,MAT.brass,0,1.42,.066,leaf));box(.42,.035,.03,ink,0,1.42,.07,leaf);
+    const slipTex=canvasTexture((c,cw,ch)=>{c.fillStyle='#e8d6a8';c.fillRect(0,0,cw,ch);c.fillStyle='#8c2a22';c.font='bold 30px Georgia';c.textAlign='center';c.fillText('OVERDUE',cw/2,40);c.fillStyle='#3a2a1a';c.font='italic 20px Georgia';c.fillText('since 1887',cw/2,70)},256,90);
+    const slip=add(new THREE.PlaneGeometry(.3,.1),new THREE.MeshStandardMaterial({map:slipTex,roughness:.9}),.04,1.36,.088,leaf);slip.rotation.z=-.12;onLeaf(slip);
+    // A note pinned to the leaf.
+    const noteTex=canvasTexture((c,cw,ch)=>{c.fillStyle='#efe3c2';c.fillRect(0,0,cw,ch);c.strokeStyle='#b8a57a';c.lineWidth=1;for(let y=38;y<ch;y+=26){c.beginPath();c.moveTo(10,y);c.lineTo(cw-10,y);c.stroke()}c.fillStyle='#22324e';c.font='italic 30px Georgia';c.textAlign='center';c.fillText('Back at',cw/2,60);c.fillText('a quarter to.',cw/2,100);c.font='italic 18px Georgia';c.fillText('— L.',cw*.72,140)},256,160);
+    const pinned=add(new THREE.PlaneGeometry(.38,.24),new THREE.MeshStandardMaterial({map:noteTex,roughness:.95}),-.4,1.08,.068,leaf);pinned.rotation.z=.07;
+    pinned.userData={type:'librarian-office-object',title:'A note pinned to the door',author:'“Back at a quarter to.” It does not say to what, and the clock above the door has no hands to settle it.',action:'READ'};interactables.push(pinned);
+    add(new THREE.SphereGeometry(.018,8,6),new THREE.MeshStandardMaterial({color:0xb02a20,roughness:.4}),-.4,1.18,.075,leaf);
+    // Over the door: a transom board with the nameplate, a cornice, and the clock with no hands.
+    box(LEAF_W+.66,.48,.14,mahogany,0,LEAF_H+.29,FACE+.02,entrance);box(LEAF_W+.86,.1,.26,mahogany,0,LEAF_H+.58,FACE+.06,entrance);box(LEAF_W+.98,.06,.32,MAT.brass,0,LEAF_H+.66,FACE+.08,entrance);
     const plaqueTex=canvasTexture((c,cw,ch)=>{c.fillStyle='#24170d';c.fillRect(0,0,cw,ch);c.strokeStyle='#c69a50';c.lineWidth=9;c.strokeRect(7,7,cw-14,ch-14);c.fillStyle='#ead39d';c.textAlign='center';c.font='bold 30px Georgia';c.fillText("THE LIBRARIAN'S OFFICE",cw/2,48)},620,72);
-    const plaque=add(new THREE.PlaneGeometry(2.5,.3),new THREE.MeshStandardMaterial({map:plaqueTex,roughness:.72}),0,3.22,.13,entrance);plaque.userData=entranceData;interactables.push(plaque);
+    const plaque=add(new THREE.PlaneGeometry(2.2,.27),new THREE.MeshStandardMaterial({map:plaqueTex,roughness:.72,metalness:.2}),0,LEAF_H+.29,FACE+.1,entrance);plaque.userData=entranceData;interactables.push(plaque);
+    const clockTex=canvasTexture((c,cw,ch)=>{c.fillStyle='#b8aa86';c.beginPath();c.arc(cw/2,ch/2,cw/2,0,7);c.fill();c.strokeStyle='#2a1d12';c.lineWidth=4;c.beginPath();c.arc(cw/2,ch/2,cw/2-14,0,7);c.stroke();
+      c.fillStyle='#2a1d12';c.textAlign='center';c.textBaseline='middle';c.font='bold 34px Georgia';const R=['XII','I','II','III','IIII','V','VI','VII','VIII','IX','X','XI'];for(let i=0;i<12;i++){const a=i/12*Math.PI*2-Math.PI/2;c.save();c.translate(cw/2+Math.cos(a)*(cw/2-50),ch/2+Math.sin(a)*(ch/2-50));c.rotate(a+Math.PI/2);c.fillText(R[i],0,0);c.restore()}
+      for(let i=0;i<60;i++){const a=i/60*Math.PI*2;c.lineWidth=i%5?1.5:4;c.beginPath();c.moveTo(cw/2+Math.cos(a)*(cw/2-16),ch/2+Math.sin(a)*(ch/2-16));c.lineTo(cw/2+Math.cos(a)*(cw/2-(i%5?24:30)),ch/2+Math.sin(a)*(ch/2-(i%5?24:30)));c.stroke()}
+      c.font='italic 20px Georgia';c.fillText('by appointment',cw/2,ch*.64);c.beginPath();c.arc(cw/2,ch/2,6,0,7);c.fill()},320,320);
+    const bezel=add(new THREE.CylinderGeometry(.36,.36,.08,32),MAT.brass,0,LEAF_H+1.06,FACE+.06,entrance);bezel.rotation.x=Math.PI/2;
+    const clock=add(new THREE.CircleGeometry(.31,32),new THREE.MeshStandardMaterial({map:clockTex,color:0xa89c80,roughness:.95}),0,LEAF_H+1.06,FACE+.105,entrance);
+    clock.userData={type:'librarian-office-object',title:'The office clock',author:'Every number, and no hands. Appointments are accepted at hours the clock declines to display.',action:'EXAMINE'};interactables.push(clock);
+    box(.5,.1,.18,mahogany,0,LEAF_H+.71,FACE+.06,entrance);
+    // The bell, out of order, and the IN/OUT indicator, on the wall either side of the frame below the lamps.
+    const cardTex=(lines)=>canvasTexture((c,cw,ch)=>{c.fillStyle='#e9dcb8';c.fillRect(0,0,cw,ch);c.strokeStyle='#6b4a2a';c.lineWidth=4;c.strokeRect(4,4,cw-8,ch-8);c.fillStyle='#2a1c12';c.textAlign='center';lines.forEach(([t,f],i)=>{c.font=f;c.fillText(t,cw/2,34+i*30)})},256,48+lines.length*30);
+    const bellPlate=add(new THREE.CylinderGeometry(.11,.11,.02,24),MAT.brass,-1.4,1.55,0.220,entrance);bellPlate.rotation.x=Math.PI/2;
+    const bell=add(new THREE.SphereGeometry(.045,12,8),new THREE.MeshStandardMaterial({color:0xefe6cf,roughness:.35}),-1.4,1.55,0.240,entrance);
+    const bellCard=add(new THREE.PlaneGeometry(.34,.2),new THREE.MeshStandardMaterial({map:cardTex([['PLEASE RING','bold 24px Georgia'],['bell out of order','italic 20px Georgia']]),roughness:.9}),-1.4,1.3,0.220,entrance);
+    for(const m of [bellPlate,bell,bellCard]){m.userData={type:'librarian-office-bell',title:'The bell push',author:'PLEASE RING, says the card. Beneath, in smaller letters: bell out of order.',action:'RING'};interactables.push(m)}
+    const inOutTex=canvasTexture((c,cw,ch)=>{c.fillStyle='#24170d';c.fillRect(0,0,cw,ch);c.strokeStyle='#c69a50';c.lineWidth=6;c.strokeRect(4,4,cw-8,ch-8);c.fillStyle='#f1e2b4';c.textAlign='center';c.font='bold 46px Georgia';c.fillText('IN',cw/2,ch*.33);c.fillText('OUT',cw/2,ch*.78);c.fillStyle='#c69a50';c.fillRect(14,ch/2-2,cw-28,4)},160,256);
+    const indicator=add(new THREE.PlaneGeometry(.26,.42),new THREE.MeshStandardMaterial({map:inOutTex,roughness:.6,metalness:.2}),1.4,1.5,0.220,entrance);
+    const shutter=box(.24,.19,.02,MAT.brass,1.4,1.4,0.235,entrance);let shutterAt=1.4,shutterWant=1.4,inOutTimer=18;
+    const inOutSay=()=>shutterWant<1.5?'The indicator says IN. The office says nothing either way.':'The indicator says OUT. It said IN a moment ago, and will again.';
+    for(const m of [indicator,shutter]){m.userData={type:'librarian-office-object',title:'IN · OUT',author:inOutSay(),action:'EXAMINE'};interactables.push(m)}
+    // The doormat.
+    const matTex=canvasTexture((c,cw,ch)=>{c.fillStyle='#7a5a32';c.fillRect(0,0,cw,ch);c.globalAlpha=.25;for(let i=0;i<4000;i++){c.fillStyle=i%2?'#3e2a14':'#b48a52';c.fillRect((i*97)%cw,(i*61)%ch,3,1)}c.globalAlpha=1;c.strokeStyle='#3a2410';c.lineWidth=10;c.strokeRect(12,12,cw-24,ch-24);c.fillStyle='#2e1c0c';c.textAlign='center';c.font='bold 44px Georgia';c.fillText('PLEASE WIPE YOUR FEET',cw/2,ch*.5);c.font='italic 32px Georgia';c.fillText('(both)',cw/2,ch*.8)},640,256);
+    const doormat=add(new THREE.PlaneGeometry(1.5,.6),new THREE.MeshStandardMaterial({map:matTex,roughness:1,polygonOffset:true,polygonOffsetFactor:-2}),0,.022,.85,entrance);doormat.rotation.x=-Math.PI/2;
     const entranceLight=new THREE.PointLight(0xffbd72,10,7,2);entranceLight.position.set(0,3.8,.7);entrance.add(entranceLight);
+    if(officeKit)doorKit.drawAfterPortal?.(leaf);
+    // The indicator changes its mind now and then, only while someone is near enough to see it.
+    function tickDoor(dt){if(Math.hypot(player.pos?.x-35,player.pos?.z+13.65)>24)return;inOutTimer-=dt;if(inOutTimer<0){inOutTimer=14+Math.random()*16;shutterWant=shutterWant<1.5?1.6:1.4;for(const m of [indicator,shutter])m.userData.author=inOutSay()}if(shutterAt!==shutterWant){shutterAt+=Math.sign(shutterWant-shutterAt)*Math.min(Math.abs(shutterWant-shutterAt),dt*.6);shutter.position.y=shutterAt}}
 
     function build(){if(built)return;built=true;scene.add(root);
       box(w,.42,d,MAT.wood,cx,-.21,cz);const floorGeometry=new THREE.PlaneGeometry(w-.3,d-.3),floorUV=floorGeometry.attributes.uv;for(let i=0;i<floorUV.count;i++)floorUV.setXY(i,floorUV.getX(i)*(w-.3)/37.8,floorUV.getY(i)*(d-.3)/61.8);const floorOverlay=add(floorGeometry,publicParquet,cx,.006,cz);floorOverlay.rotation.x=-Math.PI/2;box(w,.35,d,MAT.darkWood,cx,6.05,cz);box(w,6,.45,publicStone,cx,3,cz-d/2);{const a=cx-w/2,b=SNUG.door0,c=SNUG.door1,e=cx+w/2;box(b-a,6,.45,publicStone,(a+b)/2,3,cz+d/2);box(e-c,6,.45,publicStone,(c+e)/2,3,cz+d/2);box(c-b,6-SNUG.doorH,.45,publicStone,(b+c)/2,(6+SNUG.doorH)/2,cz+d/2)}box(.45,6,d,publicStone,cx-w/2,3,cz);box(.45,6,d,publicStone,cx+w/2,3,cz);box(w-.5,2.1,.12,MAT.wood2,cx,1.05,cz-d/2+.36);box(w-.5,.13,.18,MAT.darkWood,cx,2.06,cz-d/2+.43);
@@ -324,7 +383,7 @@
       // Through the doorway (its own wall's thickness), or inside the snug.
       if(x-r>=SNUG.door0&&x+r<=SNUG.door1&&z>cz+d/2-.9&&z<SNUG.z0+.6)return !hits(blockers,x,z,r);
       return x-r>SNUG.x0&&x+r<SNUG.x1&&z-r>SNUG.z0&&z+r<SNUG.z1&&!hits(snugBlocks(),x,z,r)}
-    function interact(object){if(officeInteract(object))return true;const type=object?.userData?.type;if(type==='librarian-office-door'){build();move(cx,cz+4.8,Math.PI);showNotice('The office smells of dust, cold tea, and rain-damp correspondence. Nothing on the desk appears private enough to be accidental.',8);playSample?.('doorOpen',.85,.96);return true}if(type==='librarian-office-exit'){move(35, -11.1, Math.PI);showNotice('The east wing is exactly where the office left it.',5);playSample?.('doorOpen',.85,1);return true}if(type==='librarian-office-object'){showNotice(object.userData.author,10);return true}return false}
-    return {contains,inSnug:(x,z)=>!!eastCase?.open&&inSnug(x,z)&&z>cz+d/2,floorAt,allowed,interact,entrance,build,rules:RULES,tube:TUBE,blades:BLADES,ros:ROS,snug:SNUG,openSnug,unjacket,get snugOpen(){return !!eastCase?.open},get cupboardOpen(){return !!cupboard?.open},get built(){return built}};
+    function interact(object){if(officeInteract(object))return true;const type=object?.userData?.type;if(type==='librarian-office-bell'){showNotice('You press the bell. Nothing rings. The card beneath it is sorry, in small letters, and asks you to ring.',6);return true}if(type==='librarian-office-door'){const data=object.userData,go=()=>{build();move(cx,cz+4.8,Math.PI);showNotice('The office smells of dust, cold tea, and rain-damp correspondence. Nothing on the desk appears private enough to be accidental.',8);playSample?.('doorOpen',.85,.96);};if(doorKit&&data.kit)doorKit.pass(data.kit,data,go);else go();return true}if(type==='librarian-office-exit'){move(35, -11.1, Math.PI);showNotice('The east wing is exactly where the office left it.',5);playSample?.('doorOpen',.85,1);return true}if(type==='librarian-office-object'){showNotice(object.userData.author,10);return true}return false}
+    return {update:(t,dt)=>tickDoor(dt||.016),contains,inSnug:(x,z)=>!!eastCase?.open&&inSnug(x,z)&&z>cz+d/2,floorAt,allowed,interact,entrance,build,rules:RULES,tube:TUBE,blades:BLADES,ros:ROS,snug:SNUG,openSnug,unjacket,get snugOpen(){return !!eastCase?.open},get cupboardOpen(){return !!cupboard?.open},get built(){return built}};
   };
 })();

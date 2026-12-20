@@ -45,7 +45,14 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   library's cataloguing rules (`RULES`), a speaking tube that other departments answer (`TUBE`), a board of overdue
   notices (Nemo, Van Winkle, Havisham, Casaubon, the Bellman), the past librarians' portraits (one cardigan, and a frame
   marked NEXT), a biscuit tin of sewing things, Clio's RESERVED chair, a painted window on the rain, and How to Open This
-  Bookcase, which does not. The secret: the lost-keys drawer says STAFF ONLY is missing; it is in a cardigan's pocket on
+  Bookcase, which does not. Its door (20 December 2026, the owner's wish: it was the kit's plain walnut, which game.js's
+  `DRESSED_EXIT_TYPES` no longer touches) is hung from the door kit (`doorKit` is passed in; plain mahogany leaf, so it
+  swings) and dressed in the module: frosted glass lit from within, gilt THE LIBRARIAN · Enquiries · Overdues · Lost
+  Afternoons · KNOCK, AND WAIT. THEN WAIT., the coat stand's and cardigan's shadow behind it; a letterbox with an OVERDUE
+  slip, a note pinned on, Back at a quarter to.; over the transom, a clock with every numeral and no hands; on the wall a
+  bell, PLEASE RING · bell out of order (`librarian-office-bell`, rings nothing), and an IN/OUT indicator whose shutter
+  changes its mind every 14–30 s (`tickDoor`, from the module's `update`, only within 24 m); a doormat, PLEASE WIPE YOUR
+  FEET (both). No light added. The secret: the lost-keys drawer says STAFF ONLY is missing; it is in a cardigan's pocket on
   the coat stand (`athenaeum-office-key`), and it opens the STAFF ONLY cupboard (dusters, a camp bed, the dusting rota) on
   Blades's The Enemies of Books (1302), found for good (`athenaeum-office-cupboard`; `?staffonly`). Blades's words
   (`BLADES`) are checked against pg1302. No lights added; the librarian's traces are invented.
@@ -1708,7 +1715,14 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Doyle, Verne, Wells and Haggard lists held 79, all recordings of books held as text; a test keeps them out). The
   Catalogue lookup line `= 8613 8614 …` prints each number's type and the texts with the same title. An anthology is
   bundled when its title matches and the author is named in its opening pages (its header names only the editor).
-- The Room of the Day runs nightly from `data/daily-rooms.js` (`scripts/daily-room.mjs`).
+- The Room of the Day runs nightly from `data/daily-rooms.js` (`scripts/daily-room.mjs`). Its door on the Grand Hall's west wall (`daily-room.js`,
+  `buildDoor`; 20 December 2026, the owner's wish: it was the kit's plain walnut) changes with the room: still hung from
+  the kit (plain leaf, so it swings), its face is painted each day in that day's kind's `PALETTES` colours (`leafTexture`:
+  ten spines on a lit shelf in its window, the kind and title under them, OPEN TODAY · tomorrow, another room); the
+  fanlight is a dial of the month's days round a gilt sun whose ray points at today (`fanTexture`: a CircleGeometry's UVs
+  cover the whole square, so a half disc shows the canvas's upper half, centre in the middle); the last three days' leaves,
+  torn off the calendar above, lie on the boards at its foot (`tornTexture`). `refreshCalendar` redraws all of it when the
+  day changes. No light added.
 
 ## Services
 
