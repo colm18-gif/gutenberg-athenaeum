@@ -2043,7 +2043,7 @@ var verneVoyages;
       $('#linkCard').classList.remove('hidden');document.exitPointerLock?.();$('#linkCardGo').focus()}
     $('#closeLinkCard').addEventListener('click',closeSupport);
     $('#linkCardGo').addEventListener('click',event=>{if(!linkCardAction)return;event.preventDefault();const go=linkCardAction;linkCardAction=null;closeSupport();go()});
-    $('#supportKofi').href=KOFI_URL;$('#supportKofi').addEventListener('click',()=>window.libraryAnalytics?.track('Ko-fi Support Opened'));$('#closeSupport').addEventListener('click',closeSupport);
+    $('#supportKofi').href=KOFI_URL;$('#supportKofi').addEventListener('click',()=>window.libraryAnalytics?.track('Ko-fi Support Opened'));$('#closeSupport').addEventListener('click',closeSupport);$('#pauseSupport')?.addEventListener('click',()=>{ui.pause.classList.add('hidden');openSupport()});
     function refreshChatTopics(){const options=$('#chatOptions');options.replaceChildren();const personal=libraryMemory.conversations(exploredRooms).map(item=>[item.label,()=>item.text]);for(const [label,reply] of [...personal,...chatTopics]){const button=document.createElement('button');button.textContent=label;button.onclick=()=>{$('#chatReply').textContent=reply();ui.notice.style.opacity=0};options.append(button)}}
     refreshChatTopics();
     $('#closeChat').onclick=closeChat;
