@@ -202,9 +202,9 @@ test('Haggard and Conan Doyle have concealed author rooms with distinct period e
   assert.doesNotMatch(game,/hiddenEvidenceCase\(36\.65,4,-1,/);
   assert.match(game,/image:'assets\/pictures\/paget-holmes-portrait\.jpg'/);
   for(const asset of ['assets/painting-haggard-lost-kingdom.jpg'])assert(fs.statSync(asset).size>100000,`${asset} should be a detailed oil painting`);
-  assert.match(game,/destination:'haggard',spawn:\[120,0,61\]/);
+  assert.match(game,/destination:'haggard',spawn:\[120,0,66\],yaw:Math\.PI,/);
   assert.match(game,/destination:'doyle',spawn:\[140,0,95\]/);
-  assert.match(game,/key:'haggard',cx:120,cz:72,w:72,d:30/);
+  assert.match(game,/key:'haggard',cx:120,cz:72,w:24,d:18/);
   assert.match(game,/key:'doyle',cx:140,cz:100,w:24,d:18/);
   assert.match(game,/authorRooms=\{haggard:'H\. Rider Haggard'\}/);
   assert.match(game,/def\.books=doyleCatalog\.map\(record=>record\[0\]\)/);
@@ -212,7 +212,7 @@ test('Haggard and Conan Doyle have concealed author rooms with distinct period e
   assert.match(game,/function haggardRoomDetails/);
   assert.match(game,/function doyleRoomDetails/);
   assert.match(game,/def\.books=haggardCatalog\.map\(record=>record\[0\]\)/);
-  assert.match(game,/haggard:\(\)=>visibleAuthorReturnDoor\(120,57\.45,\[-34\.5,0,5\],-Math\.PI\/2,/);
+  assert.match(game,/haggard:\(\)=>visibleAuthorReturnDoor\(120,63\.45,\[-34\.5,0,5\],-Math\.PI\/2,/);
   assert.match(game,/memoryDoor\(140,91,'mainhall'/);
   for(const id of [3155,2166,711,5228,6769,1207,2769,2721,5746,2841])assert.match(game,new RegExp('\\['+id+',[^\\r\\n]*H\\. Rider Haggard'));
   for(const id of [1661,244,2097,221,2852,834,139,126,439,1638])assert.match(game,new RegExp('\\['+id+',[^\\r\\n]*Arthur Conan Doyle'));

@@ -1562,7 +1562,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   his library's beams painted; his medal of 1576, Que sçay-je?); Hume's billiard table (STRIKE THE BALL), Descartes's
   piece of wax by a candle (WARM THE WAX), a stick that looks bent in a jar of water, a balance that swings and settles
   (PUT A WEIGHT IN), a painted window (LOOK OUT), and a second case of books, the shelf `doubt` in `data/new-books.js`
-  (Montaigne, Descartes, Hume, Berkeley, Pascal, Bacon, Russell). The usable things are type `doubt-room` with a `use`;
+  (Montaigne, Descartes, Hume, Berkeley, Pascal, Bacon, Russell; the Meditations did not resolve). The usable things are type `doubt-room` with a `use`;
   moving parts tick through `hiddenDoorTicks`. No lights.
 - Verne's descent signposted (20 December 2026, the owner's wish: easy to miss, and the trolley stood before it). The
   panel in the east wing's south wall (verne-descent.js) is painted with a cut-away of the earth from Sneffels's crater
@@ -1571,6 +1571,17 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Ruhmkorff lamps hang on the jambs, a glow lies under the panel with dust rising in it, and a brass plate on a post
   before the west jamb gives the message in English (READ). Both are checked against pg3748. No light; the glow and
   dust tick only within 24 m (`tickEntrance`).
+- The Lost Kingdoms made a room's size (20 December 2026, the owner's wish; it was a hall 72 m by 30): theme room
+  `haggard`, x 108–132, z 63–81, through A lost kingdom under old varnish on the west wing's west wall (`?room=lost-kingdoms`;
+  the reader arrives facing in, at z 66). Haggard's 65 books stand in the Consulting Room's cases (`doyleShelves`).
+  `haggardRoomDetails` furnishes it from the stories: the expedition chest with da Silvestra's map and a lantern that only
+  glows, Foulata's basket of diamonds (one InstancedMesh), Good's eyeglass and teeth and the almanac open at the eclipse on
+  a camp table (its stool a seat), the silver casket and the Sherd of Amenartas, the Silent Ones on a plinth, the three
+  Expresses in a rack, tusks either side of the way back, Quatermain's shooting-coat on a peg, Inkosi-kaas on a board, a
+  chain shirt on a stand, and on the west wall The Road to Kukuanaland drawn from the book's own names. Each relic
+  (`HAGGARD_RELICS`) opens a card whose button opens the book at its quotation (`HAGGARD_QUOTES`, checked against the
+  texts by `haggard-room.test.cjs`). Things on a theme room's wall stand 0.225 m in from its edge (the walls are 0.45
+  thick). No lights.
 - The Chart Room furnished (19 December 2026, the owner's wish: it was dull). The reading room behind the chart door
   (theme room `chart`, x 135–155, z 6–22; `?room=chart`) is dressed by `chartRoomDetails` in game.js when it is built: a
   second case of sea books on the west wall (`CHART_SHELF`: Captains Courageous, Lord Jim, Typhoon, The Sea-Wolf, The
