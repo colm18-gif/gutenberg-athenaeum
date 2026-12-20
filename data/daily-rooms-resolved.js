@@ -1,7 +1,7 @@
 // Written by scripts/daily-room.mjs (the nightly "Room of the Day" workflow): the checked book lists for the
 // days around today, keyed by the schedule date in data/daily-rooms.js. Do not edit by hand.
 window.ATHENAEUM_DAILY_RESOLVED={
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "days": {
   "2026-09-25": {
    "books": [
@@ -443,56 +443,56 @@ window.ATHENAEUM_DAILY_RESOLVED={
    ],
    "missing": []
   },
-  "2026-10-27": {
+  "2026-10-03": {
    "books": [
     {
-     "id": 308,
-     "title": "Three Men in a Boat",
-     "author": "Jerome K. Jerome"
+     "id": 4200,
+     "title": "The Diary of Samuel Pepys",
+     "author": "Samuel Pepys"
     },
     {
-     "id": 1257,
-     "title": "The Three Musketeers",
-     "author": "Alexandre Dumas"
+     "id": 42856,
+     "title": "Journals of Dorothy Wordsworth",
+     "author": "Dorothy Wordsworth"
     },
     {
-     "id": 76,
-     "title": "Adventures of Huckleberry Finn",
-     "author": "Mark Twain"
+     "id": 16623,
+     "title": "Letters of a Woman Homesteader",
+     "author": "Elinore Pruitt Stewart"
     },
     {
-     "id": 2808,
-     "title": "Treatises on Friendship and Old Age",
-     "author": "Marcus Tullius Cicero"
+     "id": 35977,
+     "title": "Letters of Abelard and Heloise",
+     "author": "Pierre Abelard"
     },
     {
-     "id": 74,
-     "title": "The Adventures of Tom Sawyer",
-     "author": "Mark Twain"
+     "id": 3361,
+     "title": "Letters to His Son",
+     "author": "Earl of Chesterfield"
     },
     {
-     "id": 236,
-     "title": "The Jungle Book",
-     "author": "Rudyard Kipling"
+     "id": 39585,
+     "title": "The Journal of a Disappointed Man",
+     "author": "W. N. P. Barbellion"
     },
     {
-     "id": 3600,
-     "title": "Essays of Michel de Montaigne — Complete",
-     "author": "Michel de Montaigne"
+     "id": 2680,
+     "title": "Meditations",
+     "author": "Marcus Aurelius"
     },
     {
-     "id": 2397,
-     "title": "The Story of My Life",
-     "author": "Helen Keller"
+     "id": 78579,
+     "title": "Letters of Madame de Sévigné",
+     "author": "Madame de Sévigné"
     },
     {
-     "id": 1874,
-     "title": "The Railway Children",
-     "author": "E. Nesbit"
+     "id": 6053,
+     "title": "Evelina",
+     "author": "Fanny Burney"
     },
     {
-     "id": 158,
-     "title": "Emma",
+     "id": 946,
+     "title": "Lady Susan",
      "author": "Jane Austen"
     }
    ],
