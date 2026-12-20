@@ -4243,7 +4243,7 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 38870,
    "words": 202135
   },
-  "The Lake Regions of Central Africa": {
+  "The Lake Regions of Central Africa, Vol. 2": {
    "id": 66813,
    "words": 153269
   },
@@ -4259,11 +4259,11 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 10345,
    "words": 114788
   },
-  "Around the World on a Bicycle": {
+  "Around the World on a Bicycle, Volume II": {
    "id": 13749,
    "words": 175599
   },
-  "A Voyage in the Sunbeam": {
+  "The Last Voyage": {
    "id": 29778,
    "words": 134775
   },
@@ -5895,8 +5895,6 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "Bagh O Bahar",
   "The Fireside Sphinx",
   "Meditations on First Philosophy",
-  "A Lady’s Voyage Round the World",
-  "Around the World in Seventy-Two Days",
   "Poesías [es]"
  ]
 };
