@@ -1577,6 +1577,22 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   to z 7.3. The Departures door's leaf is painted as an old chart (`chartLeaf`): the world in two hemispheres from the
   library's own coasts, dotted tracks named for nothing, a compass rose, a ship, a cartouche DEPARTURES · voyages ·
   expeditions · uncertain returns, and luggage labels (NOT WANTED on voyage, PASSENGER'S luggage, CABIN). No light.
+- The Departures hall (20 December 2026, the owner's wish: it held twelve books on two tables and added little). The
+  room behind the chart door in the east wing (after-dark-expansion.js, `rooms.departures`, x −180, z 28) is a steamship
+  line's departure hall of about 1900, after hours: five cases of covers face out (`DEPARTURE_CASES`: EUROPE, THE EAST,
+  AFRICA and THE AMERICAS on the north wall, ROUND THE WORLD on the west; shelves `departures-*` in `data/new-books.js`,
+  plus the library's own Inland Voyage and Eighty Days, `own`), the rest of each tier plain spines (one InstancedMesh a
+  case); a booking counter on the east wall with three brass grilles (TICKETS, BAGGAGE, ENQUIRIES), a bell (RING: a ticket
+  under the grille for a book in the cases) and a board of sailings (`SAILINGS`: every vessel, port and year is in a book
+  in the hall, checked by `departures-hall.test.cjs`, except the Jane Guy, NOT EXPECTED, which is Poe's); a hanging
+  clock keeping the reader's time; two benches (seats; `registerSeat`, `arrivals` and `findBook` are passed in from
+  game.js); two posters drawn by the library (THE LIBRARY LINE, an invented company, and the Nile); a pile of trunks with
+  hotel labels of no hotel in particular. The twelve books stay on the map tables, and the luggage label of the paper
+  trail stays (`departures-label`). The secret: the unclaimed trunk by the south wall (held since the spring of 1790;
+  the passenger never left his room); OPEN shows a room papered inside its lid and de Maistre's A Journey Round My Room
+  (`departures-trunk`), found for good (`athenaeum-departures-trunk`; `?trunk`). No light added (the lantern was there).
+  Not on Gutenberg or not matched: Ida Pfeiffer's Lady's Voyage, Nellie Bly; only the second volumes of Stevens's
+  bicycle ride and Burton's Lake Regions resolved, and only Brassey's Last Voyage, not the Sunbeam's round the world.
 - The Lost Kingdoms made a room's size (20 December 2026, the owner's wish; it was a hall 72 m by 30): theme room
   `haggard`, x 108–132, z 63–81, through A lost kingdom under old varnish on the west wing's west wall (`?room=lost-kingdoms`;
   the reader arrives facing in, at z 66). Haggard's 65 books stand in the Consulting Room's cases (`doyleShelves`).
