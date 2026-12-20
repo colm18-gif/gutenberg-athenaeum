@@ -123,11 +123,12 @@ window.createLivedIn=function({THREE,scene,interactables,canvasTexture,bookMater
     c.fillStyle='#3a2a1c';c.textAlign='center';c.font=`bold ${Math.round(W/9)}px Georgia,serif`;c.fillText(head,W/2,H*.45);c.font=`italic ${Math.round(W/13)}px Georgia,serif`;c.fillText(sub,W/2,H*.7)},256,160);own.push(t);return t}
 
   // ── 3. The reshelving trolley ──────────────────────────────────────────────────────────────────────────────────
+  // It always stands in the west wing: in the east it stood before the panel to Verne's descent (20 December 2026).
   // The route is written by the night's date, so a reader coming back the same night finds the same plan.
   const ROUTES=[
-    ['WEST WING','THE IRISH ROOM','THE MAP ROOM'],['EAST WING','THE EVENING ROOM','THE RESTRICTED CATALOGUE'],
-    ['WEST WING','THE ENGLISH READING ROOM','THE AUSTEN ROOM'],['EAST WING','THE PERIODICALS ROOM','THE UPPER GALLERY'],
-    ['WEST WING','THE MEDICINE ROOM','THE NATURALIST’S CABINET'],['EAST WING','THE ROOM OF CHANCE','THE INTERNATIONAL WING']];
+    ['WEST WING','THE IRISH ROOM','THE MAP ROOM'],['WEST WING','THE EVENING ROOM','THE RESTRICTED CATALOGUE'],
+    ['WEST WING','THE ENGLISH READING ROOM','THE AUSTEN ROOM'],['WEST WING','THE PERIODICALS ROOM','THE UPPER GALLERY'],
+    ['WEST WING','THE MEDICINE ROOM','THE NATURALIST’S CABINET'],['WEST WING','THE ROOM OF CHANCE','THE INTERNATIONAL WING']];
   const night=Math.floor((d.getTime()-(d.getHours()<6?864e5:0))/864e5),route=ROUTES[night%ROUTES.length],east=route[0]==='EAST WING';
   const TROLLEY={x:east?33.4:-33.4,z:4.6,yaw:0},trolley=new THREE.Group();trolley.position.set(TROLLEY.x,0,TROLLEY.z);trolley.rotation.y=TROLLEY.yaw;scene.add(trolley);parts.push(trolley);
   {const wood=std({color:0x5b3a22,roughness:.7}),iron=std({color:0x2a2622,roughness:.5,metalness:.5}),L=3.1,D=1.05;

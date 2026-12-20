@@ -28,8 +28,80 @@
     box(pivot,3.7,.07,.06,MAT.darkWood,-2,2.9,-.11);for(const y of [.45,2.62])box(pivot,3.55,.16,.08,MAT.brass,-2,y,-.15);for(const x of [-3.62,-.38])for(const y of [.38,1.55,2.72]){const rivet=new THREE.Mesh(new THREE.SphereGeometry(.075,8,6),MAT.brass);rivet.position.set(x,y,-.21);pivot.add(rivet)}const porthole=new THREE.Mesh(new THREE.CylinderGeometry(.46,.46,.08,22),MAT.brass);porthole.position.set(-2,1.75,-.18);porthole.rotation.x=Math.PI/2;pivot.add(porthole);const glass=new THREE.Mesh(new THREE.CircleGeometry(.37,20),new THREE.MeshStandardMaterial({color:0x142f38,emissive:0x102831,emissiveIntensity:.5,roughness:.2}));glass.position.set(-2,1.75,-.225);pivot.add(glass);
     const handle=box(pivot,.09,.25,.08,MAT.brass,-3.7,1.35,-.13,false);
     const doorCollider=collider(34,9.72,4,.2,'uncatalogued panel',-1,3.3);
-    panel.userData={type:'verne-descent-panel',title:'A recessed wooden panel',author:'A faint draught stirs the dust at its edge.',action:'OPEN'};
+    panel.userData={type:'verne-descent-panel',title:'A riveted panel, warm to the touch',author:'Sneffels painted on it, a way down dotted to a glowing porthole. A draught breathes up from beneath.',action:'OPEN'};
     interactables.push(panel);
+    // ---------- The entrance dressed (20 December 2026, the owner's wish: it was easy to miss) ----------
+    // A cut-away of the earth painted on the panel, from Sneffels's crater down to the porthole, which glows as the
+    // centre; Saknussemm's words in gilt, his runes over the door, two Ruhmkorff lamps, a glow under the panel and
+    // dust rising in it. All drawn: no light was added. Moving parts tick only within 24 m.
+    const SAKNUSSEMM_LATIN='DESCENDE, AUDAX VIATOR, ET TERRESTRE CENTRUM ATTINGES';
+    const SAKNUSSEMM_ENGLISH='Descend, bold traveller, into the crater of the jokul of Sneffels, which the shadow of Scartaris touches before the kalends of July, and you will attain the centre of the earth; which I have done, Arne Saknussemm.';
+    const rune=(c,kind,x,y,s,lw)=>{c.lineWidth=lw;c.lineCap='round';c.beginPath();if(kind==='A'){c.moveTo(x,y-s);c.lineTo(x,y+s);c.moveTo(x,y-s*.75);c.lineTo(x+s*.55,y-s*.3);c.moveTo(x,y-s*.25);c.lineTo(x+s*.55,y+s*.2)}else{c.moveTo(x+s*.3,y-s);c.lineTo(x-s*.3,y-s*.2);c.lineTo(x+s*.3,y+s*.2);c.lineTo(x-s*.3,y+s)}c.stroke()};
+    const faceTex=canvasTexture((c,w,h)=>{
+      const m=w/3.7,Y=y=>(2.54-y)*m,cx=w/2,py=Y(1.25),pr=.46*m;
+      const sky=c.createLinearGradient(0,0,0,Y(1.95));sky.addColorStop(0,'#0d1626');sky.addColorStop(1,'#243650');c.fillStyle=sky;c.fillRect(0,0,w,h);
+      c.fillStyle='rgba(255,246,214,.9)';for(let k=0;k<70;k++)c.fillRect(Math.random()*w,Math.random()*Y(2.15),1.4,1.4);
+      // The ground in section, the layers bending down towards the centre.
+      const layers=['#4a3524','#6b4a2f','#465046','#bdb298','#566069','#2f2b27','#4f4550','#574b49','#2b2b2e','#3a2440'];
+      const top=Y(1.92);
+      for(let i=0;i<layers.length;i++){const d=top+(py-top)*(i/layers.length);c.fillStyle=layers[i];c.beginPath();c.moveTo(0,h);c.lineTo(0,d);for(let x=0;x<=w;x+=16){const sag=Math.cos((x-cx)/w*Math.PI)*(i*6);c.lineTo(x,d+sag+Math.sin(x*.05+i)*3)}c.lineTo(w,h);c.closePath();c.fill()}
+      // Sneffels with its two peaks and the crater, Scartaris beside it, snow on the tops.
+      c.fillStyle='#2a2f36';c.beginPath();c.moveTo(cx-w*.42,top+4);c.lineTo(cx-w*.12,Y(2.42));c.lineTo(cx-w*.05,Y(2.3));c.lineTo(cx+w*.04,Y(2.3));c.lineTo(cx+w*.12,Y(2.45));c.lineTo(cx+w*.44,top+4);c.closePath();c.fill();
+      c.fillStyle='#e8eef2';c.beginPath();c.moveTo(cx-w*.17,Y(2.3));c.lineTo(cx-w*.12,Y(2.42));c.lineTo(cx-w*.05,Y(2.3));c.lineTo(cx+w*.04,Y(2.3));c.lineTo(cx+w*.12,Y(2.45));c.lineTo(cx+w*.18,Y(2.3));c.lineTo(cx+w*.1,Y(2.26));c.lineTo(cx,Y(2.24));c.lineTo(cx-w*.1,Y(2.26));c.closePath();c.fill();
+      c.fillStyle='#14171c';c.beginPath();c.ellipse(cx,Y(2.3),w*.045,m*.025,0,0,7);c.fill();
+      c.fillStyle='rgba(10,12,18,.55)';c.beginPath();c.moveTo(cx+w*.12,Y(2.45));c.lineTo(cx+w*.03,Y(2.3));c.lineTo(cx-w*.02,Y(2.33));c.closePath();c.fill();
+      // The way down, a dotted line from the crater to the centre.
+      c.strokeStyle='#f2c26a';c.lineWidth=3;c.setLineDash([7,6]);c.beginPath();c.moveTo(cx,Y(2.3));let x=cx,y=Y(2.3);const steps=9;for(let k=1;k<=steps;k++){x=cx+(k%2?1:-1)*w*.07*(1-k/steps);y=Y(2.3)+(py-pr-Y(2.3))*k/steps;c.lineTo(x,y)}c.stroke();c.setLineDash([]);
+      // The centre's fire round the porthole.
+      const fire=c.createRadialGradient(cx,py,pr*.9,cx,py,pr*1.7);fire.addColorStop(0,'rgba(255,170,70,.9)');fire.addColorStop(.4,'rgba(200,70,20,.4)');fire.addColorStop(1,'rgba(120,30,10,0)');c.fillStyle=fire;c.beginPath();c.arc(cx,py,pr*1.7,0,7);c.fill();
+      // Saknussemm's words in gilt along the foot, his runes either side of the mountain.
+      c.fillStyle='#1a120c';c.fillRect(0,Y(.78),w,h-Y(.78));c.fillStyle='#e2bd6a';c.textAlign='center';c.textBaseline='middle';c.font=`bold ${Math.round(m*.085)}px Georgia,serif`;c.fillText(SAKNUSSEMM_LATIN,cx,Y(.655));
+      c.strokeStyle='#e2bd6a';rune(c,'A',w*.1,Y(2.18),m*.13,5);rune(c,'S',w*.9,Y(2.18),m*.13,5);
+    },1024,Math.round(1024*2.01/3.7));
+    const face=new THREE.Mesh(new THREE.PlaneGeometry(3.7,2.01),new THREE.MeshStandardMaterial({map:faceTex,roughness:.75,emissive:0xffffff,emissiveMap:faceTex,emissiveIntensity:.12}));face.position.set(-2,1.535,-.0805);face.rotation.y=Math.PI;pivot.add(face);
+    porthole.position.y=1.25;glass.position.y=1.25;glass.material=new THREE.MeshStandardMaterial({color:0x5a1c08,emissive:0xff7a2a,emissiveIntensity:.9,roughness:.2});
+    const ember=new THREE.Mesh(new THREE.CircleGeometry(.2,16),new THREE.MeshBasicMaterial({color:0xffd08a,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false}));ember.position.set(-2,1.25,-.23);ember.rotation.y=Math.PI;pivot.add(ember);
+    // The surround: a stone arch and jambs, the lunette with Sneffels under the midnight sun and the runes A. S.
+    const surround=new THREE.Group();surround.name='verne-descent-surround';wing.add(surround);
+    const dark=new THREE.MeshStandardMaterial({color:0x4a4741,roughness:.95});
+    for(const x of [31.83,36.17])box(surround,.3,3.3,.13,dark,x,1.65,9.685,false);
+    const arch=new THREE.Mesh(new THREE.TorusGeometry(2.17,.15,6,28,Math.PI),dark);arch.position.set(34,3.3,9.69);arch.scale.z=.45;surround.add(arch);
+    for(let k=0;k<=8;k++){const a=Math.PI*k/8,v=new THREE.Mesh(new THREE.BoxGeometry(.05,.34,.06),MAT.darkWood);v.position.set(34+Math.cos(a)*2.17,3.3+Math.sin(a)*2.17,9.6);v.rotation.z=a-Math.PI/2;surround.add(v)}
+    const lunetteTex=canvasTexture((c,w,h)=>{
+      c.beginPath();c.moveTo(0,h);c.arc(w/2,h,w/2,Math.PI,0);c.closePath();c.clip();
+      const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#3c2a52');g.addColorStop(.6,'#c2724a');g.addColorStop(1,'#f3c27a');c.fillStyle=g;c.fillRect(0,0,w,h);
+      c.fillStyle='#ffe7b0';c.beginPath();c.arc(w*.78,h*.82,h*.08,0,7);c.fill();
+      c.fillStyle='#1f2028';c.beginPath();c.moveTo(w*.08,h);c.lineTo(w*.4,h*.38);c.lineTo(w*.46,h*.46);c.lineTo(w*.54,h*.46);c.lineTo(w*.62,h*.32);c.lineTo(w*.92,h);c.closePath();c.fill();
+      c.fillStyle='#eef2f4';c.beginPath();c.moveTo(w*.35,h*.46);c.lineTo(w*.4,h*.38);c.lineTo(w*.46,h*.46);c.lineTo(w*.54,h*.46);c.lineTo(w*.62,h*.32);c.lineTo(w*.67,h*.45);c.lineTo(w*.5,h*.52);c.closePath();c.fill();
+      c.fillStyle='rgba(15,10,30,.6)';c.beginPath();c.moveTo(w*.62,h*.32);c.lineTo(w*.48,h*.47);c.lineTo(w*.44,h*.5);c.lineTo(w*.5,h*.53);c.closePath();c.fill();
+      c.strokeStyle='#f0cf7e';rune(c,'A',w*.2,h*.55,h*.14,7);rune(c,'S',w*.84,h*.55,h*.14,7);
+      c.fillStyle='#f0cf7e';c.textAlign='center';c.font=`bold ${Math.round(h*.06)}px Georgia,serif`;c.fillText('SNEFFELS · SCARTARIS',w/2,h*.8);c.fillText('BEFORE THE KALENDS OF JULY',w/2,h*.92);
+    },1024,512);
+    const lunette=new THREE.Mesh(new THREE.PlaneGeometry(4.04,2.02),new THREE.MeshStandardMaterial({map:lunetteTex,transparent:true,alphaTest:.5,roughness:.85,emissive:0xffffff,emissiveMap:lunetteTex,emissiveIntensity:.22}));lunette.position.set(34,4.31,9.72);lunette.rotation.y=Math.PI;surround.add(lunette);
+    // Two Ruhmkorff lamps, as the Professor carried, hung on the jambs.
+    const lampGlow=new THREE.MeshStandardMaterial({color:0xe8f1ff,emissive:0xd8e8ff,emissiveIntensity:1.3});
+    for(const x of [31.45,36.55]){box(surround,.06,.06,.3,MAT.brass,x,2.62,9.6,false);const body=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.32,12),MAT.brass);body.position.set(x,2.36,9.45);surround.add(body);const tube=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.26,10),lampGlow);tube.position.set(x,2.08,9.45);surround.add(tube);
+      const halo=new THREE.Mesh(new THREE.CircleGeometry(.42,20),new THREE.MeshBasicMaterial({color:0xb8d0ff,transparent:true,opacity:.16,blending:THREE.AdditiveBlending,depthWrite:false}));halo.position.set(x,2.12,9.72);halo.rotation.y=Math.PI;surround.add(halo)}
+    // Saknussemm's message, read, on a brass plate on a post before the panel's west jamb (the bookcase hides the wall west of it,
+    // the Departures door the end wall), clear of the panel's swing.
+    const plateTex=canvasTexture((c,w,h)=>{const g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,'#b8924a');g.addColorStop(1,'#7c5a26');c.fillStyle=g;c.fillRect(0,0,w,h);c.strokeStyle='#3a2810';c.lineWidth=6;c.strokeRect(10,10,w-20,h-20);
+      c.fillStyle='#2a1c0c';c.textAlign='center';c.font=`bold ${Math.round(h*.085)}px Georgia,serif`;c.fillText('ARNE SAKNUSSEMM’S MESSAGE',w/2,h*.17);c.font=`italic ${Math.round(h*.06)}px Georgia,serif`;
+      const lines=[];let row='';for(const word of ('“'+SAKNUSSEMM_ENGLISH+'”').split(' ')){const n=row?row+' '+word:word;if(c.measureText(n).width>w*.84&&row){lines.push(row);row=word}else row=n}lines.push(row);lines.forEach((l,i)=>c.fillText(l,w/2,h*(.32+i*.085)));
+      c.font=`${Math.round(h*.05)}px Georgia,serif`;c.fillText('Journey to the Centre of the Earth · Jules Verne',w/2,h*.91)},768,512);
+    const plate=new THREE.Mesh(new THREE.BoxGeometry(1.05,.7,.03),[MAT.brass,MAT.brass,MAT.brass,MAT.brass,MAT.brass,new THREE.MeshStandardMaterial({map:plateTex,metalness:.35,roughness:.5,emissive:0xffffff,emissiveMap:plateTex,emissiveIntensity:.12})]);
+    plate.position.set(31.6,1.08,9.12);plate.rotation.x=.55;plate.scale.x=plate.scale.y=plate.scale.z=.8;surround.add(plate);const post=new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,.95,10),MAT.brass);post.position.set(31.6,.5,9.2);surround.add(post);const foot=new THREE.Mesh(new THREE.CylinderGeometry(.16,.18,.05,14),MAT.brass);foot.position.set(31.6,.025,9.2);surround.add(foot);collider(31.6,9.2,.4,.4,'Saknussemm plate');
+    plate.userData={type:'verne-descent-plate',title:'Arne Saknussemm’s message',author:'“Descend, bold traveller, into the crater of the jokul of Sneffels…” · Journey to the Centre of the Earth',action:'READ'};interactables.push(plate);
+    // Warmth from below: a glow along the foot of the panel and on the boards, and dust rising in it.
+    const seamGlow=new THREE.Mesh(new THREE.BoxGeometry(3.8,.022,.03),new THREE.MeshBasicMaterial({color:0xff9a3c}));seamGlow.position.set(34,.011,9.6);surround.add(seamGlow);
+    const poolTex=canvasTexture((c,w,h)=>{const g=c.createLinearGradient(0,h,0,0);g.addColorStop(0,'rgba(255,150,60,.9)');g.addColorStop(1,'rgba(255,120,40,0)');c.fillStyle=g;c.fillRect(0,0,w,h);const e=c.createLinearGradient(0,0,w,0);e.addColorStop(0,'rgba(0,0,0,1)');e.addColorStop(.12,'rgba(0,0,0,0)');e.addColorStop(.88,'rgba(0,0,0,0)');e.addColorStop(1,'rgba(0,0,0,1)');c.globalCompositeOperation='destination-out';c.fillStyle=e;c.fillRect(0,0,w,h)},128,64);
+    const pool=new THREE.Mesh(new THREE.PlaneGeometry(4.2,1.4),new THREE.MeshBasicMaterial({map:poolTex,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false}));pool.rotation.x=-Math.PI/2;pool.position.set(34,.008,8.85);surround.add(pool);
+    const MOTES=36,moteGeo=new THREE.BufferGeometry(),moteSeed=[];const mp=new Float32Array(MOTES*3);for(let k=0;k<MOTES;k++){moteSeed.push([32.3+Math.random()*3.4,Math.random()*2.6,.15+Math.random()*.35,Math.random()*6]);mp[k*3]=moteSeed[k][0];mp[k*3+2]=9.4}
+    moteGeo.setAttribute('position',new THREE.BufferAttribute(mp,3));const motes=new THREE.Points(moteGeo,new THREE.PointsMaterial({color:0xffc07a,size:.016,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false}));motes.frustumCulled=false;surround.add(motes);
+    surround.traverse(o=>{if(o.isMesh||o.isPoints)o.userData.noDetailCull=true});
+    function tickEntrance(t,dt){
+      const dx=player.pos.x-34,dz=player.pos.z-9.7;if(dx*dx+dz*dz>24*24||player.pos.y<-1){motes.visible=false;return}motes.visible=!opened;
+      const breath=.75+.25*Math.sin(t*1.3)+.06*Math.sin(t*7.1);glass.material.emissiveIntensity=.9*breath;ember.material.opacity=.3*breath;pool.material.opacity=.45*breath;seamGlow.material.color.setRGB(1,.6*breath,.23*breath);
+      const p=moteGeo.attributes.position;for(let k=0;k<MOTES;k++){const [x0,y0,v,ph]=moteSeed[k];const y=(y0+t*v)%2.8;p.setXYZ(k,x0+Math.sin(t*.6+ph)*.12,y,9.45-Math.min(.6,y*.18)-Math.sin(t*.4+ph)*.05)}p.needsUpdate=true}
     region(32,36,9.4,14,0);
     for(let i=0;i<12;i++){const x=i%2?40:34,z=14+i*18,y=-i*4.8;region(x-2,x+2,z,z+14,y,y-4.8);region(32,42,z+14,z+18,y-4.8)}
     region(32,42,230,238,-57.6);
@@ -273,6 +345,7 @@
     }
     function interact(object){
       if(object===returnBell&&returnBell){if(returnTime===null){returnTime=0;returned=false;onBell()}return true}
+      if(object===plate){notice(`“${SAKNUSSEMM_ENGLISH}” · Jules Verne, Journey to the Centre of the Earth`);return true}
       if(object!==panel)return false;build();opened=!opened;doorCollider.inactive=opened;panel.userData.action=opened?'CLOSE':'OPEN';return true
     }
     function clearLine(ray,target,distance){const blockers=solidMeshes.filter(m=>{let p=m;while(p){if(!p.visible)return false;p=p.parent}return true});const first=ray.intersectObjects(blockers,false)[0];return !first||first.object===target||first.distance>=distance-.04}
@@ -284,6 +357,7 @@
         if(!returned&&returnTime>=out){returned=true;onReturn()}
         if(returnTime>=out+hold+back){returnTime=null;onFade(0)}
       }
+      tickEntrance(t,dt);
       doorAngle=THREE.MathUtils.damp(doorAngle,opened?-Math.PI*.49:0,6,dt);pivot.rotation.y=doorAngle;
       const below=contains(player.pos.x,player.pos.z),depth=below?clamp(-player.pos.y/14,0,1):0;
       if(built){for(const s of segments)s.group.visible=below?Math.abs(player.pos.z-s.z)<30:opened&&s.z<30;

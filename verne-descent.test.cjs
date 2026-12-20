@@ -6,6 +6,7 @@ class Geometry{constructor(width,height,depth){this.parameters={width,height,dep
 class Mesh extends Object3D{constructor(geometry,material){super();this.geometry=geometry;this.material=material;this.isMesh=true}}
 const THREE={Group:Object3D,Mesh,BoxGeometry:Geometry,PlaneGeometry:Geometry,DodecahedronGeometry:Geometry,IcosahedronGeometry:Geometry,CircleGeometry:Geometry,SphereGeometry:Geometry,ConeGeometry:Geometry,MeshStandardMaterial:class{constructor(p){Object.assign(this,p)}},PointLight:class extends Object3D{constructor(color,intensity,distance){super();Object.assign(this,{color,intensity,distance,isPointLight:true})}},MathUtils:{damp:(a,b,l,d)=>b+(a-b)*Math.exp(-l*d)}};
 THREE.CylinderGeometry=Geometry;
+THREE.TorusGeometry=Geometry;THREE.AdditiveBlending=2;THREE.BufferAttribute=class{constructor(array,size){this.array=array;this.size=size}setXYZ(i,x,y,z){this.array[i*3]=x;this.array[i*3+1]=y;this.array[i*3+2]=z}};THREE.PointsMaterial=class{constructor(p){Object.assign(this,p)}};THREE.Points=class extends Object3D{constructor(geometry,material){super();this.geometry=geometry;this.material=material;this.isPoints=true}};
 THREE.BufferGeometry=class{constructor(){this.attributes={}}setAttribute(name,value){this.attributes[name]=value}setIndex(index){this.index=index}computeVertexNormals(){}};
 THREE.Float32BufferAttribute=class{constructor(array,size){this.array=array;this.size=size}setXYZ(i,x,y,z){this.array[i*3]=x;this.array[i*3+1]=y;this.array[i*3+2]=z}getY(i){return this.array[i*3+1]}setY(i,y){this.array[i*3+1]=y}};
 THREE.Vector3=class extends Vector{cross(v){const {x,y,z}=this;return this.set(y*v.z-z*v.y,z*v.x-x*v.z,x*v.y-y*v.x)}dot(v){return this.x*v.x+this.y*v.y+this.z*v.z}};
@@ -101,4 +102,16 @@ test('the east wing panelling stops at the descent doorway and the office door i
   // x 19.2 to 33.8 and 36.2 to 36.8 on the north wall, either side of the Librarian's Office door, and broken
   // round the study door (x 28.7 to 31.3) since 19 December 2026.
   assert.match(game,/publicDado\(23\.95,-13\.62,9\.5\);publicDado\(32\.55,-13\.62,2\.5\);publicDado\(36\.5,-13\.62,\.6\)/);
+});
+
+test('the entrance is dressed: Saknussemm’s words are Verne’s, no light is added, and the trolley no longer stands before it',()=>{
+  const source=fs.readFileSync('verne-descent.js','utf8'),text=fs.readFileSync('texts/pg3748.txt','utf8');
+  const squash=s=>s.toLowerCase().replace(/[^a-z]/g,'');
+  const latin=source.match(/SAKNUSSEMM_LATIN='([^']+)'/)[1],english=source.match(/SAKNUSSEMM_ENGLISH='([^']+)'/)[1];
+  assert.ok(squash(text).includes(squash(latin)),'the Latin is in the book');
+  assert.ok(squash(text).includes(squash(english)),'the English is in the book');
+  const dressing=source.slice(source.indexOf('// ---------- The entrance dressed'),source.indexOf('function tickEntrance'));
+  assert.ok(dressing.length>2000);assert.doesNotMatch(dressing,/Light\(/);
+  assert.match(source,/if\(dx\*dx\+dz\*dz>24\*24/,'its moving parts tick only nearby');
+  const lived=fs.readFileSync('lived-in.js','utf8');assert.doesNotMatch(lived,/\['EAST WING'/);
 });
