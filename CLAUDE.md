@@ -1456,7 +1456,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   rain-window seats) are left a moment ago each visit: a book face down on the seat (READ opens it), reading glasses, a cup
   of tea on the floor (steaming, or cold with a ring), a scarf over a chair, the chair turned. Twelve shelf books stand
   pulled out (their `home` moves with them), three lie in a pile TO BE RESHELVED on the floor by a wing table, and one gap
-  has a BEING READ slip. A reshelving trolley stands in a wing with the night's route (`ROUTES`, one a night; before 6 am
+  has a BEING READ slip. A reshelving trolley stands in the west wing (never the east since 20 December 2026: it stood before the panel to Verne's descent) with the night's route (`ROUTES`, one a night; before 6 am
   is the night before). On the gallery, a side table with the librarian's cardigan over its edge (the Gothic chair that stood in the way of the
   roof stair was taken out, 11 December 2026), a kettle, biscuit tin, a desk calendar and date stamp at today's date, sometimes Back in 5 minutes). A notice board on
   the south wall between the Periodicals door and the Ukrainian sign (`NOTICES`: the Thursday circle on The Moonstone,
@@ -1556,6 +1556,21 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Wilson's foolscap and Henry Baker's hat. Each relic (`DOYLE_RELICS`) opens a card whose button opens the story at its
   quotation (`DOYLE_QUOTES`, every one checked against the bundled text by `doyle-room.test.cjs`); likenesses are drawn
   silhouettes, and cards say only what the stories say. No lights were added.
+- A Room for Doubt furnished (20 December 2026, the owner's wish: it was boring). The theme room behind the study door
+  (theme room `study`, x 110–130, z 38–54; `?room=study`) is dressed by `studyRoomDetails` in game.js when it is built:
+  five painted beams with sentences of the sceptics, Greek, Latin and French, each with its English (as Montaigne had
+  his library's beams painted; his medal of 1576, Que sçay-je?); Hume's billiard table (STRIKE THE BALL), Descartes's
+  piece of wax by a candle (WARM THE WAX), a stick that looks bent in a jar of water, a balance that swings and settles
+  (PUT A WEIGHT IN), a painted window (LOOK OUT), and a second case of books, the shelf `doubt` in `data/new-books.js`
+  (Montaigne, Descartes, Hume, Berkeley, Pascal, Bacon, Russell). The usable things are type `doubt-room` with a `use`;
+  moving parts tick through `hiddenDoorTicks`. No lights.
+- Verne's descent signposted (20 December 2026, the owner's wish: easy to miss, and the trolley stood before it). The
+  panel in the east wing's south wall (verne-descent.js) is painted with a cut-away of the earth from Sneffels's crater
+  down to its porthole, which glows as the centre, with Saknussemm's DESCENDE, AUDAX VIATOR, ET TERRESTRE CENTRUM
+  ATTINGES in gilt and his runes; a stone arch round it holds a lunette of Sneffels and Scartaris at sunset, two
+  Ruhmkorff lamps hang on the jambs, a glow lies under the panel with dust rising in it, and a brass plate on a post
+  before the west jamb gives the message in English (READ). Both are checked against pg3748. No light; the glow and
+  dust tick only within 24 m (`tickEntrance`).
 - The Chart Room furnished (19 December 2026, the owner's wish: it was dull). The reading room behind the chart door
   (theme room `chart`, x 135–155, z 6–22; `?room=chart`) is dressed by `chartRoomDetails` in game.js when it is built: a
   second case of sea books on the west wall (`CHART_SHELF`: Captains Courageous, Lord Jim, Typhoon, The Sea-Wolf, The
