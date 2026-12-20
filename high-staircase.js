@@ -22,14 +22,60 @@
     // The entrance is deliberately ordinary in scale; the impossible height is hidden behind it.
     const entranceX=-33.5,entranceZ=-13.58;
     const entrance=new THREE.Group();entrance.position.set(entranceX,0,entranceZ);scene.add(entrance);
-    const door=box(2.7,4.35,.24,MAT.darkWood,0,2.18,0,entrance);door.userData={type:'high-stair-door',title:'The stair that is not on the plan',author:'A brass plate reads: ASCENTS, DISTANCES & IMPOSSIBLE HEIGHTS.',action:'ASCEND'};interactables.push(door);
-    celestialDoorDetails(entrance,0,2.18,0);
-    for(const x of [-1.48,1.48])box(.22,4.72,.32,MAT.brass,x,2.36,.01,entrance);
-    box(3.18,.24,.34,MAT.brass,0,4.66,.01,entrance);
-    const plaqueTex=canvasTexture((ctx,w,h)=>{ctx.fillStyle='#21170d';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#c29a50';ctx.lineWidth=12;ctx.strokeRect(8,8,w-16,h-16);ctx.fillStyle='#e1c98d';ctx.textAlign='center';ctx.font='bold 30px Georgia';ctx.fillText('ASCENTS & IMPOSSIBLE HEIGHTS',w/2,52)},640,78);
-    const plaque=add(new THREE.PlaneGeometry(2.45,.3),new THREE.MeshStandardMaterial({map:plaqueTex,roughness:.7}),0,3.28,.135,entrance);plaque.userData=door.userData;interactables.push(plaque);
-    const knob=cylinder(.1,.1,.12,14,MAT.brass,.82,2.05,.2,entrance);knob.rotation.x=Math.PI/2;
-    const entranceLamp=cylinder(.16,.24,.3,10,MAT.brass,0,4.98,.2,entrance),entranceGlow=new THREE.PointLight(0xffbd72,11,8,2);entranceGlow.position.set(0,4.72,.65);entrance.add(entranceGlow);
+    // The door itself (dressed 20 December 2026, the owner's wish: it was the kit's plain walnut). A leaf painted
+    // midnight blue with the stair climbing it in gilt and a projectile leaving the top; over it a fanlight on the
+    // night sky with tonight's moon in its real phase; a riveted iron arch like the Columbiad's plates, a brass star
+    // for a keystone, and pale moonlight under the leaf from the dome at the top. No light was added.
+    const LEAF_W=2.3,LEAF_H=3.4,FACE=.17,FAN=1.15,FAN_Y=LEAF_H+.34;
+    const moonPhase=(ms=Date.now())=>{const days=ms/86400000-10962.76,s=29.530588853;return ((days%s)+s)%s/s};
+    function drawMoon(ctx,x,y,r,f){ctx.save();ctx.fillStyle='#1c2236';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();const lit='#f3e8c2',waxing=f<.5,k=Math.cos(f*Math.PI*2);
+      ctx.fillStyle=lit;ctx.beginPath();ctx.arc(x,y,r,-Math.PI/2,Math.PI/2,!waxing);ctx.fill();ctx.fillStyle=Math.abs(f-.5)<.25?lit:'#1c2236';ctx.beginPath();ctx.ellipse(x,y,Math.abs(k)*r+.5,r,0,0,Math.PI*2);ctx.fill();
+      ctx.globalAlpha=.18;ctx.fillStyle='#7d7458';for(const [dx,dy,rr] of [[-.3,-.2,.18],[.25,.3,.14],[.1,-.45,.1]]){ctx.beginPath();ctx.arc(x+dx*r,y+dy*r,rr*r,0,Math.PI*2);ctx.fill()}ctx.restore()}
+    function stars(ctx,w,h,n,seed,gold){let s=seed;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<n;i++){const x=rnd()*w,y=rnd()*h,r=rnd()<.12?2.4:rnd()*1.3+.4;ctx.fillStyle=gold?`rgba(226,190,112,${.5+rnd()*.5})`:`rgba(255,250,235,${.35+rnd()*.65})`;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}}
+    const leafTex=canvasTexture((ctx,w,h)=>{const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0b1430');g.addColorStop(1,'#1a2448');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);stars(ctx,w,h,120,7,true);
+      ctx.strokeStyle='#c9a35a';ctx.lineWidth=10;ctx.strokeRect(14,14,w-28,h-28);ctx.lineWidth=3;ctx.strokeRect(30,30,w-60,h-60);
+      for(const [x,y] of [[30,30],[w-30,30],[30,h-30],[w-30,h-30]]){ctx.save();ctx.translate(x,y);ctx.fillStyle='#e2be70';ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?5:15;ctx.lineTo(Math.sin(a)*r,-Math.cos(a)*r)}ctx.closePath();ctx.fill();ctx.restore()}
+      // The stair, a helix in gilt, narrowing as it climbs.
+      ctx.strokeStyle='#d9b465';ctx.lineCap='round';const cx=w/2,top=h*.2,bottom=h*.93;let last=null;for(let i=0;i<=360;i++){const t=i/360,a=t*Math.PI*2*3.2,y=bottom-(bottom-top)*t,rx=(1-t*.7)*w*.32,ry=rx*.16,x=cx+Math.cos(a)*rx,yy=y+Math.sin(a)*ry,front=Math.sin(a)>0;if(last){ctx.globalAlpha=front?1:.38;ctx.lineWidth=front?5:3;ctx.beginPath();ctx.moveTo(last[0],last[1]);ctx.lineTo(x,yy);ctx.stroke()}last=[x,yy];
+        if(i%9===0&&front){ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,yy);ctx.lineTo(x+(cx-x)*.35,yy-ry*.4);ctx.stroke()}}
+      ctx.globalAlpha=1;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx,bottom+8);ctx.lineTo(cx,top-4);ctx.stroke();
+      // From the top, a dotted course and Verne's projectile leaving it.
+      ctx.fillStyle='#e2be70';for(let i=0;i<9;i++){const t=i/8,x=cx+t*w*.18,y=top-8-t*h*.1-t*t*h*.02;ctx.beginPath();ctx.arc(x,y,2.6,0,Math.PI*2);ctx.fill()}
+      ctx.save();ctx.translate(cx+w*.24,top-h*.135);ctx.rotate(-.75);ctx.fillStyle='#e8c77c';ctx.beginPath();ctx.moveTo(0,-26);ctx.quadraticCurveTo(10,-14,10,4);ctx.lineTo(10,18);ctx.lineTo(-10,18);ctx.lineTo(-10,4);ctx.quadraticCurveTo(-10,-14,0,-26);ctx.fill();ctx.fillStyle='#0b1430';ctx.beginPath();ctx.arc(0,0,4,0,Math.PI*2);ctx.fill();ctx.restore();
+      drawMoon(ctx,w*.24,h*.09,20,.18);
+      ctx.fillStyle='#e2be70';ctx.textAlign='center';ctx.font='italic 22px Georgia';ctx.fillText('per gradus ad astra',cx,h*.975)},512,768);
+    const leafFace=new THREE.MeshStandardMaterial({map:leafTex,roughness:.55,metalness:.1,emissive:0x1a2340,emissiveIntensity:.35});
+    const door=add(new THREE.BoxGeometry(LEAF_W,LEAF_H,.12),[MAT.darkWood,MAT.darkWood,MAT.darkWood,MAT.darkWood,leafFace,MAT.darkWood],0,LEAF_H/2,FACE,entrance);door.userData={type:'high-stair-door',title:'The stair that is not on the plan',author:'A brass plate reads: ASCENTS, DISTANCES & IMPOSSIBLE HEIGHTS.',action:'ASCEND'};interactables.push(door);
+    // The fanlight: tonight's moon among the stars, a second layer of stars drifting over it, and brass bars.
+    const skyTex=canvasTexture((ctx,w,h)=>{const g=ctx.createRadialGradient(w/2,h,10,w/2,h,h);g.addColorStop(0,'#2a3d72');g.addColorStop(1,'#070c1e');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);stars(ctx,w,h,90,31,false);drawMoon(ctx,w*.7,h*.38,h*.13,moonPhase())},512,512);
+    add(new THREE.CircleGeometry(FAN,40,0,Math.PI),new THREE.MeshBasicMaterial({map:skyTex}),0,FAN_Y,FACE-.05,entrance);
+    const driftTex=canvasTexture((ctx,w,h)=>{ctx.clearRect(0,0,w,h);stars(ctx,w,h,60,97,false)},256,256);if(driftTex.wrapS!==undefined){driftTex.wrapS=driftTex.wrapT=THREE.RepeatWrapping}
+    const drift=add(new THREE.CircleGeometry(FAN,40,0,Math.PI),new THREE.MeshBasicMaterial({map:driftTex,transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false}),0,FAN_Y,FACE-.04,entrance);
+    for(let i=1;i<8;i++){const a=i*Math.PI/8,bar=box(.035,FAN-.12,.03,MAT.brass,Math.cos(a)*(FAN-.12)/2,FAN_Y+Math.sin(a)*(FAN-.12)/2,FACE-.02,entrance);bar.rotation.z=a-Math.PI/2}
+    {const hub=add(new THREE.CircleGeometry(.16,20,0,Math.PI),MAT.brass,0,FAN_Y+.005,FACE-.015,entrance);const inner=add(new THREE.TorusGeometry(FAN*.55,.025,6,30,Math.PI),MAT.brass,0,FAN_Y,FACE-.02,entrance)}
+    // A small projectile crosses the fanlight's sky now and then (ticked only near the door).
+    const rocketTex=canvasTexture((ctx,w,h)=>{ctx.clearRect(0,0,w,h);const g=ctx.createLinearGradient(0,0,w*.5,0);g.addColorStop(0,'rgba(255,200,120,0)');g.addColorStop(1,'rgba(255,210,140,.8)');ctx.fillStyle=g;ctx.fillRect(0,h*.42,w*.55,h*.16);ctx.fillStyle='#f0d79a';ctx.beginPath();ctx.moveTo(w*.98,h/2);ctx.quadraticCurveTo(w*.85,h*.18,w*.6,h*.22);ctx.lineTo(w*.55,h*.78);ctx.quadraticCurveTo(w*.85,h*.82,w*.98,h/2);ctx.fill()},128,48);
+    const tinyRocket=add(new THREE.PlaneGeometry(.3,.11),new THREE.MeshBasicMaterial({map:rocketTex,transparent:true,depthWrite:false}),0,FAN_Y,FACE-.03,entrance);tinyRocket.visible=false;
+    // The frame: riveted iron, an arch over the fanlight, a brass star for the keystone, brass rivets.
+    const iron=new THREE.MeshStandardMaterial({color:0x2a2d31,metalness:.75,roughness:.42});
+    for(const x of [-1,1]){box(.28,FAN_Y,.2,iron,x*(LEAF_W/2+.14),FAN_Y/2,FACE+.03,entrance);box(.36,.18,.26,iron,x*(LEAF_W/2+.14),.09,FACE+.05,entrance)}
+    add(new THREE.TorusGeometry(FAN+.14,.14,8,44,Math.PI),iron,0,FAN_Y,FACE+.03,entrance);
+    {const rivets=new THREE.InstancedMesh(new THREE.SphereGeometry(.028,6,4),MAT.brass,60),dummy=new THREE.Object3D();let n=0;const put=(x,y)=>{if(n>=60)return;dummy.position.set(x,y,FACE+.135);dummy.updateMatrix();rivets.setMatrixAt(n++,dummy.matrix)};
+      for(const x of [-1,1])for(let i=0;i<14;i++)put(x*(LEAF_W/2+.14),.35+i*(FAN_Y-.45)/13);for(let i=1;i<16;i++){const a=i*Math.PI/16;put(Math.cos(a)*(FAN+.14),FAN_Y+Math.sin(a)*(FAN+.14))}rivets.count=n;entrance.add(rivets)}
+    {const shape=new THREE.Shape();for(let i=0;i<16;i++){const a=i*Math.PI/8,r=i%2?.09:.24;i?shape.lineTo(Math.sin(a)*r,Math.cos(a)*r):shape.moveTo(0,r)}shape.closePath();add(new THREE.ShapeGeometry(shape),MAT.brass,0,FAN_Y+FAN+.15,FACE+.18,entrance)}
+    box(LEAF_W+.1,.06,.08,MAT.brass,0,LEAF_H+.015,FACE+.04,entrance);box(LEAF_W+.1,.06,.08,MAT.brass,0,FAN_Y-.015,FACE+.04,entrance);
+    box(LEAF_W+.7,.06,.45,MAT.brass,0,.03,FACE+.22,entrance);
+    const plaqueTex=canvasTexture((ctx,w,h)=>{ctx.fillStyle='#21170d';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#c29a50';ctx.lineWidth=8;ctx.strokeRect(6,6,w-12,h-12);ctx.fillStyle='#e8d29a';ctx.textAlign='center';ctx.font='bold 34px Georgia';ctx.fillText('ASCENTS & IMPOSSIBLE HEIGHTS',w/2,44);ctx.font='italic 21px Georgia';ctx.fillStyle='#cdb27a';ctx.fillText('to the Rocket Hall · one hundred and eighty steps · and beyond',w/2,76)},720,94);
+    const plaque=add(new THREE.PlaneGeometry(LEAF_W,.3),new THREE.MeshStandardMaterial({map:plaqueTex,roughness:.7,emissive:0x3a2410,emissiveIntensity:.25}),0,LEAF_H+.17,FACE+.005,entrance);plaque.userData=door.userData;interactables.push(plaque);
+    const knob=cylinder(.09,.09,.12,14,MAT.brass,.86,1.2,FACE+.1,entrance);knob.rotation.x=Math.PI/2;
+    {const plate=box(.14,.42,.02,MAT.brass,.86,1.16,FACE+.065,entrance)}
+    // Moonlight from the dome at the top of the stair, under the leaf and out across the boards.
+    const moonGlow=new THREE.MeshBasicMaterial({color:0xa9c2ff,transparent:true,opacity:.32,blending:THREE.AdditiveBlending,depthWrite:false});
+    {const line=add(new THREE.PlaneGeometry(LEAF_W-.1,.03),moonGlow,0,.075,FACE+.065,entrance);const poolTex=canvasTexture((ctx,w,h)=>{const g=ctx.createRadialGradient(w/2,0,4,w/2,0,h);g.addColorStop(0,'rgba(190,210,255,.9)');g.addColorStop(.5,'rgba(150,180,255,.3)');g.addColorStop(1,'rgba(120,150,255,0)');ctx.clearRect(0,0,w,h);ctx.fillStyle=g;ctx.fillRect(0,0,w,h)},256,128);const pool=add(new THREE.PlaneGeometry(LEAF_W*1.3,1.3),new THREE.MeshBasicMaterial({map:poolTex,transparent:true,opacity:.28,blending:THREE.AdditiveBlending,depthWrite:false}),0,.07,FACE+.9,entrance);pool.rotation.x=-Math.PI/2}
+    const entranceGlow=new THREE.PointLight(0xffbd72,11,8,2);entranceGlow.position.set(0,4.4,1.1);entrance.add(entranceGlow);
+    let doorClock=0;
+    function tickDoor(dt){if(Math.hypot(player.pos.x-entranceX,player.pos.z-entranceZ)>24){tinyRocket.visible=false;return}if(driftTex.offset)driftTex.offset.x=(driftTex.offset.x+dt*.006)%1;
+      doorClock=(doorClock+dt)%16;const t=doorClock/3.2;if(t>1||isReducedMotion()){tinyRocket.visible=false;return}const a=Math.PI*(.92-t*.84),r=FAN*.78;tinyRocket.visible=true;tinyRocket.position.set(Math.cos(a)*r,FAN_Y+Math.sin(a)*r,FACE-.03);tinyRocket.rotation.z=a-Math.PI/2}
     for(let i=0;i<5;i++){const marker=box(.42,.025,.09,MAT.brass,entranceX+(i-2)*.58,.035,-11.15,scene);marker.rotation.y=(i-2)*.06}
     const hatchData={type:'rocket-interior-detail',title:'A small brass hatch',author:'Readers occasionally emerge from it at speed. Please do not stand directly in front.',action:'EXAMINE'};
     {const hatchRim=add(new THREE.TorusGeometry(.46,.06,8,26),MAT.brass,-2.3,.56,.16,entrance);const hatch=add(new THREE.CircleGeometry(.44,26),new THREE.MeshBasicMaterial({color:0x050302}),-2.3,.56,.14,entrance);hatch.userData=hatchData;interactables.push(hatch);const tray=box(1.02,.05,.8,MAT.brass,-2.3,.1,.52,entrance);tray.rotation.x=.12}
@@ -332,6 +378,7 @@
     // A stair book the reader is carrying, or has put down somewhere else, keeps the stair until it comes home.
     const bookAway=()=>stair.stairBooks.some(book=>book.parent!==book.userData.home?.parent);
     function update(time,dt){
+      tickDoor(dt||.016);
       const needed=contains(player.pos.x,player.pos.z)||!!stair?.inFlight||!!stair?.sliding;
       if(needed){lastNeeded=time;ensure().update(time,dt);return}
       if(!stair)return;
