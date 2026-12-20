@@ -4183,6 +4183,94 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 5827,
    "words": 43143
   },
+  "Travels with a Donkey in the Cevennes": {
+   "id": 535,
+   "words": 34744
+  },
+  "Pictures from Italy": {
+   "id": 650,
+   "words": 73508
+  },
+  "Wild Wales": {
+   "id": 648,
+   "words": 235541
+  },
+  "The Bible in Spain": {
+   "id": 415,
+   "words": 222732
+  },
+  "Letters Written During a Short Residence in Sweden, Norway, and Denmark": {
+   "id": 3529,
+   "words": 50670
+  },
+  "Italian Hours": {
+   "id": 6354,
+   "words": 128127
+  },
+  "Personal Narrative of a Pilgrimage to Al-Madinah and Meccah": {
+   "id": 4658,
+   "words": 168647
+  },
+  "Unbeaten Tracks in Japan": {
+   "id": 2184,
+   "words": 118399
+  },
+  "The Golden Chersonese and the Way Thither": {
+   "id": 3412,
+   "words": 119999
+  },
+  "Glimpses of Unfamiliar Japan": {
+   "id": 8130,
+   "words": 98525
+  },
+  "Travels in Tartary, Thibet and China": {
+   "id": 32747,
+   "words": 125674
+  },
+  "A Thousand Miles up the Nile": {
+   "id": 70565,
+   "words": 189843
+  },
+  "Missionary Travels and Researches in South Africa": {
+   "id": 1039,
+   "words": 304997
+  },
+  "How I Found Livingstone": {
+   "id": 5157,
+   "words": 162552
+  },
+  "West African Studies": {
+   "id": 38870,
+   "words": 202135
+  },
+  "The Lake Regions of Central Africa": {
+   "id": 66813,
+   "words": 153269
+  },
+  "American Notes": {
+   "id": 675,
+   "words": 104417
+  },
+  "The Oregon Trail": {
+   "id": 1015,
+   "words": 129288
+  },
+  "Domestic Manners of the Americans": {
+   "id": 10345,
+   "words": 114788
+  },
+  "Around the World on a Bicycle": {
+   "id": 13749,
+   "words": 175599
+  },
+  "A Voyage in the Sunbeam": {
+   "id": 29778,
+   "words": 134775
+  },
+  "A Journey Round My Room": {
+   "id": 62519,
+   "words": 20221
+  },
   "Don Quijote [es]": {
    "id": 2000,
    "words": 383633
@@ -5807,6 +5895,8 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "Bagh O Bahar",
   "The Fireside Sphinx",
   "Meditations on First Philosophy",
+  "A Lady’s Voyage Round the World",
+  "Around the World in Seventy-Two Days",
   "Poesías [es]"
  ]
 };
