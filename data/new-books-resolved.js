@@ -1,7 +1,7 @@
 // Written by scripts/new-books.mjs (the "New books" workflow): the checked Gutenberg number and word count of
 // each book in data/new-books.js, keyed by title. Books listed as missing could not be found. Do not edit by hand.
 window.ATHENAEUM_NEW_BOOKS_RESOLVED={
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "books": {
   "The Moonstone": {
    "id": 155,
@@ -4147,6 +4147,42 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "source": "wikisource",
    "page": "https://ar.wikisource.org/wiki/%D9%83%D8%AA%D8%A7%D8%A8_%D9%81%D9%8A_%D8%A7%D9%84%D8%A3%D8%B5%D9%88%D9%84_%D8%A7%D9%84%D9%87%D9%86%D8%AF%D8%B3%D9%8A%D8%A9"
   },
+  "Essays of Michel de Montaigne": {
+   "id": 3600,
+   "words": 526481
+  },
+  "Discourse on the Method": {
+   "id": 59,
+   "words": 23060
+  },
+  "A Treatise of Human Nature": {
+   "id": 4705,
+   "words": 225910
+  },
+  "An Enquiry Concerning Human Understanding": {
+   "id": 9662,
+   "words": 57266
+  },
+  "Dialogues Concerning Natural Religion": {
+   "id": 4583,
+   "words": 35951
+  },
+  "A Treatise Concerning the Principles of Human Knowledge": {
+   "id": 4723,
+   "words": 37185
+  },
+  "Three Dialogues between Hylas and Philonous": {
+   "id": 4724,
+   "words": 36562
+  },
+  "Novum Organum": {
+   "id": 45988,
+   "words": 91372
+  },
+  "The Problems of Philosophy": {
+   "id": 5827,
+   "words": 43143
+  },
   "Don Quijote [es]": {
    "id": 2000,
    "words": 383633
@@ -5770,6 +5806,7 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "Alberuni’s India",
   "Bagh O Bahar",
   "The Fireside Sphinx",
+  "Meditations on First Philosophy",
   "Poesías [es]"
  ]
 };
