@@ -240,8 +240,8 @@
       return canvasTexture((ctx,w,h)=>{
         ctx.fillStyle='#14161a';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#b48a45';ctx.lineWidth=10;ctx.strokeRect(6,6,w-12,h-12);
         ctx.fillStyle='#e8dcb8';ctx.textAlign='center';ctx.font='bold 52px Georgia';ctx.fillText('SAILINGS',w/2,70);ctx.font='italic 24px Georgia';ctx.fillStyle='#c7b78f';ctx.fillText('from the books on these shelves',w/2,104);
-        const cols=[40,300,520,900,1010];ctx.textAlign='left';ctx.font='bold 22px Georgia';ctx.fillStyle='#b48a45';['VESSEL','FROM','FOR','SAILED','REMARKS'].forEach((t,i)=>ctx.fillText(t,cols[i],146));
-        ctx.font='26px "Courier New", monospace';SAILINGS.forEach((row,r)=>{const y=190+r*42;ctx.fillStyle='rgba(255,255,255,.04)';if(r%2)ctx.fillRect(24,y-30,w-48,42);row.forEach((t,i)=>{ctx.fillStyle=i===4&&t==='NOT EXPECTED'?'#d8644a':'#efe6c8';ctx.fillText(t,cols[i],y)})});
+        const cols=[36,236,410,800,900];ctx.textAlign='left';ctx.font='bold 22px Georgia';ctx.fillStyle='#b48a45';['VESSEL','FROM','FOR','SAILED','REMARKS'].forEach((t,i)=>ctx.fillText(t,cols[i],146));
+        ctx.font='22px "Courier New", monospace';SAILINGS.forEach((row,r)=>{const y=190+r*42;ctx.fillStyle='rgba(255,255,255,.04)';if(r%2)ctx.fillRect(24,y-30,w-48,42);row.forEach((t,i)=>{ctx.fillStyle=i===4&&t==='NOT EXPECTED'?'#d8644a':'#efe6c8';ctx.fillText(t,cols[i],y)})});
       },1280,540);
     }
     function posterTexture(kind){
