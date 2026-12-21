@@ -1,7 +1,7 @@
 // Written by scripts/daily-room.mjs (the nightly "Room of the Day" workflow): the checked book lists for the
 // days around today, keyed by the schedule date in data/daily-rooms.js. Do not edit by hand.
 window.ATHENAEUM_DAILY_RESOLVED={
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "days": {
   "2026-09-25": {
    "books": [
@@ -498,57 +498,57 @@ window.ATHENAEUM_DAILY_RESOLVED={
    ],
    "missing": []
   },
-  "2026-10-28": {
+  "2026-10-04": {
    "books": [
     {
-     "id": 83,
-     "title": "From the Earth to the Moon",
+     "id": 2701,
+     "title": "Moby-Dick",
+     "author": "Herman Melville"
+    },
+    {
+     "id": 2055,
+     "title": "Two Years Before the Mast",
+     "author": "Richard Henry Dana"
+    },
+    {
+     "id": 1074,
+     "title": "The Sea-Wolf",
+     "author": "Jack London"
+    },
+    {
+     "id": 2186,
+     "title": "Captains Courageous",
+     "author": "Rudyard Kipling"
+    },
+    {
+     "id": 1142,
+     "title": "Typhoon",
+     "author": "Joseph Conrad"
+    },
+    {
+     "id": 120,
+     "title": "Treasure Island",
+     "author": "Robert Louis Stevenson"
+    },
+    {
+     "id": 6629,
+     "title": "Mr. Midshipman Easy",
+     "author": "Frederick Marryat"
+    },
+    {
+     "id": 151,
+     "title": "The Rime of the Ancient Mariner",
+     "author": "Samuel Taylor Coleridge"
+    },
+    {
+     "id": 1356,
+     "title": "The Cruise of the Cachalot",
+     "author": "Frank T. Bullen"
+    },
+    {
+     "id": 164,
+     "title": "Twenty Thousand Leagues under the Sea",
      "author": "Jules Verne"
-    },
-    {
-     "id": 16457,
-     "title": "Around the Moon",
-     "author": "Jules Verne"
-    },
-    {
-     "id": 1013,
-     "title": "The First Men in the Moon",
-     "author": "H. G. Wells"
-    },
-    {
-     "id": 1633,
-     "title": "The Brick Moon, and Other Stories",
-     "author": "Edward Everett Hale"
-    },
-    {
-     "id": 1607,
-     "title": "A Journey in Other Worlds",
-     "author": "John Jacob Astor"
-    },
-    {
-     "id": 19103,
-     "title": "The Discovery of a World in the Moone",
-     "author": "John Wilkins"
-    },
-    {
-     "id": 46547,
-     "title": "A Voyage to the Moon",
-     "author": "Cyrano de Bergerac"
-    },
-    {
-     "id": 19141,
-     "title": "Edison's Conquest of Mars",
-     "author": "Garrett Putman Serviss"
-    },
-    {
-     "id": 10165,
-     "title": "Across the Zodiac",
-     "author": "Percy Greg"
-    },
-    {
-     "id": 43835,
-     "title": "Lumen",
-     "author": "Camille Flammarion"
     }
    ],
    "missing": []
