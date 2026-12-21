@@ -5,17 +5,21 @@
 //
 // A brass "now playing" card stays on screen while the reader walks about, the place in every recording is
 // remembered, the phone's lock screen shows the controls, and the room sounds dip while someone is reading
-// aloud. If a chapter cannot be reached, the card says so and nothing else changes.
+// aloud. If a chapter cannot be reached, it is tried once more and then the card says so; nothing ever leaves the
+// page. The recordings are LibriVox's, read by volunteers and in the public domain, and the card says so.
 (function(){
   'use strict';
 
   window.createAudiobookPlayer=function({onChange,analytics,notice}={}){
     const index=window.ATHENAEUM_AUDIOBOOKS||{},SPEEDS=[1,1.25,1.5,.8],STORE='athenaeum-listening';
     const audio=new Audio();audio.preload='none';
-    const cache=new Map();let book=null,recording=null,chapter=0,speed=1,state='idle',card=null,saveTimer=0;
+    const cache=new Map();let book=null,recording=null,chapter=0,speed=1,state='idle',card=null,saveTimer=0,retried=-1,retryTimer=0;
     const store={read(){try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch(error){return {}}},write(value){try{localStorage.setItem(STORE,JSON.stringify(value))}catch(error){}}};
 
     function entryFor(target){const id=target?.id;return id&&index[id]?{seconds:index[id][0],reader:index[id][1],chapters:index[id][2]}:null}
+    function about(target){const entry=entryFor(target);return entry?{reader:entry.reader,seconds:entry.seconds,chapters:entry.chapters,length:length(entry.seconds)}:null}
+    // The chapter lists give www.archive.org's download address, which redirects; archive.org's own is one step shorter.
+    const direct=url=>String(url).replace(/^https?:\/\/(?:www\.)?archive\.org\//,'https://archive.org/');
     function length(seconds){const hours=Math.floor(seconds/3600),minutes=Math.round(seconds%3600/60);return hours?`${hours} h ${String(minutes).padStart(2,'0')} min`:`${Math.max(1,minutes)} min`}
     function label(target){const entry=entryFor(target);if(!entry)return '';if(book===target&&state!=='idle')return state==='playing'?'Pause reading aloud':'Resume reading aloud';return `Listen · ${length(entry.seconds)}`}
     async function load(target){if(cache.has(target.id))return cache.get(target.id);const response=await fetch(`data/audio/${target.id}.json`);if(!response.ok)throw new Error('No chapter list');const data=await response.json();cache.set(target.id,data);return data}
@@ -43,8 +47,8 @@
     function render(){
       const c=ensureCard();c.classList.toggle('hidden',state==='idle');if(state==='idle'){onChange?.();return}
       const current=recording?.chapters[chapter];c.querySelector('.np-book').textContent=book.title;
-      c.querySelector('.np-chapter').textContent=state==='loading'?'Finding the recording…':state==='error'?'This recording could not be reached just now.':current?`${current.title} · ${chapter+1} of ${recording.chapters.length}`:'';
-      c.querySelector('.np-reader').textContent=current?.reader?`Read by ${current.reader} · LibriVox`:'LibriVox';
+      c.querySelector('.np-chapter').textContent=state==='loading'?'Finding the recording…':state==='error'?'This chapter could not be reached from the Internet Archive just now. Press ▶ to try again.':current?`${current.title} · ${chapter+1} of ${recording.chapters.length}`:'';
+      c.querySelector('.np-reader').textContent=current?.reader?`Read by ${current.reader} for LibriVox · a volunteer recording in the public domain`:'A LibriVox recording · read by volunteers, in the public domain';
       const play=c.querySelector('.np-play');play.textContent=state==='playing'?'⏸':'▶';play.setAttribute('aria-label',state==='playing'?'Pause':'Play');play.title=state==='playing'?'Pause (L)':'Play (L)';
       c.querySelector('.np-speed').textContent=`${speed}×`;c.querySelector('.np-prev').disabled=!recording||chapter<=0;c.querySelector('.np-next').disabled=!recording||chapter>=recording.chapters.length-1;
       c.classList.toggle('np-error',state==='error');
@@ -56,9 +60,11 @@
     // ---------- playback ----------
     function playChapter(index,from=0){
       if(!recording)return;chapter=Math.max(0,Math.min(recording.chapters.length-1,index));const entry=recording.chapters[chapter];
-      audio.src=entry.url;audio.playbackRate=speed;const begin=()=>{if(from>0){try{audio.currentTime=from}catch(error){}}audio.removeEventListener('loadedmetadata',begin)};audio.addEventListener('loadedmetadata',begin);
-      state='loading';render();audio.play().then(()=>{state='playing';render()}).catch(error=>{if(error?.name==='NotAllowedError'){state='paused';render()}else{state='error';render()}});
+      clearTimeout(retryTimer);retryTimer=0;audio.src=direct(entry.url);audio.playbackRate=speed;const begin=()=>{if(from>0){try{audio.currentTime=from}catch(error){}}audio.removeEventListener('loadedmetadata',begin)};audio.addEventListener('loadedmetadata',begin);
+      state='loading';render();audio.play().then(()=>{state='playing';render()}).catch(error=>{if(error?.name==='NotAllowedError'){state='paused';render()}else failed()});
     }
+    // A chapter that will not load is tried once more, quietly, before the card owns up.
+    function failed(){if(state==='idle'||!recording||retryTimer)return;if(retried!==chapter){retried=chapter;const at=chapter,from=audio.currentTime||0;state='loading';render();retryTimer=setTimeout(()=>{retryTimer=0;if(recording&&chapter===at&&state==='loading')playChapter(at,from)},1500);return}state='error';render()}
     async function start(target,{heading}={}){
       if(!entryFor(target))return false;
       if(book===target&&state!=='idle'){toggle();return true}
@@ -70,14 +76,14 @@
       else if(place)playChapter(place.chapter,place.time);else playChapter(0);
       analytics?.track('Audiobook Played');return true;
     }
-    function toggle(){if(state==='idle'||!recording)return;if(state==='playing'){audio.pause();state='paused';savePlace();render()}else{audio.play().then(()=>{state='playing';render()}).catch(()=>{state='error';render()})}}
+    function toggle(){if(state==='idle'||!recording)return;if(state==='error'){retried=-1;playChapter(chapter,audio.currentTime||0);return}if(state==='playing'){audio.pause();state='paused';savePlace();render()}else{audio.play().then(()=>{state='playing';render()}).catch(()=>{state='error';render()})}}
     function step(direction){if(!recording)return;savePlace();playChapter(chapter+direction)}
     function stop_(){savePlace();audio.pause();audio.removeAttribute('src');audio.load();state='idle';book=null;recording=null;render()}
 
     audio.addEventListener('ended',()=>{if(recording&&chapter<recording.chapters.length-1)playChapter(chapter+1);else{const all=store.read();if(book)delete all[book.id];store.write(all);state='paused';render()}});
-    audio.addEventListener('error',()=>{if(state!=='idle'&&audio.getAttribute('src')){state='error';render()}});
+    audio.addEventListener('error',()=>{if(state!=='idle'&&audio.getAttribute('src'))failed()});
     audio.addEventListener('timeupdate',()=>{progress();const now=performance.now();if(now-saveTimer>5000){saveTimer=now;savePlace()}});
-    audio.addEventListener('waiting',()=>{if(state==='playing'){card?.classList.add('np-buffering')}});audio.addEventListener('playing',()=>card?.classList.remove('np-buffering'));
+    audio.addEventListener('waiting',()=>{if(state==='playing'){card?.classList.add('np-buffering')}});audio.addEventListener('playing',()=>{card?.classList.remove('np-buffering');if(retried===chapter)retried=-1});
     if('mediaSession'in navigator)try{navigator.mediaSession.setActionHandler('play',toggle);navigator.mediaSession.setActionHandler('pause',toggle);navigator.mediaSession.setActionHandler('previoustrack',()=>step(-1));navigator.mediaSession.setActionHandler('nexttrack',()=>step(1))}catch(error){}
     window.addEventListener('pagehide',savePlace);
     // L pauses and resumes, Shift+L stops, from anywhere in the library (the mouse is often steering the view,
@@ -87,7 +93,7 @@
     const reader=document.getElementById('reader');if(reader&&window.MutationObserver){const sync=()=>document.body.classList.toggle('reader-open',!reader.classList.contains('hidden'));new MutationObserver(sync).observe(reader,{attributes:true,attributeFilter:['class']});sync()}
 
     function setVolume(level){if(Math.abs(audio.volume-level)>.01)audio.volume=level}
-    return {available:target=>!!entryFor(target),label,start,toggle,stop:stop_,setVolume,get playing(){return state==='playing'},get active(){return state!=='idle'},get book(){return book},
+    return {available:target=>!!entryFor(target),about,label,start,toggle,stop:stop_,setVolume,get playing(){return state==='playing'},get active(){return state!=='idle'},get book(){return book},
       get count(){return Object.keys(index).length},chapterNumber,chapterFor};
   };
 })();
