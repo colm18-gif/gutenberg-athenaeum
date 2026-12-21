@@ -1404,17 +1404,13 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   none: fifteen whole pages of the Polona copy of Macmillan's 1907 edition, fetched by `scripts/fetch-maps.mjs` as
   `tenniel-*` (entries marked `commons`, which the test checks against `pictures.json`). Not yet chosen: Tom Sawyer, Huckleberry Finn, the Jungle Book (its 1908
   Detmold plates are not public domain everywhere).
-- Ask the librarian (21 December 2026, after a library wrote that the button took no questions, that a book sent them
-  out to Project Gutenberg and that listening seemed to lead off the site): the button on a book in hand opens a card
-  (`#askCard`, `openAskCard` in game.js) with the book's note kept on screen (and its English, for the Ukrainian books),
-  the edition it was transcribed from, three questions the library answers from what it knows (where the text comes
-  from and what public domain means there, whether it has a LibriVox recording, what else it has by the author;
-  `askAnswers`), Listen, and Write to the librarian about this book, which opens the visitors' book's private letter
-  with the book's title as its first line (`writeToLibrarian(locale,{text})`). The reader's source link, About this
-  edition, now opens the book's own page in the library (named by `book-page-name.js`, shared with
-  `scripts/book-pages.mjs`; asked for once with HEAD, falling back to the source's own page). The audiobook player
-  streams from `https://archive.org/download/` directly, tries a failed chapter once more after 1.5 s, then says it
-  could not be reached (▶ tries again), and credits LibriVox's volunteers and the public domain. Never send a reader
+- Ask the librarian (21 December 2026, after a library wrote that a book sent them out to Project Gutenberg and that
+  listening seemed to lead off the site): the button on a book in hand shows its note for a few seconds, as it always
+  has (a card with questions and a letter was tried the same day and taken out again at the owner's wish: too busy).
+  The reader's source link, About this edition, opens the book's own page in the library (named by `book-page-name.js`,
+  shared with `scripts/book-pages.mjs`; asked for once with HEAD, falling back to the source's own page). The audiobook
+  player streams from `https://archive.org/download/` directly, tries a failed chapter once more after 1.5 s, then says
+  it could not be reached (▶ tries again), and credits LibriVox's volunteers and the public domain. Never send a reader
   off the page to listen (`ask-librarian.test.cjs`).
 - Plain text: `read.html?book=ID` shows any book as one readable page (linked from every book page and the reader). Reading
   cards (`reading-card.js`, `/card` on the visitors' book worker) carry bookmarks between devices by a four-word code.
