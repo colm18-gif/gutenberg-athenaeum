@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import zlib from 'node:zlib';
+import {createRequire} from 'node:module';
 import {ANTHOLOGY,POEMS} from './anthology.mjs';
 import {ROOM_LANGUAGES,resolvedKey} from './new-books.mjs';
 
@@ -98,12 +99,8 @@ function roomsFrom(books){
 
 // ---------- the pages ----------
 const escape=text=>String(text??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-// Chinese and Arabic titles keep their characters (/book/24264-紅樓夢.html): a page name of pinyin would mean nothing to their readers.
-// Ukrainian titles and names are written in Latin letters in addresses, by Ukraine's official system (2010).
-const UK_LATIN={а:'a',б:'b',в:'v',г:'h',ґ:'g',д:'d',е:'e',є:'ie',ж:'zh',з:'z',и:'y',і:'i',ї:'i',й:'i',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'kh',ц:'ts',ч:'ch',ш:'sh',щ:'shch',ь:'',ю:'iu',я:'ia'},UK_FIRST={є:'ye',ї:'yi',й:'y',ю:'yu',я:'ya'};
-export const ukrainianLatin=text=>String(text).toLowerCase().replace(/зг/g,'zgh').replace(/[’'ʼ]/g,'').replace(/[а-щьюяєіїґ]/g,(ch,i,all)=>(i===0||!/[а-щьюяєіїґ]/.test(all[i-1]))&&UK_FIRST[ch]||UK_LATIN[ch]);
-export function slug(text){return (/[а-щьюяєіїґ]/i.test(text)?ukrainianLatin(text):String(text)).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,'').replace(/&/g,' and ').replace(/[^a-z0-9\p{Script=Han}\p{Script=Arabic}]+/gu,'-').replace(/^-+|-+$/g,'').slice(0,60).replace(/-+$/,'')||'book'}
-export const pageName=book=>`${book.id}-${slug(book.title)}.html`;
+// Page names come from book-page-name.js, which the library itself also loads to link a book to its page.
+export const {ukrainianLatin,slug,pageName}=createRequire(import.meta.url)('../book-page-name.js');
 export function readingTime(words,lang='en'){if(!words)return null;
   // Chinese is counted by the character (scripts/new-books.mjs); a reader takes in some 350 of them a minute.
   if(lang.startsWith('zh')){const m=Math.max(1,Math.round(words/350));if(m<15)return `${m} 分鐘`;const r=Math.round(m/5)*5;if(r<60)return `${r} 分鐘`;const h=Math.floor(r/60),rest=r%60;return rest?`${h} 小時 ${rest} 分鐘`:`${h} 小時`}

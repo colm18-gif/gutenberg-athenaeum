@@ -167,6 +167,6 @@
       setTimeout(()=>{const first=signedToday()?dialog.querySelector('.vb-signed button'):dialog.querySelector('input[name=name]');first?.focus()},50);
     }
     function close(){if(!open)return;open=false;dialog.classList.add('hidden');onClose()}
-    return {open:openBook,close,refresh,sign,write,writeToLibrarian(locale){openBook(locale);showLetter(true)},onChange(fn){listeners.push(fn)},get entries(){return entries.slice()},get loaded(){return loaded},get isOpen(){return open},PHRASES,COUNTRIES,countryName};
+    return {open:openBook,close,refresh,sign,write,writeToLibrarian(locale,{text}={}){openBook(locale);showLetter(true);const field=dialog?.querySelector('.vb-letter')?.elements?.text;if(field&&text&&!field.value.trim()){field.value=text;setTimeout(()=>{field.focus();field.setSelectionRange(field.value.length,field.value.length)},80)}},onChange(fn){listeners.push(fn)},get entries(){return entries.slice()},get loaded(){return loaded},get isOpen(){return open},PHRASES,COUNTRIES,countryName};
   };
 })();
