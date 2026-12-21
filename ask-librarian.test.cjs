@@ -27,19 +27,10 @@ test('the reader links a book to its page in the library, and only to a page tha
   assert.match(game,/bookPageFor\(book\)\.then\(page=>\{if\(page&&selected\?\.userData\?\.book===book\)\{source\.href=page/);
 });
 
-test('Ask the librarian opens a card that answers, and writes to the librarian',()=>{
-  for(const id of ['askCard','askCardTitle','askCardNote','askCardQuestions','askCardReply','askCardWrite','askCardListen','closeAskCard'])assert.match(html,new RegExp(`id="${id}"`),id);
+test('Ask the librarian gives the book\'s note, as it always did',()=>{
   assert.match(html,/id="askLibrarian">Ask the librarian</);
-  assert.match(game,/function askLibrarianAboutBook\(\)\{if\(!selected\)return;const book=selected\.userData\.book;openAskCard\(book\)/);
-  for(const q of ['Where does this text come from?','Can I listen to it?','What else does the library have by this author?'])assert(game.includes(`['${q}'`),q);
-  assert.match(game,/visitorsBook\.writeToLibrarian\(undefined,\{text:/,'the letter starts with the book');
-  assert.match(game,/\$\('#askCard'\)\?\.classList\.add\('hidden'\)/,'closing a card closes this one too');
-  assert.match(fs.readFileSync('visitors-book.js','utf8'),/writeToLibrarian\(locale,\{text\}=\{\}\)/);
-  assert.match(fs.readFileSync('styles.css','utf8'),/\.hidden#askCard\{display:none\}/);
-  // Its words claim only what is so: no promise that every text is kept, nor that a book is free everywhere.
-  const block=game.slice(game.indexOf('function askAnswers'),game.indexOf('function openAskCard'));
-  assert.match(block,/the rest are fetched from Gutenberg as you read/);assert.match(block,/check the law where you are/);
-  assert.doesNotMatch(block,/free everywhere|in every country/i);
+  assert.match(game,/function askLibrarianAboutBook\(\)\{if\(!selected\)return;[^\n]*showNotice\(text,bookTalkTimer\)/);
+  assert.doesNotMatch(html,/id="askCard"/,'the card with questions was taken out (too busy)');
 });
 
 function player({fails}){
