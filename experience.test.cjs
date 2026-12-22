@@ -286,8 +286,8 @@ test('reading-room seats face their shelves and benches use Gothic upholstery',(
 });
 
 test('visual repair pass keeps library materials and wayfinding legible',()=>{
-  assert.match(game,/const stairMasonry=[^\n]+map:masonryTex/);
-  assert.match(game,/fillTop=\.42\+i\*\.4/);
+  assert.doesNotMatch(game,/stairMasonry/);assert.match(game,/box\(5\.55,fillTop,\.76,hallWall/);
+  assert.match(game,/fillTop=\.36\+i\*\.4/);
   assert.match(game,/themeExitDoorMaterial/);
   assert.match(game,/fillText\('RETURN'/);
   assert.match(game,/returnRunnerMaterial/);
@@ -295,7 +295,7 @@ test('visual repair pass keeps library materials and wayfinding legible',()=>{
   assert.match(game,/realisticFlames/);
   assert.match(game,/LIGHT ANOTHER LAMP/);
   assert.match(game,/kind==='evidence-board'[^\n]+BOOT PRINT[^\n]+POCKET WATCH/);
-  assert.match(game,/roofStairUnderwall=box\(5\.65,6\.55,\.72,MAT\.stone,14\.25,3\.275,31\.08/);
+  assert.match(game,/box\(5\.74,6\.55,\.72,hallWall,14\.25,3\.275,31\.06/);
   assert.match(game,/for\(let i=0;i<14;i\+\+\)[^\n]+27\.15\+i\*\.72/);
   assert.match(game,/galleryPicture\(-51\.68,3\.5,-7\.15/);
   assert.match(game,/supportBox\.position\.set\(16\.9,0,16\.55\);supportBox\.rotation\.y=0;/,'the donation box stands in the corner by the gallery stair, facing the hall');
@@ -374,4 +374,14 @@ test("the librarian's office keeps its humour and its STAFF ONLY cupboard",()=>{
   const blades=office.match(/const BLADES=\[([^\]]+)\]/)[1].match(/'([^']+)'/g).map(q=>q.slice(1,-1));
   assert.equal(blades.length,2);for(const q of blades)assert.ok(text.includes(q),q);
   const cards=[...office.matchAll(/Enemies of Books: “([^”]+)”/g)];assert.ok(cards.length>=1);for(const q of cards)assert.ok(blades.includes(q[1]),q[1]);
+});
+
+test('the Grand Hall’s side walls are whole, and the secret portrait hangs and opens on the gallery only',()=>{
+  // Each run of wall beside a wing door meets the door's jamb, the next piece of wall and the lintel over it.
+  const pieces=[...game.matchAll(/addBox\(\.5,7\.9,([\d.]+),hallWall,x,3\.95,(-?[\d.]+)\)/g)].map(m=>[+m[2]-m[1]/2,+m[2]+m[1]/2]);
+  assert.equal(pieces.length,2);assert(pieces[0][0]<=-9&&pieces[0][1]>=-4&&pieces[1][0]<=4&&pieces[1][1]>=10);
+  const [,y,z,w,h]=game.match(/secretPortrait=painting\(18\.65,([\d.]+),([\d.]+),([\d.]+),([\d.]+)/).map(Number);
+  assert(y-h/2-.23>5.15,'its frame stands above the gallery floor');assert(y+h/2+.23<9.4,'and under the ceiling');
+  assert(z-.23<18.9&&z+w+.23>21.1,'it covers the opening behind it');
+  assert.match(game,/collider\(x,20,\.5,2\.2,'wall under the gallery',-Infinity,2\.5\)/);
 });
