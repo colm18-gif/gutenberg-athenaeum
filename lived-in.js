@@ -237,7 +237,7 @@ window.createLivedIn=function({THREE,scene,interactables,canvasTexture,bookMater
 
   // ── 6. Wear in front of the doors readers use most ─────────────────────────────────────────────────────────────
   // [x, z of the door, x, z a step into the hall]: the same doors exploration.js knows, and the two wings.
-  const WORN=[[-8.3,30.45,-8.3,29.1],[-4.5,30.45,-4.5,29.1],[0,30.45,0,29.1],[8.6,30.45,8.6,29.1],[-18.72,12.9,-17.4,12.9],[-18.72,-14.5,-17.4,-14.5],[18.72,-24.25,17.4,-24.25],[-19,0,-17,0],[19,0,17,0],[-19,0,-21,0],[19,0,21,0]];
+  const WORN=[[-8.3,30.45,-8.3,29.1],[-4.5,30.45,-4.5,29.1],[0,30.45,0,29.1],[8.6,30.45,8.6,29.1],[-18.72,12.9,-17.4,12.9],[-18.72,-14.5,-17.4,-14.5],[-18.72,-8.2,-17.4,-8.2],[18.72,-24.25,17.4,-24.25],[-19,0,-17,0],[19,0,17,0],[-19,0,-21,0],[19,0,21,0]];
   const wearTex=canvasTexture((c,W,H)=>{const g=c.createRadialGradient(W/2,H/2,0,W/2,H/2,W/2);g.addColorStop(0,'rgba(226,200,160,.2)');g.addColorStop(.55,'rgba(226,200,160,.1)');g.addColorStop(1,'rgba(236,206,160,0)');c.fillStyle=g;c.fillRect(0,0,W,H)},64,64);own.push(wearTex);
   const wearMat=new THREE.MeshBasicMaterial({map:wearTex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});own.push(wearMat);
   const wearGeo=geo(new THREE.PlaneGeometry(1,1));

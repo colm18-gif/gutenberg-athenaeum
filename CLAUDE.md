@@ -1071,10 +1071,17 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Its credit names who holds the original or the copy photographed (`HOLDERS`, from each file's Source on Commons,
   which `scripts/fetch-maps.mjs` keeps in `maps.json` as `credit`), and the Hereford Mappa Mundi's points to the Mappa
   Mundi Trust's own site (29 November 2026, suggested by a map curator).
-  Signposted from the Grand Hall (18 December 2026, the owner's wish: its door is in the west wing, out of the hall's sight):
-  Waldseemüller's map hangs at its real size on the hall's west wall above the card catalogue, south of the wing's door
-  (`HALL_MAP`, `buildHallMap`, built at startup and kept; its brass plate (over it, clear of the catalogue's sign) and card say how many more hang within and the way;
-  LOOK CLOSELY opens it in the viewer), a glazed sidelight beside the room's door in the wing shows a drawn glimpse of the
+  Its way in from the Grand Hall (22 December 2026, the owner's wish; `map-door.js`, `map-door.test.cjs`): a folded map in
+  worn cloth covers on the hall's west wall between the west wing's books and the Room of the Day (`AT`, x −18.7, z −8.2),
+  which unfolds as a reader comes up the aisle (`NEAR` 9 m) into Mercator's map of 1569, 6.2 m wide, along the real joins
+  of its eighteen sheets (`PX`, `foldsAt`, `place`: one mesh for the engraving, one for its cloth back, positions worked out
+  only while it moves). Nearer, the four sheets under its middle (the Atlantic and Africa) open like doors on a picture of
+  the room (`assets/maps/hall-glimpse.jpg`, a render taken from inside the door); E or walking in goes through, and the
+  rest of the map opens Mercator in the viewer. It folds up once the reader is 15 m off. No light. Its pictures
+  (`mercator-hall.jpg` is the library's Mercator aged by hand) are fetched only within `FETCH`. The room's way out
+  goes back by whichever door the reader came in by (`via`, `hangExit`; a link counts as the hall). It took the place of
+  the Waldseemüller that hung over the card catalogue from 18 December. The west wing's door stays, and
+  a glazed sidelight beside the room's door in the wing shows a drawn glimpse of the
   hall (`SIDELIGHT`, no light), the ceiling's folded-map sign, Treasure Island among the fallen book's `LURES`, a line on the
   cover, and the globe's rumble in the room's ambience (`globe` in room-ambience.js), heard through the door until it is found. The images are public-domain files from
   Wikimedia Commons, fetched by `scripts/fetch-maps.mjs` (Map images workflow) into `assets/maps` (`<key>.jpg` for the
@@ -1479,7 +1486,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   catalogue positions) placed for the real time (`altAz`; the zenith in the middle, north to the north wall, east to the
   right of a reader facing north, `onCeiling`), redrawn every minute, with their names; the faint stars and the Milky Way
   are the library's own. Thirteen coffers over the hall's doors carry that door's sign (`SIGNS`: the harp over the Irish
-  Room, the sunflower over the International Wing, the cat over Clio's corner, the folded map over the west wing's door for
+  Room, the sunflower over the International Wing, the cat over Clio's corner, the folded map over the unfolding map for
   the Map Room beyond it…), each with a card saying where it leads.
   The hall's focus looks only at things within 7.6 m of their own position, so the signs and the sky's four picking
   planes stand at y 5 with their geometry raised to the ceiling, and carry `reach` 20.

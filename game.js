@@ -2917,11 +2917,11 @@ var verneVoyages;
       // Taking a book down in the Irish Room shows the librarian's note.
       const preIrishSelect=selectBook;selectBook=function(bm){const result=preIrishSelect(bm);const d=bm?.userData;if(d?.irish){const note=librarianNotes[d.book.id]||window.ATHENAEUM_EXTRA_NOTES?.[d.book.id];if(note)showNotice(`The librarian’s note: “${note}”`,11)}return result};
     }
-    // The Map Room (map-room.js), behind a door in the west wing's north wall: old maps of the world on every wall, each
+    // The Map Room (map-room.js), through the unfolding map on the hall's west wall (map-door.js) or a door in the west wing's north wall: old maps of the world on every wall, each
     // to be taken down and looked at closely, and shelves of voyages, mapmakers and lands that are not on any map.
     const mapRoom=window.createMapRoom?.({onMapViewed:key=>rememberPaper('map-'+key,false)?.text||'',doorKit:getDoorKit(),THREE,scene,MAT,player,interactables,registerSeat,canvasTexture,bookMaterial,showNotice,playSample,
       findBook:id=>books.find(b=>b.id===id),arrivals:{voyages:arrivalIds('map-voyages'),makers:arrivalIds('map-makers'),lands:arrivalIds('map-lands'),survey:arrivalIds('map-survey')},openLink:card=>openLinkCard(card),audio:()=>{startAudio();return audioCtx&&!muted?{ctx:audioCtx,master}:null},
-      analytics:window.libraryAnalytics,isHolding:()=>!!selected,
+      analytics:window.libraryAnalytics,isHolding:()=>!!selected,reducedMotion:()=>reducedMotion,
       onViewerOpen:()=>{dragging=false;for(const k in keys)keys[k]=false;touchMoveX=touchMoveY=0;player.vel.set(0,0,0);document.exitPointerLock?.()},onViewerClose:()=>requestLookLock(),
       move:(x,z,yaw)=>{finishTrainPass();for(const k in keys)keys[k]=false;touchMoveX=touchMoveY=0;touchSprint=false;player.pos.set(x,0,z);player.vel.set(0,0,0);player.yaw=yaw;player.pitch=0;lastSafePosition.copy(player.pos);camera.position.set(x,1.72,z);camera.rotation.set(0,yaw,0,'YXZ');camera.updateMatrixWorld();focus=null}
     });
@@ -3919,7 +3919,7 @@ var verneVoyages;
       // of the hall the reader has not yet taken, tail round her socks, facing the hall, and stays until they go through it
       // (or for a couple of minutes). She guards a door rather than refusing it. The way there is the night porter's grid
       // (exploration.js `routeTo`), so she goes round the shelves; until that is surveyed she has other errands.
-      const DOOR_WHAT={'within-room':'the card catalogue','mountain':'the moonlit painting','station-subway':'the steps down to the trains'};
+      const DOOR_WHAT={'within-room':'the card catalogue','mountain':'the moonlit painting','map-room':'the great folded map','station-subway':'the steps down to the trains'};
       const doorWhat=place=>DOOR_WHAT[place]||'the door to '+placeLabel(place).replace(/^The /,'the ');
       const route=(x,z)=>{const way=exploration?.routeTo?.(cat.position.x,cat.position.z,x,z);return way?way.map(([px,pz])=>new THREE.Vector3(px,0,pz)):null};
       const guardDoors=()=>(exploration?.doors||[]).filter(([place,,,ax,az])=>!placeKnown(place)&&Math.abs(ax)<18.6&&Math.abs(az)<30.6);

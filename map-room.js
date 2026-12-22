@@ -429,7 +429,7 @@
   window.ATHENAEUM_MAP_ROOM={MAPS,SIZES,HOLDERS,CARDS,HANG,TABLE,ELSEWHERE,ANNEX_HANG,MARKS,PROJECTIONS,GROUPS};
   window.createMapRoom=function(options){
     const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,doorKit=null,audio=()=>null,
-      base='assets/maps/',fetchJson=url=>fetch(url).then(r=>r.ok?r.json():{}),loadTexture=null,onViewerOpen=null,onViewerClose=null,onMapViewed=null,openLink=null}=options;
+      base='assets/maps/',fetchJson=url=>fetch(url).then(r=>r.ok?r.json():{}),loadTexture=null,onViewerOpen=null,onViewerClose=null,onMapViewed=null,openLink=null,reducedMotion=()=>false}=options;
     // In the west wing's north wall, between the wing's doorway from the Grand Hall and its bookcase.
     const DOOR={x:-21.4,z:-13.45,yaw:0};
     // The hall: 26 m by 20, its walls 10 m high under a coffered ceiling, with a dome over the middle and a gallery
@@ -556,26 +556,12 @@
     }
     const SIDELIGHT={x:-1.72,y:1.75};
 
-    // ---------- a foretaste in the Grand Hall ----------
-    // The door is in the west wing, out of sight of the hall, so one map hangs in the hall itself: Waldseemüller's, at its
-    // real size, on the west wall south of the wing's door, above the card catalogue, with a brass plate saying where the
-    // rest are. Built at startup and kept (its materials are not the room's own, so freeing the room leaves it).
-    const HALL_MAP={key:'waldseemuller',x:-18.66,y:2.78,z:5.95};
-    function buildHallMap(){
-      const key=HALL_MAP.key,[w,h]=SIZES[key].map(n=>n/100),b=.1,g=new THREE.Group();g.name='map-room-foretaste';g.position.set(HALL_MAP.x,HALL_MAP.y,HALL_MAP.z);g.rotation.y=Math.PI/2;scene.add(g);
-      const more=Object.keys(MAPS).length-1;
-      const data={type:'map-hall',key,title:'Waldseemüller’s world map, 1507, at its real size',author:`${MAPS[key][2]} It hangs here at its real size, ${fmt(w*100)} × ${fmt(h*100)}. ${more} more hang in the Map Room, a great hall of maps: through the great green book in this wall, the west wing, then the door in the wing’s north wall.`,action:'LOOK CLOSELY'};
-      const moulding=markDoor(add(new THREE.BoxGeometry(w+b*2,h+b*2,.06),new THREE.MeshStandardMaterial({color:0x2a1a0e,roughness:.6}),0,0,.03,g),data);
-      add(new THREE.BoxGeometry(w+b*.5,h+b*.5,.02),new THREE.MeshStandardMaterial({color:0xb08a44,roughness:.4,metalness:.6}),0,0,.065,g);
-      const faceMat=new THREE.MeshStandardMaterial({color:0xcdb88c,roughness:.95}),face=markDoor(add(new THREE.PlaneGeometry(w,h),faceMat,0,0,.08,g),data);
-      (loadTexture||((url,ok,fail)=>new THREE.TextureLoader().load(url,ok,undefined,fail)))(`${base}${key}-wall.jpg`,texture=>{texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;
-        face.material=new THREE.MeshStandardMaterial({map:texture,roughness:.9,emissive:0xffffff,emissiveMap:texture,emissiveIntensity:.11});faceMat.dispose()},()=>{});
-      const plate=canvasTexture((c,W,H)=>{const brass=c.createLinearGradient(0,0,0,H);brass.addColorStop(0,'#c9a45a');brass.addColorStop(1,'#8f6c2e');c.fillStyle=brass;c.fillRect(0,0,W,H);c.strokeStyle='#5a4018';c.lineWidth=5;c.strokeRect(7,7,W-14,H-14);
-        c.fillStyle='#2b1d0c';c.textAlign='center';c.textBaseline='middle';c.font=`bold ${Math.round(H*.4)}px Georgia`;c.fillText('THE MAP ROOM',W/2,H*.37,W-50);c.font=`bold ${Math.round(H*.25)}px Georgia`;c.fillText('THROUGH THE WEST WING',W/2,H*.75,W-50)},1536,384);
-      // Over the map, not under it: the card catalogue stands below its south end, and its sign hid the plate's.
-      const plaque=markDoor(add(new THREE.PlaneGeometry(2.4,.6),new THREE.MeshStandardMaterial({map:plate,roughness:.45,metalness:.35,emissive:0xffffff,emissiveMap:plate,emissiveIntensity:.14}),0,h/2+b+.4,.04,g),data);
-      return {g,face,moulding,data,plaque};
-    }
+    // ---------- the way in from the Grand Hall ----------
+    // The unfolding map (map-door.js) on the hall's west wall. The room's way out goes back to whichever door the reader
+    // came in by: the map, unless they came through the wing.
+    let via='hall';
+    const hallDoor=window.createMapDoor?.({THREE,MAT,scene,interactables,player,canvasTexture,playSample,base,loadTexture,reducedMotion,enter:()=>enter('hall'),
+      look:key=>{Promise.resolve(askManifest()).then(()=>viewer.open(key));playSample?.('pageTurn',.6,1);analytics?.track('Map Viewed',{map:key,from:'grand-hall'})}})||null;
 
     // ---------- the maps ----------
     // A frame is a dark moulding, a gilt slip and the map, all from unit shapes stretched to the map's own proportions;
@@ -807,10 +793,19 @@
       const lamp=new THREE.PointLight(0xffd49a,5.2,26,2);lamp.position.set(cx,7,cz);root.add(lamp);
       const wallLamp=new THREE.PointLight(0xffe0b0,3.6,16,2);wallLamp.position.set(cx,3.6,cz-d/2+3.4);root.add(wallLamp);
       const doorLamp=new THREE.PointLight(0xffd8a8,3,16,2);doorLamp.position.set(cx,3.4,cz+d/2-3.6);root.add(doorLamp);
-      // The door back to the west wing.
-      const exit={type:'map-exit',title:'Back to the west wing',author:'The wing, and the Grand Hall beyond it.',action:'RETURN'};
-      if(!doorKit?.hang(root,{data:exit,mark,x:cx,z:cz+d/2-.2,yaw:Math.PI,onward:'towards the Grand Hall',label:'THE WEST WING',own,...DOOR_LOOK}))mark(box(1.9,3.1,.16,own(new THREE.MeshStandardMaterial({color:DOOR_LOOK.color,roughness:.7})),cx,1.55,cz+d/2-.2,root),exit);
+      hangExit();
       scene.add(root);
+    }
+    // The door out, in the south wall: back to the Grand Hall through the map, or to the west wing for a reader who came
+    // that way. It is hung again, with the other plate, when a reader comes in by the other way.
+    let exitVia=null,exitGroup=null,exitParts=[];
+    function hangExit(){
+      if(!root||exitVia===via)return;const {cx,cz,d}=ROOM;
+      if(exitGroup){exitGroup.removeFromParent();for(const list of [interactables,ours])for(let i=list.length-1;i>=0;i--)if(exitParts.includes(list[i]))list.splice(i,1)}
+      exitVia=via;exitGroup=new THREE.Group();exitParts=[];root.add(exitGroup);const markExit=(object,data)=>{exitParts.push(object);return mark(object,data)};
+      const exit=via==='hall'?{type:'map-exit',title:'Back to the Grand Hall',author:'Out through the great map.',action:'RETURN'}:{type:'map-exit',title:'Back to the west wing',author:'The wing, and the Grand Hall beyond it.',action:'RETURN'};
+      const plate=via==='hall'?{label:'THE GRAND HALL'}:{onward:'towards the Grand Hall',label:'THE WEST WING'};
+      if(!doorKit?.hang(exitGroup,{data:exit,mark:markExit,x:cx,z:cz+d/2-.2,yaw:Math.PI,...plate,own,...DOOR_LOOK}))markExit(box(1.9,3.1,.16,own(new THREE.MeshStandardMaterial({color:DOOR_LOOK.color,roughness:.7})),cx,1.55,cz+d/2-.2,exitGroup),exit);
     }
     // ---------- for teaching: the projections, how maps were made, and maps from elsewhere ----------
     // In the open floor either side of the way in: the projections lectern and the case of instruments and printing in the
@@ -1014,8 +1009,8 @@
     }
 
     // ---------- doing things ----------
-    function enter(){
-      activate();const link=linkUsed?{}:LINK;linkUsed=true;playSample?.('doorOpen',.8,.96);
+    function enter(from='hall'){
+      via=from==='wing'||!hallDoor?'wing':'hall';activate();hangExit();const link=linkUsed?{}:LINK;linkUsed=true;playSample?.('doorOpen',.8,.96);
       if(OFFICE_ROOMS.includes(link.room)){move(ANNEX.cx,ANNEX.z0+1.6,Math.PI);showNotice('The Drawing Office, off the Map Room. On the left, maps of things: a faith, the compass, the climate, an army and the poor. On the right, the survey of Ireland. The arch behind you opens on the hall of maps.',11)}
       else{move(ROOM.cx,ROOM.cz+ROOM.d/2-1.4,0);
         showNotice('The Map Room. Below the gallery every map hangs at its real size: the wall maps ahead, the maps from books on the right, the charts drawn by hand on the left. The stair on the right goes up to the gallery, and the arch beside it to the Drawing Office. Near the door, the projections and the case of how maps were made on the right, maps from beyond Europe on the left. Look at any map to see it closely.',12)}
@@ -1024,9 +1019,10 @@
     }
     function interact(object){
       const data=object?.userData;if(!data||typeof data.type!=='string'||!data.type.startsWith('map-'))return false;
-      if(data.type==='map-door'){through(data,enter);return true}
+      if(data.type==='map-door'){through(data,()=>enter('wing'));return true}
+      if(hallDoor?.interact(object))return true;
+      if(data.type==='map-exit'&&via==='hall'){through(data,()=>{const s=hallDoor.leave();move(s.x,s.z,s.yaw);playSample?.('pageTurn',.7,.6);showNotice('The Grand Hall again, out of Mercator’s Atlantic.',4)});return true}
       if(data.type==='map-exit'){through(data,()=>{move(DOOR.x+Math.sin(DOOR.yaw)*1.9,DOOR.z+Math.cos(DOOR.yaw)*1.9,DOOR.yaw+Math.PI);playSample?.('doorOpen',.8,1);showNotice('The west wing again.',3)});return true}
-      if(data.type==='map-hall'){Promise.resolve(askManifest()).then(()=>viewer.open(data.key));playSample?.('pageTurn',.6,1);analytics?.track('Map Viewed',{map:data.key,from:'grand-hall'});return true}
       if(data.type==='map-view'){viewer.open(data.key);playSample?.('pageTurn',.6,1);return true}
       if(data.type==='map-globe'){const i=GLOBES.findIndex(g=>g.key===data.globe);if(spinning[i])spinning[i].speed=1.6;globeSound(data.globe);showNotice(`${data.title}: ${data.author}`,10);return true}
       if(data.type==='map-card'){showNotice(`${data.title}: ${data.author}`,10);return true}
@@ -1041,18 +1037,19 @@
       // Its lamps are marked freed, so the light budget lets them go.
       if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;unit=null;frames.length=0;spinning.length=0;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
-      for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;books.length=0;blockers.length=0;
+      for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;exitVia=null;exitGroup=null;exitParts=[];books.length=0;blockers.length=0;
     }
     function update(t){
-      const dt=Math.min(.1,Math.max(0,t-time));time=t;const inside=contains(player.pos.x,player.pos.z),near=Math.hypot(player.pos.x-DOOR.x,player.pos.z-DOOR.z)<PRELOAD;
+      const dt=Math.min(.1,Math.max(0,t-time));time=t;const inside=contains(player.pos.x,player.pos.z),near=Math.hypot(player.pos.x-DOOR.x,player.pos.z-DOOR.z)<PRELOAD||!!hallDoor&&hallDoor.open>.5&&hallDoor.wanted;
+      hallDoor?.update(dt);
       if(viewer.isOpen)activate();
       else if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate();
       else if(root&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==root))unload();
       // A globe given a turn slows to a stop.
       for(const s of spinning)if(s.speed>0){s.sphere.rotation.y+=s.speed*dt;s.speed=Math.max(0,s.speed-dt*.35)}
     }
-    buildDoor();const hallMap=buildHallMap();
-    return {hallMap,hallMapAt:HALL_MAP,sidelight:SIDELIGHT,contains,floorAt,allowed,interact,update,enter,unload,catalogue,viewer,door:DOOR,room:ROOM,eastShelf:EAST_SHELF,groups:GROUPS,records:RECORDS,maps:MAPS,sizes:SIZES,holders:HOLDERS,hang:HANG,table:TABLE,elsewhere:ELSEWHERE,projections:PROJECTIONS,teaching:{lectern:LECTERN,made:MADE,other:OTHER,plane:PLANE},annex:ANNEX,arch:ARCH,annexHang:ANNEX_HANG,office:OFFICE,marks:MARKS,order:ORDER,cards:CARDS,
+    buildDoor();
+    return {hallDoor,get via(){return via},sidelight:SIDELIGHT,contains,floorAt,allowed,interact,update,enter,unload,catalogue,viewer,door:DOOR,room:ROOM,eastShelf:EAST_SHELF,groups:GROUPS,records:RECORDS,maps:MAPS,sizes:SIZES,holders:HOLDERS,hang:HANG,table:TABLE,elsewhere:ELSEWHERE,projections:PROJECTIONS,teaching:{lectern:LECTERN,made:MADE,other:OTHER,plane:PLANE},annex:ANNEX,arch:ARCH,annexHang:ANNEX_HANG,office:OFFICE,marks:MARKS,order:ORDER,cards:CARDS,
       get projection(){return PROJECTIONS[projectionIndex]},
       gallery:GALLERY,stair:STAIR,galleryFloor:UP,globes:GLOBES,realSize,space,centreY,plateText,blockers:()=>blockers.slice(),
       get built(){return !!root},get books(){return books.slice()},get frames(){return frames.slice()},get manifest(){return manifest},zoneAt:(x,z)=>contains(x,z)?'map-room':null};
