@@ -69,7 +69,7 @@
     }
 
     const std=params=>new THREE.MeshStandardMaterial(params);
-    const colours={paper:std({color:0xe9dcc0,roughness:.95}),china:std({color:0xf1ece2,roughness:.4}),tea:std({color:0x6b3d1d,roughness:.2}),green:std({color:0x2e5b3a,roughness:.9}),wax:std({color:0xefe2c2,roughness:.7}),
+    const colours={paper:std({color:0xb3a27c,roughness:.95}),china:std({color:0xf1ece2,roughness:.4}),tea:std({color:0x6b3d1d,roughness:.2}),green:std({color:0x2e5b3a,roughness:.9}),wax:std({color:0xefe2c2,roughness:.7}),
       violet:std({color:0x6b4a9c,roughness:.8}),wool:std({color:0xa8483c,roughness:1}),metal:std({color:0x2b2b2b,roughness:.4,metalness:.5}),brolly:std({color:0x1f2a3a,roughness:.7}),ticket:std({color:0xd8b86a,roughness:.9})};
     const flameMaterial=new THREE.MeshBasicMaterial({color:0xffc062});
     function part(geometry,material,x,y,z,parent){const m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);parent.add(m);return m}
@@ -88,7 +88,7 @@
       ticket(g){box(.22,.004,.1,colours.ticket,0,.003,0,g)},
       notebook(g){box(.3,.02,.42,colours.paper,0,.01,0,g);const pencil=cyl(.008,.008,.34,colours.ticket,.22,.02,0,g,6);pencil.rotation.x=Math.PI/2},
       drawing(g){const map=canvasTexture((c,W,H)=>{c.fillStyle='#f3ecda';c.fillRect(0,0,W,H);c.strokeStyle='#2b2b2b';c.lineWidth=5;c.beginPath();c.ellipse(W/2,H*.62,W*.28,H*.2,0,0,7);c.stroke();c.beginPath();c.arc(W*.3,H*.42,W*.12,0,7);c.stroke();c.beginPath();c.moveTo(W*.22,H*.33);c.lineTo(W*.25,H*.22);c.lineTo(W*.29,H*.31);c.moveTo(W*.32,H*.31);c.lineTo(W*.37,H*.22);c.lineTo(W*.39,H*.33);c.stroke();c.fillStyle='#d9822b';c.font='bold 26px Comic Sans MS, cursive';c.textAlign='center';c.fillText('CLIO (ASLEEP)',W/2,H*.92)},256,256);
-        const sheet=part(new THREE.PlaneGeometry(.36,.36),std({map,roughness:1}),0,.004,0,g);sheet.rotation.x=-Math.PI/2},
+        const sheet=part(new THREE.PlaneGeometry(.36,.36),std({map,color:0x9a907c,roughness:1}),0,.004,0,g);sheet.rotation.x=-Math.PI/2},
       flower(g){part(new THREE.SphereGeometry(.03,8,6),colours.violet,0,.015,0,g).scale.y=.3;const stem=cyl(.004,.004,.16,colours.green,0,.006,.09,g,4);stem.rotation.x=Math.PI/2},
       slip(g){box(.1,.003,.2,colours.paper,0,.002,0,g)},
       knitting(g){part(new THREE.SphereGeometry(.07,10,8),colours.wool,0,.06,0,g);for(const a of [-.4,.1,.6]){const n=cyl(.005,.005,.36,colours.metal,.1,.03,0,g,5);n.rotation.set(Math.PI/2,0,a)}box(.16,.02,.12,colours.wool,.1,.02,.02,g)},

@@ -1510,7 +1510,10 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   moved from west of the rug to the south-east corner under the gallery, beside the Restoration Fund box and facing it
   (`LETTER_DESK`, x 14.4, z 25.6, turned to face east; `writingDesk` takes a rotation, and the seat's yaw and collider
   follow it), on a rug of its own, with a pigeonhole cabinet of letters against the east wall south of the box (clear of
-  the cupboard door's swing). Nothing stands north of z 23 there: the secret portrait swings open over that floor. Clio's
+  the cupboard door's swing). Nothing stands north of z 23 there: the secret portrait swings open over that floor. The letters in the pigeonholes, the reserved chair's
+  open book, and the pages on the desks and returns table are written on (22 December 2026, the owner's wish: they were bright and
+  blank): `writtenPaper` in game.js, four shared drawn materials (a printed page, a letter, two envelopes), aged and darker
+  than `MAT.paper`, whose strokes suggest words and spell none. Clio's
   pen errand now walks there on the porter's grid (`route`), and other-readers.js's spot on the desk moved with it.
 - The reserved chair (`RESERVED` in game.js, 19 December 2026, the owner's wish: the floor east of the rug was cluttered
   and its translucent ghost unappealing): A chair reserved for someone absent stands in the letter corner under the gallery,

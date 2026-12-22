@@ -1,7 +1,7 @@
 /* The Grand Hall's private correspondence desk: a letter handed to the reader's email app. */
 (()=>{
   'use strict';
-  window.createCorrespondenceDesk=function({THREE,MAT,desk,interactables,canvasTexture,onOpen,onClose}){
+  window.createCorrespondenceDesk=function({THREE,MAT,envelopePaper=MAT.paper,desk,interactables,canvasTexture,onOpen,onClose}){
     const address='libraryafterdark1@gmail.com',dialog=document.getElementById('correspondence'),form=document.getElementById('letterForm');
     const name=document.getElementById('letterName'),subject=document.getElementById('letterSubject'),message=document.getElementById('letterMessage'),status=document.getElementById('letterStatus'),copyText=document.getElementById('letterCopyText');
     const data={type:'correspondence-desk',title:'The correspondence desk',author:'A private letter to the keeper of The Library After Dark.',action:'WRITE A LETTER'};
@@ -12,9 +12,9 @@
     // Leather blotter, addressed stationery, sealed envelope, ink and a feather pen.
     const leather=new THREE.MeshStandardMaterial({color:0x243b31,roughness:.92});
     part(new THREE.BoxGeometry(1.6,.025,.96),leather,-.62,1.455,-.46);
-    const letterTex=canvasTexture((c,w,h)=>{c.fillStyle='#e8d9b5';c.fillRect(0,0,w,h);c.fillStyle='#47311d';c.textAlign='center';c.font='24px Georgia';c.fillText('To the keeper',w/2,55);c.font='18px Georgia';c.fillText('of The Library After Dark',w/2,85);c.strokeStyle='#a68b61';c.lineWidth=2;for(let y=132;y<h-25;y+=28){c.beginPath();c.moveTo(35,y);c.lineTo(w-35,y);c.stroke()}},384,384);
+    const letterTex=canvasTexture((c,w,h)=>{c.fillStyle='#b5a27a';c.fillRect(0,0,w,h);c.fillStyle='#35230f';c.textAlign='center';c.font='24px Georgia';c.fillText('To the keeper',w/2,55);c.font='18px Georgia';c.fillText('of The Library After Dark',w/2,85);c.strokeStyle='#84693f';c.lineWidth=2;for(let y=132;y<h-25;y+=28){c.beginPath();c.moveTo(35,y);c.lineTo(w-35,y);c.stroke()}},384,384);
     const paper=part(new THREE.PlaneGeometry(.72,.72),new THREE.MeshStandardMaterial({map:letterTex,roughness:.95}),-.62,1.48,-.43,true);paper.rotation.x=-Math.PI/2;paper.rotation.z=.08;
-    const envelope=part(new THREE.BoxGeometry(.48,.018,.3),MAT.paper,-1.23,1.49,-.73,true);envelope.rotation.y=-.12;
+    const envelope=part(new THREE.BoxGeometry(.48,.018,.3),envelopePaper,-1.23,1.49,-.73,true);envelope.rotation.y=-.12;
     const wax=new THREE.MeshStandardMaterial({color:0x782d30,roughness:.55});
     part(new THREE.CylinderGeometry(.065,.065,.02,12),wax,-1.23,1.511,-.73,true);
     const pen=part(new THREE.CylinderGeometry(.008,.014,.49,8),MAT.brass,.7,1.76,-.4,true);pen.rotation.z=-.28;
