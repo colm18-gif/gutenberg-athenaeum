@@ -1,7 +1,7 @@
 // Written by scripts/daily-room.mjs (the nightly "Room of the Day" workflow): the checked book lists for the
 // days around today, keyed by the schedule date in data/daily-rooms.js. Do not edit by hand.
 window.ATHENAEUM_DAILY_RESOLVED={
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "days": {
   "2026-09-25": {
    "books": [
@@ -553,57 +553,57 @@ window.ATHENAEUM_DAILY_RESOLVED={
    ],
    "missing": []
   },
-  "2026-10-29": {
+  "2026-10-05": {
    "books": [
     {
-     "id": 66451,
-     "title": "A Magician Among the Spirits",
-     "author": "Harry Houdini"
+     "id": 10136,
+     "title": "The Book of Household Management",
+     "author": "Isabella Beeton"
     },
     {
-     "id": 6133,
-     "title": "The Extraordinary Adventures of Arsène Lupin, Gentleman-Burglar",
-     "author": "Maurice Leblanc"
+     "id": 72482,
+     "title": "Modern Cookery for Private Families",
+     "author": "Eliza Acton"
     },
     {
-     "id": 439,
-     "title": "The Vital Message",
-     "author": "Arthur Conan Doyle"
+     "id": 69519,
+     "title": "A New System of Domestic Cookery",
+     "author": "Maria Eliza Ketelby Rundell"
     },
     {
-     "id": 47506,
-     "title": "The Coming of the Fairies",
-     "author": "Arthur Conan Doyle"
+     "id": 5434,
+     "title": "The Physiology of Taste",
+     "author": "Jean Anthelme Brillat-Savarin"
     },
     {
-     "id": 58057,
-     "title": "Modern Magic",
-     "author": "Professor Hoffmann"
+     "id": 65061,
+     "title": "The Boston Cooking-School Cook Book",
+     "author": "Fannie Merritt Farmer"
     },
     {
-     "id": 14275,
-     "title": "The Necromancers",
-     "author": "Robert Hugh Benson"
+     "id": 46,
+     "title": "A Christmas Carol",
+     "author": "Charles Dickens"
     },
     {
-     "id": 62779,
-     "title": "The Moon Hoax",
-     "author": "Richard Adams Locke"
+     "id": 730,
+     "title": "Oliver Twist",
+     "author": "Charles Dickens"
     },
     {
-     "id": 60766,
-     "title": "The Discoverie of Witchcraft",
-     "author": "Reginald Scot"
+     "id": 8102,
+     "title": "The Forme of Cury",
+     "author": "Samuel Pegge"
     },
     {
-     "id": 14317,
-     "title": "The Sorcery Club",
-     "author": "Elliott O'Donnell"
+     "id": 1400,
+     "title": "Great Expectations",
+     "author": "Charles Dickens"
     },
     {
-     "id": 10430,
-     "title": "Trips to the Moon",
-     "author": "Lucian of Samosata"
+     "id": 24407,
+     "title": "The Italian Cook Book",
+     "author": "Maria Gentile"
     }
    ],
    "missing": []
