@@ -19,3 +19,10 @@ test('the correspondence desk faces the reserved chair, clear of the portrait an
   assert.doesNotMatch(corner,/new THREE\.(Point|Spot|Directional)Light/,'no light of its own');
   assert.match(fs.readFileSync('other-readers.js','utf8'),/\{x:14\.85,y:1\.43,z:24\.3,yaw:-1\.37\}/,'other readers leave things on it where it is now');
 });
+test('the letters, the open book and the desk papers are written on, not blank (22 December 2026)',()=>{
+  const paper=game.slice(game.indexOf('const writtenPaper='),game.indexOf('const returnDeskGroups='));
+  assert.match(paper,/page:make/);assert.match(paper,/letter:make/);assert.match(paper,/envelopes:\[make/);assert.doesNotMatch(paper,/fillText/,'strokes that spell nothing');
+  const corner=game.slice(game.indexOf('const letterCorner='),game.indexOf('return {group:g,rug,cabinet:cab}'));
+  assert.match(corner,/writtenPaper\.envelopes/);assert.doesNotMatch(corner,/MAT\.paper/);
+  const book=game.slice(game.indexOf('const reservedBook='),game.indexOf('let next=4'));assert.match(book,/writtenPaper\.page/);assert.doesNotMatch(book,/MAT\.paper/);
+});
