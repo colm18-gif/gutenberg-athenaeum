@@ -1532,6 +1532,20 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   light, and no shadow in high contrast. The serendipity machine (by the west long bookcase, its dial to the fire)
   was dressed that day: plinth, cornice, corner columns, a gilt arch with an open book, a hand and two gears that turn
   (fast while the lever is pulled; `userData.turns` keeps them out of the static batches).
+- The serendipity machine's works (`serendipity-machine.js`, `serendipity-machine.test.cjs`, 22 December 2026, the owner's
+  wish: a Rube Goldberg machine across the whole back of the long bookcase). The cabinet, dial, lever and tray are still
+  game.js's `machine`; the module hangs the rest on the bare back of the three cases (z −17.45, facing the fire), in a
+  group turned to face the reader, so `u` runs to their right (world x is −u). The lever sends a brass ball up a glass
+  tube and along the top to the far end (`TUBE`); it rolls back (`TRACKS`) past three bells, a pair of scales, a paddle
+  wheel and a screw, over the archway under a globe, into a card catalogue and on to a date stamp, while a very small
+  librarian in a theatre turns one book down and lets the next through (the chosen book's own colour), which goes by tube
+  (`CAPSULE`) into the cabinet. About nine and a half seconds (`TIMES`, played at `RATE`); pulling again skips to the book,
+  less motion gives the old short pull, and leaving the hall finishes it. One pull in eight (`ERRATA_ODDS`, never the
+  first; `?errata`) the wheel drops the ball in the ERRATA box and an odd book comes (`ODD`, core list only). Every moving
+  part's place is worked out from the time alone (`pose(t, errata)`, which `?debug` can call as
+  `__athenaeum.serendipity.pose(9.2)` to look at one moment). Fixed parts are one mesh a material; no lights: the bulbs and
+  their glow are drawn; nothing is drawn while the reader is south of the bookcase. Keep it flat to the wood (0.6 m), keep
+  the archway clear, and keep dark space between the parts.
 - Door lamps and the hall's layout (`door-lamps.js`, 18 December 2026, the owner's wish, after an audit found the hall's
   doors small, dark and alike from where readers arrive, and the north half of the hall hidden from the rug). Each room's
   door off the hall and its wings (`DOORS`) has a brass bracket lamp either side (drawn shades and halos, no light), a
