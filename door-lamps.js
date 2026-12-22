@@ -13,6 +13,8 @@
   const DOORS=[
     ['austen',-18.7,12.9,H,'quill','THE AUSTEN ROOM','#4f7486',{}],
     ['daily',-18.7,-14.5,H,null,'',null,{under:false}],
+    // The unfolding map (map-door.js), 6.2 m wide and 4 m high: its lamps stand clear of its sides, its name over it.
+    ['map-hall',-18.7,-8.2,H,'map','THE MAP ROOM','#1f4f55',{lamps:3.42,y:5.45,under:false}],
     ['corridor',18.7,-24.25,-H,null,'',null,{}],
     ['periodicals',0,30.43,Math.PI,'paper','PERIODICALS','#6a2a22',{}],
     ['boathouse',-4.5,30.43,Math.PI,'boat','THE BOATHOUSE','#1f4a63',{}],
@@ -28,7 +30,7 @@
   // The journal's name for the place each door opens on (game.js's placeKnown). Until the reader has been through, the
   // light under the door is warmer and brighter and breathes, and its lamps glow stronger; once they have, it settles.
   const PLACES={austen:'austen-room',daily:'daily-room',corridor:'long-corridor',periodicals:'periodicals-room',boathouse:'boathouse',
-    irish:'irish-room',international:'international-wing','map-room':'map-room',english:'learners-room',evening:'evening-room',
+    irish:'irish-room',international:'international-wing','map-room':'map-room','map-hall':'map-room',english:'learners-room',evening:'evening-room',
     office:'librarian-office',staff:'afterdark-sorting',departures:'afterdark-departures'};
   // Colours of the leaves on the hall side, read by library-doors.js's readingRoom().
   window.LIBRARY_DOOR_COLOURS=Object.assign(window.LIBRARY_DOOR_COLOURS||{},{
@@ -51,6 +53,8 @@
       c.lineWidth=s*.015;c.strokeStyle=c.fillStyle;c.beginPath();c.arc(0,0,r*.72,0,7);c.stroke();c.font=`bold ${s*.1}px Georgia`;c.textAlign='center';c.textBaseline='middle';c.fillText('N',0,-r*1.18);c.restore()},
     book(c,s){c.beginPath();c.moveTo(s*.5,s*.36);c.quadraticCurveTo(s*.36,s*.28,s*.2,s*.32);c.lineTo(s*.2,s*.7);c.quadraticCurveTo(s*.36,s*.66,s*.5,s*.74);c.quadraticCurveTo(s*.64,s*.66,s*.8,s*.7);c.lineTo(s*.8,s*.32);c.quadraticCurveTo(s*.64,s*.28,s*.5,s*.36);c.fill();
       c.save();c.strokeStyle=c.back;c.lineWidth=s*.012;c.beginPath();c.moveTo(s*.5,s*.37);c.lineTo(s*.5,s*.72);c.stroke();for(const side of [-1,1])for(let r=0;r<5;r++){c.beginPath();c.moveTo(s*(.5+side*.06),s*(.42+r*.055));c.lineTo(s*(.5+side*.25),s*(.4+r*.055));c.stroke()}c.restore()},
+    map(c,s){const f=s*.14;for(let i=0;i<4;i++){const x=s*.22+i*f,d=i%2?s*.05:0,e=i%2?0:s*.05;c.globalAlpha=i%2?.78:1;c.beginPath();c.moveTo(x,s*.3+d);c.lineTo(x+f-s*.008,s*.3+e);c.lineTo(x+f-s*.008,s*.68+e);c.lineTo(x,s*.68+d);c.closePath();c.fill()}c.globalAlpha=1;
+      c.save();c.strokeStyle=c.back;c.lineWidth=s*.018;c.setLineDash?.([s*.035,s*.025]);c.beginPath();c.moveTo(s*.28,s*.6);c.quadraticCurveTo(s*.4,s*.38,s*.52,s*.52);c.quadraticCurveTo(s*.6,s*.6,s*.68,s*.44);c.stroke();c.restore()},
     moon(c,s){c.beginPath();c.arc(s*.46,s*.5,s*.24,0,7);c.fill();c.save();c.fillStyle=c.back;c.beginPath();c.arc(s*.56,s*.44,s*.21,0,7);c.fill();c.restore();
       const star=(x,y,r)=>{c.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-H,d=i%2?r*.42:r;c.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d)}c.fill()};star(s*.68,s*.6,s*.07);star(s*.74,s*.36,s*.045)}
   };

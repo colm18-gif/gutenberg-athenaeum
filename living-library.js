@@ -56,7 +56,7 @@
       }).filter(Boolean).sort((a,b)=>b.time-a.time).map(item=>item.book);
     }
     function conversations(explored){
-      const hint=()=>!explored.has('map-room')?'There is a door in the west wing’s north wall. Its maps are worth looking at closely.':!explored.has('periodicals-room')?'Beneath the entrance clock, the Periodicals Room keeps a press that still has work to do.':!explored.has('antipodes')?'The great globe in the Grand Hall has more to offer than a view of the surface.':'Take a look at the return slips. A journey sometimes leaves its paperwork behind.';
+      const hint=()=>!explored.has('map-room')?'The great map on the Grand Hall’s west wall unfolds for anyone who comes near, and there is a hall of maps behind it.':!explored.has('periodicals-room')?'Beneath the entrance clock, the Periodicals Room keeps a press that still has work to do.':!explored.has('antipodes')?'The great globe in the Grand Hall has more to offer than a view of the surface.':'Take a look at the return slips. A journey sometimes leaves its paperwork behind.';
       const found=[];
       if(read('athenaeum-durrow-found')==='1'||read('athenaeum-kells-found')==='1')found.push({id:'kells',label:'About the book under the turf',text:'You found the book under the turf. I had wondered whether anyone would notice that sod. Some books deserve to be looked at as carefully as they are read. '+hint()});
       if(explored.has('antipodes'))found.push({id:'antipodes',label:'About the journey through the Earth',text:'Back from the Antipodes? You have taken the longest possible shortcut. I hope you gave the southern stars a little of your time. '+hint()});

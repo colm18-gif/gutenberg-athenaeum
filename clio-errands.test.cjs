@@ -10,7 +10,7 @@ test('Clio guards a door of the hall the reader has not yet taken, and leaves on
   for(const [place] of inHall)assert.ok(labels.has(place),`${place} has a name in the journal for her notice`);
   assert.match(game,/const guardDoors=\(\)=>\(exploration\?\.doors\|\|\[\]\)\.filter\(\(\[place,,,ax,az\]\)=>!placeKnown\(place\)/,'only doors not yet taken');
   assert.match(game,/if\(placeKnown\(errand\.place\)\)\{errand\.t=0\}/,'she goes once the reader has been through');
-  assert.match(game,/DOOR_WHAT=\{'within-room':'the card catalogue','mountain':'the moonlit painting','station-subway':'the steps down to the trains'\}/,'the hall ways that are not doors are named for what they are');
+  assert.match(game,/DOOR_WHAT=\{'within-room':'the card catalogue','mountain':'the moonlit painting','map-room':'the great folded map','station-subway':'the steps down to the trains'\}/,'the hall ways that are not doors are named for what they are');
   assert.ok(HINTS,'hints exist');
 });
 

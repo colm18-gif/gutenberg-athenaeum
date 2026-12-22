@@ -24,7 +24,7 @@
   const DOORS=[
     ['irish-room',-8.3,30.45,-8.3,29.1],['boathouse',-4.5,30.45,-4.5,29.1],['periodicals-room',0,30.45,0,29.1],['international-wing',8.6,30.45,8.6,29.1],
     ['austen-room',-18.72,12.9,-17.4,12.9],['within-room',-18.45,7.3,-17.2,7.3],['daily-room',-18.72,-14.5,-17.4,-14.5],
-    ['map-room',-21.4,-13.45,-21.4,-12.2],['learners-room',-23,9.45,-23,8.2],['lost-property',-33.9,9.5,-33.9,8.2],
+    ['map-room',-18.7,-8.2,-17.2,-8.2],['learners-room',-23,9.45,-23,8.2],['lost-property',-33.9,9.5,-33.9,8.2],
     ['evening-room',21.8,9.45,21.8,8.2],['chance-room',40.2,7.72,40.2,6.4],['station-subway',14,-17.7,14,-13.4],
     ['mountain',-7.78,-29.93,-7.78,-28.4],['contested',56.5,-2,55.2,-2]
   ];
@@ -39,7 +39,7 @@
     'austen-room':['The Grand Hall’s west wall, between the gramophone and Spitzweg’s Bookworm.'],
     'within-room':['The card catalogue against the Grand Hall’s west wall. Pull more than one drawer.'],
     'daily-room':['The door at the north end of the Grand Hall’s west wall. It is a different room every day.'],
-    'map-room':['The west wing’s north wall. A great hall of maps, each at its real size.'],
+    'map-room':['The great folded map on the Grand Hall’s west wall, past the west wing’s doors. Go near, and let it unfold.'],
     'learners-room':['The west wing’s south wall, the green door.'],
     'lost-property':['Ring the bell at the book lift in the west wing’s south wall.'],
     'evening-room':['The east wing’s south wall, the red door.'],

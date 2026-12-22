@@ -60,7 +60,7 @@
     ['austen-room',-17.8,12.9,'quill','The quill','The door below in the west wall is the Austen Room.'],
     ['within-room',-17.8,7.3,'key','The key','The card catalogue below. Pull more than one drawer.'],
     ['daily-room',-17.8,-14.5,'moon','The moon','The door below at the north end of the west wall is a different room every day.'],
-    ['map-room',-17.8,0,'map','The map','Through the west wing below, the door in its north wall: the Map Room, where every map hangs at its real size.'],
+    ['map-room',-17.8,-8.2,'map','The map','The folded map on the wall below opens on the Map Room, a great hall of maps at their real size.'],
     ['clio',-17.8,-20.2,'cat','The cat','Below is Clio’s corner: her basket, her milk, her scratching post and her tin of treats. She is a princess.'],
     ['nights-courtyard',-11.5,-14,'lamp','The lamp','Below, by the fire, a carpet lies rolled and tied. Untie it.'],
     ['mountain',-7.78,-28.3,'mountain','The mountain','The painting below, on the north wall, is of a mountain by moonlight. Look closely.'],
