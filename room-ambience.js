@@ -281,7 +281,7 @@
       'portrait-room':{beds:[['air',.06]],events:[['whisper',1.4,.035],['creak',.7,.05]]},
       'tunnel':{beds:[['rumble',.12],['air',.05]],events:[['drip',9,.07]]},
       'archive':{beds:[['rumble',.08]],events:[['drip',4,.05],['whisper',.8,.03]]},
-      'below-catalogue':{beds:[['rumble',.13]],events:[['drip',12,.08],['thump',.5,.05]]},
+      'below-catalogue':{beds:[['rumble',.13]],events:[['drip',12,.08],['thump',.5,.05],['crackle',12,.03]]},
       'rabbit-room':{beds:[['air',.05]],ticks:[[.5,'tick',.05]],events:[['musicbox',1,.05]]},
       'afterdark-sorting':{beds:[['air',.05]],events:[['rustle',4,.05],['thump',.8,.04]]},
       'afterdark-departures':{beds:[['air',.06],['wind',.04]],events:[['bell',.3,.05],['rustle',1.5,.035]]},

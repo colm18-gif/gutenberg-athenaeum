@@ -1532,6 +1532,17 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   light, and no shadow in high contrast. The serendipity machine (by the west long bookcase, its dial to the fire)
   was dressed that day: plinth, cornice, corner columns, a gilt arch with an open book, a hand and two gears that turn
   (fast while the lever is pulled; `userData.turns` keeps them out of the static batches).
+- The cellar, Below the catalogue (`cellar.js`, `cellar.test.cjs`, 22 December 2026, the owner's wish: it was bare). game.js's
+  `buildBasement` still builds the shell, the desk with the redacted catalogue, the furnace, the bookcases, the ladder and
+  the door to the memory rooms; `furnishCellar`, called before the zone is registered so that it is freed with the rest,
+  gives it brick walls, a flagged floor and brick arches on four piers (`PIERS`), and: a rack of years laid down like wine
+  on the east wall (`VINTAGES`: UNCORK A YEAR opens a book first published in it; the year must be the book's own); the
+  furnace's front, its valves to rooms above (`DUCTS`) and a box of dead index cards to feed it; the drip bowls, each a
+  different note (`BOWLS`); the library's retired signs (`SIGNS`); roots through the vault with small unripe books on them,
+  kept clear of the sign WHAT LIES BENEATH. The secret is the ink well: WIND THE BUCKET brings up Verne's The Underground
+  City (1355, the library's own), left on the stool beside it, found for good (`athenaeum-cellar-well`; `?bucket`).
+  No lights added: the furnace's own light turned from green to firelight, the rest is drawn. Keep the way from the ladder
+  to the narrow door clear, for the earlier reader's footprints (exploration.js).
 - The serendipity machine's works (`serendipity-machine.js`, `serendipity-machine.test.cjs`, 22 December 2026, the owner's
   wish: a Rube Goldberg machine across the whole back of the long bookcase). The cabinet, dial, lever and tray are still
   game.js's `machine`; the module hangs the rest on the bare back of the three cases (z −17.45, facing the fire), in a
