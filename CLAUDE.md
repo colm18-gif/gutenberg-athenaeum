@@ -1431,6 +1431,11 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
 - Every chair, sofa and bench is one of the library's seats: build it with `chair()`/`sofa()`/`bench()` in game.js, or
   pass `registerSeat` into a room module and call it (with `bookIds`, an array of that room's books' numbers, not a function; push the parts
   onto the room's list so they are freed with it). `?debug` exposes `__athenaeum.seats`.
+- The Grand Hall's stair and the wall under the roof stair are the hall's own sandstone (`hallWall`; 22 December 2026, the
+  owner's wish: they were a dark drawn brick, `masonryTex`, that looked out of place), each stair block meeting the next. The
+  same day the wall beside each wing door was closed (a metre was missing at z 9 to 10, and a slit under the lintel, and the
+  outside showed), and the secret portrait, which had come down through the gallery floor, was hung on the gallery alone
+  (2.4 m by 3.6): the opening behind it is at gallery height and the wall below is whole.
 - The upper gallery runs along the Grand Hall's east side south of the stair (x 11–19, z 16 and beyond): `floorHeight` gives
   that floor as the gallery's (y 5) to a reader up there and as the hall's (y 0) to one on the ground (by the reader's own
   height), so the space under it is walkable; a ground-only collider stops readers at the stair's masonry. In its south-east
