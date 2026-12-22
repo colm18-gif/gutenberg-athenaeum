@@ -757,6 +757,20 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   on the platform's south wall (hung in the platform's group once the railway is built) leads back. The long way beyond
   the Repository stays. Footsteps in the subway are stone; on the platforms and in the train they are the library's
   ordinary ones (`footstepSurface` gives the railway no surface of its own, at the owner's wish). `?room=subway` (`station`, `trains`, `railway`, `night-train`).
+- The night railway's stops (`railway-stops.js`, `railway-stops.test.cjs`, 22 December 2026, the owner's wish: they were
+  dull, and the waiting train was hard to find). night-train.js still builds the floors, trains, doors, books, lamps and
+  conductors; `createRailwayStops` dresses each stop as the railway is built (each part belongs to its platform's group, so
+  only the reader's stop is drawn; `update` runs only the reader's zone). Every platform has a painted sky and country all
+  round (`backdrop`, radius 40) in place of blank walls. The train: its door stands on the runner at z −20, opposite the
+  reading room's door, open and lit, under a lit board, with light on the platform and steam; coming out of a reading room
+  the reader is put at its door facing the train (`move(cx+8.6,-20,Math.PI/2)`; keep it so). The train's windows are lit
+  (`litWindow`: brass panels used to stand in front of them). The Signal House: hills, a viaduct, a signal box, three
+  levers that work three signals; all three off, and the night mail crosses the viaduct. Tidebound Quay: a pier in the sea,
+  a harbour office, a boat, a lighthouse, and the tide clock, which sends the sea out (`TIDE`) and shows the old station
+  with its lamps lit, for about half a minute. The unmarked stop: drifting fog, a sign that tries on names (`NAMES`),
+  figures who fade as the reader comes near, a clock with no hands. The depot: a wall of glass on its own train
+  (`exteriorTrain(depot,260,false,true)`), racks of parcels, and a chute whose bell brings a parcel with a book from the
+  open shelves (`parcelBook` in game.js: never a hidden one). Benches facing the train are seats. No lights added.
 - The Railway Room (`railway-room.js`, x 3900, z −300, 12 m by 9 m; `?room=railway-room`, `railways`, `railway-books`,
   `waiting-room`, `signalman`; 5 December 2026, the owner's wish, for railway societies): the waiting room of a country
   junction on a winter night, through a green glazed door marked WAITING ROOM, under a double-faced enamel sign on a
