@@ -1523,7 +1523,10 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   its back to the stair's masonry and its front clear of the secret portrait's open leaf.
 - The Library Restoration Fund box (`supportBox` in game.js, Light Another Lamp, three candles on its lid; its card sends readers to Ko-fi, `KOFI_URL`, since 14 December 2026 (suggested by the first donor; it was a direct Stripe link before, and Ko-fi takes cards through the same Stripe account)) stands in the
   corner where the gallery stair's masonry meets the east wall (x 16.9, z 16.55, facing the rug; 19 December 2026, the
-  owner's wish; from 6 December it stood under the gallery beside Poe's ebony clock, and before that on the rug's west side). The serendipity machine (by the west long bookcase, its dial to the fire)
+  owner's wish; from 6 December it stood under the gallery beside Poe's ebony clock, and before that on the rug's west side). Its corner is dark (22 December 2026, the owner's
+  wish, so its candles tell; `supportCorner` in game.js): painted shadow over the stone, floor and gallery's underside,
+  thinner where the two burning candles reach the stone, a little warmth over it and a halo at each flame, flickering; no
+  light, and no shadow in high contrast. The serendipity machine (by the west long bookcase, its dial to the fire)
   was dressed that day: plinth, cornice, corner columns, a gilt arch with an open book, a hand and two gears that turn
   (fast while the lever is pulled; `userData.turns` keeps them out of the static batches).
 - Door lamps and the hall's layout (`door-lamps.js`, 18 December 2026, the owner's wish, after an audit found the hall's

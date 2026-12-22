@@ -385,3 +385,10 @@ test('the Grand Hall’s side walls are whole, and the secret portrait hangs and
   assert(z-.23<18.9&&z+w+.23>21.1,'it covers the opening behind it');
   assert.match(game,/collider\(x,20,\.5,2\.2,'wall under the gallery',-Infinity,2\.5\)/);
 });
+
+test('the donation box stands in painted shadow lit by its candles, with no light of its own and none for high contrast',()=>{
+  const corner=game.match(/const supportCorner=\(\(\)=>\{[\s\S]+?return g\}\)\(\);/)[0];
+  assert.doesNotMatch(corner,/PointLight|SpotLight/);assert.match(corner,/shadow\.visible=!highContrast/);
+  assert.match(corner,/s\.raycast=\(\)=>\{\}/,'the halos are not looked at: a sprite breaks the focus ray');
+  assert.match(corner,/reducedMotion\?1:/,'and hold still for a reader who asks for less motion');
+});
