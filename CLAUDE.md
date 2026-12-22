@@ -1442,6 +1442,11 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   2026). Full screen is the pause menu's button and F (hidden where the browser cannot). Controllers use the
   Gamepad API's standard layout, polled only while one is connected: `padMoveX`/`padMoveY` walk as the touch stick
   does, the right stick looks, and when the reader is not walking the d-pad and A steer the topmost open panel (`PANELS`).
+- Looking with the mouse (`mouse-look.js`, `mouse-look.test.cjs`, 22 December 2026, the owner's wish: the view could pan
+  quickly and suddenly): the mouse's reports are gathered and `turnByMouse` in game.js turns the view by them a frame at a
+  time, about 30% slower than before. A false jump while the pointer is held, the first reports as it is taken, and most of
+  what was moved while a frame stalled are let go, so the view never whips round. A drag let go of outside the window ends.
+  Settings has How fast the view turns (`#lookSpeed`, 25 to 250%, `athenaeum-look-speed`), for mouse, touch and controller.
 - Every chair, sofa and bench is one of the library's seats: build it with `chair()`/`sofa()`/`bench()` in game.js, or
   pass `registerSeat` into a room module and call it (with `bookIds`, an array of that room's books' numbers, not a function; push the parts
   onto the room's list so they are freed with it). `?debug` exposes `__athenaeum.seats`.
