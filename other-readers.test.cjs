@@ -8,7 +8,7 @@ class V{constructor(){this.x=0;this.y=0;this.z=0}set(x,y,z){Object.assign(this,{
 class O{constructor(){this.children=[];this.position=new V();this.scale=new V().setScalar(1);this.rotation={x:0,y:0,z:0,set(x,y,z){Object.assign(this,{x,y,z})}};this.userData={};this.visible=true}add(...m){for(const c of m){c.parent=this;this.children.push(c)}}traverse(fn){fn(this);this.children.forEach(c=>c.traverse(fn))}}
 class Mesh extends O{constructor(g,m){super();this.geometry=g;this.material=m}}
 const G=class{},M=class{constructor(p){Object.assign(this,p)}};
-const THREE={Group:O,Mesh,BoxGeometry:G,CylinderGeometry:G,SphereGeometry:G,ConeGeometry:G,TorusGeometry:G,PlaneGeometry:G,CircleGeometry:G,MeshStandardMaterial:M,MeshBasicMaterial:M};
+const THREE={Group:O,Mesh,BoxGeometry:G,CylinderGeometry:G,SphereGeometry:G,ConeGeometry:G,TorusGeometry:G,PlaneGeometry:G,CircleGeometry:G,MeshStandardMaterial:M,MeshBasicMaterial:M,MeshLambertMaterial:M};
 const titles={16:'Peter Pan',164:'Twenty Thousand Leagues',1342:'Pride and Prejudice',11:'Alice’s Adventures in Wonderland',120:'Treasure Island',84:'Frankenstein',521:'Robinson Crusoe',103:'Around the World in Eighty Days',2701:'Moby-Dick',345:'Dracula'};
 
 function make(day,quiet=()=>true){

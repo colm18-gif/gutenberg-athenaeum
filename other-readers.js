@@ -118,15 +118,21 @@
     // Once the real visitors' book is set up (visitors-book.js), the lectern shows real signatures and can be signed;
     // until then it holds the invented entries above.
     const signed=entries();let shown=visitorsBook?[]:signed;
-    function drawPage(c,W,H){
-      c.fillStyle='#efe4c8';c.fillRect(0,0,W,H);c.fillStyle='rgba(120,90,50,.18)';c.fillRect(W/2-3,0,6,H);
-      c.fillStyle='#3a2a1a';c.textAlign='center';c.font='bold 22px Georgia';c.fillText('VISITORS',W/4,40);c.fillText(visitorsBook?'— sign the book —':'— tonight —',W*.75,40);
-      if(!shown.length){c.font='italic 22px Georgia';c.fillStyle='#4a3a28';c.fillText('Be the first to sign.',W/4,190);return}
-      c.textAlign='left';shown.slice(0,6).forEach((entry,i)=>{const x=i<3?26:W/2+22,y=86+(i%3)*104;c.font='italic 20px Georgia';c.fillStyle='#2c3e66';c.fillText(`${entry.name}, ${entry.place}`.slice(0,30),x,y);c.font='16px Georgia';c.fillStyle='#4a3a28';
+    // Aged paper and dark iron-gall ink (22 December 2026, the owner's wish: the pages glared and the names were pale).
+    // Laid out at 640 by 400, drawn larger so that the names are sharp.
+    function drawPage(c,width,height){
+      const W=640,H=400;c.setTransform(width/W,0,0,height/H,0,0);
+      c.fillStyle='#d9c396';c.fillRect(0,0,W,H);
+      const rand=seeded('visitors-paper');for(let i=0;i<46;i++){c.fillStyle=`rgba(${100+rand()*30|0},${66+rand()*20|0},28,${(.02+rand()*.05).toFixed(3)})`;c.beginPath();c.ellipse(rand()*W,rand()*H,4+rand()*34,3+rand()*20,rand()*3,0,7);c.fill()}
+      for(const [x0,y0,x1,y1] of [[0,0,46,0],[W,0,W-46,0],[0,0,0,38],[0,H,0,H-38]]){const g=c.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'rgba(92,56,20,.42)');g.addColorStop(1,'rgba(92,56,20,0)');c.fillStyle=g;c.fillRect(0,0,W,H)}
+      {const g=c.createLinearGradient(W/2-34,0,W/2+34,0);g.addColorStop(0,'rgba(70,42,16,0)');g.addColorStop(.5,'rgba(70,42,16,.5)');g.addColorStop(1,'rgba(70,42,16,0)');c.fillStyle=g;c.fillRect(W/2-34,0,68,H)}
+      c.fillStyle='#24150a';c.textAlign='center';c.font='bold 22px Georgia';c.fillText('VISITORS',W/4,40);c.fillText(visitorsBook?'— sign the book —':'— tonight —',W*.75,40);
+      if(!shown.length){c.font='italic 22px Georgia';c.fillStyle='#24150a';c.fillText('Be the first to sign.',W/4,190);return}
+      c.textAlign='left';shown.slice(0,6).forEach((entry,i)=>{const x=i<3?26:W/2+22,y=86+(i%3)*104;c.font='italic bold 20px Georgia';c.fillStyle='#0d1730';c.fillText(`${entry.name}, ${entry.place}`.slice(0,30),x,y);c.font='16px Georgia';c.fillStyle='#1d1108';
         const note=entry.note.length>88?entry.note.slice(0,86).replace(/\s+\S*$/,'')+'…':entry.note,words=`“${note}”`.split(' ');let line='',row=0;for(const w of words){if(c.measureText(line+w).width>W/2-54){c.fillText(line,x,y+24+row*20);line='';row++}line+=w+' '}c.fillText(line,x,y+24+row*20);
-        if(entry.book){c.font='italic 14px Georgia';c.fillStyle='#7a5a38';c.fillText(entry.book.length>34?entry.book.slice(0,33)+'…':entry.book,x,y+70)}});
+        if(entry.book){c.font='italic 14px Georgia';c.fillStyle='#4a2508';c.fillText(entry.book.length>34?entry.book.slice(0,33)+'…':entry.book,x,y+70)}});
     }
-    const pageMap=canvasTexture(drawPage,640,400);
+    const pageMap=canvasTexture(drawPage,1024,640);pageMap.anisotropy=8;
     if(visitorsBook){
       visitorsBook.onChange(list=>{shown=list;const canvas=pageMap?.image;if(canvas?.getContext){drawPage(canvas.getContext('2d'),canvas.width,canvas.height);pageMap.needsUpdate=true}});
       setTimeout(()=>visitorsBook.refresh().catch(()=>{}),6000);
@@ -136,8 +142,9 @@
     const lectern=new THREE.Group();lectern.position.set(LECTERN.x,0,LECTERN.z);lectern.rotation.y=LECTERN.yaw;scene.add(lectern);collider?.(LECTERN.x+.35,LECTERN.z,1.7,1.1);
     box(.5,1.05,.4,MAT.darkWood,0,.52,0,lectern);box(.9,.06,.7,MAT.darkWood,0,.08,0,lectern);
     const desk=box(.86,.05,.58,MAT.darkWood,0,1.12,.02,lectern);desk.rotation.x=.32;
-    // The open pages glow a little, as if a reading lamp were on them, so the book catches the eye from the hall.
-    const pages=part(new THREE.PlaneGeometry(.8,.5),std({map:pageMap,color:0x9e9582,roughness:1,emissive:0xffffff,emissiveMap:pageMap,emissiveIntensity:.28}),0,1.155,.03,lectern);pages.rotation.x=-Math.PI/2+.32;
+    // The open pages glow very faintly, as if a reading lamp were on them; more than this washed the ink out, and so did the
+    // lamps' sheen, so the paper is matt.
+    const pages=part(new THREE.PlaneGeometry(.8,.5),new THREE.MeshLambertMaterial({map:pageMap,color:0x645c4e,emissive:0xffffff,emissiveMap:pageMap,emissiveIntensity:.035}),0,1.155,.03,lectern);pages.rotation.x=-Math.PI/2+.32;
     const pen=cyl(.006,.006,.2,colours.metal,.3,1.17,-.1,lectern,5);pen.rotation.set(Math.PI/2+.32,0,.6);
     let page=0;
     const bookData={type:'reader-trace',id:'visitors-book',title:'The visitors’ book',author:visitorsBook?'Signed by readers from all over the world. Add your name.':'Signed by readers who came in after dark.',action:visitorsBook?'READ & SIGN':'READ'};
