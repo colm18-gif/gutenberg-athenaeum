@@ -4,17 +4,19 @@
 // physic (Hippocrates to the household doctor), discoveries (Harvey to Pasteur), and the healers (nurses, doctors and
 // their historians), from data/new-books.js (rooms medicine-*). The title page and Vesalius's portrait hang either side
 // of the door, a row of apothecary's jars stands on a cabinet, and two chairs at a reading table open the room's books.
+// What there is to do in the room, and its secret, are in medicine-furnishings.js.
 // The door at the south end of the west wall leads on to the Naturalist's Cabinet (naturalist-room.js).
 // Like the other rooms behind doors, nothing is built until the reader walks up to it, and it is freed a little while
 // after they leave.
 (function(){
   'use strict';
 
-  // Three shelves. Their books are the new arrivals for each (data/new-books.js), with any listed here first.
+  // Three shelves. Their books are the new arrivals for each (data/new-books.js), with any listed here first, and after
+  // them some of the library's own (also): Burton, the Plague Year, Round the Red Lamp and Middlemarch, for Dr Lydgate.
   const GROUPS=[
-    {key:'physic',name:'THE OLD PHYSIC',sub:'From Hippocrates to the household doctor',wall:'west',ids:[]},
+    {key:'physic',name:'THE OLD PHYSIC',sub:'From Hippocrates to the household doctor',wall:'west',ids:[],also:[10800,376]},
     {key:'discovery',name:'DISCOVERIES',sub:'The blood, the foxglove, the cowpox and the germ',wall:'north',ids:[]},
-    {key:'healers',name:'THE HEALERS',sub:'Nurses, doctors and their historians',wall:'east',ids:[]}
+    {key:'healers',name:'THE HEALERS',sub:'Nurses, doctors and their historians',wall:'east',ids:[],also:[423,145]}
   ];
   const CARDS={
     sign:['The Medicine Room','A history of medicine, from Hippocrates to Pasteur. Under the glass in the middle, the Fabrica of Vesalius lies open for you to turn.'],
@@ -24,18 +26,20 @@
   };
 
   window.createMedicineRoom=function(options){
-    const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,doorKit=null,vesalius=null,
+    const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,doorKit=null,vesalius=null,furnishing={},
       mapRoom={cx:-420,cz:-60,w:26,d:20}}=options;
     // At the south end of the Map Room's east wall, facing into the Map Room (map-room.js keeps that end of the wall clear).
     const DOOR={x:mapRoom.cx+mapRoom.w/2-.15,z:mapRoom.cz+mapRoom.d/2-2.1,yaw:-Math.PI/2};
     const ROOM={cx:-420,cz:-140,w:16,d:14,h:5.4};
     const PRELOAD=7,KEEP=25;
     // The west shelf stops short of the wall's south end, which holds the door to the Naturalist's Cabinet.
-    const WEST_SHELF={z:-2.6,length:6.6};
+    const WEST_SHELF={z:-2.3,length:6};
+    // The east shelf leaves room for the microscope north of it, and the corner closet south.
+    const EAST_Z=.9;
     // The room's side of its door: an apothecary's green, glazed above.
     const DOOR_LOOK={style:'painted',color:0x2c4a3e,fanColor:0xffd9a0,glazed:true,width:1.9,height:3.1};
     const through=(data,go)=>doorKit&&data.kit?doorKit.pass(data.kit,data,go):go();
-    let root=null,time=0,lastNeeded=-1e9;
+    let root=null,furnished=null,time=0,lastNeeded=-1e9;
     const owned=[],ours=[],books=[],blockers=[];
     const own=thing=>{owned.push(thing);return thing};
     function add(geometry,material,x,y,z,parent){const m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);parent.add(m);return m}
@@ -54,7 +58,7 @@
     function photo(url){const l=loader(),map=l?own(l.load(url)):null;if(map&&THREE.SRGBColorSpace)map.colorSpace=THREE.SRGBColorSpace;return map}
 
     // The books for each shelf: those listed, then the new arrivals; a book the library does not hold is left out.
-    function catalogue(){return GROUPS.map(group=>({...group,books:[...new Set([...group.ids,...(arrivals[group.key]||[])])].map(id=>findBook(id)).filter(Boolean).slice(0,10)}))}
+    function catalogue(){return GROUPS.map(group=>({...group,books:[...new Set([...group.ids,...(arrivals[group.key]||[]),...(group.also||[])])].map(id=>findBook(id)).filter(Boolean).slice(0,10)}))}
 
     // ---------- the door, in the Map Room ----------
     function buildDoor(){
@@ -66,20 +70,23 @@
     // ---------- the room ----------
     function buildRoom(){
       root=new THREE.Group();root.name='medicine-room';const {cx,cz,w,d,h}=ROOM;
-      // Plaster walls the colour of old vellum above an oak dado, a boarded floor and a dark ceiling.
-      const wall=own(new THREE.MeshStandardMaterial({color:0x7e705a,roughness:.95})),oak=own(new THREE.MeshStandardMaterial({color:0x6b4a2a,roughness:.7,map:MAT.wood?.map||null}));
-      box(w,.3,d,MAT.wood,cx,-.15,cz,root);box(w,.25,d,MAT.darkWood,cx,h+.12,cz,root);
+      // Pale green walls above a dado of bottle green, a chequered stone floor and a lime-washed ceiling (23 December 2026:
+      // it was brown on brown).
+      const wall=own(new THREE.MeshStandardMaterial({color:0x6f8c80,roughness:.95})),dado=own(new THREE.MeshStandardMaterial({color:0x23453a,roughness:.6})),lime=own(new THREE.MeshStandardMaterial({color:0x5c84a0,roughness:.95})),oak=own(new THREE.MeshStandardMaterial({color:0x6b4a2a,roughness:.7,map:MAT.wood?.map||null}));
+      const chequer=own(canvasTexture((c,W,H)=>{for(let i=0;i<4;i++){const x=i%2,y=i>>1,light=(x+y)%2;c.fillStyle=light?'#97978a':'#2b3a37';c.fillRect(x*W/2,y*H/2,W/2,H/2);c.strokeStyle=light?'rgba(110,112,98,.4)':'rgba(150,170,160,.2)';c.lineWidth=2;for(let k=0;k<4;k++){c.beginPath();c.moveTo(x*W/2+(k*37+i*19)%100,y*H/2);c.bezierCurveTo(x*W/2+60,y*H/2+40,x*W/2+(k*53)%110,y*H/2+80,x*W/2+(k*71+i*31)%120,y*H/2+H/2);c.stroke()}c.strokeStyle='#23302c';c.lineWidth=2;c.strokeRect(x*W/2,y*H/2,W/2,H/2)}},256,256));
+      chequer.wrapS=chequer.wrapT=THREE.RepeatWrapping;chequer.repeat?.set(w/1.3,d/1.3);chequer.anisotropy=8;
+      box(w,.3,d,own(new THREE.MeshStandardMaterial({map:chequer,roughness:.55})),cx,-.15,cz,root);box(w,.25,d,lime,cx,h+.12,cz,root);
       box(w,h,.3,wall,cx,h/2,cz-d/2,root);box(w,h,.3,wall,cx,h/2,cz+d/2,root);box(.3,h,d,wall,cx-w/2,h/2,cz,root);box(.3,h,d,wall,cx+w/2,h/2,cz,root);
-      for(const [x,z,sw,sd] of [[cx,cz-d/2+.17,w-.4,.05],[cx,cz+d/2-.17,w-.4,.05],[cx-w/2+.17,cz,.05,d-.4],[cx+w/2-.17,cz,.05,d-.4]]){box(sw,.95,sd,oak,x,.47,z,root);box(sw+.02,.06,sd+.03,MAT.darkWood,x,.97,z,root)}
+      for(const [x,z,sw,sd] of [[cx,cz-d/2+.17,w-.4,.05],[cx,cz+d/2-.17,w-.4,.05],[cx-w/2+.17,cz,.05,d-.4],[cx+w/2-.17,cz,.05,d-.4]]){box(sw,.95,sd,dado,x,.47,z,root);box(sw+.02,.06,sd+.03,MAT.darkWood,x,.97,z,root)}
       for(const [x,z,sw,sd] of [[cx,cz-d/2+.2,w-.4,.12],[cx,cz+d/2-.2,w-.4,.12],[cx-w/2+.2,cz,.12,d-.4],[cx+w/2-.2,cz,.12,d-.4]])box(sw,.2,sd,MAT.darkWood,x,h-.12,z,root);
       mark(sign(root,'THE MEDICINE ROOM','A history of medicine, from Hippocrates to Pasteur',3.6,.6,cx,4.6,cz-d/2+.17),card('sign'));
       // The shelves: two rows on each of three walls.
       const groups=catalogue(),geometry=own(new THREE.BoxGeometry(.72,.96,.13)),ROWS=[1.45,2.65];
       for(const group of groups){
-        const along=group.wall==='north'?w-3:group.wall==='west'?WEST_SHELF.length:d-3.4,per=Math.max(1,Math.ceil(group.books.length/2)),gap=Math.min(1.3,(along-.6)/per);
-        const sz=group.wall==='west'?cz+WEST_SHELF.z:cz-.4;
+        const along=group.wall==='west'?WEST_SHELF.length:6,per=Math.max(1,Math.ceil(group.books.length/2)),gap=Math.min(1.3,(along-.4)/per);
+        const sz=group.wall==='west'?cz+WEST_SHELF.z:cz+EAST_Z;
         const at=(i,row)=>{const n=row?group.books.length-per:per,col=row?i-per:i,offset=(col-(n-1)/2)*gap;
-          if(group.wall==='north')return {x:cx+offset,z:cz-d/2+.3,yaw:0};if(group.wall==='west')return {x:cx-w/2+.3,z:sz+offset,yaw:Math.PI/2};return {x:cx+w/2-.3,z:cz-.4-offset,yaw:-Math.PI/2}};
+          if(group.wall==='north')return {x:cx+offset,z:cz-d/2+.3,yaw:0};if(group.wall==='west')return {x:cx-w/2+.3,z:sz+offset,yaw:Math.PI/2};return {x:cx+w/2-.3,z:cz+EAST_Z-offset,yaw:-Math.PI/2}};
         group.books.forEach((book,i)=>{const row=i<per?0:1,spot=at(i,row);placeBook(book,{...spot,y:ROWS[row]},geometry,group.key)});
         const info={type:'medicine-card',title:group.name,author:group.sub+'.',action:'READ'};
         if(group.wall==='north'){for(const y of ROWS)box(along,.05,.36,MAT.darkWood,cx,y-.5,cz-d/2+.35,root);block(cx,cz-d/2+.4,along+.2,.7);
@@ -117,12 +124,13 @@
           Object.defineProperty(data,'bookIds',{get:()=>books.map(mesh=>mesh.userData.book.id),configurable:true});ours.push(seat,back)}
       }
       // A lamp hung over the case.
-      const lamp=new THREE.PointLight(0xffd9a6,8,16,2);lamp.position.set(cx,h-1.4,cz+.6);root.add(lamp);
+      const lamp=new THREE.PointLight(0xffe6c6,10,18,1.8);lamp.position.set(cx,h-1.4,cz+.6);root.add(lamp);
       add(own(new THREE.CylinderGeometry(.22,.4,.3,16,1,true)),own(new THREE.MeshStandardMaterial({color:0x2c4a3e,emissive:0xffb35c,emissiveIntensity:.9,roughness:.6,side:THREE.DoubleSide})),cx,h-1.2,cz+.6,root);
       add(own(new THREE.CylinderGeometry(.008,.008,1,4)),MAT.brass||MAT.darkWood,cx,h-.55,cz+.6,root);
       // The door back to the Map Room.
       const exit={type:'medicine-exit',title:'Back to the Map Room',author:'Snow’s cholera map is on the table just the other side.',action:'RETURN'};
       if(!doorKit?.hang(root,{data:exit,mark,x:cx,z:cz+d/2-.2,yaw:Math.PI,onward:'towards the Grand Hall',label:'THE MAP ROOM',own,...DOOR_LOOK}))mark(box(1.9,3.1,.16,own(new THREE.MeshStandardMaterial({color:DOOR_LOOK.color,roughness:.7})),cx,1.55,cz+d/2-.2,root),exit);
+      try{furnished=window.createMedicineFurnishings?.({THREE,parent:root,room:ROOM,MAT,own,mark,block,canvasTexture,player,showNotice,openFabrica:()=>vesalius?.open(),...furnishing})||null}catch(e){furnished=null;console.warn('medicine furnishings',e)}
       scene.add(root);
     }
     // The Fabrica on show in the middle of the room: a glass case on a plinth, the facsimile lying open in a cradle at the
@@ -168,7 +176,7 @@
     // ---------- doing things ----------
     function enter(){
       activate();move(ROOM.cx,ROOM.cz+ROOM.d/2-1.4,0);playSample?.('doorOpen',.8,1.02);
-      showNotice('The Medicine Room: a history of medicine, from Hippocrates to Pasteur. The old physic on the left, the discoveries ahead, the healers on the right, and under the glass, the Fabrica of Vesalius, open for you to turn.',10);
+      showNotice('The Medicine Room: a history of medicine, from Hippocrates to Pasteur. The Fabrica of Vesalius lies open under the glass, and one of its skeletons has got out. There is a heart to start, a pump to stop and a window to open, and please don’t mind the knocking.',11);
       analytics?.track('Room Explored',{room:'medicine-room'});
     }
     function interact(object){
@@ -176,6 +184,7 @@
       if(data.type==='medicine-door'){through(data,enter);return true}
       if(data.type==='medicine-exit'){through(data,()=>{move(DOOR.x-1.6,DOOR.z,Math.PI/2);playSample?.('doorOpen',.8,1);showNotice('The Map Room again.',3)});return true}
       if(data.type==='medicine-fabrica'){if(vesalius)vesalius.open();else showNotice('The case is locked tonight.',4);return true}
+      if(data.type==='medicine-use')return !!furnished?.interact(object);
       if(data.type==='medicine-card'){showNotice(`${data.title}: ${data.author}`,10);return true}
       return false;
     }
@@ -184,16 +193,17 @@
     function activate(){if(!root)buildRoom();lastNeeded=time}
     function unload(){
       // Its lamp is marked freed, so the light budget lets it go.
-      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;
+      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;furnished=null;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;books.length=0;blockers.length=0;
     }
     function update(t){
-      time=t;const inside=contains(player.pos.x,player.pos.z),near=Math.hypot(player.pos.x-DOOR.x,player.pos.z-DOOR.z)<PRELOAD;
+      const dt=Math.min(.1,Math.max(0,t-time));time=t;const inside=contains(player.pos.x,player.pos.z),near=Math.hypot(player.pos.x-DOOR.x,player.pos.z-DOOR.z)<PRELOAD;
       if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate();
       else if(root&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==root))unload();
+      if(inside)furnished?.update(t,dt);
     }
     buildDoor();
-    return {contains,floorAt,allowed,interact,update,enter,activate,unload,catalogue,door:DOOR,room:ROOM,westShelf:WEST_SHELF,groups:GROUPS,get built(){return !!root},get books(){return books.slice()},zoneAt:(x,z)=>contains(x,z)?'medicine-room':null};
+    return {contains,floorAt,allowed,interact,update,enter,activate,unload,catalogue,door:DOOR,room:ROOM,westShelf:WEST_SHELF,groups:GROUPS,get built(){return !!root},get furnished(){return furnished},get books(){return books.slice()},zoneAt:(x,z)=>contains(x,z)?'medicine-room':null};
   };
 })();

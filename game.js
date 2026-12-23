@@ -3019,6 +3019,8 @@ var verneVoyages;
     // medicine on three shelves, and the Fabrica of Vesalius open under glass.
     const medicineRoom=window.createMedicineRoom?.({doorKit:getDoorKit(),THREE,scene,MAT,player,interactables,registerSeat,canvasTexture,bookMaterial,showNotice,playSample,vesalius:vesaliusBook,
       findBook:id=>books.find(b=>b.id===id),arrivals:{physic:arrivalIds('medicine-physic'),discovery:arrivalIds('medicine-discovery'),healers:arrivalIds('medicine-healers')},mapRoom:mapRoom?.room,
+      // What there is to do there (medicine-furnishings.js).
+      furnishing:{sound,tone:(...a)=>pianoTone(...a),showCard:(...a)=>openLinkCard(...a),openBook:(id,passage)=>openBookAt(id,passage),calm:()=>reducedMotion,storage:(()=>{try{return localStorage}catch{return null}})(),shown:new URLSearchParams(location.search).has('cane')},
       analytics:window.libraryAnalytics,isHolding:()=>!!selected,
       move:(x,z,yaw)=>{finishTrainPass();for(const k in keys)keys[k]=false;touchMoveX=touchMoveY=0;touchSprint=false;player.pos.set(x,0,z);player.vel.set(0,0,0);player.yaw=yaw;player.pitch=0;lastSafePosition.copy(player.pos);camera.position.set(x,1.72,z);camera.rotation.set(0,yaw,0,'YXZ');camera.updateMatrixWorld();focus=null}
     });
