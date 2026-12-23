@@ -1674,6 +1674,25 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   (`HAGGARD_RELICS`) opens a card whose button opens the book at its quotation (`HAGGARD_QUOTES`, checked against the
   texts by `haggard-room.test.cjs`). Things on a theme room's wall stand 0.225 m in from its edge (the walls are 0.45
   thick). No lights.
+- The Time Laboratory (`time-laboratory.js`, `time-laboratory.test.cjs`, 23 December 2026, the owner's wish: it was the emptiest
+  room in the library, a hall 72 m by 30). Theme room `wells`, now x 206–234, z 100–120, behind the hall's brass door
+  (`?room=time-laboratory`, `time-machine`, `laboratory`; the reader arrives at z 103 facing in). Wells's 82 books stand in the
+  Consulting Room's cases (`doyleShelves`). In the middle stands the Time Machine, before a great window in the south wall.
+  Its starting lever, or its saddle (a watching seat, game.js's `sitToWatch`; both levers work from it), sends the window
+  through the ages in 72 s (`T`, `pose(t, calm)`, everything worked out from the time alone, one shader over four drawn
+  pictures): days and nights, the blue greyness, 802,701 and the White Sphinx, the red beach and its crabs, the eclipse
+  more than thirty million years on, and home; the stopping lever turns back. Days never go faster than about 1.6 a second,
+  and with less motion there is no blinking at all (a test checks both): keep it so. The plate over the window and the four
+  dials keep time with it, and the room's lamp dims (none was added). The secret: a reader who has been as far as 802,701
+  finds Weena's two white flowers on the bench when the laboratory comes back, for good (`athenaeum-time-flowers`; `?flowers`).
+  Round the walls, each with a card that opens its book at the passage: the little model on its octagonal table (it goes, and
+  comes back 26 s later), quartz bars and drawings, camphor and matches; Gibberne's green phial, which slows everything that
+  moves in the room for ten seconds (`slow`), a bee among it; the Invisible Man, who turns to look, and his cypher books; the
+  cylinder unscrewing in its pit, the red weed and a fighting-machine; an orrery that keeps time with the window; the crystal
+  egg, which lights as a reader comes near; a sheet of Cavorite under a blind, with things that float when it is opened, and
+  Cavor's sphere; and Little Wars on the floor (FIRE). `QUOTES` and `STAGES` are checked against the books by the test.
+  The same day the Gothic Parlour, Inquiry Room, Drawing Room and Garden Room were given arrivals just inside the door,
+  facing the shelves (yaw 0): readers used to arrive in the middle, facing a blank wall and the way out.
 - The Chart Room furnished (19 December 2026, the owner's wish: it was dull). The reading room behind the chart door
   (theme room `chart`, x 135–155, z 6–22; `?room=chart`) is dressed by `chartRoomDetails` in game.js when it is built: a
   second case of sea books on the west wall (`CHART_SHELF`: Captains Courageous, Lord Jim, Typhoon, The Sea-Wolf, The

@@ -232,7 +232,7 @@ test('startup files download together, run in order, and are fetched only once',
   assert.match(html,/STARTUP\.forEach\(warm\);await loadFirst\(THREE_SOURCES\);await Promise\.all\(STARTUP\.map\(src=>loadScript\(src,30000\)\)\)/);
   const order=[...html.matchAll(/startupScript\('([^']+)'\)/g)].map(match=>match[1]);
   // 61 including telescope-view.js and data/new-books-wing.js, which is only listed for links that may lead into the International Wing.
-  assert.equal(order.length,135);assert.equal(order.at(-1),'game.js','game.js must run last, after everything it depends on');
+  assert.equal(order.length,136);assert.equal(order.at(-1),'game.js','game.js must run last, after everything it depends on');
   assert.equal(new Set(order).size,order.length);for(const file of order)assert(fs.existsSync(file),`${file} is listed for startup but missing`);
 });
 
@@ -247,8 +247,8 @@ test('H. G. Wells has a complete English-only Project Gutenberg room with librar
   assert(wellsBooks.every(([id])=>wellsContext.window.ATHENAEUM_EXTRA_NOTES[id]?.length>80));
   assert.match(html,/startupScript\('data\/wells-catalog\.js'\)/);
   assert.match(html,/startupScript\('data\/wells-notes\.js'\)/);
-  assert.match(game,/destination:'wells',spawn:\[220,0,110\],yaw:Math\.PI,instantEnter:true/);
-  assert.match(game,/key:'wells',cx:220,cz:115,w:72,d:30/);
+  assert.match(game,/destination:'wells',spawn:\[220,0,103\],yaw:Math\.PI,instantEnter:true/);
+  assert.match(game,/key:'wells',cx:220,cz:110,w:28,d:20/);
   assert.match(game,/def\.books=wellsCatalog\.map\(record=>record\[0\]\)/);
     assert.match(game,/if\(hp\.instantEnter\)\{enterHiddenRoom\(hp\);return\}/);
   assert.match(game,/wells:\(\)=>visibleAuthorReturnDoor\(220,100\.45,\[-14,0,27\],Math\.PI,/);
@@ -279,7 +279,7 @@ test('themed-room exits face clear south walls and return beside their discoveri
 
 test('reading-room seats face their shelves and benches use Gothic upholstery',()=>{
   // Seats face their shelves from one side, off the centre line, so the exit door stays in view.
-  assert.match(game,/chair\(room\.cx-5\.4,room\.cz\+2\.4,\.35,Object\.assign/);
+  assert.match(game,/chair\(room\.cx-5\.4,room\.cz\+\(def\.key==='wells'\?6\.6:2\.4\),\.35,Object\.assign/);
   assert.match(game,/chair\(contested\.cx-5\.4,contested\.cz\+2\.4,\.35,/);
   assert.match(game,/options\.model\|\|'sofa'/);
   assert.doesNotMatch(game,/bench\([^;\n]*model:'paintedSofa'/);
