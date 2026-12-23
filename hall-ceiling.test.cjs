@@ -57,3 +57,25 @@ test('it is a startup script before game.js, and game.js wires it in',()=>{
   assert.ok(html.indexOf("startupScript('hall-ceiling.js')")<html.indexOf("startupScript('game.js')"));
   assert.match(game,/createHallCeiling\?\.\(/);assert.match(game,/hallCeiling\.interact\(focus\)/);
 });
+
+// The wings' ceilings: ribs, plaster panels and a painted roundel, where a plain blue had looked like open sky.
+const wings=()=>{const scene=new THREE.Scene(),interactables=[],notices=[],drawn=[];
+  const recorder=calls=>new Proxy(function(){},{get:(t,k)=>k==='fillText'?(...a)=>calls.push(a):pen[k],set:()=>true});
+  const made=window.createWingCeilings({THREE,scene,interactables,canvasTexture:draw=>{const calls=[];draw(recorder(calls),1024,1024);drawn.push(calls);return new THREE.Texture()},showNotice:t=>notices.push(t)});
+  scene.updateMatrixWorld(true);return {made,scene,interactables,notices,drawn}};
+const boxesOf=mesh=>{const m=new THREE.Matrix4(),out=[];mesh.geometry.computeBoundingBox();for(let i=0;i<mesh.count;i++){mesh.getMatrixAt(i,m);out.push(mesh.geometry.boundingBox.clone().applyMatrix4(m))}return out};
+test('each wing has coffers from wall to wall, with no bare ceiling between them, clear of the shelves, and no light',()=>{
+  const {made,scene}=wings(),{WING}=made;let lights=0;scene.traverse(o=>{if(o.isLight)lights++});assert.equal(lights,0);assert.ok(made.parts.length<=8,'a few draw calls');
+  for(const side of [-1,1]){const mine=made.parts.filter(o=>o.isInstancedMesh&&Math.sign(boxesOf(o)[0].min.x)===side);assert.equal(mine.length,2);
+    const boxes=mine.flatMap(boxesOf),pic=new THREE.Box3().setFromObject(made.roundels.find(r=>Math.sign(r.position.x)===side));boxes.push(pic);
+    for(let x=-WING.w/2+.05;x<WING.w/2;x+=.05)for(let z=-WING.d/2+.05;z<WING.d/2;z+=.1){const X=side*WING.x+x,Z=WING.z+z;assert.ok(boxes.some(b=>X>=b.min.x&&X<=b.max.x&&Z>=b.min.z&&Z<=b.max.z),`bare at ${X.toFixed(2)}, ${Z.toFixed(2)}`)}
+    for(const b of boxes){assert.ok(b.max.y<7.99&&b.min.y>7.6);assert.ok(b.min.x>=side*WING.x-9.1&&b.max.x<=side*WING.x+9.1)}}
+});
+test('the compass over the west wing is true, and both roundels answer from the floor',()=>{
+  const {made,drawn,notices}=wings(),letters=drawn.flat(),at=l=>letters.find(c=>c[0]===l);
+  // The picture's top is over the south of the room, its right over the east.
+  const g=made.roundels[0].geometry,uv=g.attributes.uv,pos=g.attributes.position;for(let i=0;i<uv.count;i++){assert.equal(uv.getY(i)>.5,pos.getZ(i)>0);assert.equal(uv.getX(i)>.5,pos.getX(i)>0)}
+  assert.ok(at('N')[2]>0&&at('S')[2]<0,'canvas y runs down, so north is over the north');assert.ok(at('E')[1]>0&&at('W')[1]<0);
+  for(const r of made.roundels){assert.ok(r.position.y-1.6<7.6);assert.ok(r.userData.reach>=12);r.userData.act()}assert.equal(notices.length,2);
+  assert.match(fs.readFileSync('game.js','utf8'),/window\.createWingCeilings\?\.\(/);
+});
