@@ -122,7 +122,7 @@
       const list=dialog.querySelector('#vbBooks');for(const b of books().slice().sort((a,b)=>a.title.localeCompare(b.title))){const o=document.createElement('option');o.value=b.title;list.append(o)}
       localize();
       form.addEventListener('submit',async e=>{e.preventDefault();const status=dialog.querySelector('.vb-status'),button=form.querySelector('button[type=submit]');
-        button.disabled=true;status.textContent=ui()[17];const result=await sign({name:form.elements.name.value,country:country.value,book:form.elements.book.value,phrase:phrase.value});button.disabled=false;
+        button.disabled=true;status.textContent=ui()[17];const result=await sign({name:form.elements.name.value,country:country.value,book:form.elements.book.value,phrase:phrase.value,words:form.elements.words.value});button.disabled=false;
         if(result.error){status.textContent=result.error;return}status.textContent='';render()});
       const letter=dialog.querySelector('.vb-letter');
       letter.addEventListener('submit',async e=>{e.preventDefault();const status=letter.querySelector('.vb-letter-status'),button=letter.querySelector('button[type=submit]');

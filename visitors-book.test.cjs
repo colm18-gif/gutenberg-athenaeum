@@ -154,3 +154,10 @@ test('the library sends a reader’s own words and letters, shows their words in
   assert.ok(!html.includes('librarian.html')&&!game.includes('librarian.html'),'not linked from the library');
   assert.match(workflow,/LIBRARIAN_EMAIL/);assert.ok(!/@[a-z0-9-]+\.[a-z]/i.test(fs.readFileSync('worker/visitors-book/wrangler.toml','utf8')),'no address in the config');
 });
+
+test('the signing form sends everything a reader fills in, their own words too',()=>{
+  const source=fs.readFileSync('visitors-book.js','utf8');
+  const form=source.slice(source.indexOf('<form class="vb-form"'),source.indexOf('</form>',source.indexOf('<form class="vb-form"')));
+  const fields=[...form.matchAll(/<(?:input|select|textarea) name="(\w+)"/g)].map(m=>m[1]);assert.deepEqual(fields,['name','country','book','phrase','words']);
+  const sent=source.match(/await sign\(\{([^}]*)\}\)/)[1];for(const field of fields)assert.match(sent,new RegExp(`(^|,)${field}:`),field);
+});
