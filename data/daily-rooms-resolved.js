@@ -1,7 +1,7 @@
 // Written by scripts/daily-room.mjs (the nightly "Room of the Day" workflow): the checked book lists for the
 // days around today, keyed by the schedule date in data/daily-rooms.js. Do not edit by hand.
 window.ATHENAEUM_DAILY_RESOLVED={
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "days": {
   "2026-09-25": {
    "books": [
@@ -608,57 +608,57 @@ window.ATHENAEUM_DAILY_RESOLVED={
    ],
    "missing": []
   },
-  "2026-10-30": {
+  "2026-10-06": {
    "books": [
     {
-     "id": 345,
-     "title": "Dracula",
-     "author": "Bram Stoker"
+     "id": 1463,
+     "title": "The Private Papers of Henry Ryecroft",
+     "author": "George Gissing"
     },
     {
-     "id": 10007,
-     "title": "Carmilla",
-     "author": "J. Sheridan Le Fanu"
+     "id": 9846,
+     "title": "Excursions",
+     "author": "Henry David Thoreau"
     },
     {
-     "id": 209,
-     "title": "The Turn of the Screw",
-     "author": "Henry James"
-    },
-    {
-     "id": 41,
-     "title": "The Legend of Sleepy Hollow",
+     "id": 2048,
+     "title": "The Sketch Book of Geoffrey Crayon",
      "author": "Washington Irving"
     },
     {
-     "id": 43,
-     "title": "The Strange Case of Dr. Jekyll and Mr. Hyde",
+     "id": 45,
+     "title": "Anne of Green Gables",
+     "author": "L. M. Montgomery"
+    },
+    {
+     "id": 36949,
+     "title": "Wild Life in a Southern County",
+     "author": "Richard Jefferies"
+    },
+    {
+     "id": 4232,
+     "title": "A Week on the Concord and Merrimack Rivers",
+     "author": "Henry David Thoreau"
+    },
+    {
+     "id": 534,
+     "title": "An Inland Voyage",
      "author": "Robert Louis Stevenson"
     },
     {
-     "id": 175,
-     "title": "The Phantom of the Opera",
-     "author": "Gaston Leroux"
+     "id": 2496,
+     "title": "Our Village",
+     "author": "Mary Russell Mitford"
     },
     {
-     "id": 389,
-     "title": "The Great God Pan",
-     "author": "Arthur Machen"
+     "id": 122,
+     "title": "The Return of the Native",
+     "author": "Thomas Hardy"
     },
     {
-     "id": 8492,
-     "title": "The King in Yellow",
-     "author": "Robert W. Chambers"
-    },
-    {
-     "id": 601,
-     "title": "The Monk: A Romance",
-     "author": "M. G. Lewis"
-    },
-    {
-     "id": 170,
-     "title": "The Haunted Hotel",
-     "author": "Wilkie Collins"
+     "id": 289,
+     "title": "The Wind in the Willows",
+     "author": "Kenneth Grahame"
     }
    ],
    "missing": []
