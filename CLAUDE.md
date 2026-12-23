@@ -1722,6 +1722,11 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   on a moving sea either side of the door, a lifebuoy, and a telescope on a tripod (LOOK THROUGH); two ship's lanterns
   that sway; signal flags strung corner to corner under the ceiling. No lights. Wood and brass are merged; the moving
   things tick through `hiddenDoorTicks`, so only near the room. The usable things are type `chart-room` with a `use`.
+- The public rooms' palette (`public-palette.test.cjs`, 23 December 2026, the owner's wish: it was all red-brown): the Grand
+  Hall and both wings have dusty blue walls (`hallWall`; the sandstone is warm, so its tint is bluer than it looks), inky blue
+  rugs (`PUBLIC_RUG`, drawn in that colour, not tinted) and a quieter walnut floor (`walnutParquet`). Rooms behind doors keep
+  their own colours and the warmer boards (`warmParquet`). The wings' wooden slabs lie below their parquet and rugs: 2 cm too
+  high, they had hidden both.
 - The Grand Hall has no columns (all sixteen were taken out on 14 November 2026, at the owner's wish: they cluttered the
   floor and half blocked the Gastronomic Athenaeum's door). Don't put them back; hang things on the walls instead.
 - Doors come from the shared kit in `library-doors.js`. A room behind a door is given `doorKit` and hangs both sides of
