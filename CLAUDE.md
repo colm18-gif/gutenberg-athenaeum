@@ -1912,6 +1912,12 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   opened with the `VISITORS_BOOK_ADMIN_TOKEN` password; it can also remove signatures), and emailed through Cloudflare
   Email Routing when the `LIBRARIAN_EMAIL` and `LIBRARIAN_EMAIL_FROM` secrets are set (never put the owner's address
   in the repository). The dialog's new strings are in `EXTRA_UI`, one list per language.
+- The decorators' easel (`renovation-card.js`, `renovation-card.test.cjs`, 23 December 2026, the owner's wish): on the rug's
+  east side, across from the visitors' book (`EASEL`), a sign, The library has undergone some renovations. Let us know what
+  you think, with three tins of paint and Clio's paw prints. It opens a comment card (four verdicts to choose from, words,
+  name, email, all optional but one of the first two), sent as a private letter to the librarian (`visitorsBook.write`,
+  headed COMMENT CARD), so it is read in the same inbox. Meant for a while, not for good: to take it down, remove its
+  script from `index.html` (and the count in `experience.test.cjs`). It is only there when the visitors' book service is.
 - The visitors' book is a Cloudflare Worker (`worker/visitors-book`, workflow `visitors-book.yml`) at
   library-visitors-book.colm18.workers.dev with KV storage. Never touch the owner's other worker, `theaijournal-mcp`.
   Secrets live in GitHub (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, optionally `VISITORS_BOOK_ADMIN_TOKEN`);
