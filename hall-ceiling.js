@@ -167,6 +167,54 @@
     function interact(focus){if(focus?.userData?.type!=='hall-ceiling')return false;focus.userData.act?.();return true}
     return {update,interact,parts,signs,picks,cells,overhead,place,SKY,Y};
   };
+  // The two wings' ceilings (23 December 2026, the owner's wish: painted a plain blue, they looked like open sky). Built
+  // like the hall's: walnut beams and ribs under plaster panels, and in the middle of each a painted roundel in a gilt
+  // ring, a compass rose for the west wing and an open book in laurel for the east. No lights.
+  const WING={y:7.985,x:28,z:-2,w:18,d:24,cols:8,rows:12,round:3.62};
+  const L={ground:'#cfc6ae',line:'#877752',leaf:'#a39570',eye:'#74836a',glow:0x3c3c3f};
+  window.createWingCeilings=function({THREE,scene,interactables,canvasTexture,showNotice}){
+    const {y,w,d,cols,rows,round}=WING,cw=w/cols,row=d/rows,parts=[],roundels=[],m=new THREE.Matrix4(),q=new THREE.Quaternion(),flat=new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI/2,0,0)),v=(a,b,c)=>new THREE.Vector3(a,b,c);
+    const walnut=new THREE.MeshStandardMaterial({color:0x54483a,roughness:.6,emissive:0x0e0c09}),gilt=new THREE.MeshStandardMaterial({color:0xb8944a,metalness:.7,roughness:.4,emissive:0x2a1e0a});
+    const panelTex=canvasTexture((c,W,H)=>{c.fillStyle=L.ground;c.fillRect(0,0,W,H);c.strokeStyle=L.line;c.lineWidth=W*.03;c.strokeRect(W*.09,H*.09,W*.82,H*.82);c.lineWidth=W*.008;c.strokeRect(W*.15,H*.15,W*.7,H*.7);
+      for(const [a,b] of [[.21,.21],[.79,.21],[.21,.79],[.79,.79]]){c.fillStyle=L.leaf;c.beginPath();c.arc(W*a,H*b,W*.022,0,7);c.fill()}
+      c.translate(W/2,H/2);for(let k=0;k<8;k++){c.save();c.rotate(k*Math.PI/4);c.fillStyle=k%2?L.leaf:L.eye;c.beginPath();c.ellipse(0,-W*.13,W*(k%2?.03:.045),W*.11,0,0,7);c.fill();c.restore()}
+      c.fillStyle=L.line;c.beginPath();c.arc(0,0,W*.05,0,7);c.fill()},256,256);
+    const panelMat=new THREE.MeshStandardMaterial({map:panelTex,emissiveMap:panelTex,emissive:L.glow,roughness:.9});
+    const ringIn=(c,R)=>{c.fillStyle='#23453a';c.beginPath();c.arc(0,0,R,0,7);c.fill();c.fillStyle='#e0d6ba';c.beginPath();c.arc(0,0,R*.84,0,7);c.fill();c.strokeStyle='#c9a04a';for(const [r,t] of [[.97,.012],[.86,.018],[.8,.006]]){c.lineWidth=R*t;c.beginPath();c.arc(0,0,R*r,0,7);c.stroke()}};
+    const PAINT={
+      compass(c,R){ringIn(c,R);
+        for(let k=0;k<32;k++){c.save();c.rotate(k*Math.PI/16);c.fillStyle='#c9a04a';c.fillRect(-R*.004,-R*.95,R*.008,R*(k%4?.04:.08));c.restore()}
+        const point=(a,len,wide,dark,pale)=>{c.save();c.rotate(a);for(const s of [-1,1]){c.fillStyle=s<0?dark:pale;c.beginPath();c.moveTo(0,-len);c.lineTo(s*wide,-wide);c.lineTo(0,0);c.closePath();c.fill()}c.restore()};
+        for(let k=0;k<8;k++)point((k+.5)*Math.PI/4,R*.5,R*.05,'#8c7a50','#c9b98a');for(let k=0;k<4;k++)point((k+.5)*Math.PI/2,R*.62,R*.1,'#23453a','#7f9a83');for(let k=0;k<4;k++)point(k*Math.PI/2,R*.76,R*.13,'#5a1f22','#c08a5a');
+        c.fillStyle='#c9a04a';c.beginPath();c.arc(0,0,R*.07,0,7);c.fill();c.fillStyle='#e8cf8c';c.font=`bold ${Math.round(R*.12)}px Georgia, serif`;c.textAlign='center';c.textBaseline='middle';
+        // True overhead: north at the foot of the picture, over the north wall, and east on the right, over the east.
+        ['S','E','N','W'].forEach((l,k)=>{c.fillStyle='#23453a';const a=k*Math.PI/2,x=Math.sin(a)*R*.91,z=-Math.cos(a)*R*.91;c.beginPath();c.arc(x,z,R*.085,0,7);c.fill();c.fillStyle='#e8cf8c';c.fillText(l,x,z)})},
+      book(c,R){ringIn(c,R);
+        for(const s of [-1,1])for(let k=0;k<13;k++){const a=Math.PI-s*(.16+k*.19),x=Math.sin(a)*R*.64,z=-Math.cos(a)*R*.64;for(const o of [-1,1]){c.save();c.translate(x,z);c.rotate(a-s*Math.PI/2+o*.55);c.fillStyle=o<0?'#2f5a45':'#6f8f6a';c.beginPath();c.ellipse(0,-R*.06,R*.026,R*.075,0,0,7);c.fill();c.restore()}}
+        c.fillStyle='#5a1f22';c.beginPath();c.moveTo(-R*.45,-R*.2);c.lineTo(R*.45,-R*.2);c.lineTo(R*.45,R*.29);c.lineTo(-R*.45,R*.29);c.fill();
+        for(const s of [-1,1]){c.fillStyle='#f3ead0';c.strokeStyle='#8c7a50';c.lineWidth=R*.008;c.beginPath();c.moveTo(0,-R*.17);c.quadraticCurveTo(s*R*.2,-R*.3,s*R*.41,-R*.22);c.lineTo(s*R*.41,R*.22);c.quadraticCurveTo(s*R*.2,R*.14,0,R*.26);c.closePath();c.fill();c.stroke();for(let k=0;k<6;k++){const z=-R*.13+k*R*.055;c.beginPath();c.moveTo(s*R*.07,z);c.quadraticCurveTo(s*R*.2,z-R*.06,s*R*.35,z-R*.03);c.stroke()}}
+        c.fillStyle='#c9a04a';c.beginPath();c.arc(0,R*.64,R*.05,0,7);c.fill()}
+    };
+    const WINGS=[[-1,'compass','The compass rose','The west wing’s ceiling. It is painted true for a reader standing under it: its N is over the north wall, where the Map Room’s door is.'],[1,'book','The open book','The east wing’s ceiling. It has been open at the same page since it was painted, and nobody has got up there to turn it.']];
+    for(const [side,paint,title,where] of WINGS){const cx=side*WING.x,cz=WING.z,x0=cx-w/2,z0=cz-d/2,bars=[],beams=[],cells=[];
+      const inRound=(i,j)=>i>=2&&i<6&&j>=4&&j<8;
+      for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)if(!inRound(i,j))cells.push([x0+cw*(i+.5),z0+row*(j+.5)]);
+      // Four deep beams frame the roundel and cross the wing; lighter ribs between them, stopping at its square.
+      for(let i=0;i<=cols;i++){const x=x0+cw*i+(i===0?.1:i===cols?-.1:0);if(i===2||i===6||i===0||i===cols)beams.push([x,cz,.3,d]);else{bars.push([x,z0+row*2,.16,row*4]);bars.push([x,z0+row*10,.16,row*4]);if(i===1||i===7)bars.push([x,cz,.16,row*4])}}
+      for(let j=0;j<=rows;j++){const z=z0+row*j+(j===0?.1:j===rows?-.1:0);if(j===4||j===8||j===0||j===rows)beams.push([cx,z,w,.3]);else if(j>4&&j<8){bars.push([x0+cw,z,cw*2,.16]);bars.push([x0+cw*7,z,cw*2,.16])}else bars.push([cx,z,w,.16])}
+      const wood=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),walnut,bars.length+beams.length);let n=0;
+      for(const [x,z,a,b] of bars)wood.setMatrixAt(n++,m.compose(v(x,y-.1,z),q,v(a,.2,b)));for(const [x,z,a,b] of beams)wood.setMatrixAt(n++,m.compose(v(x,y-(a>b?.165:.17),z),q,v(a,a>b?.33:.34,b)));
+      const panels=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),panelMat,cells.length);cells.forEach(([x,z],k)=>panels.setMatrixAt(k,m.compose(v(x,y-.006,z),flat,v(cw-.12,row-.12,1))));
+      for(const o of [wood,panels]){o.instanceMatrix.needsUpdate=true;o.computeBoundingSphere()}
+      // The roundel's square is plaster too; the picture is turned to be read by a reader facing the wing's north wall.
+      const tex=canvasTexture((c,W,H)=>{c.fillStyle=L.ground;c.fillRect(0,0,W,H);c.strokeStyle=L.line;c.lineWidth=W*.012;c.strokeRect(W*.03,H*.03,W*.94,H*.94);for(const a of [0,1,2,3]){c.save();c.translate(W/2,H/2);c.rotate(a*Math.PI/2);c.translate(-W*.405,-H*.405);c.rotate(-Math.PI/4);for(const o of [-.9,-.45,0,.45,.9]){c.save();c.rotate(o);c.fillStyle=o?L.leaf:L.eye;c.beginPath();c.ellipse(0,-W*.03,W*.012,W*.038,0,0,7);c.fill();c.restore()}c.restore()}c.save();c.translate(W/2,H/2);c.scale(8/9,1);PAINT[paint](c,W*round/8);c.restore()},1024,1024);
+      const geo=new THREE.PlaneGeometry(cw*4-.2,row*4-.2);geo.rotateX(Math.PI/2);geo.translate(0,y-.008-5,0);
+      const picture=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:tex,emissiveMap:tex,emissive:L.glow,roughness:.85}));picture.position.set(cx,5,cz);
+      picture.userData={type:'hall-ceiling',title,author:where,action:'LOOK',reach:14,noDetailCull:true,act:()=>showNotice?.(`${title}. ${where}`,7)};
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(round,.09,8,64),gilt);ring.rotation.x=Math.PI/2;ring.position.set(cx,y-.05,cz);ring.raycast=()=>{};
+      for(const o of [wood,panels,picture,ring]){o.userData.wingCeiling=true;scene.add(o);parts.push(o)}interactables.push(picture);roundels.push(picture)}
+    return {parts,roundels,WING};
+  };
   window.createHallCeiling.altAz=altAz;window.createHallCeiling.onCeiling=onCeiling;window.createHallCeiling.FIGURES=FIGURES;window.createHallCeiling.SIGNS=SIGNS;
   window.createHallCeiling.siderealDeg=siderealDeg;window.createHallCeiling.LAT=LAT;window.createHallCeiling.LON=LON;
 })();

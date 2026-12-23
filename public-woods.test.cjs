@@ -13,6 +13,3 @@ test('the plain coffers are duller than the signs over the doors',()=>{
   const gold=light(ceiling.match(/fillStyle='#(e8c46e)'/)[1]);
   for(const [,h] of panel.matchAll(/'#([0-9a-f]{6})'/g))assert(light(h)<gold*.7,h);
 });
-test('both wings\' ceilings are painted blue',()=>{
-  assert.equal([...game.matchAll(/box\(18,\.38,24,wingCeiling,-?28,8\.18,-2,false\)/g)].length,2);
-});
