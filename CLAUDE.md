@@ -1727,6 +1727,10 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   rugs (`PUBLIC_RUG`, drawn in that colour, not tinted) and a quieter walnut floor (`walnutParquet`). Rooms behind doors keep
   their own colours and the warmer boards (`warmParquet`). The wings' wooden slabs lie below their parquet and rugs: 2 cm too
   high, they had hidden both.
+  Once all is built, `publicFinish` in game.js hands whatever stands in the hall and wings lighter woods and bottle-green
+  leather in place of the shared `MAT` ones (`public-woods.test.cjs`); a thing built there later must ask for them itself
+  (`publicFinish.get(MAT.darkWood)`). The window seats' cushions are mustard, and the ceiling's plain coffers dull gilt on deep
+  blue, so the sky and the doors' signs stand out.
 - The Grand Hall has no columns (all sixteen were taken out on 14 November 2026, at the owner's wish: they cluttered the
   floor and half blocked the Gastronomic Athenaeum's door). Don't put them back; hang things on the walls instead.
 - Doors come from the shared kit in `library-doors.js`. A room behind a door is given `doorKit` and hangs both sides of
