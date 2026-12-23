@@ -77,7 +77,7 @@
     const cells=[];for(let i=0;i<COLS;i++)for(let z=Z_FIRST+ROW/2;z<Z_LAST;z+=ROW){const x=X0+CW*(i+.5);if(Math.abs(x)<SKY.x&&Math.abs(z)<SKY.z)continue;if(!clearOfStair(x,z))continue;cells.push({x,z})}
     const signCells=new Map();for(const s of SIGNS){const c=nearestCell(s[1],s[2]);const cell=cells.find(k=>Math.abs(k.x-c.x)<.01&&Math.abs(k.z-c.z)<.01);if(cell&&!cell.sign){cell.sign=s;signCells.set(s[0],cell)}}
     // Ribs: walnut, with a gilt bead where they meet the panels.
-    const rib=new THREE.MeshStandardMaterial({color:0x4a2c18,roughness:.6,emissive:0x1a0e05});
+    const rib=new THREE.MeshStandardMaterial({color:0x46352a,roughness:.6,emissive:0x120d09});
     const ribAlongZ=new THREE.InstancedMesh(new THREE.BoxGeometry(.18,.3,ROW),rib,(COLS+1)*Math.ceil((Z_LAST-Z_FIRST)/ROW)),ribAlongX=new THREE.InstancedMesh(new THREE.BoxGeometry(CW,.3,.18),rib,COLS*(Math.round((Z_LAST-Z_FIRST)/ROW)+1));
     let a=0,b=0;const has=new Set(cells.map(k=>`${Math.round(k.x*100)},${Math.round(k.z*100)}`)),cellAt=(x,z)=>has.has(`${Math.round(x*100)},${Math.round(z*100)}`);
     // A rib wherever a coffer lies on either side of it.
@@ -86,11 +86,12 @@
     ribAlongZ.count=a;ribAlongX.count=b;for(const r of [ribAlongZ,ribAlongX]){r.instanceMatrix.needsUpdate=true;r.computeBoundingSphere();add(r)}
     const gilt=new THREE.MeshStandardMaterial({color:0xc9a04a,metalness:.75,roughness:.35,emissive:0x2e2008});
     for(const [w,d,x,z] of [[SKY.x*2+.44,.3,0,-SKY.z],[SKY.x*2+.44,.3,0,SKY.z],[.3,SKY.z*2,-SKY.x,0],[.3,SKY.z*2,SKY.x,0]]){const f=new THREE.Mesh(new THREE.BoxGeometry(w,.36,d),gilt);f.position.set(x,Y-.18,z);add(f)}
+    // The rosettes are old, dull gilt on deep blue (23 December 2026): bright, a hundred of them drowned the sky and the signs.
     // The panels: a rosette on a dark ground in each, drawn once and instanced; a little glow of their own so they
     // read from the floor, and the hall's lamps on top.
-    const panelTex=canvasTexture((c,W,H)=>{c.fillStyle='#1f2a2c';c.fillRect(0,0,W,H);c.strokeStyle='#7a5c2c';c.lineWidth=W*.035;c.strokeRect(W*.08,H*.08,W*.84,H*.84);c.lineWidth=W*.01;c.strokeRect(W*.15,H*.15,W*.7,H*.7);
-      c.translate(W/2,H/2);c.fillStyle='#b8904a';for(let k=0;k<8;k++){c.save();c.rotate(k*Math.PI/4);c.beginPath();c.ellipse(0,-W*.13,W*.045,W*.12,0,0,7);c.fill();c.restore()}
-      c.fillStyle='#d8b464';c.beginPath();c.arc(0,0,W*.06,0,7);c.fill();c.strokeStyle='#b8904a';c.lineWidth=W*.012;c.beginPath();c.arc(0,0,W*.26,0,7);c.stroke()},256,256);
+    const panelTex=canvasTexture((c,W,H)=>{c.fillStyle='#1b2739';c.fillRect(0,0,W,H);c.strokeStyle='#4a4334';c.lineWidth=W*.035;c.strokeRect(W*.08,H*.08,W*.84,H*.84);c.lineWidth=W*.01;c.strokeRect(W*.15,H*.15,W*.7,H*.7);
+      c.translate(W/2,H/2);c.fillStyle='#6d6248';for(let k=0;k<8;k++){c.save();c.rotate(k*Math.PI/4);c.beginPath();c.ellipse(0,-W*.13,W*.045,W*.12,0,0,7);c.fill();c.restore()}
+      c.fillStyle='#8c7a50';c.beginPath();c.arc(0,0,W*.06,0,7);c.fill();c.strokeStyle='#6d6248';c.lineWidth=W*.012;c.beginPath();c.arc(0,0,W*.26,0,7);c.stroke()},256,256);
     const panelMat=new THREE.MeshStandardMaterial({map:panelTex,emissiveMap:panelTex,emissive:0x363636,roughness:.8});
     const plain=cells.filter(k=>!k.sign),panels=new THREE.InstancedMesh(new THREE.PlaneGeometry(CW-.18,ROW-.18),panelMat,plain.length);
     plain.forEach((k,i)=>{panels.setMatrixAt(i,m.compose(p.set(k.x,Y-.005,k.z),q,one))});panels.instanceMatrix.needsUpdate=true;panels.computeBoundingSphere();add(panels);
