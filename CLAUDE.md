@@ -1693,6 +1693,23 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Cavor's sphere; and Little Wars on the floor (FIRE). `QUOTES` and `STAGES` are checked against the books by the test.
   The same day the Gothic Parlour, Inquiry Room, Drawing Room and Garden Room were given arrivals just inside the door,
   facing the shelves (yaw 0): readers used to arrive in the middle, facing a blank wall and the way out.
+- The four small reading rooms furnished (`small-rooms.js`, `small-rooms.test.cjs`, 23 December 2026, the owner's wish): the
+  Gothic Parlour, Inquiry Room, Drawing Room and Garden Room (theme rooms `gothic`, `inquiry`, `drawing`, `garden`, each 20 m
+  by 16), dressed by game.js's `smallRoomDetails` as each is built. One module, a branch a room, in coordinates from the
+  room's middle. Everything comes out of a book on that room's own shelves: the first press uses a thing (type `small-room`),
+  and for 25 s after that LOOK opens its card, whose button opens the book at the passage (`QUOTES`, `CARDS`; the test checks
+  every quotation, and that each book is on its room's shelves). Gothic: Catherine's window (LISTEN), the veiled picture, a
+  pier-glass without the reader in it, the box of earth, the scorpion and the grasshopper, Jekyll's draught, Frankenstein's
+  candle, a pumpkin. Keep the black hearth at x 101 clear: it is cinder-archive.js's way into the Cinder Room. Inquiry: a case
+  to solve, WHERE DID SHE GO?: five clues (`CLUES`) pin themselves to a board, and then a red thread runs to the Memoirs of
+  Sherlock Holmes at The Final Problem (`athenaeum-inquiry-clues`, `athenaeum-inquiry-case`; `?case`); a dog, an umbrella, one
+  boot. Drawing: the Bishop's candlesticks, Beth's piano, Miss Havisham's cake, Wentworth's and Darcy's letters, Emma's
+  letters, Miss Flite's birds, the Vanity Fair puppets, Mr Dick's kite. Garden: the robin shows the key, the key opens the
+  door in the ivy, and the beds flower for good (`athenaeum-garden-bloom`; `?bloom`); the rose-tree, the Tiger-lily, the silver
+  shoes (three knocks, and the Grand Hall), Tinker Bell, the Emperor's suit, the tiger, Whitman's grass. The upper shelves are
+  filled with plain bindings (one InstancedMesh), the walls were lightened, and the rooms' name boards raised clear of the
+  bookcases. No lights added, only the rooms' own lamps brightened. A sprite here has its `raycast` emptied: the focus ray
+  has no camera, and three.js throws without one.
 - The Chart Room furnished (19 December 2026, the owner's wish: it was dull). The reading room behind the chart door
   (theme room `chart`, x 135–155, z 6–22; `?room=chart`) is dressed by `chartRoomDetails` in game.js when it is built: a
   second case of sea books on the west wall (`CHART_SHELF`: Captains Courageous, Lord Jim, Typhoon, The Sea-Wolf, The
