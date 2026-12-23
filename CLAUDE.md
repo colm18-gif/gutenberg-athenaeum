@@ -145,6 +145,16 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   the portrait and eleven pages from Wikimedia Commons (`assets/vesalius`, chosen from a survey), named for their page in
   the 1543 edition. The title page and portrait also hang framed either side of the room's door. The muscle men are flayed
   figures: keep the plates on the walls and in the case to the skeletons, the title and the portrait.
+  Furnished on 23 December 2026 (`medicine-furnishings.js`, `medicine-furnishings.test.cjs`, the owner's wish: it was three
+  half-empty shelves, brown on brown): pale green walls, a bottle-green dado, a chequered floor, shelves cut to their books
+  (with Burton, the Plague Year, Round the Red Lamp and Middlemarch, `also`). Things to use (type `medicine-use`; used first,
+  then LOOK opens a card on the book, as in small-rooms.js), each from a book on the shelves: the thinking skeleton of page 164
+  at its tomb, who looks up at a reader; Harvey's circulation (START THE HEART); the Broad Street pump, whose handle comes off
+  while Snow's Table I (`ATTACKS`) finishes itself on a board (its card keeps his caution that the outbreak was already
+  falling); a microscope with three slides; Nightingale's sickroom window; an apothecary's drawers and a dial, WHAT AILS
+  YOU? (`AILMENTS`, two authorities each; never real advice); a red lamp and night bell; Blackwell's letter; paper foxgloves.
+  The secret is the corner closet by the Long Gallery's door: something raps three times; knock three times and it opens on the
+  Gold-Headed Cane, for good (`athenaeum-medicine-cane`; `?cane`). Every quotation and figure is checked against the texts. No lights added.
 - The Naturalist's Cabinet (`naturalist-room.js`, x −500, z −140) is behind a conservatory-green door at the south end of
   the Medicine Room's west wall (`?room=naturalist`, `darwin`); `medicine-room.js` sets its west shelf back (`WEST_SHELF`) to
   leave that end clear. Darwin's study and a cabinet of curiosities: shelves `nature-origin` (headed by the library's own
