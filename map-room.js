@@ -198,7 +198,7 @@
     // kit locker is in its north end): the Catalan Atlas in its case, the Gough map, Fra Mauro's, Martellus's, Juan de
     // la Cosa's, the Cantino planisphere and Piri Reis's
     ['catalan','west',7.82,2.42,.9,.68],['gough','west',5.215],['fra-mauro','west',3.09],['martellus','west',.535],['de-la-cosa','west',-1.75],['cantino','west',-4.13],['piri-reis','west',-5.895],
-    // the east wall: maps from atlases (its south end holds the mapmakers' shelf and the Medicine Room's door)
+    // the east wall: maps from atlases (south of them, the Medicine Room's door and then the mapmakers' shelf)
     ['ptolemy','east',8.4],['ortelius','east',7.15],['pacific','east',5.9],['hondius','east',4.65],['speed-ireland','east',3.4],['cellarius','east',2.15],
     // above the gallery: the maps whose size is not given here, and the two too large to hang below it, which are at
     // their real size: the Ebstorf map between al-Idrisi's and Mars, the Peutinger table along the east gallery between
@@ -441,9 +441,10 @@
     const UP=GALLERY.y+.3,STAIR={steps:24,rise:.2,run:.27,width:1.5};
     STAIR.x1=ROOM.cx+ROOM.w/2-GALLERY.depth;STAIR.x0=STAIR.x1-STAIR.steps*STAIR.run;STAIR.z1=ROOM.cz+ROOM.d/2-GALLERY.depth;STAIR.z0=STAIR.z1-STAIR.width;
     const PRELOAD=8,KEEP=25;
-    // The east wall's shelf, from its middle (along the wall from the room's centre, southwards) and its length: it leaves
-    // the wall's south end clear for the door to the Medicine Room.
-    const EAST_SHELF={z:2.2,length:5.4};
+    // The east wall's shelf, from its middle (along the wall from the room's centre, southwards) and its length. The Medicine
+    // Room's door is north of it, between the shelf and the atlas maps, where it is seen from the way in (it stood behind the
+    // stair until 24 December 2026: don't put it back there).
+    const EAST_SHELF={z:4,length:5.4};
     // The two great globes, either side of the world laid in the floor, and the table of maps from books.
     const GLOBES=[{key:'terrestrial',dx:-6.5,dz:-2},{key:'celestial',dx:6.5,dz:-2}],GLOBE_R=1.935,GLOBE_Y=BASE-.12+GLOBE_R;
     const TABLE_AT={dz:3.2},BENCH_AT={dz:-6.6},CASE_AT={along:7.82};

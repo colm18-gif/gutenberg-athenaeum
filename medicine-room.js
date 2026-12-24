@@ -28,8 +28,9 @@
   window.createMedicineRoom=function(options){
     const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,doorKit=null,vesalius=null,furnishing={},
       mapRoom={cx:-420,cz:-60,w:26,d:20}}=options;
-    // At the south end of the Map Room's east wall, facing into the Map Room (map-room.js keeps that end of the wall clear).
-    const DOOR={x:mapRoom.cx+mapRoom.w/2-.15,z:mapRoom.cz+mapRoom.d/2-2.1,yaw:-Math.PI/2};
+    // In the middle of the Map Room's east wall, facing into the Map Room, between the atlas maps and the mapmakers' shelf
+    // (map-room.js keeps that stretch of the wall clear).
+    const DOOR={x:mapRoom.cx+mapRoom.w/2-.15,z:mapRoom.cz-.35,yaw:-Math.PI/2};
     const ROOM={cx:-420,cz:-140,w:16,d:14,h:5.4};
     const PRELOAD=7,KEEP=25;
     // The west shelf stops short of the wall's south end, which holds the door to the Naturalist's Cabinet.
@@ -64,7 +65,18 @@
     function buildDoor(){
       const g=new THREE.Group();g.name='medicine-door';g.position.set(DOOR.x,0,DOOR.z);g.rotation.y=DOOR.yaw;scene.add(g);
       const data={type:'medicine-door',title:'The Medicine Room',author:'A history of medicine, from Hippocrates to Pasteur, with the Fabrica of Vesalius under glass.',action:'ENTER'};
-      if(!doorKit?.hang(g,{data,mark:markDoor,...DOOR_LOOK,...doorKit.readingRoom?.('THE MEDICINE ROOM','A history of medicine')}))markDoor(add(new THREE.BoxGeometry(1.9,3.1,.14),new THREE.MeshStandardMaterial({color:DOOR_LOOK.color,roughness:.7}),0,1.55,.08,g),data);
+      if(!doorKit?.hang(g,{data,mark:markDoor,...DOOR_LOOK,...doorKit.readingRoom?.('THE MEDICINE ROOM','A history of medicine'),color:0x3f7a62}))markDoor(add(new THREE.BoxGeometry(1.9,3.1,.14),new THREE.MeshStandardMaterial({color:DOOR_LOOK.color,roughness:.7}),0,1.55,.08,g),data);
+      // A doctor's door: pale jambs, a board with the staff of Asclepius, and a red lamp out on a bracket, to be seen from
+      // anywhere in the hall. No light: the lamp and its glow are drawn.
+      const std=o=>new THREE.MeshStandardMaterial(o),part=(a,b,c,m,x,y,z)=>markDoor(add(new THREE.BoxGeometry(a,b,c),m,x,y,z,g),data),pale=std({color:0xd9d2be,roughness:.85}),iron=std({color:0x23292a,roughness:.5,metalness:.4});
+      for(const s of [-1,1]){part(.2,3.42,.12,pale,s*1.3,1.71,.05);part(.28,.24,.17,pale,s*1.3,.12,.07);part(.28,.1,.17,pale,s*1.3,3.4,.07)}
+      const map=canvasTexture((c,W,H)=>{c.fillStyle='#1f4638';c.fillRect(0,0,W,H);c.strokeStyle='#d8b266';c.lineWidth=7;c.strokeRect(9,9,W-18,H-18);c.fillStyle='#f3e2b4';c.textAlign='center';c.font='bold 62px Georgia';c.fillText('THE MEDICINE ROOM',W/2,92);c.font='italic 34px Georgia';c.fillText('Ring twice after midnight',W/2,144);
+        // the staff and its one serpent, at each end
+        for(const x of [82,W-82]){c.strokeStyle='#d8b266';c.lineCap='round';c.lineWidth=9;c.beginPath();c.moveTo(x,28);c.lineTo(x,H-26);c.stroke();c.strokeStyle='#f3e2b4';c.lineWidth=7;c.beginPath();for(let i=0;i<=60;i++){const u=i/60,y=H-34-u*(H-78);c.lineTo(x+Math.sin(u*Math.PI*4.5)*(24-9*u),y)}c.stroke();c.beginPath();c.arc(x+17,40,8,0,Math.PI*2);c.fill()}},1024,184);
+      part(2.96,.6,.08,std({color:0x2a1c12,roughness:.7}),0,3.76,.07);markDoor(add(new THREE.PlaneGeometry(2.84,.51),std({map,roughness:.8}),0,3.76,.116,g),data);
+      part(.05,.05,.62,iron,1.3,3.02,.36);part(.03,.2,.03,iron,1.3,2.92,.62);
+      const glass=std({color:0xa8231c,emissive:0xc8281c,emissiveIntensity:.6,roughness:.3});markDoor(add(new THREE.CylinderGeometry(.16,.11,.32,6),glass,1.3,2.66,.62,g),data);for(const [a,b,h,y] of [[.03,.19,.12,2.88],[.12,.08,.04,2.48]])markDoor(add(new THREE.CylinderGeometry(a,b,h,6),iron,1.3,y,.62,g),data);
+      if(THREE.AdditiveBlending){const soft=canvasTexture((c,W,H)=>{const q=c.createRadialGradient(W/2,H/2,2,W/2,H/2,W/2);q.addColorStop(0,'rgba(255,255,255,1)');q.addColorStop(.4,'rgba(255,255,255,.3)');q.addColorStop(1,'rgba(255,255,255,0)');c.clearRect(0,0,W,H);c.fillStyle=q;c.fillRect(0,0,W,H)},128,128),halo=(o,size,x,y,z)=>{const m=add(new THREE.PlaneGeometry(size,size),new THREE.MeshBasicMaterial({map:soft,color:0xff4a30,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false}),x,y,z,g);m.raycast=()=>{};return m};halo(.42,1.5,1.3,2.66,.12);halo(.2,2,1.3,.02,.7).rotation.x=-Math.PI/2}
     }
 
     // ---------- the room ----------

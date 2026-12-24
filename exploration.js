@@ -52,7 +52,7 @@
     'nights-courtyard':['The carpet rolled and tied by the Grand Hall’s fire.'],
     'roof-garden':['Up the stair on the Grand Hall’s east side, and on past the roofline.'],
     'african-courtyard':['The balloon moored in the roof garden.','roof-garden'],
-    'medicine-room':['Through the Map Room: the door at the south end of its east wall.','map-room'],
+    'medicine-room':['Through the Map Room: the green door under a red lamp, in its east wall.','map-room'],
     'naturalist-room':['Through the Medicine Room: the conservatory-green door in its west wall.','medicine-room'],
     walden:['Out through the garden door of the Naturalist’s Cabinet.','naturalist-room'],
     'burns-room':['Through the Irish Room, past the harp.','irish-room'],

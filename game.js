@@ -3023,7 +3023,7 @@ var verneVoyages;
       const preFoodInteract=interact;interact=function(){if(focus&&!selected&&foodHistoryWing.interact(focus)){focus=null;ui.prompt.style.opacity=0;return}return preFoodInteract()};
       const preFoodWorld=updateWorld;updateWorld=function(t,dt){preFoodWorld(t,dt);foodHistoryWing.update(t,dt)};
     }
-    // The Medicine Room (medicine-room.js), behind a door at the south end of the Map Room's east wall: a history of
+    // The Medicine Room (medicine-room.js), behind a green door under a red lamp in the Map Room's east wall: a history of
     // medicine on three shelves, and the Fabrica of Vesalius open under glass.
     const medicineRoom=window.createMedicineRoom?.({doorKit:getDoorKit(),THREE,scene,MAT,player,interactables,registerSeat,canvasTexture,bookMaterial,showNotice,playSample,vesalius:vesaliusBook,
       findBook:id=>books.find(b=>b.id===id),arrivals:{physic:arrivalIds('medicine-physic'),discovery:arrivalIds('medicine-discovery'),healers:arrivalIds('medicine-healers')},mapRoom:mapRoom?.room,

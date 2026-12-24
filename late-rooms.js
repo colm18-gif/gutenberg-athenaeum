@@ -9,6 +9,7 @@
 // Things that are used once offer their card for 25 s. No light and no file. late-rooms.test.cjs checks the quotations.
 (function(){
   'use strict';
+  const PERIOD=window.ATHENAEUM_PERIOD||{colour:c=>c,print:d=>d,paint:(T,k,o)=>o};// period-finish.js: old pigments and prints
   const QUOTES={
     cards:[11,'You’re nothing but a pack of cards!'],
     slipper:[2591,'she dropped her left golden slipper upon the stairs'],
@@ -108,8 +109,8 @@
     // ctx, from the room: {root, room, own, mark, block, books, walls, floor, ceiling, hide, chairs, times}
     function workshop(key,ctx){
       const {own,room}=ctx,root=new THREE.Group();root.name='late-room-'+key;root.position.set(room.cx,0,room.cz);ctx.root.add(root);
-      const std=(color,extra={})=>own(new THREE.MeshStandardMaterial(Object.assign({color,roughness:.75},extra)));
-      const tex=(draw,w,h)=>own(canvasTexture(draw,w,h));
+      const std=(color,extra={})=>own(new THREE.MeshStandardMaterial(PERIOD.paint(THREE,canvasTexture,Object.assign({color,roughness:.75},extra))));
+      const raw=(draw,w,h)=>own(canvasTexture(draw,w,h)),tex=(draw,w,h)=>raw(PERIOD.print(draw),w,h);
       const brass=std(0xc79a4a,{metalness:.5,roughness:.35}),dark=MAT.darkWood||std(0x2c1a10),oak=std(0x8a6440),black=std(0x17131a,{roughness:.9}),white=std(0xefe8d8,{roughness:.6}),paper=std(0xe9dfc4,{roughness:.95}),
         clear=own(new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
       const w={key,ctx,root,room,std,tex,brass,dark,oak,black,white,paper,clear,ticks:[],picks:[],T:0,uses:{}};
@@ -122,11 +123,11 @@
       w.flat=(a,b,draw,pw,ph,x,y,z,parent=root,extra={})=>w.add(new THREE.PlaneGeometry(a,b),std(0xffffff,Object.assign({map:tex(draw,pw,ph),roughness:.9},extra)),x,y,z,parent);
       w.lit=(a,b,draw,pw,ph,x,y,z,glow,parent=root)=>{const map=tex(draw,pw,ph);return w.add(new THREE.PlaneGeometry(a,b),std(0xffffff,{map,emissive:0xffffff,emissiveMap:map,emissiveIntensity:glow,roughness:.6}),x,y,z,parent)};
       // A picture that is drawn again as it changes.
-      w.screen=(draw,pw,ph)=>{let c=null;const map=tex((k,W,H)=>{c=k;draw(k,W,H)},pw,ph);return {map,redraw(){if(c){draw(c,pw,ph);map.needsUpdate=true}}}};
+      w.screen=(plain,pw,ph)=>{let c=null;const draw=PERIOD.print(plain),map=raw((k,W,H)=>{c=k;draw(k,W,H)},pw,ph);return {map,redraw(){if(c){draw(c,pw,ph);map.needsUpdate=true}}}};
       w.live=o=>{o.traverse(m=>{m.userData.performanceDynamic=true;m.userData.noDetailCull=true});return o};
       w.hit=(a,b,c,x,y,z,parent)=>w.box(a,b,c,clear,x,y,z,parent);
       w.block=(x,z,a,b)=>ctx.block(room.cx+x,room.cz+z,a,b);
-      const spot=tex((c,W,H)=>{const g=c.createRadialGradient(W/2,H/2,1,W/2,H/2,W/2);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.4)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,W,H)},64,64);
+      const spot=raw((c,W,H)=>{const g=c.createRadialGradient(W/2,H/2,1,W/2,H/2,W/2);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.4)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,W,H)},64,64);
       w.glow=(size,color,opacity,x,y,z,parent=root)=>{const s=new THREE.Sprite(own(new THREE.SpriteMaterial({map:spot,color,opacity,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));s.scale.set(size,size,1);s.position.set(x,y,z);s.raycast=()=>{};s.userData.performanceDynamic=true;parent.add(s);return s};
       // A thing to use; with a card (a key of CARDS, or a function), it then offers that for 25 s.
       w.pick=(meshes,k,title,author,action,use,card=null)=>{const p={key:k,use,card,action,rest:0,looking:false,data:{type:TYPE,key:k,title,author,action,performanceDynamic:true,noDetailCull:true}};p.data.pick=p;p.room=w;
@@ -134,7 +135,7 @@
       w.show=k=>{const [id,q]=Q[k],[title,words]=C[k];showCard?.({kicker:S_[id].split(', ')[0].toUpperCase(),title,text:words.replace('%',q),note:S_[id]+'.',label:'Read it in the book',go:()=>openBook?.(id,q)})};
       // Surfaces laid out in metres, so that a pattern is not stretched over a wall.
       w.lay=(meshes,mat,sx,sy)=>{for(const m of [].concat(meshes)){m.material=mat;const g=m.geometry,p=g.attributes?.position,n=g.attributes?.normal,uv=g.attributes?.uv;if(!uv)continue;for(let i=0;i<p.count;i++){const x=p.getX(i)+m.position.x-room.cx,y=p.getY(i)+m.position.y,z=p.getZ(i)+m.position.z-room.cz,nx=Math.abs(n.getX(i)),ny=Math.abs(n.getY(i));uv.setXY(i,(nx>.5?z:x)/sx,(ny>.5?z:y)/sy)}uv.needsUpdate=true}};
-      w.pattern=(draw,pw,ph,color=0xffffff,rough=.9)=>{const map=tex(draw,pw,ph);map.wrapS=map.wrapT=THREE.RepeatWrapping;return std(color,{map,roughness:rough})};
+      w.pattern=(draw,pw,ph,color=0xffffff,rough=.9)=>{const map=raw(PERIOD.print(draw,{tile:true}),pw,ph);map.wrapS=map.wrapT=THREE.RepeatWrapping;return std(color,{map,roughness:rough})};
       // A wing chair in place of a plain one: the room's own boxes stay, unseen, as what the reader sits on.
       w.dressChair=(chair,cloth)=>{const g=chair.group;for(const m of g.children)if(m.isMesh)m.material=clear;const leg=(x,z)=>w.cyl(.035,.022,.2,dark,x,.1,z,g,8);for(const s of [-1,1]){leg(s*.42,-.4);leg(s*.42,.42)}
         w.box(.94,.24,.92,cloth,0,.32,0,g);const seat=w.box(.78,.17,.8,cloth,0,.52,-.06,g);w.ball(.4,cloth,0,.58,-.06,g,.95,.16,.95);const back=w.box(.8,.86,.17,cloth,0,.95,.4,g);back.rotation.x=.09;const top=w.cyl(.4,.4,.17,cloth,0,1.36,.44,g,24);top.rotation.x=Math.PI/2+.09;top.scale.z=.42;top.scale.x=1;
@@ -263,7 +264,7 @@
         w.pick([w.hit(.8,.42,.62,0,.18,0,t)],'claims','A tray of claims','Letters from people who have lost something. Each of the things is on the shelf behind.','READ ONE',()=>{const left=CLAIMS.map((c,i)=>i).filter(i=>!done.has(CLAIMS[i][0]));if(!left.length){showNotice('The tray is empty. Everybody has written, and everybody has been answered.',5);return 'again'}claim=left[(left.indexOf(claim)+1)%left.length];sound(520,.05,'triangle',.03);showNotice(`“${CLAIMS[claim][1]}” Find it on the shelf behind the counter.`,12);return 'again'});
         w.ticks.push(()=>{pile.children.forEach((l,i)=>{l.visible=i<CLAIMS.length-done.size});for(const p of w.picks)if(p.thing)p.first=claim>=0&&!done.has(p.key)?'IS IT THIS?':'TRY IT'})}
       // Single gloves, pegged out on lines under the ceiling. Nobody has ever lost two.
-      {const sh=new THREE.Shape();sh.moveTo(-.07,0);sh.lineTo(.07,0);sh.lineTo(.08,.12);sh.quadraticCurveTo(.16,.1,.17,.18);sh.quadraticCurveTo(.15,.23,.09,.2);sh.quadraticCurveTo(.1,.34,0,.35);sh.quadraticCurveTo(-.1,.34,-.09,.15);sh.closePath();const geo=w.ctx.own(new THREE.ShapeGeometry(sh,6)),n=46,m=new THREE.InstancedMesh(geo,std(0xffffff,{side:THREE.DoubleSide,roughness:1}),n),o=new THREE.Object3D(),q=seeded(1851),col=[0xa8432f,0x2f5a78,0xd8b04a,0x4a6a3a,0x6a3a5a,0xe0d0b0,0x2a2a32,0xc87a4a,0x3a7a78].map(c=>new THREE.Color(c));
+      {const sh=new THREE.Shape();sh.moveTo(-.07,0);sh.lineTo(.07,0);sh.lineTo(.08,.12);sh.quadraticCurveTo(.16,.1,.17,.18);sh.quadraticCurveTo(.15,.23,.09,.2);sh.quadraticCurveTo(.1,.34,0,.35);sh.quadraticCurveTo(-.1,.34,-.09,.15);sh.closePath();const geo=w.ctx.own(new THREE.ShapeGeometry(sh,6)),n=46,m=new THREE.InstancedMesh(geo,std(0xffffff,{side:THREE.DoubleSide,roughness:1}),n),o=new THREE.Object3D(),q=seeded(1851),col=[0xa8432f,0x2f5a78,0xd8b04a,0x4a6a3a,0x6a3a5a,0xe0d0b0,0x2a2a32,0xc87a4a,0x3a7a78].map(c=>new THREE.Color(PERIOD.colour(c)));
         for(let i=0;i<n;i++){const line=i%2,u=(Math.floor(i/2)+.5)/(n/2),x=-5.6+u*11.2;o.position.set(x,3.92-.34*Math.sin(u*Math.PI),line?1.6:-1.9);o.rotation.set(Math.PI,(q()-.5)*1.1,(q()-.5)*.25);o.scale.setScalar(.85+q()*.5);o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,col[Math.floor(q()*col.length)])}w.root.add(m);
         for(const z of [-1.9,1.6]){const pts=[];for(let i=0;i<=12;i++){const u=i/12;pts.push([-5.85+u*11.7,3.95-.34*Math.sin(u*Math.PI),z])}w.tube(pts,.009,paper,w.root,30)}
         w.pick([w.hit(4.5,.7,.3,0,3.4,-1.9),w.hit(4.5,.7,.3,0,3.4,1.6)],'odd','Gloves','Forty-six of them, all odd.','COUNT THEM',()=>{showNotice('Forty-six. Twenty-five left hands and twenty-one right, and not a pair among them. The office tried, one winter.',6);return 'again'}).data.reach=5}
@@ -347,9 +348,9 @@
         let wait=0,started=false;w.pick([m,w.hit(W0,H0,.1,0,0,.08,g)],'theatre','A shadow theatre','Lamplight, black paper, and four of the stories on these walls.','BEGIN',()=>{if(started)show=(show+1)%PLAYS.length;started=true;clock=0;on=true;w.picks.find(p=>p.key==='theatre').first='THE NEXT TALE';for(let i=0;i<3;i++)tone([392,466,587][i],i*.22,.7,.04,'fiddle');showNotice(SOURCE[QUOTES[PLAYS[show]][0]].replace(', ',', by ')+'.',4)},()=>w.show(PLAYS[show]));
         w.ticks.push((t,dt)=>{if(!on)return;clock+=dt;wait+=dt;if(clock>11.5){on=false;w.picks.find(p=>p.key==='theatre').looking=false;return}if(wait>.07){wait=0;screen.redraw()}})}
       // The toy rabbit on the side table. Three times loved, he becomes Real, for good.
-      {const table=w.group(3.3,.75,.6,-.55),vel=std(0xb98a5a,{roughness:1}),pale=std(0xf0e2cc,{roughness:1}),pink=std(0xe8a0a4),eye=std(0x1a1210,{roughness:.2});
+      {const table=w.group(3.3,.75,.6,-.55),vel=std(0x8f6a48,{roughness:1}),pale=std(0xc8b79a,{roughness:1}),pink=std(0xa88078),eye=std(0x1a1210,{roughness:.2});
         const rabbit=(p,k,real)=>{const g=w.group(0,0,0,0,p);g.scale.setScalar(k);const fur=real?std(0x9a7650,{roughness:1}):vel;w.ball(.1,fur,0,.12,.03,g,1,1.12,real?1.35:1);w.ball(.07,pale,0,.1,-.05,g,.9,1,.6);const head=w.group(0,.26,-.05,0,g);w.ball(.072,fur,0,0,0,head,1,.95,1.1);w.ball(.035,pale,0,-.02,-.06,head,1.1,.8,.8);w.ball(.01,pink,0,-.005,-.092,head);for(const s of [-1,1]){w.ball(.013,eye,s*.045,.018,-.052,head);const e=w.group(s*.03,.055,.01,0,head);w.ball(.026,fur,0,.08,0,e,.8,3.2,.45);w.ball(.017,pink,0,.08,-.008,e,.7,3.4,.35);e.rotation.z=s*-.18;g.userData['ear'+s]=e;w.ball(.036,fur,s*.06,.03,-.06,g,.8,.8,1.5)}w.ball(.036,pale,0,.1,.15,g);g.userData.head=head;w.live(g);return g};
-        const toy=rabbit(table,1.15,false),real=rabbit(w.root,1.05,true);toy.position.y=.0;let love=0,isReal=!!kept('athenaeum-evening-real')||!!shown.real,change=-1;const loved=+kept('athenaeum-evening-love')||0;love=loved;const wear=()=>{for(const s of [-1,1])toy.userData['ear'+s].rotation.z=s*(-.18-.38*love);vel.color?.setHex([0xb98a5a,0xb79468,0xb4a07c,0xb3a88c][Math.min(3,love)])};wear();toy.visible=!isReal;real.visible=isReal;const LOOP=[[-.9,-2.55],[.9,-2.5],[1.12,-.1],[1.45,2.6],[-.9,2.55],[-1.12,-.1]];let leg=0,hop=0,rest=2,from=[...LOOP[0]];real.position.set(from[0],0,from[1]);w.uses.real=()=>isReal;w.uses.love=()=>love;
+        const toy=rabbit(table,1.15,false),real=rabbit(w.root,1.05,true);toy.position.y=.0;let love=0,isReal=!!kept('athenaeum-evening-real')||!!shown.real,change=-1;const loved=+kept('athenaeum-evening-love')||0;love=loved;const wear=()=>{for(const s of [-1,1])toy.userData['ear'+s].rotation.z=s*(-.18-.38*love);vel.color?.setHex([0x8a6a4c,0x8c7256,0x8d7a62,0x8f8270][Math.min(3,love)])};wear();toy.visible=!isReal;real.visible=isReal;const LOOP=[[-.9,-2.55],[.9,-2.5],[1.12,-.1],[1.45,2.6],[-.9,2.55],[-1.12,-.1]];let leg=0,hop=0,rest=2,from=[...LOOP[0]];real.position.set(from[0],0,from[1]);w.uses.real=()=>isReal;w.uses.love=()=>love;
         const spark=w.glow(1.5,0xffe8b0,0,3.3,.95,.6);const hitToy=w.hit(.42,.55,.42,3.3,1,.6),hitReal=w.live(w.hit(.6,.6,.6,0,-20,0));
         const SAID=['His ears droop a little. He has never been picked up by anyone so tall.','He is rather shabbier than he was, and does not seem to mind.'];
         const toyPick=w.pick(hitToy,'toy','A toy rabbit','Velveteen, brown and white, left on the little table. He looks at you, if a rabbit with sewn eyes can.','PICK HIM UP',()=>{if(isReal)return 'again';love++;keep('athenaeum-evening-love',String(love));wear();for(let i=0;i<3;i++)tone([659,784,988][i],i*.15,.6,.035,'flute');if(love<3){showNotice(SAID[love-1],6);return 'again'}change=0;isReal=true;keep('athenaeum-evening-real','1');showNotice('You put him down, and the table is empty. Something goes lippity-lippity across the hearthrug.',9);return 'again'});
