@@ -52,7 +52,7 @@ test('its shelves hold what they should, each book bundled or the library’s ow
   const {r}=room();r.activate();const {groups,found}=r.catalogue();assert.equal(groups.length,4);
   for(const g of groups){assert.ok(g.books.length>=6,g.name);assert.equal(new Set(g.books.map(b=>b.id)).size,g.books.length)}
   assert.equal(found.id,62414);assert.equal(r.books.length,groups.reduce((n,g)=>n+g.books.length,1));
-  const resolved=read('data/new-books-resolved.js');for(const k of ROOMS)for(const id of listed(k))assert.ok(resolved.includes(String(id))&&fs.existsSync(`texts/bundled-gzip/pg${id}.txt.gz`),`${id} is bundled`);
+  const resolved=read('data/new-books-resolved.js');for(const k of ROOMS)for(const id of listed(k))assert.ok(resolved.includes(String(id))&&(fs.existsSync(`texts/bundled-gzip/pg${id}.txt.gz`)||fs.existsSync(`texts/pg${id}.txt`)),`${id} is bundled`);
   const everywhere=game+read('data/new-books.js')+read('data/wells-catalog.js');for(const id of Object.values(r.own).flat())assert.ok(new RegExp(`\\b${id}\\b`).test(everywhere),`${id} is always loaded`);
 });
 

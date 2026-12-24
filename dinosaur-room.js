@@ -493,12 +493,12 @@
     function goOut(){move(ROOM.cx-4.9+3.95,ROOM.cz-1.1,Math.PI/2);playSample?.('doorOpen',.5,1.1);showNotice('The museum again, very quiet.',4)}
 
     // ---------- walking ----------
-    const inHall=(x,z)=>Math.abs(x-ROOM.cx)<ROOM.w/2&&Math.abs(z-ROOM.cz)<ROOM.d/2,inside=(x,z)=>Math.abs(x-INNER.cx)<INNER.w/2&&Math.abs(z-INNER.cz)<INNER.d/2;
-    const contains=(x,z)=>inHall(x,z)||inside(x,z),floorAt=(x,z)=>contains(x,z)?0:null;
+    const inHall=(x,z)=>Math.abs(x-ROOM.cx)<ROOM.w/2&&Math.abs(z-ROOM.cz)<ROOM.d/2,inBeast=(x,z)=>Math.abs(x-INNER.cx)<INNER.w/2&&Math.abs(z-INNER.cz)<INNER.d/2;
+    const contains=(x,z)=>inHall(x,z)||inBeast(x,z),floorAt=(x,z)=>contains(x,z)?0:null;
     function allowed(x,z){
       const r=player.radius||.42,hit=list=>list.some(b=>x+r>b.minX&&x-r<b.maxX&&z+r>b.minZ&&z-r<b.maxZ);
       if(inHall(x,z))return Math.abs(x-ROOM.cx)+r<=ROOM.w/2-.4&&Math.abs(z-ROOM.cz)+r<=ROOM.d/2-.4&&!hit(blockers);
-      if(inside(x,z)){const z1=(z-INNER.cz)/(INNER.d/2),half=INNER.w/2*(1-.42*Math.pow(Math.abs(z1),4))-.3;return Math.abs(x-INNER.cx)+r*.8<=half&&Math.abs(z-INNER.cz)+r<=INNER.d/2-.5&&!hit(inner)}
+      if(inBeast(x,z)){const z1=(z-INNER.cz)/(INNER.d/2),half=INNER.w/2*(1-.42*Math.pow(Math.abs(z1),4))-.3;return Math.abs(x-INNER.cx)+r*.8<=half&&Math.abs(z-INNER.cz)+r<=INNER.d/2-.5&&!hit(inner)}
       return false}
     function enter(){
       activate();move(ROOM.cx,ROOM.cz+ROOM.d/2-1.3,0);playSample?.('doorOpen',.8,.75);
@@ -523,19 +523,19 @@
       for(const thing of owned.splice(0))thing.dispose?.();ours.length=books.length=blockers.length=inner.length=0;horn=swimmer=block=flier=hatch=flames=book=null;puts.horn=puts.head=false;puts.stone=0;glass=0}
     const glide=(o,dt,speed)=>{if(o.at===o.want)return;o.at=isReduced()?o.want:o.at<o.want?Math.min(o.want,o.at+dt*speed):Math.max(o.want,o.at-dt*speed);o.put(o.at)};
     function update(t){
-      const dt=Math.min(.1,Math.max(0,t-time));time=t;const x=player.pos.x,z=player.pos.z,here=contains(x,z),away=Math.hypot(x-DOOR.x,z-DOOR.z),near=away<PRELOAD;
+      const dt=Math.min(.1,Math.max(0,t-time));time=t;const x=player.pos.x,z=player.pos.z,inside=contains(x,z),away=Math.hypot(x-DOOR.x,z-DOOR.z),near=away<PRELOAD;
       if(away<14&&transom?.offset&&!isReduced())transom.offset.x+=(Math.max(0,Math.min(.18,.09-(x-DOOR.x)*.014))-transom.offset.x)*Math.min(1,dt*3);
-      if(here||near&&(root||window.libraryMayBuild?.()!==false))activate();
+      if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate();
       else if(root&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==b.userData.home.parent))unload();
-      if(!here||!root)return;
+      if(!inside||!root)return;
       glide(horn,dt,.42);glide(swimmer,dt,.2);
       for(const s of block.shards)if(s.fall>=0&&s.m.visible){const f=t-s.fall;s.m.position.y=.17+(f<.15?f*.6:.09-(f-.15)*(f-.15)*3);s.m.position.z=s.z+f*.7;s.m.rotation.x=f*2.4;if(f>.9||isReduced())s.m.visible=false}
       const beat=t<flier.until;if(beat||flier.phase){flier.phase+=dt*(isReduced()?1.2:2.6);if(!beat&&Math.sin(flier.phase)*Math.sin(flier.phase-dt*2.6)<=0)flier.phase=0;const a=Math.sin(flier.phase);for(const [w,s] of flier.wings)w.rotation.z=s*a*.3;flier.g.position.y=flier.home-a*.09}
       if(hatch.lit&&!isReduced())hatch.glow.emissiveIntensity=.72+Math.sin(t*5.1)*.1+Math.sin(t*12.7)*.06;
-      if(flames&&inside(x,z)&&!isReduced())flames.light.intensity=10+Math.sin(t*7.3)*.35+Math.sin(t*17.1)*.2}
+      if(flames&&inBeast(x,z)&&!isReduced())flames.light.intensity=10+Math.sin(t*7.3)*.35+Math.sin(t*17.1)*.2}
     buildDoor();
     return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,catalogue,goIn,goOut,act,door:DOOR,room:ROOM,inner:INNER,groups:GROUPS,own:OWN,quotes:QUOTES,cards:CARDS,dinner:DINNER,pictures:PICTURES,puts,
       get built(){return !!root},get books(){return books.slice()},get lit(){return !!hatch?.lit},get found(){return wasFound()},
-      zoneAt:(x,z)=>inside(x,z)?'dinosaur-dinner':inHall(x,z)?'dinosaur':null};
+      zoneAt:(x,z)=>inBeast(x,z)?'dinosaur-dinner':inHall(x,z)?'dinosaur':null};
   };
 })();
