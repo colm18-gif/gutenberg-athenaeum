@@ -705,6 +705,94 @@
   "description": "Gigantic Land Tortoises from the Galapagos Islands. (1) Testudo Ephippium; (2) Testudo Microphyes; (3) Testudo Abingdoni. Illustration from \"Cassell's Natural History\" (published 1878)",
   "credit": "Scanned page from \"Cassell’s Natural History\" Vol. 4; Cassell, Petter, Galpin & Co, London, United Kingdom."
  },
+ "dino-studio": {
+  "file": "Sydenham studio.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sydenham_studio.jpg",
+  "width": 1568,
+  "height": 2048,
+  "artist": "Philip Henry Delamotte",
+  "date": "1853",
+  "licence": "Public domain",
+  "description": "Benjamin Waterhouse Hawkins' studio in Sydenham, where he made the Crystal Palace dinosaur.",
+  "credit": "https://www.theguardian.com/books/gallery/2017/jul/19/paleoart-the-strange-history-of-dinosaurs-in-art-in-pictures#img-4"
+ },
+ "dino-iguanodon": {
+  "file": "Crystal palace iguanodon.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Crystal_palace_iguanodon.jpg",
+  "width": 1287,
+  "height": 831,
+  "artist": "Unknown author Unknown author",
+  "date": "1854",
+  "licence": "Public domain",
+  "description": "Woodcut of the famous banquet in Benjamin Waterhouse Hawkins' standing Crystal Palace Iguanodon",
+  "credit": "Scan from The Illustrated Encyclopaedia of Dinosaurs."
+ },
+ "dino-court": {
+  "file": "1858IZL Dinosaur Court crop rot.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1858IZL_Dinosaur_Court_crop_rot.jpg",
+  "width": 1395,
+  "height": 979,
+  "artist": "Unknown author Unknown author",
+  "date": "1854-08-12",
+  "licence": "Public domain",
+  "description": "Zeitgenössische Darstellung der geologischen Insel auf dem Gelände des Kristallpalastes",
+  "credit": "https://anno.onb.ac.at/cgi-content/anno?aid=izl&datum=18540812&seite=5&zoom=33&query=%22Waterhouse%2BHawkins%22~3&ref=anno-search"
+ },
+ "dino-fight": {
+  "file": "Dinosaurs fighting - The World before the Deluge (1865), plate XXI - BL.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dinosaurs_fighting_-_The_World_before_the_Deluge_(1865),_plate_XXI_-_BL.jpg",
+  "width": 1679,
+  "height": 1070,
+  "artist": "Édouard Riou",
+  "date": "1865 date QS:P571,+1865-00-00T00:00:00Z/9",
+  "licence": "CC0",
+  "description": "Dinosaurs fighting 'Ideal scene in the lower Cretaceous period, with Iguanodon and Megalosaurus '.",
+  "credit": "This file has been provided by the British Library from its digital collections. Links to the British Library's website may be broken as the library recovers from a October 2023 cyber attack, and will be updated once material becomes accessible online. For more information on the attack see: https://www.bl.uk/about/cyber-attack Catalogue entry ."
+ },
+ "dino-teeth": {
+  "file": "Mantell's Iguanodon teeth.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mantell%27s_Iguanodon_teeth.jpg",
+  "width": 1441,
+  "height": 2048,
+  "artist": "Gideon Mantell",
+  "date": "1825",
+  "licence": "Public domain",
+  "description": "Illustration of the original Iguanodon teeth by Gideon Mantell, 1825.",
+  "credit": "Mantell, G. 1825. \"Notice on the Iguanodon , a newly discovered fossil reptile, from the sandstone of Tilgate Forest, in Sussex.\" In: Philosophical Transactions of the Royal Society of London 115 : 179-186."
+ },
+ "dino-anning": {
+  "file": "Mary Anning painting.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mary_Anning_painting.jpg",
+  "width": 1584,
+  "height": 2048,
+  "artist": "Credited to 'Mr. Grey' in Crispin Tickell's book 'Mary Anning of Lyme Regis' (1996)",
+  "date": "before 1842 date QS:P,+1842-00-00T00:00:00Z/7,P1326,+1842-00-00T00:00:00Z/9",
+  "licence": "Public domain",
+  "description": "Portrait of Mary Anning with her dog Tray and the Golden Cap outcrop in the background, Natural History Museum, London. This painting was owned by her brother Joseph, and presented to the museum in 1935 by Miss Annette Anning.",
+  "credit": "Two versions side by side , Sedgwick Museum. Also see here . According to the Sedgwick Museum, there are two versions. The earlier version is by an unknown artist, dated before 1842 and is preserved in the Natural History Museum, London. The later version is a copy by B.J. M. Donne in 1847 or 1850, and is credited to the Geological Society, London. Also see here ."
+ },
+ "dino-plesiosaur": {
+  "file": "Conybeare Plesiosaur 1824.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Conybeare_Plesiosaur_1824.jpg",
+  "width": 1094,
+  "height": 477,
+  "artist": "William Conybeare",
+  "date": "1824",
+  "licence": "Public domain",
+  "description": "Illustration of the skeletal anatomy of a Plesiosaurus dolichodeirus from Conybeare's 1824 paper that described an almost complete plesiosaur skeletion found by Mary Anning in 1823",
+  "credit": "Transactions of the Geological Society of London (1824)"
+ },
+ "dino-bernissart": {
+  "file": "Bernissart Iguanodon mounted skeleton.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bernissart_Iguanodon_mounted_skeleton.jpg",
+  "width": 956,
+  "height": 1288,
+  "artist": "Aimé Rutot (museum curator in 1882, geologist)",
+  "date": "1882",
+  "licence": "Public domain",
+  "description": "Workmen mounting the first Iguanodon bernissartensis skeleton in the St. George Chapel in Brussels, 1882. Because Belgium did not really possess a tradition in mounting vertebrate specimens, Louis Dollo’s men had to invent their own method. Although they successfully mounted a great number of specimens (who are now on display in the Brussels Museum of Natural History), their solution meant that un",
+  "credit": "http://www.archaeopteryx.nl/2009/mounting-iguanodon-1882/ See also: https://ia902705.us.archive.org/24/items/notessurlesfoui00pauwgoog/notessurlesfoui00pauwgoog.pdf"
+ },
  "basque-chistera": {
   "file": "Biarritz - Chiquito de Cambo ajustant sa chistera - btv1b10570776f.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Biarritz_-_Chiquito_de_Cambo_ajustant_sa_chistera_-_btv1b10570776f.jpg",
