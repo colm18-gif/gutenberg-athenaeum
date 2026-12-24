@@ -1496,6 +1496,18 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   same day the wall beside each wing door was closed (a metre was missing at z 9 to 10, and a slit under the lintel, and the
   outside showed), and the secret portrait, which had come down through the gallery floor, was hung on the gallery alone
   (2.4 m by 3.6): the opening behind it is at gallery height and the wall below is whole.
+- The grand staircase (`grand-staircase.js`, `grand-staircase.test.cjs`, 24 December 2026, the owner's wish: the gallery stair was bare
+  blocks between posts with no handrail, and a blank wall towards the hall). It dresses the stair where it stood: `floorHeight` keeps its
+  slope, the sandstone core is still game.js's, and only the foot is new floor (`SWEEP`, `sweepFloor`: the lowest three steps run round the
+  newel in ellipses, out into the hall to x 10.2). Its hall side and the owl's newel are solid (`BLOCKS`): before, a reader could walk
+  into the stair's side and be lifted onto it. Thirteen rises; a blue runner under brass rods (one drawn tile); a turned balustrade (one
+  InstancedMesh) carried on along the gallery, whose rail stays at y 7.02 for Clio; Clio and an owl in bronze, each holding a drawn lamp;
+  a wall rail. In its side, four bookcases that climb with it (`BAYS`, books drawn at half size) hold twelve of the library's own books
+  with a staircase in them (`LINES`; the plate ON THE STAIRS opens one at its page, a different one each time). lived-in.js leaves
+  these books alone. The secret: a thin book, How Many Steps?, quotes Holmes to Watson; a reader who has been up to the gallery
+  (`athenaeum-stair-climbed`) and asks again is told thirteen, and the drawer beneath opens on the Adventures (1661), for good
+  (`athenaeum-stair-counted`; `?steps`). Quotations are checked by the test. It is built before `publicFinish`, for the hall's woods. No
+  lights. The sign on its post moved to x 9.6, z 7.5, clear of the foot and the books.
 - The upper gallery runs along the Grand Hall's east side south of the stair (x 11–19, z 16 and beyond): `floorHeight` gives
   that floor as the gallery's (y 5) to a reader up there and as the hall's (y 0) to one on the ground (by the reader's own
   height), so the space under it is walkable; a ground-only collider stops readers at the stair's masonry. In its south-east
@@ -1520,7 +1532,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
 - The way up to the roof garden is signed (29 November 2026, the owner's wish: readers arrive facing north and never
   saw the stairs, off to their right under the gallery). The stairs stay where they are (`roofWay` in game.js): a board
   THE ROOF GARDEN hung under the gallery's edge facing the rug, a second board, THE ROOF GARDEN, hung from the beam over the roof stair's foot facing the gallery (11 December 2026, with a moon in the arch's sky; the gallery's brass lamp, which hung at head height before the stair, now hangs high over the librarian's side table on a rod), a sign on a post at the gallery stair's foot, lanterns on
-  the newels of both flights, the roof garden's wisteria trailing over the gallery rail and down beside the arch, and a
+  the newels of the roof stair, the roof garden's wisteria trailing over the gallery rail and down beside the arch, and a
   pale night sky with stars in the arch at the top of the roof stair, fading as the reader climbs into it. No lights.
 - The two return-and-discovery tables either side of the rug are 4.6 m long, centred at z 5.4 (`RETURN_TABLE` in game.js:
   shortened from 7 m on 29 November 2026, and the private study carrel east of the rug taken out, at the owner's wish, so
