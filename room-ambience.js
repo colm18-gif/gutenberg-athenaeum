@@ -182,6 +182,10 @@
       'clio-gallery':{beds:[['air',.025]],ticks:[[1,'tick',.014]],events:[['creak',.5,.02],['rustle',.6,.02]]},
       // The Basque Room: a farmhouse kitchen on a winter night, the fire banked, the wind off the hills, the old house creaking.
       'house-of-wisdom':{beds:[['air',.03],['waves',.012]],events:[['rustle',1.1,.03],['cricket',.5,.02],['creak',.3,.02]]},
+      // The Dinosaur Gallery: a great empty hall, the wind on its glass roof, old wood and wire creaking; and inside the
+      // Iguanodon, candles, and the tent moving a little.
+      'dinosaur':{beds:[['air',.035],['wind',.012]],ticks:[[1.2,'tock',.012]],events:[['creak',.7,.035],['rustle',.2,.015]]},
+      'dinosaur-dinner':{beds:[['air',.02],['fire',.008]],events:[['creak',1.1,.03],['rustle',.9,.03]]},
       // The Picture Palace: a hushed house, the projector clattering in its box, a seat creaking now and then.
       'cinema':{beds:[['air',.03]],ticks:[[.25,'tick',.008]],events:[['creak',.6,.02],['rustle',.4,.015]]},
       'basque-room':{beds:[['fire',.025],['wind',.02],['air',.02]],events:[['crackle',12,.03],['creak',1.1,.03]]},
