@@ -129,8 +129,8 @@
     const range=document.createRange();range.setStart(node,a);range.setEnd(node,b);return {word,rect:range.getBoundingClientRect()};
   }
 
-  function speak(word){
-    try{if(!('speechSynthesis'in window))return false;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);u.lang='en-GB';u.rate=.85;
+  function speak(word,rate=.85){
+    try{if(!('speechSynthesis'in window))return false;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);u.lang='en-GB';u.rate=rate;
       const voice=speechSynthesis.getVoices().find(v=>/^en(-|_)GB/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(voice)u.voice=voice;speechSynthesis.speak(u);return true}catch(e){return false}
   }
   function notebook(){try{return JSON.parse(store.get(NOTEBOOK)||'[]')}catch(e){return []}}

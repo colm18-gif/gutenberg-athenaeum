@@ -30,14 +30,14 @@
   }
 
   window.createEveningRoom=function(options){
-    const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,levels={},arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,doorKit=null}=options;
+    const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,levels={},arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,doorKit=null,furnish=null}=options;
     const DOOR={x:21.8,z:9.45,yaw:Math.PI};
     const ROOM={cx:-330,cz:20,w:14,d:12,h:4.6};
     const PRELOAD=7,KEEP=25;
     // The same door from either side: painted, panelled and hung in the library's own kit (library-doors.js).
     const DOOR_LOOK={style:'painted',color:0x5a2a2a,fanColor:0xff9a4a,width:1.9,height:3.1};
     const through=(data,go)=>doorKit&&data.kit?doorKit.pass(data.kit,data,go):go();
-    let root=null,time=0,lastNeeded=-1e9,fire=null;
+    let root=null,time=0,lastNeeded=-1e9,fire=null,furnishing=null;
     const owned=[],ours=[],books=[],blockers=[];
     const own=thing=>{owned.push(thing);return thing};
     function add(geometry,material,x,y,z,parent){const m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);parent.add(m);return m}
@@ -80,8 +80,8 @@
     function buildRoom(){
       root=new THREE.Group();root.name='evening-room';const {cx,cz,w,d,h}=ROOM;
       const wall=own(new THREE.MeshStandardMaterial({color:0x4a2e25,roughness:.9})),stone=own(new THREE.MeshStandardMaterial({color:0x4a423b,roughness:1}));
-      box(w,.3,d,MAT.wood,cx,-.15,cz,root);box(w,.25,d,MAT.darkWood,cx,h+.12,cz,root);
-      box(w,h,.3,wall,cx,h/2,cz-d/2,root);box(w,h,.3,wall,cx,h/2,cz+d/2,root);box(.3,h,d,wall,cx-w/2,h/2,cz,root);box(.3,h,d,wall,cx+w/2,h/2,cz,root);
+      const floor=box(w,.3,d,MAT.wood,cx,-.15,cz,root),ceiling=box(w,.25,d,MAT.darkWood,cx,h+.12,cz,root),chairs=[];
+      const walls=[box(w,h,.3,wall,cx,h/2,cz-d/2,root),box(w,h,.3,wall,cx,h/2,cz+d/2,root),box(.3,h,d,wall,cx-w/2,h/2,cz,root),box(.3,h,d,wall,cx+w/2,h/2,cz,root)];
       for(const [x,z,sw,sd] of [[cx,cz-d/2+.17,w-.4,.05],[cx,cz+d/2-.17,w-.4,.05],[cx-w/2+.17,cz,.05,d-.4],[cx+w/2-.17,cz,.05,d-.4]]){box(sw,1.05,sd,MAT.darkWood,x,.52,z,root);box(sw,.06,sd+.04,MAT.brass,x,1.07,z,root)}
       // The fireplace in the middle of the far wall, with a real glow.
       const fz=cz-d/2+.45;box(3.2,2.4,.7,stone,cx,1.2,fz,root);box(3.6,.18,.9,MAT.darkWood,cx,2.45,fz+.05,root);
@@ -98,7 +98,7 @@
       const rug=add(own(new THREE.PlaneGeometry(6,4)),own(new THREE.MeshStandardMaterial({map:rugMap,roughness:1})),cx,.012,cz-.5,root);rug.rotation.x=-Math.PI/2;
       const fabric=own(new THREE.MeshStandardMaterial({color:0x6d2b24,roughness:.9}));
       for(const [x,z,yaw] of [[cx-2.2,cz-.8,.6],[cx+2.2,cz-.8,-.6],[cx,cz+1.2,0]]){
-        const chair=new THREE.Group();chair.position.set(x,0,z);chair.rotation.y=yaw;root.add(chair);
+        const chair=new THREE.Group();chair.position.set(x,0,z);chair.rotation.y=yaw;root.add(chair);chairs.push({group:chair});
         const seat=box(1.1,.45,1,fabric,0,.42,0,chair),back=box(1.1,.9,.22,fabric,0,1,.42,chair);for(const sx of [-.5,.5])box(.16,.35,1,fabric,sx,.78,0,chair);block(x,z,1.3,1.3);
         // The library's own seats (game.js): sitting opens one of the books on this room's shelves.
         if(registerSeat){const data=registerSeat([seat,back],chair,new THREE.Vector3(0,1.3,.12),yaw,{title:'An armchair by the fire',author:'Sit and read one of the Evening Room’s books, short enough to finish tonight.'});
@@ -118,8 +118,10 @@
       });
       // Lamps: one standard lamp in a corner and the fire.
       const shade=own(new THREE.MeshStandardMaterial({color:0xf2d6a0,emissive:0xffb35c,emissiveIntensity:1.1,roughness:.7}));
-      box(.36,.06,.36,MAT.brass,cx+3.3,.03,cz+3.4,root);add(own(new THREE.CylinderGeometry(.03,.03,1.7,8)),MAT.brass,cx+3.3,.88,cz+3.4,root);add(own(new THREE.CylinderGeometry(.2,.32,.38,14,1,true)),shade,cx+3.3,1.86,cz+3.4,root);lamp(root,0xffc27a,6,10,cx+3.3,1.7,cz+3.1);block(cx+3.3,cz+3.4,.6,.6);
-      lamp(root,0xffd49a,6,12,cx,h-.4,cz+1.5);
+      box(.36,.06,.36,MAT.brass,cx+3.3,.03,cz+3.4,root);add(own(new THREE.CylinderGeometry(.03,.03,1.7,8)),MAT.brass,cx+3.3,.88,cz+3.4,root);add(own(new THREE.CylinderGeometry(.2,.32,.38,14,1,true)),shade,cx+3.3,1.86,cz+3.4,root);lamp(root,0xffd09a,8,12,cx+3.3,1.7,cz+3.1);block(cx+3.3,cz+3.4,.6,.6);
+      lamp(root,0xffe0b8,9,20,cx,h-.5,cz+1.2);
+      // The chimneypiece, the sand-glass, the shadow theatre and the rabbit (late-rooms.js).
+      furnishing=furnish?.({root,room:ROOM,own,mark,block,books,walls,floor,ceiling,rug,chairs})||null;
       // The door back to the east wing.
       const exit={type:'evening-exit',title:'Back to the east wing',author:'The lamplit library is just the other side.',action:'RETURN'};
       if(!doorKit?.hang(root,{data:exit,mark,x:cx,z:cz+d/2-.2,yaw:Math.PI,onward:'towards the Grand Hall',label:'THE EAST WING',...DOOR_LOOK})){mark(box(1.9,3.1,.16,MAT.darkWood,cx,1.55,cz+d/2-.2,root),exit);for(const px of [-1.05,1.05])box(.16,3.35,.24,MAT.brass,cx+px,1.68,cz+d/2-.22,root);box(2.3,.16,.24,MAT.brass,cx,3.3,cz+d/2-.22,root)}
@@ -128,7 +130,7 @@
     function placeBook(entry,spot,geometry){
       if(!spot)return null;
       const mesh=add(geometry,own(bookMaterial(entry.book)),spot.x,spot.y,spot.z,root);mesh.rotation.order='YXZ';mesh.rotation.y=spot.yaw;mesh.rotation.x=-.08;
-      mesh.userData={type:'book',book:entry.book,loaded:false,evening:true,readingTime:entry.time,home:{position:mesh.position.clone(),quaternion:mesh.quaternion.clone(),parent:root}};
+      mesh.userData={type:'book',book:entry.book,loaded:false,evening:true,readingTime:entry.time,words:entry.words,home:{position:mesh.position.clone(),quaternion:mesh.quaternion.clone(),parent:root}};
       interactables.push(mesh);ours.push(mesh);books.push(mesh);
       // A small card on the ledge in front of the book with its reading time.
       const map=own(canvasTexture((c,W,H)=>{c.fillStyle='#f1e6c8';c.fillRect(0,0,W,H);c.fillStyle='#3a2a1d';c.textAlign='center';c.font='bold 30px Georgia';c.fillText(entry.time,W/2,42)},200,60));
@@ -163,7 +165,7 @@
     // ---------- lifecycle ----------
     function activate(){if(!root)buildRoom();lastNeeded=time}
     function unload(){
-      if(!root)return;root.removeFromParent();root=null;fire=null;
+      if(!root)return;root.removeFromParent();root=null;fire=null;furnishing=null;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;books.length=0;blockers.length=0;
     }
@@ -171,6 +173,7 @@
       time=t;const inside=contains(player.pos.x,player.pos.z),near=Math.hypot(player.pos.x-DOOR.x,player.pos.z-DOOR.z)<PRELOAD;
       if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate();
       else if(root&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==root))unload();
+      if(root&&inside)furnishing?.update(t,dt);
       if(fire&&inside&&!reduced){for(const f of fire.flames)f.mesh.scale.y=1+Math.sin(t*9+f.phase)*.14+Math.sin(t*15+f.phase)*.06;fire.light.intensity=6+Math.sin(t*7)*.8+Math.sin(t*13.7)*.4}
     }
     buildDoor();

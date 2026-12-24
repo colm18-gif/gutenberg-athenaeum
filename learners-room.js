@@ -38,17 +38,17 @@
   const WELCOME={es:'¡Bienvenidos!',pt:'Boas-vindas!',fr:'Bienvenue !',de:'Willkommen!',it:'Benvenuti!',nl:'Welkom!',pl:'Witamy!',tr:'Hoş geldiniz!',ru:'Добро пожаловать!',uk:'Ласкаво просимо!',
     el:'Καλώς ήρθατε!',ar:'أهلاً وسهلاً!',he:'ברוכים הבאים!',fa:'خوش آمدید!',ur:'خوش آمدید!',hi:'स्वागत है!',ne:'स्वागत छ!',bn:'স্বাগতম!',ta:'வரவேற்கிறோம்!',th:'ยินดีต้อนรับ!',vi:'Chào mừng!',
     id:'Selamat datang!',ms:'Selamat datang!',tl:'Maligayang pagdating!',fil:'Maligayang pagdating!',zh:'欢迎！',ja:'ようこそ！',ko:'환영합니다!',sw:'Karibu!',ga:'Fáilte!',ro:'Bun venit!',hu:'Üdvözöljük!',cs:'Vítejte!',sv:'Välkommen!',no:'Velkommen!',nb:'Velkommen!',da:'Velkommen!',fi:'Tervetuloa!'};
-  const BANNER=['Welcome','Bienvenidos','Bienvenue','Boas-vindas','Willkommen','Karibu','Witamy','Hoş geldiniz','Selamat datang','Chào mừng','欢迎','ようこそ','환영합니다','स्वागत है','أهلاً وسهلاً','Добро пожаловать','Fáilte'];
+  const BANNER=['Welcome','Bienvenidos','Bienvenue','Boas-vindas','Willkommen','Karibu','Witamy','Hoş geldiniz','Selamat datang','Chào mừng','欢迎','ようこそ','환영합니다','स्वागत है','أهلاً وسهلاً','Ласкаво просимо','Fáilte'];
 
   window.createLearnersRoom=function(options){
-    const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,levels={},arrivals={},wordHelp=null,showNotice,playSample,sound,move,analytics,language=()=>'en',today=()=>new Date(),isHolding=()=>false,doorKit=null}=options;
+    const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,levels={},arrivals={},wordHelp=null,showNotice,playSample,sound,move,analytics,language=()=>'en',today=()=>new Date(),isHolding=()=>false,registerSeat=null,furnishing={},doorKit=null}=options;
     const DOOR={x:-23,z:9.45,yaw:Math.PI};
     const ROOM={cx:-330,cz:-60,w:16,d:14,h:5};
     const PRELOAD=7,KEEP=25;
     // The same door from either side: green, glazed above and hung in the library's own kit (library-doors.js).
     const DOOR_LOOK={style:'painted',color:0x3f6b4f,fanColor:0xffc978,glazed:true,width:1.9,height:3.1};
     const through=(data,go)=>doorKit&&data.kit?doorKit.pass(data.kit,data,go):go();
-    let root=null,time=0,lastNeeded=-1e9,doorParts=null;
+    let root=null,furnished=null,time=0,lastNeeded=-1e9,doorParts=null;
     const owned=[],ours=[],books=[],blockers=[];
     const own=thing=>{owned.push(thing);return thing};
     function add(geometry,material,x,y,z,parent){const m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);parent.add(m);return m}
@@ -110,10 +110,11 @@
     // ---------- the room ----------
     function buildRoom(){
       root=new THREE.Group();root.name='learners-room';const {cx,cz,w,d,h}=ROOM;
-      const wall=own(new THREE.MeshStandardMaterial({color:0x5b4a36,roughness:.9})),board=own(new THREE.MeshStandardMaterial({color:0x2d3a33,roughness:.95}));
-      box(w,.3,d,MAT.wood,cx,-.15,cz,root);box(w,.25,d,MAT.darkWood,cx,h+.12,cz,root);
+      // Primrose walls over a blue-green dado, and a pale ceiling (24 December 2026: it had been brown on brown).
+      const wall=own(new THREE.MeshStandardMaterial({color:0xb9a56c,roughness:.95})),dado=own(new THREE.MeshStandardMaterial({color:0x2b5563,roughness:.8})),ceiling=own(new THREE.MeshStandardMaterial({color:0xb8ae92,roughness:1}));
+      box(w,.3,d,MAT.wood,cx,-.15,cz,root);box(w,.25,d,ceiling,cx,h+.12,cz,root);
       box(w,h,.3,wall,cx,h/2,cz-d/2,root);box(w,h,.3,wall,cx,h/2,cz+d/2,root);box(.3,h,d,wall,cx-w/2,h/2,cz,root);box(.3,h,d,wall,cx+w/2,h/2,cz,root);
-      for(const [x,z,sw,sd] of [[cx,cz-d/2+.17,w-.4,.05],[cx,cz+d/2-.17,w-.4,.05],[cx-w/2+.17,cz,.05,d-.4],[cx+w/2-.17,cz,.05,d-.4]]){box(sw,1.1,sd,MAT.darkWood,x,.55,z,root);box(sw,.06,sd+.04,MAT.brass,x,1.12,z,root)}
+      for(const [x,z,sw,sd] of [[cx,cz-d/2+.17,w-.4,.05],[cx,cz+d/2-.17,w-.4,.05],[cx-w/2+.17,cz,.05,d-.4],[cx+w/2-.17,cz,.05,d-.4]]){box(sw,1.1,sd,dado,x,.55,z,root);box(sw,.06,sd+.04,MAT.brass,x,1.12,z,root)}
       // The blackboard, with the welcome above it and the word of the day on it.
       const [word,meaning,example]=wordOfTheDay();
       const chalk=own(canvasTexture((c,W,H)=>{
@@ -124,12 +125,12 @@
         c.font='28px Georgia';c.fillStyle='#cfe0cf';c.fillText('Tap any word in a book to see what it means, hear it, and save it.',W/2,420);
         c.fillText('Books from this room open with word help switched on.',W/2,460);
       },1280,512));
-      const blackboard=add(own(new THREE.PlaneGeometry(7.2,2.9)),own(new THREE.MeshStandardMaterial({map:chalk,roughness:.95,emissive:0x1a1a1a,emissiveIntensity:.25})),cx,2.55,cz-d/2+.18,root);
+      const blackboard=add(own(new THREE.PlaneGeometry(5,2)),own(new THREE.MeshStandardMaterial({map:chalk,roughness:.95,emissive:0x1a1a1a,emissiveIntensity:.25})),cx-2.6,2.6,cz-d/2+.18,root);
       mark(blackboard,{type:'learners-word',title:'Word of the day',author:`${word}: ${meaning}.`,action:'SAY IT',word,meaning});
-      box(7.2,.08,.18,MAT.darkWood,cx,1.05,cz-d/2+.26,root);
+      box(5,.07,.18,MAT.darkWood,cx-2.6,1.55,cz-d/2+.26,root);
       const banner=own(canvasTexture((c,W,H)=>{c.fillStyle='#f1e6c8';c.fillRect(0,0,W,H);c.fillStyle='#3a2a1d';c.textAlign='center';c.font='30px Georgia, "Noto Sans", sans-serif';
         let x=40;const gap=46;c.textAlign='left';for(const wd of BANNER){const wdt=c.measureText(wd).width;if(x+wdt>W-30)break;c.fillText(wd,x,50);x+=wdt+gap;c.fillStyle='#b08a4a';c.fillText('·',x-gap/2-5,50);c.fillStyle='#3a2a1d'}},2048,76));
-      add(own(new THREE.PlaneGeometry(14.5,.54)),own(new THREE.MeshStandardMaterial({map:banner,roughness:.9})),cx,4.45,cz-d/2+.18,root);
+      add(own(new THREE.PlaneGeometry(14.5,.54)),own(new THREE.MeshStandardMaterial({map:banner,roughness:.9})),cx,4.45,cz+d/2-.18,root).rotation.y=Math.PI;
       // The four graded shelves, two on each side wall, and their labels.
       const {graded,short}=shelves();
       const shelfSpots=[{x:cx-w/2+.33,z:cz-3.2,yaw:Math.PI/2},{x:cx-w/2+.33,z:cz+1.6,yaw:Math.PI/2},{x:cx+w/2-.33,z:cz-3.2,yaw:-Math.PI/2},{x:cx+w/2-.33,z:cz+1.6,yaw:-Math.PI/2}];
@@ -137,7 +138,9 @@
       graded.forEach((list,level)=>{
         const s=shelfSpots[level],side=Math.sign(s.yaw);
         for(const y of [.93,2.33])box(.36,.06,4.3,MAT.darkWood,s.x,y,s.z,root);
-        const label=sign(root,`${LEVELS[level].name}`,LEVELS[level].note,2.7,.46,s.x-side*.14,3.55,s.z,'#24170d');label.rotation.y=s.yaw;
+        // Each case is painted in the colour of its level, with plain bindings either side of the books.
+        box(.03,2.75,4.42,own(new THREE.MeshStandardMaterial({color:['#50683f','#8f783a','#8c573a','#793f39'][level],roughness:.95})),s.x-side*.15,2.24,s.z,root);for(const e of [-2.2,2.2])box(.38,2.8,.07,MAT.darkWood,s.x,2.24,s.z+e,root);box(.38,.07,4.47,MAT.darkWood,s.x,3.66,s.z,root);spines(s,level);
+        const label=sign(root,`${LEVELS[level].name}`,LEVELS[level].note,2.7,.46,s.x+side*.05,3.94,s.z,'#24170d');label.rotation.y=s.yaw;
         mark(label,{type:'learners-level',title:`${LEVELS[level].name[0]}${LEVELS[level].name.slice(1).toLowerCase()} books`,author:LEVELS[level].note,action:'READ',level:level+1});
         const stripe=box(.03,.07,4.3,own(new THREE.MeshStandardMaterial({color:LEVELS[level].colour,roughness:.8})),s.x+side*.19,.86,s.z,root);stripe.userData.levelStripe=true;
         list.forEach((entry,i)=>{const row=i<2?0:1,col=i%2;placeBook(entry,s.x,row?2.9:1.5,s.z-1+col*2,s.yaw,displayGeometry)});
@@ -145,13 +148,13 @@
       });
       // Short reads: books on a table by the door, each with its reading time.
       const tx=cx+3.4,tz=cz+d/2-2.2;box(3.8,.1,1.1,MAT.wood,tx,1.02,tz,root);for(const dx of [-1.75,1.75])for(const dz of [-.45,.45])box(.1,1,.1,MAT.darkWood,tx+dx,.5,tz+dz,root);block(tx,tz,4,1.3);
-      const oneSign=sign(root,'SHORT READS','Stories you can finish in an evening',2.2,.4,tx,2.55,tz+.3);oneSign.rotation.y=Math.PI;
+      const oneSign=sign(root,'SHORT READS','Stories you can finish in an evening',2.2,.4,tx,2.95,cz+d/2-.17);oneSign.rotation.y=Math.PI;
       short.forEach((entry,i)=>{const bx=tx+1.35-i*.9;placeBook(entry,bx,1.64,tz+.1,Math.PI,displayGeometry,-.12);
         const card=own(canvasTexture((c,W,H)=>{c.fillStyle='#f1e6c8';c.fillRect(0,0,W,H);c.fillStyle='#3a2a1d';c.textAlign='center';c.font='bold 34px Georgia';c.fillText(`${entry.minutes} min`,W/2,44)},160,64));
         const tag=add(own(new THREE.PlaneGeometry(.42,.17)),own(new THREE.MeshStandardMaterial({map:card,roughness:.9})),bx,1.075,tz-.38,root);tag.rotation.x=-Math.PI/2;tag.rotation.z=Math.PI});
       // Desks for readers, and the teacher's desk with the notebook and a globe.
-      const deskTop=own(new THREE.MeshStandardMaterial({color:0x7a5534,roughness:.8}));
-      for(const dx of [-3,0,3])for(const dz of [-.6,2]){const x=cx+dx,z=cz+dz;box(1.5,.07,.8,deskTop,x,.95,z,root);for(const lx of [-.65,.65])box(.07,.95,.7,MAT.darkWood,x+lx,.47,z,root);box(.9,.06,.6,MAT.darkWood,x,.55,z+.85,root);box(.9,.7,.06,MAT.darkWood,x,.88,z+1.14,root);block(x,z+.3,1.6,1.5)}
+      const deskTops=['#b3643f','#b58f3a','#5a8a60','#477c98','#7d5a8a','#a84f60'].map(color=>own(new THREE.MeshStandardMaterial({color,roughness:.75})));let deskAt=0;
+      for(const dx of [-3,0,3])for(const dz of [-.6,2]){const x=cx+dx,z=cz+dz,deskTop=deskTops[deskAt++%6];box(1.5,.07,.8,deskTop,x,.95,z,root);for(const lx of [-.65,.65])box(.07,.95,.7,MAT.darkWood,x+lx,.47,z,root);chair(x,z+.85,deskTop);block(x,z+.3,1.6,1.5)}
       const kx=cx-4.8,kz=cz-d/2+2.2;box(2.4,.1,1.1,MAT.wood,kx,1.02,kz,root);box(2.3,.95,1,MAT.darkWood,kx,.5,kz,root);block(kx,kz,2.6,1.3);
       const notebookCover=own(new THREE.MeshStandardMaterial({color:0x7a2f2a,roughness:.8})),pages=own(new THREE.MeshStandardMaterial({color:0xf1e6c8,roughness:.9}));
       const nb=new THREE.Group();nb.position.set(kx+.35,1.08,kz+.1);root.add(nb);box(.62,.03,.44,notebookCover,0,0,0,nb);box(.58,.035,.4,pages,0,.012,0,nb);
@@ -166,7 +169,19 @@
       // The door back to the west wing.
       const exit={type:'learners-exit',title:'Back to the west wing',author:'The lamplit library is just the other side.',action:'RETURN'};
       if(!doorKit?.hang(root,{data:exit,mark,x:cx-3.4,z:cz+d/2-.2,yaw:Math.PI,onward:'towards the Grand Hall',label:'THE WEST WING',...DOOR_LOOK})){mark(box(1.9,3.1,.16,MAT.darkWood,cx-3.4,1.55,cz+d/2-.2,root),exit);for(const px of [-1.05,1.05])box(.16,3.35,.24,MAT.brass,cx-3.4+px,1.68,cz+d/2-.22,root);box(2.3,.16,.24,MAT.brass,cx-3.4,3.3,cz+d/2-.22,root)}
+      try{furnished=window.createLearnersFurnishings?.({THREE,parent:root,room:ROOM,MAT,own,mark,block,canvasTexture,player,showNotice,speak:(...a)=>wordHelp?.speak?.(...a),...furnishing})||null}catch(e){furnished=null;console.warn('learners furnishings',e)}
       scene.add(root);
+    }
+    // A desk's bench: one of the library's seats, facing the blackboard.
+    function chair(x,z,material){
+      const g=new THREE.Group();g.position.set(x,0,z);root.add(g);const seat=box(.9,.06,.6,material,0,.55,0,g),back=box(.9,.5,.06,material,0,.95,.29,g);for(const s of [-.4,.4])box(.06,1.15,.06,MAT.darkWood,s,.58,.29,g);for(const s of [-.4,.4])box(.06,.55,.06,MAT.darkWood,s,.27,-.24,g);
+      if(!registerSeat)return;const data=registerSeat([seat,back],g,new THREE.Vector3(0,1.2,.05),0,{title:'A school bench',author:'Sit down with one of this room’s books.'});data.bookIds=SHELVES.flat();ours.push(seat,back);
+    }
+    // Plain bindings, to fill the shelves between the books that can be read: one InstancedMesh a case.
+    function spines(s,level){
+      if(!THREE.InstancedMesh)return;const rand=seeded('spines'+level),list=[];for(const y of [.96,2.36])for(const [from,to] of [[-2.12,-1.5],[-.5,.5],[1.5,2.12]])for(let z=from+.04;z<to-.03;){const t=.045+rand()*.045;if(z+t>to)break;if(rand()>.08)list.push([y,z+t/2,t*.92,.62+rand()*.36,rand()]);z+=t}
+      const mesh=own(new THREE.InstancedMesh(own(new THREE.BoxGeometry(1,1,1)),own(new THREE.MeshStandardMaterial({roughness:.8})),list.length)),o=new THREE.Object3D(),c=new THREE.Color(),tones=['#7a2f2a','#2f4b5e','#40583f','#8a6a34','#5a3f5c','#8c4a2c','#d0c09a'];
+      list.forEach(([y,z,t,hh,k],i)=>{o.position.set(s.x,y+hh/2,s.z+z);o.scale.set(.22,hh,t);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,c.set(tones[Math.floor(k*tones.length)]))});mesh.frustumCulled=false;root.add(mesh);
     }
     function placeBook(entry,x,y,z,yaw,geometry,tilt=-.08){
       const material=own(bookMaterial(entry.book)),mesh=add(geometry,material,x,y,z,root);mesh.rotation.order='YXZ';mesh.rotation.y=yaw;mesh.rotation.x=tilt;
@@ -192,6 +207,7 @@
     }
     function interact(object){
       const data=object?.userData;if(!data||typeof data.type!=='string'||!data.type.startsWith('learners-'))return false;
+      if(furnished?.interact(object))return true;
       switch(data.type){
         case 'learners-door':through(data,enter);return true;
         case 'learners-exit':through(data,()=>{move(DOOR.x+Math.sin(DOOR.yaw)*1.9,DOOR.z+Math.cos(DOOR.yaw)*1.9,DOOR.yaw+Math.PI);playSample?.('doorOpen',.8,1);showNotice('The west wing again.',3)});return true;
@@ -206,7 +222,7 @@
     // ---------- lifecycle ----------
     function activate(){if(!root)buildRoom();lastNeeded=time}
     function unload(){
-      if(!root)return;root.removeFromParent();root=null;
+      if(!root)return;root.removeFromParent();root=null;furnished=null;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;books.length=0;blockers.length=0;
     }
@@ -215,8 +231,9 @@
       if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate();
       else if(root&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==root))unload();
       if(root?.userData.spin>0){root.userData.spin=Math.max(0,root.userData.spin-dt);root.userData.globe.rotation.y+=dt*root.userData.spin*2}
+      if(inside)furnished?.update(t,dt);
     }
     buildDoor();
-    return {contains,floorAt,allowed,interact,update,enter,activate,unload,door:DOOR,room:ROOM,shelves,wordOfTheDay,greeting,get built(){return !!root},get books(){return books.slice()},zoneAt:(x,z)=>contains(x,z)?'learners-room':null};
+    return {contains,floorAt,allowed,interact,update,enter,activate,unload,door:DOOR,room:ROOM,shelves,wordOfTheDay,greeting,get built(){return !!root},get furnished(){return furnished},get books(){return books.slice()},zoneAt:(x,z)=>contains(x,z)?'learners-room':null};
   };
 })();

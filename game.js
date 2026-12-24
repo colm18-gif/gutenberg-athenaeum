@@ -2813,7 +2813,13 @@ var verneVoyages;
       const preDailyInteract=interact;interact=function(){if(focus&&!selected&&dailyRoom.interact(focus)){focus=null;ui.prompt.style.opacity=0;return}return preDailyInteract()};
     }
     // The Room of Chance: a hidden portrait in the Restricted Catalogue opens onto shelves shuffled without theme or hierarchy.
-    const chanceRoom=window.createChanceRoom?.({THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,showNotice,playSample,analytics:window.libraryAnalytics,isHolding:()=>!!selected,
+    // The furnishings of four older rooms (late-rooms.js): each room asks for its own once it has been built.
+    let lateRooms=null;
+    const furnishLate=key=>ctx=>{const q=new URLSearchParams(location.search);lateRooms||=window.createLateRooms?.({THREE,MAT,interactables,canvasTexture,showNotice,bookMaterial,sound,tone:(...a)=>pianoTone(...a),calm:()=>reducedMotion,
+      showCard:(...a)=>openLinkCard(...a),openBook:(id,passage)=>openBookAt(id,passage),storage:(()=>{try{return localStorage}catch{return null}})(),shown:{edge:q.has('edge'),paradise:q.has('paradise'),real:q.has('real'),stowaway:q.has('stowaway'),instalment:q.get('instalment')},
+      findBook:(id,record)=>books.find(b=>b.id===id)||(record?.title?(()=>{const book={...record,category:'Short Stories',fame:1,source:'Project Gutenberg',sourceUrl:`https://www.gutenberg.org/ebooks/${id}`,licence:'Public Domain',textUrl:`https://www.gutenberg.org/cache/epub/${id}/pg${id}.txt`,progress:loadSavedProgress(id),index:books.length};books.push(book);return book})():null)});return lateRooms?.furnish(key,ctx)};
+    {const preLateInteract=interact;interact=function(){if(focus&&!selected&&lateRooms?.interact(focus)){focus=null;ui.prompt.style.opacity=0;return}return preLateInteract()}}
+    const chanceRoom=window.createChanceRoom?.({furnish:furnishLate('chance'),THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,showNotice,playSample,analytics:window.libraryAnalytics,isHolding:()=>!!selected,
       findBook:id=>books.find(b=>b.id===id),
       move:(x,z,yaw)=>{finishTrainPass();for(const k in keys)keys[k]=false;touchMoveX=touchMoveY=0;touchSprint=false;player.pos.set(x,0,z);player.vel.set(0,0,0);player.yaw=yaw;player.pitch=0;lastSafePosition.copy(player.pos);camera.position.set(x,1.72,z);camera.rotation.set(0,yaw,0,'YXZ');camera.updateMatrixWorld();focus=null}
     });
@@ -2876,7 +2882,9 @@ var verneVoyages;
     const arrivalIds=room=>newArrivals.list(room).map(book=>book.id);
     const learnersRoom=window.createLearnersRoom?.({doorKit:getDoorKit(),THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,showNotice,playSample,sound,
       findBook:id=>books.find(b=>b.id===id),levels:learnerLevels,arrivals:{1:arrivalIds('learners-1'),2:arrivalIds('learners-2'),3:arrivalIds('learners-3'),4:arrivalIds('learners-4'),short:arrivalIds('learners-short')},wordHelp:window.libraryWordHelp,analytics:window.libraryAnalytics,
-      language:()=>navigator.language||'en',isHolding:()=>!!selected,
+      language:()=>navigator.language||'en',isHolding:()=>!!selected,registerSeat,
+      // The odd ways of English, to be used (learners-furnishings.js).
+      furnishing:{sound,tone:(...a)=>pianoTone(...a),showCard:(...a)=>openLinkCard(...a),openBook:(id,passage)=>openBookAt(id,passage),calm:()=>reducedMotion,storage:(()=>{try{return localStorage}catch{return null}})(),shown:new URLSearchParams(location.search).has('portmanteau')},
       move:(x,z,yaw)=>{finishTrainPass();for(const k in keys)keys[k]=false;touchMoveX=touchMoveY=0;touchSprint=false;player.pos.set(x,0,z);player.vel.set(0,0,0);player.yaw=yaw;player.pitch=0;lastSafePosition.copy(player.pos);camera.position.set(x,1.72,z);camera.rotation.set(0,yaw,0,'YXZ');camera.updateMatrixWorld();focus=null}
     });
     if(learnersRoom){
@@ -2888,7 +2896,7 @@ var verneVoyages;
     // novels set for GCSE English Literature, kept out of the English Reading Room, which has only one darker book.
     // The First Folio (folio-book.js) lies under glass in the Set Texts Room; the book is made with the other fine books below.
     let folioBook=null;
-    const setTextsRoom=window.createSetTextsRoom?.({doorKit:getDoorKit(),openLink:openLinkCard,THREE,scene,MAT,player,interactables,registerSeat,canvasTexture,bookMaterial,showNotice,playSample,
+    const setTextsRoom=window.createSetTextsRoom?.({doorKit:getDoorKit(),openLink:openLinkCard,furnish:furnishLate('settexts'),THREE,scene,MAT,player,interactables,registerSeat,canvasTexture,bookMaterial,showNotice,playSample,
       folio:{open:()=>folioBook?.open(),get folios(){return folioBook?.folios}},
       findBook:id=>books.find(b=>b.id===id),arrivals:arrivalIds('set-texts'),learners:learnersRoom?.room,analytics:window.libraryAnalytics,isHolding:()=>!!selected,
       move:(x,z,yaw)=>{finishTrainPass();for(const k in keys)keys[k]=false;touchMoveX=touchMoveY=0;touchSprint=false;player.pos.set(x,0,z);player.vel.set(0,0,0);player.yaw=yaw;player.pitch=0;lastSafePosition.copy(player.pos);camera.position.set(x,1.72,z);camera.rotation.set(0,yaw,0,'YXZ');camera.updateMatrixWorld();focus=null}
@@ -2901,7 +2909,7 @@ var verneVoyages;
       const preSetSelect=selectBook;selectBook=function(bm){const result=preSetSelect(bm);const d=bm?.userData;if(d?.setText){const note=librarianNotes[d.book.id]||window.ATHENAEUM_EXTRA_NOTES?.[d.book.id];if(note)showNotice(`The librarian’s note: “${note}”`,11)}return result};
     }
     // The Evening Room (evening-room.js), off the east wing: books to finish in one sitting, each with a note.
-    const eveningRoom=window.createEveningRoom?.({doorKit:getDoorKit(),THREE,scene,MAT,player,interactables,registerSeat,canvasTexture,bookMaterial,showNotice,playSample,
+    const eveningRoom=window.createEveningRoom?.({doorKit:getDoorKit(),THREE,scene,MAT,player,interactables,registerSeat,furnish:furnishLate('evening'),canvasTexture,bookMaterial,showNotice,playSample,
       // A book the main shelves do not list (some live only in the Room of the Day's schedule) is brought in, as the daily room does.
       findBook:(id,record)=>books.find(b=>b.id===id)||(record?.title?(()=>{const book={...record,category:'evening',fame:1,source:'Project Gutenberg',sourceUrl:`https://www.gutenberg.org/ebooks/${id}`,licence:'Public Domain',textUrl:`https://www.gutenberg.org/cache/epub/${id}/pg${id}.txt`,progress:loadSavedProgress(id),index:books.length};books.push(book);return book})():null),
       levels:learnerLevels,arrivals:{quick:arrivalIds('evening-quick'),hour:arrivalIds('evening-hour'),evening:arrivalIds('evening-evening')},analytics:window.libraryAnalytics,isHolding:()=>!!selected,
@@ -3489,7 +3497,7 @@ var verneVoyages;
     // Opens a book at a passage (the Room of Books Within Books, the Advent calendar): false if the library hasn't the book.
     function openBookAt(id,passage){const book=books.find(b=>b.id===id);if(!book)return false;if(selected){showNotice('Put down the book you are holding first.',4);return true}
       book.pendingPassage=passage;const bm=singleCopyLibrary.find(book)||looseBook(book,player.pos.x,1,player.pos.z-1.4);selectBook(bm);openReader();return true}
-    const withinRoom=window.createWithinRoom?.({THREE,scene,MAT,player,interactables,registerSeat,collider,canvasTexture:releasedTexture,bookMaterial,showNotice,playSample,
+    const withinRoom=window.createWithinRoom?.({furnish:furnishLate('within'),THREE,scene,MAT,player,interactables,registerSeat,collider,canvasTexture:releasedTexture,bookMaterial,showNotice,playSample,
       findBook:id=>books.find(b=>b.id===id),arrivals:{copperfield:arrivalIds('within-copperfield'),read:arrivalIds('within-read'),lectern:arrivalIds('within-lectern')},
       analytics:window.libraryAnalytics,isHolding:()=>!!selected,
       openBook:openBookAt,
@@ -3534,7 +3542,7 @@ var verneVoyages;
     // The Antipodes (antipodes.js): turn the great globe in the middle of the Grand Hall and a trapdoor opens at its foot;
     // the reader falls through the Earth, as Alice expected to, and comes up at the far side of the world, between the
     // Australian Room and the New Zealand Room.
-    const antipodes=window.createAntipodes?.({THREE,scene,MAT,player,camera,interactables,registerSeat,canvasTexture,bookMaterial,showNotice,playSample,sound,
+    const antipodes=window.createAntipodes?.({furnish:{australia:furnishLate('australia'),newzealand:furnishLate('newzealand')},THREE,scene,MAT,player,camera,interactables,registerSeat,canvasTexture,bookMaterial,showNotice,playSample,sound,
       findBook:id=>books.find(b=>b.id===id),arrivals:{voyages:arrivalIds('antipodes'),australian:arrivalIds('australian'),nz:arrivalIds('new-zealand'),antarctic:arrivalIds('antarctic')},
       fade:o=>{returnFade.style.opacity=String(o)},analytics:window.libraryAnalytics,isHolding:()=>!!selected,isReducedMotion:()=>reducedMotion,
       canUseVoyageControls:()=>!chatOpen&&!settingsOpen&&!supportOpen&&(!selected||carryingBook)&&ui.reader.classList.contains('hidden')&&ui.journal.classList.contains('hidden'),
@@ -3553,7 +3561,7 @@ var verneVoyages;
     }
     // The book lift (book-lift.js): ring at the hatch in the west wing's south wall and a dumbwaiter lets the reader down
     // its shaft to the Lost Property Office, where a random handful of books that no other shelf holds is out each visit.
-    const bookLift=window.createBookLift?.({THREE,scene,MAT,player,camera,interactables,canvasTexture,bookMaterial,showNotice,playSample,sound,
+    const bookLift=window.createBookLift?.({furnish:furnishLate('lost'),THREE,scene,MAT,player,camera,interactables,canvasTexture,bookMaterial,showNotice,playSample,sound,
       findBook:id=>books.find(b=>b.id===id),arrivals:arrivalIds('lost-property'),
       fade:o=>{returnFade.style.opacity=String(o)},analytics:window.libraryAnalytics,isHolding:()=>!!selected,isReducedMotion:()=>reducedMotion,
       move:(x,z,yaw)=>{finishTrainPass();for(const k in keys)keys[k]=false;touchMoveX=touchMoveY=0;touchSprint=false;player.pos.set(x,0,z);player.vel.set(0,0,0);player.yaw=yaw;player.pitch=0;lastSafePosition.copy(player.pos);camera.position.set(x,1.72,z);camera.rotation.set(0,yaw,0,'YXZ');camera.updateMatrixWorld();focus=null}
@@ -3621,7 +3629,7 @@ var verneVoyages;
     }
     // The Periodicals Room (periodicals-room.js), behind a door beneath the clock on the Grand Hall's south wall:
     // magazines as they first appeared, and the library's own nightly paper, The After Dark Gazette.
-    const periodicalsRoom=window.createPeriodicalsRoom?.({doorKit:getDoorKit(),THREE,scene,MAT,player,interactables,registerSeat,canvasTexture,bookMaterial,showNotice,playSample,kelmscott:kelmscottBook,
+    const periodicalsRoom=window.createPeriodicalsRoom?.({doorKit:getDoorKit(),THREE,scene,MAT,player,interactables,registerSeat,furnish:furnishLate('periodicals'),canvasTexture,bookMaterial,showNotice,playSample,kelmscott:kelmscottBook,
       findBook:id=>books.find(b=>b.id===id),arrivals:()=>newArrivals.list('periodicals').map(book=>book.id),analytics:window.libraryAnalytics,isHolding:()=>!!selected,
       news:()=>({room:dailyRoom?.entryFor?.(dailyRoom.todayKey)?.entry||null,visitors:visitorsBook?.entries||[],weather}),
       move:(x,z,yaw)=>{finishTrainPass();for(const k in keys)keys[k]=false;touchMoveX=touchMoveY=0;touchSprint=false;player.pos.set(x,0,z);player.vel.set(0,0,0);player.yaw=yaw;player.pitch=0;lastSafePosition.copy(player.pos);camera.position.set(x,1.72,z);camera.rotation.set(0,yaw,0,'YXZ');camera.updateMatrixWorld();focus=null}
@@ -3693,6 +3701,9 @@ var verneVoyages;
     const internationalWing=window.createInternationalWing?.({doorKit:getDoorKit(),tone:pianoTone,gospel:peresopnytsiaBook,forestSong:forestSong&&(()=>forestSong.enter('sopilka')),carpathians:carpathians&&(()=>carpathians.enter('trembita')),THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,showNotice,openLink:openLinkCard,showPicture:showRoomPicture,playSample,purr:(d,v)=>purr(d,v),
       findBook:id=>books.find(b=>b.id===id),arrivals:room=>newArrivals.list(room).map(book=>book.id),analytics:window.libraryAnalytics,isHolding:()=>!!selected,registerSeat,
       wallMaterial:wallFinish?photoWall('sandstone_blocks_08',[2.4,2.4],0xb07a50,2):null,
+      // The language rooms' own walls and things to use (language-rooms.js); a colour's wall is made once.
+      wallTint:wallFinish?(made=>rgb=>made[rgb]||=photoWall('sandstone_blocks_08',[2.4,2.4],new THREE.Color().setRGB(...rgb),1))({}):null,
+      furnishing:{sound,showCard:openLinkCard,openBook:(id,passage)=>openBookAt(id,passage),calm:()=>reducedMotion,shown:new URLSearchParams(location.search).has('barcarrota')},
       finishWalls:wallFinish&&(walls=>{for(const [mesh,w,h,d] of walls)wallFinish.finishBox(mesh,w,h,d);wallFinish.settle(walls.map(([mesh])=>mesh),{ceiling:true})}),placeVisitorsBook,openVisitorsBook:openRoomVisitorsBook,
       move:(x,z,yaw)=>{finishTrainPass();for(const k in keys)keys[k]=false;touchMoveX=touchMoveY=0;touchSprint=false;player.pos.set(x,0,z);player.vel.set(0,0,0);player.yaw=yaw;player.pitch=0;lastSafePosition.copy(player.pos);camera.position.set(x,1.72,z);camera.rotation.set(0,yaw,0,'YXZ');camera.updateMatrixWorld();focus=null}
     });
@@ -3792,7 +3803,7 @@ var verneVoyages;
     // In the Uncatalogued, a book carried from the heaps goes in its case (or is told why not), and a reader carrying one can leave.
     if(uncatalogued){const preUncatCarry=interact;interact=function(){if(carryingBook&&selected&&focus?.userData?.type==='uncat-case'){const verdict=uncatalogued.accepts(selected,focus);if(verdict===true)placeSelected(focus);else showNotice(verdict,6);return}
       if(carryingBook&&selected&&uncatalogued.atExit()){returnSelected(false);uncatalogued.leave(true);focus=null;ui.prompt.style.opacity=0;return}return preUncatCarry()}}
-    const preStairWorld=updateWorld;updateWorld=function(t,dt){preStairWorld(t,dt);highStaircase.update(t,dt);librarianOffice.update(t,dt);afterDarkExpansion.update(t,dt,reducedMotion);curiousDoors?.update(t,dt,reducedMotion);dailyRoom?.update(t);chanceRoom?.update(t);cinderArchive?.update(t);if(audiobooks?.playing)gramophone.platter.rotation.y-=dt*3.6;getDoorKit()?.update(dt);dressExitDoors(dt)};
+    const preStairWorld=updateWorld;updateWorld=function(t,dt){preStairWorld(t,dt);highStaircase.update(t,dt);librarianOffice.update(t,dt);afterDarkExpansion.update(t,dt,reducedMotion);curiousDoors?.update(t,dt,reducedMotion);dailyRoom?.update(t);chanceRoom?.update(t,dt);cinderArchive?.update(t);if(audiobooks?.playing)gramophone.platter.rotation.y-=dt*3.6;getDoorKit()?.update(dt);dressExitDoors(dt)};
     const telescopeViewer=window.createTelescopeViewer?.({THREE,renderer,scene,size:lowBandwidth||lowPowerDevice?384:640,stars:()=>awakenedBooks.size,beforeRender:view=>{staticBatcher?.restoreDetail();singleCopyLibrary.sync(view.root)},
       destinations:{moon:{title:'The Selenite Reading Outpost',description:'Pale dust, a brass sign, and books waiting beneath the lunar sky.',view:()=>highStaircase.preview()},mars:{title:'The Reading Room of Helium',description:'Broken columns on the red plain. Someone is still keeping the shelves.',view:()=>marsWorld?.preview()}},
       onOpen:()=>{for(const key in keys)keys[key]=false;player.vel.set(0,0,0);touchMoveX=touchMoveY=0;touchSprint=false;dragging=false;ui.pause.classList.add('hidden');document.exitPointerLock?.()},onClose:()=>{if(started)requestLookLock()}});
@@ -4439,7 +4450,7 @@ var verneVoyages;
     // reader's route on the plan, draughts towards mysteries, footprints in the dust, the despatch tube, marginalia,
     // closing time and the reader's lantern, the real moon and southern sky, three stopped clocks, the explorers'
     // anteroom (through the kit locker in the Map Room). (The book trolley was taken out on 29 November 2026.)
-    var exploration=window.createExploration?.({THREE,scene,camera,MAT,player,interactables,canvasTexture,softTexture:softParticleTexture,showNotice,sound,playSample,collider,
+    var exploration=window.createExploration?.({furnish:furnishLate('anteroom'),THREE,scene,camera,MAT,player,interactables,canvasTexture,softTexture:softParticleTexture,showNotice,sound,playSample,collider,
       allowedAt:(x,z)=>allowed(x,z),floorAt:(x,z)=>floorHeight(x,z),placeKnown,placeLabel,currentPlace:()=>analyticsRoom(),isDiscovered:id=>discovered.has(id),books,bookMaterial,
       audio:()=>audioCtx?{ctx:audioCtx,master}:null,moon,ambient,readerLantern,lampShade:lampShadeMaterial,flickerLights,isHolding:()=>!!selected,isReading:()=>worldIsCovered(),
       freeable:(name,isNeeded,build,reset)=>{if(!performanceZones[name])preparePerformanceZone(name,()=>false,isNeeded);const existing=new Set(scene.children),freeMark=beginFreeable(name);build();registerPerformanceZoneObjects(name,existing);endFreeable(freeMark,reset)},
@@ -4573,7 +4584,7 @@ var verneVoyages;
     }
     /* The room welcome's second step moves on once the reader has used something: outermost, so every room's own use counts. */
     {const preWelcomeInteract=interact;interact=function(){if(focus&&!selected)tour?.used?.();return preWelcomeInteract()}}
-    if(new URLSearchParams(location.search).has('debug'))window.__athenaeum={THREE,MAT,publicFinish,canvasTexture,get verneVoyages(){return verneVoyages},get timeLaboratory(){return timeLaboratory},smallRooms,clioGallery,livedIn,hallCeiling,doorLamps,authorBirthdays,libraryLadder,serendipity,get cellar(){return cellar},buildBasement,pullMachine,machine,railwayRoom,basqueRoom,cinemaRoom,houseOfWisdom,fallenBook,mouseHole,christmas,christmasParlour,waterfordRoom,binderyRoom,cameraObscura,arcticRoom,boulleeLibrary,dickinsonRoom,indiaRoom,montserratRoom,islandBottles,pitcairnIsland,tristanIsland,stHelena,norfolkIsland,faroeIslands,galapagosIsland,tahitiIsland,shipsInBottles,scroogeRoom,celsusRoom,curiousDoors,exploration,gulliverRoom,fallsCave,forestSong,carpathians,wanderingDoor,seats,telescopeViewer,hiddenEditions,libraryMemory,openChat,openReader,renderReader,renderJournal,singleCopyLibrary,sitWithBook,returnSelected,carrySelected,placeSelected,refreshReadingStack,get selected(){return selected},hallLightmap,quoteShare,selectBook:bm=>selectBook(bm),staticBatcher,tour,continueDisplay,lampSpots,clioCorner,get dayPhase(){return dayPhase},set dayPhase(v){dayPhase=v},get roomAmbience(){return roomAmbience},placeAt:(x,y,z)=>placeAt(x,y,z),longCorridor,resetPosition:()=>resetPosition(),afterDarkExpansion,librarianOffice,dailyRoom,mountain,cinderArchive,crusoeIsland,otherReaders,learnersRoom,poeRoom,irishRoom,kellsBook,kelmscottBook,voynichBook,mapRoom,foodHistoryWing,medicineRoom,naturalistRoom,austenRoom,burnsRoom,canadaRoom,nemoRoom,withinRoom,vesaliusBook,audubonBook,setTextsRoom,antipodes,africanRoom,nightsRoom,eveningRoom,bookLift,visitorsBook,wordHelp:window.libraryWordHelp,verneDescent,analyticsRoom:()=>analyticsRoom(),floorAt:(x,z)=>floorHeight(x,z),renderer,scene,camera,player,visual,books,curiousDoors,get librarianNotes(){return librarianNotes},interactables,zones:()=>({memoryZones,themeZones}),buildTheme:key=>buildThemeRooms(key),dressExits(){exitDressTimer=0;dressExitDoors(0)},allowedAt:(x,z)=>allowed(x,z),wallFaceOffset,buildAll(){buildBasement();buildMemoryRooms();for(const z of themeZones)try{buildThemeRooms(z.key)}catch(e){}try{buildContestedRoom()}catch(e){}},nightRailway,stationSubway,highStaircase,marsWorld,periodicalsRoom,internationalWing,passages,chanceRoom,uncatalogued,interact:()=>interact(),get focus(){return focus},get soundscape(){return soundscape},get audioCtx(){return audioCtx},playSample,teleport(x,y,z,yaw=0,pitch=0){player.pos.set(x,y,z);player.vel.set(0,0,0);player.yaw=yaw;player.pitch=pitch;lastSafePosition.copy(player.pos)}};
+    if(new URLSearchParams(location.search).has('debug'))window.__athenaeum={get lateRooms(){return lateRooms},THREE,MAT,learnersRoom,publicFinish,canvasTexture,get verneVoyages(){return verneVoyages},get timeLaboratory(){return timeLaboratory},smallRooms,clioGallery,livedIn,hallCeiling,doorLamps,authorBirthdays,libraryLadder,serendipity,get cellar(){return cellar},buildBasement,pullMachine,machine,railwayRoom,basqueRoom,cinemaRoom,houseOfWisdom,fallenBook,mouseHole,christmas,christmasParlour,waterfordRoom,binderyRoom,cameraObscura,arcticRoom,boulleeLibrary,dickinsonRoom,indiaRoom,montserratRoom,islandBottles,pitcairnIsland,tristanIsland,stHelena,norfolkIsland,faroeIslands,galapagosIsland,tahitiIsland,shipsInBottles,scroogeRoom,celsusRoom,curiousDoors,exploration,gulliverRoom,fallsCave,forestSong,carpathians,wanderingDoor,seats,telescopeViewer,hiddenEditions,libraryMemory,openChat,openReader,renderReader,renderJournal,singleCopyLibrary,sitWithBook,returnSelected,carrySelected,placeSelected,refreshReadingStack,get selected(){return selected},hallLightmap,quoteShare,selectBook:bm=>selectBook(bm),staticBatcher,tour,continueDisplay,lampSpots,clioCorner,get dayPhase(){return dayPhase},set dayPhase(v){dayPhase=v},get roomAmbience(){return roomAmbience},placeAt:(x,y,z)=>placeAt(x,y,z),longCorridor,resetPosition:()=>resetPosition(),afterDarkExpansion,librarianOffice,dailyRoom,mountain,cinderArchive,crusoeIsland,otherReaders,learnersRoom,poeRoom,irishRoom,kellsBook,kelmscottBook,voynichBook,mapRoom,foodHistoryWing,medicineRoom,naturalistRoom,austenRoom,burnsRoom,canadaRoom,nemoRoom,withinRoom,vesaliusBook,audubonBook,setTextsRoom,antipodes,africanRoom,nightsRoom,eveningRoom,bookLift,visitorsBook,wordHelp:window.libraryWordHelp,verneDescent,analyticsRoom:()=>analyticsRoom(),floorAt:(x,z)=>floorHeight(x,z),renderer,scene,camera,player,visual,books,curiousDoors,get librarianNotes(){return librarianNotes},interactables,zones:()=>({memoryZones,themeZones}),buildTheme:key=>buildThemeRooms(key),dressExits(){exitDressTimer=0;dressExitDoors(0)},allowedAt:(x,z)=>allowed(x,z),wallFaceOffset,buildAll(){buildBasement();buildMemoryRooms();for(const z of themeZones)try{buildThemeRooms(z.key)}catch(e){}try{buildContestedRoom()}catch(e){}},nightRailway,stationSubway,highStaircase,marsWorld,periodicalsRoom,internationalWing,passages,chanceRoom,uncatalogued,interact:()=>interact(),get focus(){return focus},get soundscape(){return soundscape},get audioCtx(){return audioCtx},playSample,teleport(x,y,z,yaw=0,pitch=0){player.pos.set(x,y,z);player.vel.set(0,0,0);player.yaw=yaw;player.pitch=pitch;lastSafePosition.copy(player.pos)}};
     // Compiling every shader on the first frame froze the page for seconds, longest on tablets.
     // Compile them behind the entrance veil instead, a few at a time so the progress bar keeps
     // moving, then keep warming the materials of rooms that are built later, before they are seen.

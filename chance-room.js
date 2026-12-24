@@ -4,7 +4,7 @@
   'use strict';
 
   window.createChanceRoom=function(options){
-    const {THREE,scene,MAT,player,interactables,bookMaterial,findBook,canvasTexture,showNotice,playSample,move,analytics,isHolding=()=>false}=options;
+    const {THREE,scene,MAT,player,interactables,bookMaterial,findBook,canvasTexture,showNotice,playSample,move,analytics,isHolding=()=>false,furnish=null}=options;
     // The portrait hangs in the Restricted Catalogue, next door to the east wing, on its south wall west of the case of
     // ciphers, facing into the room: moved there on 20 December 2026 (the owner's wish) from the east wing's east wall,
     // where it was crowded between the gate, the Verne engraving and the Departures door. The room stands well clear of the Moon
@@ -15,7 +15,7 @@
     // Like the other rooms behind doors, the room is built when the reader goes in and freed a while after they leave;
     // the portrait in the east wing stays.
     const KEEP=25;
-    let root=null,time=0,lastNeeded=-1e9,portrait=null;
+    let root=null,time=0,lastNeeded=-1e9,portrait=null,furnishing=null;
     const books=[];
     const ours=[],owned=[],blockers=[];
 
@@ -44,7 +44,7 @@
 
     function plaque(parent){
       const tex=own(canvasTexture((c,w,h)=>{c.fillStyle='#18110b';c.fillRect(0,0,w,h);c.strokeStyle='#a98653';c.lineWidth=7;c.strokeRect(8,8,w-16,h-16);c.fillStyle='#e0c792';c.textAlign='center';c.font='bold 31px Georgia';c.fillText('NO ORDER GOVERNS',w/2,50);c.fillText('THESE SHELVES',w/2,88)},560,112));
-      const p=add(own(new THREE.PlaneGeometry(4.4,.88)),own(new THREE.MeshStandardMaterial({map:tex,roughness:.9})),ROOM.cx-ROOM.w/2+.22,3.1,ROOM.cz,parent);p.rotation.y=Math.PI/2;
+      const p=add(own(new THREE.PlaneGeometry(4.4,.88)),own(new THREE.MeshStandardMaterial({map:tex,roughness:.9})),ROOM.cx-ROOM.w/2+.22,4.62,ROOM.cz,parent);p.rotation.y=Math.PI/2;
     }
 
     // A bookcase whose open side (local −z, where the books stand) is turned by yaw to face the room.
@@ -66,15 +66,12 @@
 
     function buildRoom(){
       if(root)return;root=new THREE.Group();scene.add(root);
-      box(ROOM.w,.35,ROOM.d,MAT.wood,ROOM.cx,-.18,ROOM.cz,root);
-      box(ROOM.w,ROOM.h,.4,MAT.stone,ROOM.cx,ROOM.h/2,ROOM.cz-ROOM.d/2,root);
-      box(ROOM.w,.3,ROOM.d,MAT.darkWood,ROOM.cx,ROOM.h+.15,ROOM.cz,root);
-      box(ROOM.w,ROOM.h,.4,MAT.stone,ROOM.cx,ROOM.h/2,ROOM.cz+ROOM.d/2,root);
-      box(.4,ROOM.h,ROOM.d,MAT.stone,ROOM.cx-ROOM.w/2,ROOM.h/2,ROOM.cz,root);
-      box(.4,ROOM.h,ROOM.d,MAT.stone,ROOM.cx+ROOM.w/2,ROOM.h/2,ROOM.cz,root);
+      const floor=box(ROOM.w,.35,ROOM.d,MAT.wood,ROOM.cx,-.18,ROOM.cz,root),ceiling=box(ROOM.w,.3,ROOM.d,MAT.darkWood,ROOM.cx,ROOM.h+.15,ROOM.cz,root);
+      const walls=[box(ROOM.w,ROOM.h,.4,MAT.stone,ROOM.cx,ROOM.h/2,ROOM.cz-ROOM.d/2,root),box(ROOM.w,ROOM.h,.4,MAT.stone,ROOM.cx,ROOM.h/2,ROOM.cz+ROOM.d/2,root),
+        box(.4,ROOM.h,ROOM.d,MAT.stone,ROOM.cx-ROOM.w/2,ROOM.h/2,ROOM.cz,root),box(.4,ROOM.h,ROOM.d,MAT.stone,ROOM.cx+ROOM.w/2,ROOM.h/2,ROOM.cz,root)];
       const rugMat=new THREE.MeshStandardMaterial({color:0x24352f,roughness:1});
       const rug=add(own(new THREE.PlaneGeometry(10,8)),rugMat,ROOM.cx,.015,ROOM.cz,root);rug.rotation.x=-Math.PI/2;
-      const lamp=new THREE.PointLight(0xffc47e,11,17,2);lamp.position.set(ROOM.cx,3.3,ROOM.cz);root.add(lamp);
+      const lamp=new THREE.PointLight(0xffe2bc,17,26,2);lamp.position.set(ROOM.cx,3.7,ROOM.cz);root.add(lamp);
       plaque(root);
       const shuffled=shuffle(IDS.map(id=>findBook(id)).filter(Boolean));
       shelf(root,ROOM.cx-4.2,ROOM.cz-ROOM.d/2+.7,Math.PI,shuffled.slice(0,9));
@@ -82,7 +79,7 @@
       shelf(root,ROOM.cx-5.1,ROOM.cz+ROOM.d/2-.7,0,shuffled.slice(18,27));
       shelf(root,ROOM.cx+5.1,ROOM.cz+ROOM.d/2-.7,0,shuffled.slice(27,36));
       shelf(root,ROOM.cx+ROOM.w/2-.7,ROOM.cz,Math.PI/2,shuffled.slice(36,45));
-      const table=box(3.4,.2,1.7,MAT.wood,ROOM.cx,.92,ROOM.cz,root);block(ROOM.cx,ROOM.cz,3.7,2);
+      const table=[box(3.4,.2,1.7,MAT.wood,ROOM.cx,.92,ROOM.cz,root)];block(ROOM.cx,ROOM.cz,3.7,2);
       for(const dx of [-1.45,1.45])for(const dz of [-.65,.65])box(.14,.9,.14,MAT.darkWood,ROOM.cx+dx,.45,ROOM.cz+dz,root);
       // The way back: the portrait's lit reverse, in a clear gap between the south bookcases, facing the room.
       const backTex=own(canvasTexture((c,w,h)=>{const g=c.createRadialGradient(w/2,h*.42,20,w/2,h*.42,w*.75);g.addColorStop(0,'#f6dca0');g.addColorStop(.55,'#8a6236');g.addColorStop(1,'#2a1a10');c.fillStyle=g;c.fillRect(0,0,w,h);
@@ -90,6 +87,8 @@
       box(2.3,3.5,.12,MAT.darkWood,ROOM.cx,1.75,ROOM.cz+ROOM.d/2-.27,root);
       const exit=mark(add(own(new THREE.PlaneGeometry(1.9,3.1)),own(new THREE.MeshStandardMaterial({map:backTex,emissive:0xffffff,emissiveMap:backTex,emissiveIntensity:.55,roughness:.8})),ROOM.cx,1.65,ROOM.cz+ROOM.d/2-.34,root),{type:'chance-exit',title:'The portrait passage',author:'The ordered library waits beyond.',action:'RETURN'});
       exit.rotation.y=Math.PI;
+      // The wheel, the dice, the halves, the cards and the coin (late-rooms.js).
+      furnishing=furnish?.({root,room:ROOM,own,mark,block,books,walls,floor,ceiling,table,hide:[rug]})||null;
       lastNeeded=time;
     }
 
@@ -102,12 +101,12 @@
     function atExit(x=player.pos.x,z=player.pos.z){return !!root&&Math.abs(x-ROOM.cx)<1.6&&z>ROOM.cz+ROOM.d/2-2.6&&contains(x,z)}
     function interact(object){const d=object?.userData;if(d?.type==='chance-door'){enter();return true}if(d?.type==='chance-exit'){leave();return true}return false}
     function unload(){
-      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;
+      if(!root)return;furnishing?.finish?.();furnishing=null;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;
       for(let i=interactables.length-1;i>=0;i--)if(interactables[i]!==portrait&&ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();
       ours.length=0;if(portrait)ours.push(portrait);books.length=0;blockers.length=0;
     }
-    function update(t){time=t;if(contains(player.pos.x,player.pos.z))lastNeeded=t;
+    function update(t,dt=0){time=t;if(root)furnishing?.update(t,dt);if(contains(player.pos.x,player.pos.z))lastNeeded=t;
       // A book the reader is carrying, or has put down outside, keeps the room until it comes home.
       else if(root&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==b.userData.home?.parent))unload()}
     buildEntrance();

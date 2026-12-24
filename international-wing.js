@@ -285,7 +285,7 @@
 
   window.createInternationalWing=Object.assign(function(options){
     const {placeVisitorsBook=null,THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals=()=>[],showNotice,playSample,move,analytics,isHolding=()=>false,today=()=>new Date(),
-      wallMaterial=null,finishWalls=null,registerSeat=null,doorKit=null,tone=null,gospel=null,forestSong=null,carpathians=null,openLink=null,showPicture=null,purr=null,storage=window.localStorage}=options;   // the library's own stone walls and contact shadows (wall-finish.js), when game.js offers them
+      wallMaterial=null,wallTint=null,furnishing=null,finishWalls=null,registerSeat=null,doorKit=null,tone=null,gospel=null,forestSong=null,carpathians=null,openLink=null,showPicture=null,purr=null,storage=window.localStorage}=options;   // the library's own stone walls and contact shadows (wall-finish.js), when game.js offers them
     const DOOR={x:8.6,z:30.45,yaw:Math.PI};
     // The doors in the lobby's walls, one to each reading room, and a second door to the Italian in the Latin room's east
     // wall (room: the room a door opens on, when it is not its key; from: the room a door is in, when it is not the lobby).
@@ -300,6 +300,7 @@
     const via={};
     const PRELOAD=7,KEEP=25;
     let time=0,lamps=null;
+    const languageRooms=furnishing&&window.createLanguageRooms?.({THREE,canvasTexture,showNotice,tone,registerSeat,storage,cjk:CJK,...furnishing})||null;
     const built={},lastNeeded=Object.fromEntries(Object.keys(ROOMS).map(key=>[key,-1e9]));
     const doorData={type:'intl-door',title:'The International Wing',author:'Clásicos en español · Clássicos em português · Classiques en français · 中文經典 · Libri Latini · Classici italiani · Українська класика. Each book with a note from the librarian in its own language.',action:'ENTER'};
     function add(geometry,material,x,y,z,parent){const m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);parent.add(m);return m}
@@ -1361,8 +1362,10 @@
       const box=(bw,bh,bd,material,x,y,z,parent=root)=>add(own(new THREE.BoxGeometry(bw,bh,bd)),material,x,y,z,parent);
       const mark=(object,data)=>{object.userData=data;interactables.push(object);room.ours.push(object);return object};
       const block=(x,z,bw,bd)=>room.blockers.push({minX:x-bw/2,maxX:x+bw/2,minZ:z-bd/2,maxZ:z+bd/2});
-      const wall=wallMaterial||own(new THREE.MeshStandardMaterial({color:0x7a5236,roughness:.92})),tiles=own(tileTexture(def.tiles));tiles.wrapS=tiles.wrapT=THREE.RepeatWrapping;
-      box(w,.3,d,MAT.wood,cx,-.15,cz);box(w,.25,d,MAT.darkWood,cx,h+.12,cz);
+      // A language room has walls, woods, a floor and a ceiling of its own (language-rooms.js).
+      const look=languageRooms?.look(key,own,w,d),mats=look?{...MAT,darkWood:look.wood}:MAT;
+      const wall=look&&wallTint?.(look.wall)||wallMaterial||own(new THREE.MeshStandardMaterial({color:look?0xc8bfa8:0x7a5236,roughness:.92})),tiles=own(tileTexture(def.tiles));tiles.wrapS=tiles.wrapT=THREE.RepeatWrapping;
+      box(w,.3,d,look?.floor||MAT.wood,cx,-.15,cz);box(w,.25,d,look?.ceiling||mats.darkWood,cx,h+.12,cz);
       const N=cz-d/2,S=cz+d/2,walls=[[box(w,h,.3,wall,cx,h/2,N),w,h,.3],[box(.3,h,d,wall,cx-w/2,h/2,cz),.3,h,d]];
       const dado=[[cx,N+.17,w-.4,.05,w],[cx-w/2+.17,cz,.05,d-.4,d]];
       // A room with a bay (the Ukrainian room's memorials) has an opening in its south wall under a lintel, and the bay
@@ -1370,8 +1373,8 @@
       if(def.bay){const B=bayBox(def),b0=B.cx-B.w/2,b1=B.cx+B.w/2,BS=S+B.d,bh=def.bay.h;
         for(const [x0,x1] of [[cx-w/2,b0],[b1,cx+w/2]]){const len=x1-x0,in0=Math.max(x0,cx-w/2+.2),in1=Math.min(x1,cx+w/2-.2);
           walls.push([box(len,h,.3,wall,(x0+x1)/2,h/2,S),len,h,.3]);dado.push([(in0+in1)/2,S-.17,in1-in0,.05,in1-in0])}
-        walls.push([box(B.w,h-bh,.3,wall,B.cx,bh+(h-bh)/2,S),B.w,h-bh,.3]);box(B.w+.3,.24,.42,MAT.darkWood,B.cx,bh-.12,S);
-        box(B.w,.3,B.d,MAT.wood,B.cx,-.15,B.cz);box(B.w,.25,B.d,MAT.darkWood,B.cx,bh+.12,B.cz);
+        walls.push([box(B.w,h-bh,.3,wall,B.cx,bh+(h-bh)/2,S),B.w,h-bh,.3]);box(B.w+.3,.24,.42,mats.darkWood,B.cx,bh-.12,S);
+        box(B.w,.3,B.d,MAT.wood,B.cx,-.15,B.cz);box(B.w,.25,B.d,mats.darkWood,B.cx,bh+.12,B.cz);
         walls.push([box(.3,bh,B.d,wall,b0,bh/2,B.cz),.3,bh,B.d],[box(.3,bh,B.d,wall,b1,bh/2,B.cz),.3,bh,B.d],[box(B.w+.3,bh,.3,wall,B.cx,bh/2,BS),B.w+.3,bh,.3]);
         dado.push([b0+.17,B.cz,.05,B.d-.2,B.d],[b1-.17,B.cz,.05,B.d-.2,B.d],[B.cx,BS-.17,B.w-.4,.05,B.w])}
       else{walls.push([box(w,h,.3,wall,cx,h/2,S),w,h,.3]);dado.push([cx,S-.17,w-.4,.05,w])}
@@ -1384,7 +1387,7 @@
       finishWalls?.(walls);
       // The tiled dado, 1.1 m high all round, capped with a wooden rail.
       for(const [x,z,sw,sd,len] of dado){
-        const t=own(tiles.clone());t.repeat.set(Math.round(len/.55),2);box(sw,1.1,sd,own(new THREE.MeshStandardMaterial({map:t,roughness:.45})),x,.55,z);box(sw,.07,sd+.06,MAT.darkWood,x,1.13,z)}
+        const t=own(tiles.clone());t.repeat.set(Math.round(len/.55),2);box(sw,1.1,sd,own(new THREE.MeshStandardMaterial({map:t,roughness:.45})),x,.55,z);box(sw,.07,sd+.06,mats.darkWood,x,1.13,z)}
       const sign=add(own(new THREE.PlaneGeometry(def.hub?9.5:6,def.hub?1.1:.86)),own(new THREE.MeshStandardMaterial({map:own(plaque(def.sign,def.sub,def.hub?1500:1100,def.hub?174:158,'#1d2a3d',def.font)),roughness:.8,emissive:0x5a3a18,emissiveIntensity:.3})),cx,def.hub?h-.8:5.28,cz-d/2+.24,root);
       mark(sign,{type:'intl-card',title:def.card[0],author:def.card[1],action:'READ'});
       // Every national-language room, and the central lobby, shares the library's visitors' book.
@@ -1397,13 +1400,13 @@
       for(let row=0;row<3;row++)for(let i=0;i<cols;i++)spots.push({x:cx-11+pitch/2+i*pitch,z:cz-d/2+.42,y:1.62+row*1.12,yaw:0});
       if(!def.window)for(let row=0;row<3;row++)for(let i=0;i<6;i++)spots.push({x:cx-w/2+.42,z:cz-5.5+i*2.05,y:1.62+row*1.12,yaw:Math.PI/2});
       // Dark wooden bookcases behind the racks, with uprights between the columns and a cornice along the top.
-      box(22.6,3.45,.06,MAT.darkWood,cx,2.84,cz-d/2+.2);box(22.8,.14,.46,MAT.darkWood,cx,4.6,cz-d/2+.36);
-      for(let i=0;i<=cols;i++)box(.07,3.45,.4,MAT.darkWood,cx-11+i*pitch,2.84,cz-d/2+.38);
-      for(let row=0;row<3;row++)box(22.4,.05,.36,MAT.darkWood,cx,1.1+row*1.12,cz-d/2+.36);
+      box(22.6,3.45,.06,mats.darkWood,cx,2.84,cz-d/2+.2);box(22.8,.14,.46,mats.darkWood,cx,4.6,cz-d/2+.36);
+      for(let i=0;i<=cols;i++)box(.07,3.45,.4,mats.darkWood,cx-11+i*pitch,2.84,cz-d/2+.38);
+      for(let row=0;row<3;row++)box(22.4,.05,.36,mats.darkWood,cx,1.1+row*1.12,cz-d/2+.36);
       block(cx,cz-d/2+.4,w,.8);
-      if(!def.window){box(.06,3.45,12.8,MAT.darkWood,cx-w/2+.2,2.84,cz);box(.46,.14,13,MAT.darkWood,cx-w/2+.36,4.6,cz);
-        for(let i=0;i<=6;i++)box(.4,3.45,.07,MAT.darkWood,cx-w/2+.38,2.84,cz-6.52+i*2.05);
-        for(let row=0;row<3;row++)box(.36,.05,12.6,MAT.darkWood,cx-w/2+.36,1.1+row*1.12,cz);
+      if(!def.window){box(.06,3.45,12.8,mats.darkWood,cx-w/2+.2,2.84,cz);box(.46,.14,13,mats.darkWood,cx-w/2+.36,4.6,cz);
+        for(let i=0;i<=6;i++)box(.4,3.45,.07,mats.darkWood,cx-w/2+.38,2.84,cz-6.52+i*2.05);
+        for(let row=0;row<3;row++)box(.36,.05,12.6,mats.darkWood,cx-w/2+.36,1.1+row*1.12,cz);
         block(cx-w/2+.4,cz,.8,d)}else block(cx-w/2+.25,cz,.5,d);
       const list=shelf(key),geometry=own(new THREE.BoxGeometry(.78,1.04,.05));
       const placeBook=(book,spot)=>{const mesh=add(geometry,own(bookMaterial(book)),spot.x,spot.y,spot.z,root);mesh.rotation.order='YXZ';mesh.rotation.y=spot.yaw;mesh.rotation.x=-.1;
@@ -1418,9 +1421,9 @@
       if(def.stacks){const more=racked.slice(spots.length),stackSpots=[],ROWS=[.82,1.94,3.06,4.18],WX=cx-w/2,H=4.8;
         const sign=own(plaque('З ВІКІДЖЕРЕЛ','From Wikisource · перевірені книжки',1100,158,'#1d2a3d',def.font));
         for(const st of def.stacks){const z=cz+st.z,z0=z-st.len/2,pitch=st.len/st.cols;
-          box(.06,H,st.len,MAT.darkWood,WX+.27,H/2,z);box(.5,.14,st.len+.1,MAT.darkWood,WX+.45,H+.07,z);box(.46,.1,st.len,MAT.darkWood,WX+.45,.05,z);
-          for(const y of ROWS)box(.36,.05,st.len,MAT.darkWood,WX+.47,y-.52,z);
-          for(let i=0;i<=st.cols;i++)box(.4,H,.07,MAT.darkWood,WX+.46,H/2,z0+i*pitch);
+          box(.06,H,st.len,mats.darkWood,WX+.27,H/2,z);box(.5,.14,st.len+.1,mats.darkWood,WX+.45,H+.07,z);box(.46,.1,st.len,mats.darkWood,WX+.45,.05,z);
+          for(const y of ROWS)box(.36,.05,st.len,mats.darkWood,WX+.47,y-.52,z);
+          for(let i=0;i<=st.cols;i++)box(.4,H,.07,mats.darkWood,WX+.46,H/2,z0+i*pitch);
           const p=add(own(new THREE.PlaneGeometry(st.len-.4,.5)),own(new THREE.MeshStandardMaterial({map:sign,roughness:.8,emissive:0x5a3a18,emissiveIntensity:.3})),WX+.31,H+.45,z,root);
           p.rotation.y=Math.PI/2;mark(p,{type:'intl-card',title:STACKS_CARD[0],author:STACKS_CARD[1],action:'READ'});
           block(WX+.45,z,.9,st.len+.1);
@@ -1429,8 +1432,8 @@
         stackSpots.sort((s,t)=>s.y-t.y);more.slice(0,stackSpots.length).forEach((book,i)=>placeBook(book,stackSpots[i]))}
       // A room's own corner shelf (the French room's Rayon suisse): a short case of two tiers on the east wall.
       if(corner){const ex=cx+w/2,held=corner.ids.map(id=>list.find(book=>book.id===id)).filter(Boolean);
-        box(.06,2.4,8.8,MAT.darkWood,ex-.2,2.3,cz);box(.46,.14,9,MAT.darkWood,ex-.36,3.52,cz);for(let i=0;i<=4;i++)box(.4,2.4,.07,MAT.darkWood,ex-.38,2.3,cz-4.4+i*2.2);
-        for(let row=0;row<2;row++)box(.36,.05,8.6,MAT.darkWood,ex-.36,1.1+row*1.12,cz);block(ex-.4,cz,.8,9);
+        box(.06,2.4,8.8,mats.darkWood,ex-.2,2.3,cz);box(.46,.14,9,mats.darkWood,ex-.36,3.52,cz);for(let i=0;i<=4;i++)box(.4,2.4,.07,mats.darkWood,ex-.38,2.3,cz-4.4+i*2.2);
+        for(let row=0;row<2;row++)box(.36,.05,8.6,mats.darkWood,ex-.36,1.1+row*1.12,cz);block(ex-.4,cz,.8,9);
         held.slice(0,8).forEach((book,i)=>placeBook(book,{x:ex-.42,z:cz-3.3+(i%4)*2.2,y:1.62+Math.floor(i/4)*1.12,yaw:-Math.PI/2}));
         const board=add(own(new THREE.PlaneGeometry(3.4,.6)),own(new THREE.MeshStandardMaterial({map:own(plaque(corner.sign,corner.sub,900,160,'#23170e')),roughness:.8,emissive:0x5a3a18,emissiveIntensity:.25})),ex-.18,4.15,cz,root);board.rotation.y=-Math.PI/2;
         mark(board,{type:'intl-card',title:corner.card[0],author:corner.card[1],action:'READ'});
@@ -1448,15 +1451,16 @@
       // From Virgil to Dante: the Latin room's east wall opens on the Italian.
       if(key==='latin')eastDoor(ROOM_DOORS['italian-latin'].z,'italian',{type:'intl-go',room:'italian',door:'italian-latin',title:'Sala di lettura in italiano',author:'Classici in italiano, ciascuno con una nota della bibliotecaria. (The Italian Reading Room.)',action:'ENTER'},'SALA DI LETTURA IN ITALIANO','Entrate · The Italian Reading Room');
       // The reading table, with a lamp, and the lectern by the door with tonight's book.
-      box(4.2,.08,1.6,MAT.darkWood,cx+1.5,.78,cz+1.2);for(const [dx,dz] of [[-1.9,-.6],[1.9,-.6],[-1.9,.6],[1.9,.6]])box(.1,.74,.1,MAT.darkWood,cx+1.5+dx,.39,cz+1.2+dz);block(cx+1.5,cz+1.2,4.4,1.8);
-      const leather=own(new THREE.MeshStandardMaterial({color:0x5b2418,roughness:.75}));
+      box(4.2,.08,1.6,mats.darkWood,cx+1.5,.78,cz+1.2);for(const [dx,dz] of [[-1.9,-.6],[1.9,-.6],[-1.9,.6],[1.9,.6]])box(.1,.74,.1,mats.darkWood,cx+1.5+dx,.39,cz+1.2+dz);block(cx+1.5,cz+1.2,4.4,1.8);
+      const leather=own(new THREE.MeshStandardMaterial({color:look?.seat??0x5b2418,roughness:.75}));
       // The four chairs can be sat in: the library's own seats (game.js), which open one of this room's books.
       const bookIds=list.filter(book=>book.title!==def.boot).map(book=>book.id);
-      for(const [dx,dz,yaw] of [[-1,-1.35,0],[1,-1.35,0],[-1,1.35,Math.PI],[1,1.35,Math.PI]]){const chair=new THREE.Group();chair.position.set(cx+1.5+dx,0,cz+1.2+dz);chair.rotation.y=yaw;root.add(chair);const seat=box(.5,.08,.5,leather,0,.46,0,chair),back=box(.5,.6,.08,leather,0,.78,-.24,chair);for(const [lx,lz] of [[-.2,-.2],[.2,-.2],[-.2,.2],[.2,.2]])box(.05,.44,.05,MAT.darkWood,lx,.22,lz,chair);
+      for(const [dx,dz,yaw] of [[-1,-1.35,0],[1,-1.35,0],[-1,1.35,Math.PI],[1,1.35,Math.PI]]){const chair=new THREE.Group();chair.position.set(cx+1.5+dx,0,cz+1.2+dz);chair.rotation.y=yaw;root.add(chair);const seat=box(.5,.08,.5,leather,0,.46,0,chair),back=box(.5,.6,.08,leather,0,.78,-.24,chair);for(const [lx,lz] of [[-.2,-.2],[.2,-.2],[-.2,.2],[.2,.2]])box(.05,.44,.05,mats.darkWood,lx,.22,lz,chair);
         if(registerSeat&&bookIds.length){registerSeat([seat,back],chair,new THREE.Vector3(0,1.28,.08),yaw+Math.PI,{title:def.seat[0],author:def.seat[1],bookIds,wingRoom:key});room.ours.push(seat,back)}}
       box(.1,.5,.1,MAT.brass,cx+1.5,1.07,cz+1.2);add(own(new THREE.CylinderGeometry(.16,.3,.24,14,1,true)),own(new THREE.MeshStandardMaterial({color:def.shade,emissive:def.shade,emissiveIntensity:.7,roughness:.5,side:THREE.DoubleSide})),cx+1.5,1.38,cz+1.2,root);
+      if(look)languageRooms.dress(key,{cx,cz,w,d,h,own,mark,root,block,room,bookIds});
       const pick=featured(key,list);
-      if(pick){const lx=cx-4,lz=cz+d/2-2.6;box(.5,1.05,.4,MAT.darkWood,lx,.52,lz);const top=box(.8,.05,.6,MAT.darkWood,lx,1.1,lz);top.rotation.x=.3;block(lx,lz,.8,.7);
+      if(pick){const lx=cx-4,lz=cz+d/2-2.6;box(.5,1.05,.4,mats.darkWood,lx,.52,lz);const top=box(.8,.05,.6,mats.darkWood,lx,1.1,lz);top.rotation.x=.3;block(lx,lz,.8,.7);
         const card=own(plaque(def.lectern,def.lecternSub||'',420,def.lecternSub?96:70,'#1d2a3d',def.font));const label=add(own(new THREE.PlaneGeometry(.8,def.lecternSub?.18:.14)),own(new THREE.MeshStandardMaterial({map:card,roughness:.8,emissive:0xffffff,emissiveMap:card,emissiveIntensity:.3})),lx,1.34,lz-.2,root);label.rotation.x=-.2;
         const mesh=placeBook(pick,{x:lx,y:1.42,z:lz-.02,yaw:0});mesh.rotation.x=-1.05;mesh.userData.home.quaternion.copy(mesh.quaternion);mesh.userData.featured=true}
       // The way out, back to the lobby (the Italian, back to whichever room the reader came in from: see italianExit).
@@ -1475,7 +1479,7 @@
     // The wing's two lamps, moved to the room the reader is in: one overhead, one on the reading table.
     function placeLamps(key){
       if(!lamps){lamps=[new THREE.PointLight(0xffe2b0,7,16,2),new THREE.PointLight(0xfff0d0,2.4,5,2)];for(const l of lamps)scene.add(l)}
-      const {cx,cz,h,annex}=ROOMS[key];lamps[0].position.set(cx,h-.4,cz-1);
+      const {cx,cz,h,annex}=ROOMS[key];lamps[0].intensity=languageRooms?.LOOKS[key]?11:7;lamps[0].distance=languageRooms?.LOOKS[key]?22:16;lamps[0].position.set(cx,h-.4,cz-1);
       // A room with an annex (the Ukrainian room's children's room) sends its second lamp there; its table lamp glows anyway.
       if(annex){lamps[1].position.set(annex.cx,annex.h-.75,annex.cz);lamps[1].intensity=10;lamps[1].distance=20;lamps[1].color?.setHex?.(0xffd9a0)}
       else{lamps[1].position.set(cx+1.5,1.5,cz+1.2);lamps[1].intensity=2.4;lamps[1].distance=5;lamps[1].color?.setHex?.(0xfff0d0)}
@@ -1522,6 +1526,7 @@
       return at+1}
     function interact(object){
       const data=object?.userData;if(!data||typeof data.type!=='string'||!data.type.startsWith('intl-'))return false;
+      if(data.type==='intl-room')return !!languageRooms?.interact(object);
       if(data.type==='intl-door'){through(data,()=>enter('hub'));return true}
       if(data.type==='intl-ukraine'){through(doorData,()=>enter('ukrainian'));return true}
       if(data.type==='intl-go'){
@@ -1588,7 +1593,7 @@
         if(key!==here&&t-lastNeeded[key]>KEEP&&!isHolding()&&!room.books.some(b=>b.parent!==room.root))unload(key)}
     }
     buildDoor();
-    return {contains,floorAt,allowed,interact,update,enter,unload:()=>{for(const key of Object.keys(built))unload(key)},featured,roomAt,door:DOOR,room:ROOM,rooms:ROOMS,children:CHILDREN_ROOM,get kitten(){return built.ukrainian?.kitten},
+    return {contains,floorAt,allowed,interact,update,enter,usesOf:key=>built[key],unload:()=>{for(const key of Object.keys(built))unload(key)},featured,roomAt,door:DOOR,room:ROOM,rooms:ROOMS,children:CHILDREN_ROOM,get kitten(){return built.ukrainian?.kitten},
       get built(){return !!built.hub},isBuilt:key=>!!built[key],
       // A back way (passages.js, the Stoa) builds a room and brings the wing's lamps to it before the reader steps in.
       activateRoom:key=>{if(!ROOMS[key])return;activate(key);placeLamps(key)},get books(){return Object.values(built).flatMap(room=>room.books)},zoneAt:(x,z)=>contains(x,z)?'international-wing':null};

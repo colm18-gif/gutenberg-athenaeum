@@ -138,7 +138,7 @@
   window.createExploration=function(o){
     const {THREE,scene,camera,MAT,player,interactables,canvasTexture,softTexture,showNotice,sound,playSample=()=>false,collider,allowedAt,floorAt,
       placeKnown,placeLabel=id=>id,currentPlace,isDiscovered,books,bookMaterial,audio=()=>null,moon,ambient,readerLantern,lampShade,flickerLights=[],isHolding=()=>false,isReading=()=>false,
-      freeable,curatedShelf,chair,arrivalIds=()=>[],findBook=()=>null,enterMapRoom,move,analytics,storage=window.localStorage}=o;
+      freeable,curatedShelf,chair,arrivalIds=()=>[],findBook=()=>null,enterMapRoom,move,analytics,storage=window.localStorage,furnish=null}=o;
     const load=(key,fallback)=>{try{const v=JSON.parse(storage?.getItem(key)||'null');return v??fallback}catch(e){return fallback}};
     const save=(key,value)=>{try{storage?.setItem(key,JSON.stringify(value))}catch(e){}};
     const mark=(object,data)=>{object.userData=data;interactables.push(object);return object};
@@ -319,10 +319,10 @@
     function anteAllowed(x,z){const r=player.radius||.42;return !!ante&&Math.abs(x-ANTE.cx)+r<ANTE.w/2-.3&&Math.abs(z-ANTE.cz)+r<ANTE.d/2-.3}
     function buildAnteroom(){if(ante)return;freeable('explorers-anteroom',()=>anteContains(p.x,p.z)||Math.hypot(p.x-LOCKER.x,p.z-LOCKER.z)<6,()=>{
       const {cx,cz,w,d,h}=ANTE,wall=new THREE.MeshStandardMaterial({color:0x6e5a3e,roughness:.95}),plank=new THREE.MeshStandardMaterial({color:0x5a3e26,roughness:.85,map:MAT.darkWood.map||null}),room=new THREE.Group();scene.add(room);
-      add(room,new THREE.BoxGeometry(w,.2,d),plank,cx,-.1,cz);add(room,new THREE.BoxGeometry(w,.2,d),new THREE.MeshStandardMaterial({color:0x2a2118,roughness:1}),cx,h,cz);
-      for(const [ww,dd,x,z] of [[w,.3,cx,cz-d/2],[w,.3,cx,cz+d/2],[.3,d,cx-w/2,cz],[.3,d,cx+w/2,cz]])add(room,new THREE.BoxGeometry(ww,h,dd),wall,x,h/2,z);
-      for(const [ww,dd,x,z] of [[w,.06,cx,cz-d/2+.18],[w,.06,cx,cz+d/2-.18],[.06,d,cx-w/2+.18,cz],[.06,d,cx+w/2-.18,cz]])add(room,new THREE.BoxGeometry(ww,1,dd),plank,x,.5,z);
-      const lamp=new THREE.PointLight(0xffc98a,14,16,2);lamp.position.set(cx,h-1.1,cz);room.add(lamp);add(room,new THREE.CylinderGeometry(.16,.2,.34,10),new THREE.MeshBasicMaterial({color:0xffd9a0}),cx,h-1.2,cz);add(room,new THREE.CylinderGeometry(.01,.01,1,4),dark,cx,h-.55,cz);
+      const floor=add(room,new THREE.BoxGeometry(w,.2,d),plank,cx,-.1,cz),ceiling=add(room,new THREE.BoxGeometry(w,.2,d),new THREE.MeshStandardMaterial({color:0x2a2118,roughness:1}),cx,h+.1,cz),walls=[],dado=[];
+      for(const [ww,dd,x,z] of [[w,.3,cx,cz-d/2],[w,.3,cx,cz+d/2],[.3,d,cx-w/2,cz],[.3,d,cx+w/2,cz]])walls.push(add(room,new THREE.BoxGeometry(ww,h,dd),wall,x,h/2,z));
+      for(const [ww,dd,x,z] of [[w,.06,cx,cz-d/2+.18],[w,.06,cx,cz+d/2-.18],[.06,d,cx-w/2+.18,cz],[.06,d,cx+w/2-.18,cz]])dado.push(add(room,new THREE.BoxGeometry(ww,1,dd),plank,x,.5,z));
+      const lamp=new THREE.PointLight(0xffe6cc,9,20,2);lamp.position.set(cx,h-1.1,cz);room.add(lamp);add(room,new THREE.CylinderGeometry(.16,.2,.34,10),new THREE.MeshBasicMaterial({color:0xffd9a0}),cx,h-1.2,cz);add(room,new THREE.CylinderGeometry(.01,.01,1,4),dark,cx,h-.55,cz);
       // The way back: the same locker, from inside.
       locker(room,cx-w/2+.5,cz,Math.PI/2,{type:'explorers-locker-back',title:'The kit locker',author:'Back through the oilskins to the Map Room.',action:'GO BACK'});
       // Kit on its pegs along the north wall, under a plaque.
@@ -350,6 +350,8 @@
       // The voyages, on the south wall: the Map Room's shelf, here too.
       const ids=[...new Set(arrivalIds('map-voyages'))].slice(0,10);if(ids.length)curatedShelf(ids,cx,cz+d/2-.55,Math.PI);
       chair(cx+2.4,cz-1.4,Math.PI*.8,{title:'A camp chair',author:'Folding, canvas and teak, made to be carried. Sit and read one of the voyages.',categories:['Journey']});
+      // Its charts, its weather and its stowaway (late-rooms.js, with more-rooms.js).
+      ante.furnishing=furnish?.({root:room,room:ANTE,own:o=>o,mark:(m,data)=>mark(m,data),block:(x,z,a,b)=>collider(x,z,a,b),books:[],player,walls,floor,ceiling,dado,chart:chartMesh,departures:DEPARTURES})||null;
     },()=>{ante=null})}
     function drawLedger(c,W,H){const signed=load('athenaeum-departures',[]);c.fillStyle='#e8dcbc';c.fillRect(0,0,W,H);c.fillStyle='#c9b88f';c.fillRect(W/2-2,0,4,H);c.fillStyle=ink;c.textAlign='left';c.font='bold 22px Georgia';c.fillText('DEPARTURES',30,40);
       let y=74;c.font='15px Georgia';for(const [when,where,who] of DEPARTURES){c.font='italic 14px Georgia';c.fillText(`${when} · ${where}`,30,y);c.font='13px Georgia';c.fillText(who.length>48?who.slice(0,46)+'…':who,30,y+17);y+=48;if(y>H-30)break}
@@ -366,6 +368,7 @@
     // ---------- the frame ----------
     let started=0,nowT=0;
     function update(t,dt){nowT=t;if(!started)started=t;
+      if(ante&&anteContains(p.x,p.z))ante.furnishing?.update(t,Math.min(.1,dt));
       updatePorter(t,dt);updateRoute(t);updateDraught(t,dt);updatePrints();updateDespatch(t);updateLight(t,dt)}
     function interact(object){const d=object?.userData;if(!d)return false;
       if(d.type==='despatch-capsule'){openCapsule();return true}
