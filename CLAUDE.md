@@ -1872,6 +1872,22 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   of the Italian one: keep that wall clear. Chinese: a moon gate where Li Bai drinks with the moon and his shadow (the couplet
   reads from the right), lanterns, and a brush that writes the Thousand Character Classic (`CHARACTERS`). The wing's first
   lamp is brighter in these rooms (`placeLamps`); none was added. Every quotation is checked against the texts by the test.
+- Four older rooms furnished (`late-rooms.js`, `late-rooms.test.cjs`, 24 December 2026, the owner's wish: a second look at the older
+  rooms): the Room of Chance, the Lost Property Office, the Periodicals Room and the Evening Room. Their own modules still build them
+  and call `furnish` (game.js's `furnishLate(key)`) at the end, handing over their walls, floor, ceiling and chairs; everything
+  added belongs to the room and is freed with it. Things to use are type `late-room`; one with a card offers it for 25 s after use.
+  Chance: a wheel that picks a book off the shelves (it comes forward and glows), two dice that send every book flying to another
+  place (`flight`; the books' `home`s are swapped, and `finish` lands them if the room is freed), nine first sentences cut in half
+  (`STARTS`, `ENDS`: any must go with any), Alice's pack rising off the table, and a coin that by the seventh toss stands on its
+  edge, for good, beside The Luck of Roaring Camp (`athenaeum-chance-edge`; `?edge`). Lost Property: seven things lost in books on a
+  shelf behind the counter and a tray of claims (`CLAIMS`: the letters are the library's own, the losses are in the books); all
+  matched (`athenaeum-lost-claims`), the parcel opens on Paradise Lost (`athenaeum-lost-paradise`; `?paradise`). Periodicals: news from
+  the novels in lamps round the wall and on the kiosk's bill (`NEWS`), a Gazette folded into a dart, and The Hound of the
+  Baskervilles a chapter a night (`HOUND`, `athenaeum-hound-part`: a new part only on a new day; `?instalment=9`). The Evening Room:
+  a sand-glass that lights the books which can be finished in the time (`TIMES`), a shadow theatre of four of its tales (`S`), and a toy
+  rabbit who becomes Real the third time he is picked up, for good, and hops about the hearthrug (`LOOP` keeps clear of the chairs;
+  `athenaeum-evening-love`, `athenaeum-evening-real`; `?real`). No lights added, only the rooms' own brightened. Every quotation is
+  checked by the test.
 - **The International Wing** (door beside the visitors' book) opens on its lobby (`hub` in `ROOMS`, x −470, z 66, no
   books; `?room=international-wing`, `wing`, `lobby`): a great globe with the seven languages marked where they are spoken
   (`SPOKEN`, coasts from antipodes.js's `ATHENAEUM_LAND`), set left of the way in so nothing hides the Ukrainian door,

@@ -23,7 +23,7 @@
 
   window.createBookLift=function(options){
     const {THREE,scene,MAT,player,camera,interactables,bookMaterial,findBook,canvasTexture,showNotice,playSample,sound,fade,move,
-      analytics,arrivals=[],isHolding=()=>false,isReducedMotion=()=>false}=options;
+      analytics,arrivals=[],isHolding=()=>false,isReducedMotion=()=>false,furnish=null}=options;
     // The hatch is set into the wainscot of the west wing's south wall (its face at z 9.56), clear of the hidden passage
     // (x −31.1 to −28.9) and the STAFF · SORTING door on the west wall (x −36.6).
     const ENTRANCE={x:-33.9,z:9.56,yaw:Math.PI};
@@ -33,7 +33,7 @@
     const SHAFT={x:ROOM.cx,z:ROOM.cz-ROOM.d/2-1.05,w:1.9,top:15};
     const OPENING={w:1.6,h:2.3};
     const KEEP=25;
-    let root=null,car=null,time=0,lastNeeded=-1e9,ride=null,shutter=null,shutterOpen=0,shutterTarget=0;
+    let root=null,car=null,time=0,lastNeeded=-1e9,ride=null,shutter=null,shutterOpen=0,shutterTarget=0,furnishing=null;
     const hatchParts=[],books=[],slots=[],ours=[],owned=[],blockers=[];
 
     const own=o=>{owned.push(o);return o};
@@ -141,21 +141,19 @@
       if(root)return;root=new THREE.Group();scene.add(root);
       const {cx,cz,w,d,h}=ROOM,brick=brickTexture();
       tagGeo=own(new THREE.PlaneGeometry(.2,.12));tagMat=own(new THREE.MeshStandardMaterial({color:0xe6d7b0,roughness:.9,side:THREE.DoubleSide}));
-      box(w,.35,d,MAT.wood,cx,-.18,cz,root);
-      box(w,.3,d,MAT.darkWood,cx,h+.15,cz,root);
-      box(w,h,.4,MAT.stone,cx,h/2,cz+d/2,root);
-      box(.4,h,d,MAT.stone,cx-w/2,h/2,cz,root);box(.4,h,d,MAT.stone,cx+w/2,h/2,cz,root);
+      const floor=box(w,.35,d,MAT.wood,cx,-.18,cz,root),ceiling=box(w,.3,d,MAT.darkWood,cx,h+.15,cz,root);
+      const walls=[box(w,h,.4,MAT.stone,cx,h/2,cz+d/2,root),box(.4,h,d,MAT.stone,cx-w/2,h/2,cz,root),box(.4,h,d,MAT.stone,cx+w/2,h/2,cz,root)];
       // The north wall, with the mouth of the lift shaft in the middle.
       const side=(w-OPENING.w)/2;
-      box(side,h,.4,MAT.stone,cx-OPENING.w/2-side/2,h/2,cz-d/2,root);box(side,h,.4,MAT.stone,cx+OPENING.w/2+side/2,h/2,cz-d/2,root);
-      box(OPENING.w,h-OPENING.h,.4,MAT.stone,cx,OPENING.h+(h-OPENING.h)/2,cz-d/2,root);
+      walls.push(box(side,h,.4,MAT.stone,cx-OPENING.w/2-side/2,h/2,cz-d/2,root),box(side,h,.4,MAT.stone,cx+OPENING.w/2+side/2,h/2,cz-d/2,root),
+        box(OPENING.w,h-OPENING.h,.4,MAT.stone,cx,OPENING.h+(h-OPENING.h)/2,cz-d/2,root));
       for(const dx of [-OPENING.w/2-.08,OPENING.w/2+.08])box(.16,OPENING.h+.1,.5,MAT.darkWood,cx+dx,(OPENING.h+.1)/2,cz-d/2,root);
       box(OPENING.w+.32,.16,.5,MAT.darkWood,cx,OPENING.h+.08,cz-d/2,root);
       buildShaft(root,brick);
       const upTex=own(signTexture('BOOK LIFT','up to the west wing',{bg:'#2a1d0f',ink:'#f0d79a',rule:'#c79a4c',w:512,h:128}));
       mark(add(own(new THREE.PlaneGeometry(1.3,.32)),own(new THREE.MeshStandardMaterial({map:upTex,roughness:.5,metalness:.3})),cx,OPENING.h+.42,cz-d/2+.21,root),car.children.find(part=>part.userData.type==='lift-car').userData);
       const rug=add(own(new THREE.PlaneGeometry(7,5)),own(new THREE.MeshStandardMaterial({color:0x3a2a1c,roughness:1})),cx,.015,cz+.4,root);rug.rotation.x=-Math.PI/2;
-      const lamp=new THREE.PointLight(0xffc47e,10,16,2);lamp.position.set(cx,3.4,cz+.6);root.add(lamp);
+      const lamp=new THREE.PointLight(0xffe6c6,14,24,2);lamp.position.set(cx,3.4,cz+.6);root.add(lamp);
       add(own(new THREE.SphereGeometry(.16,12,10)),own(new THREE.MeshStandardMaterial({color:0xffe0a8,emissive:0xffb85c,emissiveIntensity:1.6})),cx,3.55,cz+.6,root);
       add(own(new THREE.CylinderGeometry(.01,.01,.75,4)),MAT.brass,cx,4.0,cz+.6,root);
       // Pigeonholes on the east and west walls.
@@ -181,6 +179,8 @@
       box(1.1,.32,.7,leather,cx-w/2+1.1,.16,cz+d/2-.7,root);box(.9,.28,.6,MAT.fabric,cx-w/2+1.1,.46,cz+d/2-.72,root);block(cx-w/2+1.1,cz+d/2-.7,1.2,.8);
       mark(box(.95,.02,.12,MAT.brass,cx-w/2+1.1,.33,cz+d/2-.36,root),card('Two suitcases','Labels from hotels in towns that may not exist. Both are locked, and both, by the weight of them, are full of books.'));
       restock();
+      // The shelves behind the counter, and the claims (late-rooms.js).
+      furnishing=furnish?.({root,room:ROOM,own,mark,block,books,walls,floor,ceiling,hide:[rug]})||null;
       lastNeeded=time;
     }
 
@@ -247,7 +247,7 @@
     // A reader carrying one of the office's books to the car puts it back first: the books stay down here.
     function carryUp(returnBook){returnBook();showNotice('You put the book back in its pigeonhole; lost property stays in the office.',4);startRide(-1)}
     function unload(){
-      if(!root||ride)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;car=null;
+      if(!root||ride)return;furnishing=null;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;car=null;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();
       ours.length=0;books.length=0;slots.length=0;blockers.length=0;tagGeo=tagMat=null;
@@ -256,7 +256,7 @@
       time=t;
       if(shutter){shutterOpen+=(shutterTarget-shutterOpen)*Math.min(1,dt*5);shutter.scale.y=1-shutterOpen*.9;shutter.position.y=HATCH_TOP-.67*shutter.scale.y}
       if(ride){lastNeeded=t;updateRide(dt);return}
-      if(contains(player.pos.x,player.pos.z))lastNeeded=t;
+      if(contains(player.pos.x,player.pos.z)){lastNeeded=t;furnishing?.update(t,dt)}
       // A book the reader is carrying keeps the office until it comes home.
       else if(root&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==b.userData.home?.parent))unload();
     }

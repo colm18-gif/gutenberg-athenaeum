@@ -30,12 +30,12 @@
   ];
 
   window.createPeriodicalsRoom=function(options){
-    const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals=()=>[],notes={},news=()=>({}),showNotice,playSample,move,analytics,isHolding=()=>false,today=()=>new Date(),registerSeat=null,doorKit=null,kelmscott=null,storage=window.localStorage,openExternal=url=>window.open(url,'_blank','noopener,noreferrer')}=options;
+    const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals=()=>[],notes={},news=()=>({}),showNotice,playSample,move,analytics,isHolding=()=>false,today=()=>new Date(),registerSeat=null,doorKit=null,kelmscott=null,storage=window.localStorage,openExternal=url=>window.open(url,'_blank','noopener,noreferrer'),furnish=null}=options;
     const DOOR={x:0,z:30.45,yaw:Math.PI};
     const ROOM={cx:-330,cz:100,w:16,d:14,h:5};
     const WRITING_IE={url:'https://www.writing.ie/news/library-after-dark/',title:'Library After Dark',credit:'Writing.ie'};
     const PRELOAD=7,KEEP=25;
-    let root=null,time=0,lastNeeded=-1e9,gazette=null,press=null;
+    let root=null,time=0,lastNeeded=-1e9,gazette=null,press=null,furnishing=null;
     // Other rooms that open off this one hang their doors in it while it is built (the bindery, behind the press).
     const doorHooks=[];
     const FOUND_KEY='athenaeum-kelmscott-found';
@@ -113,9 +113,9 @@
     function buildRoom(){
       root=new THREE.Group();root.name='periodicals-room';const {cx,cz,w,d,h}=ROOM;
       const wall=own(new THREE.MeshStandardMaterial({color:0x33402f,roughness:.9})),paper=own(new THREE.MeshStandardMaterial({color:0xe8dfc6,roughness:.95}));
-      box(w,.3,d,MAT.wood,cx,-.15,cz,root);box(w,.25,d,MAT.darkWood,cx,h+.12,cz,root);
-      box(w,h,.3,wall,cx,h/2,cz-d/2,root);box(w,h,.3,wall,cx,h/2,cz+d/2,root);box(.3,h,d,wall,cx-w/2,h/2,cz,root);box(.3,h,d,wall,cx+w/2,h/2,cz,root);
-      for(const [x,z,sw,sd] of [[cx,cz-d/2+.17,w-.4,.05],[cx,cz+d/2-.17,w-.4,.05],[cx-w/2+.17,cz,.05,d-.4],[cx+w/2-.17,cz,.05,d-.4]]){box(sw,1.05,sd,MAT.darkWood,x,.52,z,root);box(sw,.06,sd+.04,MAT.brass,x,1.07,z,root)}
+      const floor=box(w,.3,d,MAT.wood,cx,-.15,cz,root),ceiling=box(w,.25,d,MAT.darkWood,cx,h+.12,cz,root),dado=[],chairs=[];
+      const walls=[box(w,h,.3,wall,cx,h/2,cz-d/2,root),box(w,h,.3,wall,cx,h/2,cz+d/2,root),box(.3,h,d,wall,cx-w/2,h/2,cz,root),box(.3,h,d,wall,cx+w/2,h/2,cz,root)];
+      for(const [x,z,sw,sd] of [[cx,cz-d/2+.17,w-.4,.05],[cx,cz+d/2-.17,w-.4,.05],[cx-w/2+.17,cz,.05,d-.4],[cx+w/2-.17,cz,.05,d-.4]]){dado.push(box(sw,1.05,sd,MAT.darkWood,x,.52,z,root));box(sw,.06,sd+.04,MAT.brass,x,1.07,z,root)}
       const sign=add(own(new THREE.PlaneGeometry(4.6,.72)),own(new THREE.MeshStandardMaterial({map:plaque('THE PERIODICALS ROOM','Magazines, journals and papers, as they first appeared',860,110),roughness:.8,emissive:0x5a3a18,emissiveIntensity:.3})),cx,4.25,cz-d/2+.17,root);
       mark(sign,{type:'periodicals-card',title:'The Periodicals Room',author:'First numbers, famous issues and a few children’s weeklies, each as its first readers held it. One is out on the lectern by the door tonight.',action:'READ'});
       // Magazines face-out on sloping racks: two tiers along the north wall and the west wall.
@@ -159,15 +159,17 @@
         const mesh=placeBook(pick,{x:lx,y:1.42,z:lz-.02,yaw:0},geometry);if(mesh){mesh.rotation.x=-1.05;mesh.userData.home.quaternion.copy(mesh.quaternion);mesh.userData.featured=true}}
       // Armchairs and a green-shaded reading lamp.
       const leather=own(new THREE.MeshStandardMaterial({color:0x4a2019,roughness:.75})),shade=own(new THREE.MeshStandardMaterial({color:0x2f6b3a,emissive:0x2c7a3a,emissiveIntensity:.8,roughness:.5}));
-      for(const [x,z,yaw] of [[cx+4.4,cz+3.4,-.5],[cx+1.8,cz+4.2,.3]]){const chair=new THREE.Group();chair.position.set(x,0,z);chair.rotation.y=yaw;root.add(chair);const seat=box(1.05,.45,1,leather,0,.42,0,chair),back=box(1.05,.85,.22,leather,0,.98,.42,chair);for(const sx of [-.48,.48])box(.16,.32,1,leather,sx,.78,0,chair);block(x,z,1.3,1.3);
+      for(const [x,z,yaw] of [[cx+4.4,cz+3.4,-.5],[cx+1.8,cz+4.2,.3]]){const chair=new THREE.Group();chair.position.set(x,0,z);chair.rotation.y=yaw;root.add(chair);chairs.push({group:chair});const seat=box(1.05,.45,1,leather,0,.42,0,chair),back=box(1.05,.85,.22,leather,0,.98,.42,chair);for(const sx of [-.48,.48])box(.16,.32,1,leather,sx,.78,0,chair);block(x,z,1.3,1.3);
         // The library's own seats (game.js): sitting opens one of the periodicals on the racks.
         if(registerSeat){const data=registerSeat([seat,back],chair,new THREE.Vector3(0,1.3,.12),yaw,{title:'A leather reading chair',author:'Sit and read one of the magazines and papers on these racks.'});
           Object.defineProperty(data,'bookIds',{get:()=>books.map(mesh=>mesh.userData.book.id),configurable:true});ours.push(seat,back)}}
       box(.5,.05,.5,MAT.darkWood,cx+3.1,.72,cz+4.8,root);box(.08,.7,.08,MAT.darkWood,cx+3.1,.36,cz+4.8,root);box(.08,.4,.08,MAT.brass,cx+3.1,.95,cz+4.8,root);
       add(own(new THREE.CylinderGeometry(.14,.24,.2,14,1,true)),shade,cx+3.1,1.2,cz+4.8,root);block(cx+3.1,cz+4.8,.6,.6);
-      lamp(root,0xffe0a8,7,14,cx,h-.4,cz-1);lamp(root,0xd8f0c0,2.5,5,cx+3.1,1.3,cz+4.8);
+      lamp(root,0xffebcf,13,24,cx,h-.5,cz+.8);lamp(root,0xd8f0c0,2.5,5,cx+3.1,1.3,cz+4.8);
       if(kelmscott)buildPress(cx-5.6,cz+3.1);
       for(const hook of doorHooks)hook(root,{mark,own,doorKit,room:ROOM});
+      // The news round the wall and the kiosk (late-rooms.js).
+      furnishing=furnish?.({root,room:ROOM,own,mark,block,books,walls,floor,ceiling,dado,chairs})||null;
       // The door back to the Grand Hall.
       const exit={type:'periodicals-exit',title:'Back to the Grand Hall',author:'The clock is on the other side.',action:'RETURN'};
       if(!doorKit?.hang(root,{data:exit,mark,x:cx,z:cz+d/2-.2,yaw:Math.PI,label:'THE GRAND HALL',...DOOR_LOOK})){mark(box(1.9,3.1,.16,MAT.darkWood,cx,1.55,cz+d/2-.2,root),exit);for(const px of [-1.05,1.05])box(.16,3.35,.24,MAT.brass,cx+px,1.68,cz+d/2-.22,root);box(2.3,.16,.24,MAT.brass,cx,3.3,cz+d/2-.22,root)}
@@ -267,12 +269,12 @@
     // ---------- lifecycle ----------
     function activate(){if(!root)buildRoom();lastNeeded=time}
     function unload(){
-      if(!root)return;root.removeFromParent();root=null;gazette=null;press=null;
+      if(!root)return;root.removeFromParent();root=null;furnishing=null;gazette=null;press=null;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;books.length=0;blockers.length=0;
     }
     function update(t){
-      const dt=Math.min(.12,Math.max(0,t-time));time=t;animatePress(dt);const inside=contains(player.pos.x,player.pos.z),near=Math.hypot(player.pos.x-DOOR.x,player.pos.z-DOOR.z)<PRELOAD;
+      const dt=Math.min(.12,Math.max(0,t-time));time=t;animatePress(dt);if(root&&contains(player.pos.x,player.pos.z))furnishing?.update(t,dt);const inside=contains(player.pos.x,player.pos.z),near=Math.hypot(player.pos.x-DOOR.x,player.pos.z-DOOR.z)<PRELOAD;
       if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate();
       else if(root&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==root))unload();
     }
