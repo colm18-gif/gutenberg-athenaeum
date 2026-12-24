@@ -57,6 +57,8 @@ export const SOUNDS = [
   // stop at the end of the rail a squeaky hinge (both chosen from a survey, by their spectrograms).
   { key: 'ladder-roll', room: 'main-library', file: 'WWS Handleverrailtrolley.ogg', start: 'loudest', length: 9, highpass: 120 },
   { key: 'ladder-squeal', room: 'main-library', file: 'Squeaky door hinge.ogg', start: 'loudest', length: 3 },
+  // Christmas (24 December 2026): surveying.
+  { key: 'christmas-carols', room: 'main-library', search: ['Adeste Fideles McCormack', 'Adeste Fideles choir', 'Silent Night choir', 'Stille Nacht 1912', 'Silent Night gramophone 1910', 'O Holy Night Caruso', 'Good King Wenceslas', 'God Rest Ye Merry Gentlemen', 'Hark the Herald Angels Sing', 'Joy to the World choir', "Once in Royal David's City", 'Holly and the Ivy', 'In dulci jubilo', 'Es ist ein Ros entsprungen', 'Christmas carol singers', 'Christmas carol organ', 'Christmas carol brass band', 'Edison cylinder Christmas', 'sleigh bells', 'Christmas church bells', 'Wexford Carol', 'First Noel choir', 'Coventry Carol', 'music box Christmas', 'Deck the Halls', 'Greensleeves What Child is This'] },
 ];
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
