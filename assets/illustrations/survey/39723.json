@@ -1,0 +1,2376 @@
+{
+ "id": 39723,
+ "title": "The Project Gutenberg eBook of The World before the Deluge, by Louis Figuier.",
+ "pictures": [
+  {
+   "n": 1,
+   "src": "images/cover.jpg",
+   "href": null,
+   "alt": "",
+   "caption": "THE FIRST MAN.",
+   "width": 450,
+   "height": 647,
+   "bytes": 59029
+  },
+  {
+   "n": 2,
+   "src": "images/illo002.jpg",
+   "href": null,
+   "alt": "Frontispiece",
+   "caption": "THE FIRST MAN.",
+   "width": 600,
+   "height": 381,
+   "bytes": 100705
+  },
+  {
+   "n": 3,
+   "src": "images/illo022.png",
+   "href": null,
+   "alt": "Fig. 1",
+   "caption": "Fig. 1.—Labyrinthodon pachygnathus and footmarks.",
+   "width": 500,
+   "height": 381,
+   "bytes": 10639
+  },
+  {
+   "n": 4,
+   "src": "images/illo024.jpg",
+   "href": null,
+   "alt": "Fig. 2",
+   "caption": "Fig. 2.—Impressions of rain-drops.",
+   "width": 400,
+   "height": 325,
+   "bytes": 67788
+  },
+  {
+   "n": 5,
+   "src": "images/illo042.png",
+   "href": null,
+   "alt": "Fig. 3",
+   "caption": "Fig. 3.—Veins of granite traversing the gneiss of Cape Wrath.",
+   "width": 500,
+   "height": 373,
+   "bytes": 45590
+  },
+  {
+   "n": 6,
+   "src": "images/illo050.png",
+   "href": null,
+   "alt": "Fig. 4",
+   "caption": "Fig. 4.—A peak of the Cantal chain.",
+   "width": 350,
+   "height": 410,
+   "bytes": 50231
+  },
+  {
+   "n": 7,
+   "src": "images/illo052.jpg",
+   "href": null,
+   "alt": "Plate I",
+   "caption": "I.—Peak of Sancy in the Mont Dore group, Auvergne.",
+   "width": 600,
+   "height": 376,
+   "bytes": 82954
+  },
+  {
+   "n": 8,
+   "src": "images/illo056.jpg",
+   "href": null,
+   "alt": "Plate II",
+   "caption": "II.—Mountain and basaltic crater of La Coupe d’Ayzac, in the Vivarais.",
+   "width": 600,
+   "height": 384,
+   "bytes": 95384
+  },
+  {
+   "n": 9,
+   "src": "images/illo057a.png",
+   "href": null,
+   "alt": "Fig. 5",
+   "caption": "Fig. 5.—Theoretical view of a basaltic plateau.",
+   "width": 500,
+   "height": 107,
+   "bytes": 5315
+  },
+  {
+   "n": 10,
+   "src": "images/illo057b.png",
+   "href": null,
+   "alt": "Fig. 6",
+   "caption": "Fig. 6.—Basalt in prismatic columns.",
+   "width": 450,
+   "height": 275,
+   "bytes": 25344
+  },
+  {
+   "n": 11,
+   "src": "images/illo058.png",
+   "href": null,
+   "alt": "Fig. 7",
+   "caption": "Fig. 7.—Basaltic Causeway, on the banks of the river Volant, in the Ardèche.",
+   "width": 500,
+   "height": 371,
+   "bytes": 48980
+  },
+  {
+   "n": 12,
+   "src": "images/illo060.png",
+   "href": null,
+   "alt": "Fig. 8",
+   "caption": "Fig. 8.—Basaltic cavern of Staffa—exterior.",
+   "width": 450,
+   "height": 286,
+   "bytes": 26706
+  },
+  {
+   "n": 13,
+   "src": "images/illo062.png",
+   "href": null,
+   "alt": "Plate III",
+   "caption": "III.—Extinct volcanoes forming the Puy-de-Dôme Chain.",
+   "width": 600,
+   "height": 381,
+   "bytes": 51763
+  },
+  {
+   "n": 14,
+   "src": "images/illo064.png",
+   "href": null,
+   "alt": "Fig. 9",
+   "caption": "Fig. 9.—Section of a volcano in action.",
+   "width": 450,
+   "height": 374,
+   "bytes": 53848
+  },
+  {
+   "n": 15,
+   "src": "images/illo066.png",
+   "href": null,
+   "alt": "Fig. 10",
+   "caption": "Fig. 10.—Existing crater of Vesuvius.",
+   "width": 450,
+   "height": 418,
+   "bytes": 46683
+  },
+  {
+   "n": 16,
+   "src": "images/illo067.png",
+   "href": null,
+   "alt": "Fig. 11",
+   "caption": "Fig. 11.—Fissures near Locarno.",
+   "width": 450,
+   "height": 289,
+   "bytes": 38690
+  },
+  {
+   "n": 17,
+   "src": "images/illo072.png",
+   "href": null,
+   "alt": "Plate IV",
+   "caption": "IV.—Mud volcano at Turbaco, South America.",
+   "width": 600,
+   "height": 384,
+   "bytes": 86254
+  },
+  {
+   "n": 18,
+   "src": "images/illo076.png",
+   "href": null,
+   "alt": "Plate V",
+   "caption": "V.—Great Geyser of Iceland.",
+   "width": 350,
+   "height": 563,
+   "bytes": 88151
+  },
+  {
+   "n": 19,
+   "src": "images/illo093.jpg",
+   "href": null,
+   "alt": "Fig. 12",
+   "caption": "Fig. 12.—Comparative volume of the earth in the gaseous and solid state.",
+   "width": 450,
+   "height": 373,
+   "bytes": 42510
+  },
+  {
+   "n": 20,
+   "src": "images/illo092.jpg",
+   "href": null,
+   "alt": "Plate VI",
+   "caption": "VI.—The Earth circulating in space in the state of a gaseous star.",
+   "width": 600,
+   "height": 380,
+   "bytes": 48405
+  },
+  {
+   "n": 21,
+   "src": "images/illo097.png",
+   "href": null,
+   "alt": "Fig. 13",
+   "caption": "Fig. 13.—Relative volumes of the solid crust and liquid mass of the globe.",
+   "width": 241,
+   "height": 550,
+   "bytes": 20084
+  },
+  {
+   "n": 22,
+   "src": "images/illo100.png",
+   "href": null,
+   "alt": "Fig. 14",
+   "caption": "Fig. 14.—Formation of primitive granitic mountains.",
+   "width": 450,
+   "height": 296,
+   "bytes": 30380
+  },
+  {
+   "n": 23,
+   "src": "images/illo101.png",
+   "href": null,
+   "alt": "Fig. 15",
+   "caption": "Fig. 15.—Metallic veins.",
+   "width": 450,
+   "height": 358,
+   "bytes": 63432
+  },
+  {
+   "n": 24,
+   "src": "images/illo102.png",
+   "href": null,
+   "alt": "Fig. 16",
+   "caption": "Fig. 16.—Eruption of granite.",
+   "width": 450,
+   "height": 279,
+   "bytes": 38856
+  },
+  {
+   "n": 25,
+   "src": "images/illo104.png",
+   "href": null,
+   "alt": "Plate VII",
+   "caption": "VII.—Condensation and rainfall on the primitive globe.",
+   "width": 600,
+   "height": 383,
+   "bytes": 74652
+  },
+  {
+   "n": 26,
+   "src": "images/illo110.png",
+   "href": null,
+   "alt": "Fig. 17",
+   "caption": "Fig. 17.—Paradoxides Bohemicus—Bohemia.",
+   "width": 200,
+   "height": 394,
+   "bytes": 17749
+  },
+  {
+   "n": 27,
+   "src": "images/illo114.png",
+   "href": null,
+   "alt": "Plate VIII",
+   "caption": "VIII.—Ideal Landscape of the Silurian Period.",
+   "width": 600,
+   "height": 407,
+   "bytes": 49462
+  },
+  {
+   "n": 28,
+   "src": "images/illo115a.png",
+   "href": null,
+   "alt": "Fig. 18",
+   "caption": "Fig. 18.—Back of Asaphus caudatus (Dudley, Mus. Stokes), with the eyes well preserved. (Buckland.)",
+   "width": 200,
+   "height": 355,
+   "bytes": 16805
+  },
+  {
+   "n": 29,
+   "src": "images/illo115b.png",
+   "href": null,
+   "alt": "Fig. 19",
+   "caption": "Fig. 19.— a , Side view of the left eye of the above, magnified, (Buckland.) b , Magnified view of a portion of the eye of Calymene macrophthalmus. (Hœninghaus.)",
+   "width": 450,
+   "height": 172,
+   "bytes": 14664
+  },
+  {
+   "n": 30,
+   "src": "images/illo117.png",
+   "href": null,
+   "alt": "Fig. 20",
+   "caption": "Fig. 20.—Ogygia Guettardi. Natural size.",
+   "width": 150,
+   "height": 418,
+   "bytes": 10994
+  },
+  {
+   "n": 31,
+   "src": "images/illo118a.png",
+   "href": null,
+   "alt": "Fig. 21",
+   "caption": "Fig. 21.—Lituites cornu-arietis. One-third natural size.",
+   "width": 350,
+   "height": 334,
+   "bytes": 23095
+  },
+  {
+   "n": 32,
+   "src": "images/illo118b.png",
+   "href": null,
+   "alt": "Fig. 22",
+   "caption": "Fig. 22.—Hemicosmites pyriformis. One-third natural size.",
+   "width": 400,
+   "height": 273,
+   "bytes": 22872
+  },
+  {
+   "n": 33,
+   "src": "images/illo120.png",
+   "href": null,
+   "alt": "Fig. 23",
+   "caption": "Fig. 23.—Calymene Blumenbachii partially rolled up.",
+   "width": 250,
+   "height": 219,
+   "bytes": 13060
+  },
+  {
+   "n": 34,
+   "src": "images/illo121.png",
+   "href": null,
+   "alt": "Fig. 24",
+   "caption": "Fig. 24.—Eurypterus remipes. Natural size.",
+   "width": 450,
+   "height": 422,
+   "bytes": 24306
+  },
+  {
+   "n": 35,
+   "src": "images/illo122.png",
+   "href": null,
+   "alt": "Fig. 25",
+   "caption": "Fig. 25.—Illænus Barriensis.—Dudley, Walsall.",
+   "width": 350,
+   "height": 247,
+   "bytes": 15644
+  },
+  {
+   "n": 36,
+   "src": "images/illo123a.png",
+   "href": null,
+   "alt": "Fig. 26",
+   "caption": "Fig. 26.—Halysites catenularius.",
+   "width": 300,
+   "height": 396,
+   "bytes": 26100
+  },
+  {
+   "n": 37,
+   "src": "images/illo123b.png",
+   "href": null,
+   "alt": "Fig. 27",
+   "caption": "Fig. 27.—Pterygotus bilobatus.",
+   "width": 300,
+   "height": 441,
+   "bytes": 12594
+  },
+  {
+   "n": 38,
+   "src": "images/illo124.png",
+   "href": null,
+   "alt": "Fig. 28",
+   "caption": "Fig. 28.—Plants of the Palæozoic Epoch.—1 and 2, Algæ; 3 and 4, Lycopods.",
+   "width": 500,
+   "height": 356,
+   "bytes": 31898
+  },
+  {
+   "n": 39,
+   "src": "images/illo128.png",
+   "href": null,
+   "alt": "Fig. 29",
+   "caption": "Fig. 29.—Ischadites Kœnigii. Upper Ludlow Rocks.",
+   "width": 450,
+   "height": 277,
+   "bytes": 32266
+  },
+  {
+   "n": 40,
+   "src": "images/illo131.png",
+   "href": null,
+   "alt": "Plate IX",
+   "caption": "IX.—Ideal Landscape of the Devonian Period.",
+   "width": 600,
+   "height": 388,
+   "bytes": 77391
+  },
+  {
+   "n": 41,
+   "src": "images/illo133.png",
+   "href": null,
+   "alt": "Fig. 30",
+   "caption": "Fig. 30.—Plants of the Devonian Epoch. 1. Algæ. 2. Zostera. 3. Psilophyton, natural size.",
+   "width": 450,
+   "height": 374,
+   "bytes": 25075
+  },
+  {
+   "n": 42,
+   "src": "images/illo135.png",
+   "href": null,
+   "alt": "Fig. 31",
+   "caption": "Fig. 31.—Fishes of the Devonian Epoch. 1. Coccosteus, one-third natural size. 2. Pterichthys, one-fourth natural size. 3. Cephalaspis, one-fourth natural size.",
+   "width": 450,
+   "height": 346,
+   "bytes": 25618
+  },
+  {
+   "n": 43,
+   "src": "images/illo136.png",
+   "href": null,
+   "alt": "Fig. 32",
+   "caption": "Fig. 32.—Fishes of the Devonian epoch. 1. Acanthodes. 2. Climatius. 3. Diplacanthus.",
+   "width": 450,
+   "height": 365,
+   "bytes": 20906
+  },
+  {
+   "n": 44,
+   "src": "images/illo137a.png",
+   "href": null,
+   "alt": "Fig. 33",
+   "caption": "Fig. 33.—Atrypa reticularis.",
+   "width": 300,
+   "height": 444,
+   "bytes": 22778
+  },
+  {
+   "n": 45,
+   "src": "images/illo137b.png",
+   "href": null,
+   "alt": "Fig. 34",
+   "caption": "Fig. 34.—Clymenia Sedgwickii.",
+   "width": 400,
+   "height": 359,
+   "bytes": 26487
+  },
+  {
+   "n": 46,
+   "src": "images/illo138.png",
+   "href": null,
+   "alt": "Fig. 35",
+   "caption": "Fig. 35.—Cupressocrinus crassus.",
+   "width": 300,
+   "height": 434,
+   "bytes": 31171
+  },
+  {
+   "n": 47,
+   "src": "images/illo139.png",
+   "href": null,
+   "alt": "Fig. 36",
+   "caption": "Fig. 36.—Trinucleus Lloydii. (Llandeilo Flags.)",
+   "width": 250,
+   "height": 229,
+   "bytes": 13515
+  },
+  {
+   "n": 48,
+   "src": "images/illo141.png",
+   "href": null,
+   "alt": "Fig. 37",
+   "caption": "Fig. 37.—Ferns restored. 1 and 2. Arborescent Ferns. 3 and 4. Herbaceous Ferns.",
+   "width": 350,
+   "height": 529,
+   "bytes": 35322
+  },
+  {
+   "n": 49,
+   "src": "images/illo145.png",
+   "href": null,
+   "alt": "Fig. 38",
+   "caption": "Fig. 38.—Calamite restored. Thirty to forty feet high.",
+   "width": 275,
+   "height": 565,
+   "bytes": 34194
+  },
+  {
+   "n": 50,
+   "src": "images/illo146a.png",
+   "href": null,
+   "alt": "Fig. 39",
+   "caption": "Fig. 39.—Trunk of Calamites. One-fifth natural size.",
+   "width": 300,
+   "height": 497,
+   "bytes": 26339
+  },
+  {
+   "n": 51,
+   "src": "images/illo146b.png",
+   "href": null,
+   "alt": "Fig. 40",
+   "caption": "Fig. 40.—Trunk of Sigillaria. One-tenth natural size.",
+   "width": 300,
+   "height": 461,
+   "bytes": 23715
+  },
+  {
+   "n": 52,
+   "src": "images/illo148a.png",
+   "href": null,
+   "alt": "Fig. 41",
+   "caption": "Fig. 41.—Sigillaria lævigata. One-third natural size.",
+   "width": 350,
+   "height": 450,
+   "bytes": 29191
+  },
+  {
+   "n": 53,
+   "src": "images/illo148b.png",
+   "href": null,
+   "alt": "Fig. 42",
+   "caption": "Fig. 42.—Stigmaria. One-tenth natural size.",
+   "width": 350,
+   "height": 204,
+   "bytes": 10862
+  },
+  {
+   "n": 54,
+   "src": "images/illo149.png",
+   "href": null,
+   "alt": "Fig. 43",
+   "caption": "Fig. 43.—Lepidodendron Sternbergii.",
+   "width": 250,
+   "height": 445,
+   "bytes": 20487
+  },
+  {
+   "n": 55,
+   "src": "images/illo150.png",
+   "href": null,
+   "alt": "Fig. 44",
+   "caption": "Fig. 44.—Lepidodendron Sternbergii restored. Forty feet high.",
+   "width": 300,
+   "height": 584,
+   "bytes": 28103
+  },
+  {
+   "n": 56,
+   "src": "images/illo151a.png",
+   "href": null,
+   "alt": "Fig. 45",
+   "caption": "Fig. 45.—Lepidostrobus variabilis.",
+   "width": 150,
+   "height": 444,
+   "bytes": 18830
+  },
+  {
+   "n": 57,
+   "src": "images/illo151b.png",
+   "href": null,
+   "alt": "Fig. 46",
+   "caption": "Fig. 46.—Lepidodendron elegans.",
+   "width": 350,
+   "height": 392,
+   "bytes": 28409
+  },
+  {
+   "n": 58,
+   "src": "images/illo152.png",
+   "href": null,
+   "alt": "Fig. 47",
+   "caption": "Fig. 47.—Lepidodendron Sternbergii.",
+   "width": 300,
+   "height": 575,
+   "bytes": 47143
+  },
+  {
+   "n": 59,
+   "src": "images/illo153a.png",
+   "href": null,
+   "alt": "Fig. 48",
+   "caption": "Fig. 48.—Pecopteris lonchitica, a little magnified.",
+   "width": 300,
+   "height": 488,
+   "bytes": 24194
+  },
+  {
+   "n": 60,
+   "src": "images/illo153b.png",
+   "href": null,
+   "alt": "Fig. 49",
+   "caption": "Fig. 49.—Neuropteris gigantea.",
+   "width": 300,
+   "height": 494,
+   "bytes": 37074
+  },
+  {
+   "n": 61,
+   "src": "images/illo154a.png",
+   "href": null,
+   "alt": "Fig. 50",
+   "caption": "Fig. 50.—Lonchopteris Bricii.",
+   "width": 400,
+   "height": 408,
+   "bytes": 39533
+  },
+  {
+   "n": 62,
+   "src": "images/illo154b.png",
+   "href": null,
+   "alt": "Fig. 51",
+   "caption": "Fig. 51.—Odontopteris Brardii.",
+   "width": 250,
+   "height": 477,
+   "bytes": 23221
+  },
+  {
+   "n": 63,
+   "src": "images/illo154c.png",
+   "href": null,
+   "alt": "Fig. 52",
+   "caption": "Fig. 52.—Sphenopteris artemisiæfolia, magnified.",
+   "width": 300,
+   "height": 461,
+   "bytes": 27236
+  },
+  {
+   "n": 64,
+   "src": "images/illo155a.png",
+   "href": null,
+   "alt": "Fig. 53",
+   "caption": "Fig. 53.—Producta Martini. One-third nat. size.",
+   "width": 150,
+   "height": 116,
+   "bytes": 4245
+  },
+  {
+   "n": 65,
+   "src": "images/illo155b.png",
+   "href": null,
+   "alt": "Fig. 54",
+   "caption": "Fig. 54.—Bellerophon costatus. Half nat. size.",
+   "width": 150,
+   "height": 140,
+   "bytes": 5578
+  },
+  {
+   "n": 66,
+   "src": "images/illo155c.png",
+   "href": null,
+   "alt": "Fig. 55",
+   "caption": "Fig. 55.—Goniatites evolutus. Nat. size.",
+   "width": 150,
+   "height": 165,
+   "bytes": 4961
+  },
+  {
+   "n": 67,
+   "src": "images/illo155d.png",
+   "href": null,
+   "alt": "Fig. 56",
+   "caption": "Fig. 56.—Bellerophon hiulcus.",
+   "width": 350,
+   "height": 138,
+   "bytes": 9574
+  },
+  {
+   "n": 68,
+   "src": "images/illo155e.png",
+   "href": null,
+   "alt": "Fig. 57",
+   "caption": "Fig. 57.—Orthoceras laterale.",
+   "width": 150,
+   "height": 327,
+   "bytes": 8317
+  },
+  {
+   "n": 69,
+   "src": "images/illo155f.png",
+   "href": null,
+   "alt": "Fig. 58",
+   "caption": "Fig. 58.—Lithostrotion basaltiforme.",
+   "width": 200,
+   "height": 342,
+   "bytes": 16312
+  },
+  {
+   "n": 70,
+   "src": "images/illo155g.png",
+   "href": null,
+   "alt": "Fig. 59",
+   "caption": "Fig. 59.—Lonsdalea floriformis.",
+   "width": 200,
+   "height": 394,
+   "bytes": 14621
+  },
+  {
+   "n": 71,
+   "src": "images/illo157.png",
+   "href": null,
+   "alt": "Plate X",
+   "caption": "X.—Ideal view of marine life in the Carboniferous Period.",
+   "width": 600,
+   "height": 386,
+   "bytes": 82959
+  },
+  {
+   "n": 72,
+   "src": "images/illo156a.png",
+   "href": null,
+   "alt": "Fig. 60",
+   "caption": "Fig. 60.—Foraminifera of the Mountain Limestone, forming the centre of an oolitic grain. Power 120.",
+   "width": 200,
+   "height": 361,
+   "bytes": 12844
+  },
+  {
+   "n": 73,
+   "src": "images/illo156b.png",
+   "href": null,
+   "alt": "Fig. 61",
+   "caption": "Fig. 61.—Foraminifera of the Chalk, obtained by brushing it in water. Power 120.",
+   "width": 450,
+   "height": 345,
+   "bytes": 14350
+  },
+  {
+   "n": 74,
+   "src": "images/illo159.png",
+   "href": null,
+   "alt": "Fig. 62",
+   "caption": "Fig. 62.—Producta horrida. Half natural size.",
+   "width": 600,
+   "height": 201,
+   "bytes": 17165
+  },
+  {
+   "n": 75,
+   "src": "images/illo163.png",
+   "href": null,
+   "alt": "Fig. 63",
+   "caption": "Fig. 63.—Sphenophyllum restored.",
+   "width": 370,
+   "height": 600,
+   "bytes": 40961
+  },
+  {
+   "n": 76,
+   "src": "images/illo164.png",
+   "href": null,
+   "alt": "Fig. 64",
+   "caption": "Fig. 64.—Calamites cannæformis. One-third natural size.",
+   "width": 254,
+   "height": 600,
+   "bytes": 25534
+  },
+  {
+   "n": 77,
+   "src": "images/illo167a.png",
+   "href": null,
+   "alt": "Fig. 65",
+   "caption": "Fig. 65.—Sigillaria reniformis.",
+   "width": 282,
+   "height": 450,
+   "bytes": 24008
+  },
+  {
+   "n": 78,
+   "src": "images/illo167b.png",
+   "href": null,
+   "alt": "Fig. 66",
+   "caption": "Fig. 66.—Asterophyllites foliosa.",
+   "width": 300,
+   "height": 187,
+   "bytes": 9049
+  },
+  {
+   "n": 79,
+   "src": "images/illo166.png",
+   "href": null,
+   "alt": "Plate XI",
+   "caption": "XI.—Ideal view of a marshy forest of the Coal Period.",
+   "width": 600,
+   "height": 384,
+   "bytes": 71065
+  },
+  {
+   "n": 80,
+   "src": "images/illo168a.png",
+   "href": null,
+   "alt": "Fig. 67",
+   "caption": "Fig. 67.—Annularia orifolia.",
+   "width": 300,
+   "height": 245,
+   "bytes": 17430
+  },
+  {
+   "n": 81,
+   "src": "images/illo168b.png",
+   "href": null,
+   "alt": "Fig. 68",
+   "caption": "Fig. 68.—Head and neck of Archegosaurus minor.",
+   "width": 300,
+   "height": 471,
+   "bytes": 26944
+  },
+  {
+   "n": 82,
+   "src": "images/illo170.png",
+   "href": null,
+   "alt": "Fig. 69",
+   "caption": "Fig. 69.—Treuil coal-mine, at St. Etienne.",
+   "width": 400,
+   "height": 402,
+   "bytes": 33555
+  },
+  {
+   "n": 83,
+   "src": "images/illo175.png",
+   "href": null,
+   "alt": "Fig. 70",
+   "caption": "Fig. 70.—Stratification of coal-beds.",
+   "width": 500,
+   "height": 289,
+   "bytes": 39207
+  },
+  {
+   "n": 84,
+   "src": "images/illo177.png",
+   "href": null,
+   "alt": "Fig. 71",
+   "caption": "Fig. 71.—Contortions of Coal-beds.",
+   "width": 500,
+   "height": 240,
+   "bytes": 27118
+  },
+  {
+   "n": 85,
+   "src": "images/illo178.png",
+   "href": null,
+   "alt": "Fig. 72",
+   "caption": "Fig. 72.—Cycas circinalis (living form).",
+   "width": 330,
+   "height": 500,
+   "bytes": 35559
+  },
+  {
+   "n": 86,
+   "src": "images/illo182.png",
+   "href": null,
+   "alt": "Plate XII",
+   "caption": "XII.—Ideal landscape of the Permian Period.",
+   "width": 600,
+   "height": 376,
+   "bytes": 52310
+  },
+  {
+   "n": 87,
+   "src": "images/illo186a.png",
+   "href": null,
+   "alt": "Fig. 73",
+   "caption": "Fig. 73.—Strophalosia Morrisiana.",
+   "width": 250,
+   "height": 283,
+   "bytes": 13682
+  },
+  {
+   "n": 88,
+   "src": "images/illo186b.png",
+   "href": null,
+   "alt": "Fig. 74",
+   "caption": "Fig. 74.—Cyrtoceras depressum.",
+   "width": 250,
+   "height": 303,
+   "bytes": 11875
+  },
+  {
+   "n": 89,
+   "src": "images/illo186c.png",
+   "href": null,
+   "alt": "Fig. 75",
+   "caption": "Fig. 75.—Walchia Schlotheimii.",
+   "width": 101,
+   "height": 300,
+   "bytes": 7837
+  },
+  {
+   "n": 90,
+   "src": "images/illo187.png",
+   "href": null,
+   "alt": "Fig. 76",
+   "caption": "Fig. 76.—Trigonocarpum Nöggerathii.",
+   "width": 300,
+   "height": 88,
+   "bytes": 5440
+  },
+  {
+   "n": 91,
+   "src": "images/illo191a.png",
+   "href": null,
+   "alt": "Fig. 77",
+   "caption": "Fig. 77.—Lithostrotion. (Fossil Coral.)",
+   "width": 250,
+   "height": 222,
+   "bytes": 13541
+  },
+  {
+   "n": 92,
+   "src": "images/illo191b.png",
+   "href": null,
+   "alt": "Fig. 78",
+   "caption": "Fig. 78.—Rhyncholites, upper, side, and internal views. 1, Side view (Muschelkalk of Luneville); 2, Upper view (same locality); 3, Upper view (Lias of Lyme Regis); 4, Calcareous point of an under mandible, internal view, from Luneville. (Buckland.)",
+   "width": 400,
+   "height": 134,
+   "bytes": 9477
+  },
+  {
+   "n": 93,
+   "src": "images/illo193.png",
+   "href": null,
+   "alt": "Fig. 79",
+   "caption": "Fig. 79. a , Pentacrinites Briareus, reduced; b , the same from the Lias of Lyme Regis; natural size.",
+   "width": 350,
+   "height": 518,
+   "bytes": 39885
+  },
+  {
+   "n": 94,
+   "src": "images/illo194.png",
+   "href": null,
+   "alt": "Fig. 80",
+   "caption": "Fig. 80.—Terebellaria ramosissima. (Recent Coral.)",
+   "width": 350,
+   "height": 207,
+   "bytes": 15926
+  },
+  {
+   "n": 95,
+   "src": "images/illo199.png",
+   "href": null,
+   "alt": "Fig. 81",
+   "caption": "Fig. 81.—Ceratites nodosus. (Muschelkalk.)",
+   "width": 250,
+   "height": 315,
+   "bytes": 18618
+  },
+  {
+   "n": 96,
+   "src": "images/illo200.png",
+   "href": null,
+   "alt": "Fig. 82",
+   "caption": "Fig. 82.—Encrinus liliiformis.",
+   "width": 100,
+   "height": 396,
+   "bytes": 8515
+  },
+  {
+   "n": 97,
+   "src": "images/illo203.png",
+   "href": null,
+   "alt": "Fig. 83",
+   "caption": "Fig. 83.—Labyrinthodon restored. One-twentieth natural size.",
+   "width": 400,
+   "height": 325,
+   "bytes": 29652
+  },
+  {
+   "n": 98,
+   "src": "images/illo201.png",
+   "href": null,
+   "alt": "Plate XIII",
+   "caption": "XIII.—Ideal Landscape of the Muschelkalk Sub-period.",
+   "width": 600,
+   "height": 393,
+   "bytes": 53724
+  },
+  {
+   "n": 99,
+   "src": "images/illo205.png",
+   "href": null,
+   "alt": "Fig. 84",
+   "caption": "Fig. 84.—Branch and cone of Voltzia restored.",
+   "width": 300,
+   "height": 433,
+   "bytes": 25503
+  },
+  {
+   "n": 100,
+   "src": "images/illo208.png",
+   "href": null,
+   "alt": "Plate XIV",
+   "caption": "XIV.—Ideal Landscape of the Keuper Sub-period.",
+   "width": 600,
+   "height": 395,
+   "bytes": 91044
+  },
+  {
+   "n": 101,
+   "src": "images/illo212.png",
+   "href": null,
+   "alt": "Fig. 85",
+   "caption": "Fig. 85.—Pecten orbicularis.",
+   "width": 400,
+   "height": 195,
+   "bytes": 15569
+  },
+  {
+   "n": 102,
+   "src": "images/illo215a.png",
+   "href": null,
+   "alt": "Fig. 86",
+   "caption": "Fig. 86.—Productus Martini.",
+   "width": 250,
+   "height": 299,
+   "bytes": 15388
+  },
+  {
+   "n": 103,
+   "src": "images/illo215b.png",
+   "href": null,
+   "alt": "Fig. 87",
+   "caption": "Fig. 87.—Patella vulgata. (Living.)",
+   "width": 550,
+   "height": 293,
+   "bytes": 21374
+  },
+  {
+   "n": 104,
+   "src": "images/illo222.png",
+   "href": null,
+   "alt": "Fig. 88",
+   "caption": "Fig. 88.—Gryphæa incurva.",
+   "width": 300,
+   "height": 231,
+   "bytes": 18183
+  },
+  {
+   "n": 105,
+   "src": "images/illo224.png",
+   "href": null,
+   "alt": "Fig. 89",
+   "caption": "Fig. 89.—Pentacrinites Briareus. Half natural size.",
+   "width": 350,
+   "height": 478,
+   "bytes": 34622
+  },
+  {
+   "n": 106,
+   "src": "images/illo225.png",
+   "href": null,
+   "alt": "Fig. 90",
+   "caption": "Fig. 90.—Ammonites Turneri, from the Lower Lias.",
+   "width": 300,
+   "height": 242,
+   "bytes": 16137
+  },
+  {
+   "n": 107,
+   "src": "images/illo226a.png",
+   "href": null,
+   "alt": "Fig. 91",
+   "caption": "Fig. 91.—Ammonite restored.",
+   "width": 350,
+   "height": 319,
+   "bytes": 21801
+  },
+  {
+   "n": 108,
+   "src": "images/illo226b.png",
+   "href": null,
+   "alt": "Fig. 92",
+   "caption": "Fig. 92.—Belemnite restored.",
+   "width": 500,
+   "height": 254,
+   "bytes": 23596
+  },
+  {
+   "n": 109,
+   "src": "images/illo227.png",
+   "href": null,
+   "alt": "Fig. 93",
+   "caption": "Fig. 93.—Belemnites acutus.",
+   "width": 100,
+   "height": 422,
+   "bytes": 6245
+  },
+  {
+   "n": 110,
+   "src": "images/illo228.png",
+   "href": null,
+   "alt": "Fig. 94",
+   "caption": "Fig. 94.—Ichthyosaurus communis.",
+   "width": 600,
+   "height": 308,
+   "bytes": 16256
+  },
+  {
+   "n": 111,
+   "src": "images/illo229.png",
+   "href": null,
+   "alt": "Fig. 95",
+   "caption": "Fig. 95.—Head of Ichthyosaurus platydon.",
+   "width": 500,
+   "height": 176,
+   "bytes": 14883
+  },
+  {
+   "n": 112,
+   "src": "images/illo232.png",
+   "href": null,
+   "alt": "Fig. 96",
+   "caption": "Fig. 96.—Ichthyosaurus platydon.",
+   "width": 600,
+   "height": 208,
+   "bytes": 14160
+  },
+  {
+   "n": 113,
+   "src": "images/illo233a.png",
+   "href": null,
+   "alt": "Fig. 97",
+   "caption": "Fig. 97.—Lower jaw of Ichthyosaurus. (Dr. Buckland.)",
+   "width": 350,
+   "height": 106,
+   "bytes": 2272
+  },
+  {
+   "n": 114,
+   "src": "images/illo233b.png",
+   "href": null,
+   "alt": "Fig. 98",
+   "caption": "Fig. 98.—Skeleton of Ichthyosaurus. Containing teeth and bones of Fishes in a coprolitic form. One-fifteenth natural size.",
+   "width": 500,
+   "height": 253,
+   "bytes": 19720
+  },
+  {
+   "n": 115,
+   "src": "images/illo235a.png",
+   "href": null,
+   "alt": "Fig. 99",
+   "caption": "Fig. 99.—Coprolite, enclosing bones of small Ichthyosaurus.",
+   "width": 350,
+   "height": 239,
+   "bytes": 22364
+  },
+  {
+   "n": 116,
+   "src": "images/illo235b.png",
+   "href": null,
+   "alt": "Fig. 100",
+   "caption": "Fig. 100.—Coprolite of Ichthyosaurus.",
+   "width": 175,
+   "height": 392,
+   "bytes": 13289
+  },
+  {
+   "n": 117,
+   "src": "images/illo236.png",
+   "href": null,
+   "alt": "Fig. 101",
+   "caption": "Fig. 101.—Skull of Plesiosaurus restored. (Conybeare.) a , profile; b , seen from above.",
+   "width": 450,
+   "height": 313,
+   "bytes": 14714
+  },
+  {
+   "n": 118,
+   "src": "images/illo237.png",
+   "href": null,
+   "alt": "Fig. 102",
+   "caption": "Fig. 102.—Skeleton of Plesiosaurus dolichodeirus restored. (Conybeare principally.)",
+   "width": 600,
+   "height": 142,
+   "bytes": 8392
+  },
+  {
+   "n": 119,
+   "src": "images/illo238.png",
+   "href": null,
+   "alt": "Fig. 103",
+   "caption": "Fig. 103.—Sternum and pelvis of Plesiosaurus. Pub., pubis; Isch., ischium; Il., ilium.",
+   "width": 250,
+   "height": 387,
+   "bytes": 12693
+  },
+  {
+   "n": 120,
+   "src": "images/illo239.png",
+   "href": null,
+   "alt": "Fig. 104",
+   "caption": "Fig. 104.—Remains of Plesiosaurus macrocephalus. One-twelfth natural size.",
+   "width": 400,
+   "height": 370,
+   "bytes": 20987
+  },
+  {
+   "n": 121,
+   "src": "images/illo241.png",
+   "href": null,
+   "alt": "Plate XV",
+   "caption": "XV.—Ideal scene of the Lias with Ichthyosaurus and Plesiosaurus.",
+   "width": 600,
+   "height": 391,
+   "bytes": 88390
+  },
+  {
+   "n": 122,
+   "src": "images/illo244.png",
+   "href": null,
+   "alt": "Fig. 105",
+   "caption": "Fig. 105.—Pterodactylus crassirostris.",
+   "width": 350,
+   "height": 536,
+   "bytes": 28484
+  },
+  {
+   "n": 123,
+   "src": "images/illo245.png",
+   "href": null,
+   "alt": "Fig. 106",
+   "caption": "Fig. 106.—Pterodactylus brevirostris.",
+   "width": 350,
+   "height": 313,
+   "bytes": 10370
+  },
+  {
+   "n": 124,
+   "src": "images/illo248.png",
+   "href": null,
+   "alt": "Fig. 107",
+   "caption": "Fig. 107.—Draco volans.",
+   "width": 350,
+   "height": 391,
+   "bytes": 20700
+  },
+  {
+   "n": 125,
+   "src": "images/illo250.png",
+   "href": null,
+   "alt": "Fig. 108",
+   "caption": "Fig. 108.—Millepora alcicornis. (Recent Coral.)",
+   "width": 350,
+   "height": 312,
+   "bytes": 24775
+  },
+  {
+   "n": 126,
+   "src": "images/illo251.png",
+   "href": null,
+   "alt": "Plate XVI",
+   "caption": "XVI.—Ideal Landscape of the Liassic Period.",
+   "width": 600,
+   "height": 391,
+   "bytes": 68741
+  },
+  {
+   "n": 127,
+   "src": "images/illo255.png",
+   "href": null,
+   "alt": "Fig. 109",
+   "caption": "Fig. 109.—General view of the succession of British strata, with the elevations they reach above the level of the sea. G , Granitic rocks; a , Gneiss; b , Mica-schist; c , Skiddaw or Cumbrian Slates; d , Snowdon rocks; e , Plynlymmon rocks; f , Silurian rocks; g , Old Red Sandstone; h , Carboniferou",
+   "width": 700,
+   "height": 103,
+   "bytes": 10989
+  },
+  {
+   "n": 128,
+   "src": "images/illo256a.png",
+   "href": null,
+   "alt": "Fig. 110",
+   "caption": "Fig. 110.—Jaw of Thylacotherium Prevostii.",
+   "width": 350,
+   "height": 129,
+   "bytes": 5352
+  },
+  {
+   "n": 129,
+   "src": "images/illo256b.png",
+   "href": null,
+   "alt": "Fig. 111",
+   "caption": "Fig. 111.—Jaw of Phascolotherium.",
+   "width": 300,
+   "height": 124,
+   "bytes": 6658
+  },
+  {
+   "n": 130,
+   "src": "images/illo257a.png",
+   "href": null,
+   "alt": "Fig. 112",
+   "caption": "Fig. 112.—Ammonites Herveyii.",
+   "width": 200,
+   "height": 240,
+   "bytes": 13089
+  },
+  {
+   "n": 131,
+   "src": "images/illo257b.png",
+   "href": null,
+   "alt": "Fig. 113",
+   "caption": "Fig. 113.—Terebratula digona.",
+   "width": 150,
+   "height": 246,
+   "bytes": 8006
+  },
+  {
+   "n": 132,
+   "src": "images/illo257c.png",
+   "href": null,
+   "alt": "Fig. 114",
+   "caption": "Fig. 114.—Pleurotoma Babylonia. (Recent.)",
+   "width": 350,
+   "height": 399,
+   "bytes": 18651
+  },
+  {
+   "n": 133,
+   "src": "images/illo258a.png",
+   "href": null,
+   "alt": "Fig. 115",
+   "caption": "Fig. 115.—Adeona folifera. (Recent Polyzoa.)",
+   "width": 200,
+   "height": 393,
+   "bytes": 13538
+  },
+  {
+   "n": 134,
+   "src": "images/illo258b.png",
+   "href": null,
+   "alt": "Fig. 116",
+   "caption": "Fig. 116.—Cellaria loriculata. (Recent Polyzoa.)",
+   "width": 300,
+   "height": 334,
+   "bytes": 13392
+  },
+  {
+   "n": 135,
+   "src": "images/illo259.png",
+   "href": null,
+   "alt": "Fig. 117",
+   "caption": "Fig. 117. 1, Otopteris dubia; 2, Otopteris obtusa; 3, Otopteris acuminata; 4, Otopteris cuneata.",
+   "width": 350,
+   "height": 540,
+   "bytes": 34306
+  },
+  {
+   "n": 136,
+   "src": "images/illo262.png",
+   "href": null,
+   "alt": "Fig. 118",
+   "caption": "Fig. 118.—Meandrina Dædalæa. a , entire figure, reduced; b , portion, natural size. (Recent Coral.)",
+   "width": 400,
+   "height": 373,
+   "bytes": 39302
+  },
+  {
+   "n": 137,
+   "src": "images/illo265.png",
+   "href": null,
+   "alt": "Plate XVII",
+   "caption": "XVII.—Ideal Landscape of the Lower Oolite Period.",
+   "width": 600,
+   "height": 383,
+   "bytes": 56718
+  },
+  {
+   "n": 138,
+   "src": "images/illo270.png",
+   "href": null,
+   "alt": "Fig. 119",
+   "caption": "Fig. 119.—Ramphorynchus restored. One-quarter natural size.",
+   "width": 450,
+   "height": 240,
+   "bytes": 13548
+  },
+  {
+   "n": 139,
+   "src": "images/illo269.png",
+   "href": null,
+   "alt": "Plate XVIII",
+   "caption": "XVIII.—Ideal landscape of the Middle Oolitic Period.",
+   "width": 600,
+   "height": 386,
+   "bytes": 87482
+  },
+  {
+   "n": 140,
+   "src": "images/illo271a.png",
+   "href": null,
+   "alt": "Fig. 120",
+   "caption": "Fig. 120.—Eryon arctiformis.",
+   "width": 250,
+   "height": 324,
+   "bytes": 10182
+  },
+  {
+   "n": 141,
+   "src": "images/illo271b.png",
+   "href": null,
+   "alt": "Fig. 121",
+   "caption": "Fig. 121.—Perfect Ammonite.",
+   "width": 250,
+   "height": 294,
+   "bytes": 19891
+  },
+  {
+   "n": 142,
+   "src": "images/illo272.png",
+   "href": null,
+   "alt": "Plate XIX",
+   "caption": "XIX.—Fig. 1.—Apiocrinites rotundus.",
+   "width": 450,
+   "height": 624,
+   "bytes": 42695
+  },
+  {
+   "n": 143,
+   "src": "images/illo276.png",
+   "href": null,
+   "alt": "Fig. 122",
+   "caption": "Fig. 122.—Bird of Solenhofen (Archæopteryx).",
+   "width": 400,
+   "height": 536,
+   "bytes": 46819
+  },
+  {
+   "n": 144,
+   "src": "images/illo277.png",
+   "href": null,
+   "alt": "Fig. 123",
+   "caption": "Fig. 123. Shell of Physa fontinalis.",
+   "width": 250,
+   "height": 116,
+   "bytes": 3834
+  },
+  {
+   "n": 145,
+   "src": "images/illo278.jpg",
+   "href": null,
+   "alt": "Plate XX",
+   "caption": "XX.—Ideal Landscape of the Upper Oolitic Period.",
+   "width": 600,
+   "height": 386,
+   "bytes": 96089
+  },
+  {
+   "n": 146,
+   "src": "images/illo282.png",
+   "href": null,
+   "alt": "Fig. 124",
+   "caption": "Fig. 124.—Geological humus. a , Fresh-water calcareous slate (Purbeck); b , Dirt-bed, with roots and stems of trees; c , Fresh-water beds; d , Portland Stone.",
+   "width": 350,
+   "height": 231,
+   "bytes": 11792
+  },
+  {
+   "n": 147,
+   "src": "images/illo285.png",
+   "href": null,
+   "alt": "Fig. 125",
+   "caption": "Fig. 125.—Crioceras Duvallii, Sowerby. A non-involuted Ammonite. (Neocomian.)",
+   "width": 350,
+   "height": 249,
+   "bytes": 18964
+  },
+  {
+   "n": 148,
+   "src": "images/illo288.png",
+   "href": null,
+   "alt": "Fig. 126",
+   "caption": "Fig. 126.—Chalk of Meudon (magnified).",
+   "width": 450,
+   "height": 450,
+   "bytes": 49726
+  },
+  {
+   "n": 149,
+   "src": "images/illo289.png",
+   "href": null,
+   "alt": "Fig. 127",
+   "caption": "Fig. 127.—Chalk of Gravesend. (After Ehrenberg).—Magnified.",
+   "width": 450,
+   "height": 451,
+   "bytes": 47750
+  },
+  {
+   "n": 150,
+   "src": "images/illo290.png",
+   "href": null,
+   "alt": "Fig. 128",
+   "caption": "Fig. 128.—Chalk of the Isle of Moën, Denmark.",
+   "width": 450,
+   "height": 450,
+   "bytes": 47334
+  },
+  {
+   "n": 151,
+   "src": "images/illo291.png",
+   "href": null,
+   "alt": "Fig. 129",
+   "caption": "Fig. 129.—Chalk of Cattolica, Sicily (magnified).",
+   "width": 450,
+   "height": 455,
+   "bytes": 59557
+  },
+  {
+   "n": 152,
+   "src": "images/illo295.png",
+   "href": null,
+   "alt": "Fig. 130",
+   "caption": "Fig. 130.—Fossil Palms restored.",
+   "width": 350,
+   "height": 504,
+   "bytes": 42726
+  },
+  {
+   "n": 153,
+   "src": "images/illo299a.png",
+   "href": null,
+   "alt": "Fig. 131",
+   "caption": "Fig. 131.—Perna Mulleti. One-quarter natural size. a , exterior; b , part of the upper hinge.",
+   "width": 400,
+   "height": 240,
+   "bytes": 18364
+  },
+  {
+   "n": 154,
+   "src": "images/illo299b.png",
+   "href": null,
+   "alt": "Fig. 132",
+   "caption": "Fig. 132.—Hamites. One-third natural size.",
+   "width": 400,
+   "height": 149,
+   "bytes": 10512
+  },
+  {
+   "n": 155,
+   "src": "images/illo300a.png",
+   "href": null,
+   "alt": "Fig. 133",
+   "caption": "Fig. 133.—Shell of Turritella terebra. (Living form.)",
+   "width": 250,
+   "height": 454,
+   "bytes": 17161
+  },
+  {
+   "n": 156,
+   "src": "images/illo300b.png",
+   "href": null,
+   "alt": "Fig. 134",
+   "caption": "Fig. 134.—Turrillites costatus. (Chalk.)",
+   "width": 200,
+   "height": 305,
+   "bytes": 12210
+  },
+  {
+   "n": 157,
+   "src": "images/illo301a.png",
+   "href": null,
+   "alt": "Fig. 135",
+   "caption": "Fig. 135—Terebrirostra lyra. a , back view; b , side view.",
+   "width": 200,
+   "height": 230,
+   "bytes": 7702
+  },
+  {
+   "n": 158,
+   "src": "images/illo301b.png",
+   "href": null,
+   "alt": "Fig. 136",
+   "caption": "Fig. 136.—Terebratula deformis.",
+   "width": 200,
+   "height": 175,
+   "bytes": 9075
+  },
+  {
+   "n": 159,
+   "src": "images/illo302a.png",
+   "href": null,
+   "alt": "Fig. 137",
+   "caption": "Fig. 137.—Lower Jaw of the Megalosaurus.",
+   "width": 400,
+   "height": 188,
+   "bytes": 13265
+  },
+  {
+   "n": 160,
+   "src": "images/illo302b.png",
+   "href": null,
+   "alt": "Fig. 138",
+   "caption": "Fig. 138.—Tooth of Megalosaurus.",
+   "width": 150,
+   "height": 422,
+   "bytes": 9384
+  },
+  {
+   "n": 161,
+   "src": "images/illo303a.png",
+   "href": null,
+   "alt": "Fig. 139",
+   "caption": "Fig. 139.—Nasal Horn of Iguanodon. Two-thirds natural size.",
+   "width": 300,
+   "height": 349,
+   "bytes": 18319
+  },
+  {
+   "n": 162,
+   "src": "images/illo303b.png",
+   "href": null,
+   "alt": "Fig. 140",
+   "caption": "Fig. 140.—Ammonites rostratus. (Upper Greensand.)",
+   "width": 300,
+   "height": 410,
+   "bytes": 22320
+  },
+  {
+   "n": 163,
+   "src": "images/illo304.png",
+   "href": null,
+   "alt": "Fig. 141",
+   "caption": "Fig. 141.—Teeth of Iguanodon. a , young tooth; b , c , teeth further advanced, and worn. (Wealden.)",
+   "width": 400,
+   "height": 289,
+   "bytes": 19443
+  },
+  {
+   "n": 164,
+   "src": "images/illo305.png",
+   "href": null,
+   "alt": "Fig. 142",
+   "caption": "Fig. 142.—Fishes of the Cretaceous period. 1, Beryx Lewesiensis; 2, Osmeroides Mantelli.",
+   "width": 400,
+   "height": 340,
+   "bytes": 27898
+  },
+  {
+   "n": 165,
+   "src": "images/illo307.png",
+   "href": null,
+   "alt": "Plate XXI",
+   "caption": "XXI.—Ideal scene in the Lower Cretaceous Period, with Iguanodon and Megalosaurus.",
+   "width": 600,
+   "height": 378,
+   "bytes": 71813
+  },
+  {
+   "n": 166,
+   "src": "images/illo309a.png",
+   "href": null,
+   "alt": "Fig. 143",
+   "caption": "Fig. 143.—Cypris spinigera.",
+   "width": 300,
+   "height": 241,
+   "bytes": 14258
+  },
+  {
+   "n": 167,
+   "src": "images/illo309b.png",
+   "href": null,
+   "alt": "Fig. 144",
+   "caption": "Fig. 144.—Cypris Valdensis.",
+   "width": 300,
+   "height": 240,
+   "bytes": 13463
+  },
+  {
+   "n": 168,
+   "src": "images/illo316.png",
+   "href": null,
+   "alt": "Fig. 145",
+   "caption": "Fig. 145. a , skull of Monitor Niloticus; b , under-jaw of same.",
+   "width": 350,
+   "height": 355,
+   "bytes": 19006
+  },
+  {
+   "n": 169,
+   "src": "images/illo317.png",
+   "href": null,
+   "alt": "Fig. 146",
+   "caption": "Fig. 146.—Head of Mosasaurus Camperi.",
+   "width": 450,
+   "height": 246,
+   "bytes": 18128
+  },
+  {
+   "n": 170,
+   "src": "images/illo318.jpg",
+   "href": null,
+   "alt": "Plate XXII",
+   "caption": "XXII.—Ideal Landscape of the Cretaceous Period.",
+   "width": 600,
+   "height": 385,
+   "bytes": 97465
+  },
+  {
+   "n": 171,
+   "src": "images/illo322.png",
+   "href": null,
+   "alt": "Fig. 147",
+   "caption": "Fig. 147.—Exogym conica. Upper Greensand and Gault, from Blackdown Hill.",
+   "width": 450,
+   "height": 183,
+   "bytes": 18968
+  },
+  {
+   "n": 172,
+   "src": "images/illo325.png",
+   "href": null,
+   "alt": "Fig. 148",
+   "caption": "Fig. 148.—Trigonia margaritacea. (Living form.)",
+   "width": 400,
+   "height": 164,
+   "bytes": 23276
+  },
+  {
+   "n": 173,
+   "src": "images/illo328.png",
+   "href": null,
+   "alt": "Fig. 149",
+   "caption": "Fig. 149.—Branch of Eucalyptus restored.",
+   "width": 350,
+   "height": 360,
+   "bytes": 20505
+  },
+  {
+   "n": 174,
+   "src": "images/illo329.png",
+   "href": null,
+   "alt": "Fig. 150",
+   "caption": "Fig. 150.—Fruit-branch of Banksia restored.",
+   "width": 400,
+   "height": 448,
+   "bytes": 38712
+  },
+  {
+   "n": 175,
+   "src": "images/illo331.png",
+   "href": null,
+   "alt": "Fig. 151",
+   "caption": "Fig. 151.—Palæotherium magnum restored.",
+   "width": 400,
+   "height": 309,
+   "bytes": 32038
+  },
+  {
+   "n": 176,
+   "src": "images/illo332.png",
+   "href": null,
+   "alt": "Fig. 152",
+   "caption": "Fig. 152.—Skull of Palæotherium magnum.",
+   "width": 450,
+   "height": 305,
+   "bytes": 35258
+  },
+  {
+   "n": 177,
+   "src": "images/illo333.png",
+   "href": null,
+   "alt": "Fig. 153",
+   "caption": "Fig. 153.—Skeletons of the Palæotherium magnum ( a ) and minimum ( b ) restored.",
+   "width": 600,
+   "height": 241,
+   "bytes": 15466
+  },
+  {
+   "n": 178,
+   "src": "images/illo334.png",
+   "href": null,
+   "alt": "Fig. 154",
+   "caption": "Fig. 154.—Anoplotherium commune. One-twentieth natural size.",
+   "width": 450,
+   "height": 276,
+   "bytes": 26572
+  },
+  {
+   "n": 179,
+   "src": "images/illo335.png",
+   "href": null,
+   "alt": "Fig. 155",
+   "caption": "Fig. 155.—Xiphodon gracile.",
+   "width": 450,
+   "height": 283,
+   "bytes": 25703
+  },
+  {
+   "n": 180,
+   "src": "images/illo337.png",
+   "href": null,
+   "alt": "Fig. 156",
+   "caption": "Fig. 156.—Trionyx, or Turtle, of the Tertiary period.",
+   "width": 300,
+   "height": 320,
+   "bytes": 24350
+  },
+  {
+   "n": 181,
+   "src": "images/illo339.jpg",
+   "href": null,
+   "alt": "Plate XXIII",
+   "caption": "XXIII.—Ideal Landscape of the Eocene Period.",
+   "width": 600,
+   "height": 386,
+   "bytes": 96199
+  },
+  {
+   "n": 182,
+   "src": "images/illo346.png",
+   "href": null,
+   "alt": "Fig. 157",
+   "caption": "Fig. 157.—Cerithium telescopium. (Living form.)",
+   "width": 400,
+   "height": 266,
+   "bytes": 19444
+  },
+  {
+   "n": 183,
+   "src": "images/illo349.png",
+   "href": null,
+   "alt": "Fig. 158",
+   "caption": "Fig. 158.—Andrias Scheuchzeri.",
+   "width": 250,
+   "height": 488,
+   "bytes": 16619
+  },
+  {
+   "n": 184,
+   "src": "images/illo351.png",
+   "href": null,
+   "alt": "Fig. 159",
+   "caption": "Fig. 159.—Dinotherium.",
+   "width": 450,
+   "height": 335,
+   "bytes": 35707
+  },
+  {
+   "n": 185,
+   "src": "images/illo352.png",
+   "href": null,
+   "alt": "Fig. 160",
+   "caption": "Fig. 160.—Teeth of Mastodon.",
+   "width": 450,
+   "height": 183,
+   "bytes": 16647
+  },
+  {
+   "n": 186,
+   "src": "images/illo353.png",
+   "href": null,
+   "alt": "Fig. 161",
+   "caption": "Fig. 161.—Molar teeth of Mastodon, worn.",
+   "width": 350,
+   "height": 318,
+   "bytes": 26452
+  },
+  {
+   "n": 187,
+   "src": "images/illo354.png",
+   "href": null,
+   "alt": "Fig. 162",
+   "caption": "Fig. 162.—Head of the Mastodon of the Miocene period. A, B, the whole head; C, lower jaw.",
+   "width": 400,
+   "height": 398,
+   "bytes": 16142
+  },
+  {
+   "n": 188,
+   "src": "images/illo355.png",
+   "href": null,
+   "alt": "Fig. 163",
+   "caption": "Fig. 163.—Skeleton of Mastodon giganteus.",
+   "width": 450,
+   "height": 323,
+   "bytes": 21194
+  },
+  {
+   "n": 189,
+   "src": "images/illo356.png",
+   "href": null,
+   "alt": "Fig. 164",
+   "caption": "Fig. 164.—Mastodon restored.",
+   "width": 450,
+   "height": 351,
+   "bytes": 46346
+  },
+  {
+   "n": 190,
+   "src": "images/illo357.png",
+   "href": null,
+   "alt": "Fig. 165",
+   "caption": "Fig. 165.—Molar tooth of Mastodon.",
+   "width": 350,
+   "height": 309,
+   "bytes": 30018
+  },
+  {
+   "n": 191,
+   "src": "images/illo360a.png",
+   "href": null,
+   "alt": "Fig. 166",
+   "caption": "Fig. 166.—Skeleton of Mesopithecus.",
+   "width": 450,
+   "height": 271,
+   "bytes": 18895
+  },
+  {
+   "n": 192,
+   "src": "images/illo360b.png",
+   "href": null,
+   "alt": "Fig. 167",
+   "caption": "Fig. 167.—Mesopithecus restored. One-fifth natural size.",
+   "width": 500,
+   "height": 308,
+   "bytes": 34840
+  },
+  {
+   "n": 193,
+   "src": "images/illo361a.png",
+   "href": null,
+   "alt": "Fig. 168",
+   "caption": "Fig. 168.—Cerithium plicatum.",
+   "width": 125,
+   "height": 371,
+   "bytes": 9344
+  },
+  {
+   "n": 194,
+   "src": "images/illo361b.png",
+   "href": null,
+   "alt": "Fig. 169",
+   "caption": "Fig. 169.—Murex Turonensis.",
+   "width": 200,
+   "height": 313,
+   "bytes": 10445
+  },
+  {
+   "n": 195,
+   "src": "images/illo361c.png",
+   "href": null,
+   "alt": "Fig. 170",
+   "caption": "Fig. 170.—Ostrea longirostris. One quarter natural size. Living form.",
+   "width": 200,
+   "height": 421,
+   "bytes": 20425
+  },
+  {
+   "n": 196,
+   "src": "images/illo363.png",
+   "href": null,
+   "alt": "Plate XXIV",
+   "caption": "XXIV.—Ideal Landscape of the Miocene Period.",
+   "width": 600,
+   "height": 392,
+   "bytes": 79646
+  },
+  {
+   "n": 197,
+   "src": "images/illo364.png",
+   "href": null,
+   "alt": "Fig. 171",
+   "caption": "Fig. 171.—Podophthalmus vigil.",
+   "width": 400,
+   "height": 354,
+   "bytes": 21492
+  },
+  {
+   "n": 198,
+   "src": "images/illo365.png",
+   "href": null,
+   "alt": "Fig. 172",
+   "caption": "Fig. 172.—Lupea pelagica.",
+   "width": 400,
+   "height": 395,
+   "bytes": 27256
+  },
+  {
+   "n": 199,
+   "src": "images/illo367.png",
+   "href": null,
+   "alt": "Fig. 173",
+   "caption": "Fig. 173.—Caryophylla cyathus.",
+   "width": 200,
+   "height": 321,
+   "bytes": 13662
+  },
+  {
+   "n": 200,
+   "src": "images/illo370.png",
+   "href": null,
+   "alt": "Fig. 174",
+   "caption": "Fig. 174.—Skeleton of the Mastodon of Turin.",
+   "width": 500,
+   "height": 280,
+   "bytes": 16995
+  },
+  {
+   "n": 201,
+   "src": "images/illo371.png",
+   "href": null,
+   "alt": "Fig. 175",
+   "caption": "Fig. 175.—Head of Rhinoceros tichorhinus, partly restored under the direction of Eugene Deslongchamps.",
+   "width": 350,
+   "height": 429,
+   "bytes": 24446
+  },
+  {
+   "n": 202,
+   "src": "images/illo377.png",
+   "href": null,
+   "alt": "Fig. 176",
+   "caption": "Fig. 176.—Sivatherium restored.",
+   "width": 450,
+   "height": 355,
+   "bytes": 32396
+  },
+  {
+   "n": 203,
+   "src": "images/illo379.png",
+   "href": null,
+   "alt": "Fig. 177",
+   "caption": "Fig. 177.—Andrias Scheuchzeri.",
+   "width": 600,
+   "height": 183,
+   "bytes": 16840
+  },
+  {
+   "n": 204,
+   "src": "images/illo382.png",
+   "href": null,
+   "alt": "Fig. 178",
+   "caption": "Fig. 178.—Pecten Jacobæus. (Living species.)",
+   "width": 350,
+   "height": 496,
+   "bytes": 38929
+  },
+  {
+   "n": 205,
+   "src": "images/illo386.png",
+   "href": null,
+   "alt": "Plate XXV",
+   "caption": "XXV.—Ideal Landscape of the Pliocene Period.",
+   "width": 600,
+   "height": 388,
+   "bytes": 94160
+  },
+  {
+   "n": 206,
+   "src": "images/illo391.png",
+   "href": null,
+   "alt": "Fig. 179",
+   "caption": "Fig. 179.— a , Tooth of Machairodus, imperfect below, natural size; b , outline of cast of tooth, perfect, half natural size; c , tooth of Megalosaurus, natural size.",
+   "width": 300,
+   "height": 483,
+   "bytes": 20807
+  },
+  {
+   "n": 207,
+   "src": "images/illo394.png",
+   "href": null,
+   "alt": "Fig. 180",
+   "caption": "Fig. 180.—Skeleton of the Mammoth, Elephas primigenius.",
+   "width": 500,
+   "height": 322,
+   "bytes": 20194
+  },
+  {
+   "n": 208,
+   "src": "images/illo395.png",
+   "href": null,
+   "alt": "Fig. 181",
+   "caption": "Fig. 181.—Tooth of the Mammoth.",
+   "width": 400,
+   "height": 162,
+   "bytes": 15593
+  },
+  {
+   "n": 209,
+   "src": "images/illo405.png",
+   "href": null,
+   "alt": "Plate XXVI",
+   "caption": "XXVI.—Skeleton of the Mammoth in the St. Petersburg Museum.",
+   "width": 600,
+   "height": 392,
+   "bytes": 49475
+  },
+  {
+   "n": 210,
+   "src": "images/illo406.png",
+   "href": null,
+   "alt": "Fig. 182",
+   "caption": "Fig. 182.—Mammoth restored.",
+   "width": 450,
+   "height": 353,
+   "bytes": 38551
+  },
+  {
+   "n": 211,
+   "src": "images/illo409.png",
+   "href": null,
+   "alt": "Fig. 183",
+   "caption": "Fig. 183.—Head of Ursus spelæus.",
+   "width": 450,
+   "height": 238,
+   "bytes": 27663
+  },
+  {
+   "n": 212,
+   "src": "images/illo410.png",
+   "href": null,
+   "alt": "Fig. 184",
+   "caption": "Fig. 184.—Head of Hyæna spelæa.",
+   "width": 450,
+   "height": 261,
+   "bytes": 28073
+  },
+  {
+   "n": 213,
+   "src": "images/illo413.png",
+   "href": null,
+   "alt": "Fig. 185",
+   "caption": "Fig. 185.—Schistopleuron typus. One-twentieth natural size.",
+   "width": 450,
+   "height": 315,
+   "bytes": 34682
+  },
+  {
+   "n": 214,
+   "src": "images/illo414.png",
+   "href": null,
+   "alt": "Plate XXVII",
+   "caption": "XXVII.—Skeleton of the Megatherium (Clift).",
+   "width": 600,
+   "height": 329,
+   "bytes": 30885
+  },
+  {
+   "n": 215,
+   "src": "images/illo417.png",
+   "href": null,
+   "alt": "Fig. 186",
+   "caption": "Fig. 186.—Skeleton of Megatherium foreshortened.",
+   "width": 400,
+   "height": 443,
+   "bytes": 43313
+  },
+  {
+   "n": 216,
+   "src": "images/illo418.png",
+   "href": null,
+   "alt": "Fig. 187",
+   "caption": "Fig. 187.—Bones of the pelvis of the Megatherium.",
+   "width": 350,
+   "height": 550,
+   "bytes": 27858
+  },
+  {
+   "n": 217,
+   "src": "images/illo420.png",
+   "href": null,
+   "alt": "Fig. 188",
+   "caption": "Fig. 188.—Megatherium restored.",
+   "width": 450,
+   "height": 408,
+   "bytes": 41324
+  },
+  {
+   "n": 218,
+   "src": "images/illo422.png",
+   "href": null,
+   "alt": "Fig. 189",
+   "caption": "Fig. 189.—Mylodon robustus.",
+   "width": 450,
+   "height": 451,
+   "bytes": 63223
+  },
+  {
+   "n": 219,
+   "src": "images/illo423.png",
+   "href": null,
+   "alt": "Fig. 190",
+   "caption": "Fig. 190.—Lower jaw of the Mylodon.",
+   "width": 250,
+   "height": 446,
+   "bytes": 15744
+  },
+  {
+   "n": 220,
+   "src": "images/illo424.png",
+   "href": null,
+   "alt": "Fig. 191",
+   "caption": "Fig. 191.—Skull of Scelidotherium.",
+   "width": 500,
+   "height": 238,
+   "bytes": 22030
+  },
+  {
+   "n": 221,
+   "src": "images/illo427.jpg",
+   "href": null,
+   "alt": "Plate XXVIII",
+   "caption": "XXVIII.—Ideal European Landscape in the Quaternary Epoch.",
+   "width": 600,
+   "height": 393,
+   "bytes": 95551
+  },
+  {
+   "n": 222,
+   "src": "images/illo425.png",
+   "href": null,
+   "alt": "Fig. 192",
+   "caption": "Fig. 192.—Dinornis, and Bos.",
+   "width": 300,
+   "height": 448,
+   "bytes": 25650
+  },
+  {
+   "n": 223,
+   "src": "images/illo430.png",
+   "href": null,
+   "alt": "Plate XXIX",
+   "caption": "XXIX.—Ideal American Landscape in the Quaternary Epoch.",
+   "width": 600,
+   "height": 390,
+   "bytes": 66986
+  },
+  {
+   "n": 224,
+   "src": "images/illo432.png",
+   "href": null,
+   "alt": "Fig. 193",
+   "caption": "Fig. 193.—Palæophognos Gesneri. Fossil Toad.",
+   "width": 400,
+   "height": 329,
+   "bytes": 19909
+  },
+  {
+   "n": 225,
+   "src": "images/illo436.png",
+   "href": null,
+   "alt": "Plate XXX",
+   "caption": "XXX.—Deluge of the North of Europe.",
+   "width": 600,
+   "height": 393,
+   "bytes": 100281
+  },
+  {
+   "n": 226,
+   "src": "images/illo444.png",
+   "href": null,
+   "alt": "Fig. 194",
+   "caption": "Fig. 194.—Grotto des Demoiselles, Hérault.",
+   "width": 450,
+   "height": 505,
+   "bytes": 65380
+  },
+  {
+   "n": 227,
+   "src": "images/illo445.png",
+   "href": null,
+   "alt": "Fig. 195",
+   "caption": "Fig. 195.—Beloptera Sepioidea.",
+   "width": 500,
+   "height": 206,
+   "bytes": 18617
+  },
+  {
+   "n": 228,
+   "src": "images/illo456.png",
+   "href": null,
+   "alt": "Plate XXXI",
+   "caption": "XXXI.—Glaciers of Switzerland.",
+   "width": 600,
+   "height": 382,
+   "bytes": 98528
+  },
+  {
+   "n": 229,
+   "src": "images/illo459.png",
+   "href": null,
+   "alt": "Fig. 196",
+   "caption": "Fig. 196.—Erratic Blocks in the Alps.",
+   "width": 450,
+   "height": 408,
+   "bytes": 38074
+  },
+  {
+   "n": 230,
+   "src": "images/illo460.png",
+   "href": null,
+   "alt": "Fig. 197",
+   "caption": "Fig. 197.—Transported blocks.",
+   "width": 600,
+   "height": 244,
+   "bytes": 16371
+  },
+  {
+   "n": 231,
+   "src": "images/illo467.png",
+   "href": null,
+   "alt": "Fig. 198",
+   "caption": "Fig. 198.—Parallel roads of Glenroy; from a sketch by Professor J. Phillips.",
+   "width": 450,
+   "height": 289,
+   "bytes": 12324
+  },
+  {
+   "n": 232,
+   "src": "images/illo474.png",
+   "href": null,
+   "alt": "Fig. 199",
+   "caption": "Fig. 199.—Fissurella nembosa. (Living shell.)",
+   "width": 400,
+   "height": 195,
+   "bytes": 15264
+  },
+  {
+   "n": 233,
+   "src": "images/illo479.png",
+   "href": null,
+   "alt": "Plate XXXII",
+   "caption": "XXXII.—Appearance of Man.",
+   "width": 600,
+   "height": 374,
+   "bytes": 69406
+  },
+  {
+   "n": 234,
+   "src": "images/illo491.png",
+   "href": null,
+   "alt": "Fig. 200",
+   "caption": "Fig. 200.—Mount Ararat.",
+   "width": 400,
+   "height": 332,
+   "bytes": 37941
+  },
+  {
+   "n": 235,
+   "src": "images/illo494.png",
+   "href": null,
+   "alt": "Plate XXXIII",
+   "caption": "XXXIII.—The Asiatic Deluge.",
+   "width": 600,
+   "height": 383,
+   "bytes": 94685
+  },
+  {
+   "n": 236,
+   "src": "images/illo499.png",
+   "href": null,
+   "alt": "Fig. 201",
+   "caption": "Fig. 201.—Shell of Planorbis corneus.",
+   "width": 450,
+   "height": 341,
+   "bytes": 30161
+  },
+  {
+   "n": 237,
+   "src": "images/illo505.png",
+   "href": null,
+   "alt": "Strata",
+   "caption": "",
+   "width": 350,
+   "height": 600,
+   "bytes": 21670
+  }
+ ]
+}

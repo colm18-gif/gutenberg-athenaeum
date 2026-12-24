@@ -1,0 +1,506 @@
+{
+ "id": 19302,
+ "title": "The Project Gutenberg eBook of Dinosaurs, by William Diller Matthew",
+ "pictures": [
+  {
+   "n": 1,
+   "src": "images/frontisth.jpg",
+   "href": "images/frontis.jpg",
+   "alt": "SKULL OF THE GREAT CARNIVOROUS DINOSAUR TYRANNOSAURUS IN THE AMERICAN MUSEUM.",
+   "caption": "",
+   "width": 500,
+   "height": 338,
+   "bytes": 58553
+  },
+  {
+   "n": 2,
+   "src": "images/fig001.jpg",
+   "href": "images/fig001.jpg",
+   "alt": "Fig. 1. The Later Ages of Geologic Time.",
+   "caption": "",
+   "width": 538,
+   "height": 701,
+   "bytes": 96529
+  },
+  {
+   "n": 3,
+   "src": "images/fig002th.jpg",
+   "href": "images/fig002.jpg",
+   "alt": "Fig. 2.: North America in the Later Cretacic Period. Map outlines after Schuchert.",
+   "caption": "",
+   "width": 391,
+   "height": 500,
+   "bytes": 75880
+  },
+  {
+   "n": 4,
+   "src": "images/fig003.jpg",
+   "href": "images/fig003.jpg",
+   "alt": "Fig. 3.: Relative Length of Ages of Reptiles, Mammals and Man.",
+   "caption": "",
+   "width": 900,
+   "height": 297,
+   "bytes": 54498
+  },
+  {
+   "n": 5,
+   "src": "images/fig004.jpg",
+   "href": "images/fig004.jpg",
+   "alt": "Fig. 4.: Relative Length of Prehistoric and Historic Time.",
+   "caption": "",
+   "width": 900,
+   "height": 307,
+   "bytes": 46415
+  },
+  {
+   "n": 6,
+   "src": "images/fig005.jpg",
+   "href": "images/fig005.jpg",
+   "alt": "Fig. 5.: Geologic Cycles and the Land Area of North America (after Schuchert).",
+   "caption": "",
+   "width": 650,
+   "height": 590,
+   "bytes": 114828
+  },
+  {
+   "n": 7,
+   "src": "images/fig006th.jpg",
+   "href": "images/fig006.jpg",
+   "alt": "Fig. 6.: Outline Restorations of Dinosaurs. Scale about nineteen feet to the inch.",
+   "caption": "",
+   "width": 600,
+   "height": 400,
+   "bytes": 50388
+  },
+  {
+   "n": 8,
+   "src": "images/fig007th.jpg",
+   "href": "images/fig007.jpg",
+   "alt": "Fig. 7.: Skulls of Dinosaurs, illustrating the principal types Anchisaurus after Marsh, the others from American Museum specimens.",
+   "caption": "",
+   "width": 600,
+   "height": 466,
+   "bytes": 91986
+  },
+  {
+   "n": 9,
+   "src": "images/fig008th.jpg",
+   "href": "images/fig008.jpg",
+   "alt": "Fig. 8.: Hind Feet of Dinosaurs, to show the three chief types (Theropoda, Orthopoda, Sauropoda).",
+   "caption": "",
+   "width": 347,
+   "height": 500,
+   "bytes": 40570
+  },
+  {
+   "n": 10,
+   "src": "images/fig009th.jpg",
+   "href": "images/fig009.jpg",
+   "alt": "Fig. 9.: Pelves of Dinosaurs illustrating the two chief types (Saurischia, Ornithischia) and their variations.",
+   "caption": "Order Saurischia",
+   "width": 325,
+   "height": 500,
+   "bytes": 61553
+  },
+  {
+   "n": 11,
+   "src": "images/fig010th.jpg",
+   "href": "images/fig010.jpg",
+   "alt": "Fig. 10.: Hind Limb of Allosaurus.",
+   "caption": "",
+   "width": 239,
+   "height": 450,
+   "bytes": 31171
+  },
+  {
+   "n": 12,
+   "src": "images/fig011th.jpg",
+   "href": "images/fig011.jpg",
+   "alt": "Fig. 11.: Mounted Skeleton of Allosaurus in the American Museum.",
+   "caption": "",
+   "width": 500,
+   "height": 263,
+   "bytes": 45755
+  },
+  {
+   "n": 13,
+   "src": "images/fig012th.jpg",
+   "href": "images/fig012.jpg",
+   "alt": "Fig. 12.: Restoration of Allosaurus by C.R. Knight.",
+   "caption": "",
+   "width": 500,
+   "height": 294,
+   "bytes": 46614
+  },
+  {
+   "n": 14,
+   "src": "images/fig013th.jpg",
+   "href": "images/fig013.jpg",
+   "alt": "Fig. 13.: View in the Hell Creek badlands in central Montana, where the Tyrannosaurus skeleton was found.",
+   "caption": "",
+   "width": 500,
+   "height": 326,
+   "bytes": 54295
+  },
+  {
+   "n": 15,
+   "src": "images/fig014th.jpg",
+   "href": "images/fig014.jpg",
+   "alt": "Fig. 14.: Quarry from which the Tyrannosaurus skeleton was taken. American Museum camp in foreground.",
+   "caption": "",
+   "width": 500,
+   "height": 346,
+   "bytes": 69764
+  },
+  {
+   "n": 16,
+   "src": "images/fig015th.jpg",
+   "href": "images/fig015.jpg",
+   "alt": "Fig. 15.: Model of Tyrannosaurus group for the Cretaceous Dinosaur Hall.",
+   "caption": "",
+   "width": 500,
+   "height": 247,
+   "bytes": 40483
+  },
+  {
+   "n": 17,
+   "src": "images/fig016th.jpg",
+   "href": "images/fig016.jpg",
+   "alt": "Fig. 16.: Skeleton of Tyrannosaurus in comparison with human skeleton.",
+   "caption": "",
+   "width": 500,
+   "height": 347,
+   "bytes": 44696
+  },
+  {
+   "n": 18,
+   "src": "images/fig017th.jpg",
+   "href": "images/fig017.jpg",
+   "alt": "Fig. 17.: Skeleton of Ornitholestes a small carnivorous dinosaur of the Jurassic period.",
+   "caption": "",
+   "width": 500,
+   "height": 256,
+   "bytes": 35565
+  },
+  {
+   "n": 19,
+   "src": "images/fig018th.jpg",
+   "href": "images/fig018.jpg",
+   "alt": "Fig. 18.: Restoration of Ornitholestes.",
+   "caption": "",
+   "width": 500,
+   "height": 405,
+   "bytes": 67188
+  },
+  {
+   "n": 20,
+   "src": "images/fig019th.jpg",
+   "href": "images/fig019.jpg",
+   "alt": "Fig. 19.: Mounted Skeleton of Brontosaurus in the American Museum.",
+   "caption": "",
+   "width": 500,
+   "height": 333,
+   "bytes": 55656
+  },
+  {
+   "n": 21,
+   "src": "images/fig020th.jpg",
+   "href": "images/fig020.jpg",
+   "alt": "Fig. 20.: Skeletons of Brontosaurus (above) and Diplodocus (below) in the American Museum.",
+   "caption": "",
+   "width": 500,
+   "height": 289,
+   "bytes": 42728
+  },
+  {
+   "n": 22,
+   "src": "images/fig021ath.jpg",
+   "href": "images/fig021a.jpg",
+   "alt": "Fig. 21a.: Excavating the Brontosaurus skeleton.",
+   "caption": "",
+   "width": 500,
+   "height": 355,
+   "bytes": 71213
+  },
+  {
+   "n": 23,
+   "src": "images/fig021bth.jpg",
+   "href": "images/fig021b.jpg",
+   "alt": "Fig. 21b.: Excavating the Brontosaurus skeleton.",
+   "caption": "",
+   "width": 500,
+   "height": 352,
+   "bytes": 77007
+  },
+  {
+   "n": 24,
+   "src": "images/fig022th.jpg",
+   "href": "images/fig022.jpg",
+   "alt": "Fig. 22.: Restoration of Brontosaurus by C.R. Knight, under direction of Professor Osborn.",
+   "caption": "",
+   "width": 500,
+   "height": 346,
+   "bytes": 68534
+  },
+  {
+   "n": 25,
+   "src": "images/fig023th.jpg",
+   "href": "images/fig023.jpg",
+   "alt": "Fig. 23.: Skull of Diplodocus from Bone-Cabin Quarry, north of Medicine Bow, Wyoming.",
+   "caption": "",
+   "width": 500,
+   "height": 294,
+   "bytes": 52766
+  },
+  {
+   "n": 26,
+   "src": "images/fig024th.jpg",
+   "href": "images/fig024.jpg",
+   "alt": "Fig. 24.: The Largest Known Dinosaur. Sketch reconstruction of Brachiosaurus, from specimens in the Field Museum in Chicago, and the Natural History Museum in Berlin.",
+   "caption": "",
+   "width": 500,
+   "height": 384,
+   "bytes": 37714
+  },
+  {
+   "n": 27,
+   "src": "images/fig025th.jpg",
+   "href": "images/fig025.jpg",
+   "alt": "Fig. 25.: Skulls of Iguanodont and Trachodont Dinosaurs.",
+   "caption": "",
+   "width": 500,
+   "height": 611,
+   "bytes": 60407
+  },
+  {
+   "n": 28,
+   "src": "images/fig026th.jpg",
+   "href": "images/fig026.jpg",
+   "alt": "Fig. 26.: Skeleton of Camptosaurus, an American relative of the Iguanodon.",
+   "caption": "",
+   "width": 500,
+   "height": 313,
+   "bytes": 45560
+  },
+  {
+   "n": 29,
+   "src": "images/fig027th.jpg",
+   "href": "images/fig027.jpg",
+   "alt": "Fig. 27.: Teeth of the duck-billed dinosaur Trachodon.",
+   "caption": "",
+   "width": 500,
+   "height": 165,
+   "bytes": 34783
+  },
+  {
+   "n": 30,
+   "src": "images/fig028th.jpg",
+   "href": "images/fig028.jpg",
+   "alt": "Fig. 28.: Mounted Skeletons of Trachodon in the American Museum.",
+   "caption": "",
+   "width": 421,
+   "height": 500,
+   "bytes": 71595
+  },
+  {
+   "n": 31,
+   "src": "images/fig029th.jpg",
+   "href": "images/fig029.jpg",
+   "alt": "Fig. 29.: Restoration of the Duck-billed Dinosaur Trachodon.",
+   "caption": "",
+   "width": 500,
+   "height": 342,
+   "bytes": 57469
+  },
+  {
+   "n": 32,
+   "src": "images/fig030th.jpg",
+   "href": "images/fig030.jpg",
+   "alt": "Fig. 30.: The Dinosaur Mummy. Skeleton of a Trachodon preserving the skin impressions over a large part of the body.",
+   "caption": "",
+   "width": 500,
+   "height": 224,
+   "bytes": 38597
+  },
+  {
+   "n": 33,
+   "src": "images/fig031th.jpg",
+   "href": "images/fig031.jpg",
+   "alt": "Fig. 31.: The Dinosaur Mummy. Detail of skin of under side of body.",
+   "caption": "",
+   "width": 388,
+   "height": 500,
+   "bytes": 105765
+  },
+  {
+   "n": 34,
+   "src": "images/fig032th.jpg",
+   "href": "images/fig032.jpg",
+   "alt": "Fig. 32.: Skin impression from the tail of a Trachodon.",
+   "caption": "",
+   "width": 500,
+   "height": 386,
+   "bytes": 76239
+  },
+  {
+   "n": 35,
+   "src": "images/fig033th.jpg",
+   "href": "images/fig033.jpg",
+   "alt": "Fig. 33.: Skull of Gila Monster (Heloderma), for comparison of surface with skin impressions of Trachodon.",
+   "caption": "",
+   "width": 500,
+   "height": 356,
+   "bytes": 65657
+  },
+  {
+   "n": 36,
+   "src": "images/fig034th.jpg",
+   "href": "images/fig034.jpg",
+   "alt": "Fig. 34.: Skeleton of Saurolophus, from Upper Cretacic of Alberta.",
+   "caption": "",
+   "width": 500,
+   "height": 158,
+   "bytes": 35603
+  },
+  {
+   "n": 37,
+   "src": "images/fig035th.jpg",
+   "href": "images/fig035.jpg",
+   "alt": "Fig. 35.: Skull and lower jaw of Armored Dinosaur Ankylosaurus, from Upper Cretacic (Edmonton formation) of Alberta. Left side view.",
+   "caption": "",
+   "width": 500,
+   "height": 269,
+   "bytes": 59689
+  },
+  {
+   "n": 38,
+   "src": "images/fig036th.jpg",
+   "href": "images/fig036.jpg",
+   "alt": "Fig. 36.: Ankylosaurus, top view of skull in fig. 35.",
+   "caption": "",
+   "width": 500,
+   "height": 491,
+   "bytes": 85557
+  },
+  {
+   "n": 39,
+   "src": "images/fig037th.jpg",
+   "href": "images/fig037.jpg",
+   "alt": "Fig. 37.: Skulls of Horned Dinosaurs.",
+   "caption": "",
+   "width": 500,
+   "height": 404,
+   "bytes": 43227
+  },
+  {
+   "n": 40,
+   "src": "images/fig038th.jpg",
+   "href": "images/fig038.jpg",
+   "alt": "Fig. 38.: Skull of Triceratops from the Lance formation in Wyoming.",
+   "caption": "",
+   "width": 500,
+   "height": 282,
+   "bytes": 49684
+  },
+  {
+   "n": 41,
+   "src": "images/fig039th.jpg",
+   "href": "images/fig039.jpg",
+   "alt": "Fig. 39.: Skull of Monoclonius, a horned dinosaur from the Cretacic (Belly River formation) of Alberta.",
+   "caption": "",
+   "width": 500,
+   "height": 345,
+   "bytes": 54302
+  },
+  {
+   "n": 42,
+   "src": "images/fig040th.jpg",
+   "href": "images/fig040.jpg",
+   "alt": "Fig. 40.: Outline sketch restoration of Triceratops, from the mounted skeleton in the National Museum.",
+   "caption": "",
+   "width": 500,
+   "height": 268,
+   "bytes": 46603
+  },
+  {
+   "n": 43,
+   "src": "images/fig041th.jpg",
+   "href": "images/fig041.jpg",
+   "alt": "Fig. 41.: A Dinosaur skeleton, prospected and ready for encasing in plaster bandages and removal in blocks.",
+   "caption": "",
+   "width": 500,
+   "height": 340,
+   "bytes": 63899
+  },
+  {
+   "n": 44,
+   "src": "images/fig042th.jpg",
+   "href": "images/fig042.jpg",
+   "alt": "Fig. 42.: Bone-Cabin Draw on Little Medicine River north of Medicine Bow, Wyoming.",
+   "caption": "",
+   "width": 500,
+   "height": 229,
+   "bytes": 27366
+  },
+  {
+   "n": 45,
+   "src": "images/fig043th.jpg",
+   "href": "images/fig043.jpg",
+   "alt": "Fig. 43.: American Museum party at Bone-Cabin Quarry, 1899. Seated, left to right Walter Granger, Professor H.F. Osborn, Dr. W.D. Matthew; standing, F. Schneider, Prof. R.S. Lull, Albert Thomson, Peter Kaison.",
+   "caption": "",
+   "width": 500,
+   "height": 471,
+   "bytes": 76931
+  },
+  {
+   "n": 46,
+   "src": "images/fig044th.jpg",
+   "href": "images/fig044.jpg",
+   "alt": "Fig. 44.: The first dinosaur specimen found at Bone-Cabin Quarry. Hind limb of Diplodocus.",
+   "caption": "",
+   "width": 250,
+   "height": 500,
+   "bytes": 52638
+  },
+  {
+   "n": 47,
+   "src": "images/fig045th.jpg",
+   "href": "images/fig045.jpg",
+   "alt": "Fig. 45.: Collecting Dinosaurs at Bone-Cabin Quarry.",
+   "caption": "",
+   "width": 500,
+   "height": 545,
+   "bytes": 81608
+  },
+  {
+   "n": 48,
+   "src": "images/fig046th.jpg",
+   "href": "images/fig046.jpg",
+   "alt": "Fig. 46.: Badlands on the Red Deer River in Alberta. This region is the richest known collecting ground for cretacic dinosaurs.",
+   "caption": "",
+   "width": 500,
+   "height": 343,
+   "bytes": 54868
+  },
+  {
+   "n": 49,
+   "src": "images/fig047th.jpg",
+   "href": "images/fig047.jpg",
+   "alt": "Fig. 47.: American Museum Expedition on the Red Deer River. Fossils secured along the banks were packed and loaded aboard the large scow and floated down the river to the railway station.",
+   "caption": "",
+   "width": 500,
+   "height": 334,
+   "bytes": 52916
+  },
+  {
+   "n": 50,
+   "src": "images/fig048th.jpg",
+   "href": "images/fig048.jpg",
+   "alt": "Fig. 48.: Locality of Ankylosaurus skull in Edmonton formation in Red Deer River. The skull is in the rock just above the pick, about the center of the photograph.",
+   "caption": "",
+   "width": 500,
+   "height": 355,
+   "bytes": 77812
+  }
+ ]
+}

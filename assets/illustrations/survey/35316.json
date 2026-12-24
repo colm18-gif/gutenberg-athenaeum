@@ -1,0 +1,826 @@
+{
+ "id": 35316,
+ "title": "The Project Gutenberg eBook of Dragons of the Air, by H. G. Seeley.",
+ "pictures": [
+  {
+   "n": 1,
+   "src": "images/i_005.jpg",
+   "href": null,
+   "alt": "FIG. 47. RHAMPHORHYNCHUS PHYLLURUS",
+   "caption": "From the Lithographic slate of Eichstädt, Bavaria",
+   "width": 1024,
+   "height": 614,
+   "bytes": 47648
+  },
+  {
+   "n": 2,
+   "src": "images/i_022.jpg",
+   "href": null,
+   "alt": "FIG. 1 LUNG OF THE FISH CERATODUS",
+   "caption": "Partly laid open to show its chambered structure (After Günther)",
+   "width": 157,
+   "height": 640,
+   "bytes": 25743
+  },
+  {
+   "n": 3,
+   "src": "images/i_029.jpg",
+   "href": null,
+   "alt": "FIG. 2",
+   "caption": "Comparison to show the articulation with the lower jaw in a mammal and Pterodactylus Kochi . The quadrate bone is lettered Q in this Pterodactyle, and comes between the skull and the lower jaw like the quadrate bone in a bird and in lizards.",
+   "width": 640,
+   "height": 191,
+   "bytes": 20967
+  },
+  {
+   "n": 4,
+   "src": "images/i_032.jpg",
+   "href": null,
+   "alt": "FIG. 3",
+   "caption": "",
+   "width": 461,
+   "height": 640,
+   "bytes": 64045
+  },
+  {
+   "n": 5,
+   "src": "images/i_033.jpg",
+   "href": null,
+   "alt": "FIG. 4. FIGURE FROM THE TEMPLE OF EPHESUS",
+   "caption": "FIG. 5. THE FLYING FISH EXOCŒTUS",
+   "width": 480,
+   "height": 636,
+   "bytes": 41132
+  },
+  {
+   "n": 6,
+   "src": "images/i_035.jpg",
+   "href": null,
+   "alt": "FIG. 5.",
+   "caption": "",
+   "width": 640,
+   "height": 365,
+   "bytes": 36909
+  },
+  {
+   "n": 7,
+   "src": "images/i_036.jpg",
+   "href": null,
+   "alt": "FIG. 6.",
+   "caption": "The membranes of the foot and hand extend between the metatarsal and metacarpal bones, as well as the bones of the digits.",
+   "width": 480,
+   "height": 548,
+   "bytes": 29793
+  },
+  {
+   "n": 8,
+   "src": "images/i_037.jpg",
+   "href": null,
+   "alt": "FIG. 7.",
+   "caption": "",
+   "width": 620,
+   "height": 480,
+   "bytes": 31800
+  },
+  {
+   "n": 9,
+   "src": "images/i_039.jpg",
+   "href": null,
+   "alt": "FIG. 8. POSITION OF BIRDS IN FLIGHT",
+   "caption": "FIG. 9. FLYING SQUIRREL (PTEROMYS)",
+   "width": 480,
+   "height": 481,
+   "bytes": 28261
+  },
+  {
+   "n": 10,
+   "src": "images/i_041.jpg",
+   "href": null,
+   "alt": "FIG. 9.",
+   "caption": "",
+   "width": 423,
+   "height": 640,
+   "bytes": 21423
+  },
+  {
+   "n": 11,
+   "src": "images/i_042.jpg",
+   "href": null,
+   "alt": "FIG. 10",
+   "caption": "",
+   "width": 551,
+   "height": 480,
+   "bytes": 32262
+  },
+  {
+   "n": 12,
+   "src": "images/i_045.jpg",
+   "href": null,
+   "alt": "FIG. 11.",
+   "caption": "The remains are preserved with the neck arched over the back, and the jaws opened upward",
+   "width": 480,
+   "height": 486,
+   "bytes": 28942
+  },
+  {
+   "n": 13,
+   "src": "images/i_046.jpg",
+   "href": null,
+   "alt": "FIG. 12.",
+   "caption": "Reconstructed from the scattered bones in Fig. 14, showing the limbs on the left side",
+   "width": 640,
+   "height": 404,
+   "bytes": 25792
+  },
+  {
+   "n": 14,
+   "src": "images/i_047.jpg",
+   "href": null,
+   "alt": "FIG. 13.",
+   "caption": "Showing positions of the wing membranes with the animal at rest",
+   "width": 541,
+   "height": 480,
+   "bytes": 23064
+  },
+  {
+   "n": 15,
+   "src": "images/i_055.jpg",
+   "href": null,
+   "alt": "FIG. 14.",
+   "caption": "Comparison of the fore limb in mammals, showing variation of form of the bones with function",
+   "width": 640,
+   "height": 454,
+   "bytes": 39873
+  },
+  {
+   "n": 16,
+   "src": "images/i_063.jpg",
+   "href": null,
+   "alt": "FIG. 15.",
+   "caption": "Showing position of the pneumatic foramen on the ulnar side of the bone as in a bird",
+   "width": 366,
+   "height": 640,
+   "bytes": 19579
+  },
+  {
+   "n": 17,
+   "src": "images/i_065.jpg",
+   "href": null,
+   "alt": "FIG. 16.",
+   "caption": "The circles are openings of the bronchial tubes on the surface of the lung The notches on the inner edges of the lungs are impressions of the ribs (After R. Owen)",
+   "width": 640,
+   "height": 420,
+   "bytes": 23783
+  },
+  {
+   "n": 18,
+   "src": "images/i_066.jpg",
+   "href": null,
+   "alt": "FIG. 17.",
+   "caption": "FIG. 18. THE SIDE OF THE BODY OF A CHAMELEON",
+   "width": 488,
+   "height": 480,
+   "bytes": 28580
+  },
+  {
+   "n": 19,
+   "src": "images/i_068.jpg",
+   "href": null,
+   "alt": "FIG. 18.",
+   "caption": "",
+   "width": 640,
+   "height": 339,
+   "bytes": 45639
+  },
+  {
+   "n": 20,
+   "src": "images/i_070.jpg",
+   "href": null,
+   "alt": "FIG. 19.",
+   "caption": "",
+   "width": 480,
+   "height": 543,
+   "bytes": 28199
+  },
+  {
+   "n": 21,
+   "src": "images/i_080.jpg",
+   "href": null,
+   "alt": "FIG. 20",
+   "caption": "Showing that the extremity of the jaws in Rhamphorhynchus was sheathed in horn as in the giant Kingfisher, since the jaws similarly gape in front. The hyoid bones are below the lower jaw in the Pterodactyle.",
+   "width": 594,
+   "height": 480,
+   "bytes": 33126
+  },
+  {
+   "n": 22,
+   "src": "images/i_082.jpg",
+   "href": null,
+   "alt": "FIG. 21.",
+   "caption": "",
+   "width": 492,
+   "height": 480,
+   "bytes": 22477
+  },
+  {
+   "n": 23,
+   "src": "images/i_088.jpg",
+   "href": null,
+   "alt": "FIG. 22",
+   "caption": "",
+   "width": 635,
+   "height": 480,
+   "bytes": 38684
+  },
+  {
+   "n": 24,
+   "src": "images/i_093.jpg",
+   "href": null,
+   "alt": "FIG. 23.",
+   "caption": "",
+   "width": 640,
+   "height": 417,
+   "bytes": 26778
+  },
+  {
+   "n": 25,
+   "src": "images/i_098.jpg",
+   "href": null,
+   "alt": "FIG. 24",
+   "caption": "",
+   "width": 640,
+   "height": 337,
+   "bytes": 20970
+  },
+  {
+   "n": 26,
+   "src": "images/i_100.jpg",
+   "href": null,
+   "alt": "FIG. 25.",
+   "caption": "",
+   "width": 640,
+   "height": 276,
+   "bytes": 17634
+  },
+  {
+   "n": 27,
+   "src": "images/i_103.jpg",
+   "href": null,
+   "alt": "FIG. 26",
+   "caption": "The upper figures show the side and back of a dorsal vertebra of Ornithocheirus compared with corresponding views of the side and back of a dorsal vertebra of a Crocodile",
+   "width": 640,
+   "height": 441,
+   "bytes": 18723
+  },
+  {
+   "n": 28,
+   "src": "images/i_105.jpg",
+   "href": null,
+   "alt": "FIG. 27.",
+   "caption": "Showing the complete blending of the vertebræ and ribs as in a bird, with the well-defined Iliac bones, produced chiefly in front of the acetabulum for the head of the femur.",
+   "width": 406,
+   "height": 640,
+   "bytes": 22271
+  },
+  {
+   "n": 29,
+   "src": "images/i_108.jpg",
+   "href": null,
+   "alt": "FIG. 28.",
+   "caption": "Showing the processes on the upper and under sides of the vertebræ which make the terminal leaf-like expansion",
+   "width": 640,
+   "height": 249,
+   "bytes": 19391
+  },
+  {
+   "n": 30,
+   "src": "images/i_112.jpg",
+   "href": null,
+   "alt": "FIG. 29.",
+   "caption": "FIG. 30. LEFT PELVIC BONES WITH PREPUBIC BONE IN PTERODACTYLUS LONGIROSTRIS",
+   "width": 640,
+   "height": 259,
+   "bytes": 19048
+  },
+  {
+   "n": 31,
+   "src": "images/i_113.jpg",
+   "href": null,
+   "alt": "FIG. 30.",
+   "caption": "",
+   "width": 640,
+   "height": 195,
+   "bytes": 12230
+  },
+  {
+   "n": 32,
+   "src": "images/i_114.jpg",
+   "href": null,
+   "alt": "FIG. 31",
+   "caption": "On the left-hand side the two prepubic bones are separate. On the right-hand they are united into a transverse bar which overlaps the front of pelvis seen from the under side",
+   "width": 640,
+   "height": 240,
+   "bytes": 15395
+  },
+  {
+   "n": 33,
+   "src": "images/i_115.jpg",
+   "href": null,
+   "alt": "FIG. 32.",
+   "caption": "The bones in front are here regarded as prepubic, but are commonly named pubic",
+   "width": 640,
+   "height": 403,
+   "bytes": 19665
+  },
+  {
+   "n": 34,
+   "src": "images/i_117.jpg",
+   "href": null,
+   "alt": "FIG. 33.",
+   "caption": "On the right is a front view of femur of a bear. In the middle are front and side views of the femur of Ornithocheirus. On the left is the femur of Echidna. These comparisons illustrate the mammalian characters of the Pterodactyle thigh bone",
+   "width": 640,
+   "height": 345,
+   "bytes": 18365
+  },
+  {
+   "n": 35,
+   "src": "images/i_119.jpg",
+   "href": null,
+   "alt": "FIG. 34.",
+   "caption": "",
+   "width": 512,
+   "height": 480,
+   "bytes": 20897
+  },
+  {
+   "n": 36,
+   "src": "images/i_121.jpg",
+   "href": null,
+   "alt": "FIG. 35.",
+   "caption": "",
+   "width": 640,
+   "height": 393,
+   "bytes": 28699
+  },
+  {
+   "n": 37,
+   "src": "images/i_125.jpg",
+   "href": null,
+   "alt": "FIG. 36.",
+   "caption": "FIG. 37. STERNUM IN ORNITHOCHEIRUS FROM THE CAMBRIDGE GREENSAND",
+   "width": 640,
+   "height": 376,
+   "bytes": 20165
+  },
+  {
+   "n": 38,
+   "src": "images/i_126.jpg",
+   "href": null,
+   "alt": "FIG. 37.",
+   "caption": "Showing the strong keel and the facets for the coracoid bones on its hinder border above the lateral constrictions",
+   "width": 484,
+   "height": 480,
+   "bytes": 21598
+  },
+  {
+   "n": 39,
+   "src": "images/i_130.jpg",
+   "href": null,
+   "alt": "FIG. 38.",
+   "caption": "",
+   "width": 553,
+   "height": 480,
+   "bytes": 29827
+  },
+  {
+   "n": 40,
+   "src": "images/i_132a.jpg",
+   "href": null,
+   "alt": "FIG. 39. THE NOTARIUM",
+   "caption": "An ossification which gives attachment to the scapulæ seen in the early dorsal vertebra of Ornithocheirus (From the Cambridge Greensand)",
+   "width": 640,
+   "height": 252,
+   "bytes": 14620
+  },
+  {
+   "n": 41,
+   "src": "images/i_132b.jpg",
+   "href": null,
+   "alt": "FIG. 40.",
+   "caption": "Showing how the scapulæ articulate with a vertebra and the articulation of the coracoids with the sternum. The humeral articulation with the coracoid is unlike the condition shown in other Ornithosaurs",
+   "width": 640,
+   "height": 466,
+   "bytes": 30930
+  },
+  {
+   "n": 42,
+   "src": "images/i_136.jpg",
+   "href": null,
+   "alt": "FIG. 41.",
+   "caption": "",
+   "width": 640,
+   "height": 434,
+   "bytes": 19687
+  },
+  {
+   "n": 43,
+   "src": "images/i_137.jpg",
+   "href": null,
+   "alt": "FIG. 42.",
+   "caption": "",
+   "width": 552,
+   "height": 480,
+   "bytes": 22748
+  },
+  {
+   "n": 44,
+   "src": "images/i_141.jpg",
+   "href": null,
+   "alt": "FIG. 43.",
+   "caption": "",
+   "width": 640,
+   "height": 254,
+   "bytes": 20038
+  },
+  {
+   "n": 45,
+   "src": "images/i_142.jpg",
+   "href": null,
+   "alt": "FIG. 44.",
+   "caption": "",
+   "width": 640,
+   "height": 336,
+   "bytes": 18098
+  },
+  {
+   "n": 46,
+   "src": "images/i_146.jpg",
+   "href": null,
+   "alt": "FIG. 45.",
+   "caption": "",
+   "width": 640,
+   "height": 208,
+   "bytes": 11906
+  },
+  {
+   "n": 47,
+   "src": "images/i_147.jpg",
+   "href": null,
+   "alt": "FIG. 46.",
+   "caption": "",
+   "width": 599,
+   "height": 480,
+   "bytes": 21353
+  },
+  {
+   "n": 48,
+   "src": "images/i_161.jpg",
+   "href": null,
+   "alt": "FIG. 48.",
+   "caption": "From a slab in the British Museum (Natural History)",
+   "width": 556,
+   "height": 1024,
+   "bytes": 113336
+  },
+  {
+   "n": 49,
+   "src": "images/i_163.jpg",
+   "href": null,
+   "alt": "FIG. 49.",
+   "caption": "FIG. 50. DIMORPHODON MACRONYX RESTORED FORM OF THE ANIMAL",
+   "width": 1024,
+   "height": 470,
+   "bytes": 38923
+  },
+  {
+   "n": 50,
+   "src": "images/i_165.jpg",
+   "href": null,
+   "alt": "FIG. 50.",
+   "caption": "",
+   "width": 1024,
+   "height": 523,
+   "bytes": 56948
+  },
+  {
+   "n": 51,
+   "src": "images/i_168.jpg",
+   "href": null,
+   "alt": "FIG. 51.",
+   "caption": "FIG. 52. DIMORPHODON MACRONYX WALKING AS A BIPED",
+   "width": 1024,
+   "height": 538,
+   "bytes": 56957
+  },
+  {
+   "n": 52,
+   "src": "images/i_172.jpg",
+   "href": null,
+   "alt": "FIG. 52.",
+   "caption": "",
+   "width": 1024,
+   "height": 650,
+   "bytes": 55117
+  },
+  {
+   "n": 53,
+   "src": "images/i_174.jpg",
+   "href": null,
+   "alt": "FIG. 53.",
+   "caption": "",
+   "width": 558,
+   "height": 480,
+   "bytes": 16611
+  },
+  {
+   "n": 54,
+   "src": "images/i_176.jpg",
+   "href": null,
+   "alt": "FIG. 54.",
+   "caption": "FIG. 55. THE LEFT SIDE OF THE PELVIS OF DIMORPHODON SHOWING THE TWO PREPUBIC BONES",
+   "width": 1024,
+   "height": 588,
+   "bytes": 46155
+  },
+  {
+   "n": 55,
+   "src": "images/i_178.jpg",
+   "href": null,
+   "alt": "FIG. 55.",
+   "caption": "",
+   "width": 640,
+   "height": 398,
+   "bytes": 20025
+  },
+  {
+   "n": 56,
+   "src": "images/i_188.jpg",
+   "href": null,
+   "alt": "FIG. 56.",
+   "caption": "FIG. 57. RESTORATION OF THE SKELETON OF SCAPHOGNATHUS CRASSIROSTRIS",
+   "width": 1024,
+   "height": 630,
+   "bytes": 52280
+  },
+  {
+   "n": 57,
+   "src": "images/i_190.jpg",
+   "href": null,
+   "alt": "FIG. 57.",
+   "caption": "",
+   "width": 640,
+   "height": 408,
+   "bytes": 23549
+  },
+  {
+   "n": 58,
+   "src": "images/i_191.jpg",
+   "href": null,
+   "alt": "FIG. 58.",
+   "caption": "",
+   "width": 600,
+   "height": 620,
+   "bytes": 40876
+  },
+  {
+   "n": 59,
+   "src": "images/i_194.jpg",
+   "href": null,
+   "alt": "FIG. 59.",
+   "caption": "",
+   "width": 877,
+   "height": 768,
+   "bytes": 100348
+  },
+  {
+   "n": 60,
+   "src": "images/i_196.jpg",
+   "href": null,
+   "alt": "FIG. 60.",
+   "caption": "FIG. 61. CYCNORHAMPHUS SUEVICUS RESTORATION SHOWING THE FORM OF THE BODY AND THE WING MEMBRANES",
+   "width": 854,
+   "height": 768,
+   "bytes": 153319
+  },
+  {
+   "n": 61,
+   "src": "images/i_198.jpg",
+   "href": null,
+   "alt": "FIG. 61.",
+   "caption": "",
+   "width": 957,
+   "height": 768,
+   "bytes": 82661
+  },
+  {
+   "n": 62,
+   "src": "images/i_201.jpg",
+   "href": null,
+   "alt": "FIG. 62.",
+   "caption": "FIG. 63. RESTORATION OF SKELETON CYCNORHAMPHUS FRAASI SHOWING THE LIMBS ON THE RIGHT SIDE",
+   "width": 599,
+   "height": 480,
+   "bytes": 32234
+  },
+  {
+   "n": 63,
+   "src": "images/i_202.jpg",
+   "href": null,
+   "alt": "FIG. 63.",
+   "caption": "FIG. 64. CYCNORHAMPHUS FRAASI RESTORATION OF THE FORM OF THE BODY",
+   "width": 768,
+   "height": 911,
+   "bytes": 73653
+  },
+  {
+   "n": 64,
+   "src": "images/i_204.jpg",
+   "href": null,
+   "alt": "FIG. 64.",
+   "caption": "",
+   "width": 768,
+   "height": 894,
+   "bytes": 62771
+  },
+  {
+   "n": 65,
+   "src": "images/i_208a.jpg",
+   "href": null,
+   "alt": "FIG. 65.",
+   "caption": "FIG. 66. CERVICAL VERTEBRA OF ORNITHODESMUS",
+   "width": 640,
+   "height": 174,
+   "bytes": 12874
+  },
+  {
+   "n": 66,
+   "src": "images/i_208b.jpg",
+   "href": null,
+   "alt": "FIG. 66.",
+   "caption": "",
+   "width": 640,
+   "height": 418,
+   "bytes": 17671
+  },
+  {
+   "n": 67,
+   "src": "images/i_210a.jpg",
+   "href": null,
+   "alt": "FIG. 67.",
+   "caption": "FIG. 68. FRONT OF THE KEEL OF THE STERNUM OF ORNITHODESMUS LATIDENS",
+   "width": 640,
+   "height": 377,
+   "bytes": 18204
+  },
+  {
+   "n": 68,
+   "src": "images/i_210b.jpg",
+   "href": null,
+   "alt": "FIG. 68.",
+   "caption": "",
+   "width": 640,
+   "height": 416,
+   "bytes": 17613
+  },
+  {
+   "n": 69,
+   "src": "images/i_212.jpg",
+   "href": null,
+   "alt": "FIG. 69.",
+   "caption": "The parts left white are in the Geological Museum at Cambridge. The shaded parts have not been found. The two holes are the eye and the nostril (From the Cambridge Greensand)",
+   "width": 640,
+   "height": 221,
+   "bytes": 18592
+  },
+  {
+   "n": 70,
+   "src": "images/i_214.jpg",
+   "href": null,
+   "alt": "FIG. 70.",
+   "caption": "",
+   "width": 640,
+   "height": 370,
+   "bytes": 22125
+  },
+  {
+   "n": 71,
+   "src": "images/i_215.jpg",
+   "href": null,
+   "alt": "FIG. 71.",
+   "caption": "FIG. 72. THE PALATE OF THE ENGLISH TOOTHLESS PTERODACTYLE, ORNITHOSTOMA",
+   "width": 640,
+   "height": 301,
+   "bytes": 18079
+  },
+  {
+   "n": 72,
+   "src": "images/i_216.jpg",
+   "href": null,
+   "alt": "FIG. 72.",
+   "caption": "FIG. 73. TYPES OF THE AMERICAN TOOTHLESS PTERODACTYLE, ORNITHOSTOMA",
+   "width": 618,
+   "height": 480,
+   "bytes": 19791
+  },
+  {
+   "n": 73,
+   "src": "images/i_217.jpg",
+   "href": null,
+   "alt": "FIG. 73.",
+   "caption": "",
+   "width": 480,
+   "height": 489,
+   "bytes": 20083
+  },
+  {
+   "n": 74,
+   "src": "images/i_218.jpg",
+   "href": null,
+   "alt": "FIG. 74.",
+   "caption": "From the Niobrara Cretaceous of Western Kansas. Made by Professor Williston. The original has a spread of wing of about 19 feet 4 inches. Fragments of larger individuals are preserved at Munich",
+   "width": 800,
+   "height": 311,
+   "bytes": 17355
+  },
+  {
+   "n": 75,
+   "src": "images/i_225.jpg",
+   "href": null,
+   "alt": "",
+   "caption": "After a diagram in the Philosophical Transactions of the Royal Society , 1892.",
+   "width": 600,
+   "height": 644,
+   "bytes": 34341
+  },
+  {
+   "n": 76,
+   "src": "images/i_226.jpg",
+   "href": null,
+   "alt": "",
+   "caption": "After a diagram in the Philosophical Transactions of the Royal Society , 1892.",
+   "width": 499,
+   "height": 480,
+   "bytes": 25920
+  },
+  {
+   "n": 77,
+   "src": "images/i_227.jpg",
+   "href": null,
+   "alt": "FIG. 75.",
+   "caption": "",
+   "width": 640,
+   "height": 458,
+   "bytes": 43293
+  },
+  {
+   "n": 78,
+   "src": "images/i_230.jpg",
+   "href": null,
+   "alt": "FIG. 76.",
+   "caption": "",
+   "width": 640,
+   "height": 296,
+   "bytes": 14581
+  },
+  {
+   "n": 79,
+   "src": "images/i_234.jpg",
+   "href": null,
+   "alt": "FIG. 77.",
+   "caption": "",
+   "width": 524,
+   "height": 480,
+   "bytes": 32122
+  },
+  {
+   "n": 80,
+   "src": "images/i_236.jpg",
+   "href": null,
+   "alt": "FIG. 78.",
+   "caption": "",
+   "width": 640,
+   "height": 470,
+   "bytes": 30884
+  },
+  {
+   "n": 81,
+   "src": "images/i_239.jpg",
+   "href": null,
+   "alt": "FIG. 79.",
+   "caption": "A Pterodactyle is shown between a carnivorous Dinosaur above and a herbivorous Dinosaur below",
+   "width": 492,
+   "height": 480,
+   "bytes": 20032
+  },
+  {
+   "n": 82,
+   "src": "images/i_241.jpg",
+   "href": null,
+   "alt": "FIG. 80.",
+   "caption": "",
+   "width": 640,
+   "height": 441,
+   "bytes": 33030
+  }
+ ]
+}
