@@ -1,17 +1,18 @@
-# The dinosaur gallery: sources for its cards, and pictures on Commons.
-page https://en.wikipedia.org/wiki/Crystal_Palace_Dinosaurs
-page https://en.wikipedia.org/wiki/Dinner_in_the_Iguanodon
-page https://en.wikipedia.org/wiki/Benjamin_Waterhouse_Hawkins
-page https://en.wikipedia.org/wiki/Elasmosaurus
-page https://en.wikipedia.org/wiki/Mary_Anning
-page https://en.wikipedia.org/wiki/Iguanodon
-commons? Crystal Palace dinosaurs 1854
-commons? Waterhouse Hawkins studio Sydenham
-commons? Dinner Iguanodon
-commons? Duria Antiquior
-commons? Charles Knight Laelaps
-commons? Charles Knight Brontosaurus 1897
-commons? Riou Iguanodon Megalosaurus
-commons? Mary Anning portrait Tray
-commons? Cope Elasmosaurus 1869
-commons? Joseph Smit Extinct Monsters
+# The dinosaur gallery: sources for the dinner in the Iguanodon, and more pictures.
+page https://profjoecain.net/dinner-iguanodon-waterhouse-hawkins-crystal-palace/
+page https://profjoecain.net/new-years-eve-dinner-in-iguanodon/
+page https://cpdinosaurs.org/blog/post/dinner-in-the-iguanodon
+page https://en.wikipedia.org/wiki/Bone_Wars
+page https://en.wikipedia.org/wiki/Louis_Dollo
+page https://en.wikipedia.org/wiki/Edward_Forbes
+Kipps|Enchanted Castle|Strange Manuscript ; 
+commons? Iguanodon Bernissart skeleton 1883
+commons? Banquet mould Iguanodon Crystal Palace Illustrated London News
+commons? Ichthyosaur Plesiosaur Riou
+commons? Hawkins Palaeozoic Museum Central Park
+commons? Hitchcock Ornithichnology footprints
+commons? Tyrannosaurus skeleton 1915
+commons? Brontosaurus skeleton American Museum 1905
+commons? Diplodocus London 1905
+commons? Plesiosaurus Conybeare 1824
+commons? Knight Triceratops 1901
