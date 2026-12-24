@@ -140,3 +140,21 @@ Commons has no recording of a library ladder; these were chosen from a survey of
 | --- | --- |
 | `ladder-roll.ogg` | Work With Sounds / Konrad Gutkowski, “WWS Handleverrailtrolley.ogg”, Wikimedia Commons, CC BY 4.0: the wheels of a hand-lever rail trolley in a railway depot (0:13–0:22), played a little faster for the ladder's ride along its rail. https://commons.wikimedia.org/wiki/File:WWS_Handleverrailtrolley.ogg |
 | `ladder-squeal.ogg` | MKFI, “Squeaky door hinge.ogg”, Wikimedia Commons, Public domain: a squeaky storage locker door hinge (0:02–0:05), for the ladder stopping at the end of the rail. https://commons.wikimedia.org/wiki/File:Squeaky_door_hinge.ogg |
+
+### Christmas (24 December 2026)
+
+Played only in the Christmas season (`christmas-sounds.js`). The church bells are `scrooge-bells.ogg` (above), heard
+through a low-pass filter. All from Wikimedia Commons.
+
+| Project file | Source |
+| --- | --- |
+| `carol-wenceslas.ogg` | Chorus of the U.S. Army Band “Pershing's Own”, “U.S. Army Band - Good King Wenceslaus.ogg”, Public domain (a work of the U.S. federal government). https://commons.wikimedia.org/wiki/File:U.S._Army_Band_-_Good_King_Wenceslaus.ogg |
+| `carol-wassail.ogg` | Chorus of the U.S. Army Band “Pershing's Own”, “U.S. Army Band - Here We Come A-wassailing.ogg”, Public domain (as above). https://commons.wikimedia.org/wiki/File:U.S._Army_Band_-_Here_We_Come_A-wassailing.ogg |
+| `carol-angels.ogg` | The U.S. Army Band, “U.S. Army Band - Angels We Have Heard on High.ogg”, sung a cappella, Public domain (as above). https://commons.wikimedia.org/wiki/File:U.S._Army_Band_-_Angels_We_Have_Heard_on_High.ogg |
+| `carol-rose.ogg` | Chorus of the U.S. Army Band “Pershing's Own”, “U.S. Army Band - Lo How a Rose.ogg”, Public domain (as above). https://commons.wikimedia.org/wiki/File:U.S._Army_Band_-_Lo_How_a_Rose.ogg |
+| `carol-silent-night.ogg` | From the U.S. Army Band's album Christmas With The Chorus, “Silent Night (choral).ogg”, Public domain (as above). https://commons.wikimedia.org/wiki/File:Silent_Night_(choral).ogg |
+| `christmas-sleigh.ogg` | The Midnite Wolf, “Sleigh bells.wav”, CC0. https://commons.wikimedia.org/wiki/File:Sleigh_bells.wav |
+| `record-god-rest.ogg` | “The Carol Singers”, “God Rest You Merry, Gentlemen.ogg”, Edison Blue Amberol 3346, Public domain. https://commons.wikimedia.org/wiki/File:God_Rest_You_Merry,_Gentlemen.ogg |
+| `record-stille-nacht.ogg` | Ernestine Schumann-Heink, “Gruber - Schumann-Heink - Stille Nacht.ogg”, Public domain. https://commons.wikimedia.org/wiki/File:Gruber_-_Schumann-Heink_-_Stille_Nacht.ogg |
+| `record-symphony.ogg` | Prince's Orchestra, “Christmas symphony (1912 sound recording).mp3”, from the Library of Congress National Jukebox, Public domain. https://commons.wikimedia.org/wiki/File:Christmas_symphony_(1912_sound_recording).mp3 |
+| `record-shchedryk.ogg` | Ukrainian choir conducted by Oleksandr Koshyts, New York, “Shchedryk's "Carol of the Bells" (1922).oga”, Public domain. https://commons.wikimedia.org/wiki/File:Shchedryk%27s_%22Carol_of_the_Bells%22_(1922).oga |
