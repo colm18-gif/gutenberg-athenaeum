@@ -1,7 +1,7 @@
 // Written by scripts/daily-room.mjs (the nightly "Room of the Day" workflow): the checked book lists for the
 // days around today, keyed by the schedule date in data/daily-rooms.js. Do not edit by hand.
 window.ATHENAEUM_DAILY_RESOLVED={
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "days": {
   "2026-09-25": {
    "books": [
@@ -663,57 +663,57 @@ window.ATHENAEUM_DAILY_RESOLVED={
    ],
    "missing": []
   },
-  "2026-10-31": {
+  "2026-10-07": {
    "books": [
     {
-     "id": 23684,
-     "title": "Poems Published in 1820",
-     "author": "John Keats"
+     "id": 1065,
+     "title": "The Raven",
+     "author": "Edgar Allan Poe"
     },
     {
-     "id": 24280,
-     "title": "Endymion",
-     "author": "John Keats"
+     "id": 51060,
+     "title": "The Narrative of Arthur Gordon Pym of Nantucket",
+     "author": "Edgar Allan Poe"
     },
     {
-     "id": 60433,
-     "title": "Letters of John Keats to Fanny Brawne",
-     "author": "John Keats"
+     "id": 2148,
+     "title": "The Works of Edgar Allan Poe — Volume 2",
+     "author": "Edgar Allan Poe"
     },
     {
-     "id": 6130,
-     "title": "The Iliad",
-     "author": "Homer"
+     "id": 1064,
+     "title": "The Masque of the Red Death",
+     "author": "Edgar Allan Poe"
     },
     {
-     "id": 1524,
-     "title": "Hamlet",
-     "author": "William Shakespeare"
+     "id": 1063,
+     "title": "The Cask of Amontillado",
+     "author": "Edgar Allan Poe"
     },
     {
-     "id": 10119,
-     "title": "Adonais",
-     "author": "Percy Bysshe Shelley"
+     "id": 32037,
+     "title": "Eureka: A Prose Poem",
+     "author": "Edgar Allan Poe"
     },
     {
-     "id": 41688,
-     "title": "Keats",
-     "author": "Sidney Colvin"
+     "id": 2097,
+     "title": "The Sign of the Four",
+     "author": "Arthur Conan Doyle"
     },
     {
-     "id": 35698,
-     "title": "Letters of John Keats to His Family and Friends",
-     "author": "John Keats"
+     "id": 10002,
+     "title": "The House on the Borderland",
+     "author": "William Hope Hodgson"
     },
     {
-     "id": 8209,
-     "title": "Poems 1817",
-     "author": "John Keats"
+     "id": 14471,
+     "title": "The Empty House and Other Ghost Stories",
+     "author": "Algernon Blackwood"
     },
     {
-     "id": 14244,
-     "title": "The Romance of Tristan and Iseult",
-     "author": "Joseph Bédier"
+     "id": 15862,
+     "title": "Afterwhiles",
+     "author": "James Whitcomb Riley"
     }
    ],
    "missing": []
