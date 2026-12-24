@@ -111,7 +111,7 @@
     function buildRoom(){
       root=new THREE.Group();root.name='learners-room';const {cx,cz,w,d,h}=ROOM;
       // Primrose walls over a blue-green dado, and a pale ceiling (24 December 2026: it had been brown on brown).
-      const wall=own(new THREE.MeshStandardMaterial({color:0xb9a56c,roughness:.95})),dado=own(new THREE.MeshStandardMaterial({color:0x2b5563,roughness:.8})),ceiling=own(new THREE.MeshStandardMaterial({color:0xb8ae92,roughness:1}));
+      const wall=own(new THREE.MeshStandardMaterial({color:0xb0a37e,roughness:.95})),dado=own(new THREE.MeshStandardMaterial({color:0x3a5049,roughness:.8})),ceiling=own(new THREE.MeshStandardMaterial({color:0xb8ae92,roughness:1}));
       box(w,.3,d,MAT.wood,cx,-.15,cz,root);box(w,.25,d,ceiling,cx,h+.12,cz,root);
       box(w,h,.3,wall,cx,h/2,cz-d/2,root);box(w,h,.3,wall,cx,h/2,cz+d/2,root);box(.3,h,d,wall,cx-w/2,h/2,cz,root);box(.3,h,d,wall,cx+w/2,h/2,cz,root);
       for(const [x,z,sw,sd] of [[cx,cz-d/2+.17,w-.4,.05],[cx,cz+d/2-.17,w-.4,.05],[cx-w/2+.17,cz,.05,d-.4],[cx+w/2-.17,cz,.05,d-.4]]){box(sw,1.1,sd,dado,x,.55,z,root);box(sw,.06,sd+.04,MAT.brass,x,1.12,z,root)}
@@ -139,7 +139,7 @@
         const s=shelfSpots[level],side=Math.sign(s.yaw);
         for(const y of [.93,2.33])box(.36,.06,4.3,MAT.darkWood,s.x,y,s.z,root);
         // Each case is painted in the colour of its level, with plain bindings either side of the books.
-        box(.03,2.75,4.42,own(new THREE.MeshStandardMaterial({color:['#50683f','#8f783a','#8c573a','#793f39'][level],roughness:.95})),s.x-side*.15,2.24,s.z,root);for(const e of [-2.2,2.2])box(.38,2.8,.07,MAT.darkWood,s.x,2.24,s.z+e,root);box(.38,.07,4.47,MAT.darkWood,s.x,3.66,s.z,root);spines(s,level);
+        box(.03,2.75,4.42,own(new THREE.MeshStandardMaterial({color:['#4a5742','#75653f','#6f4c38','#623a34'][level],roughness:.95})),s.x-side*.15,2.24,s.z,root);for(const e of [-2.2,2.2])box(.38,2.8,.07,MAT.darkWood,s.x,2.24,s.z+e,root);box(.38,.07,4.47,MAT.darkWood,s.x,3.66,s.z,root);spines(s,level);
         const label=sign(root,`${LEVELS[level].name}`,LEVELS[level].note,2.7,.46,s.x+side*.05,3.94,s.z,'#24170d');label.rotation.y=s.yaw;
         mark(label,{type:'learners-level',title:`${LEVELS[level].name[0]}${LEVELS[level].name.slice(1).toLowerCase()} books`,author:LEVELS[level].note,action:'READ',level:level+1});
         const stripe=box(.03,.07,4.3,own(new THREE.MeshStandardMaterial({color:LEVELS[level].colour,roughness:.8})),s.x+side*.19,.86,s.z,root);stripe.userData.levelStripe=true;
@@ -153,7 +153,7 @@
         const card=own(canvasTexture((c,W,H)=>{c.fillStyle='#f1e6c8';c.fillRect(0,0,W,H);c.fillStyle='#3a2a1d';c.textAlign='center';c.font='bold 34px Georgia';c.fillText(`${entry.minutes} min`,W/2,44)},160,64));
         const tag=add(own(new THREE.PlaneGeometry(.42,.17)),own(new THREE.MeshStandardMaterial({map:card,roughness:.9})),bx,1.075,tz-.38,root);tag.rotation.x=-Math.PI/2;tag.rotation.z=Math.PI});
       // Desks for readers, and the teacher's desk with the notebook and a globe.
-      const deskTops=['#b3643f','#b58f3a','#5a8a60','#477c98','#7d5a8a','#a84f60'].map(color=>own(new THREE.MeshStandardMaterial({color,roughness:.75})));let deskAt=0;
+      const deskTops=['#7a5638','#86613f','#6f4d32','#7f5c3a','#745034','#8a6644'].map(color=>own(new THREE.MeshStandardMaterial({color,roughness:.75})));let deskAt=0;
       for(const dx of [-3,0,3])for(const dz of [-.6,2]){const x=cx+dx,z=cz+dz,deskTop=deskTops[deskAt++%6];box(1.5,.07,.8,deskTop,x,.95,z,root);for(const lx of [-.65,.65])box(.07,.95,.7,MAT.darkWood,x+lx,.47,z,root);chair(x,z+.85,deskTop);block(x,z+.3,1.6,1.5)}
       const kx=cx-4.8,kz=cz-d/2+2.2;box(2.4,.1,1.1,MAT.wood,kx,1.02,kz,root);box(2.3,.95,1,MAT.darkWood,kx,.5,kz,root);block(kx,kz,2.6,1.3);
       const notebookCover=own(new THREE.MeshStandardMaterial({color:0x7a2f2a,roughness:.8})),pages=own(new THREE.MeshStandardMaterial({color:0xf1e6c8,roughness:.9}));
@@ -180,7 +180,7 @@
     // Plain bindings, to fill the shelves between the books that can be read: one InstancedMesh a case.
     function spines(s,level){
       if(!THREE.InstancedMesh)return;const rand=seeded('spines'+level),list=[];for(const y of [.96,2.36])for(const [from,to] of [[-2.12,-1.5],[-.5,.5],[1.5,2.12]])for(let z=from+.04;z<to-.03;){const t=.045+rand()*.045;if(z+t>to)break;if(rand()>.08)list.push([y,z+t/2,t*.92,.62+rand()*.36,rand()]);z+=t}
-      const mesh=own(new THREE.InstancedMesh(own(new THREE.BoxGeometry(1,1,1)),own(new THREE.MeshStandardMaterial({roughness:.8})),list.length)),o=new THREE.Object3D(),c=new THREE.Color(),tones=['#7a2f2a','#2f4b5e','#40583f','#8a6a34','#5a3f5c','#8c4a2c','#d0c09a'];
+      const mesh=own(new THREE.InstancedMesh(own(new THREE.BoxGeometry(1,1,1)),own(new THREE.MeshStandardMaterial({roughness:.8})),list.length)),o=new THREE.Object3D(),c=new THREE.Color(),tones=['#7a2f2a','#2f4b5e','#40583f','#8a6a34','#4a3530','#8c4a2c','#d0c09a'];
       list.forEach(([y,z,t,hh,k],i)=>{o.position.set(s.x,y+hh/2,s.z+z);o.scale.set(.22,hh,t);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,c.set(tones[Math.floor(k*tones.length)]))});mesh.frustumCulled=false;root.add(mesh);
     }
     function placeBook(entry,x,y,z,yaw,geometry,tilt=-.08){

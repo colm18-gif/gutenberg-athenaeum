@@ -58,11 +58,11 @@ test('every page of the Fabrica has a card and a public-domain photograph, and t
   assert(!fs.existsSync('assets/vesalius/survey'),'the survey pictures are gone');
 });
 
-test('the door is at the south end of the Map Room’s east wall, clear of its shelf and its maps, and the room stands apart',()=>{
+test('the door is in the open on the Map Room’s east wall, not behind the stair, clear of the shelf and the maps, and the room stands apart',()=>{
   const {r}=room(),map=fs.readFileSync('map-room.js','utf8');
   assert.equal(r.door.x,-420+13-.15);assert.equal(r.door.yaw,-Math.PI/2);
   const shelf=map.match(/const EAST_SHELF=\{z:(-?[\d.]+),length:([\d.]+)\}/);assert(shelf,'the Map Room’s east shelf is set back');
-  const shelfEnd=-60+Number(shelf[1])+Number(shelf[2])/2;assert(r.door.z-1.2>shelfEnd+.2,'clear of the east shelf');assert(r.door.z+1.2<-60+10-.15,'inside the wall’s south end');
+  const shelfStart=-60+Number(shelf[1])-Number(shelf[2])/2;assert(r.door.z+1.45<shelfStart,'clear of the east shelf');assert(r.door.z+1.5<-60+10-3.5,'north of the stair');
   // The east wall's maps hang above 3.7 m; the door with its cornice reaches about 3.4 m.
   for(const [,along,y,,mh] of [...map.matchAll(/\['[a-z-]+','east',(-?[\d.]+),([\d.]+),([\d.]+),([\d.]+)\]/g)].map(m=>m.map(Number)))assert(y-mh/2>3.5||Math.abs(-60-along-r.door.z)>2.5,'no map comes down to the door');
   const {cx,cz,w,d}=r.room;

@@ -1,7 +1,7 @@
 // The Medicine Room furnished (23 December 2026, the owner's wish: it was three long, half-empty shelves and a glass case).
 // Everything comes out of a book on the room's own shelves, and most of it is there to be used:
 //   the thinking skeleton of the Fabrica, page 164, leaning on its tomb, who looks up when a reader comes near;
-//   Harvey's circulation, on a board: START THE HEART and the blood goes round;
+//   Harvey's circulation, on an old engraving: START THE HEART and the blood goes round;
 //   the Broad Street pump: pump it, then take off the handle, and Snow's own table of attacks finishes itself;
 //   a solar microscope that throws Leeuwenhoek's little animals on the wall, three slides of them;
 //   Miss Nightingale's sickroom, whose window wants opening;
@@ -12,6 +12,7 @@
 // All drawn: no files, and no light of its own. Every quotation is checked by medicine-furnishings.test.cjs.
 (function(){
   'use strict';
+  const PERIOD=window.ATHENAEUM_PERIOD||{colour:c=>c,print:d=>d,paint:(T,k,o)=>o};// period-finish.js: old pigments and prints
   const SOURCE={67065:'William Harvey, On the Motion of the Heart and Blood, 1628',72894:'John Snow, On the Mode of Communication of Cholera, 1855',77842:'Paul de Kruif, Microbe Hunters, 1926',12439:'Florence Nightingale, Notes on Nursing, 1859',
     423:'Arthur Conan Doyle, Round the Red Lamp, 1894',65496:'Elizabeth Blackwell, Pioneer Work, 1895',24886:'William Withering, An Account of the Foxglove, 1785',53557:'William Macmichael, The Gold-Headed Cane, 1827',49513:'Nicholas Culpeper, The Complete Herbal, 1653',64207:'Celsus, Of Medicine',74359:'William Buchan, Domestic Medicine, 1769',10800:'Robert Burton, The Anatomy of Melancholy, 1621'};
   // [the book, the words], and each card's title and text, with % for the words
@@ -58,7 +59,7 @@
     const {THREE,parent,room,MAT={},own,mark,block:blockAt,canvasTexture,player,showNotice=()=>{},showCard,openBook,openFabrica=()=>{},sound=()=>{},tone=()=>{},calm=()=>false,storage=null,shown=false}=options;
     const root=new THREE.Group();root.name='medicine-furnishings';root.position.set(room.cx,0,room.cz);parent.add(root);
     const X=room.w/2-.17,Z=room.d/2-.17,kept=new Set(),hold=thing=>{if(thing&&!kept.has(thing)){kept.add(thing);own(thing)}return thing};
-    const std=(color,extra={})=>hold(new THREE.MeshStandardMaterial(Object.assign({color,roughness:.75},extra)));
+    const std=(color,extra={})=>hold(new THREE.MeshStandardMaterial(PERIOD.paint(THREE,canvasTexture,Object.assign({color,roughness:.75},extra))));
     const brass=MAT.brass||std(0xc79a4a,{metalness:.5,roughness:.35}),dark=MAT.darkWood||std(0x2c1a10),iron=std(0x2b3133,{metalness:.4,roughness:.55}),bone=std(0xd9cdae,{roughness:.8}),black=std(0x14110f,{roughness:.95}),linen=std(0xe4e2d8,{roughness:.95}),stone=std(0x8f938c,{roughness:.95}),green=std(0x2f5a48,{roughness:.8}),
       clear=hold(new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
     const add=(geo,mat,x,y,z,p=root)=>{const m=new THREE.Mesh(hold(geo),mat);m.position.set(x,y,z);p.add(m);return m};
@@ -68,7 +69,7 @@
     const curve=(pts,closed=false)=>new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)),closed);
     const tube=(pts,r,mat,p,seg=20)=>add(new THREE.TubeGeometry(curve(pts),seg,r,7),mat,0,0,0,p);
     const group=(x,y,z,ry=0,p=root)=>{const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;p.add(g);return g};
-    const picture=(draw,w,h)=>hold(canvasTexture(draw,w,h));
+    const picture=(draw,w,h)=>hold(canvasTexture(PERIOD.print(draw),w,h));
     const flat=(w,h,draw,pw,ph,x,y,z,p,glow=.12)=>{const map=picture(draw,pw,ph);return add(new THREE.PlaneGeometry(w,h),std(0xa09c90,{map,emissive:0xffffff,emissiveMap:map,emissiveIntensity:glow,roughness:.85}),x,y,z,p)};
     const live=o=>{o.traverse(m=>{m.userData.performanceDynamic=true;m.userData.noDetailCull=true});return o};
     const many=(geo,mat,n,p=root)=>{const m=new THREE.InstancedMesh(hold(geo),mat,n);m.frustumCulled=false;hold(m);p.add(m);return m};
@@ -124,18 +125,39 @@
     // ---------- Harvey's circulation ----------
     {const g=group(5.15,2.35,-Z+.02),W=2.3,H=3.5;box(W+.16,H+.16,.07,dark,0,0,.02,g);
       // Each loop leaves the heart red and comes home blue: out to a place in the body, and back beside itself.
-      const OUT={head:[[.03,.62],[.05,.95],[.03,1.2],[.0,1.38]],left:[[.03,.62],[.22,.86],[.47,.55],[.6,.1],[.68,-.22]],right:[[.0,.62],[-.24,.86],[-.47,.55],[-.6,.1],[-.68,-.22]],legL:[[.03,.5],[.05,.05],[.18,-.35],[.24,-.95],[.24,-1.5]],legR:[[.03,.5],[.02,.05],[-.14,-.35],[-.22,-.95],[-.22,-1.5]]},LUNG={a:[[.03,.6],[.2,.72],[.27,.5]],b:[[-.02,.6],[-.2,.72],[-.27,.5]]};
+      const OUT={head:[[.03,.62],[.05,.95],[.03,1.2],[.0,1.38]],left:[[.03,.62],[.25,.75],[.44,.45],[.56,.06],[.67,-.22]],right:[[.0,.62],[-.25,.75],[-.44,.45],[-.56,.06],[-.67,-.22]],legL:[[.03,.5],[.05,.05],[.18,-.35],[.24,-.95],[.24,-1.5]],legR:[[.03,.5],[.02,.05],[-.14,-.35],[-.22,-.95],[-.22,-1.5]]},LUNG={a:[[.03,.6],[.2,.72],[.27,.5]],b:[[-.02,.6],[-.2,.72],[-.27,.5]]};
       const loop=(pts,off)=>{const back=pts.slice().reverse().map(([x,y])=>[x+off,y-.03]);return curve([[.03,.55,.09],...pts.map(([x,y])=>[x,y,.09]),...back.map(([x,y])=>[x,y,.09])],true)};
       const loops=[...Object.entries(OUT).map(([k,p])=>[loop(p,k==='right'||k==='legR'?.075:-.075),false,k==='head'?6:9]),...Object.values(LUNG).map((p,i)=>[loop(p,i?.07:-.07),true,4])];
       const at=(x,y,w,h)=>[(x+W/2)/W*w,(H/2-y)/H*h];
-      const face=flat(W,H,(c,w,h)=>{const sky=c.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#12262b');sky.addColorStop(1,'#0b171b');c.fillStyle=sky;c.fillRect(0,0,w,h);
-        // a man of glass: head, trunk and limbs in thick pale strokes, one over another
-        const limb=(pts,t)=>{c.beginPath();pts.forEach(([x,y],i)=>{const p=at(x,y,w,h);i?c.lineTo(...p):c.moveTo(...p)});c.lineWidth=t*w/W;c.stroke()};
-        c.lineCap=c.lineJoin='round';for(const [col,grow] of [['#7fb3ac',.03],['#1c3a3f',0]]){c.strokeStyle=c.fillStyle=col;limb([[-.22,.72],[.22,.72]],.3+grow);limb([[0,.62],[0,.1]],.52+grow);limb([[-.06,-.1],[.06,-.1]],.44+grow);limb([[.34,.72],[.5,.35],[.62,0],[.7,-.32]],.17+grow);limb([[-.34,.72],[-.5,.35],[-.62,0],[-.7,-.32]],.17+grow);limb([[.16,-.2],[.21,-.8],[.22,-1.5],[.3,-1.58]],.24+grow);limb([[-.16,-.2],[-.21,-.8],[-.22,-1.5],[-.3,-1.58]],.24+grow);limb([[0,.9],[0,1.08]],.17+grow);const p=at(0,1.3,w,h);c.beginPath();c.ellipse(p[0],p[1],(.17+grow/2)*w/W,(.23+grow/2)*h/H,0,0,Math.PI*2);c.fill()}
-        for(const [cu] of loops){const pts=cu.getPoints(60);pts.forEach((p,i)=>{if(!i)return;const u=i/60;c.strokeStyle=u<.5?'rgba(196,66,58,.55)':'rgba(82,112,190,.6)';c.lineWidth=5;c.beginPath();c.moveTo(...at(pts[i-1].x,pts[i-1].y,w,h));c.lineTo(...at(p.x,p.y,w,h));c.stroke()})}
-      },690,1050,0,0,.06,g,.34);plaque('HARVEY’S CIRCLE','London, 1628',1.3,.32,0,-H/2-.24,.05,g);
-      const total=loops.reduce((n,l)=>n+l[2],0),drops=many(new THREE.SphereGeometry(.024,8,6),hold(new THREE.MeshBasicMaterial({color:0xffffff})),total,g),red=new THREE.Color(0xf0584a),blue=new THREE.Color(0x6f8fe8),m=new THREE.Matrix4(),p=new THREE.Vector3();live(drops);
-      const heart=group(.03,.55,.11,0,g),hm=std(0xb0302c,{emissive:0x701410,emissiveIntensity:.7,roughness:.4});ball(.075,hm,-.03,.02,0,heart,1,1,.6);ball(.075,hm,.035,.02,0,heart,1,1,.6);const tip=add(new THREE.ConeGeometry(.098,.17,14),hm,.005,-.075,0,heart);tip.rotation.z=Math.PI+.15;tip.scale.z=.6;live(heart);
+      // A copperplate, not a chart: a figure in brown ink on old paper, hatched down one side, in a landscape such as Vesalius
+      // stood his figures in, with the vessels coloured by hand. (It was a man of glass on black until the owner found him out
+      // of keeping with the rest of the library, 24 December 2026.)
+      const face=flat(W,H,(c,w,h)=>{const q=seeded(1628),ink='#4a3320',paper='#f3e9cc',k=w/W,P=(x,y)=>at(x,y,w,h);c.fillStyle=paper;c.fillRect(0,0,w,h);
+        for(let n=0;n<26;n++){const x=q()*w,y=q()*h,a=30+q()*110,g=c.createRadialGradient(x,y,2,x,y,a);g.addColorStop(0,'rgba(140,100,50,.12)');g.addColorStop(1,'rgba(140,100,50,0)');c.fillStyle=g;c.fillRect(x-a,y-a,a*2,a*2)}
+        c.strokeStyle=c.fillStyle=ink;c.lineCap=c.lineJoin='round';c.lineWidth=4;c.strokeRect(24,24,w-48,h-48);c.lineWidth=1.5;c.strokeRect(33,33,w-66,h-66);
+        const line=(pts,t,al=1)=>{c.globalAlpha=al;c.lineWidth=t;c.beginPath();pts.forEach(([x,y],n)=>{const p=P(x,y);n?c.lineTo(...p):c.moveTo(...p)});c.stroke();c.globalAlpha=1};
+        // hills, a town a long way off, and the ground he stands on
+        for(const [y,a,f] of [[-.72,.13,4],[-.98,.09,6]]){const pts=[];for(let x=-1.02;x<=1.03;x+=.05)pts.push([x,y+a*Math.sin(x*f+y*9)+.03*Math.sin(x*17)]);line(pts,2,.75);for(const [x,v] of pts)for(let n=0;n<3;n++)line([[x+n*.017,v-.02-n*.012],[x+n*.017+.03,v-.1-n*.03]],1.1,.4)}
+        for(const [x,b] of [[-.86,.1],[-.8,.17],[-.75,.08],[.82,.11],[.88,.07]])line([[x-.02,-.68],[x-.02,-.68+b],[x,-.63+b],[x+.02,-.68+b],[x+.02,-.68]],1.6,.7);
+        for(let n=0;n<150;n++){const x=-1+q()*2,y=-1.62+q()*.36;line([[x,y],[x+.05+q()*.1,y+.004]],1.2,.42)}for(let n=0;n<26;n++)line([[.22+n*.022,-1.56+.01*Math.sin(n)],[.36+n*.024,-1.5]],1.6,.55);
+        // the man: each part a run of rounds, drawn once in ink a little large and once in paper
+        const M=v=>v.map(([x,y,t])=>[-x,y,t]),arm=[[.29,.72,.115],[.44,.42,.085],[.5,.2,.072],[.6,-.02,.068],[.68,-.25,.045],[.71,-.35,.058],[.75,-.47,.022]],leg=[[.14,-.18,.18],[.2,-.5,.142],[.21,-.82,.092],[.23,-1.03,.105],[.23,-1.4,.055],[.26,-1.5,.062],[.39,-1.555,.036]],
+          parts=[leg,M(leg),arm,M(arm),[[-.29,.73,.11],[0,.77,.12],[.29,.73,.11]],[[0,.7,.24],[0,.5,.285],[0,.2,.235],[0,0,.25],[0,-.14,.285]],[[0,.8,.095],[0,1.04,.085]],[[0,1.16,.115],[0,1.23,.15],[0,1.33,.165]]],
+          along=(v,go)=>{for(let n=0;n<v.length-1;n++){const [a,b]=[v[n],v[n+1]];for(let u=0;u<1;u+=.03){const e=u*u*(3-2*u);go(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*e,b[0]-a[0],b[1]-a[1])}}},
+          round=(x,y,t)=>{const p=P(x,y);c.beginPath();c.arc(p[0],p[1],t*k,0,Math.PI*2);c.fill()};
+        for(const [col,more] of [[ink,.009],['#fdf6e0',0]]){c.fillStyle=col;for(const v of parts)along(v,(x,y,t)=>round(x,y,t+more))}
+        c.strokeStyle=ink;for(const v of parts){let n=0;along(v,(x,y,t,dx,dy)=>{const flat_=Math.abs(dx)>Math.abs(dy);if(n++%2)return;line(flat_?[[x,y-t*.5],[x+.012,y-t*.94]]:[[x+t*.36,y-.012],[x+t*.7,y-.004],[x+t*.95,y+.016]],1.3,.55);if(n%4===1&&!flat_)line([[x-t*.95,y+.01],[x-t*.66,y-.002]],1.1,.4)})}
+        // chest, ribs, knees and face, in a few strokes each
+        for(const e of [-1,1]){line([[e*.02,.5],[e*.1,.455],[e*.2,.47],[e*.25,.55]],1.6,.6);for(let n=0;n<4;n++)line([[e*.09,.36-n*.055],[e*.17,.33-n*.055],[e*.21,.36-n*.055]],1.2,.4);line([[e*.15,-.8],[e*.21,-.85],[e*.26,-.8]],1.4,.6);line([[e*.03,1.33],[e*.06,1.345],[e*.1,1.33]],2,.9);line([[e*.045,1.305],[e*.07,1.312],[e*.09,1.303]],3,.9)}
+        line([[0,.62],[0,.12]],1.2,.4);line([[.005,1.32],[.022,1.255],[-.004,1.25]],1.6,.8);line([[-.04,1.205],[0,1.198],[.042,1.207]],2,.9);for(let n=0;n<46;n++){const a=Math.PI*(-.06+1.12*n/45),x=Math.cos(a)*.16,y=1.36+Math.sin(a)*.13;line([[x,y],[x*1.14+.012*Math.sin(n*2),y+.035],[x*1.2,y-.01+.03*Math.sin(n)]],2.6,.85)}for(let n=0;n<16;n++){const x=-.085+n*.0113;line([[x,1.17-.02*Math.cos(x*20)],[x*.8,1.09-.02*Math.cos(x*14)]],2,.7)}
+        // a cloth
+        c.fillStyle=paper;c.strokeStyle=ink;c.beginPath();[[-.3,0],[-.1,-.05],[.12,-.04],[.3,.02],[.33,-.2],[.26,-.42],[.1,-.36],[-.02,-.5],[-.14,-.38],[-.3,-.44],[-.32,-.18]].forEach(([x,y],n)=>{const p=P(x,y);n?c.lineTo(...p):c.moveTo(...p)});c.closePath();c.fill();c.lineWidth=3;c.stroke();for(let n=0;n<11;n++){const x=-.27+n*.054;line([[x,-.05],[x*.9+.02*Math.sin(n),-.2],[x*.86,-.36+.05*Math.sin(n*1.7)]],1.5,.6)}
+        for(const [cu] of loops){const pts=cu.getPoints(70);for(const [t,out] of [[8,1],[4.5,0]])pts.forEach((p,n)=>{if(!n)return;const u=n/70;c.strokeStyle=out?'rgba(62,42,28,.75)':u<.5?'#a8452f':'#53708a';c.lineWidth=t;c.beginPath();c.moveTo(...P(pts[n-1].x,pts[n-1].y));c.lineTo(...P(p.x,p.y));c.stroke()})}
+        // the engraver's letters, and the title of the book
+        c.fillStyle=ink;c.textAlign='center';c.font='italic 30px Georgia';for(const [t,x,y] of [['A',.27,1.36],['B',.42,.86],['C',-.42,.86],['D',.86,-.2],['E',-.86,-.2],['F',.42,-1.1],['G',-.42,-1.1]])c.fillText(t,...P(x,y));c.font='bold 34px Georgia';c.fillText('DE MOTV CORDIS',w/2,h*.965-14)
+      },840,1278,0,0,.06,g,.12);for(const e of [-1,1]){box(.035,H,.05,brass,e*W/2,0,.05,g);box(W,.035,.05,brass,0,e*H/2,.05,g)}plaque('HARVEY’S CIRCLE','London, 1628',1.3,.32,0,-H/2-.24,.05,g);
+      const total=loops.reduce((n,l)=>n+l[2],0),drops=many(new THREE.SphereGeometry(.017,8,6),hold(new THREE.MeshBasicMaterial({color:0xffffff})),total,g),red=new THREE.Color(0xc4553a),blue=new THREE.Color(0x7a9ab4),m=new THREE.Matrix4(),p=new THREE.Vector3();live(drops);
+      const heart=group(.03,.55,.11,0,g),hm=std(0x9c4034,{roughness:.75});ball(.075,hm,-.03,.02,0,heart,1,1,.6);ball(.075,hm,.035,.02,0,heart,1,1,.6);const tip=add(new THREE.ConeGeometry(.098,.17,14),hm,.005,-.075,0,heart);tip.rotation.z=Math.PI+.15;tip.scale.z=.6;live(heart);
       let flow=0,run=0,beat=0;const place=()=>{let i=0;for(const [cu,lung,n] of loops)for(let j=0;j<n;j++){const u=((j/n+flow*(lung?2.2:1))%1+1)%1;cu.getPoint(u,p);m.makeTranslation(p.x,p.y,p.z);drops.setMatrixAt(i,m);drops.setColorAt(i,(u<.5)!==lung?red:blue);i++}drops.instanceMatrix.needsUpdate=true;if(drops.instanceColor)drops.instanceColor.needsUpdate=true};place();
       const it=pick(face,'heart','START THE HEART',me=>{run=40;beat=0;looked(me,40);showNotice('The heart gives a jump and settles to its work. Out it goes red, to the head and the hands and the feet, and home it comes dark, by way of the lungs.',9)},'The motion of the heart and blood');
       ticks.push(()=>{if(run<=0){heart.scale.setScalar(1);return}run-=DT;const was=beat;beat+=DT*1.1;const u=beat%1,push=Math.exp(-Math.pow((u-.16)/.09,2));if(near(5.15,-6,7)){if(Math.floor(was)!==Math.floor(beat))sound(62,.16,'sine',.17);if(was%1<.3&&u>=.3)sound(84,.1,'sine',.11)}

@@ -141,9 +141,9 @@ test('the hall’s maps hang clear of one another, the gallery, the pilasters an
     if(f.y1<r.gallery.y)assert(f.y0>=.99&&f.y1<r.gallery.y-.5,`${f.key} keeps to the wall between the dado and the gallery`);else assert((f.y0>r.gallery.y+1.15||f.key==='ebstorf'&&f.y0>r.galleryFloor+.2)&&f.y1<9.1,`${f.key} is above the balustrade (the Ebstorf map, 3.6 m high, above the gallery’s floor) and below the cornice`);
     for(const g of hung)if(g!==f&&g.wall===f.wall&&f.a0<g.a1&&g.a0<f.a1)assert(f.y1<g.y0||g.y1<f.y0,`${f.key} and ${g.key} do not overlap`);
     if(f.wall==='north'&&f.y1<r.gallery.y)for(const p of [-7.5,-2.5,2.5,7.5])assert(f.a1<p-.25||f.a0>p+.25,`${f.key} is between the pilasters`)}
-  // The Medicine Room's door at the south end of the east wall, the kit locker in the north-west corner.
-  const door={z:cz+d/2-2.1};for(const f of hung.filter(f=>f.wall==='east'))assert(cz-f.a1>door.z+1.4||cz-f.a0<door.z-1.4||f.y0>3.5);
-  assert(cz+r.eastShelf.z+r.eastShelf.length/2<door.z-1.4,'the mapmakers’ shelf stops short of the door');
+  // The Medicine Room's door in the middle of the east wall, the kit locker in the north-west corner.
+  const door={z:cz-.35};for(const f of hung.filter(f=>f.wall==='east'))assert(cz-f.a1>door.z+1.4||cz-f.a0<door.z-1.4||f.y0>3.5);
+  assert(cz+r.eastShelf.z-r.eastShelf.length/2>door.z+1.4,'the mapmakers’ shelf starts south of the door');
   for(const f of hung.filter(f=>f.wall==='west'))assert(cz+f.a0>cz-d/2+2.7,`${f.key} is clear of the kit locker`);
   // The reader arrives clear, and can stand 1.6 m in front of every map below the gallery.
   r.interact(interactables.find(o=>o.userData.type==='map-door'));assert(r.allowed(player.pos.x,player.pos.z));
@@ -178,8 +178,8 @@ test('the gallery can be walked: up the stair from its foot, round the ring, and
   assert(go(cx+w/2-1.2,cz-4)&&player.pos.y===0,'under the east gallery is the hall');
   player.pos.set(cx+w/2-1.2,0,s.z0-.6);assert(!r.allowed(s.x1-.3,zc),'not onto the top of the stair from the floor');
   player.pos.set((s.x0+s.x1)/2,0,s.z0-.7);assert(!r.allowed((s.x0+s.x1)/2,s.z0+.2),'not onto the stair from its side');
-  // The Medicine Room's door, under the stair's landing, is still reached from the floor.
-  player.pos.set(cx+w/2-1.1,0,cz+d/2-2.1);assert(r.allowed(cx+w/2-1.1,cz+d/2-2.1)&&r.floorAt(cx+w/2-1.1,cz+d/2-2.1)===0);
+  // Under the stair's landing, and before the Medicine Room's door, is the hall's floor.
+  for(const z of [cz+d/2-2.1,cz-.35]){player.pos.set(cx+w/2-1.1,0,z);assert(r.allowed(cx+w/2-1.1,z)&&r.floorAt(cx+w/2-1.1,z)===0)}
 });
 
 test('for teaching: five projections that stretch as they should, how maps were made, and maps from elsewhere',async()=>{
@@ -212,7 +212,9 @@ test('for teaching: five projections that stretch as they should, how maps were 
   for(const [x,z] of [[L.x,L.z],[M.x,M.z],[O.x,O.z],[Q.x,Q.z]])assert(!r.allowed(x,z),'solid');
   for(const [x,z] of [[L.x,L.z+1.1],[M.x,M.z+1.1],[O.x,O.z+1.4],[Q.x,Q.z+1.2],[O.x-1,O.z+1.4],[O.x+1,O.z+1.4]])assert(r.allowed(x,z),`a reader can stand at ${x.toFixed(1)}, ${z.toFixed(1)}`);
   for(let z=cz+d/2-1.4;z>cz-5.5;z-=.2)assert(r.allowed(cx,z)||Math.abs(z-(cz+3.2))<2.1,`the way in up the middle is clear at ${z.toFixed(1)}`);
-  for(let z=cz+d/2-1.5;z>cz+1;z-=.2){assert(r.allowed(cx+w2(r),z),`the way to the Medicine Room’s door is clear at ${z.toFixed(1)}`)}
+  for(let z=cz+d/2-1.5;z>cz-.4;z-=.2){assert(r.allowed(cx+w2(r),z),`the way to the Medicine Room’s door is clear at ${z.toFixed(1)}`)}
+  // Nothing taller than a reader's eye stands between the way in and the door: neither globe nor stair.
+  for(let u=.05;u<.95;u+=.01){const x=u*(r.room.w/2-.2),z=(d/2-2.4)+u*(-.35-(d/2-2.4));assert(Math.hypot(x-6.5,z+2)>2.2,'not behind the globe');assert(!(cx+x>r.stair.x0-.1&&cz+z>r.stair.z0-.1),'not behind the stair')}
   function w2(r){return r.room.w/2-1.6}
   assert.equal(r.teaching.lectern.z<r.stair.z0-1.5,true,'the lectern stands clear of the stair');
 });

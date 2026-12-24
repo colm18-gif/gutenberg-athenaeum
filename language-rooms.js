@@ -13,13 +13,14 @@
 // All drawn: no files, and no lights but the wing's own two. Quotations are checked by language-rooms.test.cjs.
 (function(){
   'use strict';
+  const PERIOD=window.ATHENAEUM_PERIOD||{colour:c=>c,print:d=>d,paint:(T,k,o)=>o};// period-finish.js: old pigments and prints
   // The stone on the walls is warm, so a wall's tint is its light by channel (red, green, blue), bluer than the wall looks.
   const LOOKS={
-    spanish:{wall:[1.25,1.8,3],wood:0x34566f,seat:0x9c7a48,floor:'terracotta',unit:[2.4,2.4],ceiling:'beams'},
-    portuguese:{wall:[.55,1.3,2.7],wood:0xbab7ab,seat:0x365c78,floor:'waves',unit:[2.4,1.6],ceiling:'boards'},
-    french:{wall:[.6,1.1,2.7],wood:0x9aa3a8,seat:0x6a4a60,floor:'chevron',unit:[2,1.6],ceiling:'rosette'},
+    spanish:{wall:[1.25,1.6,2.2],wood:0x34566f,seat:0x9c7a48,floor:'terracotta',unit:[2.4,2.4],ceiling:'beams'},
+    portuguese:{wall:[.8,1.2,1.85],wood:0xbab7ab,seat:0x365c78,floor:'waves',unit:[2.4,1.6],ceiling:'boards'},
+    french:{wall:[.85,1.12,1.85],wood:0x9aa3a8,seat:0x6a4a60,floor:'chevron',unit:[2,1.6],ceiling:'rosette'},
     italian:{wall:[1.05,1.2,1.15],wood:0x68503a,seat:0x41604a,floor:'marble',unit:[2,2],ceiling:'stars'},
-    latin:{wall:[.6,1.2,2.1],wood:0xb5ab8c,seat:0x6a3440,floor:'mosaic',unit:[1.5,1.5],ceiling:'plaster'},
+    latin:{wall:[.95,1.25,1.7],wood:0xb5ab8c,seat:0x6a3440,floor:'mosaic',unit:[1.5,1.5],ceiling:'plaster'},
     chinese:{wall:[1.15,1.55,2.1],wood:0x6c2c24,seat:0x2c443c,floor:'brick',unit:[2.4,2.4],ceiling:'painted'}};
   const QUOTES={
     gigantes:[2000,'¿Qué gigantes? —dijo Sancho Panza.'],molinos:[2000,'aquellos que allí se parecen no son gigantes, sino molinos de viento'],fuyades:[2000,'Non fuyades, cobardes y viles criaturas, que un solo caballero es el que os acomete.'],
@@ -73,18 +74,18 @@
     const keep=(k,v)=>{try{storage?.setItem(k,v)}catch{}},had=k=>{try{return storage?.getItem(k)||''}catch{return ''}};
     // The room's walls, woods, floor and ceiling, for international-wing.js to build with.
     function look(key,own,w=24,d=15){const L=LOOKS[key];if(!L)return null;
-      const ground=(name,unit,glow=0)=>{const [pw,ph,draw]=GROUNDS[name],map=own(canvasTexture(draw,pw,ph));map.wrapS=map.wrapT=THREE.RepeatWrapping;map.repeat?.set?.(w/unit[0],d/unit[1]);return own(new THREE.MeshStandardMaterial({map,color:0xb9b4aa,roughness:.8,emissive:0xffffff,emissiveMap:map,emissiveIntensity:glow}))};
-      return {wall:L.wall,wood:own(new THREE.MeshStandardMaterial({color:L.wood,roughness:.7})),floor:ground(L.floor,L.unit,.03),ceiling:ground(L.ceiling,GROUNDS[L.ceiling][3],.08),seat:L.seat}}
+      const ground=(name,unit,glow=0)=>{const [pw,ph,draw]=GROUNDS[name],map=own(canvasTexture(PERIOD.print(draw,{tile:true}),pw,ph));map.wrapS=map.wrapT=THREE.RepeatWrapping;map.repeat?.set?.(w/unit[0],d/unit[1]);return own(new THREE.MeshStandardMaterial({map,color:0xb9b4aa,roughness:.8,emissive:0xffffff,emissiveMap:map,emissiveIntensity:glow}))};
+      return {wall:L.wall,wood:own(new THREE.MeshStandardMaterial({color:PERIOD.colour(L.wood),roughness:.7})),floor:ground(L.floor,L.unit,.03),ceiling:ground(L.ceiling,GROUNDS[L.ceiling][3],.08),seat:PERIOD.colour(L.seat)}}
 
     function dress(key,ctx){
       const {cx,cz,own:keepThing,mark,root:parent,block:blockAt,room}=ctx,root=new THREE.Group();root.position.set(cx,0,cz);root.name='language-room-'+key;parent.add(root);
       const kept=new Set(),own=t=>{if(t&&!kept.has(t)){kept.add(t);keepThing(t)}return t};
-      const std=(color,extra={})=>own(new THREE.MeshStandardMaterial(Object.assign({color,roughness:.8},extra)));
+      const std=(color,extra={})=>own(new THREE.MeshStandardMaterial(PERIOD.paint(THREE,canvasTexture,Object.assign({color,roughness:.8},extra))));
       const clear=own(new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false})),wood=std(LOOKS[key].wood,{roughness:.7}),brass=std(0xb98d42,{metalness:.5,roughness:.35});
       const add=(geo,mat,x,y,z,p=root)=>{const m=new THREE.Mesh(own(geo),mat);m.position.set(x,y,z);p.add(m);return m};
       const box=(w,h,d,mat,x,y,z,p)=>add(new THREE.BoxGeometry(w,h,d),mat,x,y,z,p),cyl=(a,b,h,mat,x,y,z,p,seg=18)=>add(new THREE.CylinderGeometry(a,b,h,seg),mat,x,y,z,p),ball=(r,mat,x,y,z,p,sx=1,sy=1,sz=1)=>{const m=add(new THREE.SphereGeometry(r,16,12),mat,x,y,z,p);m.scale.set(sx,sy,sz);return m};
       const group=(x,y,z,ry=0,p=root)=>{const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;p.add(g);return g};
-      const picture=(draw,w,h)=>own(canvasTexture(draw,w,h));
+      const picture=(draw,w,h)=>own(canvasTexture(PERIOD.print(draw),w,h));
       const flat=(w,h,draw,pw,ph,x,y,z,p,glow=.3,extra={})=>{const map=picture(draw,pw,ph);return add(new THREE.PlaneGeometry(w,h),std(0xb0a898,{map,emissive:0xffffff,emissiveMap:map,emissiveIntensity:glow,...extra}),x,y,z,p)};
       const cut=(w,h,draw,x,y,z,p,pw=256,ph=Math.round(256*h/w))=>{const map=picture((c,W,H)=>{c.clearRect(0,0,W,H);draw(c,W,H)},pw,ph);return add(new THREE.PlaneGeometry(w,h),own(new THREE.MeshBasicMaterial({map,transparent:true,alphaTest:.02,depthWrite:false,toneMapped:false,color:0xc4beb0})),x,y,z,p)};
       const live=o=>{o.traverse(m=>{m.userData.performanceDynamic=true;m.userData.noDetailCull=true});return o};

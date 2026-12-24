@@ -138,8 +138,10 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   hall, a tiny figure with a lantern crosses it to a door not yet opened (exploration.js's `doors`) and is gone, seen only
   on the table; the first time, O'Brien's The Diamond Lens (`obscura-figure`) is left on the table's rim, found for good
   (`athenaeum-obscura-figure`; `?figure`). Its card names Edinburgh's camera obscura on Castlehill (since 1853).
-- The Medicine Room (`medicine-room.js`, x −420, z −140) is behind a door at the south end of the Map Room's east wall
-  (`?room=medicine`); `map-room.js` stops its east shelf short (`EAST_SHELF`) to leave that end of the wall clear. A history of medicine on three shelves, `medicine-physic`, `medicine-discovery` and
+- The Medicine Room (`medicine-room.js`, x −420, z −140) is behind a green door in the middle of the Map Room's east wall
+  (`?room=medicine`), between the atlas maps and the mapmakers' shelf (`EAST_SHELF`): pale jambs, a board with the staff of
+  Asclepius and a doctor's red lamp on a bracket (no light), to be seen from the way in. Until 24 December 2026 it was at the wall's
+  south end, hidden behind the stair (the owner's word): don't put it back there. A history of medicine on three shelves, `medicine-physic`, `medicine-discovery` and
   `medicine-healers` in `data/new-books.js`. In the middle, under glass, the
   facsimile of Vesalius's Fabrica of 1543 (`vesalius-book.js`) lies open at the skeletons of pages 164 and 165: its title,
   the portrait and eleven pages from Wikimedia Commons (`assets/vesalius`, chosen from a survey), named for their page in
@@ -149,7 +151,8 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   half-empty shelves, brown on brown): pale green walls, a bottle-green dado, a chequered floor, shelves cut to their books
   (with Burton, the Plague Year, Round the Red Lamp and Middlemarch, `also`). Things to use (type `medicine-use`; used first,
   then LOOK opens a card on the book, as in small-rooms.js), each from a book on the shelves: the thinking skeleton of page 164
-  at its tomb, who looks up at a reader; Harvey's circulation (START THE HEART); the Broad Street pump, whose handle comes off
+  at its tomb, who looks up at a reader; Harvey's circulation (START THE HEART), an old engraving coloured by hand since
+  24 December 2026 (the owner found the first, a glowing man of glass on black, out of keeping with the library); the Broad Street pump, whose handle comes off
   while Snow's Table I (`ATTACKS`) finishes itself on a board (its card keeps his caution that the outbreak was already
   falling); a microscope with three slides; Nightingale's sickroom window; an apothecary's drawers and a dial, WHAT AILS
   YOU? (`AILMENTS`, two authorities each; never real advice); a red lamp and night bell; Blackwell's letter; paper foxgloves.
@@ -337,7 +340,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
 - The English Reading Room furnished (`learners-furnishings.js`, `learners-furnishings.test.cjs`, 24 December 2026, the owner's
   wish: a second look at the older rooms; it was brown and bare). `learners-room.js` still builds the room, the graded shelves,
   the blackboard, the desks (their benches are now seats) and the notebook: primrose walls, a blue-green dado, a rug of letters,
-  bunting, and each case painted in its level's colour and filled out with plain bindings. Everything added is about the odd ways
+  and each case painted in its level's colour and filled out with plain bindings. Everything added is about the odd ways
   of English (type `learners-use`): a picture alphabet along the north wall (`ALPHABET`, each letter from a book chosen for the
   room; drawn in `PICTURES`; a second press opens the book); a window where the sayings come true (`SAYINGS`: PULL THE BLIND; a
   new one needs a scene in `scenes`); a sentence mill of four drums (`MILL`, 10,000 sentences: any word must fit with any other);
@@ -1136,7 +1139,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   to one underneath (by `player.pos.y`, as under the Grand Hall's gallery); `allowed` refuses a change of floor of more
   than about two steps and keeps a reader upstairs on the ring; blockers carry `up`. Up there the NOT TO SCALE maps are
   at eye level. Shelves `map-voyages` south-west of the door and `map-makers` on the east wall below; `map-lands` on
-  the west gallery, in `data/new-books.js`. The Medicine Room's door is under the stair's landing, reached from the floor.
+  the west gallery, in `data/new-books.js`. The Medicine Room's door is in the middle of the east wall below, north of the makers' shelf.
   More maps and books (18 December 2026, the owner's wish): the west wall now holds the maps drawn by hand in the order
   made (the Catalan case, Gough, Fra Mauro, Martellus, de la Cosa, Cantino, Piri Reis; ONE OF A KIND); the Ebstorf map
   (3.6 m, destroyed 1943) on the north wall and the Peutinger Table (6.75 m by 0.35, Miller's facsimile) on the east
@@ -1906,6 +1909,14 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   they passed; a barometer that brings snow, rain, fog or fair weather indoors; and a crate marked BOOTS with an Adélie penguin
   in it, out for good once found (`athenaeum-anteroom-stowaway`; `?stowaway`), who comes when sung to and keeps to `SPOTS` and
   `HOP`. No lights added, only the rooms' own brightened. Every quotation is checked by the test.
+- The period finish (`period-finish.js`, `period-finish.test.cjs`, 24 December 2026, the owner's word: the day's new rooms were out of
+  keeping with the library and too modern, the pudding and the sheep among them). `more-rooms.js`, `late-rooms.js`,
+  `language-rooms.js`, `learners-furnishings.js` and `medicine-furnishings.js` paint through `ATHENAEUM_PERIOD`: `colour` lets a colour
+  down to an old pigment, `print` tones a drawing, hatches its darks like an engraving and foxes it (`tile` for walls and floors, which
+  repeat), and `paint` gives plain surfaces a shared texture of rubbed paint. Keep to it in anything new: no poster colours, no flat
+  vector pictures, no glossy plastic, no backlit panels, no cartoon faces or eyes. Pictures should look engraved, painted or printed; things
+  should look like wood, brass, china, cloth or paper. The bunting and the rainbow desks in the English Reading Room were taken out that day
+  (its desks are oak), the sheep became a wood engraving, and the Puddin' a boiled pudding with a face in the folds of his crust.
 - **The International Wing** (door beside the visitors' book) opens on its lobby (`hub` in `ROOMS`, x −470, z 66, no
   books; `?room=international-wing`, `wing`, `lobby`): a great globe with the seven languages marked where they are spoken
   (`SPOKEN`, coasts from antipodes.js's `ATHENAEUM_LAND`), set left of the way in so nothing hides the Ukrainian door,

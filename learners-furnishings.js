@@ -10,6 +10,7 @@
 // All drawn: no files, and no light of its own. Every quotation is checked by learners-furnishings.test.cjs.
 (function(){
   'use strict';
+  const PERIOD=window.ATHENAEUM_PERIOD||{colour:c=>c,print:d=>d,paint:(T,k,o)=>o};// period-finish.js: old pigments and prints
   const TITLES={11:'Alice’s Adventures in Wonderland',12:'Through the Looking-Glass',13:'The Hunting of the Snark',16:'Peter Pan',45:'Anne of Green Gables',46:'A Christmas Carol',55:'The Wonderful Wizard of Oz',74:'The Adventures of Tom Sawyer',103:'Around the World in Eighty Days',113:'The Secret Garden',120:'Treasure Island',289:'The Wind in the Willows',514:'Little Women',1448:'Heidi',1661:'The Adventures of Sherlock Holmes',1874:'The Railway Children',2591:'Grimms’ Fairy Tales',2781:'Just So Stories'};
   // letter, word, book, the book's own words
   const ALPHABET=[
@@ -36,7 +37,7 @@
   const TWISTERS=['She sells sea shells on the sea shore.','Peter Piper picked a peck of pickled pepper.','Red lorry, yellow lorry, red lorry, yellow lorry.','A proper copper coffee pot.','Betty bought a bit of better butter.'];
   const SPEEDS=[[.6,'Slowly first'],[.95,'Now as people say it'],[1.7,'And now much too fast']];
   const PORTMANTEAU={quote:[12,'You see it’s like a portmanteau—there are two meanings packed up into one word.'],words:[['slithy','lithe','slimy','‘slithy’ means ‘lithe and slimy.’'],['mimsy','flimsy','miserable','‘mimsy’ is ‘flimsy and miserable’']]};
-  const COLOURS=['#d9663f','#e0a932','#5b9a63','#3f7fa8','#8a5a9c','#c9506a'];
+  const COLOURS=['#8c4636','#3f5a68','#a07c3c','#4f6446','#6a4a58','#7a5638'];
   const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=u=>{u=clamp(u);return u*u*(3-2*u)};
   const seeded=s=>()=>{s=(s*16807)%2147483647;return (s-1)/2147483646};
   const an=w=>/^[aeiou]/.test(w)?'An':'A';
@@ -82,14 +83,14 @@
     const {THREE,parent,room,MAT={},own,mark,block:blockAt,canvasTexture,player,showNotice=()=>{},showCard,openBook,speak=()=>false,sound=()=>{},tone=()=>{},calm=()=>false,storage=null,shown=false}=options;
     const root=new THREE.Group();root.name='learners-furnishings';root.position.set(room.cx,0,room.cz);parent.add(root);
     const X=room.w/2-.17,Z=room.d/2-.17,kept=new Set(),hold=thing=>{if(thing&&!kept.has(thing)){kept.add(thing);own(thing)}return thing};
-    const std=(color,extra={})=>hold(new THREE.MeshStandardMaterial(Object.assign({color,roughness:.8},extra)));
-    const brass=MAT.brass||std(0xc79a4a,{metalness:.5,roughness:.35}),dark=MAT.darkWood||std(0x2c1a10),oak=std(0x9a6b3c),teal=std(0x2b5563),cream=std(0xd8cba8),black=std(0x17120f),
+    const std=(color,extra={})=>hold(new THREE.MeshStandardMaterial(PERIOD.paint(THREE,canvasTexture,Object.assign({color,roughness:.8},extra))));
+    const brass=MAT.brass||std(0xc79a4a,{metalness:.5,roughness:.35}),dark=MAT.darkWood||std(0x2c1a10),oak=std(0x9a6b3c),teal=std(0x3c5650),cream=std(0xd8cba8),black=std(0x17120f),
       clear=hold(new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
     const add=(geo,mat,x,y,z,p=root)=>{const m=new THREE.Mesh(hold(geo),mat);m.position.set(x,y,z);p.add(m);return m};
     const box=(w,h,d,mat,x,y,z,p)=>add(new THREE.BoxGeometry(w,h,d),mat,x,y,z,p);
     const cyl=(a,b,h,mat,x,y,z,p,seg=16)=>add(new THREE.CylinderGeometry(a,b,h,seg),mat,x,y,z,p);
     const group=(x,y,z,ry=0,p=root)=>{const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;p.add(g);return g};
-    const picture=(draw,w,h)=>hold(canvasTexture(draw,w,h));
+    const picture=(draw,w,h)=>hold(canvasTexture(PERIOD.print(draw),w,h));
     const flat=(w,h,draw,pw,ph,x,y,z,p,glow=.14,extra={})=>{const map=picture(draw,pw,ph);return add(new THREE.PlaneGeometry(w,h),std(0xb0a898,{map,emissive:0xffffff,emissiveMap:map,emissiveIntensity:glow,...extra}),x,y,z,p)};
     // A drawn thing with nothing round it: a cat, a pig, a cloud.
     const cut=(w,h,draw,x,y,z,p,pw=256,ph=Math.round(256*h/w))=>{const map=picture((c,W,H)=>{c.clearRect(0,0,W,H);draw(c,W,H)},pw,ph);return add(new THREE.PlaneGeometry(w,h),hold(new THREE.MeshBasicMaterial({map,transparent:true,alphaTest:.02,depthWrite:false,toneMapped:false,color:0xd8d2c4})),x,y,z,p)};
@@ -102,11 +103,10 @@
     const pick=(meshes,key,title,author,action,use)=>{const p={key,use};p.data={type:'learners-use',key,title,author,action,pick:p,performanceDynamic:true,noDetailCull:true};for(const m of [].concat(meshes))mark(m,p.data);picks.push(p);return p};
     const fade=k=>1-Math.exp(-DT*k),obj=new THREE.Object3D(),rand=Math.random;
 
-    // ---------- the painted room: a rug of letters, bunting, and something on every desk ----------
-    {const rug=flat(9.4,6.4,(c,W,H)=>{c.fillStyle='#274a63';c.fillRect(0,0,W,H);c.strokeStyle='#e0b54e';c.lineWidth=10;c.strokeRect(22,22,W-44,H-44);c.strokeStyle='#d9663f';c.lineWidth=6;c.strokeRect(112,112,W-224,H-224);c.fillStyle='#315a75';c.fillRect(118,118,W-236,H-236);
+    // ---------- the painted room: a rug of letters, and something on every desk ----------
+    {const rug=flat(9.4,6.4,(c,W,H)=>{c.fillStyle='#2c3a40';c.fillRect(0,0,W,H);c.strokeStyle='#c09a50';c.lineWidth=10;c.strokeRect(22,22,W-44,H-44);c.strokeStyle='#d9663f';c.lineWidth=6;c.strokeRect(112,112,W-224,H-224);c.fillStyle='#384a50';c.fillRect(118,118,W-236,H-236);
         c.textAlign='center';c.font='bold 58px Georgia';const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),per=2*(W-134+H-134);L.forEach((l,i)=>{let d=(i+.5)/26*per,x,y;const w=W-134,h=H-134;if(d<w){x=d;y=0}else if((d-=w)<h){x=w;y=d}else if((d-=h)<w){x=w-d;y=h}else{d-=w;x=0;y=h-d}c.fillStyle=COLOURS[i%6];c.beginPath();c.arc(67+x,67+y,36,0,7);c.fill();c.fillStyle='#fff6df';c.fillText(l,67+x,87+y)})},1410,960,0,.012,.7,root,.05);rug.rotation.x=-Math.PI/2;
-      const tri=new THREE.BufferGeometry();tri.setAttribute('position',new THREE.Float32BufferAttribute([-.13,0,0,0,-.3,0,.13,0,0],3));tri.setAttribute('normal',new THREE.Float32BufferAttribute([0,0,1,0,0,1,0,0,1],3));
-      const N=34,flags=many(tri,std(0xffffff,{side:THREE.DoubleSide,roughness:1}),N*2),col=new THREE.Color();for(const s of [-1,1])for(let i=0;i<N;i++){const z=-6.4+i*12.8/(N-1),k=(i%11)/11;obj.position.set(s*(X-.06),4.86-.34*Math.sin(k*Math.PI),z);obj.rotation.set(0,-s*Math.PI/2,0);obj.scale.setScalar(1);obj.updateMatrix();const n=(s<0?0:N)+i;flags.setMatrixAt(n,obj.matrix);flags.setColorAt(n,col.set(COLOURS[i%6]))}
+      const col=new THREE.Color();
       const page=picture((c,W,H)=>{c.fillStyle='#efe6cf';c.fillRect(0,0,W,H);c.strokeStyle='#9fb6c4';c.lineWidth=1.5;for(let y=22;y<H;y+=16){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}c.strokeStyle='#33425e';c.lineWidth=2;const q=seeded(5);for(let y=20;y<H-30;y+=16){c.beginPath();c.moveTo(12,y);for(let x=12;x<W-14-q()*60;x+=5)c.lineTo(x,y-q()*8);c.stroke()}},192,144),q=seeded(9);
       const copy=many(new THREE.PlaneGeometry(.44,.32),std(0xb8b0a0,{map:page}),6),pots=many(new THREE.CylinderGeometry(.045,.04,.1,10),teal,6),pens=many(new THREE.CylinderGeometry(.008,.008,.19,6),std(0xffffff),18),wells=many(new THREE.CylinderGeometry(.04,.045,.05,10),black,6);
       [-3,0,3].flatMap(x=>[-.6,2].map(z=>[x,z])).forEach(([x,z],i)=>{const put=(m,n,dx,y,dz,rx=0,ry=0,rz=0)=>{obj.position.set(x+dx,y,z+dz);obj.rotation.set(rx,ry,rz);obj.updateMatrix();m.setMatrixAt(n,obj.matrix)};put(copy,i,-.05,.992,.1,-Math.PI/2,0,(q()-.5)*.4);put(pots,i,.55,1.036,-.22);put(wells,i,-.55,1.01,-.25);for(let k=0;k<3;k++){put(pens,i*3+k,.55+(k-1)*.018,1.1,-.22+(q()-.5)*.03,(q()-.5)*.35,0,(k-1)*-.2);pens.setColorAt(i*3+k,col.set(COLOURS[(i+k*2)%6]))}})}
