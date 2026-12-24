@@ -291,14 +291,16 @@
 
     // ---------- 10. Stopped clocks ----------
     const wound=new Set(load('athenaeum-stopped-clocks',[]));
-    function clockFace(spec){return canvasTexture((c,w,h)=>{const r=w/2;c.fillStyle=spec.ebony?'#121010':'#efe6cf';c.beginPath();c.arc(r,r,r-2,0,7);c.fill();c.strokeStyle=spec.ebony?'#8a7550':'#3a2a18';c.lineWidth=6;c.beginPath();c.arc(r,r,r-8,0,7);c.stroke();
+    const dials=[];
+    function clockFace(spec,pointed=true){return canvasTexture((c,w,h)=>{const r=w/2;c.fillStyle=spec.ebony?'#121010':'#efe6cf';c.beginPath();c.arc(r,r,r-2,0,7);c.fill();c.strokeStyle=spec.ebony?'#8a7550':'#3a2a18';c.lineWidth=6;c.beginPath();c.arc(r,r,r-8,0,7);c.stroke();
       c.fillStyle=spec.ebony?'#c9b27a':ink;c.font='bold 26px Georgia';c.textAlign='center';c.textBaseline='middle';const R=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];R.forEach((n,i)=>{const a=i/12*Math.PI*2;c.fillText(n,r+Math.sin(a)*(r-36),r-Math.cos(a)*(r-36))});
-      const hand=(a,len,wd)=>{c.lineWidth=wd;c.lineCap='round';c.beginPath();c.moveTo(r,r);c.lineTo(r+Math.sin(a)*len,r-Math.cos(a)*len);c.stroke()};c.strokeStyle=spec.ebony?'#d8c08a':'#1a120a';
+      const hand=(a,len,wd)=>{c.lineWidth=wd;c.lineCap='round';c.beginPath();c.moveTo(r,r);c.lineTo(r+Math.sin(a)*len,r-Math.cos(a)*len);c.stroke()};if(!pointed)return;c.strokeStyle=spec.ebony?'#d8c08a':'#1a120a';
       hand(((spec.h%12)+spec.m/60)/12*Math.PI*2,r*.48,9);hand(spec.m/60*Math.PI*2,r*.72,5);c.fillStyle=c.strokeStyle;c.beginPath();c.arc(r,r,8,0,7);c.fill()},256,256)}
     for(const spec of CLOCKS){const g=new THREE.Group();g.position.set(spec.x,spec.y??3.05,spec.z);g.rotation.y=spec.yaw;scene.add(g);
       const caseMat=spec.ebony?new THREE.MeshStandardMaterial({color:0x0c0a09,roughness:.35,metalness:.1}):dark,info={type:'stopped-clock',key:spec.key,title:spec.title,author:spec.text,action:'LOOK'};
       mark(add(g,new THREE.CylinderGeometry(.42,.42,.09,28),caseMat,0,0,.04),info).rotation.x=Math.PI/2;add(g,new THREE.TorusGeometry(.4,.03,6,28),brass,0,0,.09);
-      mark(add(g,new THREE.CircleGeometry(.36,28),new THREE.MeshStandardMaterial({map:clockFace(spec),roughness:.6}),0,0,.091),info);
+      const face=mark(add(g,new THREE.CircleGeometry(.36,28),new THREE.MeshStandardMaterial({map:clockFace(spec),roughness:.6}),0,0,.091),info);
+      dials.push({spec,group:g,face,bare:()=>clockFace(spec,false)});/* new-year.js moves their hands for a minute, once a year */
       add(g,new THREE.BoxGeometry(.06,.5,.04),caseMat,0,.55,.02);}
     function readClock(d){if(wound.has(d.key))return;wound.add(d.key);save('athenaeum-stopped-clocks',[...wound]);
       if(CLOCKS.every(c=>wound.has(c.key))){setTimeout(()=>{showNotice('Twenty to nine, six o’clock and midnight. For a moment every clock in the library holds its breath; then they all go on.',9);[784,659,523,392].forEach((f,i)=>setTimeout(()=>sound(f,1.1,'sine',.05),i*420))},2600);analytics?.track?.('Secret Found',{secret:'stopped-clocks'})}
@@ -381,7 +383,7 @@
     const timeTitle=()=>`Tonight, ${moonName()}.`;
     return {update,interact,onSelect,doorLeak,planOverlay,blocks,timeTitle,dimFor,moonPhase,moonName,
       anteroom:{contains:anteContains,allowed:anteAllowed,floorAt:(x,z)=>anteContains(x,z)?0:null,enter:enterAnteroom,leave:leaveAnteroom,build:buildAnteroom,room:ANTE,locker:LOCKER,get built(){return !!ante}},
-      doors:DOORS,hints:HINTS,margins:MARGINS,clocks:CLOCKS,departures:DEPARTURES,draughts:DRAUGHTS,tube:TUBE,get route(){return route.slice()},get porter(){return {...walk,group:porter}},get floorGrid(){return floorGrid},grid:GRID,startPorter:()=>startPorter(0),capsule,openCapsule,mapLocker,takeHint,routeTo,known:place=>placeKnown(place)};
+      doors:DOORS,hints:HINTS,margins:MARGINS,clocks:CLOCKS,dials,departures:DEPARTURES,draughts:DRAUGHTS,tube:TUBE,get route(){return route.slice()},get porter(){return {...walk,group:porter}},get floorGrid(){return floorGrid},grid:GRID,startPorter:()=>startPorter(0),capsule,openCapsule,mapLocker,takeHint,routeTo,known:place=>placeKnown(place)};
   };
   Object.assign(window.createExploration,{gridPath,smoothPath,SHELF_PLACES,CLOCKS,CONRAD,DOORS,HINTS,MARGINS,TREASURES,DEPARTURES,DRAUGHTS,dimFor,moonPhase});
 })();

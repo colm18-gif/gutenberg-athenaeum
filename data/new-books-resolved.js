@@ -4383,6 +4383,10 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 62414,
    "words": 10743
   },
+  "In Memoriam": {
+   "id": 70950,
+   "words": 20484
+  },
   "Don Quijote [es]": {
    "id": 2000,
    "words": 383633

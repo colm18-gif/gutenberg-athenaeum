@@ -129,7 +129,7 @@
       const {ctx,master}=audio()||{};if(!ctx||loading)return false;
       const mine=++generation;loading=item;
       decode(item.key,ctx).then(buffer=>{if(mine!==generation)return;loading=null;
-        if(home||playing||listening()||!outside()){wait=between(40,80);return}
+        if(home&&!item.anyway||playing||listening()||!outside()){wait=between(40,80);return}
         const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain(),pan=ctx.createStereoPanner?.();
         source.buffer=buffer;filter.type='lowpass';filter.frequency.value=700;gain.gain.value=0;source.connect(filter).connect(gain);
         if(pan){gain.connect(pan).connect(master);const t=ctx.currentTime,from=random()<.5?-.9:.9;if(item.kind==='sleigh'){pan.pan.setValueAtTime(from,t);pan.pan.linearRampToValueAtTime(-from,t+buffer.duration)}else pan.pan.value=item.kind==='bells'?-.4:.1}else gain.connect(master);
@@ -142,6 +142,9 @@
     function finish(source){if(!current||current.source!==source)return;const c=current;current=null;for(const n of [c.source,c.filter,c.gain,c.pan])try{n?.disconnect()}catch(e){}wait=asked?between(12,20):between(90,170);label()}
     function hush(seconds=1.5){generation++;loading=null;if(!current)return;const {ctx}=audio()||{},c=current;
       if(c.leaving)return;c.leaving=true;try{c.gain.gain.cancelScheduledValues(ctx.currentTime);c.gain.gain.setTargetAtTime(0,ctx.currentTime,seconds/3);c.source.stop(ctx.currentTime+seconds)}catch(e){finish(c.source)}}
+
+    // The bells for midnight on New Year's Eve (new-year.js), whether or not the singers have gone home.
+    function ring(){if(playing||muted()||lowBandwidth()||listening())return false;hush(.6);return begin({kind:'bells',key:'scrooge-bells',anyway:true})}
 
     // ---------- the records ----------
     let playing=false,side=-1,disc=null,discGain=null,discFilter=null,discSource=null;
@@ -192,6 +195,6 @@
     // The gramophone's plate turns while a record is on it.
     function update(t,dt){if(playing&&platter)platter.rotation.y-=dt*4.6}
     label();
-    return {tick,update,interact,root,get playing(){return playing?RECORDS[side]:null},get outside(){return current},get home(){return home},get wait(){return wait},stop,hush};
+    return {tick,update,interact,root,ring,get playing(){return playing?RECORDS[side]:null},get outside(){return current},get home(){return home},get wait(){return wait},stop,hush};
   };
 })();
