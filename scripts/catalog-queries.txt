@@ -1,37 +1,41 @@
-# The cinema: public-domain films on Commons, and books about the pictures on Gutenberg.
-film? Voyage dans la Lune 1902
-film? Frankenstein 1910 Edison
-film? Alice in Wonderland 1903
-film? Nosferatu 1922
-film? Jekyll Hyde 1920
-film? Lost World 1925
-film? Great Train Robbery 1903
-film? Phantom of the Opera 1925
-film? Twenty Thousand Leagues 1916
-film? Melies
-film? Dovzhenko Earth 1930
-film? Zvenyhora
-film? Little Nemo 1911 McCay
-film? Gertie the Dinosaur
-film? Arrival of a Train Lumiere
-film? A Christmas Carol 1910
-film? Sherlock Jr 1924
-film? Cabinet of Dr Caligari
-film? Rip Van Winkle 1896
-film? Kingdom of the fairies Melies
-film? Robinson Crusoe Melies
-film? Gulliver Melies
-film? Treasure Island 1920
-film? Peter Pan 1924
-film? Oliver Twist 1922
-film? Hunchback of Notre Dame 1923
-film? Last of the Mohicans 1920
-film? Scrooge 1901
-film? Tell-Tale Heart 1928
-film? Fall of the House of Usher 1928
-Art of the Moving Picture ; Lindsay
-Photoplay ; Münsterberg
-Motion Pictures ; Croy
-Moving Pictures ; Talbot
-Photoplay ; 
-Cinema|Kinematograph|Moving Picture|Motion Picture|Photoplay ; 
+# A dinosaur room: what was known of extinct animals in the nineteenth and early twentieth centuries.
+Extinct Monsters|Creatures of Other Days ; Hutchinson
+Extinct Animals ; Lankester
+Dinosaur ; 
+Animals of the Past|Creatures of Other Days ; Lucas
+Dragons of the Air ; Seeley
+Megalosaur|Iguanodon|Ichthyosaur|Plesiosaur|Pterodactyl|Mammoth|Mastodon|Fossil ; 
+World before the Deluge|Earth before the Deluge ; Figuier
+Medals of Creation|Wonders of Geology|Thoughts on a Pebble ; Mantell
+Geology and Mineralogy|Reliquiae ; Buckland
+Theory of the Earth|Revolutions ; Cuvier
+; Owen, Richard
+; Hawkins, Thomas
+; Hugh Miller|Miller, Hugh
+; Osborn, Henry Fairfield
+; Marsh, Othniel
+; Cope, E
+; Sternberg, Charles
+Life of a Fossil Hunter ; Sternberg
+; Knipe
+Nebula to Man ; 
+; Matthew, William Diller
+Vestiges ; Chambers
+; Huxley, Thomas
+On the Trail of Ancient Man ; Andrews
+Before Adam|Pellucidar|Land That Time Forgot|People that Time Forgot|Out of Time ; 
+Prehistoric ; 
+Paleontolog|Palaeontolog ; 
+Ancient Life|Ancient Animals|Past Life ; 
+commons? Benjamin Waterhouse Hawkins Crystal Palace dinosaurs
+commons? Duria Antiquior De la Beche
+commons? Charles R. Knight dinosaur
+commons? Iguanodon Mantell 1825 teeth
+commons? Mary Anning plesiosaur letter
+commons? dinner in the Iguanodon model 1853
+commons? Bernissart Iguanodon Dollo 1882
+commons? Marsh Brontosaurus restoration 1896
+commons? Riou Earth before the Deluge Iguanodon Megalosaurus
+commons? Diplodocus Carnegie 1905 Natural History Museum
+commons? Heinrich Harder Tiere der Urwelt
+commons? Buckland Megalosaurus jaw 1824
