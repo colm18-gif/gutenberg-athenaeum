@@ -20,7 +20,7 @@ const FULL = 1400, THUMB = 220;
 // 1661, 2852, 55, 829, 16, 2591, 113, 114 (no illustrated HTML). With pictures, not yet chosen from: 236 (the Jungle
 // Book: the 1894 drawings mixed with the Detmolds' plates of 1908, and Edward Detmold died in 1957), 74 and 76 (True
 // Williams's Tom Sawyer and Kemble's Huckleberry Finn), 19033 and 19337.
-export const SURVEY = [];
+export const SURVEY = [39723, 42584, 19302, 38013, 62414, 57178, 35316];
 
 // Chosen pictures, by the library's book number: `from` is the Gutenberg number whose HTML they are in (the book's own
 // unless said), and `images` their src as the HTML gives it.

@@ -1,41 +1,17 @@
-# A dinosaur room: what was known of extinct animals in the nineteenth and early twentieth centuries.
-Extinct Monsters|Creatures of Other Days ; Hutchinson
-Extinct Animals ; Lankester
-Dinosaur ; 
-Animals of the Past|Creatures of Other Days ; Lucas
-Dragons of the Air ; Seeley
-Megalosaur|Iguanodon|Ichthyosaur|Plesiosaur|Pterodactyl|Mammoth|Mastodon|Fossil ; 
-World before the Deluge|Earth before the Deluge ; Figuier
-Medals of Creation|Wonders of Geology|Thoughts on a Pebble ; Mantell
-Geology and Mineralogy|Reliquiae ; Buckland
-Theory of the Earth|Revolutions ; Cuvier
-; Owen, Richard
-; Hawkins, Thomas
-; Hugh Miller|Miller, Hugh
-; Osborn, Henry Fairfield
-; Marsh, Othniel
-; Cope, E
-; Sternberg, Charles
-Life of a Fossil Hunter ; Sternberg
-; Knipe
-Nebula to Man ; 
-; Matthew, William Diller
-Vestiges ; Chambers
-; Huxley, Thomas
-On the Trail of Ancient Man ; Andrews
-Before Adam|Pellucidar|Land That Time Forgot|People that Time Forgot|Out of Time ; 
-Prehistoric ; 
-Paleontolog|Palaeontolog ; 
-Ancient Life|Ancient Animals|Past Life ; 
-commons? Benjamin Waterhouse Hawkins Crystal Palace dinosaurs
-commons? Duria Antiquior De la Beche
-commons? Charles R. Knight dinosaur
-commons? Iguanodon Mantell 1825 teeth
-commons? Mary Anning plesiosaur letter
-commons? dinner in the Iguanodon model 1853
-commons? Bernissart Iguanodon Dollo 1882
-commons? Marsh Brontosaurus restoration 1896
-commons? Riou Earth before the Deluge Iguanodon Megalosaurus
-commons? Diplodocus Carnegie 1905 Natural History Museum
-commons? Heinrich Harder Tiere der Urwelt
-commons? Buckland Megalosaurus jaw 1824
+# The dinosaur gallery: sources for its cards, and pictures on Commons.
+page https://en.wikipedia.org/wiki/Crystal_Palace_Dinosaurs
+page https://en.wikipedia.org/wiki/Dinner_in_the_Iguanodon
+page https://en.wikipedia.org/wiki/Benjamin_Waterhouse_Hawkins
+page https://en.wikipedia.org/wiki/Elasmosaurus
+page https://en.wikipedia.org/wiki/Mary_Anning
+page https://en.wikipedia.org/wiki/Iguanodon
+commons? Crystal Palace dinosaurs 1854
+commons? Waterhouse Hawkins studio Sydenham
+commons? Dinner Iguanodon
+commons? Duria Antiquior
+commons? Charles Knight Laelaps
+commons? Charles Knight Brontosaurus 1897
+commons? Riou Iguanodon Megalosaurus
+commons? Mary Anning portrait Tray
+commons? Cope Elasmosaurus 1869
+commons? Joseph Smit Extinct Monsters
