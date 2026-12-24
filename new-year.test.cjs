@@ -50,7 +50,7 @@ test('the card is up from New Year’s Eve to Twelfth Night, and its verses are 
   const resolved={};vm.runInNewContext(fs.readFileSync('data/new-books-resolved.js','utf8'),{window:resolved});
   const id=Number(fs.readFileSync('data/new-books-resolved.js','utf8').match(/"In Memoriam"\s*:\s*\{?[^\d]*(\d+)/)?.[1]);assert.ok(id,'In Memoriam is on the shelves');
   const loose=`texts/pg${id}.txt`,raw=fs.existsSync(loose)?fs.readFileSync(loose,'utf8'):zlib.gunzipSync(fs.readFileSync(`texts/bundled-gzip/pg${id}.txt.gz`)).toString('utf8');
-  const plain=s=>s.replace(/[_\s]+/g,' ').replace(/[’‘]/g,"'").toLowerCase();for(const l of N.VERSE)assert.ok(plain(raw).includes(plain(l)),l);
+  const plain=s=>s.replace(/[_\s]+/g,' ').replace(/[’‘]/g,"'").toLowerCase();const at=raw.toLowerCase().indexOf('wild bells');for(const l of N.VERSE)assert.ok(plain(raw).includes(plain(l)),`${l} — the book has: ${raw.slice(at-40,at+420)}`);
 });
 
 test('it is wired in: the stopped clocks, the bells outside and the notice on the board',()=>{

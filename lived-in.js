@@ -223,7 +223,7 @@ window.createLivedIn=function({THREE,scene,interactables,canvasTexture,bookMater
     mesh(geo(new THREE.PlaneGeometry(.9,.14)),std({map:head,roughness:.8}),0,BOARD.h/2+.14,.03,g);
     const pin=std({color:0xa8281e,roughness:.4});
     for(const n of NOTICES){const tex=canvasTexture((c,W,H)=>{c.fillStyle=n.paper;c.fillRect(0,0,W,H);c.fillStyle='#2a221a';c.textAlign='center';
-        if(n.chess)drawChess(c,W,H);else{c.font=`bold ${Math.round(W/9.5)}px Georgia,serif`;c.fillText(n.head,W/2,H*.24);c.font=`italic ${Math.round(W/12)}px Georgia,serif`;n.lines.forEach((l,i)=>c.fillText(l,W/2,H*(.44+i*.16)))}},
+        if(n.chess)drawChess(c,W,H);else{/* a heading too long for its paper is squeezed, not cut off */c.font=`bold ${Math.round(W/9.5)}px Georgia,serif`;c.fillText(n.head,W/2,H*.24,W*.88);c.font=`italic ${Math.round(W/12)}px Georgia,serif`;n.lines.forEach((l,i)=>c.fillText(l,W/2,H*(.44+i*.16),W*.9))}},
         256,Math.round(256*n.h/n.w));own.push(tex);
       const sheet=mesh(geo(new THREE.PlaneGeometry(n.w,n.h)),std({map:tex,roughness:.95}),n.at[0],n.at[1],.025,g);sheet.rotation.z=n.tilt;
       look(sheet,{title:n.card.title,author:'A notice on the board',action:'READ',act:()=>n.card.go?showCard({label:'Go',note:'',...n.card}):showNotice(`${n.card.title}. ${n.card.text}${n.card.note?` ${n.card.note}`:''}`,n.chess?14:9)});
