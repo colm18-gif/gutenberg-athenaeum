@@ -20,7 +20,7 @@ const FULL = 1400, THUMB = 220;
 // 1661, 2852, 55, 829, 16, 2591, 113, 114 (no illustrated HTML). With pictures, not yet chosen from: 236 (the Jungle
 // Book: the 1894 drawings mixed with the Detmolds' plates of 1908, and Edward Detmold died in 1957), 74 and 76 (True
 // Williams's Tom Sawyer and Kemble's Huckleberry Finn), 19033 and 19337.
-export const SURVEY = [39723, 42584, 19302, 38013, 62414, 57178, 35316];
+export const SURVEY = [];
 
 // Chosen pictures, by the library's book number: `from` is the Gutenberg number whose HTML they are in (the book's own
 // unless said), and `images` their src as the HTML gives it.
@@ -33,6 +33,10 @@ export const CHOSEN = {
   // edition (28885). Tenniel's are not in any of Gutenberg's illustrated HTML editions surveyed; his Looking-Glass (12)
   // comes from Commons instead (scripts/fetch-maps.mjs, tenniel-*).
   11: { from: 28885, images: ['images/f0002-image.jpg', 'images/p0022-insert2.jpg', 'images/p0028-insert2.jpg', 'images/p0036-insert2.jpg', 'images/p0050-insert2.jpg', 'images/p0070-insert2.jpg', 'images/p0074-insert2.jpg', 'images/p0084-insert2.jpg', 'images/p0100-insert2.jpg', 'images/p0116-insert2.jpg', 'images/p0132-insert2.jpg', 'images/p0140-insert2.jpg', 'images/p0158-insert2.jpg'] },
+  // Extinct Monsters: Joseph Smit's plates, and Dollo's Iguanodon (the Dinosaur Gallery). Owen's guide to the Crystal
+  // Palace's monsters: its woodcuts of the park and of the bones inside the beasts. Both in the library's own editions.
+  42584: { images: ['images/plate_ii.png', 'images/plate_iii.png', 'images/plate_iv.png', 'images/plate_vi.png', 'images/plate_vii.png', 'images/fig_21.png', 'images/plate_ix.png', 'images/plate_x.png', 'images/plate_xi.png'] },
+  62414: { images: ['images/p00.jpg', 'images/p00b.jpg', 'images/p02.jpg', 'images/p03.jpg', 'images/p04.jpg', 'images/p05.jpg'] },
   // Treasure Island: Louis Rhead's drawings, in the library's own edition (120; its front matter names him, no year): the
   // map, two of the colour plates, chapter heads and full pages. A page drawing's larger copy is named without the m.
   120: { images: ['images/0028.jpg', 'images/0041a.jpg', 'images/0114m.jpg', 'images/0153.jpg', 'images/0201.jpg', 'images/0219.jpg', 'images/0226m.jpg', 'images/0251m.jpg', 'images/0301.jpg', 'images/0317.jpg'] },

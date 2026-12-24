@@ -12,6 +12,8 @@ window.ATHENAEUM_BOOK_PICTURES=(()=>{
   const looking='John Tenniel’s drawings of 1871, as printed in Macmillan’s edition (London, 1907): whole pages of the copy in Polona, the National Library of Poland’s digital library, on Wikimedia Commons. Public domain.';
   // A page photographed whole, fetched from Commons by scripts/fetch-maps.mjs into assets/pictures (pictures.json).
   const t=(key,title,caption)=>({src:`assets/pictures/tenniel-${key}.jpg`,kicker:'',title,caption,credit:looking,commons:true});
+  const smit='Joseph Smit, for H. N. Hutchinson’s Extinct Monsters (Chapman & Hall, fifth edition), from the library’s own edition, Project Gutenberg eBook #42584. Public domain.';
+  const park='A wood engraving from Richard Owen’s guide of 1854 to the monsters at the Crystal Palace, the library’s own edition, Project Gutenberg eBook #62414. Public domain.';
   const list={
     11:[
       p(11,'f0002-image.jpg','Alice','The frontispiece: Rackham’s Alice, signed and dated 1907.',alice),
@@ -75,7 +77,22 @@ window.ATHENAEUM_BOOK_PICTURES=(()=>{
       p(1661,'illus214a.jpg','The Adventure of the Engineer’s Thumb','Colonel Lysander Stark swears Victor Hatherley to secrecy.',holmes,'“‘NOT A WORD TO A SOUL’”'),
       p(1661,'illus250a.jpg','The Adventure of the Noble Bachelor','Lord St. Simon takes his leave of the supper Holmes has laid.',holmes,'“‘I WILL WISH YOU ALL A VERY GOOD NIGHT.’”'),
       p(1661,'illus278a.jpg','The Adventure of the Beryl Coronet','Holmes confronts Sir George Burnwell over the missing stones.',holmes,'“I CLAPPED A PISTOL TO HIS HEAD”'),
-      p(1661,'illus292a.jpg','The Adventure of the Copper Beeches','Violet Hunter meets Holmes and Watson at Winchester.',holmes,'“‘I AM SO DELIGHTED THAT YOU HAVE COME’”')]
+      p(1661,'illus292a.jpg','The Adventure of the Copper Beeches','Violet Hunter meets Holmes and Watson at Winchester.',holmes,'“‘I AM SO DELIGHTED THAT YOU HAVE COME’”')],
+    42584:[
+      p(42584,'plate_xi.jpg','Triceratops','The horned dinosaur of the American West, on legs that sprawl a little.',smit,'A GIGANTIC HORNED DINOSAUR, TRICERATOPS PRORSUS. Length about 25 feet.'),
+      p(42584,'plate_ii.jpg','Ichthyosaurus','The fish-lizards at sea. Smit redrew this plate for a later edition, to give them the tail-fin that had been found in the meantime.',smit,'FISH-LIZARDS. Ichthyosaurus communis.'),
+      p(42584,'plate_iii.jpg','Plesiosaurus','The long-necked sea-lizard, with pterodactyls going over at sunrise.',smit,'PTERODACTYLS. LONG-NECKED SEA-LIZARD. CUTTLE-FISH OR BELEMNITE. Plesiosaurus dolichodeirus. Length 22 feet.'),
+      p(42584,'plate_iv.jpg','Brontosaurus','One on the bank and one in the water, where it was then thought to need to be.',smit,'A GIGANTIC DINOSAUR, BRONTOSAURUS EXCELSUS. Length nearly 60 feet.'),
+      p(42584,'plate_vi.jpg','Megalosaurus','At its dinner, with its tail on the ground. At the Crystal Palace it had walked on four legs.',smit,'A CARNIVOROUS DINOSAUR, MEGALOSAURUS BUCKLANDI. Length about 25 feet.'),
+      p(42584,'plate_vii.jpg','Iguanodon','Up on its hind legs since the finds at Bernissart, and with its horn moved to its thumb.',smit,'A GIGANTIC DINOSAUR, IGUANODON BERNISSARTENSIS. Length about 30 feet.'),
+      p(42584,'plate_ix.jpg','Scelidosaurus','The armoured dinosaur of Dorset, sitting up. It is now thought to have gone on all fours.',smit,'AN ARMOURED DINOSAUR, SCELIDOSAURUS HARRISONI. Length 12 feet or more.'),
+      p(42584,'plate_x.jpg','Stegosaurus','With one row of plates down its back. It had two, set alternately.',smit,'A GIGANTIC ARMOURED DINOSAUR, STEGOSAURUS UNGULATUS. Length about 30 feet.')],
+    62414:[
+      p(62414,'p00.jpg','A plan of the islands','The Geological Islands in the lake at the Crystal Palace, with the ages of the earth laid out along the shore.',park),
+      p(62414,'p00b.jpg','The Secondary Island','The monsters on their island, with the Crystal Palace on the hill behind.',park),
+      p(62414,'p02.jpg','Megalosaurus','The beast on four legs, with the few bones that were known drawn in where they were thought to go.',park),
+      p(62414,'p03.jpg','Plesiosaurus','The sea-lizard with its skeleton inside it.',park),
+      p(62414,'p05.jpg','Labyrinthodon','The creature Owen took for something like a giant frog. Kipps and Ann sit by it in Wells’s novel.',park)]
   };
   return list;
 })();
