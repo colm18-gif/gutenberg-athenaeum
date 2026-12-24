@@ -20,6 +20,11 @@ test('plain things wear rubbed paint; glass, metal and pictures do not, and pict
 
 test('every furnished room paints through it, and it loads first',()=>{
   const html=fs.readFileSync('index.html','utf8'),at=f=>html.indexOf(`startupScript('${f}')`);
-  for(const f of ['more-rooms.js','late-rooms.js','language-rooms.js','learners-furnishings.js','medicine-furnishings.js']){assert.ok(at('period-finish.js')>0&&at('period-finish.js')<at(f),f);const s=fs.readFileSync(f,'utf8');assert.match(s,/PERIOD\./);if(f!=='more-rooms.js'){assert.match(s,/PERIOD\.paint\(THREE,canvasTexture/);assert.match(s,/PERIOD\.print\(draw\)/)}}
+  for(const f of ['more-rooms.js','late-rooms.js','language-rooms.js','learners-furnishings.js','medicine-furnishings.js','small-rooms.js','time-laboratory.js']){assert.ok(at('period-finish.js')>0&&at('period-finish.js')<at(f),f);const s=fs.readFileSync(f,'utf8');assert.match(s,/PERIOD\./);if(f!=='more-rooms.js'){assert.match(s,/PERIOD\.paint\(THREE,canvasTexture/);assert.match(s,/PERIOD\.print\(draw\)/)}}
   assert.doesNotMatch(fs.readFileSync('period-finish.js','utf8'),/PointLight|SpotLight|fetch\(/);
+});
+
+test('every picture a theme room hangs is in the library',()=>{
+  const game=fs.readFileSync('game.js','utf8'),art=[...game.matchAll(/art:\[[^\]]*'(assets\/[^']+)'\]/g)].map(m=>m[1]);assert.ok(art.length>=6);
+  for(const file of art)assert.ok(fs.existsSync(file),file);
 });
