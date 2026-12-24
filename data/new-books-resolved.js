@@ -1,7 +1,7 @@
 // Written by scripts/new-books.mjs (the "New books" workflow): the checked Gutenberg number and word count of
 // each book in data/new-books.js, keyed by title. Books listed as missing could not be found. Do not edit by hand.
 window.ATHENAEUM_NEW_BOOKS_RESOLVED={
- "updated": "2026-12-20",
+ "updated": "2026-12-24",
  "books": {
   "The Moonstone": {
    "id": 155,
@@ -4270,6 +4270,114 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "A Journey Round My Room": {
    "id": 62519,
    "words": 20221
+  },
+  "Essay on the Theory of the Earth": {
+   "id": 62918,
+   "words": 138123
+  },
+  "Thoughts on a Pebble": {
+   "id": 62871,
+   "words": 16818
+  },
+  "The Medals of Creation": {
+   "id": 62891,
+   "words": 254032
+  },
+  "A Pictorial Atlas of Fossil Remains": {
+   "id": 64434,
+   "words": 52568
+  },
+  "The Old Red Sandstone": {
+   "id": 63923,
+   "words": 96205
+  },
+  "The Testimony of the Rocks": {
+   "id": 28248,
+   "words": 156674
+  },
+  "Account of the Skeleton of the Mammoth": {
+   "id": 48915,
+   "words": 8796
+  },
+  "Remarks on some fossil impressions in the sandstone rocks of Connecticut River": {
+   "id": 34056,
+   "words": 9810
+  },
+  "The World Before the Deluge": {
+   "id": 39723,
+   "words": 153396
+  },
+  "Extinct Monsters": {
+   "id": 42584,
+   "words": 84752
+  },
+  "Dragons of the Air": {
+   "id": 35316,
+   "words": 57045
+  },
+  "The Ornithosauria": {
+   "id": 52655,
+   "words": 52257
+  },
+  "Lectures on Evolution": {
+   "id": 2629,
+   "words": 20678
+  },
+  "The Rise and Progress of Palaeontology": {
+   "id": 2628,
+   "words": 5242
+  },
+  "The Ancient Life History of the Earth": {
+   "id": 14279,
+   "words": 136636
+  },
+  "The life of a fossil hunter": {
+   "id": 57178,
+   "words": 71273
+  },
+  "Hunting dinosaurs in the bad lands of the Red Deer River": {
+   "id": 77814,
+   "words": 56912
+  },
+  "Dinosaurs, with Special Reference to the American Museum Collections": {
+   "id": 19302,
+   "words": 30496
+  },
+  "Animals of the Past": {
+   "id": 38013,
+   "words": 47018
+  },
+  "Australasian Fossils": {
+   "id": 59074,
+   "words": 61521
+  },
+  "The Lenape Stone": {
+   "id": 45853,
+   "words": 22525
+  },
+  "The Land That Time Forgot": {
+   "id": 551,
+   "words": 37660
+  },
+  "The People That Time Forgot": {
+   "id": 552,
+   "words": 38993
+  },
+  "Out of Time’s Abyss": {
+   "id": 553,
+   "words": 36240
+  },
+  "Pellucidar": {
+   "id": 605,
+   "words": 58088
+  },
+  "Before Adam": {
+   "id": 310,
+   "words": 39926
+  },
+  "Geology and Inhabitants of the Ancient World": {
+   "id": 62414,
+   "words": 10743
   },
   "Don Quijote [es]": {
    "id": 2000,
