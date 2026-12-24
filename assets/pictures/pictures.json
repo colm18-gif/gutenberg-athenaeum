@@ -1079,17 +1079,6 @@
   "description": "Sherlock Holmes and Doctor Watson. Published in The Adventure of Silver Blaze , which appeared in The Strand Magazine in December 1892, with the caption \"HOLMES GAVE ME A SKETCH OF THE EVENTS.\"",
   "credit": "Strand Magazine"
  },
- "chance-gorget": {
-  "file": "Rembrandt Portrait of a man with a steel gorget.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Rembrandt_Portrait_of_a_man_with_a_steel_gorget.jpg",
-  "width": 1155,
-  "height": 1400,
-  "artist": "anonymous",
-  "date": "1644 date QS:P571,+1644-00-00T00:00:00Z/9",
-  "licence": "Public domain",
-  "description": "Portrait of a man with a steel gorget",
-  "credit": "https://www.metmuseum.org/"
- },
  "chance-forty": {
   "file": "Rembrandt Portrait of a 40-year-old Man.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Rembrandt_Portrait_of_a_40-year-old_Man.jpg",
@@ -1111,28 +1100,6 @@
   "licence": "Public domain",
   "description": "Portrait of an unknown scholar (also known as ‘The Auctioneer’)",
   "credit": "https://www.metmuseum.org/"
- },
- "chance-glass": {
-  "file": "Rembrandt - Man with a Magnifying Glass - WGA19194.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Man_with_a_Magnifying_Glass_-_WGA19194.jpg",
-  "width": 1124,
-  "height": 1400,
-  "artist": "Rembrandt",
-  "date": "1660s date QS:P,+1660-00-00T00:00:00Z/8",
-  "licence": "Public domain",
-  "description": "Portrait of a Man label QS:Lit,\"Ritratto di un uomo\" label QS:Lhu,\"Férfi portré\" label QS:Let,\"Mehe portree\" label QS:Lca,\"Retrat d'un home\" label QS:Lcy,\"Portread o Ddyn\" label QS:Lpt,\"Retrato de um homem\" label QS:Lfa,\"چهرهٔ یک مرد\" label QS:Lda,\"Portræt af en mand\" label QS:Lro,\"Portret de bărbat\" label QS:Lja,\"男の肖像\" label QS:Les,\"Retrato de un hombre\" label QS:Lpl,\"Portret mężczyzny\" label QS:",
-  "credit": "Unknown source Unknown source"
- },
- "chance-plume": {
-  "file": "Rembrandt - Portrait of a man in a gorget holding a plumed hat.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Portrait_of_a_man_in_a_gorget_holding_a_plumed_hat.jpg",
-  "width": 1132,
-  "height": 1400,
-  "artist": "Follower of Rembrandt",
-  "date": "between 1645 and 1649 date QS:P571,+1645-00-00T00:00:00Z/8,P1319,+1645-00-00T00:",
-  "licence": "Public domain",
-  "description": "This image is available from the Netherlands Institute for Art History under digital ID 58709 .",
-  "credit": "https://www.metmuseum.org/collection/the-collection-online/search/437410"
  },
  "chance-veil": {
   "file": "Rogier van der Weyden, Portrait of a Lady, c. 1460, NGA 51.jpg",
@@ -1156,17 +1123,6 @@
   "description": "",
   "credit": "The Yorck Project (2002) 10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH. ISBN : 3936122202 ."
  },
- "chance-ruff": {
-  "file": "Bildnis einer Frau (Frans Hals)-WUS03380.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Bildnis_einer_Frau_(Frans_Hals)-WUS03380.jpg",
-  "width": 1183,
-  "height": 1400,
-  "artist": "Frans Hals",
-  "date": "ca. 1632/35",
-  "licence": "Public domain",
-  "description": "Portrait of a Woman",
-  "credit": "Wuselig"
- },
  "chance-hals053": {
   "file": "Frans Hals 053.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Frans_Hals_053.jpg",
@@ -1189,18 +1145,7 @@
   "description": "",
   "credit": "www.rijksmuseum.nl : Home : Info : Pic"
  },
- "chance-kulmbach": {
-  "file": "Hans Süß von Kulmbach - Bildnis eines jungen Mannes.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Hans_S%C3%BC%C3%9F_von_Kulmbach_-_Bildnis_eines_jungen_Mannes.jpg",
-  "width": 1140,
-  "height": 1400,
-  "artist": "Hans von Kulmbach",
-  "date": "15 th century or 16 th century",
-  "licence": "Public domain",
-  "description": "",
-  "credit": "Metropolitan Museum of Art, online collection (The Met object ID 436834)"
- },
- "chance-memling": {
+ "chance-biagio": {
   "file": "Portrait of a Young Man MET DP161258.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_Young_Man_MET_DP161258.jpg",
   "width": 1015,
@@ -1210,39 +1155,6 @@
   "licence": "CC0",
   "description": "Portrait of a Young Man – painting by Biagio d'Antonio (MET, 32.100.68)",
   "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art . See the Image and Data Resources Open Access Policy"
- },
- "chance-young": {
-  "file": "Portrait of a Young Man MET DP250560.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_Young_Man_MET_DP250560.jpg",
-  "width": 979,
-  "height": 1400,
-  "artist": "Cosimo Tura",
-  "date": "1470s date QS:P,+1470-00-00T00:00:00Z/8",
-  "licence": "CC0",
-  "description": "",
-  "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art . See the Image and Data Resources Open Access Policy"
- },
- "chance-fan": {
-  "file": "Rembrandt, Portret van een jonge vrouw met waaier, 1633, Metropolitan Museum of Art, New York City – unframed.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Rembrandt,_Portret_van_een_jonge_vrouw_met_waaier,_1633,_Metropolitan_Museum_of_Art,_New_York_City_%E2%80%93_unframed.jpg",
-  "width": 1115,
-  "height": 1400,
-  "artist": "Rembrandt",
-  "date": "1633",
-  "licence": "Public domain",
-  "description": "Pendant of File:Rembrandt - Portrait of a Man Rising from his Chair - 1633.jpg",
-  "credit": "www.metmuseum.org : Home : Info"
- },
- "chance-uccle": {
-  "file": "Frans Hals - portrait of a woman - Uccle.JPG",
-  "page": "https://commons.wikimedia.org/wiki/File:Frans_Hals_-_portrait_of_a_woman_-_Uccle.JPG",
-  "width": 1047,
-  "height": 1400,
-  "artist": "Frans Hals",
-  "date": "circa 1644 date QS:P571,+1644-00-00T00:00:00Z/9,P1480,Q5727902",
-  "licence": "Public domain",
-  "description": "Uccle, Belgium Paintings Oil on canvas 84.3 by 68 cm",
-  "credit": "Photo of Seymour Slive Frans Hals , 1970-1974, Vol. III, cat. no. 170 (as by Frans Hals); according to Claus Grimm Frans Hals: Das Gesamtwerk , 1989, (as workshop of Frans Hals)"
  },
  "chance-ghirlandaio": {
   "file": "Davide Ghirlandaio - Three-quarter Portrait of a Young Man - 86 - Gemäldegalerie.jpg",

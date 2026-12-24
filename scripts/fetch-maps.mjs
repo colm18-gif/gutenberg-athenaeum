@@ -223,22 +223,15 @@ export const PICTURES = [
   { key: 'spitzweg-bookworm', files: ['Carl Spitzweg - Der Bücherwurm (Museum Georg Schäfer).jpg', 'Carl Spitzweg 021.jpg', 'Spitzweg-Bücherwurm.jpg'], search: 'Spitzweg Bücherwurm', minSize: 900 },
   // The way into the Consulting Room (game.js hiddenEvidenceCase, 19 December 2026, the owner's wish): Paget's Holmes.
   { key: 'paget-holmes', files: ['Paget holmes.png', 'Strand paget.jpg', 'Sherlock Holmes Paget.jpg'], search: 'Paget Holmes Strand', exclude: /watson|moriarty|reichenbach|hound|statue|actor|gillette|rathbone|brett/i, minSize: 500 },
-  // Sitters nobody can name, cut in three for the way into the Room of Chance (chance-room.js), 24 December 2026.
-  { key: 'chance-gorget', file: "Rembrandt Portrait of a man with a steel gorget.jpg", full: 1400 },
+  // Eight sitters, cut in four for the way into the Room of Chance (chance-room.js), 24 December 2026. chance-sitters.jpg is the
+  // sheet the entrance uses, made from these by hand: eyes and mouths brought level, two turned to face the same way.
   { key: 'chance-forty', file: "Rembrandt Portrait of a 40-year-old Man.jpg", full: 1400 },
   { key: 'chance-auctioneer', file: "Rembrandt The Auctioneer.jpg", full: 1400 },
-  { key: 'chance-glass', file: "Rembrandt - Man with a Magnifying Glass - WGA19194.jpg", full: 1400 },
-  { key: 'chance-plume', file: "Rembrandt - Portrait of a man in a gorget holding a plumed hat.jpg", full: 1400 },
   { key: 'chance-veil', file: "Rogier van der Weyden, Portrait of a Lady, c. 1460, NGA 51.jpg", full: 1400 },
   { key: 'chance-sicilian', file: "Antonello da Messina 057.jpg", full: 1400 },
-  { key: 'chance-ruff', file: "Bildnis einer Frau (Frans Hals)-WUS03380.jpg", full: 1400 },
   { key: 'chance-hals053', file: "Frans Hals 053.jpg", full: 1400 },
   { key: 'chance-hals028', file: "Frans Hals 028.jpg", full: 1400 },
-  { key: 'chance-kulmbach', file: "Hans Süß von Kulmbach - Bildnis eines jungen Mannes.jpg", full: 1400 },
-  { key: 'chance-memling', file: "Portrait of a Young Man MET DP161258.jpg", full: 1400 },
-  { key: 'chance-young', file: "Portrait of a Young Man MET DP250560.jpg", full: 1400 },
-  { key: 'chance-fan', file: "Rembrandt, Portret van een jonge vrouw met waaier, 1633, Metropolitan Museum of Art, New York City – unframed.jpg", full: 1400 },
-  { key: 'chance-uccle', file: "Frans Hals - portrait of a woman - Uccle.JPG", full: 1400 },
+  { key: 'chance-biagio', file: "Portrait of a Young Man MET DP161258.jpg", full: 1400 },
   { key: 'chance-ghirlandaio', file: "Davide Ghirlandaio - Three-quarter Portrait of a Young Man - 86 - Gemäldegalerie.jpg", full: 1400 },
 ];
 

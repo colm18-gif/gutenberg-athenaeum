@@ -1,18 +1,37 @@
-# Old portraits of people nobody can name, for the way into the Room of Chance (chance-room.js).
-commons? "Portrait of an Unknown Man" painting
-commons? "Portrait of an Unknown Woman" painting 17th century
-commons? "Portrait of a Man" Rembrandt Metropolitan
-commons? "Portrait of a Man" Frans Hals
-commons? "Portrait of a Woman" Frans Hals
-commons? "Portrait of a Woman" 1630s ruff painting
-commons? "Portrait of an old woman" painting Dutch 17th century
-commons? "Portrait of a young man" Metropolitan Museum painting 15th century
-commons? "Portrait of a man in a turban" van Eyck
-commons? "Portrait of a Lady" van der Weyden
-commons? "Portrait of a Man" Moroni
-commons? "Portrait of a Woman" Ghirlandaio OR Memling OR Christus
-commons? "Portrait of a Gentleman" 18th century painting unknown sitter
-commons? "Portrait of a Lady" 18th century painting unknown sitter
-commons? "Tronie" Rijksmuseum
-commons? "Portrait of a cleric" painting
-commons? "Portrait of an officer" unknown sitter painting
+# The cinema: public-domain films on Commons, and books about the pictures on Gutenberg.
+film? Voyage dans la Lune 1902
+film? Frankenstein 1910 Edison
+film? Alice in Wonderland 1903
+film? Nosferatu 1922
+film? Jekyll Hyde 1920
+film? Lost World 1925
+film? Great Train Robbery 1903
+film? Phantom of the Opera 1925
+film? Twenty Thousand Leagues 1916
+film? Melies
+film? Dovzhenko Earth 1930
+film? Zvenyhora
+film? Little Nemo 1911 McCay
+film? Gertie the Dinosaur
+film? Arrival of a Train Lumiere
+film? A Christmas Carol 1910
+film? Sherlock Jr 1924
+film? Cabinet of Dr Caligari
+film? Rip Van Winkle 1896
+film? Kingdom of the fairies Melies
+film? Robinson Crusoe Melies
+film? Gulliver Melies
+film? Treasure Island 1920
+film? Peter Pan 1924
+film? Oliver Twist 1922
+film? Hunchback of Notre Dame 1923
+film? Last of the Mohicans 1920
+film? Scrooge 1901
+film? Tell-Tale Heart 1928
+film? Fall of the House of Usher 1928
+Art of the Moving Picture ; Lindsay
+Photoplay ; Münsterberg
+Motion Pictures ; Croy
+Moving Pictures ; Talbot
+Photoplay ; 
+Cinema|Kinematograph|Moving Picture|Motion Picture|Photoplay ; 

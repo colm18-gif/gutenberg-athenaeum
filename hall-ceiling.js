@@ -1,4 +1,4 @@
-// The Grand Hall's ceiling (11 December 2026, the owner's wish): a coffered ceiling of walnut ribs and gilt rosettes, and
+// The Grand Hall's ceiling (11 December 2026, the owner's wish): a coffered ceiling of walnut ribs and ivory plaster, and
 // in its middle, between the four central beams, the night sky over Waterford as it is now. The bright stars and their
 // figures are computed for the real time from their catalogue positions (J2000; precession since is under half a
 // degree), as if the roof were off and the night clear; the faint dust and the Milky Way are drawn by the library. A few
@@ -69,6 +69,13 @@
   ];
   const nearestCell=(x,z)=>{const i=Math.max(0,Math.min(COLS-1,Math.floor((x-X0)/CW))),j=Math.max(0,Math.min(Math.round((Z_LAST-Z_FIRST)/ROW)-1,Math.round((z-Z_FIRST)/ROW-.5)));return {i,j,x:X0+CW*(i+.5),z:Z_FIRST+ROW*(j+.5)}};
 
+  // The plaster both ceilings wear: ivory, in low relief, a leaf rosette in a moulded frame.
+  const L={ground:'#cfc6ae',line:'#877752',leaf:'#a39570',eye:'#74836a',glow:0x3c3c3f};
+  function plaster(c,W,H){c.fillStyle=L.ground;c.fillRect(0,0,W,H);c.strokeStyle=L.line;c.lineWidth=W*.03;c.strokeRect(W*.09,H*.09,W*.82,H*.82);c.lineWidth=W*.008;c.strokeRect(W*.15,H*.15,W*.7,H*.7);
+      for(const [a,b] of [[.21,.21],[.79,.21],[.21,.79],[.79,.79]]){c.fillStyle=L.leaf;c.beginPath();c.arc(W*a,H*b,W*.022,0,7);c.fill()}
+      c.translate(W/2,H/2);for(let k=0;k<8;k++){c.save();c.rotate(k*Math.PI/4);c.fillStyle=k%2?L.leaf:L.eye;c.beginPath();c.ellipse(0,-W*.13,W*(k%2?.03:.045),W*.11,0,0,7);c.fill();c.restore()}
+      c.fillStyle=L.line;c.beginPath();c.arc(0,0,W*.05,0,7);c.fill()}
+
   window.createHallCeiling=function({THREE,scene,interactables,canvasTexture,showNotice,now=()=>new Date(),random=Math.random}){
     const parts=[],mark=o=>{o.userData.hallCeiling=true;return o};
     const add=o=>{mark(o);scene.add(o);parts.push(o);return o};
@@ -77,7 +84,7 @@
     const cells=[];for(let i=0;i<COLS;i++)for(let z=Z_FIRST+ROW/2;z<Z_LAST;z+=ROW){const x=X0+CW*(i+.5);if(Math.abs(x)<SKY.x&&Math.abs(z)<SKY.z)continue;if(!clearOfStair(x,z))continue;cells.push({x,z})}
     const signCells=new Map();for(const s of SIGNS){const c=nearestCell(s[1],s[2]);const cell=cells.find(k=>Math.abs(k.x-c.x)<.01&&Math.abs(k.z-c.z)<.01);if(cell&&!cell.sign){cell.sign=s;signCells.set(s[0],cell)}}
     // Ribs: walnut, with a gilt bead where they meet the panels.
-    const rib=new THREE.MeshStandardMaterial({color:0x46352a,roughness:.6,emissive:0x120d09});
+    const rib=new THREE.MeshStandardMaterial({color:0x54483a,roughness:.6,emissive:0x0e0c09});
     const ribAlongZ=new THREE.InstancedMesh(new THREE.BoxGeometry(.18,.3,ROW),rib,(COLS+1)*Math.ceil((Z_LAST-Z_FIRST)/ROW)),ribAlongX=new THREE.InstancedMesh(new THREE.BoxGeometry(CW,.3,.18),rib,COLS*(Math.round((Z_LAST-Z_FIRST)/ROW)+1));
     let a=0,b=0;const has=new Set(cells.map(k=>`${Math.round(k.x*100)},${Math.round(k.z*100)}`)),cellAt=(x,z)=>has.has(`${Math.round(x*100)},${Math.round(z*100)}`);
     // A rib wherever a coffer lies on either side of it.
@@ -86,13 +93,11 @@
     ribAlongZ.count=a;ribAlongX.count=b;for(const r of [ribAlongZ,ribAlongX]){r.instanceMatrix.needsUpdate=true;r.computeBoundingSphere();add(r)}
     const gilt=new THREE.MeshStandardMaterial({color:0xc9a04a,metalness:.75,roughness:.35,emissive:0x2e2008});
     for(const [w,d,x,z] of [[SKY.x*2+.44,.3,0,-SKY.z],[SKY.x*2+.44,.3,0,SKY.z],[.3,SKY.z*2,-SKY.x,0],[.3,SKY.z*2,SKY.x,0]]){const f=new THREE.Mesh(new THREE.BoxGeometry(w,.36,d),gilt);f.position.set(x,Y-.18,z);add(f)}
-    // The rosettes are old, dull gilt on deep blue (23 December 2026): bright, a hundred of them drowned the sky and the signs.
-    // The panels: a rosette on a dark ground in each, drawn once and instanced; a little glow of their own so they
-    // read from the floor, and the hall's lamps on top.
-    const panelTex=canvasTexture((c,W,H)=>{c.fillStyle='#1b2739';c.fillRect(0,0,W,H);c.strokeStyle='#4a4334';c.lineWidth=W*.035;c.strokeRect(W*.08,H*.08,W*.84,H*.84);c.lineWidth=W*.01;c.strokeRect(W*.15,H*.15,W*.7,H*.7);
-      c.translate(W/2,H/2);c.fillStyle='#6d6248';for(let k=0;k<8;k++){c.save();c.rotate(k*Math.PI/4);c.beginPath();c.ellipse(0,-W*.13,W*.045,W*.12,0,0,7);c.fill();c.restore()}
-      c.fillStyle='#8c7a50';c.beginPath();c.arc(0,0,W*.06,0,7);c.fill();c.strokeStyle='#6d6248';c.lineWidth=W*.012;c.beginPath();c.arc(0,0,W*.26,0,7);c.stroke()},256,256);
-    const panelMat=new THREE.MeshStandardMaterial({map:panelTex,emissiveMap:panelTex,emissive:0x363636,roughness:.8});
+    // The panels: the ivory plaster of the wings' ceilings (24 December 2026, the owner's wish; they were gilt on deep blue,
+    // and with the walnut round them the whole ceiling read as brown). Drawn once and instanced; a little glow of their own
+    // so they read from the floor, and the hall's lamps on top.
+    const panelTex=canvasTexture(plaster,256,256);
+    const panelMat=new THREE.MeshStandardMaterial({map:panelTex,emissiveMap:panelTex,emissive:L.glow,roughness:.9});
     const plain=cells.filter(k=>!k.sign),panels=new THREE.InstancedMesh(new THREE.PlaneGeometry(CW-.18,ROW-.18),panelMat,plain.length);
     plain.forEach((k,i)=>{panels.setMatrixAt(i,m.compose(p.set(k.x,Y-.005,k.z),q,one))});panels.instanceMatrix.needsUpdate=true;panels.computeBoundingSphere();add(panels);
     // The signed coffers: each its own mesh, raised to the ceiling from a point lower down, so the hall's focus finds it
@@ -114,7 +119,7 @@
     };
     const PICK_Y=5,signs=[];
     for(const cell of cells.filter(k=>k.sign)){const [key,,,emblem,title,where]=cell.sign;
-      const tex=canvasTexture((c,W,H)=>{c.fillStyle='#1f2a2c';c.fillRect(0,0,W,H);c.strokeStyle='#7a5c2c';c.lineWidth=W*.035;c.strokeRect(W*.08,H*.08,W*.84,H*.84);
+      const tex=canvasTexture((c,W,H)=>{c.fillStyle=L.ground;c.fillRect(0,0,W,H);c.strokeStyle=L.line;c.lineWidth=W*.03;c.strokeRect(W*.09,H*.09,W*.82,H*.82);
         c.translate(W/2,H/2);c.fillStyle='#5a1a1e';c.beginPath();c.arc(0,0,W*.36,0,7);c.fill();c.strokeStyle='#d4ab55';c.lineWidth=W*.03;c.beginPath();c.arc(0,0,W*.36,0,7);c.stroke();
         c.fillStyle='#e8c46e';c.strokeStyle='#e8c46e';c.lineWidth=8;c.lineCap='round';c.scale(W/512*1.3,W/512*1.3);DRAW[emblem](c)},256,256);
       const geo=new THREE.PlaneGeometry(CW-.18,ROW-.18);geo.rotateX(Math.PI/2);geo.translate(0,Y-.006-PICK_Y,0);
@@ -171,14 +176,10 @@
   // like the hall's: walnut beams and ribs under plaster panels, and in the middle of each a painted roundel in a gilt
   // ring, a compass rose for the west wing and an open book in laurel for the east. No lights.
   const WING={y:7.985,x:28,z:-2,w:18,d:24,cols:8,rows:12,round:3.62};
-  const L={ground:'#cfc6ae',line:'#877752',leaf:'#a39570',eye:'#74836a',glow:0x3c3c3f};
   window.createWingCeilings=function({THREE,scene,interactables,canvasTexture,showNotice}){
     const {y,w,d,cols,rows,round}=WING,cw=w/cols,row=d/rows,parts=[],roundels=[],m=new THREE.Matrix4(),q=new THREE.Quaternion(),flat=new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI/2,0,0)),v=(a,b,c)=>new THREE.Vector3(a,b,c);
     const walnut=new THREE.MeshStandardMaterial({color:0x54483a,roughness:.6,emissive:0x0e0c09}),gilt=new THREE.MeshStandardMaterial({color:0xb8944a,metalness:.7,roughness:.4,emissive:0x2a1e0a});
-    const panelTex=canvasTexture((c,W,H)=>{c.fillStyle=L.ground;c.fillRect(0,0,W,H);c.strokeStyle=L.line;c.lineWidth=W*.03;c.strokeRect(W*.09,H*.09,W*.82,H*.82);c.lineWidth=W*.008;c.strokeRect(W*.15,H*.15,W*.7,H*.7);
-      for(const [a,b] of [[.21,.21],[.79,.21],[.21,.79],[.79,.79]]){c.fillStyle=L.leaf;c.beginPath();c.arc(W*a,H*b,W*.022,0,7);c.fill()}
-      c.translate(W/2,H/2);for(let k=0;k<8;k++){c.save();c.rotate(k*Math.PI/4);c.fillStyle=k%2?L.leaf:L.eye;c.beginPath();c.ellipse(0,-W*.13,W*(k%2?.03:.045),W*.11,0,0,7);c.fill();c.restore()}
-      c.fillStyle=L.line;c.beginPath();c.arc(0,0,W*.05,0,7);c.fill()},256,256);
+    const panelTex=canvasTexture(plaster,256,256);
     const panelMat=new THREE.MeshStandardMaterial({map:panelTex,emissiveMap:panelTex,emissive:L.glow,roughness:.9});
     const ringIn=(c,R)=>{c.fillStyle='#23453a';c.beginPath();c.arc(0,0,R,0,7);c.fill();c.fillStyle='#e0d6ba';c.beginPath();c.arc(0,0,R*.84,0,7);c.fill();c.strokeStyle='#c9a04a';for(const [r,t] of [[.97,.012],[.86,.018],[.8,.006]]){c.lineWidth=R*t;c.beginPath();c.arc(0,0,R*r,0,7);c.stroke()}};
     const PAINT={

@@ -728,9 +728,16 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   (`athenaeum-food-timmins`; `?timmins`). The brief's other rooms
   are not built: add them one at a time, each with its own shelf, and keep to cards that say only what the books and
   sound history support (the spices-hid-rotten-meat story is a myth; a test keeps it off the cards).
-- The Room of Chance (`chance-room.js`, x 500, z 60, clear of the Moon at x 340, z 30) is behind a small crooked portrait
-  in the Restricted Catalogue, on its south wall west of the case of ciphers (x 40.2, z 7.72, facing north; moved there
+- The Room of Chance (`chance-room.js`, x 500, z 60, clear of the Moon at x 340, z 30) is behind a portrait on four boards
+  in the Restricted Catalogue, against its south wall west of the case of ciphers (x 39.95, facing north; moved there
   from the east wing's east wall on 20 December 2026, the owner's wish: that wall was crowded) (`?room=chance`): forty-two books shuffled afresh on each visit, a table, and a plaque, NO ORDER GOVERNS THESE SHELVES.
+  Its way in (24 December 2026, the owner's wish: a small brown picture, easily passed by): a tall case, A SITTER DRAWN BY
+  LOT, with a portrait whose crown, eyes, mouth and collar are on separate boards, each cut from one of eight real old
+  paintings (`SITTERS`, `chance-*` in `scripts/fetch-maps.mjs`; `assets/pictures/chance-sitters.jpg` is the sheet made from
+  them by hand, eyes and mouths level at 38% and 55% of each 512 by 672 tile, two mirrored). A board turns by itself now
+  and then while a reader is near (never with less motion); the brass handle turns all four, and by the seventh turn at
+  the latest all agree, when LOOK CLOSELY opens the whole painting. The picture is the door: the leaf swings out on a
+  painted, lamplit passage. No lights. Real paintings, not drawn faces: keep it so. One sitter may be known, so nothing says they all are nameless.
 - The Uncatalogued (`uncatalogued-room.js`, x 1400, z −250) is behind a plain planked door marked UNCATALOGUED in the west
   wall of the staff Sorting Room (`after-dark-expansion.js`, x −180, z −24; the door at x −193.72, z −26.4, between the
   service shelves and the hand truck; `?room=uncatalogued`, `estate`, `heaps`, `piles`, `unsorted`): a house's library
@@ -1527,8 +1534,8 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   standing lamp left on between the north window seats (a lit shade and a pool), which SWITCH OFF puts out for the night
   (`athenaeum-lamp-left-on`). Traces of other readers here are invented, like the rest.
 - The Grand Hall's ceiling (`hall-ceiling.js`, 11 December 2026, the owner's wish; `hall-ceiling.test.cjs`): built at
-  startup, no lights. Coffers between the old beams (fifteen across, rows of 2.25 m; walnut ribs and a gilt rosette in
-  each, InstancedMeshes, skipped over the roof stair's head), and in the middle, between the four central beams, a
+  startup, no lights. Coffers between the old beams (fifteen across, rows of 2.25 m; walnut ribs and, since 24 December 2026, the wings' own ivory plaster panel in
+  each, `plaster`, InstancedMeshes, skipped over the roof stair's head), and in the middle, between the four central beams, a
   gilt-framed opening on the sky over Waterford as it is now: the bright stars and their figures (`FIGURES`, J2000
   catalogue positions) placed for the real time (`altAz`; the zenith in the middle, north to the north wall, east to the
   right of a reader facing north, `onCeiling`), redrawn every minute, with their names; the faint stars and the Milky Way
@@ -1752,8 +1759,8 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   high, they had hidden both.
   Once all is built, `publicFinish` in game.js hands whatever stands in the hall and wings lighter woods and bottle-green
   leather in place of the shared `MAT` ones (`public-woods.test.cjs`); a thing built there later must ask for them itself
-  (`publicFinish.get(MAT.darkWood)`). The window seats' cushions are mustard, and the ceiling's plain coffers dull gilt on deep
-  blue, so the sky and the doors' signs stand out. The wings' ceilings are coffered too (`createWingCeilings` in
+  (`publicFinish.get(MAT.darkWood)`). The window seats' cushions are mustard, and the ceiling's coffers ivory plaster like the
+  wings' (24 December 2026, the owner's wish: as gilt on deep blue under walnut it read as brown), round the sky, which stays. The wings' ceilings are coffered too (`createWingCeilings` in
   hall-ceiling.js; painted a plain blue for a few hours that day, they looked like open sky, the owner's word: don't put it
   back): walnut ribs under ivory plaster panels, with a painted roundel in the middle of each, a compass rose in the west
   (true overhead) and an open book in laurel in the east. No lights.
