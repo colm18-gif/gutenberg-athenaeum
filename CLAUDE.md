@@ -14,7 +14,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   (`styles.css?v=` in `index.html`): bump it whenever the stylesheet changes, or readers keep the old one from their cache.
 - Rooms behind doors (`evening-room.js`, `learners-room.js`, `periodicals-room.js`, `international-wing.js`,
   `crusoe-island.js`, `mars.js`, `poe-room.js`, `house-of-wisdom.js`, `irish-room.js`, `map-room.js`, `medicine-room.js`, `set-texts-room.js`,
-  `austen-room.js`, `burns-room.js`, `cinema-room.js`, `canada-room.js`, `long-corridor.js`, `basque-room.js`, `dickinson-room.js`, `gulliver-room.js`, `nemo-room.js`, `within-room.js`, `naturalist-room.js`, `forest.js`, `walden.js`, `uncatalogued-room.js`, `bindery-room.js`, `camera-obscura.js`, `railway-room.js`)
+  `austen-room.js`, `burns-room.js`, `cinema-room.js`, `dinosaur-room.js`, `canada-room.js`, `long-corridor.js`, `basque-room.js`, `dickinson-room.js`, `gulliver-room.js`, `nemo-room.js`, `within-room.js`, `naturalist-room.js`, `forest.js`, `walden.js`, `uncatalogued-room.js`, `bindery-room.js`, `camera-obscura.js`, `railway-room.js`)
   are built only when the reader approaches and freed ~25 s after they leave. So are the Room of Chance (its portrait
   stays), the Lost Property Office (its hatch stays) and the high staircase, Rocket Hall, Moon and rocket cabin (`high-staircase.js`: only its door in the west wing
   is built at startup; a stair book carried away keeps it). That door was dressed on 20 December 2026 (the owner's wish: it was the kit's plain walnut, which game.js's `DRESSED_EXIT_TYPES` no longer touches): a midnight-blue leaf with the stair climbing it in gilt and Verne's projectile leaving the top, a fanlight on the night sky with tonight's moon in its real phase (`moonPhase`) and stars drifting over it, a small projectile crossing it now and then (`tickDoor`, only within 24 m), a riveted iron arch with a brass star for a keystone, and pale moonlight under the leaf. No light was added. The basement and the roof garden, built in `game.js` on a first visit, are
@@ -861,6 +861,23 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   (`athenaeum-cinema-lost`; `?lostfilm`). Cards say only what is well attested and quote nobody. The notice board in the
   hall gives tonight's programme (`lived-in.js`, `pictures`, in place of the found glasses). Looked at in a browser with a
   stand-in reel (19 December 2026); Commons itself could not be reached from the session.
+- The Dinosaur Gallery (`dinosaur-room.js`, `dinosaur-room.test.cjs`, hall x 4600, z 300, inside the Iguanodon x 4600, z 345;
+  `?room=dinosaur`, `dinosaurs`, `iguanodon`, `fossils`, `mary-anning`, `crystal-palace`; 24 December 2026, the owner's wish: the
+  dinosaurs as the nineteenth and early twentieth centuries knew them): a museum hall of about 1905 after closing, through a
+  terracotta doorway with a skull looking out over it, in the sixth bay of the north wall of the Long Corridor's north branch
+  (`corridor.dinosaurDoor`; the trestles that stood before it went to the south wall). The same animal stands in it twice:
+  the Crystal Palace's Iguanodon of 1854 and the skeleton of Bernissart as mounted in 1882. Three mistakes can be put right
+  (`puts`, `act`): the horn goes from the nose to the thumb, Cope's Elasmosaurus gets its head off its tail, and an
+  ichthyosaur is chipped out of a block from Lyme (five blows) under Mary Anning's portrait. Then lamplight shows round a plate
+  in the 1854 beast's side, and CLIMB IN leads to the dinner of 31 December 1853, laid in the mould like a wide open boot, with
+  Owen's guide (62414, shelf `dinosaur-dinner`) at his place: found for good (`athenaeum-dinosaur-dinner`; `?iguanodon`), and
+  already lit on New Year's Eve. Also: a Pteranodon on a cord, footprints once taken for birds', a crate from the Red Deer
+  River, two benches, a camp chair and three dinner chairs (seats). Shelves `dinosaur-early`, `-monsters`, `-hunters`, `-tales` in
+  `data/new-books.js`, after some of the library's own (`OWN`). Skeletons are InstancedMeshes (`bones`), bodies lofted rings
+  (`loft`). Three lights, two in the hall and one at the dinner. The bill of fare, the seating and the invitation are as Hawkins and the
+  surviving cards give them; it is not certain that the party sat in the model rather than its mould, and the song sung there
+  was left out for want of a source. Quotations (`QUOTES`) are checked by the test. Extinct Monsters (42584) and Owen's
+  guide have their old pictures in the reader (`data/book-pictures.js`).
 - The Basque Room (`basque-room.js`, x 4200, z −300, 11 m by 9 m; `?room=basque`, `euskara`, `euskal-herria`, `baserri`,
   `axular`, `gero`, `txalaparta`, `etxepare`; 5 December 2026): the first room off the Long Corridor's north branch, through
   the fifth bay of its north wall (`corridor.basqueDoor`, x 1706, where a dust sheet hung: `buildWorks` and the bay's panel
@@ -1988,7 +2005,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   is often slow; Project Gutenberg's `cache/epub/feeds/pg_catalog.csv` (fetched in a workflow) is the reliable way
   to find a book's number in a given language.
 - `/?book=ID` opens a book in the reader; `/?room=mars` (international-wing or es, portuguese-room or pt, chinese-room or zh, french-room or fr, latin-room or la, italian-room or it, ukrainian-room or uk, evening-room, periodicals-room, learners-room, subway, boathouse,
-  daily-room, long-corridor, bindery, camera-obscura, arctic, ships-in-bottles, montserrat, pitcairn, tristan, st-helena, norfolk, faroe, galapagos, tahiti, boullee, dickinson, scrooge, poe, irish, maps, medicine, naturalist, walden, mountain, austen, burns, canada, nemo, forest, carpathians, within, set-texts, voynich, chance, uncatalogued, antipodes, australia, nz, africa, moon, rocket-hall, consulting-room, time-laboratory, lost-kingdoms, verne-rooms, kipling, forest-song, attic, waterford, christmas, christmas-parlour, railway-room, basque, house-of-wisdom, clio-gallery, cinema) goes to a room.
+  daily-room, long-corridor, bindery, camera-obscura, arctic, ships-in-bottles, montserrat, pitcairn, tristan, st-helena, norfolk, faroe, galapagos, tahiti, boullee, dickinson, scrooge, poe, irish, maps, medicine, naturalist, walden, mountain, austen, burns, canada, nemo, forest, carpathians, within, set-texts, voynich, chance, uncatalogued, antipodes, australia, nz, africa, moon, rocket-hall, consulting-room, time-laboratory, lost-kingdoms, verne-rooms, kipling, forest-song, attic, waterford, christmas, christmas-parlour, railway-room, basque, house-of-wisdom, clio-gallery, cinema, dinosaur) goes to a room.
 - `scripts/repair-texts.mjs` (weekly Repair texts workflow) replaces any damaged bundled text, then bundles any catalogue
   book from Gutenberg that has no text of its own (`--missing` lists them). A book without one is fetched live from
   gutenberg.org in the reader's browser, and when that fails the reader gets an "offline shelf copy": keep them bundled.

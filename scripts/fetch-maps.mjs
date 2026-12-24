@@ -181,6 +181,17 @@ export const PICTURES = [
   { key: 'galapagos-chart', file: 'Admiralty Chart No 1375 Galapagos Islands, Published 1841.jpg', search: 'Admiralty Chart 1375 Galapagos 1841', minSize: 1200 },
   { key: 'galapagos-finches', file: "Darwin's finches by Gould.jpg", search: 'Darwin finches Gould', minSize: 900 },
   { key: 'galapagos-tortoise', file: 'Cassel\'s Natural History - Gigantic Land Tortoises from the Galapagos Islands.jpg', search: 'Cassell Natural History Galapagos tortoises', minSize: 1200 },
+  // The dinosaur gallery (dinosaur-room.js, 24 December 2026): Hawkins's studio at Sydenham in 1853, the Iguanodon as
+  // Owen's guide shows it, the park's monsters in a paper of 1858, Riou's fight, Mantell's teeth of 1825, Mary Anning and
+  // Tray, Conybeare's plesiosaur of 1824 and the skeletons of Bernissart.
+  { key: 'dino-studio', file: 'Sydenham studio.jpg', minSize: 1500 },
+  { key: 'dino-iguanodon', file: 'Crystal palace iguanodon.jpg', minSize: 800 },
+  { key: 'dino-court', file: '1858IZL Dinosaur Court crop rot.jpg', minSize: 900 },
+  { key: 'dino-fight', files: ['Dinosaurs fighting - The World before the Deluge (1865), plate XXI - BL.jpg', 'Iguanodon versus Megalosaurus.jpg'], minSize: 1200 },
+  { key: 'dino-teeth', file: "Mantell's Iguanodon teeth.jpg", minSize: 1500 },
+  { key: 'dino-anning', file: 'Mary Anning painting.jpg', minSize: 1500 },
+  { key: 'dino-plesiosaur', file: 'Conybeare Plesiosaur 1824.jpg', minSize: 900 },
+  { key: 'dino-bernissart', file: 'Bernissart Iguanodon mounted skeleton.jpg', minSize: 800 },
   // The Basque Room (basque-room.js): pelota, its great player Chiquito de Cambo, a match, a player at Neuilly and two frontóns (Agence Rol and postcards of about 1900–1906; looked at).
   { key: 'basque-chistera', file: 'Biarritz - Chiquito de Cambo ajustant sa chistera - btv1b10570776f.jpg', search: 'Chiquito de Cambo chistera Biarritz', minSize: 700 },
   { key: 'basque-partie', file: 'Environs de Biarritz - Fronton du Brun - Partie de Pelote ; Chiquito et Héguy - btv1b10570779s.jpg', search: 'Fronton du Brun partie de pelote', minSize: 800 },

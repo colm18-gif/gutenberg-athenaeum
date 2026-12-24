@@ -1,41 +1,18 @@
-# A dinosaur room: what was known of extinct animals in the nineteenth and early twentieth centuries.
-Extinct Monsters|Creatures of Other Days ; Hutchinson
-Extinct Animals ; Lankester
-Dinosaur ; 
-Animals of the Past|Creatures of Other Days ; Lucas
-Dragons of the Air ; Seeley
-Megalosaur|Iguanodon|Ichthyosaur|Plesiosaur|Pterodactyl|Mammoth|Mastodon|Fossil ; 
-World before the Deluge|Earth before the Deluge ; Figuier
-Medals of Creation|Wonders of Geology|Thoughts on a Pebble ; Mantell
-Geology and Mineralogy|Reliquiae ; Buckland
-Theory of the Earth|Revolutions ; Cuvier
-; Owen, Richard
-; Hawkins, Thomas
-; Hugh Miller|Miller, Hugh
-; Osborn, Henry Fairfield
-; Marsh, Othniel
-; Cope, E
-; Sternberg, Charles
-Life of a Fossil Hunter ; Sternberg
-; Knipe
-Nebula to Man ; 
-; Matthew, William Diller
-Vestiges ; Chambers
-; Huxley, Thomas
-On the Trail of Ancient Man ; Andrews
-Before Adam|Pellucidar|Land That Time Forgot|People that Time Forgot|Out of Time ; 
-Prehistoric ; 
-Paleontolog|Palaeontolog ; 
-Ancient Life|Ancient Animals|Past Life ; 
-commons? Benjamin Waterhouse Hawkins Crystal Palace dinosaurs
-commons? Duria Antiquior De la Beche
-commons? Charles R. Knight dinosaur
-commons? Iguanodon Mantell 1825 teeth
-commons? Mary Anning plesiosaur letter
-commons? dinner in the Iguanodon model 1853
-commons? Bernissart Iguanodon Dollo 1882
-commons? Marsh Brontosaurus restoration 1896
-commons? Riou Earth before the Deluge Iguanodon Megalosaurus
-commons? Diplodocus Carnegie 1905 Natural History Museum
-commons? Heinrich Harder Tiere der Urwelt
-commons? Buckland Megalosaurus jaw 1824
+# The dinosaur gallery: sources for the dinner in the Iguanodon, and more pictures.
+page https://profjoecain.net/dinner-iguanodon-waterhouse-hawkins-crystal-palace/
+page https://profjoecain.net/new-years-eve-dinner-in-iguanodon/
+page https://cpdinosaurs.org/blog/post/dinner-in-the-iguanodon
+page https://en.wikipedia.org/wiki/Bone_Wars
+page https://en.wikipedia.org/wiki/Louis_Dollo
+page https://en.wikipedia.org/wiki/Edward_Forbes
+Kipps|Enchanted Castle|Strange Manuscript ; 
+commons? Iguanodon Bernissart skeleton 1883
+commons? Banquet mould Iguanodon Crystal Palace Illustrated London News
+commons? Ichthyosaur Plesiosaur Riou
+commons? Hawkins Palaeozoic Museum Central Park
+commons? Hitchcock Ornithichnology footprints
+commons? Tyrannosaurus skeleton 1915
+commons? Brontosaurus skeleton American Museum 1905
+commons? Diplodocus London 1905
+commons? Plesiosaurus Conybeare 1824
+commons? Knight Triceratops 1901

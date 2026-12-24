@@ -1,0 +1,1046 @@
+{
+ "id": 42584,
+ "title": "Extinct Monsters, by Rev. H. N. Hutchinson, B.A., F.G.S.., A Project Gutenberg eBook",
+ "pictures": [
+  {
+   "n": 1,
+   "src": "images/cover.jpg",
+   "href": null,
+   "alt": "",
+   "caption": "Extinct Monsters",
+   "width": 251,
+   "height": 382,
+   "bytes": 44394
+  },
+  {
+   "n": 2,
+   "src": "images/plate_xi.png",
+   "href": null,
+   "alt": "",
+   "caption": "A GIGANTIC HORNED DINOSAUR, TRICERATOPS PRORSUS. Length about 25 feet.",
+   "width": 731,
+   "height": 474,
+   "bytes": 158554
+  },
+  {
+   "n": 3,
+   "src": "images/plate_xxiv.png",
+   "href": null,
+   "alt": "",
+   "caption": "THE LATE SIR RICHARD OWEN AND A SKELETON OF DINORNIS MAXIMUS. ( From a photograph. )",
+   "width": 438,
+   "height": 701,
+   "bytes": 92499
+  },
+  {
+   "n": 4,
+   "src": "images/plate_i.png",
+   "href": null,
+   "alt": "",
+   "caption": "SEA-SCORPIONS.",
+   "width": 697,
+   "height": 438,
+   "bytes": 141358
+  },
+  {
+   "n": 5,
+   "src": "images/fig_01.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 1.",
+   "width": 454,
+   "height": 387,
+   "bytes": 53587
+  },
+  {
+   "n": 6,
+   "src": "images/fig_02.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 2.",
+   "width": 464,
+   "height": 458,
+   "bytes": 59730
+  },
+  {
+   "n": 7,
+   "src": "images/fig_03.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 3.",
+   "width": 454,
+   "height": 174,
+   "bytes": 36148
+  },
+  {
+   "n": 8,
+   "src": "images/plate_ii.png",
+   "href": null,
+   "alt": "",
+   "caption": "FISH-LIZARDS. Ichthyosaurus communis.",
+   "width": 767,
+   "height": 473,
+   "bytes": 166495
+  },
+  {
+   "n": 9,
+   "src": "images/fig_04.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 4.",
+   "width": 347,
+   "height": 324,
+   "bytes": 35904
+  },
+  {
+   "n": 10,
+   "src": "images/fig_05.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 5.",
+   "width": 447,
+   "height": 95,
+   "bytes": 11271
+  },
+  {
+   "n": 11,
+   "src": "images/fig_06.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 6.",
+   "width": 455,
+   "height": 152,
+   "bytes": 21528
+  },
+  {
+   "n": 12,
+   "src": "images/plate_iii.png",
+   "href": null,
+   "alt": "",
+   "caption": "PTERODACTYLS. LONG-NECKED SEA-LIZARD. CUTTLE-FISH OR BELEMNITE. Plesiosaurus dolichodeirus. Length 22 feet.",
+   "width": 724,
+   "height": 456,
+   "bytes": 140697
+  },
+  {
+   "n": 13,
+   "src": "images/fig_07.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 7.",
+   "width": 453,
+   "height": 460,
+   "bytes": 44117
+  },
+  {
+   "n": 14,
+   "src": "images/fig_08.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 8.",
+   "width": 405,
+   "height": 441,
+   "bytes": 92927
+  },
+  {
+   "n": 15,
+   "src": "images/fig_09.png",
+   "href": "images/fig_09_lrg.png",
+   "alt": "",
+   "caption": "Fig. 9.",
+   "width": 602,
+   "height": 168,
+   "bytes": 22104
+  },
+  {
+   "n": 16,
+   "src": "images/fig_10.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 10.",
+   "width": 454,
+   "height": 284,
+   "bytes": 38260
+  },
+  {
+   "n": 17,
+   "src": "images/plate_iv.png",
+   "href": null,
+   "alt": "",
+   "caption": "A GIGANTIC DINOSAUR, BRONTOSAURUS EXCELSUS. Length nearly 60 feet.",
+   "width": 711,
+   "height": 462,
+   "bytes": 147918
+  },
+  {
+   "n": 18,
+   "src": "images/plate_v.png",
+   "href": null,
+   "alt": "",
+   "caption": "THIGH-BONE OF THE LARGEST OF THE DINOSAURS, ATLANTOSAURUS. From a cast in the Natural History Museum. Length 6 feet 2 inches.",
+   "width": 383,
+   "height": 461,
+   "bytes": 59009
+  },
+  {
+   "n": 19,
+   "src": "images/fig_11.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 11.",
+   "width": 452,
+   "height": 226,
+   "bytes": 37799
+  },
+  {
+   "n": 20,
+   "src": "images/fig_12.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 12.",
+   "width": 252,
+   "height": 113,
+   "bytes": 10115
+  },
+  {
+   "n": 21,
+   "src": "images/fig_13.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 13.",
+   "width": 458,
+   "height": 268,
+   "bytes": 15645
+  },
+  {
+   "n": 22,
+   "src": "images/plate_vi.png",
+   "href": null,
+   "alt": "",
+   "caption": "A CARNIVOROUS DINOSAUR, MEGALOSAURUS BUCKLANDI. Length about 25 feet.",
+   "width": 714,
+   "height": 449,
+   "bytes": 139373
+  },
+  {
+   "n": 23,
+   "src": "images/fig_14.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 14.",
+   "width": 243,
+   "height": 450,
+   "bytes": 17267
+  },
+  {
+   "n": 24,
+   "src": "images/fig_15.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 15.",
+   "width": 345,
+   "height": 287,
+   "bytes": 12157
+  },
+  {
+   "n": 25,
+   "src": "images/fig_16.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 16.",
+   "width": 323,
+   "height": 634,
+   "bytes": 32101
+  },
+  {
+   "n": 26,
+   "src": "images/fig_17.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 17.",
+   "width": 458,
+   "height": 189,
+   "bytes": 35494
+  },
+  {
+   "n": 27,
+   "src": "images/fig_18.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 18.",
+   "width": 429,
+   "height": 233,
+   "bytes": 43946
+  },
+  {
+   "n": 28,
+   "src": "images/fig_19.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 19.",
+   "width": 468,
+   "height": 523,
+   "bytes": 51208
+  },
+  {
+   "n": 29,
+   "src": "images/fig_20.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 20.",
+   "width": 325,
+   "height": 286,
+   "bytes": 36301
+  },
+  {
+   "n": 30,
+   "src": "images/plate_vii.png",
+   "href": null,
+   "alt": "",
+   "caption": "A GIGANTIC DINOSAUR, IGUANODON BERNISSARTENSIS. Length about 30 feet.",
+   "width": 714,
+   "height": 482,
+   "bytes": 165544
+  },
+  {
+   "n": 31,
+   "src": "images/fig_21.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 21.",
+   "width": 393,
+   "height": 363,
+   "bytes": 25859
+  },
+  {
+   "n": 32,
+   "src": "images/plate_viii.png",
+   "href": null,
+   "alt": "",
+   "caption": "IGUANODON MANTELLI. Length about 20 feet.",
+   "width": 711,
+   "height": 457,
+   "bytes": 152812
+  },
+  {
+   "n": 33,
+   "src": "images/fig_22.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 22.",
+   "width": 461,
+   "height": 361,
+   "bytes": 48915
+  },
+  {
+   "n": 34,
+   "src": "images/fig_23.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 23.",
+   "width": 457,
+   "height": 283,
+   "bytes": 57709
+  },
+  {
+   "n": 35,
+   "src": "images/plate_ix.png",
+   "href": null,
+   "alt": "",
+   "caption": "AN ARMOURED DINOSAUR, SCELIDOSAURUS HARRISONI. Length 12 feet or more.",
+   "width": 734,
+   "height": 464,
+   "bytes": 158569
+  },
+  {
+   "n": 36,
+   "src": "images/fig_24.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 24.",
+   "width": 471,
+   "height": 332,
+   "bytes": 23329
+  },
+  {
+   "n": 37,
+   "src": "images/fig_25.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 25",
+   "width": 658,
+   "height": 446,
+   "bytes": 65403
+  },
+  {
+   "n": 38,
+   "src": "images/plate_x.png",
+   "href": null,
+   "alt": "",
+   "caption": "A GIGANTIC ARMOURED DINOSAUR, STEGOSAURUS UNGULATUS. Length about 30 feet.",
+   "width": 752,
+   "height": 465,
+   "bytes": 175515
+  },
+  {
+   "n": 39,
+   "src": "images/fig_26.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 26.",
+   "width": 386,
+   "height": 294,
+   "bytes": 16766
+  },
+  {
+   "n": 40,
+   "src": "images/fig_27.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 27.",
+   "width": 312,
+   "height": 540,
+   "bytes": 33217
+  },
+  {
+   "n": 41,
+   "src": "images/fig_28.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 28.",
+   "width": 453,
+   "height": 436,
+   "bytes": 50090
+  },
+  {
+   "n": 42,
+   "src": "images/fig_29.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 29.",
+   "width": 403,
+   "height": 268,
+   "bytes": 24134
+  },
+  {
+   "n": 43,
+   "src": "images/fig_30.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 30.",
+   "width": 720,
+   "height": 354,
+   "bytes": 47416
+  },
+  {
+   "n": 44,
+   "src": "images/fig_31.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 31.",
+   "width": 441,
+   "height": 235,
+   "bytes": 31832
+  },
+  {
+   "n": 45,
+   "src": "images/fig_32.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 32",
+   "width": 450,
+   "height": 150,
+   "bytes": 13886
+  },
+  {
+   "n": 46,
+   "src": "images/fig_33.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 33.",
+   "width": 356,
+   "height": 321,
+   "bytes": 49652
+  },
+  {
+   "n": 47,
+   "src": "images/fig_34.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 34.",
+   "width": 287,
+   "height": 365,
+   "bytes": 20453
+  },
+  {
+   "n": 48,
+   "src": "images/fig_35.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 35.",
+   "width": 453,
+   "height": 228,
+   "bytes": 15984
+  },
+  {
+   "n": 49,
+   "src": "images/fig_36.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 36.",
+   "width": 452,
+   "height": 157,
+   "bytes": 13521
+  },
+  {
+   "n": 50,
+   "src": "images/plate_xii.png",
+   "href": null,
+   "alt": "",
+   "caption": "GROUP OF SMALL FLYING DRAGONS, OR PTERODACTYLS. Rhamphorhynchus phyllurus. Pterodactylus crassirostris.",
+   "width": 724,
+   "height": 450,
+   "bytes": 160485
+  },
+  {
+   "n": 51,
+   "src": "images/fig_37.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 37.",
+   "width": 356,
+   "height": 257,
+   "bytes": 42305
+  },
+  {
+   "n": 52,
+   "src": "images/fig_38.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 38.",
+   "width": 143,
+   "height": 244,
+   "bytes": 11148
+  },
+  {
+   "n": 53,
+   "src": "images/fig_39.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 39.",
+   "width": 240,
+   "height": 315,
+   "bytes": 29019
+  },
+  {
+   "n": 54,
+   "src": "images/plate_xiii.png",
+   "href": null,
+   "alt": "",
+   "caption": "GROUP OF SEA-SERPENTS, ELASMOSAUR, AND FISHES. Fishes, Portheus .",
+   "width": 740,
+   "height": 469,
+   "bytes": 162513
+  },
+  {
+   "n": 55,
+   "src": "images/fig_40.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 40.",
+   "width": 317,
+   "height": 107,
+   "bytes": 11101
+  },
+  {
+   "n": 56,
+   "src": "images/fig_41.png",
+   "href": "images/fig_41_lrg.png",
+   "alt": "",
+   "caption": "Fig. 41.",
+   "width": 614,
+   "height": 44,
+   "bytes": 6602
+  },
+  {
+   "n": 57,
+   "src": "images/fig_41a.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 41",
+   "width": 461,
+   "height": 169,
+   "bytes": 20644
+  },
+  {
+   "n": 58,
+   "src": "images/fig_42.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 42.",
+   "width": 470,
+   "height": 275,
+   "bytes": 39693
+  },
+  {
+   "n": 59,
+   "src": "images/plate_xiv.png",
+   "href": null,
+   "alt": "",
+   "caption": "A LARGE EXTINCT MAMMAL, TINOCERAS INGENS. From North America. Length about 12 feet (without the tail).",
+   "width": 702,
+   "height": 455,
+   "bytes": 149055
+  },
+  {
+   "n": 60,
+   "src": "images/fig_43.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 43.",
+   "width": 450,
+   "height": 356,
+   "bytes": 60533
+  },
+  {
+   "n": 61,
+   "src": "images/fig_44.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 44.",
+   "width": 421,
+   "height": 205,
+   "bytes": 34006
+  },
+  {
+   "n": 62,
+   "src": "images/plate_xv.png",
+   "href": null,
+   "alt": "",
+   "caption": "A HUGE EXTINCT MAMMAL FROM NORTH AMERICA. BRONTOPS ROBUSTUS.",
+   "width": 756,
+   "height": 488,
+   "bytes": 180483
+  },
+  {
+   "n": 63,
+   "src": "images/fig_45.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 45.",
+   "width": 467,
+   "height": 315,
+   "bytes": 59199
+  },
+  {
+   "n": 64,
+   "src": "images/fig_46.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 46.",
+   "width": 379,
+   "height": 352,
+   "bytes": 29670
+  },
+  {
+   "n": 65,
+   "src": "images/plate_xvi.png",
+   "href": null,
+   "alt": "",
+   "caption": "A GIGANTIC HOOFED MAMMAL, SIVATHERIUM GIGANTEUM. From the Sivalik Hills, Northern India. An allied form, Helladotherium , is seen on the left",
+   "width": 710,
+   "height": 465,
+   "bytes": 159351
+  },
+  {
+   "n": 66,
+   "src": "images/fig_47.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 47.",
+   "width": 362,
+   "height": 306,
+   "bytes": 34248
+  },
+  {
+   "n": 67,
+   "src": "images/fig_48.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 48.",
+   "width": 449,
+   "height": 452,
+   "bytes": 72043
+  },
+  {
+   "n": 68,
+   "src": "images/fig_49.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 49.",
+   "width": 296,
+   "height": 283,
+   "bytes": 16666
+  },
+  {
+   "n": 69,
+   "src": "images/plate_xvii.png",
+   "href": null,
+   "alt": "",
+   "caption": "CAST OF A SKELETON OF MEGATHERIUM AMERICANUM. Set up in the Natural History Museum.",
+   "width": 482,
+   "height": 619,
+   "bytes": 110377
+  },
+  {
+   "n": 70,
+   "src": "images/plate_xviii.png",
+   "href": null,
+   "alt": "",
+   "caption": "GREAT GROUND-SLOTH OF SOUTH AMERICA, MEGATHERIUM AMERICANUM. Length 18 feet.",
+   "width": 726,
+   "height": 469,
+   "bytes": 162610
+  },
+  {
+   "n": 71,
+   "src": "images/fig_50.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 50.",
+   "width": 461,
+   "height": 221,
+   "bytes": 26698
+  },
+  {
+   "n": 72,
+   "src": "images/plate_xix.png",
+   "href": null,
+   "alt": "",
+   "caption": "A GIGANTIC ARMADILLO, GLYPTODON ASPER. From Buenos Ayres. Length 8 feet 7 inches.",
+   "width": 725,
+   "height": 476,
+   "bytes": 167834
+  },
+  {
+   "n": 73,
+   "src": "images/fig_51.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 51.",
+   "width": 356,
+   "height": 163,
+   "bytes": 20701
+  },
+  {
+   "n": 74,
+   "src": "images/fig_52.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 52.",
+   "width": 448,
+   "height": 289,
+   "bytes": 29227
+  },
+  {
+   "n": 75,
+   "src": "images/plate_xx.png",
+   "href": null,
+   "alt": "",
+   "caption": "THE MAMMOTH, ELEPHAS PRIMIGENIUS. An inhabitant of Northern regions during the Great Ice Age.",
+   "width": 754,
+   "height": 465,
+   "bytes": 171680
+  },
+  {
+   "n": 76,
+   "src": "images/fig_53.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 53.",
+   "width": 522,
+   "height": 232,
+   "bytes": 52595
+  },
+  {
+   "n": 77,
+   "src": "images/fig_54.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 54.",
+   "width": 471,
+   "height": 270,
+   "bytes": 24437
+  },
+  {
+   "n": 78,
+   "src": "images/plate_xxi.png",
+   "href": null,
+   "alt": "",
+   "caption": "THE MASTODON OF OHIO, M. AMERICANUS.",
+   "width": 718,
+   "height": 463,
+   "bytes": 151433
+  },
+  {
+   "n": 79,
+   "src": "images/fig_55.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 55.",
+   "width": 280,
+   "height": 324,
+   "bytes": 26112
+  },
+  {
+   "n": 80,
+   "src": "images/plate_xxii.png",
+   "href": null,
+   "alt": "",
+   "caption": "THE WOOLLY RHINOCEROS, RHINOCEROS TICHORHINUS. Contemporary with the Mammoth.",
+   "width": 713,
+   "height": 470,
+   "bytes": 153246
+  },
+  {
+   "n": 81,
+   "src": "images/plate_xxiii.png",
+   "href": null,
+   "alt": "",
+   "caption": "MOA-BIRDS. Dinornis giganteus.",
+   "width": 749,
+   "height": 479,
+   "bytes": 418085
+  },
+  {
+   "n": 82,
+   "src": "images/fig_56.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 56.",
+   "width": 323,
+   "height": 473,
+   "bytes": 29354
+  },
+  {
+   "n": 83,
+   "src": "images/fig_57.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 57.",
+   "width": 449,
+   "height": 511,
+   "bytes": 39447
+  },
+  {
+   "n": 84,
+   "src": "images/plate_xxv.png",
+   "href": null,
+   "alt": "",
+   "caption": "THE GREAT IRISH DEER, CERVUS MEGACEROS. Height to the summit of the antlers 10 feet; spread of antlers 11 feet.",
+   "width": 724,
+   "height": 492,
+   "bytes": 174372
+  },
+  {
+   "n": 85,
+   "src": "images/fig_58.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 58.",
+   "width": 459,
+   "height": 120,
+   "bytes": 9652
+  },
+  {
+   "n": 86,
+   "src": "images/plate_xxvi.png",
+   "href": null,
+   "alt": "",
+   "caption": "STELLER’S SEA-COW, RHYTINA GIGAS. Found alive by Steller at Behring’s Island. Length 19 feet 6 inches.",
+   "width": 759,
+   "height": 487,
+   "bytes": 162451
+  },
+  {
+   "n": 87,
+   "src": "images/brace_2l.png",
+   "href": null,
+   "alt": "{",
+   "caption": "",
+   "width": 15,
+   "height": 38,
+   "bytes": 570
+  },
+  {
+   "n": 88,
+   "src": "images/brace_lf3.png",
+   "href": null,
+   "alt": "{",
+   "caption": "",
+   "width": 18,
+   "height": 129,
+   "bytes": 338
+  },
+  {
+   "n": 89,
+   "src": "images/brace_lf4.png",
+   "href": null,
+   "alt": "{",
+   "caption": "",
+   "width": 14,
+   "height": 62,
+   "bytes": 435
+  },
+  {
+   "n": 90,
+   "src": "images/brace_lf4.png",
+   "href": null,
+   "alt": "{",
+   "caption": "",
+   "width": 14,
+   "height": 62,
+   "bytes": 435
+  },
+  {
+   "n": 91,
+   "src": "images/brace_2r.png",
+   "href": null,
+   "alt": "}",
+   "caption": "",
+   "width": 15,
+   "height": 38,
+   "bytes": 567
+  },
+  {
+   "n": 92,
+   "src": "images/brace_lf4.png",
+   "href": null,
+   "alt": "{",
+   "caption": "",
+   "width": 14,
+   "height": 62,
+   "bytes": 435
+  },
+  {
+   "n": 93,
+   "src": "images/brace_2r.png",
+   "href": null,
+   "alt": "}",
+   "caption": "",
+   "width": 15,
+   "height": 38,
+   "bytes": 567
+  },
+  {
+   "n": 94,
+   "src": "images/brace_lf3.png",
+   "href": null,
+   "alt": "{",
+   "caption": "",
+   "width": 18,
+   "height": 129,
+   "bytes": 338
+  },
+  {
+   "n": 95,
+   "src": "images/brace_lf4.png",
+   "href": null,
+   "alt": "{",
+   "caption": "",
+   "width": 14,
+   "height": 62,
+   "bytes": 435
+  },
+  {
+   "n": 96,
+   "src": "images/brace_lf4.png",
+   "href": null,
+   "alt": "{",
+   "caption": "",
+   "width": 14,
+   "height": 62,
+   "bytes": 435
+  },
+  {
+   "n": 97,
+   "src": "images/brace_2r.png",
+   "href": null,
+   "alt": "}",
+   "caption": "",
+   "width": 15,
+   "height": 38,
+   "bytes": 567
+  },
+  {
+   "n": 98,
+   "src": "images/brace_2l.png",
+   "href": null,
+   "alt": "{",
+   "caption": "",
+   "width": 15,
+   "height": 38,
+   "bytes": 570
+  },
+  {
+   "n": 99,
+   "src": "images/brace_lf4.png",
+   "href": null,
+   "alt": "{",
+   "caption": "APPENDIX II.",
+   "width": 14,
+   "height": 62,
+   "bytes": 435
+  },
+  {
+   "n": 100,
+   "src": "images/brace_lf4.png",
+   "href": null,
+   "alt": "{",
+   "caption": "APPENDIX II.",
+   "width": 14,
+   "height": 62,
+   "bytes": 435
+  },
+  {
+   "n": 101,
+   "src": "images/brace_lf4.png",
+   "href": null,
+   "alt": "{",
+   "caption": "APPENDIX II.",
+   "width": 14,
+   "height": 62,
+   "bytes": 435
+  },
+  {
+   "n": 102,
+   "src": "images/brace_lf4.png",
+   "href": null,
+   "alt": "{",
+   "caption": "APPENDIX II.",
+   "width": 14,
+   "height": 62,
+   "bytes": 435
+  },
+  {
+   "n": 103,
+   "src": "images/brace_2l.png",
+   "href": null,
+   "alt": "{",
+   "caption": "APPENDIX II.",
+   "width": 15,
+   "height": 38,
+   "bytes": 570
+  },
+  {
+   "n": 104,
+   "src": "images/fig_59.png",
+   "href": null,
+   "alt": "",
+   "caption": "Fig. 59.",
+   "width": 462,
+   "height": 339,
+   "bytes": 24576
+  }
+ ]
+}

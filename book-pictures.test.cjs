@@ -4,7 +4,7 @@
 const test=require('node:test'),assert=require('node:assert'),fs=require('fs'),vm=require('vm');
 const c={window:{}};vm.runInNewContext(fs.readFileSync('data/book-pictures.js','utf8'),c);
 const PICTURES=c.window.ATHENAEUM_BOOK_PICTURES;
-const game=fs.readFileSync('game.js','utf8'),index=fs.readFileSync('index.html','utf8');
+const game=fs.readFileSync('game.js','utf8')+fs.readFileSync('data/new-books.js','utf8'),index=fs.readFileSync('index.html','utf8');
 const script=fs.readFileSync('scripts/fetch-book-illustrations.mjs','utf8');
 
 test('every picture is there, credited, and was chosen in the workflow',()=>{

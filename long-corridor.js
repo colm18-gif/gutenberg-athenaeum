@@ -10,7 +10,7 @@
   // The rooms' doors on this side are painted in their rooms' colours (library-doors.js's readingRoom reads this map).
   window.LIBRARY_DOOR_COLOURS=Object.assign(window.LIBRARY_DOOR_COLOURS||{},{
     'THE GASTRONOMIC\nATHENAEUM':0x260a08,'SCROOGE’S\nCHAMBERS':0x121110,'THE\nAMERICAS':0x101c34,'EMILY DICKINSON':0x9a968a,
-    'THE INDIAN ROOM':0x603208,'THE LIBRARY\nOF CELSUS':0x2e2a1c,'BRITAIN &\nIRELAND':0x3c0906,'THE PICTURE PALACE':0x34050a
+    'THE INDIAN ROOM':0x603208,'THE LIBRARY\nOF CELSUS':0x2e2a1c,'BRITAIN &\nIRELAND':0x3c0906,'THE PICTURE PALACE':0x34050a,'THE DINOSAUR GALLERY':0x14211d
   });
   window.createLongCorridor=function(options){
     const {THREE,scene,MAT,player,interactables,canvasTexture,showNotice,playSample,move,analytics,doorKit=null,plan=null,openPlan=null}=options;
@@ -60,6 +60,8 @@
     const branchBays=side=>side==='north'?[0,1,2,3,4,5].map(k=>BRANCH.cx-BRANCH.w/2+2+k*4):[-10,-6,6,10].map(dx=>BRANCH.cx+dx);
     // The Basque Room (basque-room.js, 5 December 2026), the branch's first room: the fifth bay of its north wall, where a
     // dust sheet hung. Its door faces south into the branch.
+    // The Dinosaur Gallery (dinosaur-room.js, 24 December 2026): the north wall's sixth bay, where the second dust sheet hung.
+    const DINOSAUR_DOOR={x:branchBays('north')[5],z:BRANCH.cz-BRANCH.d/2+WALL/2+.02,yaw:0,bay:5,side:'north'};
     const BASQUE_DOOR={x:branchBays('north')[4],z:BRANCH.cz-BRANCH.d/2+WALL/2+.02,yaw:0,bay:4,side:'north'};
     // The House of Wisdom's carved screen (house-of-wisdom.js, 6 December 2026): straight ahead through the arch, on the
     // north wall between the third and fourth bays, where the clerk of works' easel stood. The bays either side are left
@@ -193,15 +195,15 @@
       // had steps and a sheet until the Picture Palace took it.)
       for(const x of [x0+6])add(own(new THREE.PlaneGeometry(2.4,2)),stripped,x,2.5,z0+.23,root);
       add(own(new THREE.PlaneGeometry(2.4,2)),stripped,x0+2,2.5,z1-.23,root).rotation.y=Math.PI;
-      // Dust sheets hung over two bays further east, slack and creased.
+      // A dust sheet hung over a bay further east, slack and creased.
       const drape=(x,z,yaw)=>{const g=own(new THREE.PlaneGeometry(2.7,3.4,14,10)),pos=g.attributes.position;for(let i=0;i<pos.count;i++){const px=pos.getX(i),py=pos.getY(i);pos.setZ(i,Math.sin(px*4.1+py*.7)*.05+Math.max(0,-py-1)*.12)}g.computeVertexNormals();
         const m=add(g,sheet,x,2.2,z,root);m.rotation.y=yaw;return m};
-      drape(x0+22,z0+.3,0);drape(x1-2,z1-.3,Math.PI);// the bay at x0+18 is the Basque Room's door
+      drape(x1-2,z1-.3,Math.PI);// the bays at x0+18 and x0+22 are the Basque Room's and the Dinosaur Gallery's doors
       // A ladder up to the first lift.
       {const x=x0+8.1,z=z0+1.25,tilt=.28;for(const dx of [-.22,.22]){const r=add(POLE,timber,x+dx,1.15,z,root);r.scale.set(.9,2.4,.9);r.rotation.x=-tilt}
         for(let i=0;i<8;i++){const y=.25+i*.27;plank(x,y,z+Math.sin(tilt)*(1.15-y)+.02,.46,.035,.04)}works(x,z+.2,.7,.6)}
       // At the east end: two trestles with planks across, a heap of bricks, a tub of lime, buckets and a toolbox.
-      const ex=x1-1.3,ez=z0+1.1;
+      const ex=x1-5.9,ez=z1-1;// against the south wall since the Dinosaur Gallery took the bay behind them
       for(const dx of [-.8,.8]){plank(ex+dx,.42,ez,.08,.08,.9);for(const s of [-1,1])plank(ex+dx,.21,ez+s*.38,.06,.42,.06)}
       for(let i=0;i<3;i++)plank(ex,.5+i*.05,ez-.2+i*.2,2.2,.04,.22);
       for(let i=0;i<14;i++)boxes.push({x:x1-.9+(i%4)*.24-(Math.floor(i/4)%2)*.12,y:.04+Math.floor(i/4)*.075,z:z1-.9,sx:.22,sy:.07,sz:.11,mat:'brick'});
@@ -257,7 +259,7 @@
       for(let k=0;k<=6;k++){const x=x0+k*4;const bx=x+(k===0?.2:k===6?-.2:0);// the end beams come off the end walls, whose faces they shared
         if(x===WISDOM_SCREEN.x){box(.3,.27,d,panel,bx,h-.135,cz,root);continue}box(.42,h,.14,panel,x,h/2,z0+.22,root);box(.3,.27,d,panel,bx,h-.135,cz,root);if(k>0&&k<6)add(own(new THREE.SphereGeometry(.09,10,8)),glow,x,2.85,z0+.46,root)}
       for(const dx of [-12,-8,-4,4,8,12]){const x=cx+dx;box(.42,h,.14,panel,x,h/2,z1-.22,root)}
-      for(const x of branchBays('north')){if(x===BASQUE_DOOR.x||behindScreen(x))continue;box(2.6,2.2,.05,panel,x,2.5,z0+.18,root);box(2.4,2,.03,plaster,x,2.5,z0+.2,root)}
+      for(const x of branchBays('north')){if(x===DINOSAUR_DOOR.x)continue;if(x===BASQUE_DOOR.x||behindScreen(x))continue;box(2.6,2.2,.05,panel,x,2.5,z0+.18,root);box(2.4,2,.03,plaster,x,2.5,z0+.2,root)}
       for(const x of branchBays('south')){box(2.6,2.2,.05,panel,x,2.5,z1-.18,root);box(2.4,2,.03,plaster,x,2.5,z1-.2,root)}
       // A painted window at each end: the corridor's own night view moved to the west end, and another to the east.
       [[x0+.17,Math.PI/2,11],[x1-.17,-Math.PI/2,29]].forEach(([x,yaw,seed])=>{const view=nightView(seed);
@@ -505,7 +507,7 @@
       else if(root&&t-lastNeeded>KEEP)unload();
     }
     buildDoor();
-    return {contains,floorAt,allowed,interact,update,enter,activate,unload,standBefore,door:DOOR,room:ROOM,foodDoor:FOOD_DOOR,pictureBay:PICTURE_BAY,dickinsonDoor:DICKINSON_DOOR,indiaDoor:INDIA_DOOR,cinemaDoor:CINEMA_DOOR,celsusDoor:CELSUS_DOOR,scroogeDoor:SCROOGE_DOOR,bottleBay:BOTTLE_BAY,planBay:PLAN_BAY,branch:BRANCH,arch:ARCH,branchBays,britainDoor:BRITAIN_DOOR,basqueDoor:BASQUE_DOOR,wisdomScreen:WISDOM_SCREEN,americasDoor:AMERICAS_DOOR,quarterSigns:QUARTER_SIGNS,bayZ,bays:BAYS,
+    return {contains,floorAt,allowed,interact,update,enter,activate,unload,standBefore,door:DOOR,room:ROOM,foodDoor:FOOD_DOOR,pictureBay:PICTURE_BAY,dickinsonDoor:DICKINSON_DOOR,indiaDoor:INDIA_DOOR,cinemaDoor:CINEMA_DOOR,celsusDoor:CELSUS_DOOR,scroogeDoor:SCROOGE_DOOR,bottleBay:BOTTLE_BAY,planBay:PLAN_BAY,branch:BRANCH,arch:ARCH,branchBays,britainDoor:BRITAIN_DOOR,basqueDoor:BASQUE_DOOR,dinosaurDoor:DINOSAUR_DOOR,wisdomScreen:WISDOM_SCREEN,americasDoor:AMERICAS_DOOR,quarterSigns:QUARTER_SIGNS,bayZ,bays:BAYS,
       get built(){return !!root},zoneAt:(x,z)=>contains(x,z)?'long-corridor':null};
   };
 })();
