@@ -90,7 +90,7 @@
       const deal=board=>{let s;do s=Math.floor(Math.random()*SITTERS.length);while(s===board.sitter);return s};
       const turn=(board,sitter)=>{if(board.t>=0)return;show(board.faces[1-board.up],board,sitter);board.sitter=sitter;board.t=0};
       const settle=board=>{board.up=1-board.up;board.t=-1;board.g.rotation.x=board.up?Math.PI:0};
-      boards.forEach((b,i)=>{b.sitter=[3,6,1,0][i];show(b.faces[0],b,b.sitter)});
+      boards.forEach((b,i)=>{b.sitter=[3,6,1,0][i];show(b.faces[0],b,b.sitter);show(b.faces[1],b,(b.sitter+3)%SITTERS.length)});// the backs show when the leaf stands open
       // The painted words, the suits let into the jambs, and the brass plate on the frame: one sheet, printed.
       const sign=canvasTexture((c,W,H)=>{c.fillStyle='#2c1d13';c.fillRect(0,0,W,H);c.strokeStyle='#a8864a';c.lineWidth=4;c.strokeRect(10,10,W-20,H-20);c.fillStyle='#d3b579';c.textAlign='center';c.textBaseline='middle';c.font='bold 56px Georgia, serif';c.fillText('A SITTER DRAWN BY LOT',W/2,H*.4);c.font='italic 30px Georgia, serif';c.fillText('the likeness changes; the door does not',W/2,H*.76)},1024,160);
       put(new THREE.PlaneGeometry(half*2+.36,.4),new THREE.MeshStandardMaterial({map:sign,roughness:.7,emissive:0xffffff,emissiveMap:sign,emissiveIntensity:.22}),0,top+.215,DEEP+.022);

@@ -32,6 +32,7 @@ test('the portrait on four boards stands in the Restricted Catalogue, against it
 
 test('the boards turn one at a time by themselves, the handle turns them all, and chance gets one right within seven turns',()=>{
   const a=room(),f=a.r.front;assert(a.loaded.length===0);a.run(.2);assert.deepEqual(a.loaded,['assets/pictures/chance-sitters.jpg'],'the paintings are fetched when a reader comes near');
+  for(const b of f.boards)for(const face of b.faces){const uv=face.geometry.attributes.uv;assert(uv.getX(1)-uv.getX(0)<.26&&uv.getY(0)-uv.getY(2)<.2,'front and back, a board carries one strip of one sitter')}
   const now=()=>f.boards.map(b=>b.sitter).join();let was=now();a.run(12);assert.notEqual(now(),was,'one has turned over');
   const handle=a.interactables.find(o=>o.userData.type==='chance-handle');let whole=0;
   for(let k=0;k<7&&!whole;k++){was=now();a.r.interact(handle);a.run(3);assert.notEqual(now(),was);if(f.whole())whole=k+1;else assert.match(a.notices.at(-1),/^The .+; the eyes of .+; the mouth of .+; and the .+ of .+\.$/)}
