@@ -334,6 +334,16 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   some hosts are `within-hosts`. Every quotation on a card must be in its book: a test checks each
   against the bundled text where there is one, and the rest were checked against the texts by hand. Never invent a title for
   an imaginary book the text doesn't give (say so on the card, as for Holmes's cipher monograph).
+- The English Reading Room furnished (`learners-furnishings.js`, `learners-furnishings.test.cjs`, 24 December 2026, the owner's
+  wish: a second look at the older rooms; it was brown and bare). `learners-room.js` still builds the room, the graded shelves,
+  the blackboard, the desks (their benches are now seats) and the notebook: primrose walls, a blue-green dado, a rug of letters,
+  bunting, and each case painted in its level's colour and filled out with plain bindings. Everything added is about the odd ways
+  of English (type `learners-use`): a picture alphabet along the north wall (`ALPHABET`, each letter from a book chosen for the
+  room; drawn in `PICTURES`; a second press opens the book); a window where the sayings come true (`SAYINGS`: PULL THE BLIND; a
+  new one needs a scene in `scenes`); a sentence mill of four drums (`MILL`, 10,000 sentences: any word must fit with any other);
+  a dome of silent letters; a gramophone of tongue-twisters at three speeds (word-help.js's `speak(word, rate)`, the browser's own
+  voice). The secret is Humpty Dumpty's portmanteau (slithy, then mimsy): the third time, Through the Looking-Glass (12) is in it, for good
+  (`athenaeum-learners-portmanteau`; `?portmanteau`). Quotations are checked against the texts by the test. No lights added.
 - The Set Texts Room (`set-texts-room.js`, x −330, z 60) is behind a blue door in the English Reading Room's east wall
   (`?room=set-texts`): the plays and novels most often set for GCSE English Literature (Shakespeare on the west wall, from
   `PLAYS` and the room `set-texts` in `data/new-books.js`; the nineteenth-century novel on the north wall, `NOVELS`), a long
