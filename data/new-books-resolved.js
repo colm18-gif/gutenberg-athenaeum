@@ -4371,6 +4371,10 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 605,
    "words": 58088
   },
+  "The Enchanted Castle": {
+   "id": 3536,
+   "words": 69014
+  },
   "Before Adam": {
    "id": 310,
    "words": 39926
