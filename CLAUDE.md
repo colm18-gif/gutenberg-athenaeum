@@ -1917,6 +1917,12 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   vector pictures, no glossy plastic, no backlit panels, no cartoon faces or eyes. Pictures should look engraved, painted or printed; things
   should look like wood, brass, china, cloth or paper. The bunting and the rainbow desks in the English Reading Room were taken out that day
   (its desks are oak), the sheep became a wood engraving, and the Puddin' a boiled pudding with a face in the folds of his crust.
+  The same day (the owner's wish) the Time Laboratory and the Gothic Parlour, Inquiry, Drawing and Garden Rooms were given it too
+  (`time-laboratory.js`, `small-rooms.js`): greyer walls and a browner floor (`quietParquet`), a Persian-style rug drawn on each room's own
+  ground (`drawFieldRug` in game.js: a `rug` given as text is that ground, a number still tints the old maroon), the great window
+  printed like a coloured engraving at the end of its shader, no neon greens, thin-tongued fires, and flowers after a botanical plate. The
+  Veiled Widow hangs in the Gothic Parlour (`assets/portrait-veiled-widow.jpg`): the file was deleted when the portrait left Clio's corner,
+  and until this day the parlour showed flat purple shapes; it is not to go back over Clio's corner.
 - **The International Wing** (door beside the visitors' book) opens on its lobby (`hub` in `ROOMS`, x −470, z 66, no
   books; `?room=international-wing`, `wing`, `lobby`): a great globe with the seven languages marked where they are spoken
   (`SPOKEN`, coasts from antipodes.js's `ATHENAEUM_LAND`), set left of the way in so nothing hides the Ukrainian door,
