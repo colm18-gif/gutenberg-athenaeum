@@ -1078,5 +1078,93 @@
   "licence": "Public domain",
   "description": "Sherlock Holmes and Doctor Watson. Published in The Adventure of Silver Blaze , which appeared in The Strand Magazine in December 1892, with the caption \"HOLMES GAVE ME A SKETCH OF THE EVENTS.\"",
   "credit": "Strand Magazine"
+ },
+ "chance-forty": {
+  "file": "Rembrandt Portrait of a 40-year-old Man.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rembrandt_Portrait_of_a_40-year-old_Man.jpg",
+  "width": 1050,
+  "height": 1400,
+  "artist": "Rembrandt",
+  "date": "1632 date QS:P571,+1632-00-00T00:00:00Z/9",
+  "licence": "Public domain",
+  "description": "Portrait of a 40-year-old Man",
+  "credit": "https://www.metmuseum.org/"
+ },
+ "chance-auctioneer": {
+  "file": "Rembrandt The Auctioneer.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rembrandt_The_Auctioneer.jpg",
+  "width": 1122,
+  "height": 1400,
+  "artist": "Rembrandt",
+  "date": "1658 date QS:P571,+1658-00-00T00:00:00Z/9",
+  "licence": "Public domain",
+  "description": "Portrait of an unknown scholar (also known as ‘The Auctioneer’)",
+  "credit": "https://www.metmuseum.org/"
+ },
+ "chance-veil": {
+  "file": "Rogier van der Weyden, Portrait of a Lady, c. 1460, NGA 51.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rogier_van_der_Weyden,_Portrait_of_a_Lady,_c._1460,_NGA_51.jpg",
+  "width": 1023,
+  "height": 1400,
+  "artist": "Rogier van der Weyden",
+  "date": "circa 1460 date QS:P571,+1460-00-00T00:00:00Z/9,P1480,Q5727902",
+  "licence": "CC0",
+  "description": "",
+  "credit": "This file was donated to Wikimedia Commons as part of a project by the National Gallery of Art . Please see the Gallery's Open Access Policy ."
+ },
+ "chance-sicilian": {
+  "file": "Antonello da Messina 057.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Antonello_da_Messina_057.jpg",
+  "width": 1049,
+  "height": 1400,
+  "artist": "Antonello da Messina",
+  "date": "1470",
+  "licence": "Public domain",
+  "description": "",
+  "credit": "The Yorck Project (2002) 10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH. ISBN : 3936122202 ."
+ },
+ "chance-hals053": {
+  "file": "Frans Hals 053.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Frans_Hals_053.jpg",
+  "width": 1049,
+  "height": 1400,
+  "artist": "Frans Hals",
+  "date": "1638",
+  "licence": "Public domain",
+  "description": "",
+  "credit": "1. The Yorck Project (2002) 10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH. ISBN : 3936122202 . 2. posted to Flickr as Portrait of a Man with a copyfraud license by Flickr user Lluís Ribes Mateu"
+ },
+ "chance-hals028": {
+  "file": "Frans Hals 028.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Frans_Hals_028.jpg",
+  "width": 1129,
+  "height": 1400,
+  "artist": "Frans Hals",
+  "date": "1635",
+  "licence": "Public domain",
+  "description": "",
+  "credit": "www.rijksmuseum.nl : Home : Info : Pic"
+ },
+ "chance-biagio": {
+  "file": "Portrait of a Young Man MET DP161258.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_Young_Man_MET_DP161258.jpg",
+  "width": 1015,
+  "height": 1400,
+  "artist": "",
+  "date": "",
+  "licence": "CC0",
+  "description": "Portrait of a Young Man – painting by Biagio d'Antonio (MET, 32.100.68)",
+  "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art . See the Image and Data Resources Open Access Policy"
+ },
+ "chance-ghirlandaio": {
+  "file": "Davide Ghirlandaio - Three-quarter Portrait of a Young Man - 86 - Gemäldegalerie.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Davide_Ghirlandaio_-_Three-quarter_Portrait_of_a_Young_Man_-_86_-_Gem%C3%A4ldegalerie.jpg",
+  "width": 1066,
+  "height": 1400,
+  "artist": "Davide Ghirlandaio",
+  "date": "circa 1490s date QS:P,+1490-00-00T00:00:00Z/8,P1480,Q5727902",
+  "licence": "Public domain",
+  "description": "",
+  "credit": "Staatliche Museen zu Berlin"
  }
 }

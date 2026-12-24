@@ -222,7 +222,17 @@ export const PICTURES = [
   // The Grand Hall's west wall, in place of the botanist (19 December 2026, the owner's wish): Spitzweg's Bookworm.
   { key: 'spitzweg-bookworm', files: ['Carl Spitzweg - Der Bücherwurm (Museum Georg Schäfer).jpg', 'Carl Spitzweg 021.jpg', 'Spitzweg-Bücherwurm.jpg'], search: 'Spitzweg Bücherwurm', minSize: 900 },
   // The way into the Consulting Room (game.js hiddenEvidenceCase, 19 December 2026, the owner's wish): Paget's Holmes.
-  { key: 'paget-holmes', files: ['Paget holmes.png', 'Strand paget.jpg', 'Sherlock Holmes Paget.jpg'], search: 'Paget Holmes Strand', exclude: /watson|moriarty|reichenbach|hound|statue|actor|gillette|rathbone|brett/i, minSize: 500 }
+  { key: 'paget-holmes', files: ['Paget holmes.png', 'Strand paget.jpg', 'Sherlock Holmes Paget.jpg'], search: 'Paget Holmes Strand', exclude: /watson|moriarty|reichenbach|hound|statue|actor|gillette|rathbone|brett/i, minSize: 500 },
+  // Eight sitters, cut in four for the way into the Room of Chance (chance-room.js), 24 December 2026. chance-sitters.jpg is the
+  // sheet the entrance uses, made from these by hand: eyes and mouths brought level, two turned to face the same way.
+  { key: 'chance-forty', file: "Rembrandt Portrait of a 40-year-old Man.jpg", full: 1400 },
+  { key: 'chance-auctioneer', file: "Rembrandt The Auctioneer.jpg", full: 1400 },
+  { key: 'chance-veil', file: "Rogier van der Weyden, Portrait of a Lady, c. 1460, NGA 51.jpg", full: 1400 },
+  { key: 'chance-sicilian', file: "Antonello da Messina 057.jpg", full: 1400 },
+  { key: 'chance-hals053', file: "Frans Hals 053.jpg", full: 1400 },
+  { key: 'chance-hals028', file: "Frans Hals 028.jpg", full: 1400 },
+  { key: 'chance-biagio', file: "Portrait of a Young Man MET DP161258.jpg", full: 1400 },
+  { key: 'chance-ghirlandaio', file: "Davide Ghirlandaio - Three-quarter Portrait of a Young Man - 86 - Gemäldegalerie.jpg", full: 1400 },
 ];
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');

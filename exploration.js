@@ -25,7 +25,7 @@
     ['irish-room',-8.3,30.45,-8.3,29.1],['boathouse',-4.5,30.45,-4.5,29.1],['periodicals-room',0,30.45,0,29.1],['international-wing',8.6,30.45,8.6,29.1],
     ['austen-room',-18.72,12.9,-17.4,12.9],['within-room',-18.45,7.3,-17.2,7.3],['daily-room',-18.72,-14.5,-17.4,-14.5],
     ['map-room',-18.7,-8.2,-17.2,-8.2],['learners-room',-23,9.45,-23,8.2],['lost-property',-33.9,9.5,-33.9,8.2],
-    ['evening-room',21.8,9.45,21.8,8.2],['chance-room',40.2,7.72,40.2,6.4],['station-subway',14,-17.7,14,-13.4],
+    ['evening-room',21.8,9.45,21.8,8.2],['chance-room',39.95,7.72,39.95,6.2],['station-subway',14,-17.7,14,-13.4],
     ['mountain',-7.78,-29.93,-7.78,-28.4],['contested',56.5,-2,55.2,-2]
   ];
   // Slips from the stacks and pencilled notes: how to find each room, in the library's own words. A room behind another
@@ -43,7 +43,7 @@
     'learners-room':['The west wing’s south wall, the green door.'],
     'lost-property':['Ring the bell at the book lift in the west wing’s south wall.'],
     'evening-room':['The east wing’s south wall, the red door.'],
-    'chance-room':['A small crooked portrait in the Restricted Catalogue, on the wall beside the case of ciphers.'],
+    'chance-room':['A portrait on four boards in the Restricted Catalogue, beside the case of ciphers. Its face is not all one person’s.'],
     uncatalogued:['Through the staff Sorting Room: the plain door in its west wall, marked UNCATALOGUED. Bring a strong back.','afterdark-sorting'],
     'station-subway':['The steps going down through the Grand Hall’s floor, TO THE TRAINS.'],
     mountain:['The painting of a mountain by moonlight on the Grand Hall’s north wall. Look closely.'],
