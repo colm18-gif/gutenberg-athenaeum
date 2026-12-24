@@ -1351,6 +1351,14 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Singers, Schumann-Heink's Stille Nacht, Prince's Orchestra 1912, and Koshyts's Ukrainian choir singing Shchedryk in New York in
   1922), played through its horn; a record and a book read aloud stop one another. Carols are decoded one at a time at 24 kHz;
   records stream. Low-bandwidth mode fetches only what the reader asks for. No lights. Recordings by `scripts/fetch-sounds.mjs`.
+- New Year in the Grand Hall (`new-year.js`, `new-year.test.cjs`, 24 December 2026, the owner's wish): at midnight on New Year's Eve, by the
+  reader's own clock, the ebony clock strikes twelve (made with oscillators, no file) and the hall's three stopped clocks (`exploration.dials`)
+  go for one minute: their hands run on to twelve, tick once and turn back to their books' hours (`shown`, worked out from the time alone;
+  with less motion they do not sweep). Then the church bells ring outside (`christmasSounds.ring()`). Once a year
+  (`athenaeum-new-year`), waiting up to five minutes for a reader who is reading or elsewhere; `?newyear` brings it about twelve seconds
+  after the reader is in the hall, on any day. From 31 December to Twelfth Night a card under the ebony clock (`CARD`) has the bells of
+  Tennyson's In Memoriam (shelf `new-year`; `VERSE` is checked against the text) and opens the book there. No lights. On the notice board
+  (lived-in.js) the season's notice announces it from 27 December, and DINNER points to the Dinosaur Gallery without giving its secret away.
 - The Christmas parlour (`christmas-parlour.js`, x 3600, z 0; `?room=christmas-parlour`, `nutcracker`, `stahlbaum`,
   `mouse-king`, `christmas-room`; 4 December 2026, the owner's wish): the Stahlbaums' parlour on Christmas Eve in
   Hoffmann's Nutcracker and the King of Mice. In season (as `christmas.js`, or `?christmas`) a glass-fronted toy cupboard

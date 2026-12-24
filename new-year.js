@@ -7,7 +7,7 @@
 // reader comes into the hall, on any day. No lights; nothing kept but the year. With less motion the hands do not sweep.
 (function(){
   const STROKE=2.4,FIRST=1,STRUCK=FIRST+11*STROKE,TICK=40,BACK=52,END=60,LATE=300;
-  const VERSE=['Ring out, wild bells, to the wild sky,','The flying cloud, the frosty light:','The year is dying in the night;','Ring out, wild bells, and let him die.',
+  const VERSE=['Ring out wild bells to the wild sky,','The flying cloud, the frosty light:','The year is dying in the night;','Ring out, wild bells, and let him die.',
     'Ring out the old, ring in the new,','Ring, happy bells, across the snow:','The year is going, let him go;','Ring out the false, ring in the true.'];
   const PASSAGE='Ring out, wild bells',CARD={x:18.7,y:2.2,z:24.1};
   const ease=k=>{k=Math.max(0,Math.min(1,k));return k*k*(3-2*k)};
@@ -45,7 +45,7 @@
       card.userData={type:'new-year-card',title:'A card for the New Year',author:'Pinned under the ebony clock, where it can hear midnight.',action:'READ'};scene.add(card);interactables.push(card)}
     if(asked||cardUp(now()))pin();
     function read(){
-      const text=`“${VERSE.slice(0,4).join(' ')}”\n\n“${VERSE.slice(4).join(' ')}”\n\nTennyson, In Memoriam. At midnight on New Year’s Eve, in this hall, the three stopped clocks go for one minute.`;
+      const text=`“${VERSE.slice(0,4).join('\n')}”\n\n“${VERSE.slice(4).join('\n')}”\n\nTennyson, In Memoriam. At midnight on New Year’s Eve, in this hall, the three stopped clocks go for one minute.`;
       if(!bookId){showNotice(text.replace(/\n+/g,' '),14);return}
       showCard({kicker:'THE NEW YEAR',title:'Ring out, wild bells',text,note:'',label:'Read it in the book',go:()=>openBook(bookId,PASSAGE)})}
     function interact(object){if(object?.userData?.type!=='new-year-card')return false;read();return true}
