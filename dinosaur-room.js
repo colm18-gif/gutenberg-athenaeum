@@ -272,7 +272,7 @@
       ridge.forEach((p,i)=>{o.position.set(...p);o.rotation.set(0,0,0);const s=.6+.6*Math.sin(i/33*Math.PI);o.scale.set(s,s,s*1.3);o.updateMatrix();scale.setMatrixAt(i,o.matrix)});scale.instanceMatrix.needsUpdate=true;scale.computeBoundingSphere?.();body.add(scale);
       // The horn that was not a horn. It lives in the hall's own group, since it has a journey to make.
       const cone=own(new THREE.ConeGeometry(.115,.44,12)),hornData=use('horn','The horn on its nose','A stout spike of bone, found with the rest and put where a rhinoceros keeps one.','TAKE IT OFF');
-      const spike=add(cone,std({color:0xcdbb92,roughness:.6}),x,0,z,root);mark(spike,hornData);horn={mesh:spike,data:hornData,from:[x,Y+3.2,z+4.62],at:0,to:null,want:0};horn.put=f=>{const a=horn.from,b=horn.to||a,e=f*f*(3-2*f);spike.position.set(a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e+Math.sin(e*Math.PI)*1.4,a[2]+(b[2]-a[2])*e);spike.rotation.x=.28+e*(Math.PI*2-.1);spike.rotation.z=e*.6};
+      const spike=add(cone,std({color:0x5e452e,roughness:.6}),x,0,z,root);mark(spike,hornData);horn={mesh:spike,data:hornData,from:[x,Y+3.2,z+4.62],at:0,to:null,want:0};horn.put=f=>{const a=horn.from,b=horn.to||a,e=f*f*(3-2*f);spike.position.set(a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e+Math.sin(e*Math.PI)*1.4,a[2]+(b[2]-a[2])*e);spike.rotation.x=.28+e*(Math.PI*2-.1);spike.rotation.z=e*.6};
       pane(.7,.7,.8,0,3.1,4.75,body,hornData);
       // The plate in its side, and the light that will show round it.
       const glow=own(new THREE.MeshStandardMaterial({color:0x4a4636,emissive:0xff9a3c,emissiveIntensity:0,roughness:.8})),side=new THREE.Group();side.position.set(1.29,2.2,.1);side.rotation.z=.02;body.add(side);
@@ -538,7 +538,7 @@
       if(flames&&inBeast(x,z)&&!isReduced())flames.light.intensity=10+Math.sin(t*7.3)*.35+Math.sin(t*17.1)*.2}
     buildDoor();
     return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,catalogue,goIn,goOut,act,door:DOOR,room:ROOM,inner:INNER,groups:GROUPS,own:OWN,quotes:QUOTES,cards:CARDS,dinner:DINNER,pictures:PICTURES,puts,
-      get hornAt(){return horn&&{at:horn.at,...horn.mesh.position,visible:horn.mesh.visible}},get built(){return !!root},get books(){return books.slice()},get lit(){return !!hatch?.lit},get found(){return wasFound()},
+      get built(){return !!root},get books(){return books.slice()},get lit(){return !!hatch?.lit},get found(){return wasFound()},
       zoneAt:(x,z)=>inBeast(x,z)?'dinosaur-dinner':inHall(x,z)?'dinosaur':null};
   };
 })();
