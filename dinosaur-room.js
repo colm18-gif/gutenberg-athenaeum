@@ -91,6 +91,9 @@
     const shelfBooks=(ids,room)=>[...new Set([...(ids||[]),...(arrivals[room]||[])])].map(id=>findBook(id)).filter(Boolean);
     const catalogue=()=>({groups:GROUPS.map(g=>({...g,books:shelfBooks(OWN[g.key],'dinosaur-'+g.key).slice(0,10)})),found:shelfBooks([],'dinosaur-dinner')[0]||null});
 
+    // The static batcher merges whatever carries no data of its own: anything that moves is told so.
+    const moves=group=>group.traverse?.(o=>{if(!o.userData||!Object.keys(o.userData).length)o.userData={moves:true}});
+
     // ---------- making animals ----------
     // A body: rings joined into one skin. Each ring is [centre x,y,z, half width, half height] across `axis` z (a body or a
     // head) or y (a leg).
@@ -269,7 +272,7 @@
       ridge.forEach((p,i)=>{o.position.set(...p);o.rotation.set(0,0,0);const s=.6+.6*Math.sin(i/33*Math.PI);o.scale.set(s,s,s*1.3);o.updateMatrix();scale.setMatrixAt(i,o.matrix)});scale.instanceMatrix.needsUpdate=true;scale.computeBoundingSphere?.();body.add(scale);
       // The horn that was not a horn. It lives in the hall's own group, since it has a journey to make.
       const cone=own(new THREE.ConeGeometry(.115,.44,12)),hornData=use('horn','The horn on its nose','A stout spike of bone, found with the rest and put where a rhinoceros keeps one.','TAKE IT OFF');
-      const spike=add(cone,std({color:0xcdbb92,roughness:.6}),x,0,z,root);mark(spike,hornData);horn={mesh:spike,data:hornData,from:[x,Y+3.2,z+4.62],at:0,to:null,want:0};horn.put=f=>{const a=horn.from,b=horn.to||a,e=f*f*(3-2*f);spike.position.set(a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e+Math.sin(e*Math.PI)*1.4,a[2]+(b[2]-a[2])*e);spike.rotation.x=.28+e*(Math.PI*2-.1);spike.rotation.z=e*.35};
+      const spike=add(cone,std({color:0xcdbb92,roughness:.6}),x,0,z,root);mark(spike,hornData);horn={mesh:spike,data:hornData,from:[x,Y+3.2,z+4.62],at:0,to:null,want:0};horn.put=f=>{const a=horn.from,b=horn.to||a,e=f*f*(3-2*f);spike.position.set(a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e+Math.sin(e*Math.PI)*1.4,a[2]+(b[2]-a[2])*e);spike.rotation.x=.28+e*(Math.PI*2-.1);spike.rotation.z=e*.6};
       pane(.7,.7,.8,0,3.1,4.75,body,hornData);
       // The plate in its side, and the light that will show round it.
       const glow=own(new THREE.MeshStandardMaterial({color:0x4a4636,emissive:0xff9a3c,emissiveIntensity:0,roughness:.8})),side=new THREE.Group();side.position.set(1.29,2.2,.1);side.rotation.z=.02;body.add(side);
@@ -307,7 +310,7 @@
       for(const [pz,h] of [[.9,2.85],[-1.2,1.3]])cyl(.035,.035,h,iron,0,h/2,pz,g,8);box(.7,.04,.04,iron,0,2.55,.75,g);
       pane(1.6,2.2,2,0,3.9,1.6,g,look);pane(1.5,2.3,3,0,1.25,0,g,look);
       const thumb=use('thumb','Its right hand','Three fingers and a bending little one, and at the side a socket with nothing in it.','LOOK');pane(.5,.5,.5,-.5,2.62,2.2,g,thumb);
-      horn.to=[x-.38,.32+2.84,z+2.26];horn.thumb=thumb;horn.put(puts.horn?1:0);horn.at=horn.want=puts.horn?1:0;if(puts.horn)settleHorn();
+      horn.to=[x-.7,.32+2.87,z+2.12];horn.thumb=thumb;horn.put(puts.horn?1:0);horn.at=horn.want=puts.horn?1:0;if(puts.horn)settleHorn();
       solid(blockers,x,z,2.8,8.7);stand(x-1.75,z+4.9,-Math.PI/2+.9,'IGUANODON','as it was in 1882',look)}
     // An Iguanodon's long horse's face.
     function skull(parent,bone,x,y,z,s){
@@ -332,7 +335,7 @@
       const head=new THREE.Group();a.add(head);const two=own(bone.clone?.()||bone);two.side=THREE.DoubleSide;const hole=std({color:0x1c1710,roughness:1});
       add(loft([[0,0,-.1,.02,.02],[0,.01,-.06,.085,.075],[0,.01,.1,.09,.07],[0,-.01,.28,.055,.045],[0,-.02,.4,.035,.026],[0,-.02,.43,.01,.01]],'z',12),two,0,0,0,head);add(loft([[0,-.07,-.06,.05,.02],[0,-.09,.12,.07,.02],[0,-.075,.38,.03,.015],[0,-.07,.41,.005,.005]],'z',10),two,0,0,0,head);
       for(const s of [-1,1]){const h=ball(.028,hole,s*.075,.035,.13,head);h.scale.x=.5;for(let i=0;i<8;i++)cyl(.002,.008,.06,two,s*(.062-i*.005),-.05,.14+i*.034,head,4)}
-      const path=line([[0,.92,-4.55],[0,1.5,-3.9],[0,1.52,0],[0,1.5,3.6],[0,1.15,4.45]],60),data=use('head','Elasmosaurus, restored by Professor Cope','A sea-lizard thirty-four feet long, in the American style, with a short neck and a remarkable tail.','LOOK AGAIN');
+      moves(head);const path=line([[0,.92,-4.55],[0,1.5,-3.9],[0,1.52,0],[0,1.5,3.6],[0,1.15,4.45]],60),data=use('head','Elasmosaurus, restored by Professor Cope','A sea-lizard thirty-four feet long, in the American style, with a short neck and a remarkable tail.','LOOK AGAIN');
       const put=f=>{const e=f*f*(3-2*f),i=Math.min(58,Math.floor(e*59)),r=e*59-i,p=path[i],n=path[i+1];head.position.set(0,p[1]+(n[1]-p[1])*r,p[2]+(n[2]-p[2])*r);head.rotation.y=Math.PI*(1-e)};
       swimmer={data,put,at:puts.head?1:0,want:puts.head?1:0};put(swimmer.at);if(puts.head)settleHead();
       mark(front,data);pane(10.4,1.5,1.2,0,1.6,0,g,data);
@@ -354,7 +357,7 @@
       for(const [px,pz] of [[0,.4],[0,-.4]])cyl(.006,.006,2.6,iron,px,1.3,pz,g,4);
       const data=use('flier','Pteranodon','A flying lizard with a wing on one finger, hung from the roof on wires. The cord works the wings.','PULL THE CORD');
       cyl(.007,.007,y-1.5,brass,x+2.6,1.5+(y-1.5)/2,z-.9,root,4);const tassel=mark(cyl(.03,.055,.2,std({color:0x7a2e24,roughness:.9}),x+2.6,1.42,z-.9,root,10),data);pane(.4,.8,.4,x+2.6,1.6,z-.9,root,data);
-      flier={g,wings,data,until:-1,home:g.position.y,phase:0,tassel};for(const m of parts)ours.push(m)}
+      moves(g);flier={g,wings,data,until:-1,home:g.position.y,phase:0,tassel};for(const m of parts)ours.push(m)}
 
     // ---------- the footprints ----------
     function buildTracks(cx,cz){
@@ -535,7 +538,7 @@
       if(flames&&inBeast(x,z)&&!isReduced())flames.light.intensity=10+Math.sin(t*7.3)*.35+Math.sin(t*17.1)*.2}
     buildDoor();
     return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,catalogue,goIn,goOut,act,door:DOOR,room:ROOM,inner:INNER,groups:GROUPS,own:OWN,quotes:QUOTES,cards:CARDS,dinner:DINNER,pictures:PICTURES,puts,
-      get built(){return !!root},get books(){return books.slice()},get lit(){return !!hatch?.lit},get found(){return wasFound()},
+      get hornAt(){return horn&&{at:horn.at,...horn.mesh.position,visible:horn.mesh.visible}},get built(){return !!root},get books(){return books.slice()},get lit(){return !!hatch?.lit},get found(){return wasFound()},
       zoneAt:(x,z)=>inBeast(x,z)?'dinosaur-dinner':inHall(x,z)?'dinosaur':null};
   };
 })();
