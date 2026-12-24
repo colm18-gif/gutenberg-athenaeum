@@ -193,6 +193,7 @@ window.createLivedIn=function({THREE,scene,interactables,canvasTexture,bookMater
   const BOARD={x:3.85,y:1.72,z:30.27,w:2.3,h:1.3};
   const findBook=id=>books.find(b=>b.id===id);
   function season(){
+    if(month===12&&day>=27)return {head:'NEW YEAR’S EVE',lines:['Midnight, in this hall,','by your own clock.','The clocks have been told.'],card:'On New Year’s Eve, be in the Grand Hall at midnight by your own clock. The three clocks on its walls stopped long ago, and have been told.',go:null};
     if(month===12||(month===1&&day<=6))return {head:'CHRISTMAS IN THE HALL',lines:['The Advent calendar stands','in the south-west of the hall.','A door a day.'],card:'The Advent calendar is in the Grand Hall’s south-west corner, by the tree: one door a day, each with a Christmas passage from a book on the shelves.',go:roomLink('christmas'),label:'Go to the calendar'};
     if(month===1)return {head:'BURNS NIGHT · 25 JANUARY',lines:['Supper in the Burns Room.','Haggis provided.','Address it yourself.'],card:'Burns Night is 25 January. The Burns Room is through the Irish Room, past the harp: a cottage with a table set for the supper.',go:roomLink('burns-room'),label:'Go to the Burns Room'};
     if(month===2||(month===3&&day<=17))return {head:'ST PATRICK’S DAY · 17 MARCH',lines:['The Irish Room,','through the green door','in the south wall.'],card:'For St Patrick’s Day: the Irish Room is through the green door in the Grand Hall’s south wall, with the Book of Kells open under glass.',go:roomLink('irish-room'),label:'Go to the Irish Room'};
@@ -203,7 +204,9 @@ window.createLivedIn=function({THREE,scene,interactables,canvasTexture,bookMater
         ...(moonstone?{go:()=>openBook(155),label:'Read The Moonstone'}:{})}},
     {key:'glove',w:.46,h:.36,at:[-.18,.36],paper:'#fbf8ef',tilt:.05,head:'LOST',lines:['One grey glove,','left hand.','Last seen in the Map Room.'],
       card:{kicker:'THE NOTICE BOARD',title:'Lost: one grey glove',text:'Left hand, grey wool. Last seen in the Map Room, probably near the Mappa Mundi. If found, please leave it on the returns table.',go:roomLink('map-room'),label:'Go to the Map Room'}},
-    {key:'chess',w:.56,h:.62,at:[.5,.2],paper:'#f6f1e2',tilt:.02,chess:true,
+    {key:'dinner',w:.42,h:.54,at:[.9,.27],paper:'#ead9b0',tilt:-.05,head:'DINNER',lines:['is served in','the Iguanodon.','New Year’s Eve.','Mind the tail.'],
+      card:{kicker:'THE NOTICE BOARD',title:'Dinner in the Iguanodon',text:'On New Year’s Eve in 1853, Waterhouse Hawkins gave the men of science a dinner in the Iguanodon he was building. The Dinosaur Gallery keeps the date. It is at the far end of the Long Corridor: through the arch, turn right, and it is the last door on the left. Guests find their own way in.',go:roomLink('dinosaur'),label:'Go to the Dinosaur Gallery'}},
+    {key:'chess',w:.56,h:.62,at:[.38,.2],paper:'#f6f1e2',tilt:.02,chess:true,
       card:{kicker:'THE NOTICE BOARD',title:'White to play and mate in one',text:'White: king on g1, rook on d1. Black: king on g8, pawns on f7, g7 and h7.',
         note:'Pencilled underneath, upside down: rook to d8, mate. The black king is shut in by his own pawns, and nothing of his can come between.',go:null}},
     {key:'pictures',w:.44,h:.34,at:[-.2,-.22],paper:'#fdf3c8',tilt:-.07,head:'TONIGHT',lines:['At the Picture Palace:','the silent years.','Pianola provided.'],
