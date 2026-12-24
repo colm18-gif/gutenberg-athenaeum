@@ -248,5 +248,105 @@
     "start": 13,
     "length": 9,
     "room": "main-library"
+  },
+  "carol-wenceslas": {
+    "file": "U.S. Army Band - Good King Wenceslaus.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:U.S._Army_Band_-_Good_King_Wenceslaus.ogg",
+    "licence": "Public domain",
+    "artist": "Tune is 13th century, first published in the 1582 Finnish song collection Piae Cantiones . Lyrics are by John Mason Neale (1818-1866), in collaboration with Thomas Helmore (1811-1890}. First published in Carols for Christmas-Tide (1853) Performed by the chorus of the U.S. Army Band \"Pershing's Own\".",
+    "credit": "http://www.usarmyband.com/Audio/christmas_with_the_chorus.html",
+    "start": 0,
+    "length": 75,
+    "room": "main-library"
+  },
+  "carol-wassail": {
+    "file": "U.S. Army Band - Here We Come A-wassailing.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:U.S._Army_Band_-_Here_We_Come_A-wassailing.ogg",
+    "licence": "Public domain",
+    "artist": "U.S. Army Band \"Pershing's Own\"",
+    "credit": "http://www.usarmyband.com/Audio/christmas_with_the_chorus.html",
+    "start": 0,
+    "length": 58,
+    "room": "main-library"
+  },
+  "carol-angels": {
+    "file": "U.S. Army Band - Angels We Have Heard on High.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:U.S._Army_Band_-_Angels_We_Have_Heard_on_High.ogg",
+    "licence": "Public domain",
+    "artist": "",
+    "credit": "http://www.usarmyband.com/Audio/christmas_with_the_chorus.html",
+    "start": 0,
+    "length": 43,
+    "room": "main-library"
+  },
+  "carol-rose": {
+    "file": "U.S. Army Band - Lo How a Rose.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:U.S._Army_Band_-_Lo_How_a_Rose.ogg",
+    "licence": "Public domain",
+    "artist": "1599: Tune printed in the Speyer Hymnal 1609: Tune harmonized by Michael Praetorius (1571–1621) 1894: Translated into English by Theodore Baker (1851–1934) ca. 2010: Performed by the chorus of the U.S. Army Band \"Pershing's Own\".",
+    "credit": "http://www.usarmyband.com/Audio/christmas_with_the_chorus.html Transferred from en.wikipedia to Commons by Innotata using CommonsHelper .",
+    "start": 0,
+    "length": 129,
+    "room": "main-library"
+  },
+  "carol-silent-night": {
+    "file": "Silent Night (choral).ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Silent_Night_(choral).ogg",
+    "licence": "Public domain",
+    "artist": "",
+    "credit": "http://www.usarmyband.com/Audio/christmas_with_the_chorus.html ( Archive )",
+    "start": 0,
+    "length": 149,
+    "room": "main-library"
+  },
+  "christmas-sleigh": {
+    "file": "Sleigh bells.wav",
+    "page": "https://commons.wikimedia.org/wiki/File:Sleigh_bells.wav",
+    "licence": "CC0",
+    "artist": "The Midnite Wolf",
+    "credit": "Own work",
+    "start": 0,
+    "length": 10,
+    "room": "main-library"
+  },
+  "record-god-rest": {
+    "file": "God Rest You Merry, Gentlemen.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:God_Rest_You_Merry,_Gentlemen.ogg",
+    "licence": "Public domain",
+    "artist": "\"The Carol Singers\"",
+    "credit": "University of California Santa Barbara Cylinder Preservation and Digitization Project (using unrestored version that no copyright is claimed upon)",
+    "start": 0,
+    "length": 235,
+    "room": "main-library"
+  },
+  "record-stille-nacht": {
+    "file": "Gruber - Schumann-Heink - Stille Nacht.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gruber_-_Schumann-Heink_-_Stille_Nacht.ogg",
+    "licence": "Public domain",
+    "artist": "",
+    "credit": "Youtube (e.g. [1] )",
+    "start": 0,
+    "length": 229,
+    "room": "main-library"
+  },
+  "record-symphony": {
+    "file": "Christmas symphony (1912 sound recording).mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Christmas_symphony_(1912_sound_recording).mp3",
+    "licence": "Public domain",
+    "artist": "Recording: Prince's Orchestra Compostion: Franz Xaver Chwatal",
+    "credit": "Library of Congress",
+    "start": 0,
+    "length": 191,
+    "room": "main-library"
+  },
+  "record-shchedryk": {
+    "file": "Shchedryk's \"Carol of the Bells\" (1922).oga",
+    "page": "https://commons.wikimedia.org/wiki/File:Shchedryk%27s_%22Carol_of_the_Bells%22_(1922).oga",
+    "licence": "Public domain",
+    "artist": "М.Леонтович / Олександра Кошиця",
+    "credit": "YouTube : https://www.youtube.com/watch?v=GXZLvn3Src4 – View/save archived versions on archive.org",
+    "start": 0,
+    "length": 76,
+    "room": "main-library"
   }
 }

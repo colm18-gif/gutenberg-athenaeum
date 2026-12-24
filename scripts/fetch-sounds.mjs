@@ -57,6 +57,18 @@ export const SOUNDS = [
   // stop at the end of the rail a squeaky hinge (both chosen from a survey, by their spectrograms).
   { key: 'ladder-roll', room: 'main-library', file: 'WWS Handleverrailtrolley.ogg', start: 'loudest', length: 9, highpass: 120 },
   { key: 'ladder-squeal', room: 'main-library', file: 'Squeaky door hinge.ogg', start: 'loudest', length: 3 },
+  // Christmas (24 December 2026, christmas-sounds.js): carol singers outside the hall's north windows (the chorus of
+  // the U.S. Army Band, works of the federal government), a sleigh going by, and four old records for the gramophone.
+  { key: 'carol-wenceslas', room: 'main-library', file: 'U.S. Army Band - Good King Wenceslaus.ogg', start: 0, length: 75 },
+  { key: 'carol-wassail', room: 'main-library', file: 'U.S. Army Band - Here We Come A-wassailing.ogg', start: 0, length: 58 },
+  { key: 'carol-angels', room: 'main-library', file: 'U.S. Army Band - Angels We Have Heard on High.ogg', start: 0, length: 43 },
+  { key: 'carol-rose', room: 'main-library', file: 'U.S. Army Band - Lo How a Rose.ogg', start: 0, length: 129 },
+  { key: 'carol-silent-night', room: 'main-library', file: 'Silent Night (choral).ogg', start: 0, length: 149 },
+  { key: 'christmas-sleigh', room: 'main-library', file: 'Sleigh bells.wav', start: 0, length: 10, highpass: 300 },
+  { key: 'record-god-rest', room: 'main-library', file: 'God Rest You Merry, Gentlemen.ogg', start: 0, length: 235, kbps: 48 },
+  { key: 'record-stille-nacht', room: 'main-library', file: 'Gruber - Schumann-Heink - Stille Nacht.ogg', start: 0, length: 229, kbps: 48 },
+  { key: 'record-symphony', room: 'main-library', file: 'Christmas symphony (1912 sound recording).mp3', start: 0, length: 191, kbps: 48 },
+  { key: 'record-shchedryk', room: 'main-library', file: 'Shchedryk\'s "Carol of the Bells" (1922).oga', start: 0, length: 76, kbps: 48 },
 ];
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');

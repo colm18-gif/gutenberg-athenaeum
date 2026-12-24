@@ -1323,6 +1323,17 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   (`athenaeum-clio-stocking-<year>`): Clio fetches it herself (errand `stocking`), or comes when a reader shakes it
   (`callCat`). Frost (`HALL_WINDOWS`) grows in from the edges of the hall's four north windows a little more each day of
   December (one drawn texture, no light; `?advent=N` shows N December's) and stays to Twelfth Night.
+- Christmas sounds (`christmas-sounds.js`, `christmas-sounds.test.cjs`, 24 December 2026, the owner's wish), in the same season
+  (`?carols` brings the singers within seconds). Heard through the Grand Hall's north windows, one at a time with gaps of a
+  minute and a half or more: carol singers (`CAROLS`, the U.S. Army Band's chorus, public domain), a sleigh, and church bells
+  (`scrooge-bells.ogg`); Christmas Eve starts with Silent Night, Christmas Day with the bells. Muffled from the rug, clearer
+  nearer the windows (`through`); faintly in the Christmas parlour too; never over a record, an audiobook or a menu. On a stool
+  under the windows (`STOOL`), mince pies: KNOCK ON THE GLASS asks for a carol, GIVE THEM THE PIES sends the singers home for the
+  visit (`athenaeum-carols-home`, sessionStorage), a fresh plate brings them back: it is the way to turn them off, so keep it. By
+  the gramophone (`STAND`, between it and the Austen Room's door) a stand of four old records (`RECORDS`: Edison's Carol
+  Singers, Schumann-Heink's Stille Nacht, Prince's Orchestra 1912, and Koshyts's Ukrainian choir singing Shchedryk in New York in
+  1922), played through its horn; a record and a book read aloud stop one another. Carols are decoded one at a time at 24 kHz;
+  records stream. Low-bandwidth mode fetches only what the reader asks for. No lights. Recordings by `scripts/fetch-sounds.mjs`.
 - The Christmas parlour (`christmas-parlour.js`, x 3600, z 0; `?room=christmas-parlour`, `nutcracker`, `stahlbaum`,
   `mouse-king`, `christmas-room`; 4 December 2026, the owner's wish): the Stahlbaums' parlour on Christmas Eve in
   Hoffmann's Nutcracker and the King of Mice. In season (as `christmas.js`, or `?christmas`) a glass-fronted toy cupboard
