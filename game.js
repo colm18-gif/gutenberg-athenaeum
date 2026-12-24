@@ -3695,6 +3695,9 @@ var verneVoyages;
     const internationalWing=window.createInternationalWing?.({doorKit:getDoorKit(),tone:pianoTone,gospel:peresopnytsiaBook,forestSong:forestSong&&(()=>forestSong.enter('sopilka')),carpathians:carpathians&&(()=>carpathians.enter('trembita')),THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,showNotice,openLink:openLinkCard,showPicture:showRoomPicture,playSample,purr:(d,v)=>purr(d,v),
       findBook:id=>books.find(b=>b.id===id),arrivals:room=>newArrivals.list(room).map(book=>book.id),analytics:window.libraryAnalytics,isHolding:()=>!!selected,registerSeat,
       wallMaterial:wallFinish?photoWall('sandstone_blocks_08',[2.4,2.4],0xb07a50,2):null,
+      // The language rooms' own walls and things to use (language-rooms.js); a colour's wall is made once.
+      wallTint:wallFinish?(made=>rgb=>made[rgb]||=photoWall('sandstone_blocks_08',[2.4,2.4],new THREE.Color().setRGB(...rgb),1))({}):null,
+      furnishing:{sound,showCard:openLinkCard,openBook:(id,passage)=>openBookAt(id,passage),calm:()=>reducedMotion,shown:new URLSearchParams(location.search).has('barcarrota')},
       finishWalls:wallFinish&&(walls=>{for(const [mesh,w,h,d] of walls)wallFinish.finishBox(mesh,w,h,d);wallFinish.settle(walls.map(([mesh])=>mesh),{ceiling:true})}),placeVisitorsBook,openVisitorsBook:openRoomVisitorsBook,
       move:(x,z,yaw)=>{finishTrainPass();for(const k in keys)keys[k]=false;touchMoveX=touchMoveY=0;touchSprint=false;player.pos.set(x,0,z);player.vel.set(0,0,0);player.yaw=yaw;player.pitch=0;lastSafePosition.copy(player.pos);camera.position.set(x,1.72,z);camera.rotation.set(0,yaw,0,'YXZ');camera.updateMatrixWorld();focus=null}
     });
