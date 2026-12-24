@@ -1888,6 +1888,24 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   rabbit who becomes Real the third time he is picked up, for good, and hops about the hearthrug (`LOOP` keeps clear of the chairs;
   `athenaeum-evening-love`, `athenaeum-evening-real`; `?real`). No lights added, only the rooms' own brightened. Every quotation is
   checked by the test.
+- Five barer rooms furnished (`more-rooms.js`, `more-rooms.test.cjs`, 24 December 2026, the owner's wish): Books Within Books, the
+  Australian and New Zealand Rooms, the Set Texts Room and the explorers' anteroom. `more-rooms.js` is loaded before
+  `late-rooms.js` and only holds what is in them; late-rooms.js's workshop builds it (`makers`, type `late-room`), and each room's
+  own module calls `furnish` (`furnishLate(key)`: within, australia, newzealand, settexts, anteroom). Books Within Books: papered in
+  printed pages, two of them Tweedledum's; a model of the room with the reader in it, moving as they move, and LOOK IN brings an eye
+  to the ceiling; a book on a stand that writes what the reader has been doing; the Red King, who puts everything out when woken
+  (`dark`, a black globe round the reader's head: no lamp is touched). Australia: weatherboards and an iron ceiling, the Magic
+  Pudding (the third slice sends him round the room: `LOOP` must keep clear of the furniture), the ride from Snowy River in a box
+  with a handle, a lyrebird who does the library's noises (`CALLS`). New Zealand: Kezia's doll's house, whose front opens and whose
+  lamp lights; the statues of Erewhon in the cloud over the Alps window; sheep to count, and the room drops off. The walls with the
+  arches are shared with the hall between, so `lining` boards the rooms' side of them. Set Texts: a stage, with curtains at the door
+  and the heavens on the ceiling; a dagger that will not be clutched, a spot that comes back elsewhere, the three caskets, a
+  prompter (`PROMPTS`), and Birnam Wood on a table, which moves only while the reader is in the room and not looking. The
+  back door from the Servants' Passage is at x 4 in its south wall: keep that clear. The anteroom: papered in the library's
+  coasts; its blank chart draws the seven voyages in the ledger (`ROUTES`, in the order of `DEPARTURES`) and fills in only what
+  they passed; a barometer that brings snow, rain, fog or fair weather indoors; and a crate marked BOOTS with an Adélie penguin
+  in it, out for good once found (`athenaeum-anteroom-stowaway`; `?stowaway`), who comes when sung to and keeps to `SPOTS` and
+  `HOP`. No lights added, only the rooms' own brightened. Every quotation is checked by the test.
 - **The International Wing** (door beside the visitors' book) opens on its lobby (`hub` in `ROOMS`, x −470, z 66, no
   books; `?room=international-wing`, `wing`, `lobby`): a great globe with the seven languages marked where they are spoken
   (`SPOKEN`, coasts from antipodes.js's `ATHENAEUM_LAND`), set left of the way in so nothing hides the Ukrainian door,

@@ -26,7 +26,7 @@
     url:'https://www.nate.org.uk/2026/10/29/a-library-made-for-exploration/'};
 
   window.createSetTextsRoom=function(options){
-    const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals=[],showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,doorKit=null,folio=null,openLink=null,
+    const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals=[],showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,doorKit=null,folio=null,openLink=null,furnish=null,
       learners={cx:-330,cz:-60,w:16,d:14}}=options;
     // In the English Reading Room's east wall, near its south-east corner, facing into that room.
     const DOOR={x:learners.cx+learners.w/2-.15,z:learners.cz+learners.d/2-1.9,yaw:-Math.PI/2};
@@ -35,7 +35,7 @@
     // A schoolroom door, painted ink blue and glazed above.
     const DOOR_LOOK={style:'painted',color:0x26405e,fanColor:0xffd08a,glazed:true,width:1.9,height:3.1};
     const through=(data,go)=>doorKit&&data.kit?doorKit.pass(data.kit,data,go):go();
-    let root=null,time=0,lastNeeded=-1e9;
+    let root=null,time=0,lastNeeded=-1e9,furnishing=null;
     const owned=[],ours=[],books=[],blockers=[];
     const own=thing=>{owned.push(thing);return thing};
     function add(geometry,material,x,y,z,parent){const m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);parent.add(m);return m}
@@ -70,9 +70,9 @@
     function buildRoom(){
       root=new THREE.Group();root.name='set-texts-room';const {cx,cz,w,d,h}=ROOM;
       const wall=own(new THREE.MeshStandardMaterial({color:0x6d6252,roughness:.95}));
-      box(w,.3,d,MAT.wood,cx,-.15,cz,root);box(w,.25,d,MAT.darkWood,cx,h+.12,cz,root);
-      box(w,h,.3,wall,cx,h/2,cz-d/2,root);box(w,h,.3,wall,cx,h/2,cz+d/2,root);box(.3,h,d,wall,cx-w/2,h/2,cz,root);box(.3,h,d,wall,cx+w/2,h/2,cz,root);
-      for(const [x,z,sw,sd] of [[cx,cz-d/2+.17,w-.4,.05],[cx,cz+d/2-.17,w-.4,.05],[cx-w/2+.17,cz,.05,d-.4],[cx+w/2-.17,cz,.05,d-.4]])box(sw,1.05,sd,MAT.darkWood,x,.52,z,root);
+      const floor=box(w,.3,d,MAT.wood,cx,-.15,cz,root),ceiling=box(w,.25,d,MAT.darkWood,cx,h+.12,cz,root),dado=[];
+      const walls=[box(w,h,.3,wall,cx,h/2,cz-d/2,root),box(w,h,.3,wall,cx,h/2,cz+d/2,root),box(.3,h,d,wall,cx-w/2,h/2,cz,root),box(.3,h,d,wall,cx+w/2,h/2,cz,root)];
+      for(const [x,z,sw,sd] of [[cx,cz-d/2+.17,w-.4,.05],[cx,cz+d/2-.17,w-.4,.05],[cx-w/2+.17,cz,.05,d-.4],[cx+w/2-.17,cz,.05,d-.4]])dado.push(box(sw,1.05,sd,MAT.darkWood,x,.52,z,root));
       mark(sign(root,'THE SET TEXTS ROOM','Books for the English classroom',3.6,.6,cx,4.35,cz-d/2+.17),card('sign'));
       const {plays,novels,poems}=catalogue(),geometry=own(new THREE.BoxGeometry(.72,.96,.13));
       // The nineteenth-century novel along the north wall: two shelves of five.
@@ -119,11 +119,12 @@
       // The First Folio under glass, between the novels and the table.
       buildShowcase(cx,cz-2.6);
       // A pendant lamp over the table.
-      const lamp=new THREE.PointLight(0xffd49a,9,16,2);lamp.position.set(cx,h-1.2,cz+.4);root.add(lamp);
+      const lamp=new THREE.PointLight(0xffe6cc,8.5,20,2);lamp.position.set(cx,h-1.2,cz+.4);root.add(lamp);
       add(own(new THREE.CylinderGeometry(.2,.38,.32,14,1,true)),own(new THREE.MeshStandardMaterial({color:0xf2d6a0,emissive:0xffb35c,emissiveIntensity:1.1,roughness:.7})),cx,h-1,cz+.4,root);
       // The door back to the English Reading Room.
       const exit={type:'settexts-exit',title:'Back to the English Reading Room',author:'The schoolroom is just the other side.',action:'RETURN'};
       if(!doorKit?.hang(root,{data:exit,mark,x:cx,z:cz+d/2-.2,yaw:Math.PI,onward:'towards the Grand Hall',label:'THE ENGLISH READING ROOM',own,...DOOR_LOOK}))mark(box(1.9,3.1,.16,own(new THREE.MeshStandardMaterial({color:DOOR_LOOK.color,roughness:.7})),cx,1.55,cz+d/2-.2,root),exit);
+      furnishing=furnish?.({root,room:ROOM,own,mark,block,books,player,walls,floor,ceiling,dado})||null;// late-rooms.js, with more-rooms.js
       scene.add(root);
     }
     // The First Folio on show: a glass case on a plinth, the facsimile lying open in a cradle at its title page, the
@@ -187,12 +188,12 @@
     function activate(){if(!root)buildRoom();lastNeeded=time}
     function unload(){
       // Its lamps are marked freed, so the light budget lets them go.
-      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;
+      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;furnishing=null;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;books.length=0;blockers.length=0;
     }
     function update(t){
-      time=t;const inside=contains(player.pos.x,player.pos.z),near=Math.hypot(player.pos.x-DOOR.x,player.pos.z-DOOR.z)<PRELOAD;
+      const dt=Math.min(.1,Math.max(0,t-time));time=t;const inside=contains(player.pos.x,player.pos.z);if(root&&inside)furnishing?.update(t,dt);const near=Math.hypot(player.pos.x-DOOR.x,player.pos.z-DOOR.z)<PRELOAD;
       if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate();
       else if(root&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==root))unload();
     }

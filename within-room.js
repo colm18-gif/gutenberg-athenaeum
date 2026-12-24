@@ -107,14 +107,14 @@
 
   window.createWithinRoom=function(options){
     const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,collider=null,
-      openBook=null,storage=window.localStorage}=options;
+      openBook=null,storage=window.localStorage,furnish=null}=options;
     // The cabinet stands against the Grand Hall's west wall (face at x -18.75), between the open wing door (to z 6.02) and
     // the gramophone (from z 9.3), facing into the hall.
     const CABINET={x:-18.45,z:7.3,w:1.6,h:1.5,d:.56,yaw:Math.PI/2};
     const ROOM={cx:500,cz:-440,w:16,d:14,h:5};
     const KEEP=25,FOUND_KEY='athenaeum-within-found';
     const wasFound=()=>{try{return storage?.getItem(FOUND_KEY)==='1'||/[?&]within\b/.test(location.search)}catch(e){return false}};
-    let root=null,time=0,lastNeeded=-1e9,cabinet=null,pulls=0,armed=null,armedAt=0,atlas=null;
+    let furnishing=null,root=null,time=0,lastNeeded=-1e9,cabinet=null,pulls=0,armed=null,armedAt=0,atlas=null;
     const owned=[],ours=[],books=[],props=[],blockers=[];
     const own=thing=>{owned.push(thing);return thing};
     function add(geometry,material,x,y,z,parent){const m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);parent.add(m);return m}
@@ -177,12 +177,12 @@
       const plaster=own(new THREE.MeshStandardMaterial({color:0x6a5a48,roughness:.95})),dark=MAT.darkWood,floorMap=own(canvasTexture((c,W,H)=>{
         c.fillStyle='#3a2a1c';c.fillRect(0,0,W,H);for(let y=0;y<H;y+=32)for(let x=-((y/32)%2)*64;x<W;x+=128){c.fillStyle=['#432f1f','#3d2b1c','#47321f','#3a291a'][((x+y)/32)&3];c.fillRect(x+1,y+1,126,30)}},256,256));
       floorMap.wrapS=floorMap.wrapT=THREE.RepeatWrapping;floorMap.repeat?.set?.(w/3,d/3);
-      box(w,.3,d,own(new THREE.MeshStandardMaterial({color:0x8a7a68,map:floorMap,roughness:.85})),cx,-.15,cz,root);box(w,.2,d,dark,cx,h+.1,cz,root);
-      box(w,h,.3,plaster,cx,h/2,cz-d/2,root);box(w,h,.3,plaster,cx,h/2,cz+d/2,root);box(.3,h,d,plaster,cx-w/2,h/2,cz,root);box(.3,h,d,plaster,cx+w/2,h/2,cz,root);
+      const floor=box(w,.3,d,own(new THREE.MeshStandardMaterial({color:0x8a7a68,map:floorMap,roughness:.85})),cx,-.15,cz,root),ceiling=box(w,.2,d,dark,cx,h+.1,cz,root);
+      const walls=[box(w,h,.3,plaster,cx,h/2,cz-d/2,root),box(w,h,.3,plaster,cx,h/2,cz+d/2,root),box(.3,h,d,plaster,cx-w/2,h/2,cz,root),box(.3,h,d,plaster,cx+w/2,h/2,cz,root)];
       for(const z of [cz-d/2+.2,cz+d/2-.2])box(w,.3,.12,dark,cx,h-.15,z,root);
       mark(sign(root,'BOOKS WITHIN BOOKS','The books that live inside other books',4.2,.66,cx,h-1.1,cz-d/2+.17),card('sign'));
       // A rug under the lectern, and the lectern.
-      box(4.2,.02,3.2,own(new THREE.MeshStandardMaterial({color:0x5a2420,roughness:1})),cx,.01,cz-.6,root);
+      const rug=box(4.2,.02,3.2,own(new THREE.MeshStandardMaterial({color:0x5a2420,roughness:1})),cx,.01,cz-.6,root);
       buildLectern(cx,cz-.8);
       // The cases: two on each side wall, face-out books on three shelves.
       for(const group of GROUPS)buildCase(group);
@@ -190,9 +190,10 @@
       buildTable(cx,cz+3.4);
       // The back of the card catalogue on the south wall, with the long drawer still out: the way back.
       buildExit(cx,cz+d/2);
-      const lamp=new THREE.PointLight(0xffd29a,7,18,2);lamp.position.set(cx,h-1.2,cz);root.add(lamp);
+      const lamp=new THREE.PointLight(0xffe6cc,8.5,24,2);lamp.position.set(cx,h-1.2,cz);root.add(lamp);
       add(own(new THREE.CylinderGeometry(.22,.3,.36,12)),own(new THREE.MeshStandardMaterial({color:0x3a2e22,emissive:0xffc070,emissiveIntensity:.9,roughness:.6})),cx,h-1.05,cz,root);
       add(own(new THREE.CylinderGeometry(.012,.012,.85,4)),MAT.brass||dark,cx,h-.45,cz,root);
+      furnishing=furnish?.({root,room:ROOM,own,mark,block,books,player,walls,floor,ceiling,rug})||null;// late-rooms.js, with more-rooms.js
       scene.add(root);
     }
     // The covers of the books that never were, all on one texture: each a cell of the atlas.
@@ -341,12 +342,12 @@
     // ---------- lifecycle ----------
     function activate(){if(!root)buildRoom();lastNeeded=time}
     function unload(){
-      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;atlas=null;armed=null;
+      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;furnishing=null;atlas=null;armed=null;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;books.length=0;props.length=0;blockers.length=0;
     }
     function update(t){
-      const dt=Math.min(.1,Math.max(0,t-time));time=t;const inside=contains(player.pos.x,player.pos.z);
+      const dt=Math.min(.1,Math.max(0,t-time));time=t;const inside=contains(player.pos.x,player.pos.z);if(root&&inside)furnishing?.update(t,dt);
       const near=cabinet&&Math.hypot(player.pos.x-CABINET.x,player.pos.z-CABINET.z)<5;
       if(inside)activate();
       // The room is built as the long drawer opens, so it is ready when the reader goes through.

@@ -2816,7 +2816,7 @@ var verneVoyages;
     // The furnishings of four older rooms (late-rooms.js): each room asks for its own once it has been built.
     let lateRooms=null;
     const furnishLate=key=>ctx=>{const q=new URLSearchParams(location.search);lateRooms||=window.createLateRooms?.({THREE,MAT,interactables,canvasTexture,showNotice,bookMaterial,sound,tone:(...a)=>pianoTone(...a),calm:()=>reducedMotion,
-      showCard:(...a)=>openLinkCard(...a),openBook:(id,passage)=>openBookAt(id,passage),storage:(()=>{try{return localStorage}catch{return null}})(),shown:{edge:q.has('edge'),paradise:q.has('paradise'),real:q.has('real'),instalment:q.get('instalment')},
+      showCard:(...a)=>openLinkCard(...a),openBook:(id,passage)=>openBookAt(id,passage),storage:(()=>{try{return localStorage}catch{return null}})(),shown:{edge:q.has('edge'),paradise:q.has('paradise'),real:q.has('real'),stowaway:q.has('stowaway'),instalment:q.get('instalment')},
       findBook:(id,record)=>books.find(b=>b.id===id)||(record?.title?(()=>{const book={...record,category:'Short Stories',fame:1,source:'Project Gutenberg',sourceUrl:`https://www.gutenberg.org/ebooks/${id}`,licence:'Public Domain',textUrl:`https://www.gutenberg.org/cache/epub/${id}/pg${id}.txt`,progress:loadSavedProgress(id),index:books.length};books.push(book);return book})():null)});return lateRooms?.furnish(key,ctx)};
     {const preLateInteract=interact;interact=function(){if(focus&&!selected&&lateRooms?.interact(focus)){focus=null;ui.prompt.style.opacity=0;return}return preLateInteract()}}
     const chanceRoom=window.createChanceRoom?.({furnish:furnishLate('chance'),THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,showNotice,playSample,analytics:window.libraryAnalytics,isHolding:()=>!!selected,
@@ -2896,7 +2896,7 @@ var verneVoyages;
     // novels set for GCSE English Literature, kept out of the English Reading Room, which has only one darker book.
     // The First Folio (folio-book.js) lies under glass in the Set Texts Room; the book is made with the other fine books below.
     let folioBook=null;
-    const setTextsRoom=window.createSetTextsRoom?.({doorKit:getDoorKit(),openLink:openLinkCard,THREE,scene,MAT,player,interactables,registerSeat,canvasTexture,bookMaterial,showNotice,playSample,
+    const setTextsRoom=window.createSetTextsRoom?.({doorKit:getDoorKit(),openLink:openLinkCard,furnish:furnishLate('settexts'),THREE,scene,MAT,player,interactables,registerSeat,canvasTexture,bookMaterial,showNotice,playSample,
       folio:{open:()=>folioBook?.open(),get folios(){return folioBook?.folios}},
       findBook:id=>books.find(b=>b.id===id),arrivals:arrivalIds('set-texts'),learners:learnersRoom?.room,analytics:window.libraryAnalytics,isHolding:()=>!!selected,
       move:(x,z,yaw)=>{finishTrainPass();for(const k in keys)keys[k]=false;touchMoveX=touchMoveY=0;touchSprint=false;player.pos.set(x,0,z);player.vel.set(0,0,0);player.yaw=yaw;player.pitch=0;lastSafePosition.copy(player.pos);camera.position.set(x,1.72,z);camera.rotation.set(0,yaw,0,'YXZ');camera.updateMatrixWorld();focus=null}
@@ -3497,7 +3497,7 @@ var verneVoyages;
     // Opens a book at a passage (the Room of Books Within Books, the Advent calendar): false if the library hasn't the book.
     function openBookAt(id,passage){const book=books.find(b=>b.id===id);if(!book)return false;if(selected){showNotice('Put down the book you are holding first.',4);return true}
       book.pendingPassage=passage;const bm=singleCopyLibrary.find(book)||looseBook(book,player.pos.x,1,player.pos.z-1.4);selectBook(bm);openReader();return true}
-    const withinRoom=window.createWithinRoom?.({THREE,scene,MAT,player,interactables,registerSeat,collider,canvasTexture:releasedTexture,bookMaterial,showNotice,playSample,
+    const withinRoom=window.createWithinRoom?.({furnish:furnishLate('within'),THREE,scene,MAT,player,interactables,registerSeat,collider,canvasTexture:releasedTexture,bookMaterial,showNotice,playSample,
       findBook:id=>books.find(b=>b.id===id),arrivals:{copperfield:arrivalIds('within-copperfield'),read:arrivalIds('within-read'),lectern:arrivalIds('within-lectern')},
       analytics:window.libraryAnalytics,isHolding:()=>!!selected,
       openBook:openBookAt,
@@ -3542,7 +3542,7 @@ var verneVoyages;
     // The Antipodes (antipodes.js): turn the great globe in the middle of the Grand Hall and a trapdoor opens at its foot;
     // the reader falls through the Earth, as Alice expected to, and comes up at the far side of the world, between the
     // Australian Room and the New Zealand Room.
-    const antipodes=window.createAntipodes?.({THREE,scene,MAT,player,camera,interactables,registerSeat,canvasTexture,bookMaterial,showNotice,playSample,sound,
+    const antipodes=window.createAntipodes?.({furnish:{australia:furnishLate('australia'),newzealand:furnishLate('newzealand')},THREE,scene,MAT,player,camera,interactables,registerSeat,canvasTexture,bookMaterial,showNotice,playSample,sound,
       findBook:id=>books.find(b=>b.id===id),arrivals:{voyages:arrivalIds('antipodes'),australian:arrivalIds('australian'),nz:arrivalIds('new-zealand'),antarctic:arrivalIds('antarctic')},
       fade:o=>{returnFade.style.opacity=String(o)},analytics:window.libraryAnalytics,isHolding:()=>!!selected,isReducedMotion:()=>reducedMotion,
       canUseVoyageControls:()=>!chatOpen&&!settingsOpen&&!supportOpen&&(!selected||carryingBook)&&ui.reader.classList.contains('hidden')&&ui.journal.classList.contains('hidden'),
@@ -4450,7 +4450,7 @@ var verneVoyages;
     // reader's route on the plan, draughts towards mysteries, footprints in the dust, the despatch tube, marginalia,
     // closing time and the reader's lantern, the real moon and southern sky, three stopped clocks, the explorers'
     // anteroom (through the kit locker in the Map Room). (The book trolley was taken out on 29 November 2026.)
-    var exploration=window.createExploration?.({THREE,scene,camera,MAT,player,interactables,canvasTexture,softTexture:softParticleTexture,showNotice,sound,playSample,collider,
+    var exploration=window.createExploration?.({furnish:furnishLate('anteroom'),THREE,scene,camera,MAT,player,interactables,canvasTexture,softTexture:softParticleTexture,showNotice,sound,playSample,collider,
       allowedAt:(x,z)=>allowed(x,z),floorAt:(x,z)=>floorHeight(x,z),placeKnown,placeLabel,currentPlace:()=>analyticsRoom(),isDiscovered:id=>discovered.has(id),books,bookMaterial,
       audio:()=>audioCtx?{ctx:audioCtx,master}:null,moon,ambient,readerLantern,lampShade:lampShadeMaterial,flickerLights,isHolding:()=>!!selected,isReading:()=>worldIsCovered(),
       freeable:(name,isNeeded,build,reset)=>{if(!performanceZones[name])preparePerformanceZone(name,()=>false,isNeeded);const existing=new Set(scene.children),freeMark=beginFreeable(name);build();registerPerformanceZoneObjects(name,existing);endFreeable(freeMark,reset)},

@@ -88,7 +88,7 @@
 
   window.createAntipodes=function(options){
     const {THREE,scene,MAT,player,camera,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,sound,move,fade,analytics,
-      isHolding=()=>false,isReducedMotion=()=>false,registerSeat=null,canUseVoyageControls=()=>true,getFocusedObject=()=>null}=options;
+      isHolding=()=>false,isReducedMotion=()=>false,registerSeat=null,canUseVoyageControls=()=>true,getFocusedObject=()=>null,furnish={}}=options;
     // In the Grand Hall: the globe on the open floor between the reading tables and the long north bookcase, with
     // the trapdoor on the side the reader comes from.
     const GLOBE={x:0,z:-9.6},HATCH={x:0,z:-7.7,r:.62};
@@ -284,6 +284,9 @@
       antarctica:{shoreX:ANTARCTIC.cx-3.4,deckX:ANTARCTIC.cx-5.35,z:ANTARCTIC.cz+7,w:1.8}
     };
     const OCEAN={x:-820,z:-620};
+    // The Australian and New Zealand Rooms are furnished by late-rooms.js, with more-rooms.js.
+    const dressed=[],shell={AUS:{walls:[],dado:[]},NZ:{walls:[],dado:[]}};
+    function dress(key,name,room){const w=furnish[name]?.({root,room,own,mark,block,books,player,...shell[key]});if(w)dressed.push([w,room]);shell[key]={walls:[],dado:[]}}
     function buildFar(){
       root=new THREE.Group();root.name='antipodes';
       timber=own(new THREE.MeshStandardMaterial({color:0x5e3c22,roughness:.75}));
@@ -297,17 +300,17 @@
       const west=AUS.cx-AUS.w/2,east=NZ.cx+NZ.w/2,north=HALL.cz-HALL.d/2,south=HALL.cz+HALL.d/2,length=east-west;
       box(length,.3,HALL.d,floor,(west+east)/2,-.15,HALL.cz,root);
       box(AUS.w,.25,AUS.d,timber,AUS.cx,AUS.h+.12,AUS.cz,root);box(NZ.w,.25,NZ.d,timber,NZ.cx,NZ.h+.12,NZ.cz,root);
-      for(const [room,wall] of [[AUS,ochre],[HALL,HALL_W(HALL.w)],[NZ,kauri]]){box(room.w,room.h,.3,wall,room.cx,room.h/2,north,root);
+      for(const [room,wall] of [[AUS,ochre],[HALL,HALL_W(HALL.w)],[NZ,kauri]]){const mine=room===AUS?shell.AUS.walls:room===NZ?shell.NZ.walls:[];mine.push(box(room.w,room.h,.3,wall,room.cx,room.h/2,north,root));
         if(room===NZ){const left=room.cx-room.w/2,right=room.cx+room.w/2;
-          for(const [a,b] of [[left,PASSAGE.x-PASSAGE.w/2],[PASSAGE.x+PASSAGE.w/2,right]])box(b-a,room.h,.3,wall,(a+b)/2,room.h/2,south,root);
-          box(PASSAGE.w,room.h-PASSAGE.h,.3,wall,PASSAGE.x,(room.h+PASSAGE.h)/2,south,root);
-        }else box(room.w,room.h,.3,wall,room.cx,room.h/2,south,root)}
-      box(.3,AUS.h,AUS.d,AUS_W(AUS.d),west,AUS.h/2,AUS.cz,root);box(.3,NZ.h,NZ.d,NZ_W(NZ.d),east,NZ.h/2,NZ.cz,root);
+          for(const [a,b] of [[left,PASSAGE.x-PASSAGE.w/2],[PASSAGE.x+PASSAGE.w/2,right]])mine.push(box(b-a,room.h,.3,wall,(a+b)/2,room.h/2,south,root));
+          mine.push(box(PASSAGE.w,room.h-PASSAGE.h,.3,wall,PASSAGE.x,(room.h+PASSAGE.h)/2,south,root));
+        }else mine.push(box(room.w,room.h,.3,wall,room.cx,room.h/2,south,root))}
+      shell.AUS.walls.push(box(.3,AUS.h,AUS.d,AUS_W(AUS.d),west,AUS.h/2,AUS.cz,root));shell.NZ.walls.push(box(.3,NZ.h,NZ.d,NZ_W(NZ.d),east,NZ.h/2,NZ.cz,root));
       // The walls between, each with an arch through it, and the hall's higher walls above the rooms' ceilings.
       for(const x of [HALL.cx-HALL.w/2,HALL.cx+HALL.w/2]){const side=(HALL.d-ARCH)/2;for(const s of [-1,1])box(.4,HALL.h,side,plaster,x,HALL.h/2,HALL.cz+s*(ARCH+side)/2,root);box(.4,HALL.h-3.6,ARCH,plaster,x,3.6+(HALL.h-3.6)/2,HALL.cz,root);
         for(const s of [-1,1])box(.5,3.6,.18,timber,x,1.8,HALL.cz+s*(ARCH/2+.05),root);box(.5,.2,ARCH+.3,timber,x,3.6,HALL.cz,root);
         block(x,HALL.cz-(ARCH+(HALL.d-ARCH)/2)/2,.5,(HALL.d-ARCH)/2+.1);block(x,HALL.cz+(ARCH+(HALL.d-ARCH)/2)/2,.5,(HALL.d-ARCH)/2+.1)}
-      buildHallRoom(plaster);buildAustralia();buildNewZealand();buildAntarctica();buildPolarPassage();
+      buildHallRoom(plaster);buildAustralia();dress('AUS','australia',AUS);buildNewZealand();dress('NZ','newzealand',NZ);buildAntarctica();buildPolarPassage();
       scene.add(root);
     }
     let far={globe:null,hatch:null},farGlobeData=null,farHatchData=null,clocks=null,clockStamp='';
@@ -377,7 +380,7 @@
       const {cx,cz,w,d,h}=AUS,west=cx-w/2,north=cz-d/2,south=cz+d/2;
       // Slab walls: a dado of rough boards round the room.
       const slab=own(new THREE.MeshStandardMaterial({color:0x5a3a22,roughness:1}));
-      for(const [x,z,sw,sd] of [[cx,north+.17,w-.4,.05],[cx,south-.17,w-.4,.05],[west+.17,cz,.05,d-.4]])box(sw,1.05,sd,slab,x,.52,z,root);
+      for(const [x,z,sw,sd] of [[cx,north+.17,w-.4,.05],[cx,south-.17,w-.4,.05],[west+.17,cz,.05,d-.4]])shell.AUS.dado.push(box(sw,1.05,sd,slab,x,.52,z,root));
       for(let i=0;i<5;i++)box(.2,.18,d-.3,timber,west+1.8+i*3.6,h-.05,cz,root);// rafters
       // A bush fireplace of stone in the west wall, with a billy hung over the fire.
       const stone=own(new THREE.MeshStandardMaterial({roughness:1,map:own(canvasTexture(stoneWork,256,256))})),fz=cz,fx=west+.55;
@@ -392,7 +395,7 @@
       add(own(new THREE.TorusGeometry(.13,.008,4,16,Math.PI)),tin,fx+.75,1.07,fz,root).rotation.y=Math.PI/2;
       add(own(new THREE.CylinderGeometry(.012,.012,.9,4)),tin,fx+.75,1.5,fz,root);
       const hearth=add(own(new THREE.PlaneGeometry(1.6,1)),own(new THREE.MeshBasicMaterial({visible:false})),fx+.7,.6,fz,root);hearth.rotation.y=Math.PI/2;mark(hearth,card('billy'));
-      fire={flames,light:new THREE.PointLight(0xff8a3a,7,16,1.8)};fire.light.position.set(fx+1.6,1.1,fz);root.add(fire.light);block(fx+.3,fz,1.7,3.4);
+      fire={flames,light:new THREE.PointLight(0xffbe88,13,24,1.8)};fire.light.position.set(fx+1.6,1.1,fz);root.add(fire.light);block(fx+.3,fz,1.7,3.4);
       // A swag against the fireplace, and the bench in front of the fire: one of the library's seats.
       const canvas=own(new THREE.MeshStandardMaterial({color:0x7a6a48,roughness:1}));
       const swag=add(own(new THREE.CylinderGeometry(.2,.2,1.1,12)),canvas,fx+.75,.2,fz+2.1,root);swag.rotation.x=Math.PI/2;mark(swag,card('swag'));
@@ -734,8 +737,8 @@
     function buildNewZealand(){
       const {cx,cz,w,d,h}=NZ,east=cx+w/2,north=cz-d/2,south=cz+d/2;
       const panel=own(new THREE.MeshStandardMaterial({color:0x5e4428,roughness:.7}));
-      for(const [x,z,sw,sd] of [[cx,north+.17,w-.4,.05],[east-.17,cz,.05,d-.4]])box(sw,1.05,sd,panel,x,.52,z,root);
-      for(const [a,b] of [[cx-w/2+.2,PASSAGE.x-PASSAGE.w/2],[PASSAGE.x+PASSAGE.w/2,east-.2]])box(b-a,1.05,.05,panel,(a+b)/2,.52,south-.17,root);
+      for(const [x,z,sw,sd] of [[cx,north+.17,w-.4,.05],[east-.17,cz,.05,d-.4]])shell.NZ.dado.push(box(sw,1.05,sd,panel,x,.52,z,root));
+      for(const [a,b] of [[cx-w/2+.2,PASSAGE.x-PASSAGE.w/2],[PASSAGE.x+PASSAGE.w/2,east-.2]])shell.NZ.dado.push(box(b-a,1.05,.05,panel,(a+b)/2,.52,south-.17,root));
       for(let i=0;i<5;i++)box(.2,.18,d-.3,timber,east-1.8-i*3.6,h-.05,cz,root);
       // A wide window on the Southern Alps under the stars, in the east wall.
       picture(root,alpsNight,5.2,2.3,east-.2,2.45,cz,-Math.PI/2,card('alps'),own(new THREE.MeshStandardMaterial({color:0xe8e2d2,roughness:.8})));
@@ -765,7 +768,7 @@
       // A second shelf either side of the desk only when there are books for it.
       shelfBoards(cx,north+.34,9.6,'x',[1.55,2.85]);for(const s of [-1,1])shelfBoards(cx+s*3.7,south-.34,2.9,'x',list.length>14&&s<0?[1.55,2.85]:[1.55]);
       block(cx,north+.4,9.8,.6);for(const s of [-1,1])block(cx+s*3.7,south-.4,3.1,.6);
-      const lamp=new THREE.PointLight(0xffd49a,4.5,15,2);lamp.position.set(cx,h-.7,cz);root.add(lamp);
+      const lamp=new THREE.PointLight(0xffe8d0,9,22,2);lamp.position.set(cx,h-.7,cz);root.add(lamp);
       add(own(new THREE.SphereGeometry(.16,12,8)),own(new THREE.MeshStandardMaterial({color:0xffe2a8,emissive:0xffb35c,emissiveIntensity:1.2})),cx,h-.65,cz,root);
     }
     function kiwi(x,z){
@@ -957,7 +960,7 @@
     // ---------- lifecycle ----------
     function activate(){if(!root)buildFar();lastNeeded=time}
     function unload(){
-      if(!root||voyage||aboard)return;root.removeFromParent();root=null;fire=null;clocks=null;clockStamp='';freeShaft();far={globe:null,hatch:null};polarEntrance=polarShip=polarSea=polarGangways=null;
+      if(!root||voyage||aboard)return;root.removeFromParent();root=null;dressed.length=0;fire=null;clocks=null;clockStamp='';freeShaft();far={globe:null,hatch:null};polarEntrance=polarShip=polarSea=polarGangways=null;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;books.length=0;blockers.length=0;sharedBookGeometry=null;
     }
@@ -972,6 +975,7 @@
       if(hall.hatch.target>0&&Math.hypot(x-HATCH.x,z-HATCH.z)<HATCH.r*.75&&player.pos.y<.5)startFall(1);
       else if(hall.hatch.target>0&&t-hall.hatch.openedAt>40&&Math.hypot(x-HATCH.x,z-HATCH.z)>4)closeHatch(hall.hatch,hallHatchData);
       if(inside)activate();
+      if(root)for(const [w,r] of dressed)if(Math.abs(x-r.cx)<r.w/2+5&&Math.abs(z-r.cz)<r.d/2)w.update(t,Math.min(.1,dt));
       if(root){
         const onDeck=zoneAt(x,z)==='antarctic-deck';
         if(aboard!==onDeck){aboard=onDeck;syncPolarGangways();updateVoyageUI();if(onDeck)showNotice('Aboard the expedition ship. Turn the wheel or use the voyage card to cast off. Walk down the gangway or press G to step ashore.',7);}

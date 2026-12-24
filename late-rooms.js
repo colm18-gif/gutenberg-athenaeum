@@ -95,6 +95,8 @@
   const LUCK={id:6373,title:'The Luck of Roaring Camp',author:'Bret Harte'};
   const TYPE='late-room';
 
+  const MORE=window.ATHENAEUM_MORE_ROOMS,Q=Object.assign({},QUOTES,MORE?.QUOTES),C=Object.assign({},CARDS,MORE?.CARDS),S_=Object.assign({},SOURCE,MORE?.SOURCE);
+
   window.createLateRooms=function(options){
     const {THREE,MAT={},interactables,canvasTexture,showNotice=()=>{},showCard,openBook,bookMaterial,findBook=()=>null,sound=()=>{},tone=()=>{},calm=()=>false,storage=null,shown={},today=()=>new Date().toDateString()}=options;
     const keep=(k,v)=>{try{storage?.setItem(k,v)}catch{}},kept=k=>{try{return storage?.getItem(k)||''}catch{return ''}};
@@ -129,7 +131,7 @@
       // A thing to use; with a card (a key of CARDS, or a function), it then offers that for 25 s.
       w.pick=(meshes,k,title,author,action,use,card=null)=>{const p={key:k,use,card,action,rest:0,looking:false,data:{type:TYPE,key:k,title,author,action,performanceDynamic:true,noDetailCull:true}};p.data.pick=p;p.room=w;
         for(const m of [].concat(meshes))ctx.mark(m,p.data);w.picks.push(p);return p};
-      w.show=k=>{const [id,q]=QUOTES[k],[title,words]=CARDS[k];showCard?.({kicker:SOURCE[id].split(', ')[0].toUpperCase(),title,text:words.replace('%',q),note:SOURCE[id]+'.',label:'Read it in the book',go:()=>openBook?.(id,q)})};
+      w.show=k=>{const [id,q]=Q[k],[title,words]=C[k];showCard?.({kicker:S_[id].split(', ')[0].toUpperCase(),title,text:words.replace('%',q),note:S_[id]+'.',label:'Read it in the book',go:()=>openBook?.(id,q)})};
       // Surfaces laid out in metres, so that a pattern is not stretched over a wall.
       w.lay=(meshes,mat,sx,sy)=>{for(const m of [].concat(meshes)){m.material=mat;const g=m.geometry,p=g.attributes?.position,n=g.attributes?.normal,uv=g.attributes?.uv;if(!uv)continue;for(let i=0;i<p.count;i++){const x=p.getX(i)+m.position.x-room.cx,y=p.getY(i)+m.position.y,z=p.getZ(i)+m.position.z-room.cz,nx=Math.abs(n.getX(i)),ny=Math.abs(n.getY(i));uv.setXY(i,(nx>.5?z:x)/sx,(ny>.5?z:y)/sy)}uv.needsUpdate=true}};
       w.pattern=(draw,pw,ph,color=0xffffff,rough=.9)=>{const map=tex(draw,pw,ph);map.wrapS=map.wrapT=THREE.RepeatWrapping;return std(color,{map,roughness:rough})};
@@ -357,7 +359,8 @@
           if(calm()){rest=5;return}const a=from,b=LOOP[(leg+1)%LOOP.length],len=Math.hypot(b[0]-a[0],b[1]-a[1]);hop+=dt*.75;const u=Math.min(1,hop/len);real.position.set(a[0]+(b[0]-a[0])*u,Math.abs(Math.sin(hop*7.5))*.13,a[1]+(b[1]-a[1])*u);real.rotation.y=Math.atan2(-(b[0]-a[0]),-(b[1]-a[1]));real.rotation.x=.14*Math.cos(hop*15);if(u>=1){leg=(leg+1)%LOOP.length;from=[...b];hop=0;rest=leg%2?4.5:1.2;real.rotation.x=0}})}
     }
 
-    const DRESS={chance,lost,periodicals,evening};
+    // The barer rooms (more-rooms.js) are built with the same workshop.
+    const DRESS=Object.assign({chance,lost,periodicals,evening},MORE?.makers({THREE,clamp,ease,seeded,showNotice,sound,tone,calm,keep,kept,shown}));
     function furnish(key,ctx){try{const w=workshop(key,ctx);DRESS[key](w);rooms[key]=w;w.update=(t,dt)=>{w.T+=dt;for(const p of w.picks){if(p.looking&&(p.rest-=dt)<=0)p.looking=false;p.data.action=p.looking?'LOOK':p.first||p.action}for(const f of w.ticks)f(w.T,dt)};w.update(0,0);return w}catch(e){console.warn('late room',key,e);return null}}
     function interact(object){const p=object?.userData?.pick;if(object?.userData?.type!==TYPE||!p)return false;if(p.looking){typeof p.card==='string'?p.room.show(p.card):p.card();return true}if(p.use()!=='again'&&p.card){p.looking=true;p.rest=25;p.data.action='LOOK'}return true}
     return {furnish,interact,rooms};
