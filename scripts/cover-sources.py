@@ -33,7 +33,7 @@ def nearest(mine, ids, pool):
     best = (999, None)
     for i in range(0, len(ids), 40):
         for cid, print_ in pool.map(cover, ids[i:i + 40]):
-            if print_: best = min(best, (distance(mine, print_), cid))
+            if print_ and distance(mine, print_) < best[0]: best = (distance(mine, print_), cid)
         if best[0] < 3: break
     return best
 def book(path):
@@ -63,12 +63,21 @@ def book(path):
                 ids = [c for e in editions for c in e.get('covers') or [] if c and c > 0 and c not in tried][:1500]; tried |= set(ids)
                 best = min(best, nearest(mine, ids, pool), key=lambda b: b[0])
             if any(best[1] in (e.get('covers') or []) for e in editions): break
+    # A cover found on no edition of those works: the search index says which edition gave the work its cover.
+    if best[1] and best[0] < 3 and not any(best[1] in (e.get('covers') or []) for e in editions):
+        for d in data(f'https://openlibrary.org/search.json?q=cover_i:{best[1]}&fields=key,cover_i,cover_edition_key').get('docs', []):
+            if d.get('cover_edition_key'):
+                e = data(f"https://openlibrary.org/books/{d['cover_edition_key']}.json"); e['covers'] = [best[1]]; e['seed'] = True; editions.append(e)
     out = {'id': number, 'title': title, 'author': author, 'distance': round(best[0], 2), 'cover': best[1]}
     out['editions'] = [{'key': e.get('key'), 'title': e.get('title'), 'publishers': e.get('publishers'), 'date': e.get('publish_date'), 'by': e.get('by_statement'),
-        'format': e.get('physical_format'), 'ia': e.get('ocaid')} for e in editions if best[1] in (e.get('covers') or [])][:4]
+        'format': e.get('physical_format'), 'ia': e.get('ocaid'), 'index': e.get('seed')} for e in editions if best[1] in (e.get('covers') or [])][:4]
     return out
 paths = sorted(glob.glob('covers/books/*.jpg'))
 only = set(sys.argv[1:])
+# With no numbers given, only the covers data/cover-editions.js does not name yet.
+try: known = set(re.findall(r'^\s*(\d+):', open('data/cover-editions.js', encoding='utf-8').read(), re.M))
+except OSError: known = set()
+if not only: paths = [p for p in paths if os.path.basename(p)[:-4] not in known]
 if only: paths = [p for p in paths if os.path.basename(p)[:-4] in only]
 def safe(p):
     try: return book(p)
