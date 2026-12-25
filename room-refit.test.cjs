@@ -21,7 +21,7 @@ test('every refitted room has walls and a ceiling, and is wired where it is buil
   const {R,window}=make(),game=read('game.js');
   for(const [key,look] of Object.entries(R.LOOKS)){assert.equal(look.wall.length,3,key);assert.ok(window.createRoomRefit.CEILINGS[look.ceiling],key)}
   for(const key of ['chart','study','verne','haggard','doyle'])assert.match(game,new RegExp(`\\{key:'${key}',wall:[^\\n]*?rug:'#`),key);
-  for(const [f,call] of [['librarian-office.js',"refit?.(root,'office'"],['after-dark-expansion.js','refit?.(room.root,room.key'],['naturalist-room.js',"refit?.(root,'naturalist'"],['food-history-wing.js',"refit?.(hall,'food'"],['daily-room.js',"refit?.(root,'daily'"],['international-wing.js',"refit?.(root,'hub'"]])assert.ok(read(f).includes(call),f);
+  for(const [f,call] of [['librarian-office.js',"refit?.(root,'office'"],['after-dark-expansion.js','refit?.(room.root,room.key'],['irish-room.js',"refit?.(root,'irish'"],['naturalist-room.js',"refit?.(root,'naturalist'"],['food-history-wing.js',"refit?.(hall,'food'"],['daily-room.js',"refit?.(root,'daily'"],['international-wing.js',"refit?.(root,'hub'"]])assert.ok(read(f).includes(call),f);
   for(const name of ['LibrarianOffice','AfterDarkExpansion','DailyRoom','FoodHistoryWing','NaturalistRoom','InternationalWing'])assert.match(game,new RegExp(`create${name}(\\?\\.)?\\(\\{[^\\n]*?refit:refitRoom,`),name);
   assert.match(game,/roomRefit\.dress\(group,'contested'\)/);const index=read('index.html');assert.ok(index.indexOf('room-refit.js')<index.indexOf("startupScript('game.js')"));
   assert.doesNotMatch(read('room-refit.js'),/PointLight|SpotLight/);

@@ -28,7 +28,8 @@ export const WIKISOURCE_LANGUAGES={uk:{name:'Ukrainian',host:'uk.wikisource.org'
   // Irish has no Wikisource of its own: its books are kept on the old many-languaged one, wikisource.org (25 December 2026,
   // for the Irish Room's shelf in Irish, at a librarian's suggestion). Its author pages and notices are in English.
   ga:{name:'Irish',host:'wikisource.org',author:'Author',credit:'Téacs ó Vicífhoinse (wikisource.org), san fhearann poiblí.',
-    editorial:/^(Clár|Clár an Leabhair|An Clár|Innéacs|Nótaí|Notes|Contents|Foclóir|Vocabulary|Glossary|Earráidí|Errata)$/i,
+    // Vocabularies are kept: they are for the learners the books were made for.
+    editorial:/^(Clár|Clár an Leabhair|An Clár|Innéacs|Contents|Earráidí|Errata)$/i,
     licence:/^(This work|The author died|This author) .*(public domain|copyright|died)/i},
   // Bengali Wikisource (উইকিসংকলন), for the Indian room's books in Bengali (Gutenberg has none).
   bn:{name:'Bengali',host:'bn.wikisource.org',author:'লেখক',credit:'উইকিসংকলন (bn.wikisource.org) থেকে নেওয়া পাঠ, পাবলিক ডোমেইনে।',
@@ -182,9 +183,17 @@ export async function fetchWikisource(page,author,lang='uk',say=()=>{}){
   return {page:book,url:wikisourceUrl(book,lang),body};
 }
 
+// A book in Irish as wikisource.org gives it, less what is not the book's own: the scan's page numbers ("[ 23 ]"), its
+// printer's ornaments, the soft hyphens left where a line broke, and, at the head of each chapter, the list by which
+// its volunteers' modern-spelling gadget works ("fad ó: fadó", "ana shocair: an-shocair // not 'anacair'!").
+export const irishGloss=line=>line.length<90&&!/[.?!”"]$/.test(line.replace(/\s*\/\/.*$/,''))&&/^[\p{L}\p{M}’'‘\-\u2010\u2011 .]{1,44}\s?: ?[\p{L}\p{M}’'‘\-\u2010\u2011 .]{0,44}(\s*\/\/.*)?$/u.test(line)&&!/^\p{Lu}{2}/u.test(line);
+export function cleanIrish(body){
+  return body.replace(/\u00ad/g,'').split('\n').map(line=>irishGloss(line.trim())?'':line.replace(/\s*\[ ?(?:page|[ivxlc]+|\d+) ?\]\s*/gi,' ').replace(/➰/g,'').replace(/ {2,}/g,' ').trim()).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+
 // The kept text: a Gutenberg-like header (so the rest of the library can read it) and Wikisource's credit.
 export function wikisourceText({title,author,lang='uk',page,url,body}){
-  const L=WIKISOURCE_LANGUAGES[lang];
+  const L=WIKISOURCE_LANGUAGES[lang];if(lang==='ga')body=cleanIrish(body);
   return `Title: ${title}\nAuthor: ${author}\nLanguage: ${L.name}\nSource: Wikisource, ${url}\nRights: Public domain. Transcribed and proofread by the contributors to ${L.host}.\n\n`+
     `*** START OF THE WIKISOURCE TEXT: ${title.toUpperCase()} ***\n\n${L.credit}\n\n${body}\n\n*** END OF THE WIKISOURCE TEXT ***\n`;
 }
