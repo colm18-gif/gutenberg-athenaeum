@@ -290,12 +290,14 @@
       framed('polish-strzelecki',.78,.91,E,3.72,-5.45,-Math.PI/2,'Paweł Edmund Strzelecki','Portret z około roku 1845, krótko przed wyjazdem do głodującej Irlandii.','A portrait of about 1845, shortly before he went to Ireland in the famine.','Unknown photographer, about 1845. Public domain, from Wikimedia Commons.');
       framed('polish-markievicz',.74,1.05,E,2.35,-5.45,-Math.PI/2,'Constance i Kazimierz Markiewiczowie','Dwoje malarzy, około roku 1900, w roku ich ślubu. On trzyma paletę.','Two painters, about 1900, the year they were married. He is holding the palette.','About 1900; reproduced by permission of the Deputy Keeper of the Records, Public Record Office of Northern Ireland. Public domain, from Wikimedia Commons.')}
 
-    // ---- two small cases: Irish writers in Polish, by the map, and Poland in English, by the door ----
+    // ---- three small cases: Irish writers in Polish, by the map, Poland in English, by the door, and short visits, with the
+    // children's books on the lower shelf, past the piano (the Polish Librarians' Association's plan for the room) ----
     const shelfCase=(x,z,ry,name,title,sub,text)=>{const g=group(x,0,z,ry),list=held(name).slice(0,6);box(3.5,2.3,.06,wood,0,2.2,.04,g);box(3.7,.14,.46,wood,0,3.35,.2,g);for(let i=0;i<=3;i++)box(.07,2.3,.4,wood,-1.7+i*1.133,2.2,.22,g);for(let r=0;r<2;r++)box(3.4,.05,.36,wood,0,1.1+r*1.12,.2,g);
       g.updateMatrixWorld?.(true);list.forEach((b,i)=>{const p=new THREE.Vector3(-1.133+(i%3)*1.133,1.62+(1-Math.floor(i/3))*1.12,.26).applyEuler(new THREE.Euler(0,ry,0));const m=placeBook(b,{x:cx+x+p.x,y:p.y,z:cz+z+p.z,yaw:ry});m.userData.wingRoom=name==='polish-english'?name:'polish'});
       const s=plate(title,sub,2.7,.61,0,3.86,.1,g,'#2f4a40');K.mark(s,{type:'intl-card',title,author:text,action:'READ'})};
     shelfCase(-3.6,S,Math.PI,'polish-english','POLSKA PO ANGIELSKU','Poland in English','Polskie książki po angielsku i jedna o Polsce i Irlandii. (Polish books in English translation, a life of Chopin, and a comparison of Ireland and Poland by an Irishman.)');block(-3.6,S-.3,3.7,.7);
     shelfCase(E,4.55,-Math.PI/2,'polish-irish','IRLANDZKIE KSIĄŻKI','Irish writers, in Polish','Yeats, Swift i Wilde po polsku, w starych przekładach. (Yeats, Swift and Wilde in Polish, in old translations. Yeats’s Countess Cathleen has become Princess Kasia.)');block(E-.3,4.55,.7,3.7);
+    shelfCase(10,S,Math.PI,'polish-short','NA KRÓTKO I DLA DZIECI','Short visits, and for children','Na górnej półce opowiadania na jeden wieczór, na dolnej książki dla dzieci. (On the upper shelf, stories for a single evening; on the lower, books for children. The Polish Librarians’ Association suggested them.)');block(10,S-.3,3.6,.7);
     framed('polish-tadeusz-1834',.62,.98,5.05,2.7,S,Math.PI,'Pan Tadeusz, 1834','Karta tytułowa drugiego tomu pierwszego wydania: Paryż, 1834.','The title page of the second volume of the first edition: Paris, 1834.','Paris: Aleksander Jełowicki, 1834. Public domain, from Wikimedia Commons.');
 
     // ---- the pająk, a chandelier of straw and paper that Poles call a spider ----

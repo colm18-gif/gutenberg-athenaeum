@@ -27,7 +27,7 @@ const textOf=id=>{const plain=`texts/pg${id}.txt`;return letters(fs.existsSync(p
 
 test('every book found its text, each on its shelf, and every quotation is in its book',()=>{
   for(const e of mine)assert.ok(found(e)?.id,`${e[1]} has a text`);
-  assert.ok(idsOf('polish').length>=28&&idsOf('polish').length<=37,`${idsOf('polish').length} on the racks (36, and one on the lectern)`);assert.equal(idsOf('polish-irish').length,6);assert.equal(idsOf('polish-english').length,6);assert.equal(idsOf('polish-moon').length,1);
+  assert.ok(idsOf('polish').length>=28&&idsOf('polish').length<=37,`${idsOf('polish').length} on the racks (36, and one on the lectern)`);assert.equal(idsOf('polish-irish').length,6);assert.equal(idsOf('polish-short').length,6);assert.equal(idsOf('polish-english').length,6);assert.equal(idsOf('polish-moon').length,1);
   for(const [k,[id,q]] of Object.entries(P.QUOTES)){const n=Number.isInteger(id)?id:books.find(b=>b.title===id)?.id;assert.ok(textOf(n).includes(letters(q)),`${k}: “${q}”`)}
   for(const [k,c] of Object.entries(P.CARDS)){for(const m of c[1].matchAll(/„([^”]+)”/g))assert.ok(Object.values(P.QUOTES).some(([,q])=>q===m[1]),`${k}: „${m[1]}”`);assert.ok(P.QUOTES[c[3]],k)}
   for(const [k,[title]] of Object.entries(P.TITLED))assert.ok(books.some(b=>b.title===title),`${k} opens ${title}`);

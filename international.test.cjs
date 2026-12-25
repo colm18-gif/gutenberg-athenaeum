@@ -205,7 +205,7 @@ test('the Latin Reading Room: Latin texts behind a stone door off the lobby, wit
 
 test('the wing’s books load only on the way there, or on a link that may lead there',()=>{
   const main=load('data/new-books.js','ATHENAEUM_NEW_BOOKS'),wingList=load('data/new-books-wing.js','ATHENAEUM_NEW_BOOKS_WING');
-  const WING=new Set(['spanish','portuguese','french','latin','italian','chinese','ukrainian','polish','polish-irish','polish-moon']);
+  const WING=new Set(['spanish','portuguese','french','latin','italian','chinese','ukrainian','polish','polish-irish','polish-short','polish-moon']);
   assert.ok(main.every(entry=>!WING.has(entry[4])),'the wing’s books belong in data/new-books-wing.js');
   assert.ok(wingList.length>150&&wingList.every(entry=>WING.has(entry[4])),'only the wing’s books in data/new-books-wing.js');
   // Not among the files every visitor downloads: only for a ?book= or a ?room= in the wing.

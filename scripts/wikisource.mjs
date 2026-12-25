@@ -215,6 +215,11 @@ export function cleanIrish(body,say=()=>{}){
 const POLISH_LINKS=/^(?:(?:eesti|English|Esperanto|español|français|русский|українська|беларуская|čeština|עברית|português|Deutsch|Latina|italiano|magyar|lietuvių|slovenčina|svenska|Nederlands|suomi)\s*|[\p{L} ]{3,40} \(wyd\. \d{4}\)\s*)+/u;
 export function cleanPolish(body,title=''){
   body=body.trim().replace(POLISH_LINKS,'');
+  // A word broken over two scanned pages comes through three times ("któ" + "który" + "który"), and a misprint with its
+  // correction ("Felek.Felek“."). A chapter list in ordinary numerals goes, with the lone number that ends it.
+  body=body.replace(/(?<!\p{L})(\p{L}{2,})(\1\p{L}+)\2(?!\p{L})/gu,'$2').replace(/(\p{L}+)\.\1“\./gu,'$1“.').replace(/(?:^\d+(?: ?• ?\d+)+\s*\n+)+(?:(?!1\s)\d+\s*\n)?/gm,'');
+  // Dziady's second part comes with its front page's contents and the names of its Wikisource pages.
+  if(/^Dziady/.test(title))body=body.replace(/^CZĘŚĆ DRUGA\s[\s\S]{0,200}?\n\s*51\s*\n/,'CZĘŚĆ DRUGA\n\n').replace(/^Dziady \((?:wstęp|poema)\)\s*$/gm,'');
   if(title==='Faraon')body=body.replace(/\n[^\n]*„Faraona“ Prus skończył[\s\S]*?\n(?=\s*WSTĘP)/,'\n\n');
   return body.split('\n').filter(l=>{const s=l.trim();return !(/^(?:[IVXLC]+|Tom [IVX]+|TOM [IVX]+)(?:\s*[•—|]?\s*(?:[IVXLC]+|Tom [IVX]+|TOM [IVX]+))+$/.test(s)||/^Дозволено/.test(s)||/^Варшава,? \d/.test(s)||/^Skan zawiera grafikę/.test(s)||/^[¤❀✽פּ\s•]+$/.test(s)&&s)}).join('\n').replace(/\n{3,}/g,'\n\n').trim();
 }
