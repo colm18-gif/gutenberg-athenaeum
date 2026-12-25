@@ -1964,6 +1964,19 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   they passed; a barometer that brings snow, rain, fog or fair weather indoors; and a crate marked BOOTS with an Adélie penguin
   in it, out for good once found (`athenaeum-anteroom-stowaway`; `?stowaway`), who comes when sung to and keeps to `SPOTS` and
   `HOP`. No lights added, only the rooms' own brightened. Every quotation is checked by the test.
+- The four memory rooms furnished (`memory-rooms.js`, `memory-rooms.test.cjs`, 24 December 2026, the owner's wish: they were the plainest
+  rooms left). game.js's `buildMemoryRooms` still builds the shells, shelves, desks, doors and cobwebs (`memoryShell` hands back its walls,
+  floor and ceiling; the desks take `publicFinish`'s woods) and calls `furnishLate(room.key)`; late-rooms.js's workshop builds what is here (type
+  `late-room`), ticked only in the room the reader is in. Links: `?room=names-in-the-dust`, `longer-silence`, `still-waiting`, `what-was-kept`.
+  Names in the Dust: dust in the lamplight (`THREE.Points`) spells the authors' names; WIPE nine plates and the tenth clears itself, Harriet
+  Jacobs, for good (`athenaeum-names-wiped`; `?names`). The Longer Silence: standing still (`STILL`; looking about is allowed) lights a
+  candle, brings footprints and fills six portraits of empty chairs, then leaves Poe's Silence (`athenaeum-silence`; `?silence`); moving undoes
+  it; a porthole that will not stay shut; Carnacki's pentacle, kept dim. St—ll W—ting: a waiting room with books on the benches,
+  a bell that calls one of the shelved books forward (`YEARS`), posters, and three letters of the sign to find, which leave The Beast in the
+  Jungle (`athenaeum-waiting-letters`; `?waiting`). What Was Kept: six trays of what is left of lost books, then a seventh, Browne's Musæum
+  Clausum (`athenaeum-kept-trays`; `?clausum`), a book railway round the top of the walls (`way`), and a request bell. The books found are the
+  rooms `memory-names`, `memory-waiting`, `memory-kept` in `data/new-books.js`. Keep the way between the doors (z −20) clear: the near
+  racks were moved north for it. No lights added, only the rooms' own brightened and whitened. Every quotation is checked by the test.
 - The period finish (`period-finish.js`, `period-finish.test.cjs`, 24 December 2026, the owner's word: the day's new rooms were out of
   keeping with the library and too modern, the pudding and the sheep among them). `more-rooms.js`, `late-rooms.js`,
   `language-rooms.js`, `learners-furnishings.js` and `medicine-furnishings.js` paint through `ATHENAEUM_PERIOD`: `colour` lets a colour

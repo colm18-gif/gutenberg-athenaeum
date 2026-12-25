@@ -96,7 +96,7 @@
   const LUCK={id:6373,title:'The Luck of Roaring Camp',author:'Bret Harte'};
   const TYPE='late-room';
 
-  const MORE=window.ATHENAEUM_MORE_ROOMS,Q=Object.assign({},QUOTES,MORE?.QUOTES),C=Object.assign({},CARDS,MORE?.CARDS),S_=Object.assign({},SOURCE,MORE?.SOURCE);
+  const SETS=[window.ATHENAEUM_MORE_ROOMS,window.ATHENAEUM_MEMORY_ROOMS].filter(Boolean),all=(first,k)=>Object.assign({},first,...SETS.map(s=>s[k])),Q=all(QUOTES,'QUOTES'),C=all(CARDS,'CARDS'),S_=all(SOURCE,'SOURCE');
 
   window.createLateRooms=function(options){
     const {THREE,MAT={},interactables,canvasTexture,showNotice=()=>{},showCard,openBook,bookMaterial,findBook=()=>null,sound=()=>{},tone=()=>{},calm=()=>false,storage=null,shown={},today=()=>new Date().toDateString()}=options;
@@ -360,8 +360,8 @@
           if(calm()){rest=5;return}const a=from,b=LOOP[(leg+1)%LOOP.length],len=Math.hypot(b[0]-a[0],b[1]-a[1]);hop+=dt*.75;const u=Math.min(1,hop/len);real.position.set(a[0]+(b[0]-a[0])*u,Math.abs(Math.sin(hop*7.5))*.13,a[1]+(b[1]-a[1])*u);real.rotation.y=Math.atan2(-(b[0]-a[0]),-(b[1]-a[1]));real.rotation.x=.14*Math.cos(hop*15);if(u>=1){leg=(leg+1)%LOOP.length;from=[...b];hop=0;rest=leg%2?4.5:1.2;real.rotation.x=0}})}
     }
 
-    // The barer rooms (more-rooms.js) are built with the same workshop.
-    const DRESS=Object.assign({chance,lost,periodicals,evening},MORE?.makers({THREE,clamp,ease,seeded,showNotice,sound,tone,calm,keep,kept,shown}));
+    // The barer rooms (more-rooms.js) and the memory rooms (memory-rooms.js) are built with the same workshop.
+    const DRESS=Object.assign({chance,lost,periodicals,evening},...SETS.map(s=>s.makers({THREE,clamp,ease,seeded,showNotice,sound,tone,calm,keep,kept,shown})));
     function furnish(key,ctx){try{const w=workshop(key,ctx);DRESS[key](w);rooms[key]=w;w.update=(t,dt)=>{w.T+=dt;for(const p of w.picks){if(p.looking&&(p.rest-=dt)<=0)p.looking=false;p.data.action=p.looking?'LOOK':p.first||p.action}for(const f of w.ticks)f(w.T,dt)};w.update(0,0);return w}catch(e){console.warn('late room',key,e);return null}}
     function interact(object){const p=object?.userData?.pick;if(object?.userData?.type!==TYPE||!p)return false;if(p.looking){typeof p.card==='string'?p.room.show(p.card):p.card();return true}if(p.use()!=='again'&&p.card){p.looking=true;p.rest=25;p.data.action='LOOK'}return true}
     return {furnish,interact,rooms};
