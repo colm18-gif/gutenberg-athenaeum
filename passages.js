@@ -464,7 +464,7 @@
       if(flip){const mx=X(.45),my=h*.2,g=c.createRadialGradient(mx,my,3,mx,my,70);g.addColorStop(0,'rgba(240,238,220,.55)');g.addColorStop(1,'rgba(240,238,220,0)');c.fillStyle=g;c.fillRect(mx-70,0,140,h*.6);c.fillStyle='#efead2';c.beginPath();c.arc(mx,my,11,0,7);c.fill()}
       // Ridge behind ridge, mist lying between them, snow on the nearer end of the high path's.
       for(let k=0;k<4;k++){const col=['#2c3a52','#26334a','#1f2b3c','#182230'][k],base=h*(.5+k*.09);for(let i=0;i<w;i+=2){const u=flip?1-i/w:i/w,y=base-h*(.11-k*.02)*(Math.sin(u*(9+k*4)+k*2)+.5*Math.sin(u*(23+k*7)+k)+.25*Math.sin(u*61+k*3)),snow=high&&u<.45&&k<3;
-          c.fillStyle=col;c.fillRect(i,y,2,ground-y+2);if(snow){for(let q=0;q<9;q++){c.globalAlpha=(1-u/.45)*.34*(1-q/9);c.fillStyle='#8fa0b6';c.fillRect(i,y+q*3+rnd()*4,2,2+rnd()*2)}c.globalAlpha=1}}
+          c.fillStyle=col;c.fillRect(i,y,2,ground-y+2);if(snow){const deep=20+7*Math.sin(u*47+k)+4*Math.sin(u*113+k*2);c.fillStyle='#9fb0c6';for(let q=0;q<deep;q+=2){c.globalAlpha=(1-u/.45)*.42*(1-q/deep);c.fillRect(i,y+q,2,2)}c.globalAlpha=1}}
         const mist=c.createLinearGradient(0,base,0,base+h*.12);mist.addColorStop(0,'rgba(160,178,200,0)');mist.addColorStop(1,'rgba(160,178,200,.16)');c.fillStyle=mist;c.fillRect(0,base,w,h*.12)}
       for(let i=0;i<w;i+=2){const u=flip?1-i/w:i/w,t=high?Math.max(0,1-u/.4):0,m=(a,b)=>Math.round(a+(b-a)*t);c.fillStyle=`rgb(${m(34,176)},${m(44,188)},${m(30,202)})`;c.fillRect(i,ground+Math.sin(u*50)*1.5,2,h-ground+3)}
       const n=high?46:120;for(let k=0;k<n;k++){const u=rnd(),x=X(u),spruce=high||rnd()<u*1.3,tall=h*(high?.16+rnd()*.24:.36+rnd()*.36),base=ground+rnd()*h*.07;
@@ -544,7 +544,7 @@
           if(m.hat){// The hat, on top of its post: a shallow crown and a wide brim, pale straw.
             const straw=own(new THREE.MeshStandardMaterial({color:0xd8c48a,roughness:.9})),brim=box(.46,.02,.46,straw,x,1.58,m.at),crown=add(own(new THREE.SphereGeometry(.13,10,6,0,Math.PI*2,0,Math.PI/2)),straw,x,1.58,m.at);crown.scale.y=.8;
             for(const part of [brim,crown])mark(part,{type:'passage-card',title:m.title,author:m.text,action:'LOOK'})}
-          else{const board=box(.05,.3,1,trim,x,1.9,m.at),face=add(boardGeo,own(new THREE.MeshStandardMaterial({map:own(boardTexture(m.head,m.sub)),roughness:.8})),x-m.side*.03,1.9,m.at);face.rotation.y=inward;
+          else{const board=box(.05,.3,1,trim,x-m.side*.065,1.9,m.at),face=add(boardGeo,own(new THREE.MeshStandardMaterial({map:own(boardTexture(m.head,m.sub)),roughness:.8})),x-m.side*.095,1.9,m.at);face.rotation.y=inward;
             for(const part of [board,face])mark(part,{type:'passage-card',title:m.title,author:m.text,action:'READ'})}}
       }else{
         box(W,.3,L,floorMat,0,-.15,L/2);
