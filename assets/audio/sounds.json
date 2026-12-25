@@ -348,5 +348,15 @@
     "start": 0,
     "length": 76,
     "room": "main-library"
+  },
+  "polish-hejnal": {
+    "file": "Cracow trumpet signal.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cracow_trumpet_signal.ogg",
+    "licence": "Public domain",
+    "artist": "uploader Szczebrzeszynski",
+    "credit": "self-made audio recording",
+    "start": 0,
+    "length": 60,
+    "room": "polish"
   }
 }
