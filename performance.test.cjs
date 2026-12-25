@@ -63,7 +63,7 @@ test('closed rooms are independently detached and remote rooms build only when e
   assert.match(game,/registerRoomPerformanceZones\('memory'/);
   assert.match(game,/if\(focus\?\.userData\?\.type==='basement-hatch'\)buildBasement\(\)/);
   assert.match(game,/else if\(themeRoomKeys\.has\(d\.destination\)\)buildThemeRooms\(d\.destination\)/);
-  assert.match(game,/if\(!roofBuilt&&player\.pos\.y>8\.5&&player\.pos\.z>34\)buildRoofGarden\(\)/);
+  assert.match(game,/if\(!roofBuilt&&onRoofWay\(\)\)buildRoofGarden\(\)/);
   assert.doesNotMatch(game,/const openingWarmupTasks=/);
 });
 

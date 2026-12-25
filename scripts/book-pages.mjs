@@ -53,6 +53,7 @@ export function loadCatalogue(){
     book.note=json[book.id]||notes[book.id]||arrivalNotes[book.id]||book.note||book.depotNote?.replace(/^[A-Z &’',-]+ — /,'')||null;
     book.words=words[book.id]||levels[book.id]?.[2]||null;book.arrivalRooms=arrivalRooms[book.id]||[];book.cover=(w.ATHENAEUM_COVER_DESIGNS||{})[book.id]||null;
     book.printed=(w.ATHENAEUM_EDITIONS||{})[book.id]||null;
+    book.coverFrom=BLANK_COVERS.has(book.id)?null:(w.ATHENAEUM_COVER_EDITIONS||{})[book.id];
   }
   return {books,whereIs:roomsFrom(books)};
 }
@@ -153,8 +154,9 @@ WORDS.uk={lang:'uk',by:'',pageTitle:(book,edition)=>`${book.title}${edition} —
 const wordsFor=book=>WORDS[book?.language]||WORDS.en;
 function description(note,book){const first=(note||'').match(/^.{40,}?[.!?](\s|$)/)?.[0]?.trim()||(note||'').match(/^.{20,}?[。！？]/)?.[0]||note||`${book.title} by ${book.author}.`;return first.length>158?first.slice(0,155).replace(/\s+\S*$/,'')+'…':first}
 const PALETTES=[['#182d2a','#c49a53'],['#4a1618','#d6b36c'],['#18243d','#c59b56'],['#432612','#d2ad68'],['#24201d','#ba8741']];
+const BLANK_COVERS=new Set([8492]); // a picture of a blank page: the library's own drawn cover is better
 function coverHtml(book){
-  if(fs.existsSync(path.join(root,`covers/books/${book.id}.jpg`)))return `<img class="cover" src="/covers/books/${book.id}.jpg" alt="The cover of ${escape(book.title)}" width="300" height="450">`;
+  if(!BLANK_COVERS.has(book.id)&&fs.existsSync(path.join(root,`covers/books/${book.id}.jpg`)))return `<img class="cover" src="/covers/books/${book.id}.jpg" alt="The cover of ${escape(book.title)}" width="300" height="450">`;
   const [bg,fg]=book.cover||PALETTES[Math.abs(book.id)%PALETTES.length];
   return `<div class="cover drawn" style="--bg:${escape(bg)};--fg:${escape(fg)}" role="img" aria-label="The cover of ${escape(book.title)}"><small>THE ATHENAEUM</small><strong>${escape(book.title)}</strong><span>${escape(book.author)}</span></div>`;
 }
@@ -216,7 +218,8 @@ ${note?`<blockquote><p>${escape(note)}</p><cite>${T.librarian}</cite></blockquot
 ${time?`<dt>${T.time}</dt><dd>${T.about} ${time}</dd>`:''}
 ${places.length?`<dt>${T.where}</dt><dd>${places.map(place=>ROOM_LINKS[place]?`<a href="/?room=${ROOM_LINKS[place]}">${escape(T.place(place))}</a>`:escape(T.place(place))).join('; ')}</dd>`:`<dt>${T.where}</dt><dd>${escape(T.onShelves(book.category||'library'))}</dd>`}
 <dt>${T.edition}</dt><dd>${sourceLink(book)}. ${book.sourceKey&&book.licence?`${T.licence}: ${escape(book.licence)}.`:T.pd}</dd>${book.printed&&T.lang==='en'?`
-<dt>Transcribed from</dt><dd>${escape(book.printed.charAt(0).toUpperCase()+book.printed.slice(1))}.</dd>`:''}
+<dt>Transcribed from</dt><dd>${escape(book.printed.charAt(0).toUpperCase()+book.printed.slice(1))}.</dd>`:''}${book.coverFrom!=null&&T.lang==='en'?`
+<dt>The cover shown</dt><dd>${book.coverFrom?`${escape(book.coverFrom.charAt(0).toUpperCase()+book.coverFrom.slice(1)).replace(/\.$/,'')}. The text may be from another edition.`:'From the Open Library, which does not say which edition it belongs to.'}</dd>`:''}
 </dl>
 </div>
 </main>

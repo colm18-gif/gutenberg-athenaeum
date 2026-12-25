@@ -102,6 +102,7 @@ test('the viewer gives each map its real size and the holder of the copy shown, 
     if(url)assert.match(url,/^https:\/\//);if(extra)assert(url,'a second line needs a link');
   }
   assert.match(r.holders.hereford[1],/themappamundi\.co\.uk/);
+  assert.match(r.holders.ebstorf[1],/^https:\/\/warnke\.web\.leuphana\.de\//);
   // Each holder agrees with the Source Commons gives for the file.
   for(const [key,pattern] of [['waldseemuller',/loc\.gov/],['hondius',/New South Wales/],['catalan',/Gallica/],['ricci',/Tohoku/],['speed-ireland',/britishmuseum/],['treasure-island',/Bei[dn]ecke/],['mercator',/Basel/],['piri-reis',/Topkapi/]])
     assert.match(manifest[key].credit,pattern,key);
