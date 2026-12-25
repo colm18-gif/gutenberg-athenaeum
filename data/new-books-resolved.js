@@ -3219,7 +3219,7 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   },
   "Færøsk Anthologi": {
    "id": 935503,
-   "words": 73339,
+   "words": 72583,
    "source": "archive",
    "page": "https://archive.org/details/frskanthologivo00denmgoog",
    "language": "fo"
