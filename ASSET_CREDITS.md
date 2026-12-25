@@ -50,6 +50,8 @@ and materials while the imported hardware supplies accurate rail proportions.
 
 The H. Rider Haggard lost-kingdom painting and Arthur Conan Doyle consulting-room painting were generated specifically for this project with OpenAI image generation and then locally optimized for the game.
 
+The edition each illustrated cover in `covers/books` comes from is named in `data/cover-editions.js`.
+
 Scans used for the twelve newly added Haggard and Doyle covers are cached locally from the Open Library Covers API. Their Open Library cover identifiers are: 830243, 12640128, 8228482, 3064908, 1748730, 6477640, 2009278, 5815386, 5659856, 5788361, 9987819, and 9987794.
 
 ## The Bookworm (Grand Hall)

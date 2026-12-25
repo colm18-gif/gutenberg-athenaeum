@@ -1161,7 +1161,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   to scale lays every sized map out at one scale (a picture of only part of a thing, `part`, is a plain sheet there).
   Its credit names who holds the original or the copy photographed (`HOLDERS`, from each file's Source on Commons,
   which `scripts/fetch-maps.mjs` keeps in `maps.json` as `credit`), and the Hereford Mappa Mundi's points to the Mappa
-  Mundi Trust's own site (29 November 2026, suggested by a map curator).
+  Mundi Trust's own site, the Ebstorf's to Leuphana University's (whose card says where full-size copies can be seen) (29 November 2026, suggested by a map curator).
   Its way in from the Grand Hall (22 December 2026, the owner's wish; `map-door.js`, `map-door.test.cjs`): a folded map in
   worn cloth covers on the hall's west wall between the west wing's books and the Room of the Day (`AT`, x −18.7, z −8.2),
   which unfolds as a reader comes up the aisle (`NEAR` 9 m) into Mercator's map of 1569, 6.2 m wide, along the real joins
@@ -1602,6 +1602,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   THE ROOF GARDEN hung under the gallery's edge facing the rug, a second board, THE ROOF GARDEN, hung from the beam over the roof stair's foot facing the gallery (11 December 2026, with a moon in the arch's sky; the gallery's brass lamp, which hung at head height before the stair, now hangs high over the librarian's side table on a rod), a sign on a post at the gallery stair's foot, lanterns on
   the newels of the roof stair, the roof garden's wisteria trailing over the gallery rail and down beside the arch, and a
   pale night sky with stars in the arch at the top of the roof stair, fading as the reader climbs into it. No lights.
+  The roof stair goes up inside a small stair house (`stairHouse` in game.js, 25 December 2026: past the hall's south wall it stood in the open,
+  and a reader saw the bare outside of the building): blue stone walls, a sloping ribbed ceiling, sloping handrails, an arch at the top onto the
+  garden, dark stone and lead outside. The garden is built and drawn from the third step on (`onRoofWay`). No light.
 - The two return-and-discovery tables either side of the rug are 4.6 m long, centred at z 5.4 (`RETURN_TABLE` in game.js:
   shortened from 7 m on 29 November 2026, and the private study carrel east of the rug taken out, at the owner's wish, so
   the gallery stair shows from the entrance; moved 3 m north that day, they blocked the way to the wing doors, so they
@@ -2000,6 +2003,14 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   matter says (where it gives only a year, say so); `editions.test.cjs` checks every year and publisher named against
   the text's own front matter, and it caught a guess. The illustrated covers (`covers/books`, 211, with their shards)
   are mostly from Open Library and many are modern publishers' covers, not the edition the text came from.
+- Covers (`data/cover-editions.js`, `cover-editions.test.cjs`, 25 December 2026, the same food historian's advice): the edition each picture in
+  `covers/books` comes from, shown on the book page (The cover shown) and in the librarian's note; an empty entry is one the Open Library
+  ties to no edition. Found by `scripts/cover-sources.py` (Cover sources workflow: it compares the pictures themselves, and with no numbers
+  given looks only for covers the file does not name), then looked at: where the cover or title page itself says otherwise, it is believed.
+  A new cover needs its entry.
+- Færøsk Anthologi (935503) was mended on 25 December 2026, after the National Library of the Faroe Islands said many letters were wrong:
+  `scripts/mend-faroese.py`, run once, by two scans, the words that recur and the book's own glossary; Danish footnotes and line numbers
+  taken out. Errors remain, and its note says so: it wants a reader of Faroese. The New books workflow leaves it alone while it is bundled.
 - Librarian notes: `data/librarian-notes.json` and the notes files in `data/`. Voice: three sentences, dry, warm,
   accurate; never invent facts.
 - **Book pages**: `book/<id>-<slug>.html`, `book/index.html`, `book/authors.html`, `sitemap.xml`, `robots.txt` are
