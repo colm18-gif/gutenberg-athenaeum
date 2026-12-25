@@ -125,7 +125,7 @@
       front={root,boards,wheel,crank,leaf,handle,sheet,next:wait(),queue:[],spin:0,want:0,door:0,going:false,pulls:0,tell:false,sitters:SITTERS,whole,
         describe(){return `The ${of(0)[1]} of ${of(0)[2]}; the eyes of ${of(1)[2]}; the mouth of ${of(2)[2]}; and the ${of(3)[3]} of ${of(3)[2]}.`},
         // Every seventh turn at the latest, and now and then before it, all four come from one painting.
-        pull(){if(this.queue.length||boards.some(b=>b.t>=0)||this.going)return;this.pulls++;const lucky=this.pulls>=7||(this.pulls>1&&Math.random()<.1);let deals=boards.map(deal);
+        pull(){if(this.queue.length||this.going)return;if(boards.some(b=>b.t>=0)){this.again=!this.tell;return}/* a board was turning by itself: as soon as it is still */this.again=false;this.pulls++;const lucky=this.pulls>=7||(this.pulls>1&&Math.random()<.1);let deals=boards.map(deal);
           if(lucky){this.pulls=0;const free=SITTERS.map((_,i)=>i).filter(i=>!boards.some(b=>b.sitter===i)),one=free[Math.floor(Math.random()*free.length)];deals=boards.map(()=>one)}
           else while(deals.every(s=>s===deals[0]))deals[3]=deal(boards[3]);
           this.queue=deals.map((s,i)=>({i,s,at:.15+i*.34}));this.want+=Math.PI*4;this.tell=true;Object.assign(handle.userData,TURNING);sound?.(150,.09,'triangle',.05);if(calm())this.tick(9)},
@@ -137,6 +137,7 @@
           if(this.tell&&!this.queue.length&&!moving){this.tell=false;this.next=wait()*2;
             if(whole()){this.next=60;Object.assign(handle.userData,{title:'All four boards agree',author:`${SITTERS[boards[0].sitter][2][0].toUpperCase()+SITTERS[boards[0].sitter][2].slice(1)}. It will not last.`,action:'LOOK CLOSELY'});sound?.(660,.5,'sine',.05);sound?.(990,.7,'sine',.03);showNotice(`Chance has got one right: ${SITTERS[boards[0].sitter][2]}, all of a piece. Look at the handle again to see the painting.`,8)}
             else showNotice(this.describe(),9)}
+          else if(this.again&&!moving)this.pull();
           else if(!this.queue.length&&!moving&&!calm()&&!this.going){this.next-=dt;if(this.next<=0){this.next=wait();if(whole())Object.assign(handle.userData,TURNING);const b=boards[Math.floor(Math.random()*4)];turn(b,deal(b))}}
         }};
     }

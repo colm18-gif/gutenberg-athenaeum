@@ -22,7 +22,7 @@ test('each room shelves its own arrivals first, and the Repository’s racks hol
   assert.match(game,/arrivals\.length\?\[\.\.\.acquisitions,\.\.\.arrivals\]/);
   assert.match(game,/slice\(0,key==='repository'\?37:10\)/);
   assert.match(game,/const b=memoryBooks\.repository\[1\+offset\+i\];if\(!b\)continue;/,'no rack repeats a book');
-  assert.match(game,/repositoryRack\(147,-29,0\);repositoryRack\(157,-29,9\);repositoryRack\(147,-20,18\);repositoryRack\(157,-20,27\);/);
+  assert.match(game,/repositoryRack\(147,-29,0\);repositoryRack\(157,-29,9\);repositoryRack\(147,-23\.4,18\);repositoryRack\(157,-23\.4,27\);/);
   assert.match(game,/requestBook=looseBook\(memoryBooks\.repository\[0\]/);
 });
 

@@ -14,7 +14,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   (`styles.css?v=` in `index.html`): bump it whenever the stylesheet changes, or readers keep the old one from their cache.
 - Rooms behind doors (`evening-room.js`, `learners-room.js`, `periodicals-room.js`, `international-wing.js`,
   `crusoe-island.js`, `mars.js`, `poe-room.js`, `house-of-wisdom.js`, `irish-room.js`, `map-room.js`, `medicine-room.js`, `set-texts-room.js`,
-  `austen-room.js`, `burns-room.js`, `cinema-room.js`, `dinosaur-room.js`, `canada-room.js`, `long-corridor.js`, `basque-room.js`, `dickinson-room.js`, `gulliver-room.js`, `nemo-room.js`, `within-room.js`, `naturalist-room.js`, `forest.js`, `walden.js`, `uncatalogued-room.js`, `bindery-room.js`, `camera-obscura.js`, `railway-room.js`)
+  `austen-room.js`, `burns-room.js`, `cinema-room.js`, `dinosaur-room.js`, `combat-room.js`, `alchemist-room.js`, `canada-room.js`, `long-corridor.js`, `basque-room.js`, `dickinson-room.js`, `gulliver-room.js`, `nemo-room.js`, `within-room.js`, `naturalist-room.js`, `forest.js`, `walden.js`, `uncatalogued-room.js`, `bindery-room.js`, `camera-obscura.js`, `railway-room.js`)
   are built only when the reader approaches and freed ~25 s after they leave. So are the Room of Chance (its portrait
   stays), the Lost Property Office (its hatch stays) and the high staircase, Rocket Hall, Moon and rocket cabin (`high-staircase.js`: only its door in the west wing
   is built at startup; a stair book carried away keeps it). That door was dressed on 20 December 2026 (the owner's wish: it was the kit's plain walnut, which game.js's `DRESSED_EXIT_TYPES` no longer touches): a midnight-blue leaf with the stair climbing it in gilt and Verne's projectile leaving the top, a fanlight on the night sky with tonight's moon in its real phase (`moonPhase`) and stars drifting over it, a small projectile crossing it now and then (`tickDoor`, only within 24 m), a riveted iron arch with a brass star for a keystone, and pale moonlight under the leaf. No light was added. The basement and the roof garden, built in `game.js` on a first visit, are
@@ -94,7 +94,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   books on ciphers, herbals and failed decipherments, the shelf `ciphers` in `data/new-books.js`.
 - The fine books share one engine, `fine-books.js` (cradle, stiff board leaves, zoom, captions, loading only the spreads
   either side of the open one); each book is a description: `kells-book.js`, `durrow-book.js` (which borrows the Kells ornament), `kelmscott-book.js`,
-  `vesalius-book.js`, `audubon-book.js`, `voynich-book.js`, `folio-book.js` (pages and cards, drawn pages, binding, paper, type). Their photographs come from Wikimedia Commons by `scripts/fetch-book-pages.mjs` (Book
+  `vesalius-book.js`, `audubon-book.js`, `voynich-book.js`, `folio-book.js`, `messer-book.js`, `splendor-book.js` (pages and cards, drawn pages, binding, paper, type). Their photographs come from Wikimedia Commons by `scripts/fetch-book-pages.mjs` (Book
   images workflow; public domain only). A book listed with no pages is surveyed in the log instead (with `thumbs`, it also commits
   numbered sheets of the larger files to `<dir>/survey`, to be looked at and removed; `thumbOnly` picks which, to look far
   into a long numbered scan), which is how pages are chosen from
@@ -861,6 +861,29 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   (`athenaeum-cinema-lost`; `?lostfilm`). Cards say only what is well attested and quote nobody. The notice board in the
   hall gives tonight's programme (`lived-in.js`, `pictures`, in place of the found glasses). Looked at in a browser with a
   stand-in reel (19 December 2026); Commons itself could not be reached from the session.
+- The Fighting School (`combat-room.js`, `combat-room.test.cjs`, x 4900, z 300; `?room=combat`, `fighting-school`, `armour`,
+  `messer`; 25 December 2026, the owner's wish: medieval combat): a fencing master's hall of about 1480, in the second bay of the
+  south wall of the Long Corridor's north branch (`combatDoor`), under a banner; a suit of armour just inside the arch
+  (`combatPost`) holds a board, second door on the left. Five lessons (`LESSONS`), a pennon for each: two limewood scholars who show
+  Lecküchner's four guards and a parry (`GUARDS`, `POSES`), a harness put on in the old order, a balance that says what a sword
+  weighs, a quintain (strike, then DUCK), a bow at the window. Five helmets to look out of (`HELMETS`). After all five the cloth
+  comes off a barber's basin and Tirant lo Blanc (378) is there, for good (`athenaeum-combat-lessons`; `?tirant`). On the stand, a
+  fine book: Lecküchner's Art of the Messer (`messer-book.js`, Heidelberg Cpg 430, 1478, `assets/fight`, with its whole scan); the
+  owner sent a modern translation, which is in copyright, so only the manuscript is used, and what is quoted was read off it. Six
+  leaves of Talhoffer (1467, `assets/talhoffer`) on the south wall. Shelves `combat-arms`, `-sword`, `-chronicles`, `-tales`.
+- The Alchemist's Laboratory (`alchemist-room.js`, `alchemist-room.test.cjs`, x 5200, z 300; `?room=alchemy`, `alchemist`,
+  `splendor-solis`, `ripley-scroll`; 25 December 2026, the owner's wish): a workshop of about 1600, in the third bay of the same
+  wall (`alchemistDoor`), under a lunette of the sun and moon and a gilt flask on a bracket. Five things to do (`WORKS`), and a roundel
+  over the furnace turns gold for each: the great work, seven stages (`STAGES`, after the regimens in Muir's Story of Alchemy)
+  asked for in code on a recipe and done with a ring, a bellows or a sand-glass (the wrong one, and it goes back to the crow; what
+  comes out is the ring that went in); a still marked PLEASE DO NOT LIGHT; a silver tree in a jar; a letter to a wife with its metals
+  in signs, read from seven drawers (`METALS`, `LETTER`: the library's own); and the Ripley Scroll on rollers (`STOPS`). Then three
+  knocks, and Helvetius's stranger has left his ivory box and The Golden Calf (14641), for good (`athenaeum-alchemy-works`; `?calf`).
+  On the stand, Splendor Solis (`splendor-book.js`, `assets/splendor`): the 22 paintings of the British Library's copy of 1582
+  (Harley 3469; the Berlin copy's photographs on Commons are harsh and incomplete), each facing a drawn page. Wright, Teniers and
+  Bruegel on the south wall (`alchemy-*` in `scripts/fetch-maps.mjs`). Shelves `alchemy-old`, `-history`, `-tales`, `-calf`. Keep it
+  dusky: it was first built too bright. Both rooms have two lights, and are furnished with late-rooms.js's workshop, whose `SETS`
+  take each module's `QUOTES`, `CARDS` and `makers`; keys must be unique across all of them. Every quotation is checked.
 - The Dinosaur Gallery (`dinosaur-room.js`, `dinosaur-room.test.cjs`, hall x 4600, z 300, inside the Iguanodon x 4600, z 345;
   `?room=dinosaur`, `dinosaurs`, `iguanodon`, `fossils`, `mary-anning`, `crystal-palace`; 24 December 2026, the owner's wish: the
   dinosaurs as the nineteenth and early twentieth centuries knew them): a museum hall of about 1905 after closing, through a
@@ -1964,6 +1987,31 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   they passed; a barometer that brings snow, rain, fog or fair weather indoors; and a crate marked BOOTS with an Adélie penguin
   in it, out for good once found (`athenaeum-anteroom-stowaway`; `?stowaway`), who comes when sung to and keeps to `SPOTS` and
   `HOP`. No lights added, only the rooms' own brightened. Every quotation is checked by the test.
+- The four memory rooms furnished (`memory-rooms.js`, `memory-rooms-furnished.test.cjs`, 24 December 2026, the owner's wish: they were the plainest
+  rooms left). game.js's `buildMemoryRooms` still builds the shells, shelves, desks, doors and cobwebs (`memoryShell` hands back its walls,
+  floor and ceiling; the desks take `publicFinish`'s woods) and calls `furnishLate(room.key)`; late-rooms.js's workshop builds what is here (type
+  `late-room`), ticked only in the room the reader is in. Links: `?room=names-in-the-dust`, `longer-silence`, `still-waiting`, `what-was-kept`.
+  Names in the Dust: dust in the lamplight (`THREE.Points`) spells the authors' names; WIPE nine plates and the tenth clears itself, Harriet
+  Jacobs, for good (`athenaeum-names-wiped`; `?names`). The Longer Silence: standing still (`STILL`; looking about is allowed) lights a
+  candle, brings footprints and fills six portraits of empty chairs, then leaves Poe's Silence (`athenaeum-silence`; `?silence`); moving undoes
+  it; a porthole that will not stay shut; Carnacki's pentacle, kept dim. St—ll W—ting: a waiting room with books on the benches,
+  a bell that calls one of the shelved books forward (`YEARS`), posters, and three letters of the sign to find, which leave The Beast in the
+  Jungle (`athenaeum-waiting-letters`; `?waiting`). What Was Kept: six trays of what is left of lost books, then a seventh, Browne's Musæum
+  Clausum (`athenaeum-kept-trays`; `?clausum`), a book railway round the top of the walls (`way`), and a request bell. The books found are the
+  rooms `memory-names`, `memory-waiting`, `memory-kept` in `data/new-books.js`. Keep the way between the doors (z −20) clear: the near
+  racks were moved north for it. No lights added, only the rooms' own brightened and whitened. Every quotation is checked by the test.
+- Three curious rooms furnished (`curious-rooms.js`, `curious-rooms.test.cjs`, 25 December 2026, the owner's wish: they were dark, brown
+  and nearly empty): the Horologist's Study, the Night Conservatory and the Ghost-Story Parlour. curious-doors.js still builds them and calls
+  `furnish('curious-<key>')`, handing over its walls, floor, ceiling, dust sheets, `clocks` (`at` holds every clock at one hour) and `fire`
+  (`level`). Links: `?room=horologist`, `conservatory`, `ghost-story-parlour`. In each, five things to try, each from a book on the room's own shelf
+  (type `late-room`), and something that keeps count. Horologist (`HOURS`): Flatland under glass with a sphere to lower, Rip's flagon, music by a
+  screw, the amulet's arch, a calendar that runs to 2100; then all the clocks agree at 12.03 and the orrery's sun goes out, leaving A
+  Connecticut Yankee (`athenaeum-horologist-hours`; `?noon`). Conservatory (`PETALS`): Rappaccini's shrub, the advertisement that brings the
+  wistaria down, the Sheridans' lilies, the snail at Kew, a voice that moves away; an orchid opens a petal for each, and Wells's The Stolen
+  Bacillus is left (`athenaeum-conservatory-petals`; `?orchid`). Parlour (`TALES`): the whistle and what sits up, mezzotint No. 978, which
+  changes only while nobody looks, the Canterville stain, Carmilla's eight letters, door 14 (13 A); a candle goes out for each, then a third
+  chair comes out from under its sheet with The Turn of the Screw (`athenaeum-parlour-tales`; `?chair`). No lights added, only the rooms' own
+  brightened. `userData.wall` keeps game.js's `dressExitDoors` from hiding the wall behind a dressed door, which it used to do here.
 - The period finish (`period-finish.js`, `period-finish.test.cjs`, 24 December 2026, the owner's word: the day's new rooms were out of
   keeping with the library and too modern, the pudding and the sheep among them). `more-rooms.js`, `late-rooms.js`,
   `language-rooms.js`, `learners-furnishings.js` and `medicine-furnishings.js` paint through `ATHENAEUM_PERIOD`: `colour` lets a colour
@@ -2013,7 +2061,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   is often slow; Project Gutenberg's `cache/epub/feeds/pg_catalog.csv` (fetched in a workflow) is the reliable way
   to find a book's number in a given language.
 - `/?book=ID` opens a book in the reader; `/?room=mars` (international-wing or es, portuguese-room or pt, chinese-room or zh, french-room or fr, latin-room or la, italian-room or it, ukrainian-room or uk, evening-room, periodicals-room, learners-room, subway, boathouse,
-  daily-room, long-corridor, bindery, camera-obscura, arctic, ships-in-bottles, montserrat, pitcairn, tristan, st-helena, norfolk, faroe, galapagos, tahiti, boullee, dickinson, scrooge, poe, irish, maps, medicine, naturalist, walden, mountain, austen, burns, canada, nemo, forest, carpathians, within, set-texts, voynich, chance, uncatalogued, antipodes, australia, nz, africa, moon, rocket-hall, consulting-room, time-laboratory, lost-kingdoms, verne-rooms, kipling, forest-song, attic, waterford, christmas, christmas-parlour, railway-room, basque, house-of-wisdom, clio-gallery, cinema, dinosaur) goes to a room.
+  daily-room, long-corridor, bindery, camera-obscura, arctic, ships-in-bottles, montserrat, pitcairn, tristan, st-helena, norfolk, faroe, galapagos, tahiti, boullee, dickinson, scrooge, poe, irish, maps, medicine, naturalist, walden, mountain, austen, burns, canada, nemo, forest, carpathians, within, set-texts, voynich, chance, uncatalogued, antipodes, australia, nz, africa, moon, rocket-hall, consulting-room, time-laboratory, lost-kingdoms, verne-rooms, kipling, forest-song, attic, waterford, christmas, christmas-parlour, railway-room, basque, house-of-wisdom, clio-gallery, cinema, dinosaur, combat, alchemy) goes to a room.
 - `scripts/repair-texts.mjs` (weekly Repair texts workflow) replaces any damaged bundled text, then bundles any catalogue
   book from Gutenberg that has no text of its own (`--missing` lists them). A book without one is fetched live from
   gutenberg.org in the reader's browser, and when that fails the reader gets an "offline shelf copy": keep them bundled.

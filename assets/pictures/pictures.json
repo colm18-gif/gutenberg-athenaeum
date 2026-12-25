@@ -705,6 +705,50 @@
   "description": "Gigantic Land Tortoises from the Galapagos Islands. (1) Testudo Ephippium; (2) Testudo Microphyes; (3) Testudo Abingdoni. Illustration from \"Cassell's Natural History\" (published 1878)",
   "credit": "Scanned page from \"Cassell’s Natural History\" Vol. 4; Cassell, Petter, Galpin & Co, London, United Kingdom."
  },
+ "alchemy-wright": {
+  "file": "Joseph Wright of Derby The Alchemist.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Joseph_Wright_of_Derby_The_Alchemist.jpg",
+  "width": 1579,
+  "height": 2048,
+  "artist": "Joseph Wright of Derby",
+  "date": "1771 date QS:P571,+1771-00-00T00:00:00Z/9",
+  "licence": "Public domain",
+  "description": "Full title: The Alchymist, In Search of the Philosopher’s Stone, Discovers Phosphorus, and prays for the successful Conclusion of his operation, as was the custom of the Ancient Chymical Astrologers, by Joseph Wright of Derby , now in Derby Museum and Art Gallery , Derby , U.K.",
+  "credit": "http://www.tms.org/pubs/journals/JOM/0706/fig3.jpg http://www.culturevoyage.co.uk/wp-content/uploads/2013/03/Alchymist.jpg"
+ },
+ "alchemy-teniers": {
+  "file": "David Teniers de Jonge - The Alchemist - 261 - Mauritshuis.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:David_Teniers_de_Jonge_-_The_Alchemist_-_261_-_Mauritshuis.jpg",
+  "width": 2048,
+  "height": 1515,
+  "artist": "David Teniers the Younger",
+  "date": "between circa 1640 and circa 1650 date QS:P,+1650-00-00T00:00:00Z/7,P1319,+1640-",
+  "licence": "Public domain",
+  "description": "",
+  "credit": "Mauritshuis"
+ },
+ "alchemy-bruegel": {
+  "file": "Alchemist, RP-P-1879-A-2889.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Alchemist,_RP-P-1879-A-2889.jpg",
+  "width": 2048,
+  "height": 1564,
+  "artist": "Rijksmuseum",
+  "date": "1556",
+  "licence": "CC0",
+  "description": "Identificatie Titel(s): Alchemist Objecttype: prent Objectnummer: RP-P-1879-A-2889 Catalogusreferentie: New Hollstein Dutch 40-3(3) Opmerking: Pieter Bruegel the elder. New Hollstein Dutch 391-3(3) Opmerking: Philips Galle Opschriften / Merken: verzamelaarsmerk, verso, gestempeld: Lugt 2228 Omschrijving: Gezin van alchemisten aan het werk in een werkplaats. Links is een man bezig metalen te smelte",
+  "credit": "http://hdl.handle.net/10934/RM0001.COLLECT.344541"
+ },
+ "alchemy-ripley": {
+  "file": "Ripley Scroll.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Ripley_Scroll.JPG",
+  "width": 432,
+  "height": 4200,
+  "artist": "George Ripley",
+  "date": "circa 1570 date QS:P,+1570-00-00T00:00:00Z/9,P1480,Q5727902",
+  "licence": "Public domain",
+  "description": "The Yale University version of the English alchemy scroll manuscript by 15th century alchemist, George Ripley. This is one of 21 extant Ripley scrolls.",
+  "credit": "Yale University Beinecke Rare Book and Manuscript Library"
+ },
  "dino-studio": {
   "file": "Sydenham studio.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Sydenham_studio.jpg",

@@ -1,7 +1,7 @@
 // Written by scripts/new-books.mjs (the "New books" workflow): the checked Gutenberg number and word count of
 // each book in data/new-books.js, keyed by title. Books listed as missing could not be found. Do not edit by hand.
 window.ATHENAEUM_NEW_BOOKS_RESOLVED={
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "books": {
   "The Moonstone": {
    "id": 155,
@@ -4386,6 +4386,186 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "In Memoriam": {
    "id": 70950,
    "words": 20484
+  },
+  "Incidents in the Life of a Slave Girl": {
+   "id": 11030,
+   "words": 83591
+  },
+  "The Works of Sir Thomas Browne, Volume 3": {
+   "id": 39962,
+   "words": 161489
+  },
+  "Armour & Weapons": {
+   "id": 41676,
+   "words": 27975
+  },
+  "The Armourer and His Craft": {
+   "id": 60767,
+   "words": 71211
+  },
+  "British and Foreign Arms & Armour": {
+   "id": 48573,
+   "words": 84773
+  },
+  "Armour in England": {
+   "id": 44538,
+   "words": 48954
+  },
+  "Ancient Armour and Weapons in Europe": {
+   "id": 46342,
+   "words": 98480
+  },
+  "The Defensive Armour and the Weapons and Engines of War of Mediæval Times": {
+   "id": 59209,
+   "words": 71664
+  },
+  "Spanish Arms and Armour": {
+   "id": 47878,
+   "words": 43752
+  },
+  "The Book of the Sword": {
+   "id": 61751,
+   "words": 160492
+  },
+  "Broad-Sword and Single-Stick": {
+   "id": 31214,
+   "words": 30579
+  },
+  "The Art of Fencing": {
+   "id": 12135,
+   "words": 27277
+  },
+  "The Theory and Practice of Archery": {
+   "id": 41643,
+   "words": 73634
+  },
+  "The Boy’s Froissart": {
+   "id": 61710,
+   "words": 138950
+  },
+  "The Battaile of Agincourt": {
+   "id": 27770,
+   "words": 33732
+  },
+  "Crécy": {
+   "id": 32196,
+   "words": 21209
+  },
+  "Bayard: the Good Knight Without Fear and Without Reproach": {
+   "id": 11363,
+   "words": 37856
+  },
+  "The Song of Roland": {
+   "id": 391,
+   "words": 32464
+  },
+  "Chronicle of the Cid": {
+   "id": 8491,
+   "words": 121558
+  },
+  "The Talisman": {
+   "id": 1377,
+   "words": 130103
+  },
+  "The Knights of the Cross": {
+   "id": 9473,
+   "words": 218167
+  },
+  "The Defence of Guenevere and Other Poems": {
+   "id": 22650,
+   "words": 30615
+  },
+  "The Armourer’s Prentices": {
+   "id": 9959,
+   "words": 115261
+  },
+  "The White Knight: Tirant Lo Blanc": {
+   "id": 378,
+   "words": 161698
+  },
+  "Of Natural & Supernatural Things": {
+   "id": 26340,
+   "words": 30398
+  },
+  "A New Light of Alchymie": {
+   "id": 61112,
+   "words": 90946
+  },
+  "A Discovrse of Fire and Salt": {
+   "id": 47365,
+   "words": 69803
+  },
+  "The Works of John Rudolph Glauber": {
+   "id": 74240,
+   "words": 902802
+  },
+  "Elements of Chemistry": {
+   "id": 30775,
+   "words": 106041
+  },
+  "The Story of Alchemy and the Beginnings of Chemistry": {
+   "id": 14218,
+   "words": 48786
+  },
+  "Alchemy: Ancient and Modern": {
+   "id": 43240,
+   "words": 41430
+  },
+  "The Mystery and Romance of Alchemy and Pharmacy": {
+   "id": 47004,
+   "words": 65846
+  },
+  "Lives of Alchemystical Philosophers": {
+   "id": 68687,
+   "words": 94643
+  },
+  "Bygone Beliefs": {
+   "id": 1271,
+   "words": 53986
+  },
+  "Extraordinary Popular Delusions and the Madness of Crowds": {
+   "id": 24518,
+   "words": 278533
+  },
+  "Hidden Symbolism of Alchemy and the Occult Arts": {
+   "id": 27755,
+   "words": 113623
+  },
+  "The Alchemist": {
+   "id": 4081,
+   "words": 48721
+  },
+  "The Tragical History of Doctor Faustus": {
+   "id": 811,
+   "words": 21453
+  },
+  "The Alkahest": {
+   "id": 1453,
+   "words": 70715
+  },
+  "Zanoni": {
+   "id": 2664,
+   "words": 156158
+  },
+  "Rosa Alchemica": {
+   "id": 5794,
+   "words": 7811
+  },
+  "Septimius Felton": {
+   "id": 7372,
+   "words": 64001
+  },
+  "The Devil’s Elixir, Vol. 1": {
+   "id": 36494,
+   "words": 69683
+  },
+  "Auriol; or, The Elixir of Life": {
+   "id": 36481,
+   "words": 56121
+  },
+  "The Golden Calf": {
+   "id": 14641,
+   "words": 15869
   },
   "Don Quijote [es]": {
    "id": 2000,
