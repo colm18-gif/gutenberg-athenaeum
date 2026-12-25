@@ -479,13 +479,13 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   },
   "Séadna [ga]": {
    "id": 977183,
-   "words": 84350,
+   "words": 84367,
    "source": "wikisource",
    "page": "https://wikisource.org/wiki/S%C3%A9adna"
   },
   "Deoraidheacht [ga]": {
    "id": 974616,
-   "words": 45151,
+   "words": 45166,
    "source": "wikisource",
    "page": "https://wikisource.org/wiki/Deoraidheacht"
   },
@@ -497,43 +497,43 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   },
   "Seacht mBuaidh an Eirghe-amach [ga]": {
    "id": 958398,
-   "words": 49141,
+   "words": 49150,
    "source": "wikisource",
    "page": "https://wikisource.org/wiki/Seacht_mBuaidh_an_Eirghe-amach"
   },
   "An Mháthair agus Sgéalta Eile [ga]": {
    "id": 992451,
-   "words": 16941,
+   "words": 16948,
    "source": "wikisource",
    "page": "https://wikisource.org/wiki/An_Mh%C3%A1thair_agus_Sg%C3%A9alta_Eile"
   },
   "Eachtradh Eibhlís i dTír na nIongantas [ga]": {
    "id": 967524,
-   "words": 32259,
+   "words": 32263,
    "source": "wikisource",
    "page": "https://wikisource.org/wiki/Eachtradh_Eibhl%C3%ADs_i_dT%C3%ADr_na_nIongantas"
   },
   "Caoimhghin Ó Cearnaigh [ga]": {
    "id": 956668,
-   "words": 32267,
+   "words": 32289,
    "source": "wikisource",
    "page": "https://wikisource.org/wiki/Caoimhghin_%C3%93_Cearnaigh"
   },
   "Mo Sgéal Féin [ga]": {
    "id": 978553,
-   "words": 65119,
+   "words": 65128,
    "source": "wikisource",
    "page": "https://wikisource.org/wiki/Mo_Sg%C3%A9al_F%C3%A9in"
   },
   "An t-Oileánach [ga]": {
    "id": 993708,
-   "words": 85968,
+   "words": 85479,
    "source": "wikisource",
    "page": "https://wikisource.org/wiki/An_t-Oile%C3%A1nach"
   },
   "Suantraidhe agus Goltraidhe [ga]": {
    "id": 967077,
-   "words": 964,
+   "words": 1008,
    "source": "wikisource",
    "page": "https://wikisource.org/wiki/Suantraidhe_agus_Goltraidhe"
   },
@@ -543,19 +543,19 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   },
   "Aesop a tháinig go h-Éirinn [ga]": {
    "id": 960277,
-   "words": 13298,
+   "words": 13330,
    "source": "wikisource",
    "page": "https://wikisource.org/wiki/Aesop_a_th%C3%A1inig_go_h-%C3%89irinn"
   },
   "Cnuasacht trágha [ga]": {
    "id": 955555,
-   "words": 26857,
+   "words": 16124,
    "source": "wikisource",
    "page": "https://wikisource.org/wiki/Cnuasacht_tr%C3%A1gha"
   },
   "Cnó coilleadh craobhaighe [ga]": {
    "id": 975274,
-   "words": 22724,
+   "words": 22726,
    "source": "wikisource",
    "page": "https://wikisource.org/wiki/Cn%C3%B3_coilleadh_craobhaighe"
   },
