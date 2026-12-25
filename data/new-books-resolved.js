@@ -479,7 +479,7 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   },
   "Séadna [ga]": {
    "id": 977183,
-   "words": 84367,
+   "words": 84350,
    "source": "wikisource",
    "page": "https://wikisource.org/wiki/S%C3%A9adna"
   },
@@ -503,13 +503,13 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   },
   "An Mháthair agus Sgéalta Eile [ga]": {
    "id": 992451,
-   "words": 16948,
+   "words": 16941,
    "source": "wikisource",
    "page": "https://wikisource.org/wiki/An_Mh%C3%A1thair_agus_Sg%C3%A9alta_Eile"
   },
   "Eachtradh Eibhlís i dTír na nIongantas [ga]": {
    "id": 967524,
-   "words": 32263,
+   "words": 32259,
    "source": "wikisource",
    "page": "https://wikisource.org/wiki/Eachtradh_Eibhl%C3%ADs_i_dT%C3%ADr_na_nIongantas"
   },
@@ -543,7 +543,7 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   },
   "Aesop a tháinig go h-Éirinn [ga]": {
    "id": 960277,
-   "words": 13330,
+   "words": 13294,
    "source": "wikisource",
    "page": "https://wikisource.org/wiki/Aesop_a_th%C3%A1inig_go_h-%C3%89irinn"
   },

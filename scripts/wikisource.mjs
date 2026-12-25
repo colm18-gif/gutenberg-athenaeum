@@ -188,7 +188,10 @@ export async function fetchWikisource(page,author,lang='uk',say=()=>{}){
 // Only a line whose two halves are nearly the same word is one of those: a line of verse may end in a colon ("Mise Éire:").
 const spelt=s=>s.toLowerCase().replace(/[^\p{L}]/gu,'');
 function apart(a,b){let row=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const next=[i];for(let j=1;j<=b.length;j++)next.push(Math.min(row[j]+1,next[j-1]+1,row[j-1]+(a[i-1]===b[j-1]?0:1)));row=next}return row[b.length]}
+// The few whose two halves are not alike, as found in the books on the shelves.
+const ODD_SPELLINGS=new Set('am’: do mo|ad’: do do|do dhéin: a rinne|Do chloiseas: Chuala mé|chloiseas: chuala mé|fá: faoi|labhruigheas: a labhraíonn|té: tae|thánadar: tháinig|dhein: rinne|do mhairbh: mharaigh|ré: réidhe|do rádh: a rá|do dhein: rinne|radh: rá|am: i mo|dhé: de'.split('|'));
 export function irishGloss(line){
+  if(ODD_SPELLINGS.has(line))return true;
   const m=line.replace(/\s*\/\/.*$/,'').match(/^([^:“”"!?]{1,44}?)\s?: ?([^:“”"!?]{1,44})$/);if(!m)return false;
   const a=spelt(m[1]),b=spelt(m[2]);return !!a&&!!b&&apart(a,b)<=Math.max(1,Math.max(a.length,b.length)*.6);
 }
