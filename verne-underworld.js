@@ -223,7 +223,7 @@
         swan.set((q,v)=>{if(q<.42)v.set(cx+15-q*20,W-.9+1.5*Math.sin(q*7.5),cz+3*Math.sin(q*3));else{const n=(q-.42)/.58;v.set(cx+6.6-n*(4.4+2.6*s)-1.9*Math.sin(n*Math.PI*1.5+t*.8),W+9.4*Math.sin(n*Math.PI*.62)*(.86+.14*w)-(n>.85?(n-.85)*9:0),cz+1.6*Math.sin(n*3+t))}});
         const X=cx-3.2+1.6*s,U=W+1.5+.9*w;lizard.set((q,v)=>v.set(X-21*(1-q),U-1.3-2.2*Math.pow(1-q,1.4)+1.1*Math.sin(q*5+t*1.2),cz+1.4*Math.sin(q*4-t*.8)));
         const end=.95+.35*Math.sin(t*2.1),hy=U-1.3+1.1*Math.sin(5+t*1.2),hz=cz+1.4*Math.sin(4-t*.8);jawTop.position.set(X+1.6,hy+.45,hz);jawTop.rotation.z=.12+.17*end;jawLow.position.set(X+1.5,hy-.35,hz);jawLow.rotation.z=-.1-.13*end;
-        fin.position.set(X-8.4,U+1.1+1.1*Math.sin(3+t*1.2),cz+1.4*Math.sin(2.4-t*.8));eyes.forEach((e,i)=>e.position.set(X-2.1,hy+1,hz+(i?1.12:-1.12)));
+        fin.position.set(X-8.4,U+1.1+1.1*Math.sin(3+t*1.2),cz+1.4*Math.sin(2.4-t*.8));eyes.forEach((e,i)=>e.position.set(X-1.5,hy+.42,hz+(i?.86:-.86)));
         splash.forEach((p,i)=>{const q=(t*.55+i*.21)%1;p.position.set(cx+[-9,-3,2,6,11][i],W+.6+q*3,cz-3);p.scale.setScalar(3+q*7);p.material.opacity=k*.75*Math.sin(Math.PI*q)})}
 
       // ---------- The chimney and Stromboli ----------
