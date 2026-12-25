@@ -4383,6 +4383,26 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 62414,
    "words": 10743
   },
+  "Symzonia": {
+   "id": 54485,
+   "words": 45269
+  },
+  "Etidorhpa": {
+   "id": 37775,
+   "words": 121138
+  },
+  "The Goddess of Atvatabar": {
+   "id": 32825,
+   "words": 94958
+  },
+  "Consolations in Travel": {
+   "id": 17882,
+   "words": 54958
+  },
+  "The Smoky God": {
+   "id": 3007,
+   "words": 18555
+  },
   "In Memoriam": {
    "id": 70950,
    "words": 20484

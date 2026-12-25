@@ -1,15 +1,21 @@
 /* An additive, uncatalogued discovery. No existing rooms or book records are replaced. */
 (()=>{
   'use strict';
-  window.createVerneDescent=function({THREE,scene,MAT,collider,colliders,interactables,canvasTexture,wrapText,player,camera,book,companionBooks=[],performanceZones,rememberLights,onReturn=()=>{},onFade=()=>{},onBell=()=>{},notice=()=>{},click=()=>{}}){
+  window.createVerneDescent=function({THREE,scene,MAT,collider,colliders,interactables,canvasTexture,wrapText,player,camera,book,companionBooks=[],performanceZones,rememberLights,onReturn=()=>{},onFade=()=>{},onBell=()=>{},notice=()=>{},click=()=>{},shore=null}){
     const regions=[],segments=[],drops=[],lamps=[],solidMeshes=[];
     const group=new THREE.Group();group.name='uncatalogued-verne-descent';
     let built=false,opened=false,doorAngle=0,nextDrip=0,returnTime=null,returned=false,returnBell=null;
     const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
     const rock=new THREE.MeshStandardMaterial({color:0x363832,roughness:1,flatShading:true});
-    const damp=new THREE.MeshStandardMaterial({color:0x24352e,roughness:.23,metalness:.08});
-    const glow=new THREE.MeshStandardMaterial({color:0xe3aa62,emissive:0xffa04c,emissiveIntensity:1.5});
-    function box(parent,w,h,d,mat,x,y,z,solid=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);parent.add(m);if(solid)solidMeshes.push(m);return m}
+    const damp=new THREE.MeshStandardMaterial({color:0x33383a,roughness:.23,metalness:.08});
+    const glow=new THREE.MeshStandardMaterial({color:0xe9eef2,emissive:0xe4ecf4,emissiveIntensity:1.25});
+    const grain=canvasTexture((c,w,h)=>{c.fillStyle='#b4b0aa';c.fillRect(0,0,w,h);for(let k=0;k<5200;k++){c.fillStyle=['rgba(40,36,34,.2)','rgba(240,236,228,.25)','rgba(90,82,76,.3)'][k%3];const q=.6+Math.random()*1.6;c.fillRect(Math.random()*w,Math.random()*h,q*1.5,q)}c.strokeStyle='rgba(30,26,24,.28)';for(let k=0;k<5;k++){let x=Math.random()*w,y=Math.random()*h;c.lineWidth=.8+Math.random()*1.6;c.beginPath();c.moveTo(x,y);for(let j=0;j<6;j++){x+=(Math.random()-.5)*60;y+=(Math.random()-.3)*40;c.lineTo(x,y)}c.stroke()}},256,256);grain.wrapS=grain.wrapT=THREE.RepeatWrapping;
+    // The rock of each flight, as Axel names it: ash and cinders, the lava gallery (“passing from reddish brown to bright
+    // yellow”), the Silurian beds, the coal, then schist, gneiss and the granite the Hansbach runs in.
+    const ROCKS=[0x6a6a68,0x686462,0x665e58,0x5e5650,0x7a7262,0x74787a,0x454341,0x6e766c,0x8c8882,0x82797a,0x7c7674,0x787674].map(color=>new THREE.MeshStandardMaterial({color,map:grain,roughness:.95,flatShading:true}));
+    let sea=null;
+    // Rock is laid out in metres, whatever the block's size.
+    function box(parent,w,h,d,mat,x,y,z,solid=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);const uv=m.geometry.attributes?.uv,q=m.geometry.attributes?.position;if(uv&&q&&ROCKS.includes(mat))for(let i=0;i<uv.count;i++){const side=Math.floor(i/4)<2;uv.setXY(i,(side?q.getZ(i)+z:q.getX(i)+x)/2.2,(Math.floor(i/4)===2||Math.floor(i/4)===3?q.getZ(i)+z:q.getY(i)+y)/2.2)}parent.add(m);if(solid)solidMeshes.push(m);return m}
     function region(a,b,c,d,y,end=y){regions.push({a,b,c,d,y,end})}
     function floorAt(x,z){const r=regions.find(r=>x>=r.a&&x<=r.b&&z>=r.c&&z<=r.d);return r?r.y+(r.end-r.y)*clamp((z-r.c)/(r.d-r.c),0,1):null}
     function contains(x,z){return floorAt(x,z)!==null}
@@ -106,22 +112,26 @@
     for(let i=0;i<12;i++){const x=i%2?40:34,z=14+i*18,y=-i*4.8;region(x-2,x+2,z,z+14,y,y-4.8);region(32,42,z+14,z+18,y-4.8)}
     region(32,42,230,238,-57.6);
     function lamp(parent,x,y,z,stage,final=false){
-      box(parent,.15,.32,.15,glow,x,y,z,false);box(parent,.25,.05,.25,MAT.brass,x,y-.2,z,false);
-      const light=new THREE.PointLight(0xffb367,final?34:Math.max(6,10-stage*.35),final?10:8,1.7);light.position.set(x,y,z);parent.add(light);lamps.push(light);
+      // Ruhmkorff's lamps, not lanterns: a glass tube in brass, and a white electric light.
+      const tube=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.3,10),glow);tube.position.set(x,y,z);parent.add(tube);box(parent,.16,.05,.16,MAT.brass,x,y-.18,z,false);box(parent,.13,.12,.13,MAT.brass,x,y+.21,z,false);
+      const light=new THREE.PointLight(0xf4ead8,final?9:Math.max(6,10-stage*.35),final?10:8,1.7);light.position.set(x,y,z);parent.add(light);lamps.push(light);
     }
     // ---------- The layers of the earth ----------
     // One tall painting of the ground from the cellars to the bottom (1 px = 3 cm, the same across and down),
     // laid on the walls in world space so each layer sits at its true depth and the stair cuts down through
     // them. Flights and landings keep their stone; these are thin facings just in front of it.
+    // The layers are the book's (26 December 2026, the owner's wish: it had London clay and a Roman layer).
     const DEPTH=62,STRATA=[
-      [0,7,'Topsoil and roots','#3b2b1d','#4a3524','roots'],[7,12,'London clay','#5c3e28','#6b4a2f','brick'],
-      [12,17,'The Roman layer','#4a3a2d','#594536','roman'],[17,22,'River gravels','#39413a','#465046','wet'],
-      [22,27,'Ice-age gravels','#6a5a45','#786650','pebbles'],[27,32,'Chalk','#aaa088','#bdb298','flint'],
-      [32,37,'Jurassic clay','#474e57','#566069','ammonites'],[37,41,'Coal measures','#1d1b19','#2f2b27','seams'],
-      [41,46,'Slate','#333843','#3f4550','slate'],[46,51,'Granite','#4a4040','#574b49','granite'],
-      [51,56,'Basalt','#1f1f22','#2b2b2e','basalt'],[56,62,'Crystal caverns','#241e2c','#2f2739','crystals']];
+      [0,6,'The crater','#3a3836','#4a4744','ash'],[6,11,'Ash and cinders','#2f2c2b','#3f3a37','ash'],
+      [11,17,'The chimney','#262322','#37312f','lava'],[17,22,'The lava gallery','#2f2927','#463c36','lava'],
+      [22,27,'Yellow lava','#4b4336','#726850','lava'],[27,32,'Silurian shales','#474f55','#626b6e','trilobites'],
+      [32,37,'The coal','#1c1b1a','#2c2a27','seams'],[37,41,'Schists','#3d4a42','#54624f','metals'],
+      [41,46,'Gneiss and mica','#66625e','#8a857e','mica'],[46,51,'Granite','#5b4d4b','#74625d','granite'],
+      [51,56,'The Hansbach’s granite','#4d4746','#645b58','wet'],[56,62,'The grotto','#4a4a48','#66655f','granite']];
     function strataTexture(){
-      return canvasTexture((c,w,h)=>{
+      return canvasTexture((c,W,H)=>{
+        // Drawn at twice the size it was, in the same units.
+        const w=W/2,h=H/2;c.save?.();c.scale?.(2,2);
         const m=h/DEPTH,rand=(a,b)=>a+Math.random()*(b-a),wave=(depth,seed)=>x=>depth*m+Math.sin(x/w*Math.PI*2*2+seed)*5+Math.sin(x/w*Math.PI*2*5+seed*3)*2.5;
         const edges=STRATA.map(([top],i)=>i?wave(top,i*1.7):()=>0);edges.push(()=>h+10);
         STRATA.forEach(([top,bottom,,base,light,kind],i)=>{
@@ -132,60 +142,67 @@
           c.globalAlpha=.18;for(let k=0;k<(y1-y0)/5;k++){const y=rand(y0,y1);c.strokeStyle=Math.random()<.5?'#000':'#fff';c.lineWidth=rand(.5,1.4);c.beginPath();c.moveTo(0,y);for(let x=0;x<=w;x+=32)c.lineTo(x,y+Math.sin(x*.03+k)*1.5);c.stroke()}
           c.globalAlpha=.2;for(let k=0;k<(y1-y0)*5;k++){c.fillStyle=Math.random()<.5?'#0c0a08':'#d8cdb8';c.fillRect(rand(0,w),rand(y0,y1),1,1)}c.globalAlpha=1;
           const blob=(x,y,rx,ry,fill,rot=0)=>{c.fillStyle=fill;c.beginPath();c.ellipse(x,y,rx,ry,rot,0,7);c.fill()};
-          if(kind==='roots'){c.strokeStyle='#1a110a';for(let k=0;k<26;k++){let x=rand(0,w),y=y0-4;c.lineWidth=rand(1,3.2);c.beginPath();c.moveTo(x,y);const n=rand(6,14);for(let j=0;j<n;j++){x+=rand(-7,7);y+=rand(6,16);c.lineTo(x,y)}c.stroke()}}
-          if(kind==='brick'){for(let k=0;k<14;k++){c.save();c.translate(rand(0,w),rand(y0+6,y1-6));c.rotate(rand(-.6,.6));c.fillStyle=['#6e3a26','#7a452d','#5e3222'][k%3];c.fillRect(-7,-3,rand(8,15),rand(4,6));c.restore()}
-            const px=rand(60,w-60),py=(y0+y1)/2;c.strokeStyle='#8f5a3a';c.lineWidth=5;c.beginPath();c.arc(px,py,14,0,7);c.stroke();blob(px,py,11,11,'#140e0a')}
-          if(kind==='roman'){for(let k=0;k<14;k++){c.save();c.translate(rand(0,w),rand(y0+4,y1-4));c.rotate(rand(0,3));c.fillStyle=['#7e4a30','#8a5a3a','#6e3f2a'][k%3];c.fillRect(-5,-2,rand(6,12),3);c.restore()}
-            for(let k=0;k<5;k++)blob(rand(0,w),rand(y0+6,y1-6),2.4,2.4,'#b08c42');for(let k=0;k<4;k++)blob(rand(0,w),rand(y0+6,y1-6),3.2,1.8,'#a9a291',rand(0,3))}
-          if(kind==='wet'||kind==='pebbles'){const tones=kind==='wet'?['#59625a','#6f766b','#2e3530','#7d837a']:['#8d7b61','#a08d72','#5f5344','#b3a58c'];for(let k=0;k<230;k++)blob(rand(0,w),rand(y0,y1),rand(1.5,5),rand(1.2,3.6),tones[k%4],rand(0,3));
-            if(kind==='wet'){c.globalAlpha=.25;c.strokeStyle='#9fb4b0';for(let k=0;k<30;k++){const x=rand(0,w),y=rand(y0,y1);c.lineWidth=1;c.beginPath();c.moveTo(x,y);c.lineTo(x+rand(-2,2),y+rand(10,30));c.stroke()}c.globalAlpha=1}}
-          if(kind==='flint'){for(let row=0;row<4;row++){const y=y0+(row+.6)*(y1-y0)/4.2;for(let x=rand(0,20);x<w;x+=rand(18,40))blob(x,y+rand(-3,3),rand(4,9),rand(2.5,4.5),'#26262a',rand(-.3,.3))}
-            c.strokeStyle='#8d846e';c.lineWidth=1;for(let k=0;k<8;k++){const x=rand(0,w),y=rand(y0,y1);c.beginPath();c.arc(x,y,5,Math.PI,0);for(let r=-4;r<=4;r+=2){c.moveTo(x,y);c.lineTo(x+r,y-4.5)}c.stroke()}}
-          if(kind==='ammonites'){c.strokeStyle='#9aa3a8';for(let k=0;k<12;k++){const x=rand(10,w-10),y=rand(y0+12,y1-12),size=rand(6,12);c.lineWidth=1.3;c.beginPath();for(let a=0;a<Math.PI*6;a+=.2){const r=size*a/(Math.PI*6);c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}c.stroke();for(let a=Math.PI*3;a<Math.PI*6;a+=.5){const r=size*a/(Math.PI*6);c.beginPath();c.moveTo(x+Math.cos(a)*r*.82,y+Math.sin(a)*r*.82);c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);c.stroke()}}}
-          if(kind==='seams'){for(let k=0;k<7;k++){const y=rand(y0,y1),t=rand(2,8);c.fillStyle='#0b0a09';c.fillRect(0,y,w,t);c.fillStyle='rgba(190,190,200,.35)';for(let j=0;j<30;j++)c.fillRect(rand(0,w),y+rand(0,t),1,1)}}
-          if(kind==='slate'){c.strokeStyle='rgba(15,18,25,.8)';c.lineWidth=1;for(let k=0;k<80;k++){const x=rand(-40,w),y=rand(y0,y1);c.beginPath();c.moveTo(x,y);c.lineTo(x+60,y+14);c.stroke()}}
-          if(kind==='granite'){c.globalAlpha=.55;for(let k=0;k<(y1-y0)*5;k++){c.fillStyle=['#161212','#9c8f8a','#7a5552','#141111'][k%4];c.fillRect(rand(0,w),rand(y0,y1),rand(1,2),rand(1,2))}c.globalAlpha=1}
-          if(kind==='basalt'){c.strokeStyle='#0a0a0b';c.lineWidth=2;for(let x=0;x<w;x+=rand(12,22)){c.beginPath();let y=y0;c.moveTo(x,y);while(y<y1){y+=rand(10,24);c.lineTo(x+rand(-3,3),y)}c.stroke()}for(let k=0;k<40;k++){const x=rand(0,w),y=rand(y0,y1);c.beginPath();c.moveTo(x,y);c.lineTo(x+rand(8,16),y+rand(-2,2));c.stroke()}}
-          if(kind==='crystals'){for(let k=0;k<60;k++){const x=rand(0,w),y=rand(y0+4,y1),s=rand(2,7);c.fillStyle=['#8a6fb8','#b89ce0','#e2d8ff','#6f8fb8'][k%4];c.beginPath();c.moveTo(x,y-s*1.8);c.lineTo(x+s*.6,y);c.lineTo(x,y+s*.5);c.lineTo(x-s*.6,y);c.closePath();c.fill()}for(let k=0;k<160;k++){c.fillStyle='#fff';c.fillRect(rand(0,w),rand(y0,y1),1,1)}}
+          if(kind==='ash'){for(let k=0;k<260;k++)blob(rand(0,w),rand(y0,y1),rand(.8,4.5),rand(.7,3),['#24211f','#5b5550','#55473f','#191716'][k%4],rand(0,3))}
+          if(kind==='lava'){// a thick, glistening coat: runs of it, blistered, with the light caught on the edges
+            for(let k=0;k<34;k++){let x=rand(-20,w),y=rand(y0-10,y1);const g=c.createLinearGradient(x,y,x+26,y+30);g.addColorStop(0,'rgba(20,10,8,.55)');g.addColorStop(1,'rgba(255,200,140,.12)');c.strokeStyle=g;c.lineWidth=rand(4,13);c.lineCap='round';c.beginPath();c.moveTo(x,y);for(let j=0;j<7;j++){const X=x,Y=y;x+=rand(-7,9);y+=rand(9,24);c.quadraticCurveTo(X+rand(-4,4),(Y+y)/2,x,y)}c.stroke();c.strokeStyle='rgba(226,214,194,.16)';c.lineWidth=.8;c.stroke()}
+            for(let k=0;k<150;k++){const x=rand(0,w),y=rand(y0,y1),q=rand(1.2,3.6);blob(x,y,q,q*.8,'rgba(16,9,7,.45)');blob(x-q*.3,y-q*.3,q*.35,q*.25,'rgba(255,232,196,.6)')}}
+          if(kind==='trilobites'){for(let k=0;k<11;k++){const y=y0+(k+.5)*(y1-y0)/11;c.fillStyle=k%3?'rgba(200,196,176,.14)':'rgba(20,24,28,.35)';c.fillRect(0,y,w,rand(3,9))}
+            c.lineWidth=1;for(let k=0;k<13;k++){c.save();c.translate(rand(10,w-10),rand(y0+10,y1-10));c.rotate(rand(-.9,.9));const q=rand(5,9);c.fillStyle='rgba(24,26,28,.55)';c.strokeStyle='#b9b6a4';c.beginPath();c.ellipse(0,0,q*.62,q,0,0,7);c.fill();c.stroke();c.beginPath();c.arc(0,-q*.35,q*.55,Math.PI,0);c.stroke();for(let j=-1;j<5;j++){c.beginPath();c.moveTo(-q*.5,j*q*.17);c.lineTo(q*.5,j*q*.17);c.stroke()}c.beginPath();c.moveTo(-q*.17,-q*.3);c.lineTo(-q*.1,q*.8);c.moveTo(q*.17,-q*.3);c.lineTo(q*.1,q*.8);c.stroke();c.restore()}}
+          if(kind==='seams'){for(let k=0;k<6;k++){const y=rand(y0,y1),t=rand(4,12);c.fillStyle='#6b6456';c.fillRect(0,y,w,t);c.fillStyle='rgba(20,18,16,.4)';c.fillRect(0,y+t-1,w,1)}
+            c.fillStyle='rgba(200,205,220,.45)';for(let j=0;j<420;j++)c.fillRect(rand(0,w),rand(y0,y1),rand(.6,2.2),.8);
+            // fern fronds pressed in it: “immense vegetable forms”
+            c.strokeStyle='rgba(168,160,140,.75)';c.lineWidth=.8;for(let k=0;k<12;k++){c.save();c.translate(rand(0,w),rand(y0+14,y1-6));c.rotate(rand(-.9,.9));const q=rand(12,22);c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(3,-q*.5,0,-q);for(let j=1;j<11;j++){const yy=-q*j/11,l=q*.34*(1-j/12);c.moveTo(0,yy);c.lineTo(-l,yy-l*.45);c.moveTo(0,yy);c.lineTo(l,yy-l*.45)}c.stroke();c.restore()}}
+          if(kind==='metals'){// “traces of copper and manganese, with veins of platinum and gold”
+            c.strokeStyle='rgba(20,26,22,.6)';for(let k=0;k<60;k++){const y=rand(y0,y1);c.lineWidth=rand(.6,1.6);c.beginPath();c.moveTo(0,y);for(let x=0;x<=w;x+=20)c.lineTo(x,y+Math.sin(x*.05+k)*4);c.stroke()}
+            for(let k=0;k<13;k++){let x=rand(0,w),y=rand(y0,y1);c.strokeStyle=['#587a68','#8f7c4a','#8f918c','#56494f'][k%4];c.lineWidth=rand(.6,1.7);c.globalAlpha=.8;c.beginPath();c.moveTo(x,y);for(let j=0;j<9;j++){const X=x,Y=y;x+=rand(4,18);y+=rand(-6,7);c.quadraticCurveTo((X+x)/2,Y,x,y)}c.stroke();c.globalAlpha=1}}
+          if(kind==='mica'){c.lineWidth=1;for(let k=0;k<90;k++){const y=y0+k*(y1-y0)/90;c.strokeStyle=k%2?'rgba(30,28,30,.4)':'rgba(235,230,220,.3)';c.beginPath();c.moveTo(0,y);for(let x=0;x<=w;x+=16)c.lineTo(x,y+Math.sin(x*.045+k*.13)*5);c.stroke()}
+            c.globalAlpha=.7;for(let k=0;k<620;k++){c.fillStyle=['#fff','#e8eef8','#f8edd2'][k%3];c.save();c.translate(rand(0,w),rand(y0,y1));c.rotate(rand(0,3));c.fillRect(0,0,rand(.5,1.9),rand(.4,.9));c.restore()}c.globalAlpha=1}
+          if(kind==='granite'||kind==='wet'){c.globalAlpha=.34;for(let k=0;k<(y1-y0)*70;k++){c.fillStyle=['#1a1615','#b3a69f','#8a625c','#141111','#d0c8c0'][k%5];c.fillRect(rand(0,w),rand(y0,y1),rand(.4,1.3),rand(.4,1.1))}c.globalAlpha=1;
+            c.strokeStyle='rgba(12,10,10,.6)';for(let k=0;k<9;k++){let x=rand(0,w),y=rand(y0,y1);c.lineWidth=rand(.8,1.8);c.beginPath();c.moveTo(x,y);for(let j=0;j<6;j++){x+=rand(-14,20);y+=rand(4,16);c.lineTo(x,y)}c.stroke()}
+            if(kind==='wet')for(let k=0;k<46;k++){const x=rand(0,w),y=rand(y0-6,y1);c.strokeStyle=k%2?'rgba(14,20,22,.35)':'rgba(206,226,230,.22)';c.lineWidth=rand(1,5);c.beginPath();c.moveTo(x,y);c.lineTo(x+rand(-3,3),y+rand(20,60));c.stroke()}}
           c.restore();
         });
         // Dark hairline between layers.
-        c.strokeStyle='rgba(8,6,4,.55)';c.lineWidth=1.5;for(let i=1;i<STRATA.length;i++){c.beginPath();for(let x=0;x<=w;x+=8)c.lineTo(x,edges[i](x));c.stroke()}
-      },512,Math.round(512*DEPTH/15.5));
+        c.strokeStyle='rgba(8,6,4,.55)';c.lineWidth=1.5;for(let i=1;i<STRATA.length;i++){c.beginPath();for(let x=0;x<=w;x+=8)c.lineTo(x,edges[i](x));c.stroke()}c.restore?.();
+      },1024,Math.round(1024*DEPTH/15.5));
     }
     let strata=null;
     // A flat facing between four world-space corners, textured by depth. corners: bottom-a, bottom-b, top-b, top-a.
-    function facing(parent,corners,normal){
-      if(!strata){const map=strataTexture();map.wrapS=THREE.RepeatWrapping;map.wrapT=THREE.ClampToEdgeWrapping;strata=new THREE.MeshStandardMaterial({map,roughness:.94})}
-      const positions=[],uvs=[];for(const [x,y,z] of corners){positions.push(x,y,z);uvs.push((x+z)/15.5,1+y/DEPTH)}
+    function facing(parent,corners,normal,rough=.2){
+      if(!strata){const map=strataTexture();map.wrapS=THREE.RepeatWrapping;map.wrapT=THREE.ClampToEdgeWrapping;strata=new THREE.MeshStandardMaterial({map,bumpMap:map,bumpScale:.03,roughness:.8,flatShading:true})}
+      // Hewn, not flat: a grid between the corners, pushed out into the stair by up to a hand's breadth, and level at the
+      // edges so that one face meets the next.
+      const positions=[],uvs=[],index=[],[a,b,c3,d]=corners,size=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]),nu=Math.max(1,Math.min(28,Math.round(size(a,b)/.55))),nv=Math.max(1,Math.min(6,Math.round(size(a,d)/.55)));
+      for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const u=i/nu,v=j/nv,at=k=>(a[k]*(1-u)+b[k]*u)*(1-v)+(d[k]*(1-u)+c3[k]*u)*v,x=at(0),y=at(1),z=at(2),edge=i&&j&&i<nu&&j<nv?1:0,push=edge*rough*(.5+.3*Math.sin(x*2.3+z*1.9+y*3.1)+.2*Math.sin(z*5.3-y*4.7+x));positions.push(x+normal[0]*push,y+normal[1]*push,z+normal[2]*push);uvs.push((x+z)/15.5,1+y/DEPTH)}
       const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
-      const [a,b,,d]=corners,cross=new THREE.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]).cross(new THREE.Vector3(d[0]-a[0],d[1]-a[1],d[2]-a[2]));
-      geometry.setIndex(cross.dot(new THREE.Vector3(...normal))>0?[0,1,2,0,2,3]:[0,2,1,0,3,2]);geometry.computeVertexNormals();
+      const cross=new THREE.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]).cross(new THREE.Vector3(d[0]-a[0],d[1]-a[1],d[2]-a[2])),out=cross.dot(new THREE.Vector3(...normal))>0;
+      for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const k=j*(nu+1)+i,l=k+nu+1;index.push(...(out?[k,k+1,l+1,k,l+1,l]:[k,l+1,k+1,k,l,l+1]))}
+      geometry.setIndex(index);geometry.computeVertexNormals();
       const mesh=new THREE.Mesh(geometry,strata);parent.add(mesh);return mesh;
     }
     // ---------- Depth markers ----------
-    const MARKERS=[['The cellars end here','Below this line the building has no say.'],['London clay','Victorian drains, 1860s'],['The Roman layer','Coins of Claudius, AD 50'],
-      ['River gravels','Below the water table'],['Ice-age gravels','Mammoth country, 20,000 years ago'],['Chalk','A warm sea, 80 million years ago · look up'],
-      ['Jurassic clay','Ammonites, 160 million years ago'],['Coal measures','Forests turned to stone, 310 million years ago'],['Slate','Mud of an older ocean, 450 million years ago'],
-      ['Granite','Cooled from fire, 500 million years ago'],['Basalt','The old fire, still warm to the hand'],['Further than the catalogue goes','“Descend, bold traveller, and you will reach the centre of the earth.” — Arne Saknussemm']];
+    // Each says where the reader is in the book, in Axel's words.
+    const MARKERS=[['The crater of Sneffels','“At the bottom of the crater were three chimneys”'],['Into the chimney','“Now, march!” cried my uncle.'],
+      ['The foot of the chimney','“a bright sparkling point of light at the extremity of the gigantic tube” · look up'],['The lava gallery','“as if the genii of the depths were lighting up their palace”'],
+      ['Two roads','“both dark and narrow. Which were we to take?”'],['The Silurian beds','“these shales, limestones, and sandstones”'],['The coal','“A mine without miners,” my uncle replied.'],
+      ['The schists','“what riches are here buried at an unapproachable depth in the earth”'],['Gneiss and mica','“I seemed to be moving through a diamond”'],
+      ['The granite','“And Hansbach it was from that moment.”'],['The whispering gallery','“It is a great thing that we can hear each other.”'],['The grotto','“The sea!” I cried.']];
     function marker(parent,index,x,y,z){
       const metres=Math.round((index+1)*4.8),[layer,line]=MARKERS[index];
       const map=canvasTexture((c,w,h)=>{c.fillStyle='#2b2318';c.fillRect(0,0,w,h);c.strokeStyle='#b8925a';c.lineWidth=6;c.strokeRect(10,10,w-20,h-20);c.lineWidth=1.5;c.strokeRect(22,22,w-44,h-44);
-        c.fillStyle='#d9b878';c.textAlign='center';c.font='600 20px Georgia';c.fillText('DEPTH BELOW THE READING ROOM',w/2,62);c.font='bold 64px Georgia';c.fillText(`${metres} m`,w/2,132);
+        c.fillStyle='#d9b878';c.textAlign='center';c.font='600 20px Georgia';c.fillText('JOURNEY TO THE CENTRE OF THE EARTH',w/2,62);c.font='bold 58px Georgia';c.fillText(`${metres} m down`,w/2,132);
         c.font='italic 30px Georgia';c.fillText(layer,w/2,180);c.fillStyle='#b69f78';c.font='20px Georgia';wrapText(c,line,w/2,216,w-80,25)},512,288);
       const plate=new THREE.Mesh(new THREE.PlaneGeometry(1.15,.65),new THREE.MeshStandardMaterial({map,roughness:.5,metalness:.25}));plate.position.set(x,y,z);plate.rotation.y=Math.PI;parent.add(plate);return plate;
     }
     // ---------- The shaft ----------
-    // Half-way down, a grating in a landing's ceiling opens on a shaft climbing through every layer already
-    // passed, with a coin of daylight at the top. Now and then a pebble comes down it.
-    const SHAFT_LANDING=5,shaft={x:37,z:14+SHAFT_LANDING*18+16,floor:-(SHAFT_LANDING+1)*4.8,top:-3,pebble:null,nextPebble:0,fall:-1,told:false};
+    // At the foot of the chimney a landing's ceiling opens on Verne's gigantic tube, drawn in towards the top so that it
+    // seems the height he gives it, with one star at the end. Now and then a pebble comes down it.
+    const SHAFT_LANDING=2,shaft={x:37,z:14+SHAFT_LANDING*18+16,floor:-(SHAFT_LANDING+1)*4.8,top:-3,pebble:null,nextPebble:0,fall:-1,told:false};
     function buildShaft(parent){
       const {x,z,floor,top}=shaft,h=.8,bottom=floor+3.1;
-      for(const [nx,nz] of [[1,0],[-1,0],[0,1],[0,-1]]){const px=x-nx*h,pz=z-nz*h,ax=nz*h,az=nx*h;facing(parent,[[px-ax,bottom,pz-az],[px+ax,bottom,pz+az],[px+ax,top,pz+az],[px-ax,top,pz-az]],[nx,0,nz])}
-      const sky=new THREE.Mesh(new THREE.CircleGeometry(.62,24),new THREE.MeshBasicMaterial({color:0xe4eeff}));sky.position.set(x,top-.02,z);sky.rotation.x=Math.PI/2;parent.add(sky);
-      const cap=new THREE.Mesh(new THREE.PlaneGeometry(1.6,1.6),new THREE.MeshBasicMaterial({color:0x060606}));cap.position.set(x,top-.01,z);cap.rotation.x=Math.PI/2;parent.add(cap);
-      const iron=new THREE.MeshStandardMaterial({color:0x1c1d1e,metalness:.6,roughness:.5});
-      for(let k=-2;k<=2;k++){box(parent,1.6,.06,.06,iron,x,bottom+.03,z+k*.32,false);box(parent,.06,.06,1.6,iron,x+k*.32,bottom+.03,z,false)}
+      for(const [nx,nz] of [[1,0],[-1,0],[0,1],[0,-1]]){const px=x-nx*h,pz=z-nz*h,ax=nz*h,az=nx*h;const q=.14;facing(parent,[[px-ax,bottom,pz-az],[px+ax,bottom,pz+az],[x-nx*q+nz*q,top,z-nz*q+nx*q],[x-nx*q-nz*q,top,z-nz*q-nx*q]],[nx,0,nz])}
+      const sky=new THREE.Mesh(new THREE.CircleGeometry(.03,12),new THREE.MeshBasicMaterial({color:0xf6faff}));sky.position.set(x,top-.02,z);sky.rotation.x=Math.PI/2;parent.add(sky);
+      const cap=new THREE.Mesh(new THREE.PlaneGeometry(1.6,1.6),new THREE.MeshBasicMaterial({color:0x0c1524}));cap.position.set(x,top-.01,z);cap.rotation.x=Math.PI/2;parent.add(cap);
       const pool=new THREE.Mesh(new THREE.CircleGeometry(.85,24),new THREE.MeshBasicMaterial({color:0x9fb6d8,transparent:true,opacity:.07,depthWrite:false}));pool.position.set(x,floor+.02,z);pool.rotation.x=-Math.PI/2;parent.add(pool);
       shaft.pebble=new THREE.Mesh(new THREE.SphereGeometry(.035,6,4),damp);shaft.pebble.visible=false;parent.add(shaft.pebble);
     }
@@ -200,23 +217,13 @@
     function updateGrit(dt){if(!grit.points||grit.life<=0)return;if(grit.delay>0){grit.delay-=dt;return}grit.life-=dt;const p=grit.points.geometry.attributes.position;for(let k=0;k<GRAINS;k++){const y=p.getY(k)-grit.speeds[k]*dt;p.setY(k,Math.max(y,player.pos.y-.02))}p.needsUpdate=true;grit.points.material.opacity=.85*Math.min(1,grit.life);if(grit.life<=0)grit.points.visible=false}
     function updateShaft(t,dt,reduced){
       if(!shaft.pebble)return;const near=Math.hypot(player.pos.x-shaft.x,player.pos.z-shaft.z)<9&&Math.abs(player.pos.y-shaft.floor)<3;
-      if(near&&!shaft.told){shaft.told=true;notice('A cold draught falls from somewhere high above. Look up.')}
+      if(near&&!shaft.told){shaft.told=true;notice('You are at the foot of the chimney. Look up: a star.')}
       if(shaft.fall<0){if(near&&!reduced&&t>shaft.nextPebble){shaft.fall=0;shaft.pebble.visible=true}return}
       shaft.fall+=dt;const y=shaft.top-.1-4.9*shaft.fall*shaft.fall;shaft.pebble.position.set(shaft.x+.18,Math.max(y,shaft.floor+.035),shaft.z-.1);
       if(y<=shaft.floor+.035){click();shaft.fall=-1;shaft.nextPebble=t+22+Math.random()*30;setTimeout(()=>{if(shaft.fall<0)shaft.pebble.visible=false},1600)}
     }
-    // ---------- Warmth ----------
-    // Towards the bottom thin seams in the rock glow and slowly breathe, like embers under ash. No lamps: one
-    // shared unlit material whose colour is changed once a frame.
-    const seamMaterial=new THREE.MeshBasicMaterial({color:0xff7a2a});
-    function seams(parent,x,side,inset,z,slope,count){
-      const positions=[],wx=x+side*(inset-.012),quad=(a,b,c,d)=>{for(const [p,q,r] of [[a,b,c],[a,c,d],[a,c,b],[a,d,c]])positions.push(...p,...q,...r)};
-      for(let k=0;k<count;k++){let cz=z+1.5+Math.random()*11,cy=slope(cz)+.35+Math.random()*.8;const width=.02+Math.random()*.025;
-        for(let j=0;j<7;j++){const nz=cz+(Math.random()-.5)*.55,ny=cy+.16+Math.random()*.2;quad([wx,cy-width,cz],[wx,ny-width,nz],[wx,ny+width,nz],[wx,cy+width,cz]);cz=nz;cy=ny}}
-      const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));parent.add(new THREE.Mesh(geometry,seamMaterial));
-    }
     // ---------- The crack ----------
-    // Near the bottom a split in the basalt looks out and down on Verne's underground sea: a painted cavern,
+    // Near the bottom a split in the granite looks out and down on Verne's underground sea: a painted cavern,
     // lit by its own pale light, with the forest of giant mushrooms on the shore.
     const CRACK_LANDING=10,crack={x:42,y:-(CRACK_LANDING+1)*4.8,z:14+CRACK_LANDING*18+16,told:false,level:0};
     function seaPainting(){
@@ -245,7 +252,7 @@
     }
     function updateCrack(){
       const d=Math.hypot(player.pos.x-crack.x,player.pos.z-crack.z),level=Math.abs(player.pos.y-crack.y)<8?Math.max(0,1-d/14):0;crack.level=level;
-      if(!crack.told&&d<4.5&&Math.abs(player.pos.y-crack.y)<2){crack.told=true;notice('Through a split in the basalt: a sea beneath the earth, and a light that is not a lamp.')}
+      if(!crack.told&&d<4.5&&Math.abs(player.pos.y-crack.y)<2){crack.told=true;notice('Through a split in the granite: a sea beneath the earth, and a light that is not a lamp.')}
     }
     function build(){
       if(built)return;built=true;
@@ -257,7 +264,7 @@
       lamp(start,35.6,2,12,0);
       for(let i=0;i<12;i++){
         const parent=new THREE.Group();group.add(parent);
-        const x=i%2?40:34,z=14+i*18,y=-i*4.8,mat=i<3?MAT.stone:rock;
+        const x=i%2?40:34,z=14+i*18,y=-i*4.8,mat=i<1?MAT.stone:ROCKS[i];
         // The last six flights close in: a little narrower and lower each time (the walking width is unchanged).
         const press=Math.max(0,i-5),inset=1.99-press*.04,roof=3.15-press*.07;
         segments.push({group:parent,z:z+9});
@@ -268,14 +275,13 @@
           box(parent,5,.6,.51,mat,x,sy+3.4,sz);
           for(const side of [-1,1]){
             box(parent,.5,3.8,.51,mat,x+side*2.25,sy+1.5,sz);
-            if(i>2&&s%3===0){const r=new THREE.Mesh(new THREE.DodecahedronGeometry(.4+i*.025,0),mat);r.position.set(x+side*(inset+.21),sy+1.6,sz);r.scale.set(.6,1.6,1.4);parent.add(r)}
-            if(i<2&&s%4===0)box(parent,.12,.14,2,MAT.darkWood,x+side*2.03,sy+2.6,sz,false);
+            if(i<1&&s%4===0)box(parent,.12,.14,2,MAT.darkWood,x+side*2.03,sy+2.6,sz,false);
           }
         }
         // The walls of the flight, faced with the layers it cuts through (the first flight is still the building's own masonry).
         const slope=zz=>y-(zz-z)/14*4.8;
-        if(i>0)for(const side of [-1,1]){const wx=x+side*inset;facing(parent,[[wx,slope(z)-.3,z],[wx,slope(z+14)-.3,z+14],[wx,slope(z+14)+roof,z+14],[wx,slope(z)+roof,z]],[-side,0,0]);if(i>=7)seams(parent,x,side,inset,z,slope,i-5)}
-        if(press)facing(parent,[[x-inset,slope(z)+roof,z],[x+inset,slope(z)+roof,z],[x+inset,slope(z+14)+roof,z+14],[x-inset,slope(z+14)+roof,z+14]],[0,-1,0]);
+        if(i>0)for(const side of [-1,1]){const wx=x+side*inset;facing(parent,[[wx,slope(z)-.3,z],[wx,slope(z+14)-.3,z+14],[wx,slope(z+14)+roof,z+14],[wx,slope(z)+roof,z]],[-side,0,0])}
+        if(i>0){const top=Math.min(roof,2.9);facing(parent,[[x-inset,slope(z)+top,z],[x+inset,slope(z)+top,z],[x+inset,slope(z+14)+top,z+14],[x-inset,slope(z+14)+top,z+14]],[0,-1,0],.3)}
         const ly=y-4.8,lz=z+16;
         box(parent,10,.5,4,mat,37,ly-.25,lz);
         if(i===SHAFT_LANDING){box(parent,4.2,.6,4,mat,34.1,ly+3.4,lz);box(parent,4.2,.6,4,mat,39.9,ly+3.4,lz);box(parent,1.6,.6,1.2,mat,37,ly+3.4,lz-1.4);box(parent,1.6,.6,1.2,mat,37,ly+3.4,lz+1.4);buildShaft(parent)}
@@ -307,8 +313,13 @@
         }
       }
       const chamber=new THREE.Group();group.add(chamber);segments.push({group:chamber,z:234});
-      const y=-57.6;box(chamber,10,.5,8,rock,37,y-.25,234);box(chamber,10,.6,8,rock,37,y+3.4,234);
-      for(const x of [31.75,42.25])box(chamber,.5,3.8,8,rock,x,y+1.5,234);box(chamber,10,3.8,.5,rock,37,y+1.5,238.25);
+      const y=-57.6;box(chamber,10,.5,8,ROCKS[11],37,y-.25,234);box(chamber,10,.6,8,ROCKS[11],37,y+3.4,234);
+      for(const x of [31.75,42.25])box(chamber,.5,3.8,8,ROCKS[11],x,y+1.5,234);
+      // The grotto opens on the shore of the Liedenbrock Sea (verne-underworld.js).
+      if(shore){for(const [a,b] of [[32,33.6],[40.4,42]])box(chamber,b-a,3.8,.5,ROCKS[11],(a+b)/2,y+1.5,238.25);box(chamber,10,.7,.5,ROCKS[11],37,y+3.05,238.25);
+        const Y=y;for(const [side,nx] of [[32.01,1],[41.99,-1]])facing(chamber,[[side,Y-.1,230],[side,Y-.1,238.2],[side,Y+3.1,238.2],[side,Y+3.1,230]],[nx,0,0]);facing(chamber,[[32,Y+3.08,230],[42,Y+3.08,230],[42,Y+3.08,238.2],[32,Y+3.08,238.2]],[0,-1,0],.3);
+        sea=shore({group,region,collider,y,box,flight:i=>({x:i%2?40:34,z:14+i*18,y:-i*4.8,inset:1.99-Math.max(0,i-5)*.04,roof:3.15-Math.max(0,i-5)*.07}),onSegment:(g,z)=>segments.push({group:g,z})})}
+      else box(chamber,10,3.8,.5,ROCKS[11],37,y+1.5,238.25);
       box(chamber,2.4,.2,1.5,MAT.darkWood,37,y+1.05,235);box(chamber,.6,1,.6,MAT.wood2,37,y+.5,235);collider(37,235,2.4,1.5,'Verne lectern',y-.5,y+2);
       lamp(chamber,37,y+2.4,235,0,true);
       // A desk bell, not a menu exit: the expedition's quiet way back to the shelves.
@@ -341,11 +352,12 @@
         });
       }
       rememberLights(group);scene.add(group);
-      performanceZones.verneDescent={group,isNeeded:()=>opened&&player.pos.x>29&&player.pos.x<45&&player.pos.z>5,active:true};
+      performanceZones.verneDescent={group,isNeeded:()=>opened&&(player.pos.x>29&&player.pos.x<45&&player.pos.z>5||player.pos.y<-40&&player.pos.z>220),active:true};
     }
     function interact(object){
       if(object===returnBell&&returnBell){if(returnTime===null){returnTime=0;returned=false;onBell()}return true}
       if(object===plate){notice(`“${SAKNUSSEMM_ENGLISH}” · Jules Verne, Journey to the Centre of the Earth`);return true}
+      if(sea?.interact(object))return true;
       if(object!==panel)return false;build();opened=!opened;doorCollider.inactive=opened;panel.userData.action=opened?'CLOSE':'OPEN';return true
     }
     function clearLine(ray,target,distance){const blockers=solidMeshes.filter(m=>{let p=m;while(p){if(!p.visible)return false;p=p.parent}return true});const first=ray.intersectObjects(blockers,false)[0];return !first||first.object===target||first.distance>=distance-.04}
@@ -360,13 +372,13 @@
       tickEntrance(t,dt);
       doorAngle=THREE.MathUtils.damp(doorAngle,opened?-Math.PI*.49:0,6,dt);pivot.rotation.y=doorAngle;
       const below=contains(player.pos.x,player.pos.z),depth=below?clamp(-player.pos.y/14,0,1):0;
-      if(built){for(const s of segments)s.group.visible=below?Math.abs(player.pos.z-s.z)<30:opened&&s.z<30;
+      if(built){for(const s of segments)s.group.visible=below?Math.abs(player.pos.z-s.z)<(player.pos.z>234?46:30):opened&&s.z<30;
         for(const d of drops)d.mesh.position.y=d.y+2.7-(reduced?1.1:(t*.8+d.phase)%2.7);
-        if(below){updateShaft(t,dt,reduced);updateGrit(dt);updateCrack();const glow=.62+.38*Math.sin(t*(reduced?.25:.7));seamMaterial.color.setRGB(1.5*glow,.48*glow,.12*glow)}else crack.level=0;
+        if(below){updateShaft(t,dt,reduced);updateGrit(dt);updateCrack();sea?.update(t,dt,reduced)}else crack.level=0;
         if(depth>.2&&t>nextDrip){nextDrip=t+2+Math.random()*5;if(!reduced)sound(700+Math.random()*450,.13,'sine',.035*depth)}
       }
       return depth;
     }
-    return {floorAt,contains,build,interact,update,clearLine,tremor,group,panel,regions,strata:STRATA,get seaLevel(){return crack.level},get metres(){return built&&contains(player.pos.x,player.pos.z)?Math.max(0,-player.pos.y):0},get built(){return built},get returning(){return returnTime!==null}};
+    return {floorAt,contains,build,interact,update,clearLine,open(){build();if(!opened)interact(panel)},get sea(){return sea},get shore(){return sea?.level||0},get travelling(){return !!sea?.travelling},tremor,group,panel,regions,strata:STRATA,get seaLevel(){return crack.level},get metres(){return built&&!sea?.surfaced&&contains(player.pos.x,player.pos.z)?Math.max(0,-player.pos.y):0},get built(){return built},get returning(){return returnTime!==null}};
   };
 })();

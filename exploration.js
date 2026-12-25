@@ -32,6 +32,7 @@
   // is offered only once the room before it is found.
   const HINTS={
     'librarian-snug':['In the librarian’s office, the dullest book is the only one with a worn spine.','librarian-office'],
+    'verne-sea':['Go down by Sneffels, in the east wing, and do not stop at the grotto. There is weather at the bottom.','verne-descent'],
     'irish-room':['The green door in the Grand Hall’s south wall, gilded IRELAND & SCOTLAND.'],
     boathouse:['The planked door in the Grand Hall’s south wall. Mind the tide.'],
     'periodicals-room':['The middle door of the Grand Hall’s south wall. The evening papers are in.'],
