@@ -65,7 +65,7 @@
     ['nights-courtyard',-11.5,-14,'lamp','The lamp','Below, by the fire, a carpet lies rolled and tied. Untie it.'],
     ['mountain',-7.78,-28.3,'mountain','The mountain','The painting below, on the north wall, is of a mountain by moonlight. Look closely.'],
     ['antipodes',0,-19.6,'globe','The globe','Below the stars stands the great globe. Turn it.'],
-    ['long-corridor',17.8,-24.25,'compass','The compass','The door below in the east wall is the Long Corridor: the new rooms, the islands and the old libraries.']
+    ['long-corridor',17.8,-24.25,'compass','The compass','Below in the east wall is the glass door of the Long Corridor, with a cabinet of curiosities round it: one for each of the fifteen ways on.']
   ];
   const nearestCell=(x,z)=>{const i=Math.max(0,Math.min(COLS-1,Math.floor((x-X0)/CW))),j=Math.max(0,Math.min(Math.round((Z_LAST-Z_FIRST)/ROW)-1,Math.round((z-Z_FIRST)/ROW-.5)));return {i,j,x:X0+CW*(i+.5),z:Z_FIRST+ROW*(j+.5)}};
 

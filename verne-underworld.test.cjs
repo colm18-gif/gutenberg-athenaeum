@@ -52,9 +52,9 @@ test('the wall answers, after a while',()=>{
   const o=build();o.player.pos.set(33,-52.8,210);o.use('whisper');o.run(1);assert.match(o.notices.at(-1),/My uncle!/);o.run(6,.05,1);assert.match(o.notices.at(-1),/My boy!/);o.run(12,.05,7);assert.equal(o.pick('whisper').userData.action,'LOOK');
 });
 test('the raft goes home by Stromboli, once, and puts everything back',()=>{
-  const o=build();o.player.pos.set(46,-57.6,251.5);o.use('raft');assert.ok(o.descent.travelling);o.run(12);assert.equal(o.camera.position.z>270,true);o.run(50,.05,12);
+  const o=build();o.player.pos.set(46,-57.6,251.5);o.use('raft');assert.ok(o.descent.travelling);o.run(12);assert.equal(o.camera.position.z>270,true);o.run(57,.05,12);
   assert.equal(o.descent.travelling,false);assert.equal(o.log.home,1);assert.equal(o.log.boom,1);assert.equal(o.fades.at(-1),0);assert.ok(o.sea.raft.parent===o.sea.root);assert.ok(o.notices.some(n=>/STROMBOLI/.test(n)));assert.ok(o.fades.includes(1));
-  const c=build({calm:true});c.player.pos.set(46,-57.6,251.5);c.use('raft');c.run(3);for(let i=0;i<9;i++){c.sea.skip();c.run(.3)}c.run(2);assert.equal(c.log.home,1,'it can be hurried');
+  const c=build({calm:true});c.player.pos.set(46,-57.6,251.5);c.use('raft');c.run(3);for(let i=0;i<10;i++){c.sea.skip();c.run(.3)}c.run(2);assert.equal(c.log.home,1,'it can be hurried');
   const r=build();r.use('raft');r.run(5);r.sea.cancel();assert.equal(r.descent.travelling,false);assert.equal(r.log.home,0);assert.equal(r.fades.at(-1),0);
   const h=build({holding:true});h.use('raft');assert.equal(h.descent.travelling,false);
   for(let t=0;t<S.T.end;t+=.1){const p=S.pose(t,true);assert.equal(p.roll===0||t>S.T.chimney&&t<S.T.day,true);assert.ok(p.veil>=0&&p.veil<=1)}
@@ -64,4 +64,11 @@ test('it is loaded, linked, in the journal, heard, and its books are bundled wit
   for(const t of ["shore:window.createVerneUnderworld?.(","'verne-sea':()=>{verneDescent.open()","['verne-sea','The Liedenbrock Sea']","!verneDescent.travelling&&libraryGameActive()","'centre-of-the-earth':'verne-descent'","verneDescent.sea?.cancel()"])assert.ok(game.includes(t),t);
   assert.ok(read('room-ambience.js').includes("'verne-sea':{beds:"));
   const w={window:{}};vm.runInNewContext(read('data/new-books.js'),w);const list=(w.window.ATHENAEUM_NEW_BOOKS||[]).filter(b=>/^descent-/.test(b[4]));assert.equal(list.length,5);for(const b of list){assert.ok(fs.existsSync(`texts/bundled-gzip/pg${b[0]}.txt.gz`),b[1]);assert.equal(b[5].split(/(?<=[.?!’”])\s+(?=[A-Z])/).length>=3,true,b[1])}
+});
+test('the battle comes to an end, and a click to look round does not throw the reader out of it',()=>{
+  const T=S.T;for(const [a,b] of [['fight','dive'],['dive','death'],['death','turn'],['turn','blast'],['blast','dark']])assert.ok(T[b]-T[a]>=2.4,`${a} has time to be seen`);
+  const at=t=>S.pose(t);assert.ok(at(T.dive-.1).lizard===1&&at(T.dive-.1).swan===1);assert.ok(at(T.death-.1).lizard===0&&at(T.death-.1).swan===0&&at(T.death-.1).whirl>0,'both go under, and leave a whirlpool');
+  assert.ok(at(T.death+1).swan===1&&at(T.death+1).lizard===0,'one comes up');assert.equal(at(T.death+6).droop,1,'and lies still before the raft turns');assert.ok(T.death+5.4<T.turn);
+  assert.ok(at(T.blast+.5).rush===0&&at(T.dark).rush===1,'the raft goes in after the sea');
+  assert.doesNotMatch(game,/renderer\.domElement,\$\('#touchInteract'\)\]\)el\?\.addEventListener\('click',\(\)=>\{if\(verneDescent/);
 });

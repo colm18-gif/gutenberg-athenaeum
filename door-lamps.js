@@ -15,7 +15,8 @@
     ['daily',-18.7,-14.5,H,null,'',null,{under:false}],
     // The unfolding map (map-door.js), 6.2 m wide and 4 m high: its lamps stand clear of its sides, its name over it.
     ['map-hall',-18.7,-8.2,H,'map','THE MAP ROOM','#1f4f55',{lamps:3.42,y:5.45,under:false}],
-    ['corridor',18.7,-24.25,-H,null,'',null,{}],
+    // The cabinet round the Long Corridor's door (corridor-entrance.js) is lit in itself, and stands where the brackets would.
+    ['corridor',18.7,-24.25,-H,null,'',null,{lamps:0}],
     ['periodicals',0,30.43,Math.PI,'paper','PERIODICALS','#6a2a22',{}],
     ['boathouse',-4.5,30.43,Math.PI,'boat','THE BOATHOUSE','#1f4a63',{}],
     ['irish',-8.3,30.43,Math.PI,'harp','IRELAND & SCOTLAND','#1f5a37',{}],
@@ -36,7 +37,7 @@
   window.LIBRARY_DOOR_COLOURS=Object.assign(window.LIBRARY_DOOR_COLOURS||{},{
     'THE AUSTEN ROOM':0x2b4350,'THE PERIODICALS ROOM':0x3d1814,'THE BOATHOUSE':0x122c40,'IRELAND & SCOTLAND':0x123821,
     'THE INTERNATIONAL WING':0x172a4b,'THE MAP ROOM':0x113034,'THE ENGLISH\nREADING ROOM':0x38141d,'THE EVENING ROOM':0x211a32,
-    'THE LONG\nCORRIDOR':0x282e18
+    'THE LONG\nCORRIDOR':0x17302b
   });
 
   // The signs, drawn in gold on the room's colour.

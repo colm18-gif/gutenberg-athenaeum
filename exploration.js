@@ -97,7 +97,7 @@
   // ---------- Three stopped clocks, on the walls of the Grand Hall (bare stretches, clear of doors and pictures) ----------
   // Havisham's hangs over the Long Corridor's door (long-corridor.js), above its cornice (`y`).
   const CLOCKS=[
-    {key:'havisham',x:18.72,z:-24.25,y:4.3,yaw:-Math.PI/2,h:8,m:40,ebony:false,title:'A clock stopped at twenty minutes to nine',
+    {key:'havisham',x:18.72,z:-24.25,y:5.6,yaw:-Math.PI/2,h:8,m:40,ebony:false,title:'A clock stopped at twenty minutes to nine',
       text:'As at Satis House, in Great Expectations: “her watch had stopped at twenty minutes to nine, and that a clock in the room had stopped at twenty minutes to nine.” It was the hour her letter came, while she was dressing to be married.',
       quote:'her watch had stopped at twenty minutes to nine, and that a clock in the room had stopped at twenty minutes to nine',source:'pg1400'},
     {key:'hatter',x:-18.72,z:15.6,yaw:Math.PI/2,h:6,m:0,ebony:false,title:'A clock stopped at six o’clock',

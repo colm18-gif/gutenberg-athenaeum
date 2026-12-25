@@ -2730,7 +2730,8 @@ var verneVoyages;
     });
     // Aboard the raft, E, a click or a tap goes on to the next part of the voyage; R comes home at once.
     addEventListener('keydown',e=>{if(verneDescent.travelling&&!e.repeat&&(e.code==='KeyE'||e.code==='Space')){e.preventDefault();verneDescent.sea.skip()}});
-    for(const el of [renderer.domElement,$('#touchInteract')])el?.addEventListener('click',()=>{if(verneDescent.travelling)verneDescent.sea.skip()});
+    // Not a click on the view: readers click to look round, and it threw them out of the battle (25 December 2026).
+    $('#touchInteract')?.addEventListener('click',()=>{if(verneDescent.travelling)verneDescent.sea.skip()});
     const preRaftReset=resetPosition;resetPosition=function(){verneDescent.sea?.cancel();return preRaftReset()};
     // Going down: the earth's rumble grows, a brass gauge shows the depth, and every minute or so a distant
     // tremor shakes loose some grit (the view trembles only if motion is allowed).
@@ -3034,6 +3035,7 @@ var verneVoyages;
       // or not; and looking closer opens the journal at its map.
       plan:()=>typeof PLACE_GROUPS==='undefined'?null:PLACE_GROUPS.map(group=>({title:group.title,secret:!!group.secret,places:group.places.map(([id,label])=>[label,placeKnown(id)])})),
       openPlan:()=>{openJournal();selectJournalTab('map')},
+      known:id=>{try{return placeKnown(id)}catch(e){return false}},showCard:o=>openLinkCard(o),loadTexture:(url,done)=>new THREE.TextureLoader().load(url,done),reducedMotion:()=>reducedMotion,
       move:(x,z,yaw)=>{finishTrainPass();for(const k in keys)keys[k]=false;touchMoveX=touchMoveY=0;touchSprint=false;player.pos.set(x,0,z);player.vel.set(0,0,0);player.yaw=yaw;player.pitch=0;lastSafePosition.copy(player.pos);camera.position.set(x,1.72,z);camera.rotation.set(0,yaw,0,'YXZ');camera.updateMatrixWorld();focus=null}
     });
     if(longCorridor){

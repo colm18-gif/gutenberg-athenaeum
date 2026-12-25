@@ -1,4 +1,4 @@
-// The Long Corridor: a panelled corridor behind a walnut door in the Grand Hall's east wall (x 18.72, z -24.25, between the
+// The Long Corridor: a panelled corridor behind a glass door (corridor-entrance.js dresses it) in the Grand Hall's east wall (x 18.72, z -24.25, between the
 // Night Conservatory's stained-glass door and The Long Road East), with Miss Havisham's stopped clock hung over the door.
 // The hall's own walls are full, so rooms that come after it open off this corridor instead: its bays are hung with doors
 // as rooms are built (and its east wall's third bay with Boullée's drawing, the way into boullee-library.js; Emily Dickinson's door, dickinson-room.js, in the west wall's fourth bay; the Indian room's, india-room.js, in its fifth; the Library of Celsus's, celsus-room.js, in the east wall's fifth; Scrooge's chambers', scrooge-room.js, in the east wall's second; and the shelf of ships in bottles, ships-in-bottles.js, in the east wall's fourth, each bottle opening on an island). The first is the Gastronomic Athenaeum's (food-history-wing.js, handed `corridor`), whose door stood
@@ -13,7 +13,7 @@
     'THE INDIAN ROOM':0x603208,'THE LIBRARY\nOF CELSUS':0x2e2a1c,'BRITAIN &\nIRELAND':0x3c0906,'THE PICTURE PALACE':0x34050a,'THE DINOSAUR GALLERY':0x14211d
   });
   window.createLongCorridor=function(options){
-    const {THREE,scene,MAT,player,interactables,canvasTexture,showNotice,playSample,move,analytics,doorKit=null,plan=null,openPlan=null,refit=null}=options;
+    const {THREE,scene,MAT,player,interactables,canvasTexture,showNotice,playSample,move,analytics,doorKit=null,plan=null,openPlan=null,refit=null,known=()=>false,showCard=null,loadTexture=null,reducedMotion=()=>false}=options;
     const DOOR={x:18.72,z:-24.25,yaw:-Math.PI/2};
     const ROOM={cx:1700,cz:0,w:5,d:24,h:5.2};
     // Six bays a side, four metres each, between pilasters; bay 0 is by the door from the hall, bay 5 at the far (north) end.
@@ -77,7 +77,7 @@
     const LAMP=14;// it was 5, over brown plaster: too dark to see the doors by
     const LOOK={style:'walnut',width:1.9,height:3.1};
     const through=(data,go)=>doorKit&&data.kit?doorKit.pass(data.kit,data,go):go();
-    let root=null,time=0,lastNeeded=-1e9;
+    let root=null,time=0,lastNeeded=-1e9,entrance=null;
     const owned=[],ours=[],lights=[];
     const own=thing=>{owned.push(thing);return thing};
     function add(geometry,material,x,y,z,parent){const m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);parent.add(m);return m}
@@ -89,10 +89,17 @@
     // ---------- the door, in the Grand Hall's east wall ----------
     function buildDoor(){
       const g=new THREE.Group();g.name='long-corridor-door';g.position.set(DOOR.x,0,DOOR.z);g.rotation.y=DOOR.yaw;scene.add(g);
-      const data={type:'corridor-door',title:'The Long Corridor',author:'A panelled corridor, and the library’s newer rooms along it: the Gastronomic Athenaeum, Scrooge’s chambers, Emily Dickinson’s room, the Indian room, the Library of Celsus, Boullée’s library that was never built, a shelf of ships in bottles bound for six small islands, and the doors to two quarters of the library, Britain and Ireland and the Americas.',action:'ENTER'};
-      if(!doorKit?.hang(g,{data,mark:markDoor,...LOOK,...doorKit.readingRoom?.('THE LONG\nCORRIDOR','Rooms, a lost library and islands')}))
-        markDoor(add(new THREE.BoxGeometry(1.9,3.1,.14),MAT.darkWood,0,1.55,.08,g),data);
+      const data={type:'corridor-door',title:'The Long Corridor',author:'Fifteen ways on from one door: a Roman kitchen, a cinema, an alchemist at work, dinosaurs, Baghdad by lamplight, a library nobody built, and eight islands in bottles. Look round the frame, or go in and see.',action:'ENTER'};
+      const kit=doorKit?.hang(g,{data,mark:markDoor,...LOOK,color:window.LIBRARY_DOOR_COLOURS?.['THE LONG\nCORRIDOR']??null,plain:true,fanlight:false,pediment:false,cornice:false});
+      if(!kit)markDoor(add(new THREE.BoxGeometry(1.9,3.1,.14),MAT.darkWood,0,1.55,.08,g),data);
+      // The glass in the leaf and the cabinet of curiosities round it (corridor-entrance.js).
+      entrance=window.createCorridorEntrance?.({THREE,group:g,kit,data,mark:markDoor,MAT,canvasTexture,known,player,door:DOOR,loadTexture,reducedMotion,drawAfterPortal:doorKit?.drawAfterPortal})||null;
     }
+    // The corridor's side of each curiosity: where to stand to face the thing it stands for.
+    const WAYS={food:FOOD_DOOR,americas:AMERICAS_DOOR,dickinson:DICKINSON_DOOR,india:INDIA_DOOR,cinema:CINEMA_DOOR,scrooge:SCROOGE_DOOR,celsus:CELSUS_DOOR,britain:BRITAIN_DOOR,
+      boullee:{x:CELSUS_DOOR.x,z:bayZ(PICTURE_BAY.bay),yaw:-Math.PI/2},bottles:{x:CELSUS_DOOR.x,z:bayZ(BOTTLE_BAY.bay),yaw:-Math.PI/2},
+      combat:COMBAT_DOOR,wisdom:WISDOM_SCREEN,alchemist:ALCHEMIST_DOOR,basque:BASQUE_DOOR,dinosaur:DINOSAUR_DOOR};
+    function goBefore(key){const w=WAYS[key];if(!w)return;const at=standBefore(w,2.4);redrawPlan();move(at.x,at.z,w.yaw);playSample?.('doorOpen',.8,.95);analytics?.track('Room Explored',{room:'long-corridor'})}
 
     // ---------- the corridor ----------
     // The runner, in the hall's inky blue (25 December 2026: it was maroon): a border of small flowers between two lines,
@@ -155,15 +162,15 @@
       // The card by the door, on the east wall's first bay.
       const card=own(canvasTexture((c,W,H)=>{c.fillStyle='#efe4cc';c.fillRect(0,0,W,H);c.strokeStyle='#6b4d22';c.lineWidth=6;c.strokeRect(8,8,W-16,H-16);c.fillStyle='#2b1d0e';c.textAlign='center';
         c.font='bold 34px Georgia';c.fillText('THE LONG CORRIDOR',W/2,62);c.font='italic 22px Georgia';
-        ['The Grand Hall’s walls are full, so the','library’s new rooms open off this corridor,','each through a door in one of its bays.','The first is the Gastronomic Athenaeum’s.'].forEach((l,i)=>c.fillText(l,W/2,112+i*34))},512,280));
-      const cardData={type:'corridor-card',title:'The Long Corridor',author:'The Grand Hall’s walls are full, so the library’s new rooms open off this corridor, each through a door in one of its bays. The first, on the left, is the Gastronomic Athenaeum’s: food, cooking and culinary history.',action:'READ'};
+        ['Doors on both sides, a drawing to step into','and a shelf of ships. Then through the arch:','left to the fighting school, right to the','dinosaurs, and straight on to Baghdad.'].forEach((l,i)=>c.fillText(l,W/2,112+i*34))},512,280));
+      const cardData={type:'corridor-card',title:'The Long Corridor',author:'The Grand Hall’s walls are full, so the library goes on here. On the left: food, the Americas, Emily Dickinson, India and the pictures. On the right: Scrooge, a library nobody built, ships in bottles, Ephesus, and Britain and Ireland. Through the arch at the end: left for the fighting school, right for the alchemist, the Basque kitchen and the dinosaurs, straight on for Baghdad.',action:'READ'};
       const cardMesh=add(own(new THREE.PlaneGeometry(1.1,.6)),own(new THREE.MeshStandardMaterial({map:card,roughness:.85})),x1-.18,1.7,bayZ(0),root);cardMesh.rotation.y=-Math.PI/2;mark(cardMesh,cardData);
       box(.05,.7,1.2,brass,x1-.16,1.7,bayZ(0),root);
       // Two lamps, a third and two thirds of the way along.
       for(const z of [cz+d/4,cz-d/4]){const l=new THREE.PointLight(0xffe6cc,LAMP,18,2);l.position.set(cx,h-.7,z);root.add(l);lights.push(l);
         add(own(new THREE.CylinderGeometry(.02,.02,.5,6)),brass,cx,h-.25,z,root);add(own(new THREE.SphereGeometry(.16,12,10)),glow,cx,h-.6,z,root)}
       // The way back to the hall, in the south wall.
-      const exit={type:'corridor-exit',title:'The Grand Hall',author:'Back through the walnut door into the hall.',action:'RETURN'};
+      const exit={type:'corridor-exit',title:'The Grand Hall',author:'Back through the glass door into the hall.',action:'RETURN'};
       if(!doorKit?.hang(root,{data:exit,mark,x:cx,z:z1-WALL/2-.02,yaw:Math.PI,label:'THE GRAND HALL',...LOOK}))mark(box(1.9,3.1,.16,panel,cx,1.55,z1-.2,root),exit);
       // Lighter (25 December 2026, the owner's wish: it was all dark brown): the hall's walnut floor and lighter woods, pale
       // stone walls and an ivory ceiling (room-refit.js). Before merging, which leaves the walls out.
@@ -495,7 +502,7 @@
     // ---------- doing things ----------
     function enter(){
       activate();redrawPlan();move(ROOM.cx,ROOM.cz+ROOM.d/2-1.6,0);playSample?.('doorOpen',.8,.95);
-      showNotice('The Long Corridor. The boards over the bays name the library’s quarters: the Americas on the left, Britain and Ireland at the far end on the right, old libraries and islands between. Straight ahead, beyond the arch, a carved screen glows: the way to Baghdad.',9);
+      showNotice('The Long Corridor. Every door is a different country, and one or two are a different century. The drawing and the bottles on the right are ways in too. Far ahead, beyond the arch, a carved screen glows: the way to Baghdad.',9);
       analytics?.track('Room Explored',{room:'long-corridor'});
     }
     // Where a reader stands coming back out of a room off the corridor: in front of that room's door, facing away from it.
@@ -503,6 +510,7 @@
     function interact(object){
       const data=object?.userData;if(!data||typeof data.type!=='string'||!data.type.startsWith('corridor-'))return false;
       if(data.type==='corridor-door'){through(data,enter);return true}
+      if(data.type==='corridor-curio'){const c=entrance?.card(data.curio);if(!c)return true;playSample?.('pageTurn',.4,1);if(showCard)showCard({kicker:'THE LONG CORRIDOR',title:c.name,text:c.text,go:()=>goBefore(c.key),label:'Take me to it',note:''});else showNotice(`${c.name}: ${c.text}`,9);return true}
       if(data.type==='corridor-exit'){through(data,()=>{move(DOOR.x+Math.sin(DOOR.yaw)*1.9,DOOR.z+Math.cos(DOOR.yaw)*1.9,DOOR.yaw+Math.PI);playSample?.('doorOpen',.8,1);showNotice('The Grand Hall again.',3)});return true}
       if(data.type==='corridor-card'){showNotice(`${data.title}: ${data.author}`,9);return true}
       if(data.type==='corridor-plan'){redrawPlan();if(openPlan)openPlan();else showNotice(`${data.title}: ${data.author}`,8);return true}
@@ -516,14 +524,14 @@
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       ours.length=0;for(const o of owned.splice(0))o.dispose?.();
     }
-    function update(t){
-      time=t;const inside=contains(player.pos.x,player.pos.z),near=Math.hypot(player.pos.x-DOOR.x,player.pos.z-DOOR.z)<PRELOAD;
+    function update(t,dt){
+      time=t;entrance?.update(t,dt);const inside=contains(player.pos.x,player.pos.z),near=Math.hypot(player.pos.x-DOOR.x,player.pos.z-DOOR.z)<PRELOAD;
       if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate();
       if(inside&&root&&t-planDrawn>5)redrawPlan();
       else if(root&&t-lastNeeded>KEEP)unload();
     }
     buildDoor();
     return {contains,floorAt,allowed,interact,update,enter,activate,unload,standBefore,door:DOOR,room:ROOM,foodDoor:FOOD_DOOR,pictureBay:PICTURE_BAY,dickinsonDoor:DICKINSON_DOOR,indiaDoor:INDIA_DOOR,cinemaDoor:CINEMA_DOOR,celsusDoor:CELSUS_DOOR,scroogeDoor:SCROOGE_DOOR,bottleBay:BOTTLE_BAY,planBay:PLAN_BAY,branch:BRANCH,arch:ARCH,branchBays,britainDoor:BRITAIN_DOOR,basqueDoor:BASQUE_DOOR,dinosaurDoor:DINOSAUR_DOOR,combatDoor:COMBAT_DOOR,alchemistDoor:ALCHEMIST_DOOR,combatPost:COMBAT_POST,wisdomScreen:WISDOM_SCREEN,americasDoor:AMERICAS_DOOR,quarterSigns:QUARTER_SIGNS,bayZ,bays:BAYS,
-      get built(){return !!root},zoneAt:(x,z)=>contains(x,z)?'long-corridor':null};
+      get entrance(){return entrance},ways:WAYS,goBefore,get built(){return !!root},zoneAt:(x,z)=>contains(x,z)?'long-corridor':null};
   };
 })();
