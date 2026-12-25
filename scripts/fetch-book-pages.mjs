@@ -29,15 +29,40 @@ export const folioPattern = key => { const n = Number(key.slice(0, 3)), side = k
 
 export const BOOKS = {
   // The Fighting School's books: surveyed first, to choose their pages from what Commons really holds.
+  // The Fighting School (combat-room.js, 25 December 2026). Johannes Lecküchner's Art of the Messer, Heidelberg, Cod. Pal.
+  // germ. 430, of 1478: page n of the scan is folio (n-10)/2 verso or (n-9)/2 recto. The photographs have a black ground
+  // and the university library's banner under them; `leaf` finds the leaf and cuts them away.
   fight: {
-    dir: 'assets/fight', manifest: 'fight.json', width: 1160, height: 1700, paper: '#e4d6b6', pages: [], categories: [],
-    scan: 'Kunst des Messerfechtens (Cod.Pal.Germ.430).pdf', openingLabel: n => `pdf ${n}`,
-    openings: [[12, 13], [14, 15], [16, 17], [18, 19], [20, 21], [22, 23], [24, 25], [26, 27], [250, 251], [252, 253], [254, 255], [248, 249]]
+    dir: 'assets/fight', manifest: 'fight.json', width: 1100, height: 1540, paper: '#e4d6b6', display: ['001v', '002r'],
+    scan: 'Kunst des Messerfechtens (Cod.Pal.Germ.430).pdf',
+    pages: [
+      { key: '001v', files: [], scan: 12, leaf: 'left' },
+      { key: '002r', files: [], scan: 13, leaf: 'right' },
+      { key: '004v', files: [], scan: 18, leaf: 'left' },
+      { key: '005r', files: [], scan: 19, leaf: 'right' },
+      { key: '008v', files: [], scan: 26, leaf: 'left' },
+      { key: '009r', files: [], scan: 27, leaf: 'right' },
+      { key: '015v', files: [], scan: 40, leaf: 'left' },
+      { key: '016r', files: [], scan: 41, leaf: 'right' },
+      { key: '045v', files: [], scan: 100, leaf: 'left' },
+      { key: '046r', files: [], scan: 101, leaf: 'right' },
+      { key: '075v', files: [], scan: 160, leaf: 'left' },
+      { key: '076r', files: [], scan: 161, leaf: 'right' }
+    ]
   },
+  // Six leaves of Hans Talhoffer's fight book of 1467, for the room's walls: drawn sideways in the book, so turned (`turn`).
   talhoffer: {
-    dir: 'assets/talhoffer', manifest: 'talhoffer.json', width: 1160, height: 1560, paper: '#e4d6b6', pages: [], categories: [],
-    scan: 'Combat Manual of 1467 WDL8970.pdf', openingLabel: n => `pdf ${n}`,
-    openings: [[8, 9], [10, 11], [30, 31], [74, 75], [90, 91], [110, 111], [150, 151], [180, 181], [200, 201], [226, 227], [228, 229], [230, 231], [232, 233], [236, 237], [240, 241], [248, 249], [256, 257], [264, 265], [272, 273], [276, 277], [278, 1]]
+    dir: 'assets/talhoffer', manifest: 'talhoffer.json', width: 1480, height: 1060, paper: '#e4d6b6',
+    display: ['longsword', 'lists', 'messer', 'step-in', 'shields', 'crossbow'],
+    scan: 'Combat Manual of 1467 WDL8970.pdf',
+    pages: [
+      { key: 'longsword', files: [], scan: 8, turn: 90, fit: 'cover' },
+      { key: 'lists', files: [], scan: 74, turn: 90, fit: 'cover' },
+      { key: 'messer', files: [], scan: 230, turn: 90, fit: 'cover' },
+      { key: 'step-in', files: [], scan: 231, turn: 90, fit: 'cover' },
+      { key: 'shields', files: [], scan: 110, turn: 90, fit: 'cover' },
+      { key: 'crossbow', files: [], scan: 273, turn: 90, fit: 'cover' }
+    ]
   },
   kells: {
     dir: 'assets/kells', manifest: 'kells.json', width: 1290, height: 1700, paper: '#e6d6b4',
@@ -391,6 +416,16 @@ async function openingSheets(book) {
   }
 }
 
+// Where the leaf is in a photograph of an open book on black with a banner beneath: the light part, stopped at the gutter.
+async function findLeaf(image, side) {
+  const { width, height } = await image.metadata(), w = 200, h = Math.round(200 * height / width);
+  const px = await sharp(await image.clone().toBuffer()).greyscale().resize(w, h, { fit: 'fill' }).raw().toBuffer();
+  const foot = Math.floor(h * .94), share = (n, at) => { let k = 0; for (let i = 0; i < n; i++) if (at(i) > 105) k++; return k / n };
+  const cols = [...Array(w).keys()].filter(x => share(foot, y => px[y * w + x]) > .6), rows = [...Array(foot).keys()].filter(y => share(Math.floor(w * .6), x => px[y * w + x + Math.floor(w * .2)]) > .8);
+  const x0 = Math.max(cols[0], side === 'right' ? w * .09 : 0) + 1.5, x1 = Math.min(cols.at(-1), side === 'left' ? w * .92 : w) - 1.5, y0 = rows[0] + 1.5, y1 = rows.at(-1) - 1.5, k = width / w;
+  return { left: Math.round(x0 * k), top: Math.round(y0 * k), width: Math.round((x1 - x0) * k), height: Math.round((y1 - y0) * k) };
+}
+
 async function exists(file) { try { await access(file); return true } catch { return false } }
 async function fetchBook(name, book) {
   if (!book.pages.length) return survey(name, book);
@@ -424,6 +459,8 @@ async function fetchBook(name, book) {
         image = sharp(data).extend({ top: m, bottom: m, left: m, right: m, background: book.paper });
         image = sharp(await image.toBuffer());
       }
+      if (entry.leaf) image = sharp(await image.extract(await findLeaf(image, entry.leaf)).toBuffer());
+      if (entry.turn) { const { width: W, height: H } = await image.metadata(), m = Math.round(W * .02); image = sharp(await image.extract({ left: m, top: m, width: W - 2 * m, height: H - 2 * m }).rotate(entry.turn).toBuffer()) }
       const { width, height } = await image.metadata();
       // A scan close to the page's proportions fills it (losing a sliver); any other is set on the book's paper.
       const fit = entry.fit || (Math.abs(width / height - book.width / book.height) < .07 ? 'cover' : 'contain');
