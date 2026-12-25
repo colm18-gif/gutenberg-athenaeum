@@ -96,7 +96,7 @@
   const LUCK={id:6373,title:'The Luck of Roaring Camp',author:'Bret Harte'};
   const TYPE='late-room';
 
-  const SETS=[window.ATHENAEUM_MORE_ROOMS,window.ATHENAEUM_MEMORY_ROOMS,window.ATHENAEUM_CURIOUS_FURNISHINGS,window.ATHENAEUM_COMBAT_FURNISHINGS].filter(Boolean),all=(first,k)=>Object.assign({},first,...SETS.map(s=>s[k])),Q=all(QUOTES,'QUOTES'),C=all(CARDS,'CARDS'),S_=all(SOURCE,'SOURCE');
+  const SETS=[window.ATHENAEUM_MORE_ROOMS,window.ATHENAEUM_MEMORY_ROOMS,window.ATHENAEUM_CURIOUS_FURNISHINGS,window.ATHENAEUM_COMBAT_FURNISHINGS,window.ATHENAEUM_ALCHEMY_FURNISHINGS].filter(Boolean),all=(first,k)=>Object.assign({},first,...SETS.map(s=>s[k])),Q=all(QUOTES,'QUOTES'),C=all(CARDS,'CARDS'),S_=all(SOURCE,'SOURCE');
 
   window.createLateRooms=function(options){
     const {THREE,MAT={},interactables,canvasTexture,showNotice=()=>{},showCard,openBook,bookMaterial,findBook=()=>null,sound=()=>{},tone=()=>{},calm=()=>false,storage=null,shown={},today=()=>new Date().toDateString()}=options;

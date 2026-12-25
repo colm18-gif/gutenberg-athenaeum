@@ -185,6 +185,7 @@
       // The Dinosaur Gallery: a great empty hall, the wind on its glass roof, old wood and wire creaking; and inside the
       // Iguanodon, candles, and the tent moving a little.
       'dinosaur':{beds:[['air',.035],['wind',.012]],ticks:[[1.2,'tock',.012]],events:[['creak',.7,.035],['rustle',.2,.015]]},
+      'alchemist-room':{beds:[['fire',.02],['wind',.006]],ticks:[],events:[['crackle',12,.03],['creak',.6,.025]]},
       'combat-room':{beds:[['wind',.016],['fire',.006]],ticks:[],events:[['creak',.6,.03],['rustle',.5,.02]]},
       'dinosaur-dinner':{beds:[['air',.02],['fire',.008]],events:[['creak',1.1,.03],['rustle',.9,.03]]},
       // The Picture Palace: a hushed house, the projector clattering in its box, a seat creaking now and then.

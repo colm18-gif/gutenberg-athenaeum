@@ -38,7 +38,7 @@ test('it loads before game.js and is wired into the library',()=>{
 
 test('its door is the branch’s sixth north bay, with the sheet, the trestles and the panel gone from it',()=>{
   assert.match(corridorSource,/DINOSAUR_DOOR=\{x:branchBays\('north'\)\[5\]/);assert.match(corridorSource,/if\(x===DINOSAUR_DOOR\.x\)continue;/);assert.match(corridorSource,/dinosaurDoor:DINOSAUR_DOOR/);
-  assert.doesNotMatch(corridorSource,/drape\(x0\+22/);assert.match(corridorSource,/const ex=x1-5\.9,ez=z1-1;/);
+  assert.doesNotMatch(corridorSource,/drape\(x0\+22/);assert.doesNotMatch(corridorSource,/const ex=x1-5\.9/,'and the trestles have gone, for the laboratory opposite');
 });
 
 test('every quotation is in its book, and every “quotation” on a card is one of them',()=>{

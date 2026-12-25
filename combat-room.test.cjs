@@ -28,7 +28,7 @@ test('every quotation is in its book, and every “quotation” on a card is too
 test('its shelves are full of books the library has, and its door, sign-post and links are wired',()=>{
   const o=build();for(const g of o.r.catalogue()){assert.ok(g.books.length>=3,g.name);assert.equal(new Set(g.books.map(b=>b.id)).size,g.books.length)}
   for(const id of [...['arms','sword','chronicles','tales','challenge'].flatMap(k=>listed('combat-'+k)),...Object.values(o.r.own).flat()])assert.ok(fs.existsSync(`texts/bundled-gzip/pg${id}.txt.gz`)||fs.existsSync(`texts/pg${id}.txt`),`${id} is bundled`);
-  assert.deepEqual(listed('combat-challenge'),[378]);const c=read('long-corridor.js');assert.match(c,/COMBAT_DOOR=\{x:branchBays\('south'\)\[1\]/);assert.match(c,/if\(x===COMBAT_DOOR\.x/);assert.match(c,/works\(COMBAT_POST\.x,COMBAT_POST\.z/);
+  assert.deepEqual([...listed('combat-challenge')],[378]);const c=read('long-corridor.js');assert.match(c,/COMBAT_DOOR=\{x:branchBays\('south'\)\[1\]/);assert.match(c,/if\(x===COMBAT_DOOR\.x/);assert.match(c,/works\(COMBAT_POST\.x,COMBAT_POST\.z/);
   const order=[...read('index.html').matchAll(/startupScript\('([^']+)'\)/g)].map(m=>m[1]);assert.ok(order.indexOf('combat-room.js')<order.indexOf('late-rooms.js')&&order.indexOf('messer-book.js')>order.indexOf('fine-books.js'));
   for(const s of ["'combat-room':combatRoom&&(()=>combatRoom.enter())","['combat-room','The Fighting School']","return 'combat-room'","messerBook?.isOpen","combat:'combat-room'"])assert.ok(game.includes(s),s);
   assert.ok(read('room-ambience.js').includes("'combat-room':{beds:"));assert.ok(read('exploration.js').includes("'combat-room':['"));
