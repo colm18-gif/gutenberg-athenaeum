@@ -218,7 +218,12 @@
     78316:[{id:962510,label:'Українською · In Ukrainian: Кобзар'}],
     // Пан Коцький is Bain's The Fox and the Cat: the link opens his book at the tale.
     960736:[{id:29672,label:'In English (Bain) · Англійською',at:'In a certain forest there once lived a fox, and near to the fox lived'}],
-    29672:[{id:960736,label:'Українською · In Ukrainian: Пан Коцький'}]
+    29672:[{id:960736,label:'Українською · In Ukrainian: Пан Коцький'}],
+    // Pan Tadeusz (the first edition, Paris 1834) and Noyes's prose of 1917; The Peasants, whose first volume is Autumn.
+    984640:[{id:28240,label:'In English (Noyes, 1917) · Po angielsku'}],
+    28240:[{id:984640,label:'Po polsku · In Polish: Pan Tadeusz'}],
+    986376:[{id:75846,label:'In English: Autumn · Po angielsku: Jesień'}],
+    75846:[{id:986376,label:'Po polsku · In Polish: Chłopi'}]
   };
   const BOOK_PICTURES={
     'Пан Коцький':[{src:'assets/pictures/kids-pan-kotsky-1922.jpg',kicker:'«Пан Коцький» · Pan Kotsky',title:'Пан Коцький за столом',

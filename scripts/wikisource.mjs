@@ -123,6 +123,8 @@ export function byAuthor(links,categories,author,lang){
 // Collections whose front page holds only a preface or a contents, with their tales in the book's own order (Franko's
 // numbered preface; the 1920 collection's ЗМІСТ). A tale missing from Wikisource is left out and said so in the log.
 export const COLLECTIONS={
+  // Yeats in Polish (Lwów, 1925): the front page reaches only the translator's preface; the stories stand on pages of their own.
+  'Opowiadania o Hanrahanie Rudym; Tajemnicza róża; Rosa alchemica':{base:'',tales:['Hanrahan Rudy','Kręcenie powrósła','Hanrahan i Kasieńka, córka Hoolihana','Klątwa Hanrahana Rudego','Widzenie Hanrahana','Śmierć Hanrahana','Dedykacja A. E.','Do róży tajemniczej','Ukrzyżowanie powsinogi','Głos róży','Mądrość króla','Śródwiośnie','Klątwa płomyków i cieni','Starcy z przedświtu','Gdzie nic niema, tam jest Bóg','Rosa alchemica/I','Rosa alchemica/II','Rosa alchemica/III','Rosa alchemica/IV','Rosa alchemica/V']},
   // Cheremshyna's Верховина (Kraków, 1940): its front page is the edition's introduction, so the book is read from its
   // title story on, then the other four. The edition's order is not known here: they follow the year's feasts.
   'Верховина і інші оповідання/Верховина':{base:'Верховина і інші оповідання/',tales:['Коляда','Писанки','На Купала — на Івана','Ласка']},
@@ -210,7 +212,7 @@ export function cleanIrish(body,say=()=>{}){
 // Polish pages (25 December 2026): the names of other languages' Wikisources run into the first line, a printed book's
 // contents come through as rows of numerals, and scans have the Russian censor's stamp. The Faraon of 1935 opens with its
 // editor's remarks, which are not Prus's.
-const POLISH_LINKS=/^(?:(?:English|Esperanto|español|français|русский|українська|беларуская|čeština|עברית|português|Deutsch|Latina|italiano|magyar|lietuvių|slovenčina|svenska|Nederlands|suomi)\s*|[\p{L} ]{3,40} \(wyd\. \d{4}\)\s*)+/u;
+const POLISH_LINKS=/^(?:(?:eesti|English|Esperanto|español|français|русский|українська|беларуская|čeština|עברית|português|Deutsch|Latina|italiano|magyar|lietuvių|slovenčina|svenska|Nederlands|suomi)\s*|[\p{L} ]{3,40} \(wyd\. \d{4}\)\s*)+/u;
 export function cleanPolish(body,title=''){
   body=body.trim().replace(POLISH_LINKS,'');
   if(title==='Faraon')body=body.replace(/\n[^\n]*„Faraona“ Prus skończył[\s\S]*?\n(?=\s*WSTĘP)/,'\n\n');

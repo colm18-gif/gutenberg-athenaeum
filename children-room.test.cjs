@@ -252,7 +252,7 @@ test('a Ukrainian book and its English translation link to each other, both ways
   for(const [from,list] of Object.entries(links))for(const to of list){
     assert(ids.has(Number(from))&&ids.has(to.id),`${from} and ${to.id} are both in the library`);
     assert(links[to.id]?.some(back=>back.id===Number(from)),`${to.id} links back to ${from}`);
-    assert.match(to.label,/In English|In Ukrainian/)}
+    assert.match(to.label,/In English|In Ukrainian|In Polish/)}
   // Пан Коцький opens Bain's book at The Fox and the Cat, which is the same tale.
   const bain=zlib.gunzipSync(fs.readFileSync('texts/bundled-gzip/pg29672.txt.gz')).toString(),flat=t=>t.replace(/\s+/g,' ');
   for(const list of Object.values(links))for(const to of list)if(to.at)assert(flat(fs.existsSync(`texts/bundled-gzip/pg${to.id}.txt.gz`)?zlib.gunzipSync(fs.readFileSync(`texts/bundled-gzip/pg${to.id}.txt.gz`)).toString():'').includes(to.at),`${to.at} is in ${to.id}`);

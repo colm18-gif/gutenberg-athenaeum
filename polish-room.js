@@ -15,12 +15,11 @@
   const LABEL='Czytaj książkę · Read the book',AGAIN='W KSIĄŻCE · READ ABOUT IT';
   const QUOTES={
     rzym:[28049,'Ta karczma Rzym się nazywa'],czmycha:[28049,'jak czmycha, tak czmycha'],
-    litwo:[31536,'Litwo! Ojczyzno moja! ty jesteś jak zdrowie'],
+    litwo:['Pan Tadeusz','Litwo! Ojczyzno moja! ty jesteś jak zdrowie'],
     irlandya:['Księżniczka Kasia','Rzecz dzieje się w Irlandyi, za dawnych czasów.']};
   // Titles are looked up on the shelves, so a card can open a book whose number comes from its page on Wikisource.
   const CARDS={
-    devil:['Diabeł w karczmie',`W balladzie Mickiewicza diabeł dopada Twardowskiego w karczmie, bo „${QUOTES.rzym[1]}”. Twardowski ma jeszcze prawo do trzech życzeń: koń z szyldu, kąpiel w święconej wodzie i rok u boku pani Twardowskiej. Dwa pierwsze diabeł spełnia.`,'In Mickiewicz’s ballad the devil catches Twardowski at an inn, because the inn is called Rome. Twardowski may still ask three things: the horse off the inn sign, a bath in holy water, and a year at Mrs Twardowska’s side. The devil does the first two.','rzym'],
-    epilogue:['Pan Tadeusz','„Litwo! Ojczyzno moja! ty jesteś jak zdrowie”: tak zaczyna się poemat wydany w Paryżu w roku 1834, daleko od Litwy.','“Lithuania! My homeland! You are like health”: so begins the poem published in Paris in 1834, a long way from Lithuania.','litwo']};
+    devil:['Diabeł w karczmie',`W balladzie Mickiewicza diabeł dopada Twardowskiego w karczmie, bo „${QUOTES.rzym[1]}”. Twardowski ma jeszcze prawo do trzech życzeń: koń z szyldu, kąpiel w święconej wodzie i rok u boku pani Twardowskiej. Dwa pierwsze diabeł spełnia.`,'In Mickiewicz’s ballad the devil catches Twardowski at an inn, because the inn is called Rome. Twardowski may still ask three things: the horse off the inn sign, a bath in holy water, and a year at Mrs Twardowska’s side. The devil does the first two.','rzym']};
   const WIKI='https://en.wikipedia.org/wiki/';
   // The pins: where the thread starts and ends (longitude, latitude), and the card. Each says only what its source says.
   const PINS=[
