@@ -1,71 +1,13 @@
-# The Polish Reading Room, second look (25 December 2026).
-ws?@pl Lalka Prus
-ws?@pl Wesele Wyspiański
-ws?@pl Chłopi Reymont
-ws?@pl Ziemia obiecana Reymont
-ws?@pl O obrotach ciał niebieskich
-ws?@pl William Butler Yeats
-ws?@pl Oscar Wilde
-ws?@pl Podróże Gulliwera
-ws?@pl Irlandia
-ws?@pl Bajki Krasicki
-ws?@pl Legendy Oppman
-ws?@pl Norwid Vade-mecum
-ws?@pl Zemsta Fredro
-ws?@pl O krasnoludkach
-ws-try@pl Lalka (Prus) ; Bolesław Prus
-ws-try@pl Lalka (powieść) ; Bolesław Prus
-ws-try@pl Chłopi (Reymont) ; Władysław Stanisław Reymont
-ws-try@pl Ziemia obiecana (Reymont) ; Władysław Stanisław Reymont
-ws-try@pl Wesele (Wyspiański) ; Stanisław Wyspiański
-ws-try@pl Zemsta (Fredro) ; Aleksander Fredro
-ws-try@pl O krasnoludkach i o sierotce Marysi ; Maria Konopnicka
-ws-try@pl O krasnoludkach i sierotce Marysi ; Maria Konopnicka
-ws-try@pl O obrotach ciał niebieskich ; Mikołaj Kopernik
-ws-try@pl Krzyżacy ; Henryk Sienkiewicz
-ws-try@pl Potop ; Henryk Sienkiewicz
-ws-try@pl Nie-Boska komedia ; Zygmunt Krasiński
-ws-try@pl Konrad Wallenrod ; Adam Mickiewicz
-ws-try@pl Mistrz Twardowski ; Józef Ignacy Kraszewski
-ws-try@pl Pamiętniki ; Jan Chryzostom Pasek
-ws-try@pl Pamiętniki Jana Chryzostoma Paska ; Jan Chryzostom Pasek
-ws-try@pl Bajarz polski ; Antoni Józef Gliński
-ws-try@pl Klechdy sezamowe ; Bolesław Leśmian
-ws-try@pl Łąka ; Bolesław Leśmian
-ws-try@pl Popioły ; Stefan Żeromski
-ws-try@pl Przedwiośnie ; Stefan Żeromski
-ws-try@pl Noc listopadowa ; Stanisław Wyspiański
-ws-try@pl Bajki i przypowieści ; Ignacy Krasicki
-ws-try@pl Mikołaja Doświadczyńskiego przypadki ; Ignacy Krasicki
-ws-try@pl Próchno ; Wacław Berent
-ws-try@pl Księżniczka Kasia ; William Butler Yeats
-ws-try@pl Portret Doriana Graya ; Oscar Wilde
-ws-try@pl Podróże Gulliwera ; Jonathan Swift
-ws-try@pl Legendy warszawskie ; Artur Oppman
-ws-try@pl Marta ; Eliza Orzeszkowa
-ws-try@pl Pan Wołodyjowski ; Henryk Sienkiewicz
-commons? Hejnał Mariacki
-commons? hejnal krakow ogg
-commons? John Field nocturne
-commons? Field Nocturne filetype:audio
-commons? Chopin nocturne op. 9 no. 2 filetype:audio
-commons? John Field 1782 composer
-commons? Szopka krakowska
-commons? Kraków Mariacki 1900
-commons? wycinanka łowicka
-commons? Bernard Connor De stupendo ossium
-commons? Kopernik Heliocentric De revolutionibus
-commons? Zalipie
-commons? Wesele Wyspiański 1901
-commons? Twardowski Smokowski
-commons? Jankiel Andriolli
-commons? Stanisław Wyspiański Helenka
-commons? Wyczółkowski Kraków
-commons? History of Poland Connor 1698
-page https://en.wikipedia.org/wiki/Pan_Twardowski
-page https://en.wikipedia.org/wiki/Jankiel
-page https://en.wikipedia.org/wiki/Thomas_William_Rolleston
-page https://en.wikipedia.org/wiki/Constance_Markievicz
-page https://en.wikipedia.org/wiki/Pani_Twardowska
-page https://en.wikipedia.org/wiki/Nocturnes%2C_Op._9_%28Chopin%29
-page https://en.wikipedia.org/wiki/Paul_Edmund_de_Strzelecki
+# The Polish Reading Room: the rest of Pan Tadeusz, and Yeats's stories (25 December 2026).
+Pan Tadeusz ; Mickiewicz ; pl
+ws?@pl Pan Tadeusz Mickiewicz księga dwunasta
+ws?@pl Pan Tadeusz wyd. 1834
+ws?@pl Hanrahan Rudy Yeats
+ws?@pl Kręcenie powrósła
+ws?@pl Klątwa Hanrahana Rudego
+ws?@pl Yeats Birkenmajer
+ws-try@pl Pan Tadeusz (wyd. 1834) ; Adam Mickiewicz
+ws-try@pl Pan Tadeusz ; Adam Mickiewicz
+ws-try@pl Pan Tadeusz (Mickiewicz) ; Adam Mickiewicz
+ws-try@pl Hanrahan Rudy ; William Butler Yeats
+ws-try@pl Opowiadania o Hanrahanie Rudym ; William Butler Yeats
