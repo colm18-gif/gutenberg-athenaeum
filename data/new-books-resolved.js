@@ -1,7 +1,7 @@
 // Written by scripts/new-books.mjs (the "New books" workflow): the checked Gutenberg number and word count of
 // each book in data/new-books.js, keyed by title. Books listed as missing could not be found. Do not edit by hand.
 window.ATHENAEUM_NEW_BOOKS_RESOLVED={
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "books": {
   "The Moonstone": {
    "id": 155,
@@ -4386,6 +4386,14 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "In Memoriam": {
    "id": 70950,
    "words": 20484
+  },
+  "Incidents in the Life of a Slave Girl": {
+   "id": 11030,
+   "words": 83591
+  },
+  "The Works of Sir Thomas Browne, Volume 3": {
+   "id": 39962,
+   "words": 161489
   },
   "Don Quijote [es]": {
    "id": 2000,
