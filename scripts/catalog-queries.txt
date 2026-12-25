@@ -1,24 +1,62 @@
-# Books in Irish for Seomra na hÉireann, read from wikisource.org (25 December 2026).
-ws-try@ga Séadna ; Peadar Ua Laoghaire
-ws-try@ga Mo Sgéal Féin ; Peadar Ua Laoghaire
-ws-try@ga Aesop a tháinig go h-Éirinn ; Peadar Ua Laoghaire
-ws-try@ga Deoraidheacht ; Pádraic Ó Conaire
-ws-try@ga An Crann Géagach ; Pádraic Ó Conaire
-ws-try@ga Tír na n-Iongantas ; Pádraic Ó Conaire
-ws-try@ga Seacht mBuaidh an Eirghe-amach ; Pádraic Ó Conaire
-ws-try@ga An Mháthair agus Sgéalta Eile ; Pádraig Mac Piarais
-ws-try@ga Suantraidhe agus Goltraidhe ; Pádraig Mac Piarais
-ws-try@ga An t-Oileánach ; Tomás Ó Criomhthain
-ws-try@ga Eachtradh Eibhlís i dTír na nIongantas ; Pádraig Ó Cadhla
-ws-try@ga Cnuasacht trágha ; Michael Sheehan
-ws-try@ga Cnó coilleadh craobhaighe ; Michael Sheehan
-ws-try@ga Leabhar Sgeulaigheachta ; Douglas Hyde
-ws-try@ga An Cómhgar ; Norma Borthwick
-ws-try@ga Caoimhghin Ó Cearnaigh ; Liam Pádraig Ó Riain
-page https://wikisource.org/wiki/Index:C%C3%BAirt_an_%E1%B9%80ea%E1%B8%8Bon_Oi%E1%B8%8B%C4%8Be_(1910).djvu
-page https://wikisource.org/wiki/Index:Don_C%C3%ADoch%C3%B3t%C3%A9_-_Ua_Laoghaire.pdf
-page https://wikisource.org/wiki/Index:%C3%8Dosag%C3%A1n_agus_sg%C3%A9alta_eile_-_Mac_Piarais.pdf
-page https://wikisource.org/wiki/Cathair_Phortlairge_agus_na_D%C3%A9ise
-page https://wikisource.org/wiki/Category:Cathair_Phortlairge_agus_na_D%C3%A9ise
-page https://wikisource.org/wiki/Author:P%C3%A1draig_Mac_Piarais
-page https://wikisource.org/wiki/Author:P%C3%A1draic_%C3%93_Conaire
+# The Polish Reading Room: which texts there are (25 December 2026).
+.* ; .* ; pl
+Poland ; (O.?Connor|Phillips|Mickiewicz|Boswell|Morfill|Reymont|Orzeszkowa|Monica Gardner) ; en
+Pan Tadeusz ;  ; en
+Quo Vadis ; Sienkiewicz ; en
+.* ; Mickiewicz ; en
+.* ; Sienkiewicz ; en
+.* ; Reymont ; en
+.* ; Strzelecki ; en
+.*(Poland|Polish).* ;  ; en
+.*(Chopin).* ;  ; en
+.* ; Markievicz ; en
+.* ; Kościuszko ; en
+ws-try@pl Pan Tadeusz ; Adam Mickiewicz
+ws-try@pl Ballady i romanse ; Adam Mickiewicz
+ws-try@pl Lalka ; Bolesław Prus
+ws-try@pl Faraon ; Bolesław Prus
+ws-try@pl Quo vadis ; Henryk Sienkiewicz
+ws-try@pl Ogniem i mieczem ; Henryk Sienkiewicz
+ws-try@pl Nad Niemnem ; Eliza Orzeszkowa
+ws-try@pl Chłopi ; Władysław Stanisław Reymont
+ws-try@pl Ziemia obiecana ; Władysław Stanisław Reymont
+ws-try@pl Treny ; Jan Kochanowski
+ws-try@pl Wesele ; Stanisław Wyspiański
+ws-try@pl Balladyna ; Juliusz Słowacki
+ws-try@pl Kordian ; Juliusz Słowacki
+ws-try@pl Zemsta ; Aleksander Fredro
+ws-try@pl Pan Twardowski ; Józef Ignacy Kraszewski
+ws-try@pl Stara baśń ; Józef Ignacy Kraszewski
+ws-try@pl Ludzie bezdomni ; Stefan Żeromski
+ws-try@pl Rękopis znaleziony w Saragossie ; Jan Potocki
+ws-try@pl Na srebrnym globie ; Jerzy Żuławski
+ws-try@pl W pustyni i w puszczy ; Henryk Sienkiewicz
+ws-try@pl Moralność pani Dulskiej ; Gabriela Zapolska
+ws-try@pl O krasnoludkach i o sierotce Marysi ; Maria Konopnicka
+ws-try@pl Dziady ; Adam Mickiewicz
+page https://en.wikipedia.org/wiki/Bernard_Connor
+page https://en.wikipedia.org/wiki/Pawe%C5%82_Strzelecki
+page https://en.wikipedia.org/wiki/John_Field_(composer)
+page https://en.wikipedia.org/wiki/Casimir_Markievicz
+page https://en.wikipedia.org/wiki/St._Mary's_Trumpet_Call
+page https://en.wikipedia.org/wiki/Poles_in_the_Republic_of_Ireland
+page https://en.wikipedia.org/wiki/Ireland%E2%80%93Poland_relations
+page https://en.wikipedia.org/wiki/Krak%C3%B3w_szopka
+page https://en.wikipedia.org/wiki/Wycinanki
+commons? Wycinanki łowickie
+commons? Kraków Rynek 1900 kościół Mariacki
+commons? Matejko Kopernik
+commons? Wyspiański Helenka
+commons? Chełmoński Bociany
+commons? Strzelecki portrait Paul Edmund
+commons? Bernard Connor physician portrait
+commons? Constance Markievicz Casimir
+commons? Podkowiński
+commons? Malczewski Melancholia
+commons? Andriolli Pan Tadeusz
+commons? Pan Tadeusz 1834 title page
+commons? John Field composer portrait
+commons? Gierymski
+commons? Chopin nocturne op 9 ogg
+commons? John Field nocturne ogg
+commons? Hejnał Mariacki ogg

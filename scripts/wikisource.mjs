@@ -25,6 +25,10 @@ export const WIKISOURCE_LANGUAGES={uk:{name:'Ukrainian',host:'uk.wikisource.org'
     editorial:/^(Oharrak|Aurkibidea|Edukiak|Edukia|Bibliografia|Argitaratzailearen oharra)$/i,
     // Its contents pages may link a chapter as "Garoa - Agerpenak", a redirect to the subpage "Garoa/Agerpenak".
     chapterLinks:[' - ']},
+  // Polish Wikisource (Wikiźródła), for the Polish Reading Room (25 December 2026).
+  pl:{name:'Polish',host:'pl.wikisource.org',author:'Autor',credit:'Tekst z Wikiźródeł (pl.wikisource.org), w domenie publicznej.',
+    editorial:/^(Spis treści|Spis rzeczy|Spis rozdziałów|Przypisy|Objaśnienia|Errata|Omyłki druku|Okładka|Całość|Reklamy)$/i,
+    licence:/^(Tekst jest własnością publiczną|Tekst lub tłumaczenie|Ten utwór|Tłumaczenie jest własnością).*/i},
   // Irish has no Wikisource of its own: its books are kept on the old many-languaged one, wikisource.org (25 December 2026,
   // for the Irish Room's shelf in Irish, at a librarian's suggestion). Its author pages and notices are in English.
   ga:{name:'Irish',host:'wikisource.org',author:'Author',credit:'Téacs ó Vicífhoinse (wikisource.org), san fhearann poiblí.',
