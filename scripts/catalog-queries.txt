@@ -1,22 +1,16 @@
-# The Polish Librarians' Association's six titles not yet in the Polish Reading Room (25 December 2026).
-Dziady ; Mickiewicz ; pl
-Katarynka ; Prus ; pl
-Dym ; Konopnicka ; pl
-Mendel ; Konopnicka ; pl
-jagody ; Konopnicka ; pl
-Maciu ; Korczak ; pl
-ws?@pl Dziady część II Mickiewicz
-ws?@pl Katarynka Prus
-ws?@pl Dym Konopnicka nowela
-ws?@pl Mendel Gdański Konopnicka
-ws?@pl Na jagody Konopnicka
-ws?@pl Król Maciuś Pierwszy Korczak
-ws?@pl Król Maciuś na wyspie bezludnej
-ws?@pl O dwóch takich co ukradli księżyc
-ws-try@pl Dziady. Część II ; Adam Mickiewicz
-ws-try@pl Katarynka ; Bolesław Prus
-ws-try@pl Dym ; Maria Konopnicka
-ws-try@pl Mendel Gdański ; Maria Konopnicka
-ws-try@pl Na jagody ; Maria Konopnicka
-ws-try@pl Na jagody! ; Maria Konopnicka
-ws-try@pl Król Maciuś Pierwszy ; Janusz Korczak
+# The Polish Librarians' Association's six titles: which Wikisource pages hold them (25 December 2026).
+ws!@pl Dziady część II
+ws!@pl Dziady część II/Dziady (poema)
+ws!@pl Poezye Adama Mickiewicza/Dziady część II
+ws!@pl Dziady część I, II i IV
+ws!@pl Dym
+ws!@pl Na jagody
+ws!@pl Na jagody!
+ws!@pl Król Maciuś Pierwszy
+ws!@pl Król Maciuś na wyspie bezludnej
+ws-try@pl Dziady część II ; Adam Mickiewicz
+ws-try@pl Dziady część II/Dziady (poema) ; Adam Mickiewicz
+ws-try@pl Poezye Adama Mickiewicza/Dziady część II ; Adam Mickiewicz
+ws-try@pl Mendel Gdański (1893) ; Maria Konopnicka
+ws-try@pl Dym (Konopnicka) ; Maria Konopnicka
+ws-try@pl Król Maciuś na wyspie bezludnej ; Janusz Korczak
