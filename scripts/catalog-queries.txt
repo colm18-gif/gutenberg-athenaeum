@@ -1,9 +1,18 @@
-# The Fighting School: what its cards say about the fight books.
-wp Johannes Lecküchner
-wp@de Johannes Lecküchner
-wp@de Hans Lecküchner
-wp Messer (sword)
-wp Hans Talhoffer
-wp Pell (combat training)
-wp Quintain (jousting)
-page https://wiktenauer.com/wiki/Johannes_Lecküchner
+# An alchemist's laboratory: books, and pictures of laboratories and alchemical manuscripts.
+alchem ; .* ; en
+(philosopher.?s.? stone|elixir|transmut|hermetic) ; .* ; en
+.* ; Paracelsus|Trismegistus|Dee, John|Kelley, Edward|Flamel|Waite, Arthur|Redgrove|Atwood, Mary|Maier|Sendivogius ; en
+(chymist|chemistry|chemical history|history of chem) ; .* ; en
+.* ; Boyle, Robert ; en
+(Zanoni|St\\. Leon|Search for the Absolute|Alkahest|Birthmark|Doctor Faustus|Melmoth) ; .* ; en
+subject? alchemy
+commons? Ripley Scroll
+commons? Splendor Solis Harley 3469
+commons? Splendor Solis
+commons? Atalanta Fugiens
+commons? Joseph Wright Alchymist phosphorus
+commons? Teniers Alchemist
+commons? Bruegel Alchemist
+commons? Aurora consurgens
+commons? Khunrath Amphitheatrum laboratory
+commons? Mutus Liber
