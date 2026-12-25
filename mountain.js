@@ -18,7 +18,7 @@
   'use strict';
 
   // Far from everything else: Nemo's salon is at x 1000, z 200, the Deep Wood at x 800, z 400.
-  const CENTRE={x:1100,z:700},KEEP=25;
+  const CENTRE={x:1100,z:700},KEEP=25,PRELOAD=12;
   // The mountain's shape: the path rises from the meadow (r 50) to the rim of the summit (r 7, y 44). The flanks
   // steepen towards the top (a quarter cosine), so the path, which keeps one gentle grade, winds closer and closer.
   const TOP=46,R0=50,R1=5,GRADE=.21,MEADOW={inner:47,outer:66},WALL=64,EDGE=120;
@@ -126,7 +126,8 @@
       move,moveTo=null,analytics,toHall=null,intoCave=null,registerSeat=null,isHolding=()=>false,isReducedMotion=()=>false,storage=window.localStorage}=options;
     const FOUND_KEY='athenaeum-mountain-found',SPECTRE_KEY='athenaeum-mountain-spectre',SUMMITS_KEY='athenaeum-mountain-summits';
     const W=(x,z)=>({x:CENTRE.x+x,z:CENTRE.z+z});
-    const HUT={x:-10.5,z:57.5,yaw:Math.PI*.42},ARRIVAL={...W(0,57.4),yaw:0},FRAME={...W(0,60.4)};
+    const HUT={x:-10.5,z:57.5,yaw:Math.PI*.42},ARRIVAL={...W(0,57.4),yaw:0},FRAME={...W(0,60.4)},
+      POLONYNA=(()=>{const a=15*Math.PI/180,q=W(Math.sin(a)*61.5,Math.cos(a)*61.5);return {...q,y:groundAt(q.x-CENTRE.x,q.z-CENTRE.z)-.04,yaw:a+Math.PI}})();
     let caveCooldown=0,root=null,time=0,lastNeeded=-1e9,state=null,hallPainting=null,foundCache=null,abseil=null,spectreSeen=false,watch=0,visitedSummit=false;
     const owned=[],ours=[],books=[],blockers=[],trunks=[];
     const own=thing=>{owned.push(thing);return thing};
@@ -176,18 +177,25 @@
       const out=[];for(let k=0;k<3;k++){let c=scree[k]*(1-grassy)+grass[k]*grassy;c=c*(1-rocky)+rock[k]*rocky;c=c*(1-snowy)+snow[k]*snowy;out.push(Math.pow(clamp(c*(.85+n*.3),0,1),2.2))}
       return out;
     }
-    function buildGround(){
-      const N=150,size=EDGE*2,step=size/N,positions=new Float32Array((N+1)*(N+1)*3),colours=new Float32Array((N+1)*(N+1)*3),index=[];
-      const heights=new Float32Array((N+1)*(N+1));
-      for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const x=-EDGE+i*step,z=-EDGE+j*step,r=Math.hypot(x,z);let y=r>EDGE+4?ringHeight(EDGE,Math.atan2(x,z)):groundAt(x,z);
+    // The shape of the ground never changes, so it is worked out once and kept; a few rows at a time while a reader is
+    // near the painting (`prepare`), so that stepping in finds it ready.
+    const GN=150;let relief=null;
+    function workGround(rows=Infinity){
+      const N=GN,size=EDGE*2,step=size/N;relief||={row:0,shade:0,done:false,heights:new Float32Array((N+1)*(N+1)),positions:new Float32Array((N+1)*(N+1)*3),colours:new Float32Array((N+1)*(N+1)*3)};
+      if(relief.done)return true;const {heights,positions,colours}=relief;
+      for(;rows>0&&relief.row<=N;relief.row++,rows--){const j=relief.row;for(let i=0;i<=N;i++){const x=-EDGE+i*step,z=-EDGE+j*step,r=Math.hypot(x,z);let y=r>EDGE+4?ringHeight(EDGE,Math.atan2(x,z)):groundAt(x,z);
         // Under the path's own strip the ground sits a little lower, so the strip is always seen.
         if(r<R0+8){const p=nearestPath(x,z);if(p.d<1.75)y-=.14}
-        heights[j*(N+1)+i]=y}
-      for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const k=j*(N+1)+i,x=-EDGE+i*step,z=-EDGE+j*step,y=heights[k];
+        heights[j*(N+1)+i]=y}}
+      for(;rows>0&&relief.shade<=N;relief.shade++,rows--){const j=relief.shade;for(let i=0;i<=N;i++){const k=j*(N+1)+i,x=-EDGE+i*step,z=-EDGE+j*step,y=heights[k];
         const hx=heights[j*(N+1)+Math.min(N,i+1)]-heights[j*(N+1)+Math.max(0,i-1)],hz=heights[Math.min(N,j+1)*(N+1)+i]-heights[Math.max(0,j-1)*(N+1)+i],slope=Math.hypot(hx,hz)/(2*step);
-        positions.set([CENTRE.x+x,y,CENTRE.z+z],k*3);colours.set(groundColour(y,slope,noise(x*.31,z*.31),Math.hypot(x,z)),k*3)}
+        positions[k*3]=CENTRE.x+x;positions[k*3+1]=y;positions[k*3+2]=CENTRE.z+z;const c=groundColour(y,slope,noise(x*.31,z*.31),Math.hypot(x,z));colours[k*3]=c[0];colours[k*3+1]=c[1];colours[k*3+2]=c[2]}}
+      return relief.done=relief.shade>N;
+    }
+    function buildGround(){
+      workGround();const N=GN,index=[];
       for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+1,c=a+N+1,d=c+1;index.push(a,c,b,b,c,d)}
-      const g=own(new THREE.BufferGeometry());g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('color',new THREE.Float32BufferAttribute(colours,3));g.setIndex(index);g.computeVertexNormals();
+      const g=own(new THREE.BufferGeometry());g.setAttribute('position',new THREE.Float32BufferAttribute(relief.positions,3));g.setAttribute('color',new THREE.Float32BufferAttribute(relief.colours,3));g.setIndex(index);g.computeVertexNormals();
       const ground=new THREE.Mesh(g,std({vertexColors:true,roughness:1,emissive:0x0a0d14,emissiveIntensity:1}));ground.name='mountain-ground';root.add(ground);state.ground=ground;
     }
     // The path's own strip: worn earth at the foot, scree in the middle, trodden snow at the top.
@@ -448,14 +456,24 @@
       state.falls={tex:waterTex,spray,pos:sprayAttr.array,seed,y0};
     }
     // ---------- building and freeing ----------
-    function build(){
-      if(root)return;root=new THREE.Group();root.name='mountain';state={};
-      buildGround();buildPath();buildLandscape();buildPlaces();buildFalls();buildAir();scene.add(root);
+    // Built a piece at a time while a reader is near the painting, and whatever is left when they step in. It is not in
+    // the scene, and nothing on it can be found, until it is whole.
+    const PIECES=[buildGround,buildPath,buildLandscape,buildPlaces,buildFalls,buildDoorway,buildAir];let piece=0;
+    function buildNext(){
+      if(!root){root=new THREE.Group();root.name='mountain';state={};piece=0}
+      if(piece<PIECES.length)PIECES[piece++]();
+      if(piece>=PIECES.length&&!root.parent)scene.add(root);
     }
+    const whole=()=>!!root&&piece>=PIECES.length;
+    function build(){while(!whole())buildNext()}
+    // One small piece of the work, asked for once a frame near the painting.
+    function prepare(){if(whole())return;if(!workGround(8))return;buildNext()}
+    // The polonyna's path (passages.js) ends at a door standing in the meadow, by the way in: solid behind.
+    function buildDoorway(){block(POLONYNA.x+Math.sin(POLONYNA.yaw)*-.35,POLONYNA.z+Math.cos(POLONYNA.yaw)*-.35,1.3,1)}
     function unload(){
       if(!root)return;root.removeFromParent();root=null;state=null;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
-      for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;books.length=0;blockers.length=0;trunks.length=0;
+      for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;books.length=0;blockers.length=0;trunks.length=0;piece=0;
     }
     function activate(){build();lastNeeded=time}
 
@@ -538,9 +556,10 @@
     // ---------- each frame ----------
     const forward=new THREE.Vector3();
     function update(t,dt=0){
-      time=t;const {x,z}=player.pos,inside=contains(x,z)||!!abseil;if(inside)activate();
+      time=t;const {x,z}=player.pos,inside=contains(x,z)||!!abseil,near=!inside&&Math.abs(player.pos.y)<2&&Math.hypot(x-HALL_PAINTING.x,z-HALL_PAINTING.z)<PRELOAD;if(inside)activate();
+      else if(near){lastNeeded=t;if(!whole()&&window.libraryMayBuild?.()!==false)prepare()}
       if(!root)return;
-      if(!inside&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==root)){unload();return}
+      if(!inside&&!near&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==root)){unload();return}
       if(abseil){lastNeeded=t;updateAbseil(dt)}
       if(!inside||!state)return;
       const eye=camera?.position||{x,y:player.pos.y+1.72,z},height=eye.y,reduced=isReducedMotion();
@@ -566,9 +585,9 @@
       if(onTop&&!spectreSeen&&camera?.getWorldDirection){camera.getWorldDirection(forward);const dot=-(forward.x*MOON_DIR.x+forward.y*MOON_DIR.y+forward.z*MOON_DIR.z);watch=dot>.93?watch+dt:0;if(watch>1.2)seeSpectre()}
     }
 
-    return {contains,floorAt,allowed,interact,update,enter,leave,unload,reset,zoneAt,surfaceAt,noteFound,catalogue,hangHallPainting,seeSpectre,signRegister,behindFalls,toFalls,falls:FALLS,inPool:(x,z)=>inPool(x-CENTRE.x,z-CENTRE.z),fallsAt:(r,d)=>{const q=fallsAt(r,d);return W(q.x,q.z)},
+    return {contains,floorAt,allowed,interact,update,enter,leave,unload,activate,reset,polonyna:POLONYNA,zoneAt,surfaceAt,noteFound,catalogue,hangHallPainting,seeSpectre,signRegister,behindFalls,toFalls,falls:FALLS,inPool:(x,z)=>inPool(x-CENTRE.x,z-CENTRE.z),fallsAt:(r,d)=>{const q=fallsAt(r,d);return W(q.x,q.z)},
       centre:CENTRE,path:PATH,stations:STATIONS,quotes:QUOTES,own:OWN,arrival:ARRIVAL,hallSpot:HALL_SPOT,hallPainting:HALL_PAINTING,ropeLanding:ROPE_LANDING,moonDir:MOON_DIR,
       groundAt:groundWorld,nearestPath:(x,z)=>nearestPath(x-CENTRE.x,z-CENTRE.z),
-      get built(){return !!root},get travelling(){return !!abseil},get books(){return books.slice()},get counts(){return state?.counts||null},get spectreSeen(){return spectreSeen},get signs(){return state?.signs||null},hut:HUT,frame:FRAME,pathHalf:PATH_HALF};
+      get built(){return whole()},get travelling(){return !!abseil},get books(){return books.slice()},get counts(){return state?.counts||null},get spectreSeen(){return spectreSeen},get signs(){return state?.signs||null},hut:HUT,frame:FRAME,pathHalf:PATH_HALF};
   };
 })();

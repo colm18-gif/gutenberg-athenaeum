@@ -175,6 +175,8 @@ test('a tap is answered before heavy work: one room built ahead of the reader pe
   for(const file of fs.readdirSync('.').filter(name=>name.endsWith('.js')&&name!=='game.js')){
     const source=fs.readFileSync(file,'utf8');
     assert.doesNotMatch(source,/if\(inside\|\|near\)activate\(\)|if\(near\|\|inside\)\{activate/,file+' builds ahead of the reader without asking');
+    // The mountain is made a small piece at a time, and asks before each piece.
+    if(file==='mountain.js'){assert.match(source,/if\(inside\)activate\(\);\s*else if\(near\)\{lastNeeded=t;if\(!whole\(\)&&window\.libraryMayBuild\?\.\(\)!==false\)prepare\(\)\}/);continue}
     if(/libraryMayBuild/.test(source))assert.match(source,ask,file);
   }
   // The batcher merges a few milliseconds a frame, and only rebuilds a batch at once when a piece has left it.

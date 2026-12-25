@@ -305,7 +305,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   (`athenaeum-mountain-spectre`). No lights; the sky is a dome that goes with the reader, with the far ranges painted
   on it. Its three places (`mountain`, `mountain-heights`, `mountain-summit`) each have an ambience in
   `room-ambience.js` (a cowbell in the meadow, the wind rising with height). Every quotation (Whymper, Muir, Coleridge)
-  is checked against the bundled texts by a test. The falls (`FALLS` in mountain.js; `?room=falls`, `waterfall`): at the
+  is checked against the bundled texts by a test. It is made ready a piece at a time while a reader is within 12 m of the painting
+  (25 December 2026: `prepare`, `PIECES`; its ground is worked out once a visit, `relief`), so stepping in is quick; it is added to the scene, and
+  counts as `built`, only when whole. The falls (`FALLS` in mountain.js; `?room=falls`, `waterfall`): at the
   meadow's south-east edge a stream comes over a cliff into a pool (water, not ground: `inPool`); a ledge runs behind the
   falling water to a cave mouth, and walking into it goes into the cave behind the falls (`falls-cave.js`, x 1500, z 1000,
   built on entry and freed after; `?room=falls-cave`): a chamber with the falls a curtain across its mouth (walk into it to
@@ -1406,7 +1408,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   its little door, Clio only as far as the threshold (`CHASE_STOP`), where she sits with her tail lashing. She never
   catches it. The midnight rabbit comes first; showing the reader something comes before a chase; `?rabbit` brings
   one within seconds.
-- Back ways (`passages.js`): ten short passages join neighbouring rooms behind doors, so a reader can wander without
+- Back ways (`passages.js`): short passages join neighbouring rooms behind doors, so a reader can wander without
   going back to the Grand Hall: the Cellar Stair (Poe Room ↔ Irish Room, down), the Night Corridor (English Reading Room
   ↔ Poe Room), the Long Gallery (Medicine Room ↔ English Reading Room; the Map Room's walls are hung edge to edge, so it
   is reached through the Medicine Room), the Back Stair (Burns Room ↔ Austen Room, up), the Stacks Stair (Burns Room ↔
@@ -1431,6 +1433,19 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   (z −600, 40 m apart), floors between y 0 and 3 (below 0 wakes the basement). One lamp, the module's own, moves to the
   passage in use. Rooms export `activate` so a passage can build the room before the reader steps in. New back ways:
   add them to `PASSAGES`, the journal's "Back ways" group and `room-ambience.js`.
+- Nineteen more back ways (25 December 2026, the owner's wish: the mountain, the Uncatalogued and other rooms had no way on;
+  `back-ways.test.cjs`), after the quarters in `PASSAGES`: the Shepherds' Path (mountain ↔ polonyna) and the Spring Path (Forest
+  Song ↔ polonyna), trails with their own painting (`paint:'high'`, `'wood'`); the Mending Stair (Uncatalogued ↔ Bindery), the Staff
+  Stair (Librarian's Office ↔ Uncatalogued), the Road of the Books (House of Wisdom ↔ Alchemist), the Strata Stair (Time Laboratory ↔
+  Dinosaur Gallery), the Clockmaker's Stair (Horologist ↔ Time Laboratory), the Spice Passage (Gastronomic Athenaeum ↔ Indian Room), the
+  Luggage Passage (Departures ↔ Lost Kingdoms), the Candle Stair (Gothic Parlour ↔ Ghost-Story Parlour), the Armoury Passage (Fighting School
+  ↔ Gothic Parlour), the Glass Passage (Garden Room ↔ Night Conservatory), the Nursery Stair (Drawing Room ↔ Attic), the Seventeen Steps
+  (Inquiry Room ↔ Consulting Room), the Gangway (Chart Room ↔ Extraordinary Voyages), the Open Question (A Room for Doubt ↔ Unwelcome
+  Spines), the Dark Passage (Camera Obscura ↔ Picture Palace, behind the projection box), the Passage of Things That Never Were (Books
+  Within Books ↔ Boullée) and the Cat's Way (Clio's gallery ↔ Attic, a cat flap at each end). Rooms built in game.js are wrapped in
+  `moreBackWays`. Doors with no wall stand at a spot the place keeps (`polonyna`, `mountainDoor`, `volynDoor`, `pathDoor`, `withinDoor`,
+  `palaceDoor`; `step` is how far out the reader is put). Their `runner` is a quiet blue, green or grey, never red. Still with one way in, for want of a clear wall:
+  the Basque Room, the Railway Room (it is off the Station Subway) and Nemo's salon and Lilliput (reached their own way, like the islands).
 - The quarters (`passages.js`, kind `quarter`; 28 November 2026, at the owner's wish): the rooms gathered by where their
   books come from, each quarter named on gilt boards over its bays in the Long Corridor (`QUARTER_SIGNS` in
   long-corridor.js). Two have halls, built like the back ways (x 1200, z −1000 and −1040): Britain and Ireland, through the

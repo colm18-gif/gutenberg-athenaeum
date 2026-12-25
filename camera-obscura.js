@@ -37,6 +37,8 @@
     // The turret door, on the roof garden's east parapet, facing into the garden.
     const DOOR={x:16.66,y:10.0,z:58.3,yaw:-Math.PI/2};// south of the lavender bed along the parapet
     const ROOM={cx:3300,cz:300,r:4.2,h:4.6};
+    // The dark passage from the Picture Palace (passages.js) opens in the turret's wall, east of the wheel.
+    const PALACE_DOOR=(()=>{const a=110*Math.PI/180,r=ROOM.r-.2;return {x:ROOM.cx+Math.sin(a)*r,z:ROOM.cz+Math.cos(a)*r,yaw:a+Math.PI,step:1.15}})();
     const PRELOAD=7,KEEP=25,DRAW_EVERY=.2;
     const DOOR_LOOK={style:'painted',color:0x23303c,fanColor:0xbfd4e6,width:1.5,height:2.5};
     const through=(data,go)=>doorKit&&data.kit?doorKit.pass(data.kit,data,go):go();
@@ -197,7 +199,7 @@
       if(t>=drawAt){drawAt=t+DRAW_EVERY;drawTable()}
     }
     buildTurret();
-    return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,door:DOOR,room:ROOM,views:VIEWS,cards:CARDS,drawTable,startWalk,snapshot,
+    return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,palaceDoor:PALACE_DOOR,door:DOOR,room:ROOM,views:VIEWS,cards:CARDS,drawTable,startWalk,snapshot,
       get built(){return !!root},get view(){return view},set view(i){view=((i%VIEWS.length)+VIEWS.length)%VIEWS.length;drawAt=0},get walking(){return !!walk},get found(){return foundNow},get books(){return books.slice()},
       zoneAt:(x,z)=>contains(x,z)?'camera-obscura':null};
   };
