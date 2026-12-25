@@ -140,7 +140,7 @@
       const northSpots=count=>{const out=[];for(let i=0;i<count;i++){const half=i%2,k=Math.floor(i/2),row=k<3?0:1,col=k%3;out.push({x:(half?cx+2.6:cx-2.6)+(half?1:-1)*col*1.3,z:cz-d/2+.3,y:row?3.05:1.65,yaw:0})}return out};
       // Two cases, one either side of the door, of three tiers of three (one of two tiers until 25 December 2026).
       const doorSpots=(side,count)=>{const out=[];for(let i=0;i<count;i++)out.push({x:cx+side*3+(1-i%3)*.84,z:cz+d/2-.3,y:DOOR_TIERS[2-Math.floor(i/3)],yaw:Math.PI});return out};
-      const spots={myth:wallSpots(-1,10),revival:wallSpots(1,10),writers:northSpots(12),gaeilge:doorSpots(-1,ROOM_FOR.gaeilge),scealta:doorSpots(1,ROOM_FOR.scealta),foghlaim:[-1,0,1].map(i=>({x:STAND.x+i*.86,z:STAND.z+.16,y:1.32,yaw:0}))};
+      const spots={myth:wallSpots(-1,10),revival:wallSpots(1,10),writers:northSpots(12),gaeilge:doorSpots(-1,ROOM_FOR.gaeilge),scealta:doorSpots(1,ROOM_FOR.scealta),foghlaim:[-1,0,1].map(i=>({x:STAND.x+i*.86,z:STAND.z+.16,y:1.15,yaw:0}))};
       for(const group of groups){
         group.books.forEach((book,i)=>placeBook(book,spots[group.key][i],geometry,group.key));
         if(group.key==='myth'||group.key==='revival'){const s=spots[group.key][0];for(const y of [1.55,2.85])box(.34,.05,9.6,MAT.darkWood,s.x,y-.5,cz-.6,root);const label=sign(root,group.name,group.sub,2.9,.52,s.x+(group.key==='myth'?.08:-.08),4.05,cz-.6);label.rotation.y=s.yaw;mark(label,{type:'irish-card',title:group.name,author:group.sub+'.',action:'READ'});block(s.x,cz-.6,.7,10)}
@@ -166,15 +166,15 @@
     // reader who learned the language at school can be stopped by the first line.
     function buildStand(){
       const {x,z}=STAND;for(const s of [-1,1])box(.09,2.62,.12,MAT.darkWood,x+s*1.36,1.31,z,root);
-      box(2.8,.8,.4,MAT.wood,x,.42,z+.06,root);box(2.8,.05,.46,MAT.darkWood,x,.83,z+.08,root);box(2.74,1.0,.05,MAT.wood,x,1.34,z-.03,root);box(2.74,.9,.05,MAT.wood,x,2.17,z-.03,root);box(2.9,.09,.16,MAT.darkWood,x,2.65,z,root);block(x,z+.05,2.95,.7);
+      box(2.8,.62,.4,MAT.wood,x,.33,z+.06,root);box(2.8,.05,.46,MAT.darkWood,x,.66,z+.08,root);box(2.74,1.1,.05,MAT.wood,x,1.22,z-.03,root);box(2.74,.9,.05,MAT.wood,x,2.17,z-.03,root);box(2.9,.09,.16,MAT.darkWood,x,2.65,z,root);block(x,z+.05,2.95,.7);
       const map=own(canvasTexture((c,W,H)=>{
         c.fillStyle='#c4b48c';c.fillRect(0,0,W,H);c.strokeStyle='#5b4a30';c.lineWidth=5;c.strokeRect(12,12,W-24,H-24);c.lineWidth=1.5;c.strokeRect(21,21,W-42,H-42);
         c.fillStyle='#2c2418';c.textAlign='center';c.font='bold 40px Georgia';c.fillText('AN SEANCHLÓ',W/2,68);c.font='italic 23px Georgia';c.fillText('The old letters: a dot over a letter is the h that is written after it now',W/2,100);
         CHART.letters.forEach(([a,b],i)=>{const X=78+i*(W-156)/(CHART.letters.length-1);c.font='bold 46px Georgia';c.fillText(a,X,164);c.font='25px Georgia';c.fillText(b,X,196)});
         c.fillRect(60,214,W-120,1.5);CHART.words.forEach(([a,b],i)=>{const X=W*(.17+.33*(i%3)),Y=248+Math.floor(i/3)*34;c.font='25px Georgia';c.fillText(`${a}  ›  ${b}`,X,Y)});
       },1024,344));
-      const chart=add(own(new THREE.PlaneGeometry(2.6,.874)),own(new THREE.MeshStandardMaterial({map,emissive:0xffffff,emissiveMap:map,emissiveIntensity:.12,roughness:.9})),x,2.17,z,root);mark(chart,{type:'irish-letters',title:'An seanchló, the old letters',author:'A dot over a letter is the h that is written after it now: ḃ is bh, ṫ is th. Spelling was made shorter in the 1940s: oidhche became oíche, sgéal scéal. With that, most of the books here can be read by anyone who can read Irish.',action:'READ'});
-      const label=sign(root,'DO LUCHT FOGHLAMA','For learners of Irish',1.7,.3,x,.52,z+.27);mark(label,{type:'irish-card',title:'Do lucht foghlama',author:'For learners of Irish. Fables, conversations and folk tales, printed for people learning the language more than a hundred years ago.',action:'READ'});
+      const chart=add(own(new THREE.PlaneGeometry(2.6,.874)),own(new THREE.MeshStandardMaterial({map,emissive:0xffffff,emissiveMap:map,emissiveIntensity:.12,roughness:.9})),x,2.19,z,root);mark(chart,{type:'irish-letters',title:'An seanchló, the old letters',author:'A dot over a letter is the h that is written after it now: ḃ is bh, ṫ is th. Spelling was made shorter in the 1940s: oidhche became oíche, sgéal scéal. With that, most of the books here can be read by anyone who can read Irish.',action:'READ'});
+      const label=sign(root,'DO LUCHT FOGHLAMA','For learners of Irish',1.7,.3,x,.35,z+.27);mark(label,{type:'irish-card',title:'Do lucht foghlama',author:'For learners of Irish. Fables, conversations and folk tales, printed for people learning the language more than a hundred years ago.',action:'READ'});
     }
     // The Book of Kells on show in the middle of the room: a glass case on a plinth, the facsimile lying open in a cradle at
     // a real opening of the manuscript, folio 32v (Christ enthroned) facing 33r (the carpet page), lit from within. For the
