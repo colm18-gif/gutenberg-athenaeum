@@ -1,8 +1,17 @@
-# Another scan of Hammershaimb's Færøsk Anthologi, or a proofread text of it (25 December 2026).
-page https://archive.org/advancedsearch.php?q=hammershaimb&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=date&fl%5B%5D=language&rows=50&output=csv
-page https://archive.org/advancedsearch.php?q=title%3A%28anthologi+OR+anthologie%29+AND+%28f%C3%A6r%C3%B8sk+OR+faerosk+OR+faeroesk%29&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=date&rows=50&output=csv
-page https://archive.org/advancedsearch.php?q=language%3A%28fao+OR+faroese%29&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=date&rows=100&output=csv
-page https://runeberg.org/authors/hammeven.html
-page https://runeberg.org/search.pl?q=hammershaimb
-wp@fo Kópakonan
-wp@fo V. U. Hammershaimb
+# Books in Irish for Seomra na hÉireann (25 December 2026): Séadna, Ó Conaire, Tóraíocht Dhiarmada, Cúirt an Mheán-Oíche.
+.* ; .* ; ga
+page https://archive.org/advancedsearch.php?q=title%3A%28seadna+OR+s%C3%A9adna+OR+shiana%29&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=date&fl%5B%5D=language&fl%5B%5D=downloads&rows=60&output=csv
+page https://archive.org/advancedsearch.php?q=creator%3A%28conaire%29+OR+title%3A%28deoraidheacht+OR+deora%C3%ADocht+OR+%22m%27asal+beag+dubh%22+OR+%22nora+mharcuis%22%29&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=date&fl%5B%5D=language&fl%5B%5D=downloads&rows=60&output=csv
+page https://archive.org/advancedsearch.php?q=title%3A%28diarmuda+OR+dhiarmada+OR+dhiarmuda+OR+diarmuid%29+AND+%28title%3A%28toruigheacht+OR+toraigheacht+OR+tora%C3%ADocht+OR+pursuit%29%29&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=date&fl%5B%5D=language&fl%5B%5D=downloads&rows=60&output=csv
+page https://archive.org/advancedsearch.php?q=title%3A%28%22cuirt+an+mheadhon+oidhche%22+OR+%22cuirt+an+mheadhoin+oidhche%22+OR+%22midnight+court%22+OR+%22mheadhon-oidhche%22%29+OR+creator%3A%28merriman%29+AND+title%3A%28cuirt%29&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=date&fl%5B%5D=language&fl%5B%5D=downloads&rows=60&output=csv
+page https://archive.org/advancedsearch.php?q=title%3A%28%22irisleabhar+na+gaedhilge%22+OR+%22gaelic+journal%22+OR+%22claidheamh+soluis%22%29&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=date&fl%5B%5D=language&fl%5B%5D=downloads&rows=60&output=csv
+page https://archive.org/advancedsearch.php?q=creator%3A%28pearse+OR+%22mac+piarais%22%29+AND+title%3A%28iosagan+OR+mathair+OR+sgealta+OR+iosag%C3%A1n%29&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=date&fl%5B%5D=language&fl%5B%5D=downloads&rows=60&output=csv
+page https://archive.org/advancedsearch.php?q=creator%3A%28%22laoghaire%22+OR+%22o%27leary%2C+peter%22%29+AND+language%3A%28gle+OR+irish%29&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=date&fl%5B%5D=language&fl%5B%5D=downloads&rows=60&output=csv
+page https://wikisource.org/w/index.php?search=S%C3%A9adna&ns0=1&limit=20
+page https://wikisource.org/w/index.php?search=Deoraidheacht&ns0=1&limit=20
+page https://wikisource.org/w/index.php?search=M%27asal+beag+dubh&ns0=1&limit=20
+page https://wikisource.org/w/index.php?search=T%C3%B3ruigheacht+Dhiarmada&ns0=1&limit=20
+page https://wikisource.org/w/index.php?search=C%C3%BAirt+an+Mheadhon+Oidhche&ns0=1&limit=20
+page https://wikisource.org/w/index.php?search=%C3%8Dosag%C3%A1n&ns0=1&limit=20
+page https://wikisource.org/wiki/Category:Gaeilge
+page https://en.wikisource.org/w/index.php?search=S%C3%A9adna+O%27Leary+Irish&limit=20
