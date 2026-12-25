@@ -174,7 +174,7 @@
         c.fillRect(60,214,W-120,1.5);CHART.words.forEach(([a,b],i)=>{const X=W*(.17+.33*(i%3)),Y=248+Math.floor(i/3)*34;c.font='25px Georgia';c.fillText(`${a}  ›  ${b}`,X,Y)});
       },1024,344));
       const chart=add(own(new THREE.PlaneGeometry(2.6,.874)),own(new THREE.MeshStandardMaterial({map,emissive:0xffffff,emissiveMap:map,emissiveIntensity:.12,roughness:.9})),x,2.17,z,root);mark(chart,{type:'irish-letters',title:'An seanchló, the old letters',author:'A dot over a letter is the h that is written after it now: ḃ is bh, ṫ is th. Spelling was made shorter in the 1940s: oidhche became oíche, sgéal scéal. With that, most of the books here can be read by anyone who can read Irish.',action:'READ'});
-      const label=sign(root,'DO LUCHT FOGHLAMA','For learners of Irish',1.7,.3,x,.52,z+.27);mark(label,{type:'irish-card',title:'Do lucht foghlama',author:'For learners of Irish. Short fables and folk tales, with vocabularies, printed for people learning the language more than a hundred years ago.',action:'READ'});
+      const label=sign(root,'DO LUCHT FOGHLAMA','For learners of Irish',1.7,.3,x,.52,z+.27);mark(label,{type:'irish-card',title:'Do lucht foghlama',author:'For learners of Irish. Fables, conversations and folk tales, printed for people learning the language more than a hundred years ago.',action:'READ'});
     }
     // The Book of Kells on show in the middle of the room: a glass case on a plinth, the facsimile lying open in a cradle at
     // a real opening of the manuscript, folio 32v (Christ enthroned) facing 33r (the carpet page), lit from within. For the

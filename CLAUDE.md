@@ -32,7 +32,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   a case either side of the door (`irish-gaeilge`, nine; `irish-scealta`, novels and stories, nine) and a stand for learners
   (`irish-foghlaim`, three; `STAND`, `buildStand`) under a chart of the old dotted letters and spellings (`CHART`; its card links to
   Teanglann). Thirteen are proofread texts from the old many-languaged Wikisource (`ga` in `WIKISOURCE_LANGUAGES`, host
-  wikisource.org; `cleanIrish` takes out page numbers and its volunteers' spelling lists; vocabularies are kept). Notes are in English.
+  wikisource.org; `cleanIrish` takes out page numbers and its volunteers' spelling lists, and An t-Oileánach's foreword, whose editor died in 1964). Notes are in English.
   Both cases are full. Not to be had: Dúil (in copyright), Jimín Mháire Thaidhg (in copyright in Ireland), and a clean text of Cúirt an
   Mheán Oíche or Tóraíocht Dhiarmada agus Ghráinne (only scans in Gaelic type, which machines read badly). The room was refitted the
   same day (`irish` in room-refit.js) and its ogham stone moved past the second case. `irish-books.test.cjs` checks texts, notes and chart.
