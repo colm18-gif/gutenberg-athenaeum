@@ -1,7 +1,7 @@
 // Written by scripts/daily-room.mjs (the nightly "Room of the Day" workflow): the checked book lists for the
 // days around today, keyed by the schedule date in data/daily-rooms.js. Do not edit by hand.
 window.ATHENAEUM_DAILY_RESOLVED={
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "days": {
   "2026-09-25": {
    "books": [
@@ -718,57 +718,57 @@ window.ATHENAEUM_DAILY_RESOLVED={
    ],
    "missing": []
   },
-  "2026-11-01": {
+  "2026-10-08": {
    "books": [
     {
-     "id": 614,
-     "title": "Across the Plains, with Other Memories and Essays",
-     "author": "Robert Louis Stevenson"
+     "id": 21,
+     "title": "Aesop's Fables",
+     "author": "Aesop"
     },
     {
-     "id": 3020,
-     "title": "Table-Talk",
-     "author": "William Hazlitt"
+     "id": 50316,
+     "title": "The Fables of La Fontaine",
+     "author": "Jean de La Fontaine"
     },
     {
-     "id": 1022,
-     "title": "Walking",
-     "author": "Henry David Thoreau"
+     "id": 2781,
+     "title": "Just So Stories",
+     "author": "Rudyard Kipling"
     },
     {
-     "id": 29220,
-     "title": "Monday or Tuesday",
-     "author": "Virginia Woolf"
+     "id": 6438,
+     "title": "Fables for the Frivolous",
+     "author": "Guy Wetmore Carryl"
     },
     {
-     "id": 7952,
-     "title": "The Pleasures of Life",
-     "author": "John Lubbock"
+     "id": 58585,
+     "title": "The Prophet",
+     "author": "Kahlil Gibran"
     },
     {
-     "id": 470,
-     "title": "Heretics",
-     "author": "G. K. Chesterton"
+     "id": 1597,
+     "title": "Hans Andersen's Fairy Tales",
+     "author": "H. C. Andersen"
     },
     {
-     "id": 1293,
-     "title": "Sesame and Lilies",
-     "author": "John Ruskin"
+     "id": 25322,
+     "title": "Fables in Slang",
+     "author": "George Ade"
     },
     {
-     "id": 443,
-     "title": "The Love Affairs of a Bibliomaniac",
-     "author": "Eugene Field"
+     "id": 2591,
+     "title": "Grimms' Fairy Tales",
+     "author": "Jacob Grimm"
     },
     {
-     "id": 386,
-     "title": "Virginibus Puerisque, and Other Papers",
-     "author": "Robert Louis Stevenson"
+     "id": 374,
+     "title": "Fantastic Fables",
+     "author": "Ambrose Bierce"
     },
     {
-     "id": 17508,
-     "title": "Certain Personal Matters",
-     "author": "H. G. Wells"
+     "id": 5616,
+     "title": "The Madman: His Parables and Poems",
+     "author": "Kahlil Gibran"
     }
    ],
    "missing": []
