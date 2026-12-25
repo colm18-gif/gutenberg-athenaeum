@@ -1847,6 +1847,10 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   rooms' own lamps are whiter and brighter. Rugs are cut into squares, since a rug of two triangles drew one of them blank underfoot.
   Refitted walls carry `userData.wall`, or `dressExitDoors` hides them (the office had lost the wall round its door).
   Rooms with a look of their own (the cinema, the Map Room, the kitchens, the Poe Room) were left alone.
+  The Long Corridor and its north branch the same day (`corridor` in `LOOKS`; the owner's wish: it was all dark brown): pale stone
+  walls, the ivory coffers, walnut boards, the hall's woods (the doors, bottle shelf and frames hung there for good are in
+  `publicFinish`'s bounds), an inky blue runner (`drawRunner`) and whiter, brighter lamps (`LAMP`), no more of them. It calls
+  `refit` before `mergeStatic`, which leaves the walls out; keep the lamps low enough for the carved screen at the end to glow.
 - The Grand Hall has no columns (all sixteen were taken out on 14 November 2026, at the owner's wish: they cluttered the
   floor and half blocked the Gastronomic Athenaeum's door). Don't put them back; hang things on the walls instead.
 - Doors come from the shared kit in `library-doors.js`. A room behind a door is given `doorKit` and hangs both sides of
