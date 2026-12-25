@@ -1964,7 +1964,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   they passed; a barometer that brings snow, rain, fog or fair weather indoors; and a crate marked BOOTS with an Adélie penguin
   in it, out for good once found (`athenaeum-anteroom-stowaway`; `?stowaway`), who comes when sung to and keeps to `SPOTS` and
   `HOP`. No lights added, only the rooms' own brightened. Every quotation is checked by the test.
-- The four memory rooms furnished (`memory-rooms.js`, `memory-rooms.test.cjs`, 24 December 2026, the owner's wish: they were the plainest
+- The four memory rooms furnished (`memory-rooms.js`, `memory-rooms-furnished.test.cjs`, 24 December 2026, the owner's wish: they were the plainest
   rooms left). game.js's `buildMemoryRooms` still builds the shells, shelves, desks, doors and cobwebs (`memoryShell` hands back its walls,
   floor and ceiling; the desks take `publicFinish`'s woods) and calls `furnishLate(room.key)`; late-rooms.js's workshop builds what is here (type
   `late-room`), ticked only in the room the reader is in. Links: `?room=names-in-the-dust`, `longer-silence`, `still-waiting`, `what-was-kept`.

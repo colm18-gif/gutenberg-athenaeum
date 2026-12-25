@@ -9,7 +9,7 @@
 //     sign; put back, they leave Henry James's The Beast in the Jungle.
 //   What Was Kept: six trays, each with what is left of a book that was lost, and a seventh that sticks until all six have
 //     been seen: Sir Thomas Browne's catalogue of a library that does not exist. A small railway carries books round the wall.
-// No lights are added and no files are fetched. memory-rooms.test.cjs checks every quotation, and the ways through.
+// No lights are added and no files are fetched. memory-rooms-furnished.test.cjs checks every quotation, and the ways through.
 (function(){
   'use strict';
   const PERIOD=window.ATHENAEUM_PERIOD||{colour:c=>c,print:d=>d};
