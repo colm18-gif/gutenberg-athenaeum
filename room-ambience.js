@@ -299,6 +299,7 @@
       'periodicals-room':{beds:[['air',.02]],ticks:[[1,'tock',.028]],events:[['rustle',.8,.045],...READERS(.8)]},
       'learners-room':{beds:[['air',.035]],events:[['rustle',1.6,.035],['creak',.5,.04],...READERS(.8)]},
       // The International Wing: a quiet reading room, pages turning at the long table.
+      polish:{beds:[['fire',.05],['air',.03]],ticks:[[1.2,'tock',.03]],events:[['rustle',.9,.035],['creak',.5,.035]]},
       'international-wing':{beds:[['air',.03]],events:[['rustle',1.3,.04],['creak',.4,.035]]},
       boathouse:{beds:[['waves',.08],['air',.03]],events:[['creak',1.4,.06],['drip',3,.035]]},
       'crusoe-island':{beds:[['waves',.08],['wind',.05],['pebbles',.3]],events:[['gull',1.4,.05],['bird',2.5,.04]]},

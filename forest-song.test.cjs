@@ -124,8 +124,9 @@ test('the Ukrainian room speaks English too: every note has an English rendering
   const c={window:{}};vm.runInNewContext(fs.readFileSync('data/new-books-wing.js','utf8'),c);
   const ukrainian=c.window.ATHENAEUM_NEW_BOOKS_WING.filter(e=>e[4]==='ukrainian'),en=c.window.ATHENAEUM_NOTES_EN;
   for(const [,title] of ukrainian)assert(en[title]&&/^[A-Z0-9“]/.test(en[title])&&en[title].split(/(?<=[a-z0-9”’)][.!?][”’]?)\s+(?=[A-Z“0-9])/).length>=3,`${title} has an English note`);
-  assert.equal(Object.keys(en).length,ukrainian.length,'and no note for a book that is not there');
-  assert.match(game,/const english=wingRoom==='ukrainian'&&window\.ATHENAEUM_NOTES_EN\?\.\[bm\.userData\.book\.title\]/,'shown after the Ukrainian');
+  const polish=c.window.ATHENAEUM_NEW_BOOKS_WING.filter(e=>/^polish/.test(e[4]));for(const [,title] of polish)assert(en[title]?.length>120,`${title} has an English note`);
+  assert.equal(Object.keys(en).length,ukrainian.length+polish.length,'and no note for a book that is not there');
+  assert.match(game,/const english=\(wingRoom==='ukrainian'\|\|wingRoom==='polish'\)&&window\.ATHENAEUM_NOTES_EN\?\.\[bm\.userData\.book\.title\]/,'shown after the Ukrainian');
   assert.match(fs.readFileSync('scripts/book-pages.mjs','utf8'),/The librarian’s note, in English/,'and on the book pages');
   assert.match(wing,/lecternSub:'Tonight’s book'/);assert.match(wing,/\(The Ukrainian Reading Room: Ukrainian classics, each with a librarian’s note in Ukrainian and English\./);
   // The window's words are Shevchenko's, in the library's own Kobzar.
