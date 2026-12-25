@@ -51,6 +51,8 @@ export const SOUNDS = [
   // those are the library's own (the room's surf is Pitcairn's recording, further off; the gecko is synthesised). It
   // has one Tahitian song in the public domain: Ute, sung by Tefanake, Reia and Moratai on a Mareva record of 1950,
   // heard now and then from along the shore.
+  // The trumpet call from St Mary's tower in Kraków, for the window of the Polish Reading Room (25 December 2026).
+  { key: 'polish-hejnal', room: 'polish', file: 'Cracow trumpet signal.ogg', start: 0, length: 60, kbps: 48 },
   { key: 'tahiti-ute', room: 'tahiti', file: 'Ute (1950).ogg', start: 4, length: 45, kbps: 40 },
   // The library ladder (13 December 2026): Commons has no library ladder. Its ride is the wheels of a hand-lever rail
   // trolley in a railway depot (recorded for Work With Sounds), played a little faster, and the

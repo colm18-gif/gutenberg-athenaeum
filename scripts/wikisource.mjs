@@ -207,9 +207,20 @@ export function cleanIrish(body,say=()=>{}){
   return body.split('\n').map(line=>irishGloss(line.trim())?(say(line.trim()),''):line.replace(/\s*\[ ?(?:page|[ivxlc]+|\d+) ?\]\s*/gi,' ').replace(/➰/g,'').replace(/ {2,}/g,' ').trim()).join('\n').replace(/\n{3,}/g,'\n\n').trim();
 }
 
+// Polish pages (25 December 2026): the names of other languages' Wikisources run into the first line, a printed book's
+// contents come through as rows of numerals, and scans have the Russian censor's stamp. The Faraon of 1935 opens with its
+// editor's remarks, which are not Prus's.
+const POLISH_LINKS=/^(?:(?:English|Esperanto|español|français|русский|українська|беларуская|čeština|עברית|português|Deutsch|Latina|italiano|magyar|lietuvių|slovenčina|svenska|Nederlands|suomi)\s*|[\p{L} ]{3,40} \(wyd\. \d{4}\)\s*)+/u;
+export function cleanPolish(body,title=''){
+  body=body.trim().replace(POLISH_LINKS,'');
+  if(title==='Faraon')body=body.replace(/\n[^\n]*„Faraona“ Prus skończył[\s\S]*?\n(?=\s*WSTĘP)/,'\n\n');
+  return body.split('\n').filter(l=>{const s=l.trim();return !(/^(?:[IVXLC]+|Tom [IVX]+|TOM [IVX]+)(?:\s*[•—|]?\s*(?:[IVXLC]+|Tom [IVX]+|TOM [IVX]+))+$/.test(s)||/^Дозволено/.test(s)||/^Варшава,? \d/.test(s)||/^Skan zawiera grafikę/.test(s)||/^[¤❀✽פּ\s•]+$/.test(s)&&s)}).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+
 // The kept text: a Gutenberg-like header (so the rest of the library can read it) and Wikisource's credit.
 export function wikisourceText({title,author,lang='uk',page,url,body}){
   const L=WIKISOURCE_LANGUAGES[lang];if(lang==='ga'){const out=[];body=cleanIrish(body,l=>out.push(l));if(out.length)console.log(`  spelling list left out of ${title}: ${[...new Set(out)].join(' | ')}`)}
+  if(lang==='pl')body=cleanPolish(body,title);
   return `Title: ${title}\nAuthor: ${author}\nLanguage: ${L.name}\nSource: Wikisource, ${url}\nRights: Public domain. Transcribed and proofread by the contributors to ${L.host}.\n\n`+
     `*** START OF THE WIKISOURCE TEXT: ${title.toUpperCase()} ***\n\n${L.credit}\n\n${body}\n\n*** END OF THE WIKISOURCE TEXT ***\n`;
 }

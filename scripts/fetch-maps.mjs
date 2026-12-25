@@ -81,6 +81,14 @@ export const MAPS = [
 //   his Raim Fortification: View from the Shipyard on the Syr Darya (1848), drawn in exile on the Aral expedition (Commons
 //   calls it a self-portrait; the Ukrainian Book Institute gave its Ukrainian title); Pymonenko's Ukrainian Night (1905).
 export const PICTURES = [
+  // The Polish Reading Room (polish-room.js, 25 December 2026): Copernicus, the szopka, the trumpeter, and the wall of Ireland and Poland.
+  { key: 'polish-copernicus', file: 'Jan Matejko-Astronomer Copernicus-Conversation with God.jpg', minSize: 700 },
+  { key: 'polish-strzelecki', file: 'Paweł Edmund Strzelecki 1.jpg', minSize: 300 },
+  { key: 'polish-markievicz', file: 'Kazimierz Dunin-Markiewicz.jpg', minSize: 300 },
+  { key: 'polish-tadeusz-1834', file: 'Pan Tadeusz - title page 1834 (93691847) (cropped).jpg', minSize: 500 },
+  { key: 'polish-field', file: 'John field.jpg', minSize: 700 },
+  { key: 'polish-szopka-oldest', file: 'Najstarsza szopka krakowska (24264 mek ).jpg', minSize: 700 },
+  { key: 'polish-hejnal-1913', file: 'Hejnalista z wieży mariackiej w Krakowie (1913).jpg', minSize: 700 },
   { key: 'shevchenko-kateryna', files: ['Шевченко Т. Г. Катерина. 1842.jpg', 'Image-Shevchenko Kateryna Olia 1842 large.jpg', 'Kateryna (Taras Shevchenko).jpg'], search: 'Shevchenko Kateryna 1842 painting' },
   { key: 'shevchenko-1848', file: '1848 - 201 - Self-portrait at the Syr Darya bank. Rayim, June 1848, Taras Shevchenko.jpg', search: 'Shevchenko self-portrait 1848' },
   { key: 'pymonenko-night', file: 'Mykola Pymonenko-Ukrayinska nich.jpg', search: 'Pymonenko Ukrainian night 1905' },

@@ -238,12 +238,12 @@
   const isHolodomorDay=(date=new Date())=>{const day=holodomorDay(date.getFullYear());return date.getMonth()===10&&date.getDate()===day.getDate()};
   const askedFor=word=>typeof location!=='undefined'&&new RegExp(`(?:^|[?&])${word}(?:[=&]|$)`).test(location.search||'');
   const ROOMS={
-    // The wing's own lobby, through the Grand Hall's door: no shelves, but a great globe with the seven languages marked,
+    // The wing's own lobby, through the Grand Hall's door: no shelves, but a great globe with the eight languages marked,
     // an atlas, pennants in every room's colours, and a door to each reading room. The Ukrainian door faces the way in.
-    hub:{cx:-470,cz:66,w:24,d:18,h:7,hub:true,sign:'THE INTERNATIONAL WING',sub:'Bienvenidos · Bem-vindos · Bienvenue · 歡迎 · Salvete · Benvenuti · Ласкаво просимо',font:`Georgia,${CJK}`,
-      card:['The International Wing','Seven reading rooms, seven languages, a door to each: Spanish and French on the north wall either side of the Ukrainian, Portuguese and Latin to the west, Chinese and Italian to the east. Every book in them has a note from the librarian in its own language.'],
+    hub:{cx:-470,cz:66,w:24,d:18,h:7,hub:true,sign:'THE INTERNATIONAL WING',sub:'Bienvenidos · Bem-vindos · Bienvenue · 歡迎 · Salvete · Benvenuti · Witajcie · Ласкаво просимо',font:`Georgia,${CJK}`,
+      card:['The International Wing','Eight reading rooms, eight languages, a door to each: Spanish, Polish, Ukrainian and French on the north wall, Portuguese and Latin to the west, Chinese and Italian to the east. Every book in them has a note from the librarian in its own language.'],
       shade:0x6a4a2a,tiles:'roman',
-      welcome:()=>'The International Wing. Seven doors, seven languages: the Ukrainian Reading Room straight ahead between the sunflowers, the Spanish and French either side of it, the Portuguese and Latin to your left, the Chinese and Italian to your right.',
+      welcome:()=>'The International Wing. Eight doors, eight languages: the Ukrainian Reading Room straight ahead between the sunflowers, the Polish to the left of it under a paper cut-out, the Spanish and French at either end, the Portuguese and Latin to your left, the Chinese and Italian to your right.',
       note:'The librarian’s note',seat:['A chair','Sit a while.']},
     spanish:{cx:-410,cz:100,w:24,d:15,h:6,language:'es',sign:'SALA DE LECTURA EN ESPAÑOL',sub:'The Spanish Reading Room · El ala internacional',
       card:['Sala de lectura en español','Clásicos de España, de América y de Filipinas, cada uno con una nota de la bibliotecaria. El libro de la noche está en el atril. (The Spanish Reading Room: classics from Spain, the Americas and the Philippines.)'],
@@ -278,6 +278,12 @@
       lectern:'IL LIBRO DELLA SERA',shade:0x2f5a34,tiles:'maiolica',
       welcome:pick=>`Sala di lettura in italiano. Benvenuti: classici in italiano, ciascuno con una nota della bibliotecaria.${pick?` Sul leggio stasera: ${pick.title}.`:''} (The International Wing: the Italian Reading Room.)`,
       note:'La nota della bibliotecaria',seat:['Una sedia accanto al tavolo','Si sieda e legga un libro di questa sala. (Sit and read a book from this room.)']},
+    // The Polish Reading Room (25 December 2026, the owner's wish): polish-room.js has what is in it.
+    polish:{cx:-530,cz:164,w:24,d:15,h:6,language:'pl',sign:'CZYTELNIA POLSKA',sub:'The Polish Reading Room · Skrzydło międzynarodowe',
+      card:['Czytelnia polska','Klasyka po polsku, od Kochanowskiego i Mickiewicza po Reymonta i Schulza, każda książka z notatką bibliotekarki po polsku i po angielsku. A na ścianie i na półkach: Irlandia. (The Polish Reading Room: classics in Polish, each with a note in Polish and English, and what Poland and Ireland have had to do with one another.)'],
+      lectern:'KSIĄŻKA WIECZORU',lecternSub:'Tonight’s book',shade:0x9a3a44,tiles:'wycinanka',window:true,english:'polish-english',
+      welcome:pick=>`Czytelnia polska. Witajcie: klasyka po polsku, każda książka z notatką bibliotekarki.${pick?` Na pulpicie dziś wieczorem: ${pick.title}.`:''} (The Polish Reading Room, in Kraków on a winter night. The window opens, and on the wall across from it are the Irish in Poland and the Poles in Ireland.)`,
+      note:'Notatka bibliotekarki',seat:['Krzesło przy stole','Usiądź i poczytaj książkę z tej czytelni. (Sit and read a book from this room.)']},
     ukrainian:{cx:-530,cz:102.5,w:24,d:20,h:6,language:'uk',sign:'УКРАЇНСЬКА ЧИТАЛЬНЯ',sub:'The Ukrainian Reading Room · Міжнародне крило',
       card:['Українська читальня','Класика українською мовою, від Котляревського й Шевченка до Лесі Українки, Франка й Коцюбинського, кожна книжка з приміткою бібліотекарки. Тексти з Вікіджерел, суспільне надбання. (The Ukrainian Reading Room.)'],
       lectern:'КНИЖКА ВЕЧОРА',lecternSub:'Tonight’s book',shade:0x2b5aa8,tiles:'vyshyvanka',memorial:MEMORIAL,boot:'Княжна',children:CHILDREN,older:OLDER,annex:CHILDREN_ROOM,bay:BAY,visitors:[11,1],window:true,stacks:STACKS,
@@ -293,7 +299,7 @@
     // wall (room: the room a door opens on, when it is not its key; from: the room a door is in, when it is not the lobby).
     const ROOM=ROOMS.hub,HUB=ROOMS.hub,NORTH=HUB.cz-HUB.d/2+.2,WEST=HUB.cx-HUB.w/2+.2,EAST=HUB.cx+HUB.w/2-.2,
       // A door's `yaw` is the way a reader faces coming back out of it; `wall` says which wall of the lobby it is hung in.
-      ROOM_DOORS={ukrainian:{x:HUB.cx,z:NORTH,yaw:Math.PI,wall:'north'},spanish:{x:HUB.cx-7,z:NORTH,yaw:Math.PI,wall:'north'},french:{x:HUB.cx+7,z:NORTH,yaw:Math.PI,wall:'north'},
+      ROOM_DOORS={ukrainian:{x:HUB.cx,z:NORTH,yaw:Math.PI,wall:'north'},polish:{x:HUB.cx-3.85,z:NORTH,yaw:Math.PI,wall:'north'},spanish:{x:HUB.cx-7,z:NORTH,yaw:Math.PI,wall:'north'},french:{x:HUB.cx+7,z:NORTH,yaw:Math.PI,wall:'north'},
         portuguese:{x:WEST,z:HUB.cz-3.6,yaw:Math.PI/2,wall:'west'},latin:{x:WEST,z:HUB.cz+3.6,yaw:Math.PI/2,wall:'west'},
         chinese:{x:EAST,z:HUB.cz-3.6,yaw:-Math.PI/2,wall:'east'},italian:{x:EAST,z:HUB.cz+3.6,yaw:-Math.PI/2,wall:'east'},
         'italian-latin':{room:'italian',from:'latin',x:ROOMS.latin.cx+ROOMS.latin.w/2-.2,z:ROOMS.latin.cz,yaw:-Math.PI/2}};
@@ -304,7 +310,7 @@
     let time=0,lamps=null;
     const languageRooms=furnishing&&window.createLanguageRooms?.({THREE,canvasTexture,showNotice,tone,registerSeat,storage,cjk:CJK,...furnishing})||null;
     const built={},lastNeeded=Object.fromEntries(Object.keys(ROOMS).map(key=>[key,-1e9]));
-    const doorData={type:'intl-door',title:'The International Wing',author:'Clásicos en español · Clássicos em português · Classiques en français · 中文經典 · Libri Latini · Classici italiani · Українська класика. Each book with a note from the librarian in its own language.',action:'ENTER'};
+    const doorData={type:'intl-door',title:'The International Wing',author:'Clásicos en español · Clássicos em português · Classiques en français · 中文經典 · Libri Latini · Classici italiani · Klasyka polska · Українська класика. Each book with a note from the librarian in its own language.',action:'ENTER'};
     function add(geometry,material,x,y,z,parent){const m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);parent.add(m);return m}
     // Sunflowers in a tall blue-glazed jar, standing on the floor: by the Grand Hall's door to the wing and either side of the
     // Ukrainian room's door, so the way there can be seen from across the hall. Materials and geometry are shared and kept.
@@ -330,8 +336,8 @@
     // Florentine green under a della Robbia roundel to the Italian.
     const DOOR_LOOKS={spanish:{color:0x1f3350,glazed:true,fanColor:0xd9923a},portuguese:{color:0x1f4a33,glazed:true,fanColor:0xffc978},
       french:{color:0x1f3160,glazed:true,fanColor:0xffd48a},chinese:{color:0x5a1c1a,plain:true,fanlight:false,cornice:false},latin:{color:()=>stone('leaf',0x8c8272),fanlight:false,cornice:false},
-      ukrainian:{color:0x1f4f9a,glazed:true,fanColor:0xffc93a},italian:{color:0x2b4a2c,fanlight:false},hub:{color:0x3b2616,glazed:true,fanColor:0xd9923a}};
-    const EXIT_LABELS={hub:'THE GRAND HALL',spanish:'EL ALA INTERNACIONAL',portuguese:'A ALA INTERNACIONAL',french:'L’AILE INTERNATIONALE',chinese:'國際館',latin:'EXITVS',italian:'USCITA',ukrainian:'МІЖНАРОДНЕ КРИЛО'};
+      ukrainian:{color:0x1f4f9a,glazed:true,fanColor:0xffc93a},italian:{color:0x2b4a2c,fanlight:false},polish:{color:0xc9c2ac,plain:true,fanColor:0xffc978},hub:{color:0x3b2616,glazed:true,fanColor:0xd9923a}};
+    const EXIT_LABELS={hub:'THE GRAND HALL',spanish:'EL ALA INTERNACIONAL',portuguese:'A ALA INTERNACIONAL',french:'L’AILE INTERNATIONALE',chinese:'國際館',latin:'EXITVS',italian:'USCITA',polish:'WYJŚCIE',ukrainian:'МІЖНАРОДНЕ КРИЛО'};
     let lacquer=null;const stones={},stone=(key,color)=>stones[key]||(stones[key]=new THREE.MeshStandardMaterial({color,roughness:.9}));
     const FRAMES={chinese:()=>lacquer||(lacquer=new THREE.MeshStandardMaterial({color:0x2a0d0a,roughness:.45})),latin:()=>stone('dressed',0xa89b84)};
     const through=(data,go)=>doorKit&&data.kit?doorKit.pass(data.kit,data,go):go();
@@ -389,6 +395,7 @@
           c.fillRect(-14,4,28,6);c.beginPath();c.moveTo(-6,10);c.lineTo(6,10);c.lineTo(0,26);c.closePath();c.fill();c.restore()},256,256));
         part(new THREE.CircleGeometry(.36,28),own(new THREE.MeshStandardMaterial({map:roundel,roughness:.35})),0,4.3,.06);
         part(new THREE.TorusGeometry(.37,.035,6,28),own(new THREE.MeshStandardMaterial({color:0xb8865a,roughness:.6})),0,4.3,.05)}
+      if(key==='polish')window.ATHENAEUM_POLISH_ROOM?.door({THREE,canvasTexture,own,part,leaf});
       if(key!=='spanish'&&key!=='portuguese'&&key!=='ukrainian'&&key!=='italian')doorKit.drawAfterPortal(leaf)}
     const dayNumber=()=>Math.floor(Date.parse(today().toISOString().slice(0,10)+'T12:00:00Z')/86400000);
     function plaque(text,sub,w,h,dark='#1d2a3d',font='Georgia'){return canvasTexture((c,W,H)=>{c.fillStyle=dark;c.fillRect(0,0,W,H);c.strokeStyle='#d7ae60';c.lineWidth=6;c.strokeRect(5,5,W-10,H-10);c.fillStyle='#ffe2a0';c.textAlign='center';
@@ -404,6 +411,7 @@
     // round window.
     function tileTexture(kind){return canvasTexture((c,W,H)=>{
       if(kind==='vyshyvanka'){stitchMotif(c,W,H);return}
+      if(kind==='wycinanka'){window.ATHENAEUM_POLISH_ROOM?.tile(c,W,H);return}
       if(kind==='maiolica'){c.fillStyle='#f3ead2';c.fillRect(0,0,W,H);c.strokeStyle='#23457a';c.lineWidth=5;c.strokeRect(3,3,W-6,H-6);
         // Maiolica, as from Deruta or Faenza: four ochre petals edged in blue, round a blue heart, with green leaves between.
         c.save();c.translate(W/2,H/2);for(let k=0;k<4;k++){c.rotate(Math.PI/2);c.fillStyle='#e0a02a';c.strokeStyle='#23457a';c.lineWidth=3;c.beginPath();c.ellipse(0,-W*.2,W*.11,W*.19,0,0,Math.PI*2);c.fill();c.stroke();
@@ -438,7 +446,7 @@
     // Where each language is spoken, marked on the lobby's globe in the colour of its room's door: [label, lon, lat, colour].
     const SPOKEN=[['Español',-3.7,40.4,'#c8102e'],['Español',-99,19.4,'#c8102e'],['Español',-58.4,-34.6,'#c8102e'],['Español',-74,4.7,'#c8102e'],['Español',121,14.6,'#c8102e'],
       ['Português',-9.1,38.7,'#2f8f4e'],['Português',-47,-15.8,'#2f8f4e'],['Português',32.6,-25.9,'#2f8f4e'],['Français',2.35,48.85,'#2a5bd7'],['Français',-71.2,46.8,'#2a5bd7'],['Français',-17.4,14.7,'#2a5bd7'],
-      ['中文',112,33,'#c0392b'],['Latina',12.5,41.9,'#8a6a2a'],['Italiano',11.25,44.5,'#2b8a3e'],['Українська',30.5,50.45,'#1f4f9a']];
+      ['中文',112,33,'#c0392b'],['Latina',12.5,41.9,'#8a6a2a'],['Italiano',11.25,44.5,'#2b8a3e'],['Polski',19.9,50.06,'#b03040'],['Українська',30.5,50.45,'#1f4f9a']];
     // Each door off the lobby: its sign (text, sub-line, font) and its card.
     const HUB_DOORS={
       ukrainian:['УКРАЇНСЬКА ЧИТАЛЬНЯ','Заходьте · The Ukrainian Reading Room','Georgia','Українська читальня','Класика українською мовою, кожна книжка з приміткою бібліотекарки українською й англійською. (The Ukrainian Reading Room: every note in Ukrainian and English.)'],
@@ -447,7 +455,8 @@
       portuguese:['SALA DE LEITURA EM PORTUGUÊS','Entre · The Portuguese Reading Room','Georgia','Sala de leitura em português','Clássicos em português, cada um com uma nota da bibliotecária. (The Portuguese Reading Room.)'],
       latin:['CONCLAVE LATINVM','Intrate · The Latin Reading Room','Georgia','Conclave Latinum','The Latin Reading Room: the Romans in their own words. (Intrate.)'],
       chinese:['中文閱覽室','請進 · The Chinese Reading Room',CJK,'中文閱覽室','中文經典，每一本都附有館員的短評。(The Chinese Reading Room.)'],
-      italian:['SALA DI LETTURA IN ITALIANO','Entrate · The Italian Reading Room','Georgia','Sala di lettura in italiano','Classici in italiano, ciascuno con una nota della bibliotecaria. (The Italian Reading Room.)']};
+      italian:['SALA DI LETTURA IN ITALIANO','Entrate · The Italian Reading Room','Georgia','Sala di lettura in italiano','Classici in italiano, ciascuno con una nota della bibliotecaria. (The Italian Reading Room.)'],
+      polish:['CZYTELNIA POLSKA','Zapraszamy · The Polish Reading Room','Georgia','Czytelnia polska','Klasyka po polsku, każda książka z notatką bibliotekarki. (The Polish Reading Room: Kraków on a winter night, and what Poland and Ireland have had to do with one another.)']};
     function buildHub({cx,cz,w,d,h,box,own,mark,root,block,room}){
       const FACING={north:0,west:Math.PI/2,east:-Math.PI/2},INTO={north:[0,1],west:[1,0],east:[-1,0]};
       for(const [key,[text,sub,font,title,author]] of Object.entries(HUB_DOORS)){
@@ -468,7 +477,7 @@
         const kidSign=add(own(new THREE.PlaneGeometry(1.5,.36)),own(new THREE.MeshStandardMaterial({map:own(plaque('ДИТЯЧА КІМНАТА','The Children’s Room',520,124,'#1f4f9a')),roughness:.8,emissive:0x2a3a58,emissiveIntensity:.35})),kx,2.55,door.z+.14,root);mark(kidSign,kd);
         block(kx,door.z+.3,1.4,.6)}
       // The great globe, to the left of the way in (so nothing stands between the reader and the Ukrainian door), on a
-      // wooden stand under a brass meridian, turning slowly, the seven languages marked.
+      // wooden stand under a brass meridian, turning slowly, the eight languages marked.
       const gx=cx-5,gz=cz+1.4,R=1.05,land=window.ATHENAEUM_LAND||[];
       const globeMap=own(canvasTexture((c,W,H)=>{const sea=c.createLinearGradient(0,0,0,H);sea.addColorStop(0,'#4e6670');sea.addColorStop(.5,'#5f7a80');sea.addColorStop(1,'#4b6068');c.fillStyle=sea;c.fillRect(0,0,W,H);
         const at=([lon,lat])=>[(lon+180)/360*W,(90-lat)/180*H];
@@ -478,12 +487,12 @@
         for(const [label,lon,lat,colour] of SPOKEN){const [x,y]=at([lon,lat]),big=label==='Українська';
           c.fillStyle=colour;c.beginPath();c.arc(x,y,big?13:9,0,Math.PI*2);c.fill();if(big){c.fillStyle='#ffd700';c.beginPath();c.arc(x,y,13,0,Math.PI);c.fill()}
           c.strokeStyle='#2a1c10';c.lineWidth=2;c.beginPath();c.arc(x,y,big?13:9,0,Math.PI*2);c.stroke();
-          c.font=`bold ${big?34:26}px Georgia, ${CJK}`;c.lineWidth=6;c.strokeStyle='rgba(245,236,210,.9)';const dy=label==='Latina'?34:-14;c.strokeText(label,x,y+dy);c.fillStyle='#2a1c10';c.fillText(label,x,y+dy)}
+          c.font=`bold ${big?34:26}px Georgia, ${CJK}`;c.lineWidth=6;c.strokeStyle='rgba(245,236,210,.9)';const dy=label==='Latina'?34:label==='Polski'?-46:-14;c.strokeText(label,x,y+dy);c.fillStyle='#2a1c10';c.fillText(label,x,y+dy)}
       },2048,1024));
       box(.5,.12,.5,MAT.darkWood,gx,.06,gz);add(own(new THREE.CylinderGeometry(.07,.12,.82,10)),MAT.darkWood,gx,.53,gz,root);
       add(own(new THREE.CylinderGeometry(1.25,1.25,.06,36,1,true)),MAT.brass,gx,1.9,gz,root);
       const tilt=new THREE.Group();tilt.position.set(gx,1.9,gz);tilt.rotation.z=.41;root.add(tilt);
-      const globeCard={type:'intl-card',title:'The globe',author:'The seven languages of the wing, marked where they are spoken: Español, Português, Français, 中文, Latina, Italiano, Українська. A door for each of them stands round this room.',action:'LOOK'};
+      const globeCard={type:'intl-card',title:'The globe',author:'The eight languages of the wing, marked where they are spoken: Español, Português, Français, 中文, Latina, Italiano, Polski, Українська. A door for each of them stands round this room.',action:'LOOK'};
       mark(add(own(new THREE.TorusGeometry(R+.07,.03,6,40)),MAT.brass,0,0,0,tilt),globeCard);
       const spin=new THREE.Group();tilt.add(spin);spin.rotation.y=-1.1;
       mark(add(own(new THREE.SphereGeometry(R,40,24)),own(new THREE.MeshStandardMaterial({map:globeMap,roughness:.5,metalness:.05})),0,0,0,spin),globeCard);
@@ -497,8 +506,8 @@
       const ax=cx+5,az=cz+3.2,atlas=new THREE.Group();atlas.position.set(ax,0,az);atlas.rotation.y=Math.PI*.82;root.add(atlas);
       box(.5,1.0,.4,MAT.darkWood,0,.5,0,atlas);const top=box(1.3,.05,.8,MAT.darkWood,0,1.05,0,atlas);top.rotation.x=-.28;
       const welcome=own(canvasTexture((c,W,H)=>{c.fillStyle='#efe4c8';c.fillRect(0,0,W,H);c.fillStyle='#3a2a18';c.textAlign='center';c.font='bold 30px Georgia';c.fillText('THE INTERNATIONAL WING',W/2,60);
-        c.font=`28px Georgia, ${CJK}`;['Bienvenidos','Bem-vindos','Bienvenue','歡迎','Salvete','Benvenuti','Ласкаво просимо'].forEach((word,i)=>c.fillText(word,W/2,130+i*52));c.font='italic 22px Georgia';c.fillText('seven doors, seven languages',W/2,H-36)},512,560));
-      const atlasCard={type:'intl-card',title:'An atlas',author:'Open at the world, and at a page that says welcome in each of the wing’s languages: Bienvenidos, Bem-vindos, Bienvenue, 歡迎, Salvete, Benvenuti, Ласкаво просимо.',action:'READ'};
+        c.font=`28px Georgia, ${CJK}`;['Bienvenidos','Bem-vindos','Bienvenue','歡迎','Salvete','Benvenuti','Witajcie','Ласкаво просимо'].forEach((word,i)=>c.fillText(word,W/2,124+i*47));c.font='italic 22px Georgia';c.fillText('eight doors, eight languages',W/2,H-36)},512,560));
+      const atlasCard={type:'intl-card',title:'An atlas',author:'Open at the world, and at a page that says welcome in each of the wing’s languages: Bienvenidos, Bem-vindos, Bienvenue, 歡迎, Salvete, Benvenuti, Witajcie, Ласкаво просимо.',action:'READ'};
       const page=(map,x)=>{const m=add(own(new THREE.PlaneGeometry(.58,.66)),own(new THREE.MeshStandardMaterial({map,roughness:.85,side:THREE.DoubleSide})),x,1.085,.02,atlas);m.rotation.x=-Math.PI/2-.28;mark(m,atlasCard)};
       page(globeMap,-.3);page(welcome,.3);block(ax,az,1.2,1.2);
       // Pennants strung across the lobby in the colours of the seven rooms' doors.
@@ -1337,7 +1346,7 @@
       const g=new THREE.Group();g.name='international-door';g.position.set(DOOR.x,0,DOOR.z);g.rotation.y=DOOR.yaw;scene.add(g);
       const mark=(object,data)=>{object.userData=data;interactables.push(object);return object};
       // A stone doorcase round the navy door, its lintel cut with the word for books in each of the wing's languages.
-      if(hangWing(g,'spanish',{data:doorData,mark,...(doorKit?.readingRoom?.('THE INTERNATIONAL WING','Seven languages, seven reading rooms')||{}),fanlight:true,fanColor:0x9a6a3a})){
+      if(hangWing(g,'spanish',{data:doorData,mark,...(doorKit?.readingRoom?.('THE INTERNATIONAL WING','Eight languages, eight reading rooms')||{}),fanlight:true,fanColor:0x9a6a3a})){
         for(const side of [-1,1]){add(new THREE.BoxGeometry(.36,4.1,.3),MAT.stone,side*1.52,2.05,.1,g);add(new THREE.BoxGeometry(.5,.18,.38),MAT.stone,side*1.52,4.18,.12,g);add(new THREE.BoxGeometry(.5,.32,.38),MAT.stone,side*1.52,.16,.12,g)}
         add(new THREE.BoxGeometry(3.5,.66,.34),MAT.stone,0,4.6,.12,g);add(new THREE.BoxGeometry(3.8,.12,.44),MAT.stone,0,4.99,.14,g);
         mark(add(new THREE.PlaneGeometry(3.3,.46),new THREE.MeshStandardMaterial({map:carved('LIBROS · LIVROS · LIVRES · 書 · LIBRI · КНИЖКИ',1024,144,`Georgia,${CJK}`),roughness:.9}),0,4.6,.295,g),doorData)}
@@ -1467,7 +1476,7 @@
         const mesh=placeBook(pick,{x:lx,y:1.42,z:lz-.02,yaw:0});mesh.rotation.x=-1.05;mesh.userData.home.quaternion.copy(mesh.quaternion);mesh.userData.featured=true}
       // The way out, back to the lobby (the Italian, back to whichever room the reader came in from: see italianExit).
       const exit=key==='italian'?italianExit({type:'intl-go',action:'RETURN'})
-        :{type:'intl-go',room:'hub',back:key,title:'The International Wing',author:({spanish:'Volver al ala internacional. ',portuguese:'Voltar à ala internacional. ',chinese:'回到國際館。',french:'Retour à l’aile internationale. ',latin:'Redi. ',ukrainian:'Назад до Міжнародного крила. '}[key]||'')+'Back to the International Wing.',action:'RETURN'};
+        :{type:'intl-go',room:'hub',back:key,title:'The International Wing',author:({spanish:'Volver al ala internacional. ',portuguese:'Voltar à ala internacional. ',chinese:'回到國際館。',french:'Retour à l’aile internationale. ',latin:'Redi. ',polish:'Z powrotem do skrzydła międzynarodowego. ',ukrainian:'Назад до Міжнародного крила. '}[key]||'')+'Back to the International Wing.',action:'RETURN'};
       if(!hangWing(root,key,{data:exit,mark,x:cx,z:cz+d/2-.2,yaw:Math.PI,label:EXIT_LABELS[key],own}))plainDoor(cx,cz+d/2-.2,0,DOOR_LOOKS[key].color,exit);
       room.exit=exit;scene.add(root);if(!look)refit?.(root,key,{size:[w,d]});
     }
