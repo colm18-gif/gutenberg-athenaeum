@@ -4395,6 +4395,86 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 39962,
    "words": 161489
   },
+  "Armour & Weapons": {
+   "id": 41676,
+   "words": 27975
+  },
+  "The Armourer and His Craft": {
+   "id": 60767,
+   "words": 71211
+  },
+  "British and Foreign Arms & Armour": {
+   "id": 48573,
+   "words": 84773
+  },
+  "Armour in England": {
+   "id": 44538,
+   "words": 48954
+  },
+  "Ancient Armour and Weapons in Europe": {
+   "id": 46342,
+   "words": 98480
+  },
+  "The Defensive Armour and the Weapons and Engines of War of Mediæval Times": {
+   "id": 59209,
+   "words": 71664
+  },
+  "Spanish Arms and Armour": {
+   "id": 47878,
+   "words": 43752
+  },
+  "The Book of the Sword": {
+   "id": 61751,
+   "words": 160492
+  },
+  "The Theory and Practice of Archery": {
+   "id": 41643,
+   "words": 73634
+  },
+  "The Boy’s Froissart": {
+   "id": 61710,
+   "words": 138950
+  },
+  "The Battaile of Agincourt": {
+   "id": 27770,
+   "words": 33732
+  },
+  "Crécy": {
+   "id": 32196,
+   "words": 21209
+  },
+  "Bayard: the Good Knight Without Fear and Without Reproach": {
+   "id": 11363,
+   "words": 37856
+  },
+  "The Song of Roland": {
+   "id": 391,
+   "words": 32464
+  },
+  "Chronicle of the Cid": {
+   "id": 8491,
+   "words": 121558
+  },
+  "The Talisman": {
+   "id": 1377,
+   "words": 130103
+  },
+  "The Knights of the Cross": {
+   "id": 9473,
+   "words": 218167
+  },
+  "The Defence of Guenevere and Other Poems": {
+   "id": 22650,
+   "words": 30615
+  },
+  "The Armourer’s Prentices": {
+   "id": 9959,
+   "words": 115261
+  },
+  "The White Knight: Tirant Lo Blanc": {
+   "id": 378,
+   "words": 161698
+  },
   "Don Quijote [es]": {
    "id": 2000,
    "words": 383633
@@ -6019,6 +6099,7 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "Bagh O Bahar",
   "The Fireside Sphinx",
   "Meditations on First Philosophy",
+  "Broad-Sword and Single-Stick",
   "Poesías [es]"
  ]
 };
