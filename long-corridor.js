@@ -13,7 +13,7 @@
     'THE INDIAN ROOM':0x603208,'THE LIBRARY\nOF CELSUS':0x2e2a1c,'BRITAIN &\nIRELAND':0x3c0906,'THE PICTURE PALACE':0x34050a,'THE DINOSAUR GALLERY':0x14211d
   });
   window.createLongCorridor=function(options){
-    const {THREE,scene,MAT,player,interactables,canvasTexture,showNotice,playSample,move,analytics,doorKit=null,plan=null,openPlan=null}=options;
+    const {THREE,scene,MAT,player,interactables,canvasTexture,showNotice,playSample,move,analytics,doorKit=null,plan=null,openPlan=null,refit=null}=options;
     const DOOR={x:18.72,z:-24.25,yaw:-Math.PI/2};
     const ROOM={cx:1700,cz:0,w:5,d:24,h:5.2};
     // Six bays a side, four metres each, between pilasters; bay 0 is by the door from the hall, bay 5 at the far (north) end.
@@ -74,6 +74,7 @@
     const WISDOM_SCREEN={x:BRANCH.cx,z:BRANCH.cz-BRANCH.d/2+WALL/2+.02,yaw:0,side:'north',bays:[2,3]};
     const behindScreen=x=>Math.abs(x-WISDOM_SCREEN.x)<3;
     const PRELOAD=7,KEEP=25;
+    const LAMP=14;// it was 5, over brown plaster: too dark to see the doors by
     const LOOK={style:'walnut',width:1.9,height:3.1};
     const through=(data,go)=>doorKit&&data.kit?doorKit.pass(data.kit,data,go):go();
     let root=null,time=0,lastNeeded=-1e9;
@@ -94,10 +95,20 @@
     }
 
     // ---------- the corridor ----------
+    // The runner, in the hall's inky blue (25 December 2026: it was maroon): a border of small flowers between two lines,
+    // and lozenges down the field, in the dull ochre, madder and bone of an old rug.
+    const drawRunner=(c,W,H)=>{c.fillStyle='#1d3350';c.fillRect(0,0,W,H);c.fillStyle='#294564';c.fillRect(W*.16,W*.16,W*.68,H-W*.32);
+      c.strokeStyle='#8d7c4e';c.lineWidth=W*.014;c.strokeRect(W*.04,W*.04,W*.92,H-W*.08);c.strokeRect(W*.16,W*.16,W*.68,H-W*.32);
+      const flower=(x,y,t)=>{c.fillStyle='#5f3a31';for(let i=0;i<4;i++){c.beginPath();c.arc(x+Math.cos(i*Math.PI/2)*t,y+Math.sin(i*Math.PI/2)*t,t*.72,0,7);c.fill()}c.fillStyle='#aa9c7c';c.beginPath();c.arc(x,y,t*.6,0,7);c.fill()};
+      const n=Math.round(H/(W*.2));for(let i=0;i<=n;i++){const y=W*.1+(H-W*.2)*i/n;for(const x of [W*.1,W*.9])flower(x,y,W*.02)}for(const x of [.3,.5,.7])for(const y of [W*.1,H-W*.1])flower(W*x,y,W*.02);
+      const k=Math.round((H-W*.5)/(W*.62)),step=(H-W*.5)/k,lozenge=(y,a,colour,line)=>{c.beginPath();c.moveTo(W/2,y-step*a);c.lineTo(W/2+W*.3*a*2,y);c.lineTo(W/2,y+step*a);c.lineTo(W/2-W*.3*a*2,y);c.closePath();c.fillStyle=colour;c.fill();if(line){c.strokeStyle=line;c.lineWidth=W*.01;c.stroke()}};
+      for(let i=0;i<k;i++){const y=W*.25+step*(i+.5);lozenge(y,.44,'#182b45','#8d7c4e');lozenge(y,.28,'#6a4038','#aa9c7c');flower(W/2,y,W*.035);for(const s of [-1,1])flower(W/2+s*W*.27,y+step/2,W*.018)}};
     function buildRoom(){
       root=new THREE.Group();root.name='long-corridor';
       const {cx,cz,w,d,h}=ROOM,x0=cx-w/2,x1=cx+w/2,z0=cz-d/2,z1=cz+d/2;
-      const plaster=own(new THREE.MeshStandardMaterial({color:0x6e5a42,roughness:.95})),panel=MAT.darkWood||own(new THREE.MeshStandardMaterial({color:0x3a2416,roughness:.7}));
+      // `plaster` is only a mark for the walls, which `refit` finds by it and gives the library's sandstone; the fields of the
+      // empty bays' panels are painted (`field`), so they still merge with the rest.
+      const plaster=own(new THREE.MeshStandardMaterial({color:0xb3ab96,roughness:.95})),field=own(new THREE.MeshStandardMaterial({color:0xaeb4a4,roughness:.9})),panel=MAT.darkWood||own(new THREE.MeshStandardMaterial({color:0x3a2416,roughness:.7}));
       const ceiling=own(new THREE.MeshStandardMaterial({color:0x4a3a2c,roughness:1})),brass=MAT.brass;
       // Floor, ceiling and the four walls, with a walnut wainscot to the dado rail.
       box(w,.2,d,MAT.wood,cx,-.1,cz,root);box(w,.2,d,ceiling,cx,h+.1,cz,root);
@@ -124,7 +135,7 @@
         if(side===BOTTLE_BAY.side&&k===BOTTLE_BAY.bay)continue;// the ships in bottles' shelf is there
         if(side===BRITAIN_DOOR.side&&k===BRITAIN_DOOR.bay||side===AMERICAS_DOOR.side&&k===AMERICAS_DOOR.bay)continue;// the quarters' doors (passages.js)
         if(side===PLAN_BAY.side&&k===PLAN_BAY.bay)continue;// the plan of the library
-        const z=bayZ(k);box(.05,2.2,2.6,panel,x+s*.18,2.5,z,root);box(.03,2,2.4,plaster,x+s*.2,2.5,z,root)}
+        const z=bayZ(k);box(.05,2.2,2.6,panel,x+s*.18,2.5,z,root);box(.03,2,2.4,field,x+s*.2,2.5,z,root)}
       for(let k=1;k<BAYS;k++){const z=z1-k*BAY;for(const [x,s] of [[x0,1],[x1,-1]]){box(.08,.08,.22,brass,x+s*.33,2.75,z,root);add(own(new THREE.SphereGeometry(.09,10,8)),glow,x+s*.46,2.85,z,root)}}
       // The quarters' boards, gilt on walnut, above the bays that belong to them.
       const signGeo=own(new THREE.PlaneGeometry(1.9,.34)),signBoard=own(new THREE.BoxGeometry(.06,.44,2.04)),signMats=new Map();
@@ -135,10 +146,9 @@
         const [x,s]=q.side==='west'?[x0,1]:[x1,-1],z=bayZ(q.bay),y=4.55,data={type:'corridor-card',title:q.name.replace('&','and').toLowerCase().replace(/(^|\s)\S/g,m=>m.toUpperCase()),author:q.text,action:'READ'};
         add(signBoard,panel,x+s*.2,y,z,root);const face=add(signGeo,signMats.get(q.name),x+s*.25,y,z,root);face.rotation.y=s*Math.PI/2;mark(face,data)}
       // A long runner down the middle of the floor.
-      const runner=own(canvasTexture((c,W,H)=>{c.fillStyle='#5a1a16';c.fillRect(0,0,W,H);c.strokeStyle='#c9a24a';c.lineWidth=6;c.strokeRect(14,14,W-28,H-28);c.lineWidth=2;c.strokeRect(26,26,W-52,H-52);
-        c.fillStyle='#7a2a20';for(let y=80;y<H-60;y+=120){c.beginPath();c.moveTo(W/2,y);c.lineTo(W/2+40,y+40);c.lineTo(W/2,y+80);c.lineTo(W/2-40,y+40);c.closePath();c.fill()}},160,1280));
+      const runner=own(canvasTexture(window.ATHENAEUM_PERIOD?window.ATHENAEUM_PERIOD.print(drawRunner):drawRunner,256,2048));
       add(own(new THREE.PlaneGeometry(1.8,d-1.6)),own(new THREE.MeshStandardMaterial({map:runner,roughness:.95})),cx,.005,cz,root).rotation.x=-Math.PI/2;
-      buildBranch(plaster,panel,ceiling,brass,glow);
+      buildBranch(plaster,panel,ceiling,brass,glow,field);
       buildWorks(x0);
       buildPlan(x0,panel,brass);
       dressDoors(panel,brass);
@@ -150,11 +160,15 @@
       const cardMesh=add(own(new THREE.PlaneGeometry(1.1,.6)),own(new THREE.MeshStandardMaterial({map:card,roughness:.85})),x1-.18,1.7,bayZ(0),root);cardMesh.rotation.y=-Math.PI/2;mark(cardMesh,cardData);
       box(.05,.7,1.2,brass,x1-.16,1.7,bayZ(0),root);
       // Two lamps, a third and two thirds of the way along.
-      for(const z of [cz+d/4,cz-d/4]){const l=new THREE.PointLight(0xffc98a,5,15,2);l.position.set(cx,h-.7,z);root.add(l);lights.push(l);
+      for(const z of [cz+d/4,cz-d/4]){const l=new THREE.PointLight(0xffe6cc,LAMP,18,2);l.position.set(cx,h-.7,z);root.add(l);lights.push(l);
         add(own(new THREE.CylinderGeometry(.02,.02,.5,6)),brass,cx,h-.25,z,root);add(own(new THREE.SphereGeometry(.16,12,10)),glow,cx,h-.6,z,root)}
       // The way back to the hall, in the south wall.
       const exit={type:'corridor-exit',title:'The Grand Hall',author:'Back through the walnut door into the hall.',action:'RETURN'};
       if(!doorKit?.hang(root,{data:exit,mark,x:cx,z:z1-WALL/2-.02,yaw:Math.PI,label:'THE GRAND HALL',...LOOK}))mark(box(1.9,3.1,.16,panel,cx,1.55,z1-.2,root),exit);
+      // Lighter (25 December 2026, the owner's wish: it was all dark brown): the hall's walnut floor and lighter woods, pale
+      // stone walls and an ivory ceiling (room-refit.js). Before merging, which leaves the walls out.
+      for(const size of [[w,d],[BRANCH.w,BRANCH.d]])refit?.(root,'corridor',{size,walls:[plaster]});
+      root.traverse(m=>{if(m.isMesh&&m.userData.refitted)own(m.geometry)});
       mergeStatic();scene.add(root);
     }
 
@@ -245,7 +259,7 @@
         c.fillStyle='#f2ecd2';c.beginPath();c.arc(W*(.3+rnd()*.4),H*.18,22,0,7);c.fill();
         c.fillStyle='#0d1018';c.beginPath();c.moveTo(0,H*.72);for(let x=0;x<=W;x+=16)c.lineTo(x,H*.66-Math.abs(Math.sin(x*.05+seed))*28-(x>W*.3&&x<W*.5?40:0));c.lineTo(W,H);c.lineTo(0,H);c.fill();
         c.fillStyle='#121a14';for(let i=0;i<7;i++){const x=rnd()*W;c.beginPath();c.ellipse(x,H*.8,30+rnd()*30,50+rnd()*30,0,0,7);c.fill()}},256,512))}
-    function buildBranch(plaster,panel,ceiling,brass,glow){
+    function buildBranch(plaster,panel,ceiling,brass,glow,field){
       const {cx,cz,w,d,h}=BRANCH,x0=cx-w/2,x1=cx+w/2,z0=cz-d/2,z1=cz+d/2,side=(x1-x0-ARCH.w)/2;
       // Floor, ceiling, the north and end walls, and the south wall either side of the arch with a lintel over it.
       box(w,.2,d,MAT.wood,cx,-.1,cz,root);box(w,.2,d,ceiling,cx,h+.1,cz,root);
@@ -261,21 +275,21 @@
       for(let k=0;k<=6;k++){const x=x0+k*4;const bx=x+(k===0?.2:k===6?-.2:0);// the end beams come off the end walls, whose faces they shared
         if(x===WISDOM_SCREEN.x){box(.3,.27,d,panel,bx,h-.135,cz,root);continue}box(.42,h,.14,panel,x,h/2,z0+.22,root);box(.3,.27,d,panel,bx,h-.135,cz,root);if(k>0&&k<6)add(own(new THREE.SphereGeometry(.09,10,8)),glow,x,2.85,z0+.46,root)}
       for(const dx of [-12,-8,-4,4,8,12]){const x=cx+dx;box(.42,h,.14,panel,x,h/2,z1-.22,root)}
-      for(const x of branchBays('north')){if(x===DINOSAUR_DOOR.x)continue;if(x===BASQUE_DOOR.x||behindScreen(x))continue;box(2.6,2.2,.05,panel,x,2.5,z0+.18,root);box(2.4,2,.03,plaster,x,2.5,z0+.2,root)}
-      for(const x of branchBays('south')){if(x===COMBAT_DOOR.x||x===ALCHEMIST_DOOR.x)continue;box(2.6,2.2,.05,panel,x,2.5,z1-.18,root);box(2.4,2,.03,plaster,x,2.5,z1-.2,root)}
+      for(const x of branchBays('north')){if(x===DINOSAUR_DOOR.x)continue;if(x===BASQUE_DOOR.x||behindScreen(x))continue;box(2.6,2.2,.05,panel,x,2.5,z0+.18,root);box(2.4,2,.03,field,x,2.5,z0+.2,root)}
+      for(const x of branchBays('south')){if(x===COMBAT_DOOR.x||x===ALCHEMIST_DOOR.x)continue;box(2.6,2.2,.05,panel,x,2.5,z1-.18,root);box(2.4,2,.03,field,x,2.5,z1-.2,root)}
       // A painted window at each end: the corridor's own night view moved to the west end, and another to the east.
       [[x0+.17,Math.PI/2,11],[x1-.17,-Math.PI/2,29]].forEach(([x,yaw,seed])=>{const view=nightView(seed);
         add(own(new THREE.PlaneGeometry(2,3.6)),own(new THREE.MeshStandardMaterial({map:view,emissive:0xffffff,emissiveMap:view,emissiveIntensity:.55,roughness:.3})),x,2.6,cz,root).rotation.y=yaw;
         const s=Math.sign(cx-x);for(const dz of [-1,0,1])box(.08,3.7,.08,panel,x+s*.03,2.6,cz+dz,root);for(const y of [.8,2.6,4.4])box(.1,.1,2.1,panel,x+s*.03,y,cz,root)});
       // A runner along the branch, and over the bay facing the arch, the branch's name.
-      const runner=own(canvasTexture((c,W,H)=>{c.fillStyle='#5a1a16';c.fillRect(0,0,W,H);c.strokeStyle='#c9a24a';c.lineWidth=6;c.strokeRect(14,14,W-28,H-28)},160,1280));
+      const runner=own(canvasTexture(window.ATHENAEUM_PERIOD?window.ATHENAEUM_PERIOD.print(drawRunner):drawRunner,256,2048));
       const rm=add(own(new THREE.PlaneGeometry(1.8,w-1.6)),own(new THREE.MeshStandardMaterial({map:runner,roughness:.95})),cx,.005,cz,root);rm.rotation.x=-Math.PI/2;rm.rotation.z=Math.PI/2;
       const name=own(canvasTexture((c,W,H)=>{c.fillStyle='#24170d';c.fillRect(0,0,W,H);c.strokeStyle='#c9a24a';c.lineWidth=5;c.strokeRect(6,6,W-12,H-12);c.fillStyle='#e6c675';c.textAlign='center';c.textBaseline='middle';
         c.font='bold 38px Georgia';c.fillText('THE NORTH BRANCH',W/2,H/2-12);c.font='italic 22px Georgia';c.fillText('swords, monsters, wisdom and gold',W/2,H/2+24)},512,110));
       const data={type:'corridor-card',title:'The north branch',author:'The corridor turns here, east and west: a fighting school to the left, and to the right a laboratory, a Basque kitchen and the dinosaurs. The bays still behind scaffolding get a door only when there is a room for it: no door in the library opens on nothing.',action:'READ'};
       box(2.5,.56,.06,panel,cx,3.95,z0+.33,root);mark(add(own(new THREE.PlaneGeometry(2.3,.5)),own(new THREE.MeshStandardMaterial({map:name,roughness:.5,emissive:0x2a1a0c,emissiveIntensity:.5})),cx,3.95,z0+.37,root),data);
       // One lamp of its own, in the middle of the branch.
-      const l=new THREE.PointLight(0xffc98a,5,15,2);l.position.set(cx,h-.7,cz);root.add(l);lights.push(l);
+      const l=new THREE.PointLight(0xffe6cc,LAMP,18,2);l.position.set(cx,h-.7,cz);root.add(l);lights.push(l);
       add(own(new THREE.CylinderGeometry(.02,.02,.5,6)),brass,cx,h-.25,cz,root);add(own(new THREE.SphereGeometry(.16,12,10)),glow,cx,h-.6,cz,root);
     }
 

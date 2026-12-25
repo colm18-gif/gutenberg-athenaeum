@@ -3020,7 +3020,7 @@ var verneVoyages;
     }
     // The Long Corridor (long-corridor.js), behind a walnut door in the Grand Hall's east wall under Havisham's clock: the
     // hall's walls are full, so new rooms open off it. Its first door is the Gastronomic Athenaeum's.
-    const longCorridor=window.createLongCorridor?.({doorKit:getDoorKit(),THREE,scene,MAT,player,interactables,canvasTexture,showNotice,playSample,analytics:window.libraryAnalytics,
+    const longCorridor=window.createLongCorridor?.({doorKit:getDoorKit(),refit:refitRoom,THREE,scene,MAT,player,interactables,canvasTexture,showNotice,playSample,analytics:window.libraryAnalytics,
       // The plan by the door: the journal's register (made further on, so read when the plan is drawn), each place found
       // or not; and looking closer opens the journal at its map.
       plan:()=>typeof PLACE_GROUPS==='undefined'?null:PLACE_GROUPS.map(group=>({title:group.title,secret:!!group.secret,places:group.places.map(([id,label])=>[label,placeKnown(id)])})),
@@ -4443,7 +4443,7 @@ var verneVoyages;
     const publicFinish=(()=>{const share=(from,color,keys)=>{const m=from.clone();m.color.set(color);for(const key of keys)Object.defineProperty(m,key,{configurable:true,enumerable:true,get:()=>from[key],set(){}});return m};
       const grain=['map','normalMap','roughnessMap','bumpMap'],leather=share(MAT.fabric,0x1d3d31,['normalMap','roughnessMap','bumpMap']);leather.map=null;
       const finish=new Map([[MAT.darkWood,share(MAT.darkWood,0x4c4a41,grain)],[MAT.wood2,share(MAT.wood2,0x4a3a2c,grain)],[MAT.wood,share(MAT.wood,0x6a6455,grain)],[MAT.fabric,leather]]);
-      const at=new THREE.Vector3(),inPublic=({x,y,z})=>y>-.6&&y<9.7&&(Math.abs(x)<19.4?Math.abs(z)<31.3:Math.abs(x)<37.4&&z>-14.3&&z<10.3||/* the Restricted Catalogue */x>=37.4&&x<57.4&&z>-12.4&&z<8.4);
+      const at=new THREE.Vector3(),inPublic=({x,y,z})=>y>-.6&&y<9.7&&(Math.abs(x)<19.4?Math.abs(z)<31.3:Math.abs(x)<37.4&&z>-14.3&&z<10.3||/* the Restricted Catalogue */x>=37.4&&x<57.4&&z>-12.4&&z<8.4||/* the doors, shelf and frames hung in the Long Corridor for good */x>1685&&x<1715&&z>-20&&z<13);
       const dress=o=>{if(!o.isMesh||o.isInstancedMesh)return;const list=Array.isArray(o.material)?o.material:[o.material];if(!list.some(m=>finish.has(m)))return;
         if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();o.updateWorldMatrix(true,false);if(!inPublic(at.copy(o.geometry.boundingSphere.center).applyMatrix4(o.matrixWorld)))return;
         const next=list.map(m=>finish.get(m)||m);o.material=Array.isArray(o.material)?next:next[0]};

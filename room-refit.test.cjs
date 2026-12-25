@@ -27,3 +27,11 @@ test('every refitted room has walls and a ceiling, and is wired where it is buil
   assert.doesNotMatch(read('room-refit.js'),/PointLight|SpotLight/);
 });
 test('the Room of the Day has walls for each of its kinds',()=>{const daily=read('daily-room.js');assert.equal([...daily.matchAll(/\{room:\[[\d.,]+\],wall:/g)].length,8)});
+
+test('the Long Corridor and its north branch are refitted too, before they are merged, and gain no lamp',()=>{
+  const corridor=require('node:fs').readFileSync(require('node:path').join(__dirname,'long-corridor.js'),'utf8'),game=require('node:fs').readFileSync(require('node:path').join(__dirname,'game.js'),'utf8');
+  assert.match(corridor,/for\(const size of \[\[w,d\],\[BRANCH\.w,BRANCH\.d\]\]\)refit\?\.\(root,'corridor',[\s\S]*?mergeStatic\(\);scene\.add\(root\);/);
+  assert.match(game,/createLongCorridor\?\.\(\{doorKit:getDoorKit\(\),refit:refitRoom/);
+  assert.equal(corridor.match(/new THREE\.PointLight\(/g).length,2,'two down the corridor, made in one loop, and the branch\u2019s own');
+  assert.doesNotMatch(corridor,/#5a1a16/,'the maroon runner is gone');
+});
