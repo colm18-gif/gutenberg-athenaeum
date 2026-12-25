@@ -6302,8 +6302,10 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "page": "https://uk.wikisource.org/wiki/%D0%A1%D0%BB%D0%B0%D0%B2%D0%BD%D1%96_%D0%BF%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%B8%D0%BC%D0%B8_(1919)"
   },
   "Pan Tadeusz [pl]": {
-   "id": 31536,
-   "words": 32649
+   "id": 984640,
+   "words": 69781,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Pan_Tadeusz_(wyd._1834)"
   },
   "Balady i romanse [pl]": {
    "id": 28049,
@@ -6491,7 +6493,7 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   },
   "Opowiadania o Hanrahanie Rudym [pl]": {
    "id": 975792,
-   "words": 2152,
+   "words": 33458,
    "source": "wikisource",
    "page": "https://pl.wikisource.org/wiki/Opowiadania_o_Hanrahanie_Rudym%3B_Tajemnicza_r%C3%B3%C5%BCa%3B_Rosa_alchemica"
   },
@@ -6503,7 +6505,7 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   },
   "Portret Doriana Graya [pl]": {
    "id": 982076,
-   "words": 60848,
+   "words": 60847,
    "source": "wikisource",
    "page": "https://pl.wikisource.org/wiki/Portret_Dorjana_Gray'a"
   },
