@@ -12,5 +12,7 @@ test('the book page and the librarian say so',()=>{
   const game=fs.readFileSync('game.js','utf8');assert.ok(game.includes('window.ATHENAEUM_COVER_EDITIONS?.[book.id]'));
   const page=id=>fs.readFileSync('book/'+fs.readdirSync('book').find(f=>f.startsWith(id+'-')),'utf8');
   assert.match(page(12),/<dt>The cover shown<\/dt><dd>Macmillan, 1872\. The text may be from another edition\.<\/dd>/);
+  assert.match(game,/cover=!book\.secretBindingTexture&&!selected\.userData\.cinderBinding&&!selected\.userData\.pictureCover/,'not for a book in a binding of the library’s own');
+  assert.doesNotMatch(page(8492),/The cover shown|covers\/books/,'a blank page is no cover');
   assert.match(page(45),/does not say which edition it belongs to/);
 });
