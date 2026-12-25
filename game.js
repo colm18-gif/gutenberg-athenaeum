@@ -4474,7 +4474,14 @@ var verneVoyages;
       return finish})();
     // Pieces that never move are merged per material into single draw calls (see static-batching.js).
     const detailCulling=!new URLSearchParams(location.search).has('nocull'),detailEye=new THREE.Vector3();/* small far things are not drawn: static-batching.js `updateDetail` */
-    const staticBatcher=new URLSearchParams(location.search).has('nobatch')?null:window.createStaticBatcher?.({THREE,scene,exclusions:()=>interactables,changeStamp:sceneStamp})||null;
+    // While a wing's great book is shut, nothing on its other side can be seen (its boards are opaque until an opening of a fifth), so the
+    // hall is not drawn from a wing or the Restricted Catalogue, nor a wing from the hall. The same function each time, so a change is a door.
+    const WALL=19,shutBehind={east:ball=>ball.center.x+ball.radius<WALL-.7,west:ball=>ball.center.x-ball.radius>.7-WALL,
+      both:ball=>Math.abs(ball.center.x)-ball.radius>WALL+.7&&ball.center.y<9,hallEast:ball=>ball.center.x-ball.radius>WALL+.7&&ball.center.y<9,hallWest:ball=>ball.center.x+ball.radius<-WALL-.7&&ball.center.y<9};
+    function unseenFrom(eye){if(eye.y<0||eye.y>9)return null;const [westShut,eastShut]=wingDoors.map(door=>door.opening<.1);const {x,z}=eye;
+      if(Math.abs(x)<WALL-.7&&Math.abs(z)<31)return westShut&&eastShut?shutBehind.both:eastShut?shutBehind.hallEast:westShut?shutBehind.hallWest:null;
+      if(z>-14&&z<10){if(x>WALL+.7&&x<58&&eastShut)return shutBehind.east;if(x<-WALL-.7&&x>-37&&westShut)return shutBehind.west}return null}
+    const staticBatcher=new URLSearchParams(location.search).has('nobatch')?null:window.createStaticBatcher?.({THREE,scene,exclusions:()=>interactables,changeStamp:sceneStamp,shared:top=>!Object.values(performanceZones).some(zone=>zone.group===top),unseen:unseenFrom})||null;
     const warmedMaterials=new WeakSet();let shadersWarm=false,warmingShaders=false;
     function materialsOf(object){return Array.isArray(object.material)?object.material:object.material?[object.material]:[]}
     // Areas that are built but not yet in the scene (wings and rooms added as the reader arrives).

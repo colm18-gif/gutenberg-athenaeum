@@ -114,14 +114,14 @@ test('static pieces are batched per material without breaking collision rays or 
   assert.ok(order.indexOf('static-batching.js')>-1&&order.indexOf('static-batching.js')<order.indexOf('game.js'));
   const batching=fs.readFileSync('static-batching.js','utf8');
   new (require('node:vm').Script)(batching);
-  assert.match(game,/window\.createStaticBatcher\?\.\(\{THREE,scene,exclusions:\(\)=>interactables,changeStamp:sceneStamp\}\)/);
+  assert.match(game,/window\.createStaticBatcher\?\.\(\{THREE,scene,exclusions:\(\)=>interactables,changeStamp:sceneStamp,shared:/);
   assert.match(batching,/if\(stamp===undefined\|\|stamp!==lastStamp\)\{lastStamp=stamp;scansLeft=3\}if\(scansLeft>0\)\{scansLeft--;startScan\(\);/,'the scene is only walked after it changes');
   assert.match(game,/if\(warmingShaders\|\|stamp===warmedStamp\)return;/,'shader warm-up also waits for a change');
   assert.match(game,/staticBatcher\?\.update\(dt,heavyWorkWaits\(\)\);if\(detailCulling\)staticBatcher\?\.updateDetail\(camera,camera\.getWorldPosition\(detailEye\)\);if\(visual\)/,'the batch check runs right before rendering, so a moved piece is never drawn stale');
   // Originals must stay raycastable: hide them from the camera only, never via layers or visibility.
   assert.match(batching,/function hide\(mesh\)\{mesh\.boundingSphere=hiddenSphere;mesh\.updateMatrix\(\);mesh\.matrixAutoUpdate=false\}/);
   assert.doesNotMatch(batching,/layers\.mask=|\.visible=false/);
-  for(const rule of [/material\.transparent/,/excluded\.has\(mesh\)/,/for\(const key in mesh\.userData\)return false/,/material\.stencilWrite/])assert.match(batching,rule);
+  for(const rule of [/material\.transparent/,/excluded\.has\(mesh\)/,/excluded\.has\(mesh\)\?!settled\(mesh\.userData\)/,/material\.stencilWrite/])assert.match(batching,rule);
   // A piece with a draw order (door leaves, 1002) joins only a batch of the same order, and the batch keeps it.
   assert.match(batching,/\$\{mesh\.material\.id\}:\$\{mesh\.renderOrder\}:/,'batched per draw order');
   assert.match(batching,/mesh\.renderOrder=first\.renderOrder/,'a batch is drawn in its pieces\' order');
