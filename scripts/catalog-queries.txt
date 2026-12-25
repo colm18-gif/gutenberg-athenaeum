@@ -1,14 +1,3 @@
 # Looked at for the alchemist's laboratory (25 December 2026).
-= 31214
-commons? Atalanta Fugiens emblem
-commons? Joseph Wright of Derby Alchymist
-commons? Khunrath laboratory oratory
-page https://en.wikipedia.org/wiki/Splendor_Solis
-page https://en.wikipedia.org/wiki/Classical_planet
-page https://en.wikipedia.org/wiki/Tria_prima
-page https://en.wikipedia.org/wiki/Athanor
-page https://en.wikipedia.org/wiki/Alembic
-page https://en.wikipedia.org/wiki/Magnum_opus_(alchemy)
 page https://en.wikipedia.org/wiki/Diana%27s_Tree
 page https://en.wikipedia.org/wiki/The_Alchemist_Discovering_Phosphorus
-page https://en.wikipedia.org/wiki/Lead(II)_iodide

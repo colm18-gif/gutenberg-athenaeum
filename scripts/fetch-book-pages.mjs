@@ -64,34 +64,11 @@ export const BOOKS = {
       { key: 'crossbow', files: [], scan: 273, turn: 90, fit: 'cover' }
     ]
   },
-  // The Alchemist's Laboratory (alchemist-room.js, 25 December 2026): Splendor Solis, the Berlin manuscript of 1532 to 1535.
+  // The Alchemist's Laboratory (alchemist-room.js, 25 December 2026): Splendor Solis, the British Library's copy of 1582.
   splendor: {
-    dir: 'assets/splendor', manifest: 'splendor.json', width: 1040, height: 1640, paper: '#e8dcc0', display: ['s01', 's02'],
-    categories: ['Category:Splendor Solis'], must: /splendor solis/i, pattern: key => new RegExp(`Splendor Solis ${key.slice(1)} `, 'i'), search: key => `Splendor Solis ${key.slice(1)} 1532`,
-    pages: [
-      { key: 's01', files: ['Splendor Solis 01 arms of art.jpg'] },
-      { key: 's02', files: ['Splendor Solis 02 philosopher with flask.jpg'] },
-      { key: 's03', files: ['Splendor Solis 03 knight on double fountain.jpg'] },
-      { key: 's04', files: ['Splendor Solis 04 solar king and lunar queen meet.jpg'] },
-      { key: 's05', files: ['Splendor Solis 05 miners excavating hill.jpg'] },
-      { key: 's06', files: ['Splendor Solis 06 philosophers beside tree.jpg'] },
-      { key: 's07', files: ['Splendor Solis 07 drowning king.jpg'] },
-      { key: 's08', files: ['Splendor Solis 08 resurrection out of swamp.jpg'] },
-      { key: 's09', files: ['Splendor Solis 09 hermaphrodite with egg.jpg'] },
-      { key: 's10', files: ['Splendor Solis 10 severing head of king.jpg'] },
-      { key: 's11', files: [] },
-      { key: 's12', files: ['Splendor Solis 12 saturn dragon and child.jpg'] },
-      { key: 's13', files: [] },
-      { key: 's14', files: [] },
-      { key: 's15', files: [] },
-      { key: 's16', files: ['Splendor Solis 16 venus peacocks tail.jpg'] },
-      { key: 's17', files: [] },
-      { key: 's18', files: [] },
-      { key: 's19', files: ['Splendor Solis 19 dark sun.jpg'] },
-      { key: 's20', files: ['Splendor Solis 20 children at play.jpg'] },
-      { key: 's21', files: ['Splendor Solis 21 women washing clothes.jpg'] },
-      { key: 's22', files: ['Splendor Solis 22 sun rising over city.jpg'] }
-    ]
+    dir: 'assets/splendor', manifest: 'splendor.json', width: 1040, height: 1560, paper: '#e8dcc0', pages: [],
+    categories: ['Category:Splendor Solis', 'Category:Splendor Solis (Harley 3469)', 'Category:Harley 3469'], survey: ['Harley 3469', 'Splendor Solis Harley 1582'],
+    surveyOnly: /3469/, thumbs: 'usable'
   },
   kells: {
     dir: 'assets/kells', manifest: 'kells.json', width: 1290, height: 1700, paper: '#e6d6b4',
