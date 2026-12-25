@@ -28,6 +28,14 @@ import sharp from 'sharp';
 export const folioPattern = key => { const n = Number(key.slice(0, 3)), side = key[3]; return new RegExp(`(?:fol(?:io)?|f)[\\s._-]*0*${n}${side}(?![a-z0-9])|(?<![0-9])0*${n}${side}(?=[A-Z_ .-])`, 'i') };
 
 export const BOOKS = {
+  // The combat room's fight book: surveyed first, to choose its pages from what Commons really holds.
+  fight: {
+    dir: 'assets/fight', manifest: 'fight.json', width: 1160, height: 1700, paper: '#e4d6b6', pages: [],
+    categories: ['Category:Cgm 582', 'Category:Cod. Pal. germ. 430', 'Category:Johannes Lecküchner', 'Category:Fechtbücher', 'Category:Hans Talhoffer', 'Category:Royal Armouries Ms. I.33', 'Category:Flos Duellatorum'],
+    survey: ['Lecküchner', 'Cgm 582', 'Fechtbuch Messer', 'Talhoffer', 'Walpurgis Fechtbuch', 'Fior di Battaglia'], thumbs: 'usable', thumbLimit: 96,
+    scan: 'Kunst des Messerfechtens (Cod.Pal.Germ.430).pdf', openingLabel: n => `pdf ${n}`,
+    openings: [[1, 2], [3, 4], [5, 6], [7, 8], [9, 10], [11, 12], [40, 41], [100, 101], [160, 161]]
+  },
   kells: {
     dir: 'assets/kells', manifest: 'kells.json', width: 1290, height: 1700, paper: '#e6d6b4',
     categories: ['Category:Book of Kells'], must: /kells/i, pattern: folioPattern, display: ['032v', '033r', '034r'],
