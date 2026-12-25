@@ -61,14 +61,14 @@ test('the walls below the first flight show the layers of the earth, facing into
   // UVs follow world depth: v = 1 at the reading room floor, 0 sixty-two metres down.
   const uv=west.geometry.attributes.uv.array;assert(Math.abs(uv[1]-(1+p[1]/62))<1e-9);
 });
-test('every landing carries a depth marker and the chalk landing opens on a shaft to daylight',()=>{
+test('every landing carries a depth marker and the foot of the chimney looks up at a star',()=>{
   const f=fixture();const drawn=[];f.descent.build();
   const plates=[];f.descent.group.traverse(m=>{if(m.geometry?.parameters?.width===1.15&&m.geometry.parameters.height===.65)plates.push(m)});assert.equal(plates.length,12);
   plates.forEach((plate,i)=>{assert(Math.abs(plate.position.y-(-(i+1)*4.8+1.85))<1e-9);assert.equal(plate.rotation.y,Math.PI)});
-  const source=fs.readFileSync('verne-descent.js','utf8');assert.match(source,/\['Chalk','A warm sea, 80 million years ago · look up'\]/);assert.match(source,/Arne Saknussemm/);
+  const source=fs.readFileSync('verne-descent.js','utf8');const text=fs.readFileSync('texts/pg3748.txt','utf8'),letters=s=>s.toLowerCase().replace(/[^a-z]/g,''),book=letters(text),list=source.slice(source.indexOf('const MARKERS=['),source.indexOf('function marker('));let n=0;for(const m of list.matchAll(/“([^”]+)”/g)){n++;assert.ok(book.includes(letters(m[1])),m[1])}assert.ok(n>=12);assert.doesNotMatch(list,/London clay|Roman layer/);
   const sky=[];
   // The daylight disc hangs at the top of the shaft, well above the landing it lights.
-  f.descent.group.traverse(m=>{if(m.geometry instanceof THREE.CircleGeometry&&m.position.y===-3.02)sky.push(m)});assert(sky.some(m=>m.position.y===-3.02&&m.position.z===120));
+  f.descent.group.traverse(m=>{if(m.geometry instanceof THREE.CircleGeometry&&m.position.y===-3.02)sky.push(m)});assert(sky.some(m=>m.position.y===-3.02&&m.position.z===66));
 });
 test('tremors drop grit only on someone who is down there, and depth is reported in metres',()=>{
   THREE.Points=class extends Object3D{constructor(geometry,material){super();this.geometry=geometry;this.material=material}};THREE.PointsMaterial=THREE.MeshStandardMaterial;
@@ -76,14 +76,13 @@ test('tremors drop grit only on someone who is down there, and depth is reported
   f.player.pos.set(0,0,24);f.descent.tremor();let grit=null;f.descent.group.traverse(m=>{if(m instanceof THREE.Points)grit=m});assert.equal(grit,null);assert.equal(f.descent.metres,0);
   f.player.pos.set(40,-30,150);f.descent.tremor();f.descent.group.traverse(m=>{if(m instanceof THREE.Points)grit=m});assert(grit&&grit.visible);assert.equal(f.descent.metres,30);
 });
-test('the last six flights close in without narrowing the walk, and glow warmer at the bottom',()=>{
+test('the last six flights close in without narrowing the walk, and are no hotter, as Davy held',()=>{
   const f=fixture();f.descent.build();const walls={};
   f.descent.group.traverse(m=>{const a=m.geometry?.attributes;if(!a?.uv)return;const p=a.position.array;if(p[0]===p[3]&&p[0]===p[6]&&p[2]!==p[5]&&p[4]<p[1]+1){}});
   const source=fs.readFileSync('verne-descent.js','utf8');assert.match(source,/const press=Math\.max\(0,i-5\),inset=1\.99-press\*\.04,roof=3\.15-press\*\.07;/);
   // Deepest flight: walls 1.75 m from the centre, still outside a reader's 0.42 m reach from the 2 m walking half-width limit.
   assert(1.99-6*.04>2-.42+.1);
-  const seams=[];f.descent.group.traverse(m=>{if(m.material?.color?.setRGB&&m.geometry?.attributes?.position&&!m.geometry.attributes.uv)seams.push(m)});assert.equal(seams.length,5*2,'flights 7 to 11, both walls');
-  f.player.pos.set(40,-30,150);f.descent.update(3,.016,false,()=>{});assert(seams[0].material.color.rgb[0]>seams[0].material.color.rgb[2],'the seams glow orange');
+  assert.doesNotMatch(source,/seamMaterial/);
 });
 test('a split in the basalt looks down on the underground sea, and its sound follows distance',()=>{
   const notices=[];const f=fixture({notice:text=>notices.push(text)});f.descent.build();

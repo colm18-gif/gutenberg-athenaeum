@@ -324,7 +324,9 @@
       'moon':{beds:[['air',.02]],ticks:[[1.1,'thump',.025]]},
       // Mars: a thin, cold wind over the dust.
       'mars':{beds:[['wind',.07],['air',.03]]},
-      'verne-descent':{beds:[['rumble',.14]],events:[['drip',10,.07],['bubble',3,.04]]}
+      'verne-descent':{beds:[['rumble',.14]],events:[['drip',10,.07],['bubble',3,.04]]},
+      // The shore: surf in a closed space, and wind that comes from nowhere.
+      'verne-sea':{beds:[['waves',.06],['wind',.035],['surf',.3,{lowpass:1500}]],events:[['drip',1.5,.04]]}
     };
 
     // ---------- Beds ----------

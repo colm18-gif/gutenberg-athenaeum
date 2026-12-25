@@ -1742,6 +1742,19 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Ruhmkorff lamps hang on the jambs, a glow lies under the panel with dust rising in it, and a brass plate on a post
   before the west jamb gives the message in English (READ). Both are checked against pg3748. No light; the glow and
   dust tick only within 24 m (`tickEntrance`).
+- Verne's descent made the book's (25 December 2026, the owner's wish; `verne-descent.js`, `verne-underworld.js` and their
+  tests; `?room=verne-descent`, `centre-of-the-earth`, `sneffels`; the shore `verne-sea`, `liedenbrock-sea`). The stair keeps its
+  twelve flights; its layers (`STRATA`), rock (`ROCKS`) and plates (`MARKERS`, Axel's words) now go as he did: crater, chimney
+  (a landing with a star at the top of the tube), lava gallery hung with quartz, two roads, Silurian, coal, schist, mica, granite.
+  It no longer gets hotter (Davy was right, in the book), and the lamps are Ruhmkorff's, white. The Hansbach breaks out of the
+  tenth landing (DRINK) and runs beside the last flights to the sea; the wall of the eleventh answers (`WHISPER`). The grotto opens on
+  the shore of the Liedenbrock Sea (x 9–65, z 238–253, y −57.6): cliffs, waterfalls, bones, mushrooms at Axel's thirty to forty feet,
+  and `descent-shore` in `data/new-books.js` on a slab. Its light is painted (`bake`, unlit materials: none was added) and game.js
+  lifts the fog there by `verneDescent.shore`. Keep it pale and sad, not a tropical blue. The secret: a rusty dagger in the sand fits the runes
+  A. S. on the slab, and leaves The Smoky God (`descent-dagger`), for good (`athenaeum-verne-dagger`; `?saknussemm`). The raft (`T`, `pose(t, calm)`, everything
+  worked out from the time) goes home as they did in about a minute: the battle, the blast, the dark, the chimney, Stromboli, and then the
+  Extraordinary Voyages; E, a click or a tap goes on to the next part, R comes home. The brass bell still works. `box` lays rock out in metres and
+  `facing` roughens a wall by up to 0.3 m: stand things that far off it. Quotations (`Q`, `CARDS`) are checked against pg3748.
 - The east wing's east wall spaced out (20 December 2026, the owner's wish: the Chance portrait, the Verne engraving and
   the Departures door stood shoulder to shoulder by Verne's descent). The portrait went next door into the Restricted
   Catalogue (above); the engraving moved north to z 3 and the Departures door (after-dark-expansion.js, door-lamps.js)

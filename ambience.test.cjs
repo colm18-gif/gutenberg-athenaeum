@@ -57,7 +57,7 @@ test('the recordings are few, on disk, credited, and each used where it belongs'
   for(const file of Object.values(RECORDINGS)){assert.ok(fs.existsSync(file),file);assert.ok(credits.includes(file.split('/').pop()),`${file} is credited`)}
   const all=recipes(),uses={};
   for(const [id,recipe] of Object.entries(all))for(const [kind] of [...(recipe.beds||[]),...(recipe.events||[])])if(RECORDINGS[kind])(uses[kind]||=new Set()).add(id);
-  assert.deepEqual([...uses.surf].sort(),['pitcairn','tahiti']);
+  assert.deepEqual([...uses.surf].sort(),['pitcairn','tahiti','verne-sea']);
   assert.deepEqual([...uses.sealions],['galapagos']);
   assert.deepEqual([...uses.whistle].sort(),['walden','walden-house']);
   const where={loons:['canada-room'],whippoorwills:['walden','walden-house'],tawnyowl:['forest'],nightingale:['roof-garden'],robin:['dickinson-room'],whale:['nemo-room'],oystercatcher:['faroe'],kookaburra:['australian-room'],morepork:['new-zealand-room'],steam:['railway-platform'],churchbells:['scrooge-room'],cicadas:['celsus-court'],cowbells:['mountain'],fountainrec:['nights-courtyard'],pebbles:['crusoe-island'],ute:['tahiti']};
