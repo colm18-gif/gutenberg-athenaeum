@@ -1,13 +1,22 @@
-# The Polish Reading Room: the rest of Pan Tadeusz, and Yeats's stories (25 December 2026).
-Pan Tadeusz ; Mickiewicz ; pl
-ws?@pl Pan Tadeusz Mickiewicz księga dwunasta
-ws?@pl Pan Tadeusz wyd. 1834
-ws?@pl Hanrahan Rudy Yeats
-ws?@pl Kręcenie powrósła
-ws?@pl Klątwa Hanrahana Rudego
-ws?@pl Yeats Birkenmajer
-ws-try@pl Pan Tadeusz (wyd. 1834) ; Adam Mickiewicz
-ws-try@pl Pan Tadeusz ; Adam Mickiewicz
-ws-try@pl Pan Tadeusz (Mickiewicz) ; Adam Mickiewicz
-ws-try@pl Hanrahan Rudy ; William Butler Yeats
-ws-try@pl Opowiadania o Hanrahanie Rudym ; William Butler Yeats
+# The Polish Librarians' Association's six titles not yet in the Polish Reading Room (25 December 2026).
+Dziady ; Mickiewicz ; pl
+Katarynka ; Prus ; pl
+Dym ; Konopnicka ; pl
+Mendel ; Konopnicka ; pl
+jagody ; Konopnicka ; pl
+Maciu ; Korczak ; pl
+ws?@pl Dziady część II Mickiewicz
+ws?@pl Katarynka Prus
+ws?@pl Dym Konopnicka nowela
+ws?@pl Mendel Gdański Konopnicka
+ws?@pl Na jagody Konopnicka
+ws?@pl Król Maciuś Pierwszy Korczak
+ws?@pl Król Maciuś na wyspie bezludnej
+ws?@pl O dwóch takich co ukradli księżyc
+ws-try@pl Dziady. Część II ; Adam Mickiewicz
+ws-try@pl Katarynka ; Bolesław Prus
+ws-try@pl Dym ; Maria Konopnicka
+ws-try@pl Mendel Gdański ; Maria Konopnicka
+ws-try@pl Na jagody ; Maria Konopnicka
+ws-try@pl Na jagody! ; Maria Konopnicka
+ws-try@pl Król Maciuś Pierwszy ; Janusz Korczak
