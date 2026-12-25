@@ -38,9 +38,9 @@ test('the reader, the plain text page and the book pages know an Internet Archiv
   assert.match(fs.readFileSync('scripts/book-pages.mjs','utf8'),/found\.source==='archive'/);
 });
 
-test('the Irish Room’s shelf in Irish holds six',()=>{
+test('the Irish Room’s first case in Irish holds nine',()=>{
   const room=fs.readFileSync('irish-room.js','utf8');
-  assert.match(room,/gaeilge:6\}/);assert.ok(c.window.ATHENAEUM_NEW_BOOKS.filter(e=>e[4]==='irish-gaeilge').length<=6);
+  assert.match(room,/gaeilge:9,scealta:9,foghlaim:3\}/);assert.ok(c.window.ATHENAEUM_NEW_BOOKS.filter(e=>e[4]==='irish-gaeilge').length<=9);
 });
 
 test('verse numbers go, and a book can be cut to its texts',async()=>{
