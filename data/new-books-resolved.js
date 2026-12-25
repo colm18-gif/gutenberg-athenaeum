@@ -4427,6 +4427,14 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 61751,
    "words": 160492
   },
+  "Broad-Sword and Single-Stick": {
+   "id": 31214,
+   "words": 30579
+  },
+  "The Art of Fencing": {
+   "id": 12135,
+   "words": 27277
+  },
   "The Theory and Practice of Archery": {
    "id": 41643,
    "words": 73634
@@ -6183,7 +6191,6 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "Bagh O Bahar",
   "The Fireside Sphinx",
   "Meditations on First Philosophy",
-  "Broad-Sword and Single-Stick",
   "Poesías [es]"
  ]
 };
