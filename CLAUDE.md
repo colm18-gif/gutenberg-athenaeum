@@ -255,17 +255,17 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   panels close and open on Atlantis with the word chalked on the basalt, and Plato's Critias (`nemo-atlantis`) is left on the
   music desk, found for good (`athenaeum-nemo-atlantis`; `?atlantis`). Every word given to Verne (`VERNE`) is checked against
   `texts/pg164.txt` by a test.
-- The Extraordinary Voyages furnished (`verne-voyages.js`, 14 December 2026, the owner's wish: the theme room `verne`,
-  x 184–256, z 46–94, was empty east of its shelves). Built with the room from game.js's `verneRoomDetails`, against the
-  long walls east of x 215.5 so the middle, the model Nautilus and the hatch's landing stay clear: on the north wall
-  Fogg's route on a drawn world map (coasts from `ATHENAEUM_LAND`), the whist table with two chairs (seats opening 103)
-  and Passepartout's carpet-bag, then the Columbiad in section and the projectile on its cradle; on the south wall
-  (pictures stand in front of the wainscot) the Nautilus in profile at 232 feet by 26 between two diving dresses, then
-  the way down from Sneffels to Stromboli, the raft of fossil wood, the granite tablet with A. S. in runes and the
-  Professor's kit; on the east wall, either side of the engraving, two panels after Hetzel's red and gold bindings.
-  All drawn, no light. Each card tells without quoting, says only what its book says (this translation of 18857 names
-  the Professor Hardwigg and the nephew Harry), and opens the book at `PASSAGES`; `verne-voyages.test.cjs` checks the
-  passages, the names and figures on the cards against the bundled texts, and the placing.
+- The Extraordinary Voyages (`verne-voyages.js`, `verne-voyages.test.cjs`, 14 December 2026; made a room's size on 25 December 2026, the
+  owner's wish: it was a hall 72 m by 48, mostly empty). Theme room `verne`, x 206–234, z 58–82 (`?room=verne`; the reader arrives at
+  x 210.4 facing the model Nautilus, whose hatch still lands just south of it). The 53 Verne books stand in two of the Consulting
+  Room's cases on the south wall (`doyleShelves`). Things to set going (`uses`; LOOK opens the card for 25 s after): a pin that takes
+  Fogg's route round the map while a board counts the days (`LEGS`, his itinerary's own) and is one out; the Columbiad, fired from
+  thirty-five to forty, whose shell goes twice round the Moon beside it; the balloon Victoria, which goes up when a sandbag goes over the side. The
+  secret is the telegraph by the door: listened to twice, a new wire runs over the floor to a drawer in the Nautilus's plinth with The Secret of the
+  Island (21489, the library's own), found for good (`athenaeum-verne-wire`; `?wire`). Also the whist table (two seats), the
+  carpet-bag, the projectile, the diving dresses, the way down, the raft, the tablet, the kit and two panels after Hetzel.
+  All drawn, no light. The module's own group stands at the origin, so it is ticked by an object at the room's middle. Cards tell without
+  quoting, say only what their book says (18857 names the Professor Hardwigg and the nephew Harry), and open it at `PASSAGES`.
 - Walden Pond (`walden.js`, centre x 900, z −100; walkable within 32 m) is out through a glazed green garden door at the east
   end of the Naturalist's Cabinet's south wall, past the window and the writing table (`?room=walden`, `thoreau`, `concord`):
   Thoreau's clearing on a summer night, with the house (ten feet by fifteen, door at the south end, brick fireplace
@@ -369,9 +369,14 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   whole book reads the same series a file a page (`series`, with each file's MD5 folders in `hashes`; 960 wide only).
 - The Long Corridor (`long-corridor.js`, x 1700, z 0, 5 m by 24 m; `?room=long-corridor`, `corridor`): the Grand Hall's
   walls are full, so new rooms open off this corridor rather than off the hall (the owner's choice, 14 November 2026).
-  Its door is the library's walnut, THE LONG CORRIDOR gilded on the glass, in the hall's east wall at x 18.72, z −24.25,
-  between the Night Conservatory's door and The Long Road East, north of the subway steps (a test keeps it clear), with
-  Miss Havisham's stopped clock hung over it (`y` in `CLOCKS`). Inside: walnut wainscot, six bays a side between
+  Its door is in the hall's east wall at x 18.72, z −24.25, between the Night Conservatory's door and The Long Road East,
+  north of the subway steps (a test keeps it clear), with Miss Havisham's stopped clock hung over it (`y` in `CLOCKS`).
+  Its entrance (`corridor-entrance.js`, `corridor-entrance.test.cjs`, 25 December 2026, the owner's wish: a great deal lies behind it, and it
+  was one plain door): a glass leaf that shows the corridor itself (`assets/pictures/long-corridor-glimpse.jpg`, a render from
+  inside the door: take it again if the corridor changes much), and round it a cabinet of fifteen lit niches (`CURIOS`), one for every
+  way on. A label hints until the room is found, then names it, and the board counts them; an unfound curiosity stirs now and then.
+  LOOK opens a card whose button stands the reader before that door (`WAYS`, `goBefore` in long-corridor.js). A new room off the corridor
+  needs a niche and a way, and the board's and door's Fifteen changed. No light. Inside: walnut wainscot, six bays a side between
   pilasters (`bayZ`), a runner, a painted window at the far end, a card by the door, two lamps. A new room's door goes in
   an empty bay (each is plain panelling until then: no doors that open on nothing), handed the corridor as the
   Gastronomic Athenaeum is (`foodDoor`, `standBefore`). Its way out is THE GRAND HALL.
@@ -1752,8 +1757,10 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   and `descent-shore` in `data/new-books.js` on a slab. Its light is painted (`bake`, unlit materials: none was added) and game.js
   lifts the fog there by `verneDescent.shore`. Keep it pale and sad, not a tropical blue. The secret: a rusty dagger in the sand fits the runes
   A. S. on the slab, and leaves The Smoky God (`descent-dagger`), for good (`athenaeum-verne-dagger`; `?saknussemm`). The raft (`T`, `pose(t, calm)`, everything
-  worked out from the time) goes home as they did in about a minute: the battle, the blast, the dark, the chimney, Stromboli, and then the
-  Extraordinary Voyages; E, a click or a tap goes on to the next part, R comes home. The brass bell still works. `box` lays rock out in metres and
+  worked out from the time) goes home as they did in a little over a minute: the battle (both go under, a whirlpool, and the plesiosaur comes up
+  to die), the fuse and the blast, the sea going in after the rocks, the fall, the chimney, Stromboli, and then the Extraordinary Voyages;
+  E, Space or the touch button goes on to the next part, R comes home. A click on the view must not: readers click to look round, and it threw
+  them out of the battle (25 December 2026). The brass bell still works. `box` lays rock out in metres and
   `facing` roughens a wall by up to 0.3 m: stand things that far off it. Quotations (`Q`, `CARDS`) are checked against pg3748.
 - The east wing's east wall spaced out (20 December 2026, the owner's wish: the Chance portrait, the Verne engraving and
   the Departures door stood shoulder to shoulder by Verne's descent). The portrait went next door into the Restricted
@@ -1897,6 +1904,13 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   drawing whose code keeps no context of its own to draw on later (the map room's projections, clocks, the visitors' book
   and plateTexture do), and whose draw function can be run again. The door glass's gilt lettering is drawn at 384 by 336 and door-lamps.js's name ribbons at 768
   by 128 (halved on 19 December 2026, looked at nose to the glass and from the rug: no visible loss).
+  The whole library was measured on 25 December 2026 (every room `roomLink` knows: draw calls, triangles, build time, textures; frame
+  time is nearly all drawing, about half a millisecond is the library's own rules; rooms freed give their memory back). Three things were found
+  and mended: the shut rooms behind the wings (the theme rooms, the memory rooms, the Unwelcome Spines) drew the whole Grand Hall through
+  their walls, so in them the camera now looks no further than the room (`sightFor`, `fitSight` in game.js; `sight.test.cjs`; the Gothic
+  Parlour went from 1,144 draw calls to 128); the four memory rooms were furnished all at once, and now one at a time, the one entered first
+  (`furnishNextMemory`); and a clear box that is only there to be picked has `visible:false` on its material (it is still found by the
+  focus), not opacity 0, which costs a draw call. The Grand Hall is the heaviest place left (700 to 870 calls).
 - Taps are answered first (Cloudflare showed slow taps on phones, November 2026): for 300 ms after a tap, click or
   non-movement key (`heavyWorkWaits` in game.js) work that can wait holds off, and at most one room is built ahead of
   the reader per frame. A room that preloads near its door asks first: `if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate()`

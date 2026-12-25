@@ -24,7 +24,7 @@ test('the room is a sitting-room, not a hall, and adds no light',()=>{
   const code=cut('function doyleCase(','function verneRoomDetails')+cut('const DOYLE_QUOTES','doyleRoomDecor(room,{fx')+cut('function doyleRoomDecor(','let themeRoomsBuilt');
   assert.doesNotMatch(code,/PointLight|SpotLight/);
   // three cases of thirty hold all eighty-nine books
-  assert.match(game,/doyleCase\(bookIds\.slice\(index\*30,index\*30\+30\)/);
+  assert.match(game,/const ids=bookIds\.slice\(index\*30,index\*30\+30\);if\(ids\.length\)doyleCase\(ids,/);
   assert.match(game,/destination:'doyle',spawn:\[140,0,95\],yaw:Math\.PI,/);
 });
 

@@ -74,7 +74,7 @@
       dinosaur:()=>({parts:[{g:X([[-.22,.15],[-.2,.2],[-.08,.25],[.02,.31],[.13,.31],[.2,.25],[.2,.14],[.12,.12],[.06,.155],[-.05,.145]],.1),c:0xc8b48a},{g:C(.036,.036,.125,16),c:0x2a2014,p:[.05,.245,0],r:[H,0,0]},{g:C(.024,.024,.125,14),c:0x2a2014,p:[-.07,.2,0],r:[H,0,0]},{g:C(.03,.03,.125,14),c:0x2a2014,p:[.14,.235,0],r:[H,0,0]},...Array.from({length:14},(_,i)=>({g:new THREE.ConeGeometry(.01,.042,6),c:ivory,p:[-.2+(i%7)*.034,.132-(i%7?0:-.004),i<7?.045:-.045],r:[Math.PI,0,0]})),{g:B(.03,.1,.03),c:iron,p:[.12,.05,0]},{g:B(.2,.02,.14),c:dark,p:[.1,.01,0]}],
         part:{at:[.16,.13,0],jaw:true,parts:[{g:X([[0,.0],[.02,-.03],[-.12,-.055],[-.34,-.05],[-.36,-.025],[-.12,-.02]],.085),c:0xbca67c},...Array.from({length:12},(_,i)=>({g:new THREE.ConeGeometry(.008,.034,6),c:ivory,p:[-.335+(i%6)*.036,-.012,i<6?.038:-.038]}))]}})
     };
-    const lit=new THREE.MeshBasicMaterial({vertexColors:true}),glassy=new THREE.MeshBasicMaterial({color:0xbfd8d4,transparent:true,opacity:.2,depthWrite:false,side:THREE.DoubleSide}),clear=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false});
+    const lit=new THREE.MeshBasicMaterial({vertexColors:true}),glassy=new THREE.MeshBasicMaterial({color:0xbfd8d4,transparent:true,opacity:.2,depthWrite:false,side:THREE.DoubleSide}),clear=new THREE.MeshBasicMaterial({visible:false})/* picked, never drawn */;
     const add=(g,m,x,y,z,parent=group)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);parent.add(o);return o};
 
     // ---------- the case: oak, with brass round each niche, and the niches' backs painted lit ----------

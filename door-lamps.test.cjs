@@ -43,7 +43,7 @@ test('the signs sit above their doors and clear of what hangs on the walls',()=>
 test('the hall-side doors are painted in their rooms’ colours, and every coloured door is one the hall really has',()=>{
   const kit=fs.readFileSync('library-doors.js','utf8');assert.match(kit,/color:window\.LIBRARY_DOOR_COLOURS\?\.\[title\]\?\?null/);
   const all=fs.readdirSync('.').filter(f=>f.endsWith('.js')).map(f=>fs.readFileSync(f,'utf8')).join('\n');
-  for(const title of Object.keys(window.LIBRARY_DOOR_COLOURS))assert.ok(all.includes(`readingRoom?.('${title.replace('\n','\\n')}'`),title);
+  for(const title of Object.keys(window.LIBRARY_DOOR_COLOURS))assert.ok(all.includes(`readingRoom?.('${title.replace('\n','\\n')}'`)||all.includes(`LIBRARY_DOOR_COLOURS?.['${title.replace('\n','\\n')}']`),title);
   // Loaded before game.js, which hangs the hall's doors.
   const order=[...fs.readFileSync('index.html','utf8').matchAll(/startupScript\('([^']+)'\)/g)].map(m=>m[1]);
   assert.ok(order.indexOf('door-lamps.js')>=0&&order.indexOf('door-lamps.js')<order.indexOf('game.js'));

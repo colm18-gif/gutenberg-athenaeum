@@ -159,15 +159,15 @@ test('Jules Verne has a concealed author-only voyages room',()=>{
   assert.equal(new Set(verneBooks.map(([id])=>id)).size,53);
   assert(verneBooks.every(([,title])=>!/\((?:French|Dutch|German|Portuguese|Finnish|Icelandic|Danish|Hungarian|Italian|Modern Greek)/.test(title)));
   assert.match(game,/function vernePortalTexture/);
-  assert.match(game,/destination:'verne',spawn:\[190,0,70\]/);
-  assert.match(game,/key:'verne',cx:220,cz:70,w:72,d:48/);
+  assert.match(game,/destination:'verne',spawn:\[210\.4,0,70\]/);
+  assert.match(game,/key:'verne',cx:220,cz:70,w:28,d:24/);
   assert.match(game,/themeRoomKeys=new Set\([^\n]*'verne'/);
   assert.match(game,/def\.books=verneCatalog\.map\(record=>record\[0\]\)/);
-  assert.match(game,/function verneShelves/);
+  assert.match(game,/if\(def\.key==='verne'\|\|def\.key==='wells'[^\n]*doyleShelves\(room,def\.books\)/);
   assert.match(html,/startupScript\('data\/verne-catalog\.js'\)/);
   assert.match(game,/function verneRoomDetails/);
   assert.match(game,/A model of the Nautilus/);
-  assert.match(game,/memoryDoor\(184\.5,70,'mainhall'/);
+  assert.match(game,/memoryDoor\(206\.45,70,'mainhall'/);
   assert.match(game,/An old engraving of impossible voyages/);
   assert.match(game,/nineteenth-century steel engraving/);
 });
@@ -232,7 +232,7 @@ test('startup files download together, run in order, and are fetched only once',
   assert.match(html,/STARTUP\.forEach\(warm\);await loadFirst\(THREE_SOURCES\);await Promise\.all\(STARTUP\.map\(src=>loadScript\(src,30000\)\)\)/);
   const order=[...html.matchAll(/startupScript\('([^']+)'\)/g)].map(match=>match[1]);
   // 61 including telescope-view.js and data/new-books-wing.js, which is only listed for links that may lead into the International Wing.
-  assert.equal(order.length,156);assert.equal(order.at(-1),'game.js','game.js must run last, after everything it depends on');
+  assert.equal(order.length,157);assert.equal(order.at(-1),'game.js','game.js must run last, after everything it depends on');
   assert.equal(new Set(order).size,order.length);for(const file of order)assert(fs.existsSync(file),`${file} is listed for startup but missing`);
 });
 
@@ -272,14 +272,14 @@ test('themed-room exits face clear south walls and return beside their discoveri
   for(const [name,x,z,sx,sz] of exits){
     assert.match(game,new RegExp(`memoryDoor\\(${x},${z},'mainhall',\\[${sx},0,${sz}\\][^;]+Math\\.PI/2,true\\)`),`${name} exit should be aligned with its south wall`);
   }
-  assert.match(game,/memoryDoor\(184\.5,70,'mainhall',\[34\.5,0,5\][^;]+1\.9,0,true\)/,'verne exit should sit in its clear west wall');
+  assert.match(game,/memoryDoor\(206\.45,70,'mainhall',\[34\.5,0,5\][^;]+1\.9,0,true\)/,'verne exit should sit in its clear west wall');
   for(const oldCall of ["memoryDoor(95,20,'mainhall'","memoryDoor(95,40,'mainhall'","memoryDoor(170,39,'mainhall'","memoryDoor(108,63,'mainhall'","memoryDoor(138,63,'mainhall'"])assert.doesNotMatch(game,new RegExp(oldCall.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
   assert.match(game,/memoryDoor\(140,91,'mainhall',\[20,0,-10\.5\]/);
 });
 
 test('reading-room seats face their shelves and benches use Gothic upholstery',()=>{
   // Seats face their shelves from one side, off the centre line, so the exit door stays in view.
-  assert.match(game,/chair\(room\.cx-5\.4,room\.cz\+\(def\.key==='wells'\?6\.6:2\.4\),\.35,Object\.assign/);
+  assert.match(game,/chair\(room\.cx\+\(def\.key==='verne'\?7\.6:-5\.4\),room\.cz\+\(def\.key==='verne'\?-3\.6:def\.key==='wells'\?6\.6:2\.4\),\.35,Object\.assign/);
   assert.match(game,/chair\(contested\.cx-5\.4,contested\.cz\+2\.4,\.35,/);
   assert.match(game,/options\.model\|\|'sofa'/);
   assert.doesNotMatch(game,/bench\([^;\n]*model:'paintedSofa'/);

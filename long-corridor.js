@@ -502,7 +502,7 @@
     // ---------- doing things ----------
     function enter(){
       activate();redrawPlan();move(ROOM.cx,ROOM.cz+ROOM.d/2-1.6,0);playSample?.('doorOpen',.8,.95);
-      showNotice('The Long Corridor. Every door is a different country, and one or two are a different century. The drawing and the bottles on the right are ways in too. Far ahead, beyond the arch, a carved screen glows: the way to Baghdad.',9);
+      showNotice('The Long Corridor. Every door is a different country, and one or two are a different century. The drawing and the bottles on the right are ways in too. Straight ahead, beyond the arch, a carved screen glows: the way to Baghdad.',9);
       analytics?.track('Room Explored',{room:'long-corridor'});
     }
     // Where a reader stands coming back out of a room off the corridor: in front of that room's door, facing away from it.
