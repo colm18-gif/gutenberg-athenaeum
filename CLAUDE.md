@@ -1986,8 +1986,8 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
 - A book may stand on several shelves: every room shows its own copy (the single-copy register that hid all but one
   copy of a title was removed on 27 October 2026, at the owner's wish).
 - The catalogue: the core list in `game.js`, plus `data/*` catalogues and the new arrivals. `scripts/book-pages.mjs`
-  rebuilds the same list (2,090 books on 25 December 2026, the International Wing's included).
-  That is the library's public figure: the catalogue page derives it, so quote 2,090, not the journal's
+  rebuilds the same list (2,097 books on 25 December 2026, the International Wing's included).
+  That is the library's public figure: the catalogue page derives it, so quote 2,097, not the journal's
   running total, which counts only the books loaded so far (the wing's are fetched near its door).
 - **Books from Internet Archive scans** (`scripts/internet-archive.mjs`, 5 December 2026): an entry's id may be
   `ia:<identifier>` or `ia:<lang>:<identifier>` (the language given when the record's own is wrong or missing), with
@@ -2123,7 +2123,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   the window; followed, Twardowski is on the Moon and Rydel's Pan Twardowski (`polish-moon`) on the sill, for good (`athenaeum-polish-moon`;
   `?spider`). On the east wall, a map, IRLANDIA · POLSKA, with a red thread and seven labels (`PINS`: Connor, Field, Strzelecki, the
   Markieviczes, Rolleston, the containers of 1981, today), each saying only what its linked source says; and a case of Yeats, Swift and Wilde in
-  Polish (`polish-irish`). By the door, Poland in English (`polish-english` in `data/new-books.js`). Seven pictures from Commons (`polish-*` in
+  Polish (`polish-irish`). By the door, Poland in English (`polish-english` in `data/new-books.js`). Past the piano, short visits over
+  the children's books (`polish-short`: Prus and Konopnicka, then Na jagody! and Korczak's two King Matt books): with these and Dziady II the Polish
+  Librarians' Association's twelve titles are all here. A book from Wikisource whose words come out tripled is mended in `cleanPolish`. Seven pictures from Commons (`polish-*` in
   `scripts/fetch-maps.mjs`). Books are Gutenberg's and Polish Wikisource's (`cleanPolish`); no Russian authors. No lights added. Notes are in
   Polish with an English one each; a Polish speaker has yet to check them and the signs. `/pl/` is its landing page.
 - **The International Wing** (door beside the visitors' book) opens on its lobby (`hub` in `ROOMS`, x −470, z 66, no
