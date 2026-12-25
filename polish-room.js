@@ -71,7 +71,9 @@
   // The frieze under the ceiling: cocks and trees by turns.
   function frieze(c,w,h){c.clearRect(0,0,w,h);const k=h/128;c.save();c.scale(k,k);const W=w/k;for(let i=0;i<2;i++){const x=W*(i+.5)/2;c.save();c.translate(x,64);tree(c);c.restore();for(const s of [-1,1]){c.save();c.translate(x-s*68,72);cock(c,s,i?RED:BLUE);c.restore()}flower(c,W*i/2,60,17,i?RED:GREEN);flower(c,W*i/2,98,10,OCHRE,RED);if(!i){flower(c,W,60,17,GREEN);flower(c,W,98,10,OCHRE,RED)}}c.restore()}
   // The dado's tile: a cut-out star on cream, with leaves in the corners.
-  function tile(c,W,H){rect(c,'#bdb49b',0,0,W,H);const x=W/2,y=H/2,r=Math.min(W,H)*.36;for(const [a,b] of [[0,0],[W,0],[0,H],[W,H]]){el(c,GREEN,a,b,r*.52);el(c,'#bdb49b',a,b,r*.36);el(c,RED,a,b,r*.2)}for(let i=0;i<8;i++){const a=i*Math.PI/4;poly(c,i%2?BLUE:RED,[[x,y],[x+Math.cos(a-.22)*r*.62,y+Math.sin(a-.22)*r*.62],[x+Math.cos(a)*r,y+Math.sin(a)*r],[x+Math.cos(a+.22)*r*.62,y+Math.sin(a+.22)*r*.62]])}el(c,'#bdb49b',x,y,r*.3);el(c,OCHRE,x,y,r*.19)}
+  function tile(c,W,H){rect(c,'#bdb49b',0,0,W,H);const x=W/2,y=H/2,r=Math.min(W,H)*.36;for(const [a,b] of [[0,0],[W,0],[0,H],[W,H]]){el(c,GREEN,a,b,r*.52);el(c,'#bdb49b',a,b,r*.36);el(c,RED,a,b,r*.2)}for(let i=0;i<8;i++){const a=i*Math.PI/4;poly(c,i%2?BLUE:RED,[[x,y],[x+Math.cos(a-.22)*r*.62,y+Math.sin(a-.22)*r*.62],[x+Math.cos(a)*r,y+Math.sin(a)*r],[x+Math.cos(a+.22)*r*.62,y+Math.sin(a+.22)*r*.62]])}el(c,'#bdb49b',x,y,r*.3);el(c,OCHRE,x,y,r*.19)
+    // Limewash paint, rubbed: a brown veil and pale flecks, so it does not look printed yesterday.
+    rect(c,'rgba(112,88,54,.2)',0,0,W,H);const q=seeded(17);for(let i=0;i<130;i++)el(c,q()<.6?'rgba(196,184,154,.5)':'rgba(84,66,42,.22)',q()*W,q()*H,.6+q()*1.9,.5+q())}
 
   const GROUNDS={
     scrubbed:[512,512,(c,w,h)=>{const q=seeded(5);for(let i=0;i<8;i++){rect(c,['#b79c74','#bda37c','#b1966d','#b99f78'][Math.floor(q()*4)],i*w/8,0,w/8,h);for(let k=0;k<7;k++)line(c,'rgba(94,70,42,.16)',1.4,[[i*w/8+6+q()*52,q()*h],[i*w/8+6+q()*52,q()*h]]);rect(c,'rgba(70,48,26,.55)',i*w/8,0,2.5,h);const y=q()*h;rect(c,'rgba(70,48,26,.45)',i*w/8,y,w/8,2)}}],
