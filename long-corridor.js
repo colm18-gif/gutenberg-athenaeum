@@ -62,6 +62,9 @@
     // dust sheet hung. Its door faces south into the branch.
     // The Dinosaur Gallery (dinosaur-room.js, 24 December 2026): the north wall's sixth bay, where the second dust sheet hung.
     const DINOSAUR_DOOR={x:branchBays('north')[5],z:BRANCH.cz-BRANCH.d/2+WALL/2+.02,yaw:0,bay:5,side:'north'};
+    // The Fighting School (combat-room.js, 25 December 2026): the south wall's second bay, on the left past the arch.
+    const COMBAT_DOOR={x:branchBays('south')[1],z:BRANCH.cz+BRANCH.d/2-WALL/2-.02,yaw:Math.PI,bay:1,side:'south'};
+    const COMBAT_POST={x:BRANCH.cx-1.75,z:BRANCH.cz+1.05};// the suit of armour that points to it, just inside the arch
     const BASQUE_DOOR={x:branchBays('north')[4],z:BRANCH.cz-BRANCH.d/2+WALL/2+.02,yaw:0,bay:4,side:'north'};
     // The House of Wisdom's carved screen (house-of-wisdom.js, 6 December 2026): straight ahead through the arch, on the
     // north wall between the third and fourth bays, where the clerk of works' easel stood. The bays either side are left
@@ -207,7 +210,7 @@
       for(const dx of [-.8,.8]){plank(ex+dx,.42,ez,.08,.08,.9);for(const s of [-1,1])plank(ex+dx,.21,ez+s*.38,.06,.42,.06)}
       for(let i=0;i<3;i++)plank(ex,.5+i*.05,ez-.2+i*.2,2.2,.04,.22);
       for(let i=0;i<14;i++)boxes.push({x:x1-.9+(i%4)*.24-(Math.floor(i/4)%2)*.12,y:.04+Math.floor(i/4)*.075,z:z1-.9,sx:.22,sy:.07,sz:.11,mat:'brick'});
-      works(ex,ez,2.4,1.2);works(x1-.6,z1-.9,1.2,.6);
+      works(COMBAT_POST.x,COMBAT_POST.z,.75,.75);works(ex,ez,2.4,1.2);works(x1-.6,z1-.9,1.2,.6);
       const tub=add(own(new THREE.CylinderGeometry(.32,.27,.5,16)),timber,x1-2.4,.25,z1-.8,root);works(x1-2.4,z1-.8,.7,.7);
       add(own(new THREE.CircleGeometry(.3,16)),own(new THREE.MeshStandardMaterial({color:0xa8a294,roughness:1})),x1-2.4,.49,z1-.8,root).rotation.x=-Math.PI/2;
       for(const [bx,bz] of [[x0+8.8,z0+.55],[x1-3.3,z1-.55]])add(own(new THREE.CylinderGeometry(.16,.13,.32,12)),tin,bx,.16,bz,root);
@@ -260,7 +263,7 @@
         if(x===WISDOM_SCREEN.x){box(.3,.27,d,panel,bx,h-.135,cz,root);continue}box(.42,h,.14,panel,x,h/2,z0+.22,root);box(.3,.27,d,panel,bx,h-.135,cz,root);if(k>0&&k<6)add(own(new THREE.SphereGeometry(.09,10,8)),glow,x,2.85,z0+.46,root)}
       for(const dx of [-12,-8,-4,4,8,12]){const x=cx+dx;box(.42,h,.14,panel,x,h/2,z1-.22,root)}
       for(const x of branchBays('north')){if(x===DINOSAUR_DOOR.x)continue;if(x===BASQUE_DOOR.x||behindScreen(x))continue;box(2.6,2.2,.05,panel,x,2.5,z0+.18,root);box(2.4,2,.03,plaster,x,2.5,z0+.2,root)}
-      for(const x of branchBays('south')){box(2.6,2.2,.05,panel,x,2.5,z1-.18,root);box(2.4,2,.03,plaster,x,2.5,z1-.2,root)}
+      for(const x of branchBays('south')){if(x===COMBAT_DOOR.x)continue;box(2.6,2.2,.05,panel,x,2.5,z1-.18,root);box(2.4,2,.03,plaster,x,2.5,z1-.2,root)}
       // A painted window at each end: the corridor's own night view moved to the west end, and another to the east.
       [[x0+.17,Math.PI/2,11],[x1-.17,-Math.PI/2,29]].forEach(([x,yaw,seed])=>{const view=nightView(seed);
         add(own(new THREE.PlaneGeometry(2,3.6)),own(new THREE.MeshStandardMaterial({map:view,emissive:0xffffff,emissiveMap:view,emissiveIntensity:.55,roughness:.3})),x,2.6,cz,root).rotation.y=yaw;
@@ -507,7 +510,7 @@
       else if(root&&t-lastNeeded>KEEP)unload();
     }
     buildDoor();
-    return {contains,floorAt,allowed,interact,update,enter,activate,unload,standBefore,door:DOOR,room:ROOM,foodDoor:FOOD_DOOR,pictureBay:PICTURE_BAY,dickinsonDoor:DICKINSON_DOOR,indiaDoor:INDIA_DOOR,cinemaDoor:CINEMA_DOOR,celsusDoor:CELSUS_DOOR,scroogeDoor:SCROOGE_DOOR,bottleBay:BOTTLE_BAY,planBay:PLAN_BAY,branch:BRANCH,arch:ARCH,branchBays,britainDoor:BRITAIN_DOOR,basqueDoor:BASQUE_DOOR,dinosaurDoor:DINOSAUR_DOOR,wisdomScreen:WISDOM_SCREEN,americasDoor:AMERICAS_DOOR,quarterSigns:QUARTER_SIGNS,bayZ,bays:BAYS,
+    return {contains,floorAt,allowed,interact,update,enter,activate,unload,standBefore,door:DOOR,room:ROOM,foodDoor:FOOD_DOOR,pictureBay:PICTURE_BAY,dickinsonDoor:DICKINSON_DOOR,indiaDoor:INDIA_DOOR,cinemaDoor:CINEMA_DOOR,celsusDoor:CELSUS_DOOR,scroogeDoor:SCROOGE_DOOR,bottleBay:BOTTLE_BAY,planBay:PLAN_BAY,branch:BRANCH,arch:ARCH,branchBays,britainDoor:BRITAIN_DOOR,basqueDoor:BASQUE_DOOR,dinosaurDoor:DINOSAUR_DOOR,combatDoor:COMBAT_DOOR,combatPost:COMBAT_POST,wisdomScreen:WISDOM_SCREEN,americasDoor:AMERICAS_DOOR,quarterSigns:QUARTER_SIGNS,bayZ,bays:BAYS,
       get built(){return !!root},zoneAt:(x,z)=>contains(x,z)?'long-corridor':null};
   };
 })();
