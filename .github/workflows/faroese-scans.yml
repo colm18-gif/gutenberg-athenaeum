@@ -1,0 +1,23 @@
+name: Faroese scans
+
+# Temporary: prints the five machine readings of Hammershaimb's Færøsk Anthologi the Internet Archive holds.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/faroese-scans.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  scans:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          for id in frskanthologivo00denmgoog faerskanthologi01denmgoog faerskanthologi00denmgoog bub_gb_OzEPAAAAIAAJ frskanthologi00denmgoog; do
+            curl -sL "https://archive.org/metadata/$id" -o m.json
+            jq -r '"META \(.metadata.identifier) lang=\(.metadata.language) ocr=\(.metadata.ocr) mod=\(.metadata.ocr_module_version) det=\(.metadata.ocr_detected_lang) vol=\(.metadata.volume) pages=\(.metadata.imagecount)"' m.json
+            f=$(jq -r '.files[].name|select(endswith("_djvu.txt"))' m.json | head -1)
+            curl -sL "https://archive.org/download/$id/$f" -o t.txt; wc t.txt; echo "BEGIN $id"; xz -9e -c t.txt | base64 -w 4000; echo "END $id"
+          done
