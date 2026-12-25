@@ -3726,14 +3726,31 @@ var verneVoyages;
     // Back ways (passages.js): short passages, stairs and a gallery between neighbouring rooms behind doors, so a reader
     // can go from one to the next without coming back through the Grand Hall. Their doors appear only while a room is
     // built, and a passage is built only while someone is in it.
+    // The rooms joined on 25 December 2026. Most hold everything a passage asks for; the theme rooms, the curious rooms, the
+    // Departures hall and the Librarian's Office are built here in game.js or by the room, so they are wrapped. A theme room is
+    // never taken down, so its doors are hung only while the reader is about.
+    function moreBackWays(){
+      const later=(get,spots=[])=>{const o={get room(){return get()?.room},get built(){return !!get()?.built},activate(){get()?.activate()},enter(){get()?.enter()}};for(const k of spots)Object.defineProperty(o,k,{get:()=>get()?.[k]});return o};
+      const about=(x,z)=>Math.hypot(player.pos.x-x,player.pos.z-z)<34&&player.pos.y>-1&&player.pos.y<4;
+      const theme=key=>{const room=themeZones.find(r=>r.key===key),done=()=>key==='contested'?contestedRoomBuilt:themeRoomsBuilt.has(key);
+        return {room,get built(){return done()&&about(room.cx,room.cz)},activate(){key==='contested'?buildContestedRoom():buildThemeRooms(key)}}};
+      const deferred=(from,key)=>({room:from?.rooms[key],get built(){return !!from?.rooms[key]?.active},activate(){from.activate(from.rooms[key])}});
+      const wing=(get,spots)=>({get built(){return !!get()?.built},activate(){if(wingBooks.ready)get()?.activate();else wingBooks.load().then(()=>get()?.activate())},...Object.fromEntries(spots.map(k=>[k,get()?.[k]]))});
+      return {mountain,forestSong:wing(()=>forestSong,['pathDoor']),carpathians:wing(()=>carpathians,['mountainDoor','volynDoor']),boullee:boulleeLibrary,food:foodHistoryWing,
+        uncatalogued,bindery:later(()=>binderyRoom),wisdom:later(()=>houseOfWisdom),alchemist:later(()=>alchemistRoom),dinosaur:later(()=>dinosaurRoom),combat:later(()=>combatRoom),clio:later(()=>clioGallery),cinema:later(()=>cinemaRoom),
+        obscura:later(()=>cameraObscura,['palaceDoor']),...Object.fromEntries(['gothic','inquiry','chart','drawing','study','garden','verne','wells','haggard','doyle','contested'].map(k=>[k,theme(k)])),
+        ...Object.fromEntries(['horologist','conservatory','parlour','attic'].map(k=>[k,deferred(curiousDoors,k)])),departures:deferred(afterDarkExpansion,'departures'),
+        office:{room:{cx:300,cz:-70,w:18,d:16},get built(){return librarianOffice.built&&about(300,-70)},activate(){librarianOffice.build()}}};
+    }
     const passages=window.createPassages?.({doorKit:getDoorKit(),THREE,scene,MAT,player,interactables,canvasTexture,showNotice,playSample,analytics:window.libraryAnalytics,
-      rooms:{poe:poeRoom,irish:irishRoom,learners:learnersRoom,medicine:medicineRoom,austen:austenRoom,burns:burnsRoom,within:withinRoom,evening:eveningRoom,setTexts:setTextsRoom,periodicals:periodicalsRoom,chance:chanceRoom,lostProperty:bookLift,canada:canadaRoom,walden,dickinson:dickinsonRoom,celsus:celsusRoom,india:indiaRoom,cinema:cinemaRoom,scrooge:scroogeRoom,corridor:longCorridor,waterford:waterfordRoom,
+      rooms:{poe:poeRoom,irish:irishRoom,learners:learnersRoom,medicine:medicineRoom,austen:austenRoom,burns:burnsRoom,within:withinRoom,evening:eveningRoom,setTexts:setTextsRoom,periodicals:periodicalsRoom,chance:chanceRoom,lostProperty:bookLift,canada:canadaRoom,walden,dickinson:dickinsonRoom,celsus:celsusRoom,india:indiaRoom,scrooge:scroogeRoom,corridor:longCorridor,waterford:waterfordRoom,
         // The Arctic Room is made further on (it hangs its door in the explorers' anteroom), so it is reached through getters.
         arctic:{get room(){return arcticRoom?.room},get built(){return !!arcticRoom?.built},activate(){arcticRoom?.activate()},enter(){arcticRoom?.enter()}},
         // The Latin Reading Room is one of the International Wing's rooms, made a little further on: built through the wing,
         // once the wing's books are here (they are fetched while the reader is in the Stoa or the court at Ephesus).
         latin:{get room(){return internationalWing?.rooms?.latin},get built(){return !!internationalWing?.isBuilt('latin')},
-          activate(){if(wingBooks.ready)internationalWing?.activateRoom('latin');else wingBooks.load().then(()=>internationalWing?.activateRoom('latin'))}}},
+          activate(){if(wingBooks.ready)internationalWing?.activateRoom('latin');else wingBooks.load().then(()=>internationalWing?.activateRoom('latin'))}},
+        ...moreBackWays()},
       move:(x,z,yaw,y=0)=>{finishTrainPass();for(const k in keys)keys[k]=false;touchMoveX=touchMoveY=0;touchSprint=false;player.pos.set(x,y,z);player.vel.set(0,0,0);player.yaw=yaw;player.pitch=0;lastSafePosition.copy(player.pos);camera.position.set(x,y+1.72,z);camera.rotation.set(0,yaw,0,'YXZ');camera.updateMatrixWorld();focus=null}
     });
     if(passages){
@@ -3741,7 +3758,7 @@ var verneVoyages;
       const prePassageAllowed=allowed;allowed=function(x,z,y=floorHeight(x,z)){return passages.contains(x,z)?passages.allowed(x,z):prePassageAllowed(x,z,y)};
       const prePassageInteract=interact;interact=function(){if(focus&&!selected&&passages.interact(focus)){focus=null;ui.prompt.style.opacity=0;return}return prePassageInteract()};
       // The Portage is a path through the woods and into the snow: soft footing, like sand.
-      const prePassageSurface=footstepSurface;footstepSurface=function(){const zone=passages.zoneAt(player.pos.x,player.pos.z);return zone==='portage'||zone==='coppermine-trail'?'carpet':prePassageSurface()};
+      const prePassageSurface=footstepSurface;footstepSurface=function(){const zone=passages.zoneAt(player.pos.x,player.pos.z);return zone&&passages.passages.find(p=>p.key===zone)?.kind==='trail'?'carpet':prePassageSurface()};
     }
     // The Station Subway (station-subway.js): steps down through the Grand Hall's floor in the east aisle, under an iron
     // arch signed TO THE TRAINS, to a tiled subway and the gates of the Library Platform; a way out at the platform's
@@ -3774,7 +3791,7 @@ var verneVoyages;
       load(){if(this.ready)return Promise.resolve();return this.loading||(this.loading=new Promise(done=>{const script=document.createElement('script');
         script.src=(window.libraryVersionedSource||(src=>src))('data/new-books-wing.js');
         script.onload=()=>{newArrivals.add(window.ATHENAEUM_NEW_BOOKS_WING);this.ready=true;done()};script.onerror=()=>{script.remove();this.loading=null;done()};document.head.appendChild(script)}))},
-      near(){const {x,z}=player.pos;if(internationalWing&&(Math.hypot(x-internationalWing.door.x,z-internationalWing.door.z)<9||passages?.zoneAt(x,z)==='stoa'||celsusRoom?.contains?.(x,z)))this.load()}};
+      near(){const {x,z}=player.pos;if(internationalWing&&(Math.hypot(x-internationalWing.door.x,z-internationalWing.door.z)<9||passages?.zoneAt(x,z)==='stoa'||celsusRoom?.contains?.(x,z)))this.load();else if(passages?.zoneAt(x,z)==='shepherds-path'||mountain?.contains(x,z))this.load()}};
     function enterWing(key){wingBooks.load().then(()=>internationalWing.enter(key))}
     if(internationalWing){
       const preWingFloor=floorHeight;floorHeight=function(x,z){return internationalWing.floorAt(x,z)??preWingFloor(x,z)};
@@ -3873,7 +3890,7 @@ var verneVoyages;
       {title:'The Grand Hall and its wings',places:[['main-library','The Grand Hall'],['upper-floor','The upper gallery'],['roof-garden','The roof garden'],['camera-obscura','The camera obscura'],['clio-gallery','Clio’s gallery'],['christmas-parlour','The Christmas parlour'],['east-wing','The east wing'],['west-wing','The west wing'],['restricted-stacks','The restricted stacks'],['librarian-office','The librarian’s office'],['daily-room','The room of the day'],['learners-room','The English reading room'],['set-texts-room','The set texts room'],['chance-room','The Room of Chance'],['cinder-archive','The Cinder Archive'],['evening-room','The evening room'],['periodicals-room','The periodicals room'],['bindery','The bindery'],['irish-room','The Irish room'],['map-room','The map room'],['medicine-room','The medicine room'],['naturalist-room','The naturalist’s cabinet'],['austen-room','The Austen room'],['burns-room','The Burns room'],['canada-room','The Canadian room'],['waterford-room','The Waterford room'],['lilliput','Lilliput'],['brobdingnag','Brobdingnag'],['within-room','The room of books within books'],['international-wing','The International Wing']]},
       {title:'Hidden ways',secret:true,places:[['librarian-snug','The librarian’s snug'],['portrait-room','The hidden reading room'],['tunnel','The breathing tunnel'],['archive','The final archive'],['below-catalogue','Below the catalogue'],['rabbit-room','The rabbit room'],['poe-room','The Poe room'],['lost-property','The Lost Property Office'],['afterdark-sorting','Staff · Sorting'],['uncatalogued','The Uncatalogued'],['afterdark-departures','Departures'],['explorers-anteroom','The explorers’ anteroom'],['arctic-room','The Arctic Room']]},
       {title:'Quarters',places:[['quarter-britain','Britain and Ireland'],['quarter-americas','The Americas']]},
-      {title:'Back ways',places:[['cellar-stair','The cellar stair'],['night-corridor','The night corridor'],['long-gallery','The long gallery'],['back-stair','The back stair'],['stacks-stair','The stacks stair'],['servants-passage','The servants’ passage'],['portage','The portage'],['sorting-corridor','The sorting corridor'],['homestead-stair','The Homestead Stair'],['stoa','The Stoa'],['coppermine-trail','The Coppermine Trail']]},
+      {title:'Back ways',places:[['cellar-stair','The cellar stair'],['night-corridor','The night corridor'],['long-gallery','The long gallery'],['back-stair','The back stair'],['stacks-stair','The stacks stair'],['servants-passage','The servants’ passage'],['portage','The portage'],['sorting-corridor','The sorting corridor'],['homestead-stair','The Homestead Stair'],['stoa','The Stoa'],['coppermine-trail','The Coppermine Trail'],['shepherds-path','The shepherds’ path'],['spring-path','The spring path'],['mending-stair','The mending stair'],['staff-stair','The staff stair'],['road-of-the-books','The road of the books'],['strata-stair','The strata stair'],['clockmakers-stair','The clockmaker’s stair'],['spice-road','The spice passage'],['luggage-passage','The luggage passage'],['candle-stair','The candle stair'],['armoury-passage','The armoury passage'],['glass-passage','The glass passage'],['nursery-stair','The nursery stair'],['cats-way','The cat’s way'],['seventeen-steps','The seventeen steps'],['gangway','The gangway'],['open-question','The open question'],['dark-passage','The dark passage'],['unbuilt-passage','The passage of things that never were']]},
       {title:'Memory rooms',places:[['returning','Names in the Dust'],['quiet','The Longer Silence'],['unread','St—ll W—ting'],['repository','What Was Kept']]},
       {title:'Reading rooms',places:[...themeRoomDefs.map(def=>[def.key,titleCase(def.sign[0])]),['contested','The Unwelcome Spines']]},
       {title:'Curious rooms',secret:true,places:[['curious-parlour','The ghost-story parlour'],['curious-conservatory','The night conservatory'],['curious-horologist','The horologist’s study'],['curious-attic','The children’s attic']]},

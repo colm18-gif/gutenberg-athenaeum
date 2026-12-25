@@ -51,6 +51,8 @@
     const {THREE,scene,MAT,player,ambient=null,moon:moonlight=null,interactables,canvasTexture,bookMaterial,findBook,showNotice,playSample,tone=null,registerSeat=null,move,analytics,
       toRoom=null,isHolding=()=>false,isReducedMotion=()=>false,storage=window.localStorage}=options;
     const MET_KEY='athenaeum-forest-song-mavka';
+    // The path to the polonyna (passages.js) ends at a door standing among the trees, turned to the glade.
+    const PATH_DOOR={x:CENTRE.x+Math.sin(Math.PI/3)*29.6,z:CENTRE.z+Math.cos(Math.PI/3)*29.6,yaw:Math.PI/3+Math.PI};
     const ARRIVAL={x:CENTRE.x+SPOTS.door.x,z:CENTRE.z+SPOTS.door.z-2.6,yaw:0};
     let root=null,time=0,lastNeeded=-1e9,state=null;
     const owned=[],ours=[],books=[],blockers=[],trunks=[];
@@ -253,7 +255,7 @@
     // ---------- building and freeing ----------
     function build(){
       if(root)return;root=new THREE.Group();root.name='forest-song';state={bloom:.15,target:.15,applied:-1,mavkaAt:0,mavkaUntil:0,swaying:0,playingUntil:0};
-      buildGround();buildPlaces();buildTrees();buildAir();applyBloom(state.bloom);scene.add(root);
+      buildGround();buildPlaces();buildTrees();buildAir();applyBloom(state.bloom);blockers.push({minX:PATH_DOOR.x-.3,maxX:PATH_DOOR.x+.9,minZ:PATH_DOOR.z-.45,maxZ:PATH_DOOR.z+.75});scene.add(root);
     }
     function unload(){
       if(!root)return;root.removeFromParent();root=null;state=null;
@@ -330,7 +332,7 @@
       geometry.attributes.position.needsUpdate=true;flies.material.opacity=.75+.25*Math.sin(t*2.2);
     }
 
-    return {contains,floorAt,allowed,interact,update,enter,leave,unload,noteFound,play,zoneAt:(x,z)=>contains(x,z)?'forest-song':null,
+    return {contains,floorAt,allowed,interact,update,enter,leave,unload,activate,pathDoor:PATH_DOOR,noteFound,play,zoneAt:(x,z)=>contains(x,z)?'forest-song':null,
       centre:CENTRE,walk:WALK,spots:SPOTS,lake:LAKE,quotes:QUOTES,arrival:ARRIVAL,book:BOOK,tune:TUNE,
       get built(){return !!root},get books(){return books.slice()},get trees(){return state?.trees||null},get bloom(){return state?.bloom??null},
       get mavkaHere(){return !!(state?.mavkaAt&&time<state.mavkaUntil)},get met(){return met()}};

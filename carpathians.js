@@ -65,6 +65,9 @@
     const {THREE,scene,MAT,player,ambient=null,moon:moonlight=null,interactables,canvasTexture,bookMaterial,findBook,showNotice,playSample,tone=null,registerSeat=null,move,analytics,
       toRoom=null,isHolding=()=>false,isReducedMotion=()=>false,storage=window.localStorage,search=()=>window.location?.search||''}=options;
     const FOUND_KEY='athenaeum-carpathians-goats';
+    // The two paths up here (passages.js) end at doors standing at the pasture's edge, turned to its middle: one from the
+    // mountain in the painting, one from the Forest Song. Solid behind.
+    const edge=(deg,r)=>{const a=deg*Math.PI/180;return {x:CENTRE.x+Math.sin(a)*r,z:CENTRE.z+Math.cos(a)*r,yaw:a+Math.PI}};const MOUNTAIN_DOOR=edge(45,28.6),VOLYN_DOOR=edge(320,28.6);
     const ARRIVAL={x:CENTRE.x+SPOTS.door.x,z:CENTRE.z+SPOTS.door.z-2.4,yaw:0};
     let root=null,time=0,lastNeeded=-1e9,state=null,arrivedAt=null;
     const owned=[],ours=[],books=[],blockers=[],trunks=[];
@@ -341,7 +344,7 @@
     // ---------- building and freeing ----------
     function build(){
       if(root)return;root=new THREE.Group();root.name='carpathians';state={playingUntil:0,callUntil:0,goatsAt:0,goatsShown:0,foundMesh:null};
-      buildGround();buildSpruces();buildDistance();buildStaia();buildPen();buildStone();buildHerdsman();buildDoor();buildLookout();if(found())showFound();scene.add(root);
+      buildGround();buildSpruces();buildDistance();buildStaia();buildPen();buildStone();buildHerdsman();buildDoor();buildLookout();for(const d of [MOUNTAIN_DOOR,VOLYN_DOOR])blockers.push({minX:d.x-Math.sin(d.yaw)*.35-.6,maxX:d.x-Math.sin(d.yaw)*.35+.6,minZ:d.z-Math.cos(d.yaw)*.35-.6,maxZ:d.z-Math.cos(d.yaw)*.35+.6});if(found())showFound();scene.add(root);
     }
     function unload(){
       if(!root)return;root.removeFromParent();root=null;state=null;arrivedAt=null;
@@ -416,7 +419,7 @@
         if(since>12.6){hm.done=true;hm.group.visible=false;showNotice(QUOTES.gone,9)}}
     }
 
-    return {contains,floorAt,allowed,interact,update,enter,leave,unload,play,blow,zoneAt:(x,z)=>contains(x,z)?'carpathians':null,
+    return {contains,floorAt,allowed,interact,update,enter,leave,unload,activate,mountainDoor:MOUNTAIN_DOOR,volynDoor:VOLYN_DOOR,play,blow,zoneAt:(x,z)=>contains(x,z)?'carpathians':null,
       centre:CENTRE,walk:WALK,spots:SPOTS,staia:STAIA,pen:PEN,quotes:QUOTES,arrival:ARRIVAL,book:BOOK,foundBook:FOUND_BOOK,call:CALL,tune:[LOST,FOUND],heightAt,
       get built(){return !!root},get books(){return books.slice()},get spruces(){return state?.spruces??null},get sheep(){return state?.sheep??null},
       get goatsOut(){return !!state?.goats?.some(g=>g.group.visible)},get found(){return found()},get herdsmanSeen(){return !!state?.herdsman?.shownAt}};

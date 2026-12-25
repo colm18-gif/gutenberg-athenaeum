@@ -56,6 +56,8 @@
       for(const stack of STACKS)for(let k=0;k<HALL.tiers;k++){if(ax<face(k)-STAIR_W||ax>face(k))continue;const f=flightOf(stack,k),a=(lz-f.start)*f.dir;
         if(a>=0&&a<=FLIGHT+LANDING)return k*HALL.rise+(a>=FLIGHT?HALL.rise:Math.min(STEPS,Math.floor(a/STEP_RUN)+1)*STEP_RISE)}
       return null}
+    // The passage from the Room of Books Within Books (passages.js) opens in the hall's south end wall, west of the frame.
+    const WITHIN_DOOR={x:cx-5.2,z:cz+L/2-.12,yaw:Math.PI};
     function heightAt(lx,lz){const ax=Math.abs(lx),stair=stairHeight(ax,lz);if(stair!=null)return stair;for(let k=0;k<HALL.tiers;k++)if(ax<=face(k))return k*HALL.rise;return TOP}
     function contains(x,z){return Math.abs(x-cx)<HALL.wallX+1&&Math.abs(z-cz)<L/2+1}
     function floorAt(x,z){return contains(x,z)?heightAt(x-cx,z-cz):null}
@@ -215,7 +217,7 @@
       if(!found&&state){const lx=player.pos.x-cx,up=heightAt(lx,player.pos.z-cz)>=TOP-.01&&Math.abs(lx)<HALL.colX-.6&&(player.pitch||0)<-.3;state.looked=up?state.looked+dt:0;
         if(state.looked>1.2){found=true;put('athenaeum-boullee-pavement','1');reveal()}}}
     hangPicture();
-    return {contains,floorAt,allowed,interact,update,enter,leave,unload,activate:build,zoneAt:(x,z)=>contains(x,z)?'boullee-library':null,heightAt,
+    return {contains,floorAt,allowed,interact,update,enter,leave,unload,activate:build,withinDoor:WITHIN_DOOR,zoneAt:(x,z)=>contains(x,z)?'boullee-library':null,heightAt,
       hall:HALL,top:TOP,own:OWN,secret:SECRET,cards:CARDS,pavement:PAVEMENT,picture:PICTURE,stacks:STACKS,flight:{steps:STEPS,rise:STEP_RISE,run:STEP_RUN,landing:LANDING,width:STAIR_W},face,
       get built(){return !!root},get found(){return found},get books(){return books.slice()}};
   };

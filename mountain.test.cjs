@@ -162,7 +162,8 @@ test('in through the painting, up, round, down the rope, and out again',()=>{
   a.m.interact(find(a,'mountain-rope'));a.m.update(15,.1);a.m.reset();assert.equal(a.m.travelling,false);
   // Out through the frame, and freed a while after the reader has gone, with all its parts.
   assert.equal(a.hall.length,2,'R mid-abseil lands in the hall too');const before=a.hall.length;a.m.interact(find(a,'mountain-exit'));assert.equal(a.hall.length,before+1);assert(!a.m.contains(a.player.pos.x,a.player.pos.z),'back in the Grand Hall');
-  a.m.update(20,.016);assert(a.m.built);a.m.update(60,.016);assert.equal(a.m.built,false);
+  a.m.update(20,.016);assert(a.m.built);a.m.update(60,.016);assert(a.m.built,'kept ready while the reader is still by the painting');
+  a.player.pos.set(0,0,20);a.m.update(61,.016);assert(a.m.built);a.m.update(90,.016);assert.equal(a.m.built,false);
   assert(!a.interactables.some(o=>/^mountain-(card|exit|rope|register)$/.test(o.userData.type)),'its parts go with it');assert(find(a,'mountain-painting'),'but the painting stays');
 });
 

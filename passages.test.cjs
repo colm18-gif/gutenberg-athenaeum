@@ -74,13 +74,14 @@ test('the back ways load before the game, after the rooms they join, and are wir
 test('the rooms reached by air, by boat and by rocket stay that way',()=>{
   const {passages}=world(),joined=new Set(passages.passages.flatMap(p=>p.ends.map(e=>e.room)));
   for(const room of ['nights','african','crusoe','boathouse','moon','mars','rocket','antipodes','forest'])assert(!joined.has(room),`${room} has no back way`);
-  assert.equal(passages.passages.length,13);
+  assert.equal(passages.passages.length,32,'thirteen, and the nineteen checked in back-ways.test.cjs');
 });
 
 test('each door stands on its wall, clear of the corners and of the other doors there',()=>{
   const {passages}=world();const seen={};
   for(const p of passages.passages)for(const end of p.ends){
     if(end.spot)continue;// Walden's door stands in the pines, in no wall (checked with the Portage)
+    if(!ROOMS[end.room])continue;// the rooms joined on 25 December 2026: back-ways.test.cjs
     if(end.enter)continue;// a quarter's door into a room off the corridor goes in by that room's own door
     const room=roomOf(ROOMS[end.room]),len=end.wall==='north'||end.wall==='south'?room.w:room.d;
     assert(Math.abs(end.at)+1.05<len/2-.3,`${p.key} at ${end.room} ${end.wall} ${end.at} is clear of the corner`);
