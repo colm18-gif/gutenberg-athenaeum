@@ -1,21 +1,9 @@
-# The combat room: the fifteenth-century fight books, and what Gutenberg has on arms, armour and tournaments.
-commons? Cgm 582 Lecküchner
-commons? Johannes Lecküchner Messer
-commons? Cod. Pal. germ. 430
-commons? Talhoffer Fechtbuch 1467
-commons? Royal Armouries I.33 fechtbuch
-commons? De Arte Gladiatoria Fiore dei Liberi Getty
-commons? King René tournament book
-arm(s|our) ; .* ; en
-armou?r ; .* ; en
-sword ; Burton|Castle|Hutton|Stone|Dillon|Silver ; en
-fenc(e|ing) ; .* ; en
-(tournament|chivalry|knight|joust) ; .* ; en
-(Froissart|Chronicles) ; Froissart ; en
-(archery|longbow|crossbow|Toxophilus) ; .* ; en
-(castle|siege|warfare|art of war) ; .* ; en
-(Agincourt|Crecy|Crécy|Bannockburn|Hastings|Clontarf) ; .* ; en
-Morte d.?Arthur ; .* ; en
-(Song of Roland|Chanson de Roland|Maldon|Cid) ; .* ; en
-(White Company|Sir Nigel|Ivanhoe|Black Arrow|Talisman) ; .* ; en
-Fechtbuch|Fechtkunst|Fechten ; .* ; de
+# The Fighting School: what its cards say about the fight books.
+wp Johannes Lecküchner
+wp@de Johannes Lecküchner
+wp@de Hans Lecküchner
+wp Messer (sword)
+wp Hans Talhoffer
+wp Pell (combat training)
+wp Quintain (jousting)
+page https://wiktenauer.com/wiki/Johannes_Lecküchner
