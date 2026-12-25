@@ -2185,7 +2185,7 @@ var verneVoyages;
       machineFlap:{src:'assets/audio/machine-flap.ogg',volume:.48,pool:2},
       trainRumble:{src:'assets/audio/train-rumble-distant.ogg',volume:.2,pool:1,lazy:true},
       // The library ladder's ride (lazy: fetched when a reader comes near the long bookcase; CREDITS.md).
-      ladderRoll:{src:'assets/audio/ladder-roll.ogg',volume:.42,pool:1,lazy:true},ladderSqueal:{src:'assets/audio/ladder-squeal.ogg',volume:.4,pool:1,lazy:true,maxDuration:1.7},trainWhistle:{src:'assets/audio/train-whistle.ogg',volume:.5,pool:1,lazy:true}
+      polishHejnal:{src:'assets/audio/polish-hejnal.ogg',volume:.5,pool:1,lazy:true},ladderRoll:{src:'assets/audio/ladder-roll.ogg',volume:.42,pool:1,lazy:true},ladderSqueal:{src:'assets/audio/ladder-squeal.ogg',volume:.4,pool:1,lazy:true,maxDuration:1.7},trainWhistle:{src:'assets/audio/train-whistle.ogg',volume:.5,pool:1,lazy:true}
     },samplePools=new Map();
     // The train's sounds (lazy) are only fetched once the reader is somewhere a train can be heard (ensureSample).
     function prepareSamples(){if(samplePools.size)return;for(const[name,definition]of Object.entries(sampleDefinitions)){if(definition.lazy)continue;const pool=[];for(let i=0;i<definition.pool;i++){const audio=new Audio(definition.src);audio.preload='auto';audio.playsInline=true;audio.muted=muted;audio.load();pool.push(audio)}samplePools.set(name,{pool,index:0})}}
@@ -3797,7 +3797,7 @@ var verneVoyages;
       wallMaterial:wallFinish?photoWall('sandstone_blocks_08',[2.4,2.4],0xb07a50,2):null,
       // The language rooms' own walls and things to use (language-rooms.js); a colour's wall is made once.
       wallTint:wallFinish?(made=>rgb=>made[rgb]||=photoWall('sandstone_blocks_08',[2.4,2.4],new THREE.Color().setRGB(...rgb),1))({}):null,
-      furnishing:{sound,showCard:openLinkCard,openBook:(id,passage)=>openBookAt(id,passage),calm:()=>reducedMotion,shown:new URLSearchParams(location.search).has('barcarrota')},
+      furnishing:{sound,showCard:openLinkCard,openBook:(id,passage)=>openBookAt(id,passage),calm:()=>reducedMotion,shown:new URLSearchParams(location.search).has('barcarrota'),spider:new URLSearchParams(location.search).has('spider'),showPicture:showRoomPicture,playSample},
       finishWalls:wallFinish&&(walls=>{for(const [mesh,w,h,d] of walls)wallFinish.finishBox(mesh,w,h,d);wallFinish.settle(walls.map(([mesh])=>mesh),{ceiling:true})}),placeVisitorsBook,openVisitorsBook:openRoomVisitorsBook,
       move:(x,z,yaw)=>{finishTrainPass();for(const k in keys)keys[k]=false;touchMoveX=touchMoveY=0;touchSprint=false;player.pos.set(x,0,z);player.vel.set(0,0,0);player.yaw=yaw;player.pitch=0;lastSafePosition.copy(player.pos);camera.position.set(x,1.72,z);camera.rotation.set(0,yaw,0,'YXZ');camera.updateMatrixWorld();focus=null}
     });

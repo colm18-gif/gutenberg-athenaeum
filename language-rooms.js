@@ -69,8 +69,12 @@
     plaster:[256,256,(c,w,h)=>{rect(c,'#cfc6ac',0,0,w,h);c.strokeStyle='#a8573c';c.lineWidth=5;c.strokeRect(14,14,w-28,h-28);c.strokeStyle='#5a8276';c.lineWidth=2;c.strokeRect(24,24,w-48,h-48);el(c,'#a8573c',w/2,h/2,14);for(let i=0;i<8;i++)el(c,'#5a8276',w/2+Math.cos(i*Math.PI/4)*30,h/2+Math.sin(i*Math.PI/4)*30,8,4,i*Math.PI/4)},[3,3]],
     painted:[256,256,(c,w,h)=>{rect(c,'#7f2a20',0,0,w,h);rect(c,'#1f5a50',18,18,w-36,h-36);c.strokeStyle='#d2a64a';c.lineWidth=5;c.strokeRect(26,26,w-52,h-52);arc(c,'#d2a64a',5,w/2,h/2,58,0,7);el(c,'#24487a',w/2,h/2,48);for(let i=0;i<6;i++)el(c,'#d8c79a',w/2+Math.cos(i*Math.PI/3)*24,h/2+Math.sin(i*Math.PI/3)*24,14,9,i*Math.PI/3);el(c,'#b83a2a',w/2,h/2,11)},[2,1.875]]};
 
+  // The Polish Reading Room (25 December 2026) has a file of its own, polish-room.js, and is built with the same workshop.
+  const POLISH=window.ATHENAEUM_POLISH_ROOM;
+  if(POLISH){LOOKS.polish=POLISH.LOOK;Object.assign(GROUNDS,POLISH.GROUNDS);for(const [k,q] of Object.entries(POLISH.QUOTES))if(Number.isInteger(q[0]))QUOTES[k]=q;Object.assign(CARDS,POLISH.CARDS)}
+
   window.createLanguageRooms=function(options={}){
-    const {THREE,canvasTexture,showNotice=()=>{},showCard,openBook,tone=()=>{},sound=()=>{},calm=()=>false,registerSeat=null,storage=null,shown=false,cjk='serif'}=options;
+    const {THREE,canvasTexture,showNotice=()=>{},showCard,openBook,tone=()=>{},sound=()=>{},calm=()=>false,registerSeat=null,storage=null,shown=false,spider=false,showPicture=null,playSample=null,cjk='serif'}=options;
     const keep=(k,v)=>{try{storage?.setItem(k,v)}catch{}},had=k=>{try{return storage?.getItem(k)||''}catch{return ''}};
     // The room's walls, woods, floor and ceiling, for international-wing.js to build with.
     function look(key,own,w=24,d=15){const L=LOOKS[key];if(!L)return null;
@@ -95,7 +99,7 @@
       const plate=(text,sub,w,h,x,y,z,p,ground='#1d2a3d')=>flat(w,h,(c,W,H)=>{rect(c,ground,0,0,W,H);c.strokeStyle='#d9b45c';c.lineWidth=5;c.strokeRect(6,6,W-12,H-12);c.fillStyle='#f6e8c4';c.textAlign='center';let n=42;c.font=`bold ${n}px Georgia,${cjk}`;while(c.measureText(text).width>W-36&&n>18){n-=2;c.font=`bold ${n}px Georgia,${cjk}`}c.fillText(text,W/2,54);c.font=`italic 26px Georgia,${cjk}`;c.fillText(sub,W/2,94)},512,116,x,y,z,p);
       const ticks=[],state={};let T=0,DT=0;const fade=k=>1-Math.exp(-DT*k);
       // First a thing is used; for a while after, looking at it again opens its card, whose button opens the book at the words.
-      const open=k=>{const [title,text,en,q]=CARDS[k];showCard?.({kicker:'THE INTERNATIONAL WING',title,text,note:en,label:LABEL[key],go:()=>openBook?.(...QUOTES[q])})};
+      const open=k=>{const own=POLISH?.TITLED[k],book=own&&key==='polish'&&ctx.titled?.(own[0]);if(own){if(book)showCard?.({kicker:'CZYTELNIA POLSKA · THE POLISH READING ROOM',title:own[1],text:own[2],note:own[3],label:LABEL.polish,go:()=>openBook?.(book.id)});return}const [title,text,en,q]=CARDS[k];showCard?.({kicker:'THE INTERNATIONAL WING',title,text,note:en,label:LABEL[key],go:()=>openBook?.(...QUOTES[q])})};
       const pick=(meshes,name,title,author,action,use,card)=>{const p={key:name,room:key,until:0};p.data={type:'intl-room',key:name,title,author,action,pick:p,performanceDynamic:true,noDetailCull:true};p.use=()=>{if(card&&T<p.until){p.until=0;p.data.action=action;open(card);return}use();if(card){p.until=T+25;p.data.action=LOOK[key]}};if(card)ticks.push(()=>{if(p.until&&T>p.until){p.until=0;p.data.action=action}});for(const m of [].concat(meshes))mark(m,p.data);(room.picks||=[]).push(p);return p};
       // A picture in a deep frame on the east wall; everything in it faces the room.
       const eastView=(w,h,y,draw,pw,ph,frame,glow=.36)=>{const g=group(E,y,0,-Math.PI/2),v=flat(w,h,draw,pw,ph,0,0,.03,g,glow);if(frame){for(const s of [-1,1]){box(w+.36,.18,.22,frame,0,s*(h/2+.09),.1,g);box(.18,h,.22,frame,s*(w/2+.09),0,.1,g)}}return {g,v}};
@@ -103,10 +107,11 @@
       ROOMS[key](kit);
       room.ticks.push(t=>{DT=clamp(t-T,0,.1);T=t;for(const f of ticks)f()});room.uses=state;
     }
-    const LABEL={spanish:'Leer el libro · Read the book',portuguese:'Ler o livro · Read the book',french:'Lire le livre · Read the book',italian:'Leggi il libro · Read the book',latin:'Read the book',chinese:'讀這本書 · Read the book'};
-    const LOOK={spanish:'EN EL LIBRO · READ ABOUT IT',portuguese:'NO LIVRO · READ ABOUT IT',french:'DANS LE LIVRE · READ ABOUT IT',italian:'NEL LIBRO · READ ABOUT IT',latin:'READ ABOUT IT',chinese:'書中 · READ ABOUT IT'};
+    const LABEL={polish:POLISH?.LABEL,spanish:'Leer el libro · Read the book',portuguese:'Ler o livro · Read the book',french:'Lire le livre · Read the book',italian:'Leggi il libro · Read the book',latin:'Read the book',chinese:'讀這本書 · Read the book'};
+    const LOOK={polish:POLISH?.AGAIN,spanish:'EN EL LIBRO · READ ABOUT IT',portuguese:'NO LIVRO · READ ABOUT IT',french:'DANS LE LIVRE · READ ABOUT IT',italian:'NEL LIBRO · READ ABOUT IT',latin:'READ ABOUT IT',chinese:'書中 · READ ABOUT IT'};
 
     const ROOMS={
+      polish:kit=>POLISH?.build({...kit,mark:kit.ctx.mark},{THREE,canvasTexture,showNotice,tone,sound,calm,keep,had,showCard,openBook,showPicture,playSample,shown:spider,placeBook:kit.ctx.placeBook,held:kit.ctx.held,wall:kit.ctx.wall}),
       // ---------- Spanish: a patio at dusk ----------
       spanish({std,box,cyl,group,flat,cut,live,many,put,col,add,plate,ticks,state,pick,eastView,wood,clear,root,S,fade,time,dt}){
         const W=7.6,H=3,{g,v}=eastView(W,H,2.95,(c,w,h)=>{sky(c,w,h*.72,[[0,'#2b4a82'],[.55,'#e08a5a'],[1,'#f7cf82']]);el(c,'#ffe9b0',w*.17,h*.6,34);poly(c,'#8a6a86',[[0,h*.62],[w*.2,h*.55],[w*.42,h*.63],[w*.7,h*.54],[w,h*.61],[w,h],[0,h]]);poly(c,'#c98d45',[[0,h*.7],[w*.35,h*.64],[w*.7,h*.7],[w,h*.65],[w,h],[0,h]]);poly(c,'#a86c33',[[0,h*.86],[w*.5,h*.78],[w,h*.87],[w,h],[0,h]]);for(let i=0;i<9;i++)line(c,'rgba(120,72,30,.45)',3,[[w*(i/8),h],[w*(.3+i*.05),h*.8]]);

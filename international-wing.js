@@ -299,7 +299,7 @@
     // wall (room: the room a door opens on, when it is not its key; from: the room a door is in, when it is not the lobby).
     const ROOM=ROOMS.hub,HUB=ROOMS.hub,NORTH=HUB.cz-HUB.d/2+.2,WEST=HUB.cx-HUB.w/2+.2,EAST=HUB.cx+HUB.w/2-.2,
       // A door's `yaw` is the way a reader faces coming back out of it; `wall` says which wall of the lobby it is hung in.
-      ROOM_DOORS={ukrainian:{x:HUB.cx,z:NORTH,yaw:Math.PI,wall:'north'},polish:{x:HUB.cx-3.85,z:NORTH,yaw:Math.PI,wall:'north'},spanish:{x:HUB.cx-7,z:NORTH,yaw:Math.PI,wall:'north'},french:{x:HUB.cx+7,z:NORTH,yaw:Math.PI,wall:'north'},
+      ROOM_DOORS={ukrainian:{x:HUB.cx,z:NORTH,yaw:Math.PI,wall:'north'},polish:{x:HUB.cx-4.3,z:NORTH,yaw:Math.PI,wall:'north'},spanish:{x:HUB.cx-7.4,z:NORTH,yaw:Math.PI,wall:'north'},french:{x:HUB.cx+7,z:NORTH,yaw:Math.PI,wall:'north'},
         portuguese:{x:WEST,z:HUB.cz-3.6,yaw:Math.PI/2,wall:'west'},latin:{x:WEST,z:HUB.cz+3.6,yaw:Math.PI/2,wall:'west'},
         chinese:{x:EAST,z:HUB.cz-3.6,yaw:-Math.PI/2,wall:'east'},italian:{x:EAST,z:HUB.cz+3.6,yaw:-Math.PI/2,wall:'east'},
         'italian-latin':{room:'italian',from:'latin',x:ROOMS.latin.cx+ROOMS.latin.w/2-.2,z:ROOMS.latin.cz,yaw:-Math.PI/2}};
@@ -1469,7 +1469,8 @@
       for(const [dx,dz,yaw] of [[-1,-1.35,0],[1,-1.35,0],[-1,1.35,Math.PI],[1,1.35,Math.PI]]){const chair=new THREE.Group();chair.position.set(cx+1.5+dx,0,cz+1.2+dz);chair.rotation.y=yaw;root.add(chair);const seat=box(.5,.08,.5,leather,0,.46,0,chair),back=box(.5,.6,.08,leather,0,.78,-.24,chair);for(const [lx,lz] of [[-.2,-.2],[.2,-.2],[-.2,.2],[.2,.2]])box(.05,.44,.05,mats.darkWood,lx,.22,lz,chair);
         if(registerSeat&&bookIds.length){registerSeat([seat,back],chair,new THREE.Vector3(0,1.28,.08),yaw+Math.PI,{title:def.seat[0],author:def.seat[1],bookIds,wingRoom:key});room.ours.push(seat,back)}}
       box(.1,.5,.1,MAT.brass,cx+1.5,1.07,cz+1.2);add(own(new THREE.CylinderGeometry(.16,.3,.24,14,1,true)),own(new THREE.MeshStandardMaterial({color:def.shade,emissive:def.shade,emissiveIntensity:.7,roughness:.5,side:THREE.DoubleSide})),cx+1.5,1.38,cz+1.2,root);
-      if(look)languageRooms.dress(key,{cx,cz,w,d,h,own,mark,root,block,room,bookIds});
+      if(look)languageRooms.dress(key,{cx,cz,w,d,h,own,mark,root,block,room,bookIds,placeBook,held:name=>shelf(name),titled:title=>[...list,...['polish-irish','polish-english'].flatMap(shelf)].find(b=>b.title===title),
+        wall:(src,mat,own)=>{if(typeof document==='undefined')return;new THREE.TextureLoader().load(src,texture=>{if(!built[key])return texture.dispose();texture.colorSpace=THREE.SRGBColorSpace;own(texture);mat.map=mat.emissiveMap=texture;mat.color.set(0xb8b2a6);mat.emissive?.set?.(0xffffff);mat.emissiveIntensity=.16;mat.needsUpdate=true})}});
       const pick=featured(key,list);
       if(pick){const lx=cx-4,lz=cz+d/2-2.6;box(.5,1.05,.4,mats.darkWood,lx,.52,lz);const top=box(.8,.05,.6,mats.darkWood,lx,1.1,lz);top.rotation.x=.3;block(lx,lz,.8,.7);
         const card=own(plaque(def.lectern,def.lecternSub||'',420,def.lecternSub?96:70,'#1d2a3d',def.font));const label=add(own(new THREE.PlaneGeometry(.8,def.lecternSub?.18:.14)),own(new THREE.MeshStandardMaterial({map:card,roughness:.8,emissive:0xffffff,emissiveMap:card,emissiveIntensity:.3})),lx,1.34,lz-.2,root);label.rotation.x=-.2;
