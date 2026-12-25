@@ -181,6 +181,12 @@ export const PICTURES = [
   { key: 'galapagos-chart', file: 'Admiralty Chart No 1375 Galapagos Islands, Published 1841.jpg', search: 'Admiralty Chart 1375 Galapagos 1841', minSize: 1200 },
   { key: 'galapagos-finches', file: "Darwin's finches by Gould.jpg", search: 'Darwin finches Gould', minSize: 900 },
   { key: 'galapagos-tortoise', file: 'Cassel\'s Natural History - Gigantic Land Tortoises from the Galapagos Islands.jpg', search: 'Cassell Natural History Galapagos tortoises', minSize: 1200 },
+  // The Alchemist's Laboratory (alchemist-room.js, 25 December 2026): two painters and an engraver on the subject, and the
+  // Ripley Scroll, which is three metres of it.
+  { key: 'alchemy-wright', files: ['Joseph Wright of Derby The Alchemist.jpg'] },
+  { key: 'alchemy-teniers', files: ['David Teniers de Jonge - The Alchemist - 261 - Mauritshuis.jpg'] },
+  { key: 'alchemy-bruegel', files: ['Alchemist, RP-P-1879-A-2889.jpg', 'Alchemist, RP-P-OB-7367.jpg'] },
+  { key: 'alchemy-ripley', files: ['Ripley Scroll.JPG'], full: 4200, wall: 2600 },
   // The dinosaur gallery (dinosaur-room.js, 24 December 2026): Hawkins's studio at Sydenham in 1853, the Iguanodon as
   // Owen's guide shows it, the park's monsters in a paper of 1858, Riou's fight, Mantell's teeth of 1825, Mary Anning and
   // Tray, Conybeare's plesiosaur of 1824 and the skeletons of Bernissart.

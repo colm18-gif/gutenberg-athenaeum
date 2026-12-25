@@ -66,9 +66,31 @@ export const BOOKS = {
   },
   // The Alchemist's Laboratory (alchemist-room.js, 25 December 2026): Splendor Solis, the British Library's copy of 1582.
   splendor: {
-    dir: 'assets/splendor', manifest: 'splendor.json', width: 1040, height: 1560, paper: '#e8dcc0', pages: [],
-    categories: ['Category:Splendor Solis', 'Category:Splendor Solis (Harley 3469)', 'Category:Harley 3469'], survey: ['Harley 3469', 'Splendor Solis Harley 1582'],
-    surveyOnly: /3469/, thumbs: 'usable'
+    dir: 'assets/splendor', manifest: 'splendor.json', width: 1040, height: 1580, paper: '#e8dcc0', display: ['002r', '023r'],
+    pages: [
+      { key: '002r', files: ['Harley 3469, f.2.jpg'], fit: 'contain' },
+      { key: '004r', files: ['Harley 3469, f.4.jpg'], fit: 'contain' },
+      { key: '007r', files: ['Harley 3469, f.7.jpg'], fit: 'contain' },
+      { key: '010r', files: ['Harley 3469, f.10.jpg'], fit: 'contain' },
+      { key: '013v', files: ['Harley 3469, f.13v.jpg'], fit: 'contain' },
+      { key: '015r', files: ['Harley 3469, f.15.jpg'], fit: 'contain' },
+      { key: '016v', files: ['Harley 3469, f.16v.jpg'], fit: 'contain' },
+      { key: '018r', files: ['Harley 3469, f.18.jpg'], fit: 'contain' },
+      { key: '019v', files: ['Harley 3469, f.19v.jpg'], fit: 'contain' },
+      { key: '020v', files: ['Harley 3469, f.20v.jpg'], fit: 'contain' },
+      { key: '021v', files: ['Harley 3469, f.21v.jpg'], fit: 'contain' },
+      { key: '023r', files: ['Harley 3469, f.23.jpg'], fit: 'contain' },
+      { key: '024r', files: ['Harley 3469, f.24.jpg'], fit: 'contain' },
+      { key: '025r', files: ['Harley 3469, f.25.jpg'], fit: 'contain' },
+      { key: '026r', files: ['Harley 3469, f.26.jpg'], fit: 'contain' },
+      { key: '027r', files: ['Harley 3469, f.27.jpg'], fit: 'contain' },
+      { key: '028r', files: ['Harley 3469, f.28.jpg'], fit: 'contain' },
+      { key: '029r', files: ['Harley 3469, f.29.jpg'], fit: 'contain' },
+      { key: '030v', files: ['Harley 3469, f.30v.jpg'], fit: 'contain' },
+      { key: '031v', files: ['Harley 3469, f.31v.jpg'], fit: 'contain' },
+      { key: '032v', files: ['Harley 3469, f.32v.jpg'], fit: 'contain' },
+      { key: '033v', files: ['Harley 3469, f.33v.jpg'], fit: 'contain' }
+    ]
   },
   kells: {
     dir: 'assets/kells', manifest: 'kells.json', width: 1290, height: 1700, paper: '#e6d6b4',
