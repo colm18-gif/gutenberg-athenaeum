@@ -6307,6 +6307,12 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "source": "wikisource",
    "page": "https://pl.wikisource.org/wiki/Pan_Tadeusz_(wyd._1834)"
   },
+  "Dziady, część II [pl]": {
+   "id": 975952,
+   "words": 3719,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Dziady_cz%C4%99%C5%9B%C4%87_II"
+  },
   "Balady i romanse [pl]": {
    "id": 28049,
    "words": 11180
@@ -6520,6 +6526,42 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "words": 9094,
    "source": "wikisource",
    "page": "https://pl.wikisource.org/wiki/Duch_z_Kenterwilu_(opowiadanie)"
+  },
+  "Katarynka [pl]": {
+   "id": 980101,
+   "words": 3576,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Katarynka"
+  },
+  "Dym [pl]": {
+   "id": 980759,
+   "words": 2315,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Dym_(1893)"
+  },
+  "Mendel Gdański [pl]": {
+   "id": 962782,
+   "words": 7424,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Mendel_Gda%C5%84ski_(1893)"
+  },
+  "Na jagody! [pl]": {
+   "id": 973311,
+   "words": 1691,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Na_jagody!"
+  },
+  "Król Maciuś Pierwszy [pl]": {
+   "id": 975043,
+   "words": 67340,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Kr%C3%B3l_Maciu%C5%9B_Pierwszy"
+  },
+  "Król Maciuś na wyspie bezludnej [pl]": {
+   "id": 950235,
+   "words": 46061,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Kr%C3%B3l_Maciu%C5%9B_na_wyspie_bezludnej"
   },
   "Pan Twardowski [pl]": {
    "id": 969204,
