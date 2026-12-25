@@ -1977,6 +1977,18 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Clausum (`athenaeum-kept-trays`; `?clausum`), a book railway round the top of the walls (`way`), and a request bell. The books found are the
   rooms `memory-names`, `memory-waiting`, `memory-kept` in `data/new-books.js`. Keep the way between the doors (z −20) clear: the near
   racks were moved north for it. No lights added, only the rooms' own brightened and whitened. Every quotation is checked by the test.
+- Three curious rooms furnished (`curious-rooms.js`, `curious-rooms.test.cjs`, 25 December 2026, the owner's wish: they were dark, brown
+  and nearly empty): the Horologist's Study, the Night Conservatory and the Ghost-Story Parlour. curious-doors.js still builds them and calls
+  `furnish('curious-<key>')`, handing over its walls, floor, ceiling, dust sheets, `clocks` (`at` holds every clock at one hour) and `fire`
+  (`level`). Links: `?room=horologist`, `conservatory`, `ghost-story-parlour`. In each, five things to try, each from a book on the room's own shelf
+  (type `late-room`), and something that keeps count. Horologist (`HOURS`): Flatland under glass with a sphere to lower, Rip's flagon, music by a
+  screw, the amulet's arch, a calendar that runs to 2100; then all the clocks agree at 12.03 and the orrery's sun goes out, leaving A
+  Connecticut Yankee (`athenaeum-horologist-hours`; `?noon`). Conservatory (`PETALS`): Rappaccini's shrub, the advertisement that brings the
+  wistaria down, the Sheridans' lilies, the snail at Kew, a voice that moves away; an orchid opens a petal for each, and Wells's The Stolen
+  Bacillus is left (`athenaeum-conservatory-petals`; `?orchid`). Parlour (`TALES`): the whistle and what sits up, mezzotint No. 978, which
+  changes only while nobody looks, the Canterville stain, Carmilla's eight letters, door 14 (13 A); a candle goes out for each, then a third
+  chair comes out from under its sheet with The Turn of the Screw (`athenaeum-parlour-tales`; `?chair`). No lights added, only the rooms' own
+  brightened. `userData.wall` keeps game.js's `dressExitDoors` from hiding the wall behind a dressed door, which it used to do here.
 - The period finish (`period-finish.js`, `period-finish.test.cjs`, 24 December 2026, the owner's word: the day's new rooms were out of
   keeping with the library and too modern, the pudding and the sheep among them). `more-rooms.js`, `late-rooms.js`,
   `language-rooms.js`, `learners-furnishings.js` and `medicine-furnishings.js` paint through `ATHENAEUM_PERIOD`: `colour` lets a colour

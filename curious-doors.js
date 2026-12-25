@@ -8,7 +8,7 @@
   'use strict';
 
   window.createCuriousDoors=function(options){
-    const {THREE,scene,MAT,player,camera,interactables,books,bookMaterial,canvasTexture,showNotice,playSample,sound,purr,move,registerSeat,doorKit,isLowBandwidth=()=>false,isReducedMotion=()=>false,analytics}=options;
+    const {THREE,scene,MAT,player,camera,interactables,books,bookMaterial,canvasTexture,showNotice,playSample,sound,purr,move,registerSeat,doorKit,furnish,rugTexture,isLowBandwidth=()=>false,isReducedMotion=()=>false,analytics}=options;
     const KEEP_WARM_SECONDS=25,PRELOAD_DISTANCE=9,TAU=Math.PI*2;
     const rooms={
       horologist:{key:'horologist',cx:-240,cz:-60,w:18,d:14,h:5.4,title:'The Horologist’s Study',door:{x:-18.72,z:22.9,yaw:Math.PI/2}},
@@ -34,6 +34,8 @@
     const mark=(object,data)=>{object.userData=data;interactables.push(object);return object};
     const detail=(object,title,author,action='EXAMINE')=>mark(object,{type:'curious-detail',title,author,action});
     const block=(room,x,z,w,d)=>blockers.push({room:room.key,minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2});
+    // A frond, tapered at both ends and folded along its rib, standing on its middle as the cones it replaced did.
+    const blade=(l,w)=>{const g=new THREE.PlaneGeometry(w,l,2,8),p=g.attributes?.position;if(p?.count)for(let i=0;i<p.count;i++){const u=p.getY(i)/l+.5,k=Math.sin(Math.PI*Math.pow(Math.max(0,Math.min(1,u)),.75));p.setX(i,p.getX(i)*Math.max(.04,k));p.setZ(i,(p.getX(i)===0?0:.12*w)-.28*l*u*u)}g.computeVertexNormals?.();return g};
     const std=(color,extra={})=>new THREE.MeshStandardMaterial(Object.assign({color,roughness:.8},extra));
     const glow=(color,intensity=1.6)=>new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:intensity,roughness:.6});
     function light(parent,color,intensity,distance,x,y,z){const l=new THREE.PointLight(color,intensity,distance,2);l.position.set(x,y,z);l.castShadow=false;parent.add(l);return l}
@@ -170,9 +172,11 @@
     // ---------- room shell ----------
     function shell(room,{floor,wall,ceiling,exitTitle,exitAuthor,trim=MAT.darkWood}){
       const r=room.root,{cx,cz,w,d,h}=room;
-      box(w,.3,d,floor,cx,-.15,cz,r);
-      box(w,h,.3,wall,cx,h/2,cz-d/2,r);box(.3,h,d,wall,cx-w/2,h/2,cz,r);box(.3,h,d,wall,cx+w/2,h/2,cz,r);box(w,h,.3,wall,cx,h/2,cz+d/2,r);
-      if(ceiling)box(w,.25,d,ceiling,cx,h+.12,cz,r);
+      // Kept for whoever furnishes the room (curious-rooms.js).
+      room.shell={floor:box(w,.3,d,floor,cx,-.15,cz,r),
+        walls:[box(w,h,.3,wall,cx,h/2,cz-d/2,r),box(.3,h,d,wall,cx-w/2,h/2,cz,r),box(.3,h,d,wall,cx+w/2,h/2,cz,r),box(w,h,.3,wall,cx,h/2,cz+d/2,r)],
+        ceiling:ceiling?box(w,.25,d,ceiling,cx,h+.12,cz,r):null};
+      room.shell.walls[3].userData.wall=true;// game.js hides plain pieces that hug a dressed door: not the wall itself
       // Skirting and a picture rail give every room the same joinery as the Grand Hall.
       for(const [x,z,sw,sd] of [[cx,cz-d/2+.17,w-.4,.05],[cx,cz+d/2-.17,w-.4,.05],[cx-w/2+.17,cz,.05,d-.4],[cx+w/2-.17,cz,.05,d-.4]]){box(sw,.22,sd,trim,x,.11,z,r)}
       const exitData={type:'curious-exit',room:room.key,title:exitTitle||'Back to the Grand Hall',author:exitAuthor||'The door remembers which way the lamps are.',action:'RETURN'};
@@ -201,48 +205,46 @@
       // The orrery: brass planets turning about a lamp-bright sun.
       const tx=cx,tz=cz+.4;cyl(1.2,1.25,.1,24,MAT.darkWood,tx,1.02,tz,r);cyl(.22,.34,1,12,MAT.darkWood,tx,.5,tz,r);block(room,tx,tz,2.7,2.7);
       const sun=sphere(.24,glow(0xffc46b,2.2),tx,1.62,tz,r);detail(sun,'An orrery','The planets keep their courses. One tiny moon is labelled, in ink, “the Library”.');cyl(.03,.03,.5,6,MAT.brass,tx,1.3,tz,r);
-      const planets=[[.55,.07,0x9a8f84,1.6],[.8,.1,0xc9a36b,1.1],[1.05,.11,0x4c7aa6,.8],[1.3,.09,0xb25d3d,.55]].map(([radius,size,color,speed],i)=>{const arm=new THREE.Group();arm.position.set(tx,1.62,tz);r.add(arm);box(radius,.015,.015,MAT.brass,radius/2,0,0,arm);sphere(size,std(color,{metalness:.3,roughness:.45}),radius,0,0,arm,12);arm.rotation.y=i*1.7;return {arm,speed}});
-      animated.push({kind:'orrery',room,planets});
-      light(r,0xffc27a,7,9,tx,2.2,tz);light(r,0xffb865,5,10,cx-5,3.8,cz-2);
+      const planets=[[.55,.07,0x857b70,1.6],[.8,.1,0xa88c62,1.1],[1.05,.11,0x5a7280,.8],[1.3,.09,0x8a5642,.55]].map(([radius,size,color,speed],i)=>{const arm=new THREE.Group();arm.position.set(tx,1.62,tz);r.add(arm);box(radius,.015,.015,MAT.brass,radius/2,0,0,arm);sphere(size,std(color,{roughness:.9}),radius,0,0,arm,12);arm.rotation.y=i*1.7;return {arm,speed}});
+      animated.push({kind:'orrery',room,planets,sun:sun.material,lamps:[[light(r,0xfff0dc,15,17,tx,2.4,tz),15],[light(r,0xffecd2,9,15,cx-5,3.8,cz-2),9]]});
       // Workbench of loose gears.
       const bx=cx-w/2+1.1;box(1.1,1,3,panel,bx,.5,cz+1,r);block(room,bx,cz+1,1.3,3.2);for(let i=0;i<5;i++){const g=gear(r,.12+i%3*.07,10+i*2,MAT.brass,bx+(i%2?.15:-.2),1.06,cz-.2+i*.55);g.rotation.x=-Math.PI/2;animated.push({kind:'spin',room,object:g,speed:(i%2?1:-1)*(.3+i*.1),axis:'z'})}
       detail(box(1.1,.05,3,new THREE.MeshBasicMaterial({visible:false}),bx,1.05,cz+1,r),'A horologist’s bench','Escapements, a jeweller’s loupe, and a gear with a tooth missing for every year it has been lost.');
-      armchair(room,r,cx+4.2,cz+2.6,Math.PI+.35,std(0x5a2a22,{roughness:.9}),'A wing chair by the orrery','Sit and read while the little planets go round.');
+      armchair(room,r,cx+4.2,cz+2.6,Math.PI+.35,std(0x3f5a5e,{roughness:.9}),'A wing chair by the orrery','Sit and read while the little planets go round.');
       return count;
     }
 
     // ---------- 2. The Night Conservatory ----------
     function buildConservatory(room){
-      const r=room.root,{cx,cz,w,d,h}=room,iron=std(0x1a2320,{metalness:.55,roughness:.5}),glass=new THREE.MeshStandardMaterial({color:0x6f93a0,transparent:true,opacity:.16,roughness:.08,metalness:0,depthWrite:false});
-      box(w,.3,d,MAT.stone,cx,-.15,cz,r);
+      const r=room.root,{cx,cz,w,d,h}=room,iron=std(0x37463f,{metalness:.35,roughness:.6}),marble=std(0xbdbbac,{roughness:.75}),glass=new THREE.MeshStandardMaterial({color:0x6f93a0,transparent:true,opacity:.16,roughness:.08,metalness:0,depthWrite:false});
       // Glass walls and a pitched glass roof on iron ribs, with the night sky beyond.
       for(const [x,z,gw,gd] of [[cx,cz-d/2,w,.06],[cx-w/2,cz,.06,d],[cx+w/2,cz,.06,d]])box(gw,h,gd,glass,x,h/2,z,r);
-      box(w,h,.3,std(0x243029),cx,h/2,cz+d/2,r);
+      box(w,h,.3,std(0x66745f),cx,h/2,cz+d/2,r).userData.wall=true;
       for(let i=0;i<=10;i++){const x=cx-w/2+i*w/10;box(.12,h,.12,iron,x,h/2,cz-d/2,r)}for(let i=0;i<=8;i++){const z=cz-d/2+i*d/8;box(.12,h,.12,iron,cx-w/2,h/2,z,r);box(.12,h,.12,iron,cx+w/2,h/2,z,r)}
       for(const side of [-1,1]){const roof=box(w,.05,d*.56,glass,cx,h+1.1,cz+side*d*.24,r);roof.rotation.x=side*.28;for(let i=0;i<=10;i++){const rib=box(.1,.1,d*.56,iron,cx-w/2+i*w/10,h+1.1,cz+side*d*.24,r);rib.rotation.x=side*.28}}
       box(w,.1,.1,iron,cx,h+2.25,cz,r);
       const sky=add(new THREE.SphereGeometry(30,24,12),new THREE.MeshBasicMaterial({color:0x07101d,side:THREE.BackSide,fog:false}),cx,0,cz,r);sky.renderOrder=-1;
       sphere(1.3,new THREE.MeshBasicMaterial({color:0xe9efe4,fog:false}),cx+9,17,cz-17,r);
-      const starGeo=new THREE.BufferGeometry(),starPos=new Float32Array(300*3);for(let i=0;i<300;i++){const a=Math.random()*TAU,e=.15+Math.random()*1.2;starPos.set([cx+Math.cos(a)*27*Math.cos(e),Math.sin(e)*27,cz+Math.sin(a)*27*Math.cos(e)],i*3)}starGeo.setAttribute('position',new THREE.BufferAttribute(starPos,3));r.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xdfe8ff,size:.25,fog:false})));
+      const starGeo=new THREE.BufferGeometry(),starPos=new Float32Array(300*3);for(let i=0;i<300;i++){const a=Math.random()*TAU,e=.15+Math.random()*1.2;starPos.set([cx+Math.cos(a)*27*Math.cos(e),Math.sin(e)*27,cz+Math.sin(a)*27*Math.cos(e)],i*3)}starGeo.setAttribute('position',new THREE.BufferAttribute(starPos,3));r.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xdfe8ff,size:.11,fog:false})));
       const moonLight=new THREE.DirectionalLight(0x9fb8e0,1.4);moonLight.position.set(cx+9,17,cz-17);moonLight.target.position.set(cx,0,cz);r.add(moonLight,moonLight.target);
       shell(room,{floor:MAT.stone,wall:new THREE.MeshBasicMaterial({visible:false}),exitTitle:'The garden door',exitAuthor:'Beyond it, the Grand Hall smells faintly of paper again.',trim:iron});
-      plaque(r,'THE NIGHT CONSERVATORY','gardens, green things, and what grows in the dark',cx,4.1,cz+d/2-.18,4.4,Math.PI,{bg:'#12211a',ink:'#cfe3bd',rule:'#6f8f5a'});
+      plaque(r,'THE NIGHT CONSERVATORY','gardens, green things, and what grows in the dark',cx,5.3,cz+d/2-.18,4.4,Math.PI,{bg:'#12211a',ink:'#cfe3bd',rule:'#6f8f5a'});
       // Fountain at the centre, water rippling.
-      const fx=cx,fz=cz-1;cyl(1.9,2.1,.6,32,MAT.stone,fx,.3,fz,r);const water=add(new THREE.CircleGeometry(1.75,32),new THREE.MeshStandardMaterial({color:0x1d3b44,emissive:0x0d2a33,emissiveIntensity:.6,metalness:.2,roughness:.08}),fx,.58,fz,r);water.rotation.x=-Math.PI/2;cyl(.18,.28,1.5,12,MAT.stone,fx,1.2,fz,r);const basin=cyl(.7,.35,.25,20,MAT.stone,fx,1.95,fz,r);
+      const fx=cx,fz=cz-1;cyl(1.9,2.1,.6,32,marble,fx,.3,fz,r);const water=add(new THREE.CircleGeometry(1.75,32),new THREE.MeshStandardMaterial({color:0x4f7478,emissive:0x1c3f48,emissiveIntensity:.6,metalness:.2,roughness:.08}),fx,.612,fz,r);water.rotation.x=-Math.PI/2;cyl(.18,.28,1.5,12,marble,fx,1.2,fz,r);const basin=cyl(.7,.35,.25,20,marble,fx,1.95,fz,r);
       const jet=cyl(.03,.05,.6,6,new THREE.MeshStandardMaterial({color:0xa9d4e0,transparent:true,opacity:.55,emissive:0x2a5561,emissiveIntensity:.5}),fx,2.35,fz,r);animated.push({kind:'water',room,water,jet});block(room,fx,fz,4.4,4.4);
       detail(basin,'A moonlit fountain','Someone has dropped a bookmark into the water. The ink has not run.');
       // Planters of ferns, palms and night-flowering vines.
-      const leaf=std(0x2f5a31,{roughness:.75,side:THREE.DoubleSide}),leafDark=std(0x1e3f24,{roughness:.8,side:THREE.DoubleSide}),blossom=glow(0xf2f0d8,.9),pot=std(0x7a4a33,{roughness:.9});
-      const plant=(x,z,scale=1,flowers=false)=>{cyl(.45*scale,.35*scale,.7*scale,14,pot,x,.35*scale,z,r);for(let i=0;i<7;i++){const a=i/7*TAU,frond=add(new THREE.ConeGeometry(.16*scale,1.4*scale,5),i%2?leaf:leafDark,x+Math.cos(a)*.35*scale,1.1*scale,z+Math.sin(a)*.35*scale,r);frond.rotation.z=Math.cos(a)*.9;frond.rotation.x=-Math.sin(a)*.9;animated.push({kind:'sway',room,object:frond,base:frond.rotation.z,phase:x+z+i})}if(flowers)for(let i=0;i<5;i++)sphere(.07*scale,blossom,x+Math.cos(i*1.3)*.5*scale,1.55*scale+i%2*.2,z+Math.sin(i*1.3)*.5*scale,r,8);block(room,x,z,1*scale,1*scale)};
+      const leaf=std(0x5d7a50,{roughness:.75,side:THREE.DoubleSide}),leafDark=std(0x46644a,{roughness:.8,side:THREE.DoubleSide}),blossom=glow(0xf2f0d8,.9),pot=std(0x9a7058,{roughness:.9});
+      const plant=(x,z,scale=1,flowers=false)=>{cyl(.45*scale,.35*scale,.7*scale,14,pot,x,.35*scale,z,r);for(let i=0;i<7;i++){const a=i/7*TAU,frond=add(blade(1.4*scale,.34*scale),i%2?leaf:leafDark,x+Math.cos(a)*.35*scale,1.1*scale,z+Math.sin(a)*.35*scale,r);frond.rotation.z=Math.cos(a)*.9;frond.rotation.x=-Math.sin(a)*.9;animated.push({kind:'sway',room,object:frond,base:frond.rotation.z,phase:x+z+i})}if(flowers)for(let i=0;i<5;i++)sphere(.07*scale,blossom,x+Math.cos(i*1.3)*.5*scale,1.55*scale+i%2*.2,z+Math.sin(i*1.3)*.5*scale,r,8);block(room,x,z,1*scale,1*scale)};
       for(const [x,z,s,f] of [[-8,-6,1.2,true],[-8,4,1,false],[8,-6,1.3,false],[8,4,1.1,true],[-4.5,-6.5,.8,true],[4.5,-6.5,.9,false],[-8.5,-1,.8,true],[8.5,-1,.85,true]])plant(cx+x,cz+z,s,f);
-      const palm=(x,z)=>{cyl(.13,.2,3.4,8,std(0x5b4631),x,1.7,z,r);for(let i=0;i<8;i++){const a=i/8*TAU,f=add(new THREE.ConeGeometry(.25,2.2,4),leaf,x+Math.cos(a)*.8,3.3,z+Math.sin(a)*.8,r);f.rotation.z=Math.cos(a)*1.25;f.rotation.x=-Math.sin(a)*1.25;animated.push({kind:'sway',room,object:f,base:f.rotation.z,phase:i})}block(room,x,z,.6,.6)};palm(cx-6,cz+5.2);palm(cx+6,cz+5.2);
+      const palm=(x,z)=>{cyl(.13,.2,3.4,8,std(0x5b4631),x,1.7,z,r);for(let i=0;i<14;i++){const a=i/14*TAU,f=add(blade(2.4,.55),leaf,x+Math.cos(a)*.8,3.3,z+Math.sin(a)*.8,r);f.rotation.z=Math.cos(a)*1.25;f.rotation.x=-Math.sin(a)*1.25;animated.push({kind:'sway',room,object:f,base:f.rotation.z,phase:i})}block(room,x,z,.6,.6)};palm(cx-6,cz+5.2);palm(cx+6,cz+5.2);
       // Fireflies drift between the leaves.
-      const count=60,flyGeo=new THREE.BufferGeometry(),flyPos=new Float32Array(count*3),seeds=[];for(let i=0;i<count;i++){seeds.push([Math.random()*TAU,Math.random()*TAU,.5+Math.random()]);flyPos.set([cx,1,cz],i*3)}flyGeo.setAttribute('position',new THREE.BufferAttribute(flyPos,3));const flies=new THREE.Points(flyGeo,new THREE.PointsMaterial({color:0xd8ff8a,size:.09,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));r.add(flies);animated.push({kind:'fireflies',room,points:flies,seeds});
+      const count=60,flyGeo=new THREE.BufferGeometry(),flyPos=new Float32Array(count*3),seeds=[];for(let i=0;i<count;i++){seeds.push([Math.random()*TAU,Math.random()*TAU,.5+Math.random()]);flyPos.set([cx,1,cz],i*3)}flyGeo.setAttribute('position',new THREE.BufferAttribute(flyPos,3));const spark=canvasTexture((k,W,H)=>{const g=k.createRadialGradient(W/2,H/2,1,W/2,H/2,W/2);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.3,'rgba(255,255,255,.7)');g.addColorStop(1,'rgba(255,255,255,0)');k.fillStyle=g;k.fillRect(0,0,W,H)},32,32),flies=new THREE.Points(flyGeo,new THREE.PointsMaterial({map:spark,color:0xe2e8a0,size:.13,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));r.add(flies);animated.push({kind:'fireflies',room,points:flies,seeds});
       // Potting bench display of the room's books, and an iron bench to read on.
       box(9,.1,.8,std(0x4a3a2a),cx,1.02,cz-d/2+.8,r);for(const x of [-4.2,0,4.2])box(.1,1,.7,iron,cx+x,.5,cz-d/2+.8,r);block(room,cx,cz-d/2+.8,9.2,1);
       const n=roomBooks(room).length,shown=displayBooks(room,r,cx-(n-1)*1.3/2,1.6,cz-d/2+.8,1.3);
       const benchG=new THREE.Group();benchG.position.set(cx+3.2,0,cz+3.4);benchG.rotation.y=Math.PI;r.add(benchG);const seat=box(2.2,.1,.7,iron,0,.55,0,benchG),back=box(2.2,.7,.08,iron,0,1,-.33,benchG);for(const x of [-1,1])box(.08,.55,.6,iron,x,.27,0,benchG);registerSeat?.([seat,back],benchG,new THREE.Vector3(0,1.4,.1),0,{title:'A wrought-iron garden bench',author:'Cold at first, then pleasant. Sit and read by moonlight.'});block(room,cx+3.2,cz+3.4,2.4,.9);
-      light(r,0xcfe6c0,6,12,cx,3.6,cz-1);light(r,0xffcf8a,4,9,cx,2.4,cz-d/2+1.8);
+      light(r,0xe6f0e2,17,18,cx,4.2,cz+.6);light(r,0xffe4bc,6,11,cx,2.4,cz-d/2+1.8);
       return shown;
     }
 
@@ -257,16 +259,16 @@
       const flameMats=[glow(0xff8a2a,2.4),glow(0xffc25c,2.8)];const flames=[];for(let i=0;i<5;i++){const f=add(new THREE.ConeGeometry(.16+i%2*.06,.55+i%3*.15,8),flameMats[i%2],fx-.5+i*.25,.62,fz+.32,r);flames.push(f)}
       const fire=light(r,0xff8c3c,9,11,fx,1.1,fz+1);animated.push({kind:'fire',room,flames,light:fire});
       const mantelCount=roomBooks(room).length,shown=displayBooks(room,r,fx-(mantelCount-1)*.8/2,2.93,fz-.05,.8);
-      const rug=add(new THREE.PlaneGeometry(7.5,5.2),new THREE.MeshStandardMaterial({map:canvasTexture((c,cw,ch)=>{c.fillStyle='#4a1a1e';c.fillRect(0,0,cw,ch);c.strokeStyle='#a0713e';c.lineWidth=10;c.strokeRect(14,14,cw-28,ch-28);c.lineWidth=3;c.strokeRect(34,34,cw-68,ch-68);c.fillStyle='#6b2a2c';for(let i=0;i<6;i++){c.beginPath();c.ellipse(cw/2,ch/2,40+i*28,24+i*18,0,0,TAU);c.stroke()}},512,356),roughness:1}),fx,.012,fz+3,r);rug.rotation.x=-Math.PI/2;
+      const rug=add(new THREE.PlaneGeometry(7.5,5.2),new THREE.MeshStandardMaterial({map:rugTexture?rugTexture('#3a4c55'):canvasTexture((c,cw,ch)=>{c.fillStyle='#4a1a1e';c.fillRect(0,0,cw,ch);c.strokeStyle='#a0713e';c.lineWidth=10;c.strokeRect(14,14,cw-28,ch-28);c.lineWidth=3;c.strokeRect(34,34,cw-68,ch-68);c.fillStyle='#6b2a2c';for(let i=0;i<6;i++){c.beginPath();c.ellipse(cw/2,ch/2,40+i*28,24+i*18,0,0,TAU);c.stroke()}},512,356),roughness:1}),fx,.012,fz+3,r);rug.rotation.x=-Math.PI/2;
       // A tall looking-glass that shows a little more of the room than is there.
       const mirror=add(new THREE.PlaneGeometry(1.2,2.4),new THREE.MeshStandardMaterial({color:0x9aa4a8,metalness:1,roughness:.04}),cx-w/2+.2,1.9,cz-1.5,r);mirror.rotation.y=Math.PI/2;box(.08,2.6,1.4,MAT.gold||MAT.brass,cx-w/2+.17,1.9,cz-1.5,r);detail(mirror,'A tall looking-glass','For a moment the reflection shows an extra chair by the fire. There is no extra chair.');
       // Dust-sheeted furniture, and two chairs drawn up to the hearth.
-      const sheet=std(0xcfc8bb,{roughness:1});for(const [x,z,sw,sh,sd] of [[-5,3.5,2.2,1.1,1],[-5.6,-2.4,1.1,1.5,1.1],[5.4,3.7,1.4,.9,1.4]]){const m=box(sw,sh,sd,sheet,cx+x,sh/2,cz+z,r);m.rotation.y=(x+z)*.1;detail(m,'Furniture under a dust sheet','The sheet has settled into the shape of someone sitting very still.');block(room,cx+x,cz+z,sw+.3,sd+.3)}
-      armchair(room,r,fx-1.6,fz+2.6,Math.PI*.82,std(0x4a1c20,{roughness:.9}),'A fireside chair','Its cushion is warm, as if someone has only just stood up.');
+      const sheet=std(0xcfc8bb,{roughness:1});for(const [x,z,sw,sh,sd] of [[-5,3.5,2.2,1.1,1],[-5.6,-2.4,1.1,1.5,1.1],[5.4,3.7,1.4,.9,1.4]]){const m=box(sw,sh,sd,sheet,cx+x,sh/2,cz+z,r);m.rotation.y=(x+z)*.1;(room.sheets||(room.sheets=[])).push(m);detail(m,'Furniture under a dust sheet','The sheet has settled into the shape of someone sitting very still.');block(room,cx+x,cz+z,sw+.3,sd+.3)}
+      armchair(room,r,fx-1.6,fz+2.6,Math.PI*.82,std(0x6a5a3c,{roughness:.9}),'A fireside chair','Its cushion is warm, as if someone has only just stood up.');
       armchair(room,r,fx+1.7,fz+2.6,-Math.PI*.82,std(0x2c3a2c,{roughness:.9}),'A second fireside chair','Sit and read. Stories are always better with the chair beside you empty.');
       // Candles that gutter now and then.
       const wax=std(0xe9e0c8),candleFlame=glow(0xffc46b,3);const candles=[];for(const [x,z] of [[-6.8,-5.6],[-6.8,5.6],[6.8,5.6]]){cyl(.06,.06,.4,8,wax,cx+x,1.4,cz+z,r);box(.3,1.2,.3,MAT.darkWood,cx+x,.6,cz+z,r);block(room,cx+x,cz+z,.5,.5);candles.push(add(new THREE.ConeGeometry(.04,.12,6),candleFlame,cx+x,1.66,cz+z,r))}
-      animated.push({kind:'candles',room,candles});light(r,0xffb46b,3.5,9,cx-4,2.6,cz);
+      animated.push({kind:'candles',room,candles});light(r,0xffeed6,13,16,cx-2.6,3.6,cz+1);
       return shown;
     }
 
@@ -524,7 +526,8 @@
     }
 
     // ---------- lifecycle ----------
-    function build(room){if(room.built)return;room.built=true;room.root=new THREE.Group();room.root.name='curious-'+room.key;({horologist:buildHorologist,conservatory:buildConservatory,parlour:buildParlour,attic:buildAttic})[room.key](room);scene.add(room.root);room.active=true;room.lastNeeded=time}
+    function build(room){if(room.built)return;room.built=true;room.root=new THREE.Group();room.root.name='curious-'+room.key;({horologist:buildHorologist,conservatory:buildConservatory,parlour:buildParlour,attic:buildAttic})[room.key](room);scene.add(room.root);room.active=true;room.lastNeeded=time;
+      if(furnish&&room.key!=='attic'){room.clocks={at:null,rush:1,eclipse:0};room.fire={level:1};furnish('curious-'+room.key)({root:room.root,room,own:o=>o,mark,block:(x,z,a,b)=>block(room,x,z,a,b),player,...room.shell,sheets:room.sheets,clocks:room.clocks,fire:room.fire,bookMaterial,findBook:id=>books.find(b=>b.id===id)})}}
     function activate(room){build(room);if(!room.active){scene.add(room.root);room.active=true}room.lastNeeded=time}
     function unload(room){if(!room.active)return;room.root.removeFromParent();room.active=false}
     function zoneAt(x,z){for(const room of Object.values(rooms))if(x>room.cx-room.w/2&&x<room.cx+room.w/2&&z>room.cz-room.d/2&&z<room.cz+room.d/2)return room;return null}
@@ -590,14 +593,14 @@
       // Room life, only for the room the reader is standing in.
       const room=zoneAt(player.pos.x,player.pos.z);if(!room||!room.active)return;room.lastNeeded=t;
       for(const a of animated){if(a.room!==room)continue;
-        if(a.kind==='clock'){a.hands.minute.rotation.z=-(t*a.speed*.35+a.phase);a.hands.hour.rotation.z=-(t*a.speed*.03+a.phase*.3)}
+        if(a.kind==='clock'){const hour=room.clocks?.at;a.turn=(a.turn??t*a.speed)+dt*a.speed*(room.clocks?.rush??1);if(hour!=null){a.hands.minute.rotation.z=-(hour%1)*TAU;a.hands.hour.rotation.z=-hour/12*TAU}else{a.hands.minute.rotation.z=-(a.turn*.35+a.phase);a.hands.hour.rotation.z=-(a.turn*.03+a.phase*.3)}}
         else if(a.kind==='pendulum')a.object.rotation.z=Math.sin(t*Math.PI)*.18*(motion||.3);
-        else if(a.kind==='orrery')a.planets.forEach(p=>p.arm.rotation.y+=dt*p.speed*.35);
+        else if(a.kind==='orrery'){a.planets.forEach(p=>p.arm.rotation.y+=dt*p.speed*.35);const e=room.clocks?.eclipse||0;a.sun.emissiveIntensity=2.2*(1-.97*e);for(const [l,full] of a.lamps)l.intensity=full*(1-.72*e)}
         else if(a.kind==='spin')a.object.rotation.z+=dt*a.speed*motion;
         else if(a.kind==='sway')a.object.rotation.z=a.base+Math.sin(t*.6+a.phase)*.05*motion;
         else if(a.kind==='water'){a.water.material.emissiveIntensity=.55+Math.sin(t*2)*.08;a.jet.scale.y=1+Math.sin(t*6)*.08*motion}
         else if(a.kind==='fireflies'){const p=a.points.geometry.attributes.position;a.seeds.forEach(([u,v,s],i)=>{p.setXYZ(i,room.cx+Math.sin(t*.13*s+u)*8.2,1.1+Math.sin(t*.4*s+v)*.9+s*.7,room.cz+Math.cos(t*.11*s+v)*6.2)});p.needsUpdate=true;a.points.material.opacity=.55+Math.sin(t*3)*.3}
-        else if(a.kind==='fire'){a.flames.forEach((f,i)=>{const flicker=1+Math.sin(t*9+i*1.7)*.12*(motion||.3);f.scale.set(1/flicker,flicker,1/flicker)});a.light.intensity=8.5+Math.sin(t*7.3)*.9+Math.sin(t*13.1)*.5}
+        else if(a.kind==='fire'){const level=room.fire?.level??1;a.flames.forEach((f,i)=>{const flicker=1+Math.sin(t*9+i*1.7)*.12*(motion||.3);f.scale.set(1/flicker,flicker*level,1/flicker)});a.light.intensity=(8.5+Math.sin(t*7.3)*.9+Math.sin(t*13.1)*.5)*level}
         else if(a.kind==='candles'){a.candles.forEach((c,i)=>{c.scale.y=1+Math.sin(t*8+i*2)*.15*(motion||.3);c.visible=!(Math.sin(t*.37+i*2.1)>.995)})}
         else if(a.kind==='rock'){const since=a.kick!==undefined?t-a.kick:99;a.object.rotation.x=(since<6?Math.sin(since*3.2)*.16*Math.exp(-since*.45):Math.sin(t*.8)*.012)*(motion||.2)}
         else if(a.kind==='train'){const base=t*.45*(motion||.25);a.train.children.forEach((car,i)=>{const ang=base-i*.25;car.position.set(a.cx+Math.cos(ang)*1.7,car.position.y,a.cz+Math.sin(ang)*1.7);car.rotation.y=-ang})}
