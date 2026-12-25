@@ -1910,7 +1910,15 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   their walls, so in them the camera now looks no further than the room (`sightFor`, `fitSight` in game.js; `sight.test.cjs`; the Gothic
   Parlour went from 1,144 draw calls to 128); the four memory rooms were furnished all at once, and now one at a time, the one entered first
   (`furnishNextMemory`); and a clear box that is only there to be picked has `visible:false` on its material (it is still found by the
-  focus), not opacity 0, which costs a draw call. The Grand Hall is the heaviest place left (700 to 870 calls).
+  focus), not opacity 0, which costs a draw call. The Grand Hall was the heaviest place left.
+  The hall and the Restricted Catalogue made lighter the same day (the owner's wish; `hall-weight.test.cjs`, which runs the batcher on three.js):
+  static-batching.js now also merges still pieces across neighbouring groups (`standing`, squares of `wideCell` 20 m, under the scene for whatever
+  stands there for good, else under the zone's or room's own root), things with a card among them. Every group a merged piece hangs from is
+  watched: one that moves, hides or is taken away gets its pieces back in the same frame, and after that they are merged only within their
+  own group. So nothing need be marked, but a part that is going to move is better marked `turns` or `performanceDynamic`, which
+  spares a rebuild when it first does. And while a wing's great books are shut, what is on their far side is not drawn (`unseenFrom` in game.js,
+  `unseen` in the batcher), whatever it is made of; it is back in the frame the covers start to part. Things drawn, as counted before and after:
+  the hall from the rug about 770 to 440, from the fire 1,040 to 515, the Restricted Catalogue looking back through the wing 1,170 to 250.
 - Taps are answered first (Cloudflare showed slow taps on phones, November 2026): for 300 ms after a tap, click or
   non-movement key (`heavyWorkWaits` in game.js) work that can wait holds off, and at most one room is built ahead of
   the reader per frame. A room that preloads near its door asks first: `if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate()`
