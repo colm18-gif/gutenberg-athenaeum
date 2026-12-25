@@ -12,7 +12,7 @@
     {key:'spices',title:'THE GLOBAL SPICE EXCHANGE',subtitle:'Taste, travel and trade',x:8.5,z:-1.4}
   ];
   window.createFoodHistoryWing=function(o){
-    const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,tone=()=>{},registerSeat=null,analytics,move,isHolding=()=>false,doorKit=null,corridor=null}=o;
+    const {refit=null,THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,tone=()=>{},registerSeat=null,analytics,move,isHolding=()=>false,doorKit=null,corridor=null}=o;
     const ROOM={cx:-780,cz:-420,w:26,d:21,h:6.4};
     // In the second bay on the west side of the Long Corridor (long-corridor.js, handed in as `corridor`), whose door is in
     // the Grand Hall's east wall. Until 14 November 2026 it stood on the hall's west wall, squeezed between the
@@ -518,7 +518,7 @@
     }
     function build(){
       if(root)return;root=new THREE.Group();root.name='food-history-wing';
-      const oak=mat(0x543722),plaster=mat(0x70614d),brass=mat(0xb78f50,.4),linen=mat(0x9b8468);
+      const oak=mat(0x5e5140),plaster=mat(0x8b9a94),brass=mat(0xb78f50,.4),linen=mat(0x9b8468);
       const {cx,cz,w,d,h}=ROOM;
       box(w,.28,d,MAT.wood,cx,-.14,cz,root);box(w,.25,d,MAT.darkWood,cx,h+.12,cz,root);
       for(const x of [cx-w/2,cx+w/2])box(.35,h,d,plaster,x,h/2,cz,root);
@@ -570,7 +570,7 @@
       const toBelow={type:'food-history-baize-door',title:'Below stairs',author:'Through the green baize door and down the back stairs to the kitchen.',action:'ENTER'};
       if(!doorKit?.hang(root,{data:toBelow,mark,x:cx+BAIZE_DOOR.dx,z:cz-d/2+.18,yaw:0,width:1.9,height:3.1,color:0x2f5a35,style:'plain',label:'BELOW STAIRS',own}))
         mark(box(1.9,3.1,.2,mat(0x2f5a35,.95),cx+BAIZE_DOOR.dx,1.55,cz-d/2+.2,root),toBelow);
-      buildKitchen();buildVictorian();buildDining();collectBooks();scene.add(root);
+      const hall=[...root.children];buildKitchen();buildVictorian();buildDining();collectBooks();scene.add(root);refit?.(hall,'food',{size:[w,d],walls:[plaster]});
     }
     const doorwayData={type:'food-history-door',title:'The Gastronomic Athenaeum',author:'Beyond the old doors: food, cooking and culinary history.',action:'ENTER'};
     const doorway=new THREE.Group();doorway.name='food-history-threshold';doorway.position.set(THRESHOLD.x,0,THRESHOLD.z);doorway.rotation.y=THRESHOLD.yaw;scene.add(doorway);
