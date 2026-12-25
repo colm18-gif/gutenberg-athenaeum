@@ -1,6 +1,6 @@
 // The Irish Room, Seomra na hÉireann: a room off the Grand Hall's south wall, behind a green Georgian door, for the
-// books of Ireland. Four shelves: myth and legend (Seanchas), the Revival (An Athbheochan), Irish writers
-// (Scríbhneoirí) and a small shelf of books in Irish (As Gaeilge). A turf fire, a harp, a St Brigid's cross over the
+// books of Ireland. Its shelves: myth and legend (Seanchas), the Revival (An Athbheochan), Irish writers
+// (Scríbhneoirí) and, either side of the door, two cases of books in Irish (As Gaeilge; Úrscéalta agus Scéalta). A turf fire, a harp, a St Brigid's cross over the
 // hearth and an ogham stone by the door, each with a card. Like the other rooms behind doors, nothing is built until
 // the reader walks up to it, and it is freed a little while after they leave.
 //
@@ -11,13 +11,17 @@
 (function(){
   'use strict';
 
-  // Four shelves. The new arrivals for each (data/new-books.js, rooms irish-*) are added to any books listed here.
+  // Five shelves. The new arrivals for each (data/new-books.js, rooms irish-*) are added to any books listed here.
   const GROUPS=[
     {key:'myth',name:'SEANCHAS',sub:'Myth and legend',ids:[]},
     {key:'revival',name:'AN ATHBHEOCHAN',sub:'The Revival',ids:[]},
     // Irish writers the library already has on its shelves, and the new arrivals.
     {key:'writers',name:'SCRÍBHNEOIRÍ',sub:'Irish writers',ids:[2814,4217,829,174,345,10007]},
-    {key:'gaeilge',name:'AS GAEILGE',sub:'Books in Irish',ids:[]}
+    {key:'gaeilge',name:'AS GAEILGE',sub:'Books in Irish',ids:[]},
+    // The novels and stories in Irish have a case of their own, across the door (25 December 2026).
+    {key:'scealta',name:'ÚRSCÉALTA AGUS SCÉALTA',sub:'Novels and stories in Irish',ids:[]},
+    // On a reading stand of their own: books made for learners, under the old letters and what they are now.
+    {key:'foghlaim',name:'DO LUCHT FOGHLAMA',sub:'For learners of Irish',ids:[]}
   ];
   const RECORDS={2814:['Dubliners','James Joyce'],4217:['A Portrait of the Artist as a Young Man','James Joyce'],829:['Gulliver’s Travels','Jonathan Swift'],
     174:['The Picture of Dorian Gray','Oscar Wilde'],345:['Dracula','Bram Stoker'],10007:['Carmilla','J. Sheridan Le Fanu']};
@@ -26,10 +30,13 @@
     harp:['A harp','The old instrument of the Irish poets, and the emblem of Ireland on its coins and seals. The oldest Irish harp to survive, the one in Trinity College Dublin that is called Brian Boru’s, was made in the fourteenth or fifteenth century.'],
     ogham:['An ogham stone','Ogham, the oldest way of writing Irish, was cut as notches along the edge of standing stones from about the fourth century, most of them names. More ogham stones survive in Kerry, Cork and Waterford than anywhere else.'],
     fire:['A turf fire','Sods of turf cut from the bog and dried through the summer. In many houses in the west the fire was never let go out.'],
-    sign:['Seomra na hÉireann','The Irish Room: the old stories, the writers of the Revival and the novelists, and a small shelf of books in Irish. Fáilte romhat, you are welcome.']};
+    sign:['Seomra na hÉireann','The Irish Room: the old stories, the writers of the Revival and the novelists, and two cases of books in Irish. Fáilte romhat, you are welcome.']};
 
+  // The dotted letters, and words in the old spelling as the books here print them (irish-books.test.cjs finds each in one).
+  const CHART={letters:[['ḃ','bh'],['ċ','ch'],['ḋ','dh'],['ḟ','fh'],['ġ','gh'],['ṁ','mh'],['ṗ','ph'],['ṡ','sh'],['ṫ','th']],
+    words:[['sgéal','scéal'],['oidhche','oíche'],['Gaedhealach','Gaelach'],['Gaedhilge','Gaeilge'],['saoghal','saol'],['comhnuidhe','cónaí'],['imthighthe','imithe'],['tighe','tí'],['bliadhain','bliain']]};
   window.createIrishRoom=function(options){
-    const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,openLink=null,registerSeat=null,doorKit=null,kells=null,durrow=null,storage=window.localStorage,search='',now=()=>new Date()}=options;
+    const {refit=null,THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,openLink=null,registerSeat=null,doorKit=null,kells=null,durrow=null,storage=window.localStorage,search='',now=()=>new Date()}=options;
     // The twelve days of Christmas (25 December to Twelfth Night), or ?chirho: the Book of Kells lies open at the Chi Rho.
     const chiRho=()=>{const d=now(),m=d.getMonth(),day=d.getDate();return m===11&&day>=25||m===0&&day<=6||/[?&]chirho\b/i.test(search)};
     // In the Grand Hall's south wall, between the Boathouse door and the pillar.
@@ -64,7 +71,9 @@
     }
 
     // The books for each shelf: those listed, then the new arrivals; a book the library does not hold is left out.
-    const ROOM_FOR={myth:10,revival:10,writers:12,gaeilge:6};
+    const STAND={x:ROOM.cx-4.3,z:ROOM.cz+2.1};
+    const DOOR_TIERS=[.98,2.14,3.3];
+    const ROOM_FOR={myth:10,revival:10,writers:12,gaeilge:9,scealta:9,foghlaim:3};
     function catalogue(){
       return GROUPS.map(group=>({...group,books:[...new Set([...group.ids,...(arrivals[group.key]||[])])].map(id=>{const [title,author]=RECORDS[id]||[];return findBook(id,title?{id,title,author}:null)}).filter(Boolean).slice(0,ROOM_FOR[group.key])}));
     }
@@ -107,7 +116,7 @@
       // The room's sign above the hearth.
       mark(sign(root,'SEOMRA NA hÉIREANN','The Irish Room',3.2,.6,cx,4.3,fz+.24),card('sign'));
       // Library Ireland Week: a poster on the south wall, east of the door, for that week only.
-      if(liwOut()){const poster=sign(root,'LIBRARY IRELAND WEEK','Culture, Connection and Community',2.3,.62,cx+3.5,2.7,cz+d/2-.2);poster.rotation.y=Math.PI;mark(poster,{type:'irish-liw',title:'Library Ireland Week',author:'The Library Association of Ireland and CILIP Ireland celebrate libraries and the people who work in them: this year\u2019s theme is \u2018Culture, Connection and Community\u2019. Open libraryirelandweek.ie to see how libraries across the island are taking part.',action:'READ'})}
+      if(liwOut()){const poster=sign(root,'LIBRARY IRELAND WEEK','Culture, Connection and Community',2.3,.62,cx+3,4.26,cz+d/2-.2);poster.rotation.y=Math.PI;mark(poster,{type:'irish-liw',title:'Library Ireland Week',author:'The Library Association of Ireland and CILIP Ireland celebrate libraries and the people who work in them: this year\u2019s theme is \u2018Culture, Connection and Community\u2019. Open libraryirelandweek.ie to see how libraries across the island are taking part.',action:'READ'})}
       // Two chairs by the fire, the library's own seats, each opening one of the room's books.
       const fabric=own(new THREE.MeshStandardMaterial({color:0x2e4a33,roughness:.9}));
       for(const [x,z,yaw] of [[cx-2.1,cz-3.2,.6],[cx+2.1,cz-3.2,-.6]]){
@@ -118,24 +127,29 @@
       }
       // The harp, in the corner by the door.
       harp(cx+5.4,cz+4.2);
-      // The ogham stone, by the door.
-      const og=add(own(new THREE.BoxGeometry(.5,1.7,.36)),own(new THREE.MeshStandardMaterial({color:0x7a766c,roughness:1})),cx+2.6,.85,cz+d/2-1,root);og.rotation.y=.25;mark(og,card('ogham'));
+      // The ogham stone, by the wall past the second case (it stood where that case is until 25 December 2026).
+      const ox=cx+4.72,oz=cz+d/2-.75;
+      const og=add(own(new THREE.BoxGeometry(.5,1.7,.36)),own(new THREE.MeshStandardMaterial({color:0x7a766c,roughness:1})),ox,.85,oz,root);og.rotation.y=.25;mark(og,card('ogham'));
       const notch=own(new THREE.MeshStandardMaterial({color:0x3e3b35,roughness:1})),notchGeo=own(new THREE.BoxGeometry(.08,.03,.05));
-      [.35,.42,.49,.62,.69,.84,.91,.98,1.05,1.18,1.3,1.37].forEach((y,i)=>{const n=add(notchGeo,notch,0,0,0,root);const side=i%3===1?-1:1;n.position.set(cx+2.6+Math.cos(.25)*.25*side,y,cz+d/2-1-Math.sin(.25)*.25*side+.18);n.rotation.y=.25});
-      block(cx+2.6,cz+d/2-1,.8,.7);
-      // The books: west wall (myth), east wall (the Revival), either side of the hearth (Irish writers), and a short
-      // case beside the door (books in Irish).
+      [.35,.42,.49,.62,.69,.84,.91,.98,1.05,1.18,1.3,1.37].forEach((y,i)=>{const n=add(notchGeo,notch,0,0,0,root);const side=i%3===1?-1:1;n.position.set(ox+Math.cos(.25)*.25*side,y,oz-Math.sin(.25)*.25*side+.18);n.rotation.y=.25});
+      block(ox,oz,.6,.6);
+      // The books: west wall (myth), east wall (the Revival), either side of the hearth (Irish writers), and a case
+      // either side of the door (books in Irish).
       const groups=catalogue(),geometry=own(new THREE.BoxGeometry(.72,.96,.13));
       const wallSpots=(side,count)=>{const out=[],x=side<0?cx-w/2+.3:cx+w/2-.3,yaw=side<0?Math.PI/2:-Math.PI/2;for(let i=0;i<count;i++){const row=i<5?0:1,col=i%5;out.push({x,z:cz-4.4+col*1.9,y:row?2.85:1.55,yaw})}return out};
       const northSpots=count=>{const out=[];for(let i=0;i<count;i++){const half=i%2,k=Math.floor(i/2),row=k<3?0:1,col=k%3;out.push({x:(half?cx+2.6:cx-2.6)+(half?1:-1)*col*1.3,z:cz-d/2+.3,y:row?3.05:1.65,yaw:0})}return out};
-      // Three a tier since December 2026 (two books in Irish from the Internet Archive's scans joined Gutenberg's four).
-      const doorSpots=count=>{const out=[];for(let i=0;i<count;i++)out.push({x:cx-2.16-(i%3)*.84,z:cz+d/2-.3,y:i<3?1.65:2.95,yaw:Math.PI});return out};
-      const spots={myth:wallSpots(-1,10),revival:wallSpots(1,10),writers:northSpots(12),gaeilge:doorSpots(ROOM_FOR.gaeilge)};
+      // Two cases, one either side of the door, of three tiers of three (one of two tiers until 25 December 2026).
+      const doorSpots=(side,count)=>{const out=[];for(let i=0;i<count;i++)out.push({x:cx+side*3+(1-i%3)*.84,z:cz+d/2-.3,y:DOOR_TIERS[2-Math.floor(i/3)],yaw:Math.PI});return out};
+      const spots={myth:wallSpots(-1,10),revival:wallSpots(1,10),writers:northSpots(12),gaeilge:doorSpots(-1,ROOM_FOR.gaeilge),scealta:doorSpots(1,ROOM_FOR.scealta),foghlaim:[-1,0,1].map(i=>({x:STAND.x+i*.86,z:STAND.z+.16,y:1.15,yaw:0}))};
       for(const group of groups){
         group.books.forEach((book,i)=>placeBook(book,spots[group.key][i],geometry,group.key));
         if(group.key==='myth'||group.key==='revival'){const s=spots[group.key][0];for(const y of [1.55,2.85])box(.34,.05,9.6,MAT.darkWood,s.x,y-.5,cz-.6,root);const label=sign(root,group.name,group.sub,2.9,.52,s.x+(group.key==='myth'?.08:-.08),4.05,cz-.6);label.rotation.y=s.yaw;mark(label,{type:'irish-card',title:group.name,author:group.sub+'.',action:'READ'});block(s.x,cz-.6,.7,10)}
         else if(group.key==='writers'){for(const side of [-1,1])for(const y of [1.65,3.05])box(4,.05,.34,MAT.darkWood,cx+side*3.9,y-.5,cz-d/2+.34,root);const label=sign(root,group.name,group.sub,2.6,.5,cx-3.9,3.85,cz-d/2+.2);mark(label,{type:'irish-card',title:group.name,author:group.sub+'.',action:'READ'});block(cx-3.9,cz-d/2+.4,4.1,.6);block(cx+3.9,cz-d/2+.4,4.1,.6)}
-        else{const x=cx-3;for(const y of [1.65,2.95])box(2.6,.05,.34,MAT.darkWood,x,y-.5,cz+d/2-.34,root);const label=sign(root,group.name,group.sub,2.4,.46,x,3.9,cz+d/2-.2);label.rotation.y=Math.PI;mark(label,{type:'irish-card',title:group.name,author:group.sub+'. A small shelf of books written in Irish, for readers of the language and learners.',action:'READ'});block(x,cz+d/2-.4,2.8,.6)}
+        else if(group.key==='foghlaim')buildStand();
+        else{const x=cx+(group.key==='gaeilge'?-3:3);for(const y of DOOR_TIERS)box(2.6,.05,.34,MAT.darkWood,x,y-.5,cz+d/2-.34,root);for(const side of [-1,1])box(.05,3.9,.34,MAT.darkWood,x+side*1.3,1.95,cz+d/2-.34,root);block(x,cz+d/2-.4,2.8,.6);
+          // In Library Ireland Week its poster has the place of the second case's sign.
+          if(group.key==='scealta'&&liwOut())continue;
+          const label=sign(root,group.name,group.sub,2.6,.48,x,4.24,cz+d/2-.2);label.rotation.y=Math.PI;mark(label,{type:'irish-card',title:group.name,author:group.key==='gaeilge'?'Books in Irish. Poems, folk tales, history and lives, for readers of the language and learners.':'Novels and stories in Irish, by the writers who made the modern language a literature: Peadar Ua Laoghaire, Pádraic Ó Conaire, Pádraig Mac Piarais.',action:'READ'})}
       }
       // A lamp hung from the middle beam.
       const lamp=new THREE.PointLight(0xffd49a,4.5,15,2);lamp.position.set(cx,h-.6,cz+1.5);root.add(lamp);
@@ -143,7 +157,24 @@
       // The door back to the Grand Hall.
       const exit={type:'irish-exit',title:'Back to the Grand Hall',author:'The lamplit library is just the other side.',action:'RETURN'};
       if(!doorKit?.hang(root,{data:exit,mark,x:cx,z:cz+d/2-.2,yaw:Math.PI,label:'THE GRAND HALL',own,...DOOR_LOOK}))mark(box(1.9,3.1,.16,own(new THREE.MeshStandardMaterial({color:DOOR_LOOK.color,roughness:.7})),cx,1.55,cz+d/2-.2,root),exit);
+      // The quieter floor, limewashed ceiling and the hall's own woods (room-refit.js; the old red boards went on 25 December 2026).
+      refit?.(root,'irish',{size:[w,d],walls:[wall]});
       scene.add(root);
+    }
+    // The learners' stand (25 December 2026): an oak stand facing the door, three books on its ledge, and over them a printed
+    // chart of the old letters. Most books in Irish before the 1950s are in the Gaelic type and the older spelling, and a
+    // reader who learned the language at school can be stopped by the first line.
+    function buildStand(){
+      const {x,z}=STAND;for(const s of [-1,1])box(.09,2.62,.12,MAT.darkWood,x+s*1.36,1.31,z,root);
+      box(2.8,.62,.4,MAT.wood,x,.33,z+.06,root);box(2.8,.05,.46,MAT.darkWood,x,.66,z+.08,root);box(2.74,1.1,.05,MAT.wood,x,1.22,z-.03,root);box(2.74,.9,.05,MAT.wood,x,2.17,z-.03,root);box(2.9,.09,.16,MAT.darkWood,x,2.65,z,root);block(x,z+.05,2.95,.7);
+      const map=own(canvasTexture((c,W,H)=>{
+        c.fillStyle='#c4b48c';c.fillRect(0,0,W,H);c.strokeStyle='#5b4a30';c.lineWidth=5;c.strokeRect(12,12,W-24,H-24);c.lineWidth=1.5;c.strokeRect(21,21,W-42,H-42);
+        c.fillStyle='#2c2418';c.textAlign='center';c.font='bold 40px Georgia';c.fillText('AN SEANCHLÓ',W/2,68);c.font='italic 23px Georgia';c.fillText('The old letters: a dot over a letter is the h that is written after it now',W/2,100);
+        CHART.letters.forEach(([a,b],i)=>{const X=78+i*(W-156)/(CHART.letters.length-1);c.font='bold 46px Georgia';c.fillText(a,X,164);c.font='25px Georgia';c.fillText(b,X,196)});
+        c.fillRect(60,214,W-120,1.5);CHART.words.forEach(([a,b],i)=>{const X=W*(.17+.33*(i%3)),Y=248+Math.floor(i/3)*34;c.font='25px Georgia';c.fillText(`${a}  ›  ${b}`,X,Y)});
+      },1024,344));
+      const chart=add(own(new THREE.PlaneGeometry(2.6,.874)),own(new THREE.MeshStandardMaterial({map,emissive:0xffffff,emissiveMap:map,emissiveIntensity:.12,roughness:.9})),x,2.19,z,root);mark(chart,{type:'irish-letters',title:'An seanchló, the old letters',author:'A dot over a letter is the h that is written after it now: ḃ is bh, ṫ is th. Spelling was made shorter in the 1940s: oidhche became oíche, sgéal scéal. With that, most of the books here can be read by anyone who can read Irish.',action:'READ'});
+      const label=sign(root,'DO LUCHT FOGHLAMA','For learners of Irish',1.7,.3,x,.35,z+.27);mark(label,{type:'irish-card',title:'Do lucht foghlama',author:'For learners of Irish. Fables, conversations and folk tales, printed for people learning the language more than a hundred years ago.',action:'READ'});
     }
     // The Book of Kells on show in the middle of the room: a glass case on a plinth, the facsimile lying open in a cradle at
     // a real opening of the manuscript, folio 32v (Christ enthroned) facing 33r (the carpet page), lit from within. For the
@@ -244,7 +275,7 @@
     // ---------- doing things ----------
     function enter(){
       activate();move(ROOM.cx,ROOM.cz+ROOM.d/2-1.4,0);playSample?.('doorOpen',.8,.96);
-      showNotice('Seomra na hÉireann, the Irish Room. A turf fire, the old stories and the writers of Ireland, a shelf of books in Irish, and under glass, the Book of Kells, open for you to turn. The door at the far end of this wall leads on to Scotland and the Burns Room. Fáilte romhat.'+(liwOut()?' This week is Library Ireland Week: the poster by the door tells you more.':''),12);
+      showNotice('Seomra na hÉireann, the Irish Room. A turf fire, the old stories and the writers of Ireland, two cases of books in Irish, and under glass, the Book of Kells, open for you to turn. The door at the far end of this wall leads on to Scotland and the Burns Room. Fáilte romhat.'+(liwOut()?' This week is Library Ireland Week: the poster by the door tells you more.':''),12);
       analytics?.track('Room Explored',{room:'irish-room'});
     }
     function interact(object){
@@ -252,6 +283,7 @@
       if(data.type==='irish-door'){through(data,enter);return true}
       if(data.type==='irish-exit'){through(data,()=>{move(DOOR.x+Math.sin(DOOR.yaw)*1.9,DOOR.z+Math.cos(DOOR.yaw)*1.9,DOOR.yaw+Math.PI);playSample?.('doorOpen',.8,1);showNotice('The Grand Hall again.',3)});return true}
       if(data.type==='irish-liw'){if(openLink)openLink({kicker:'LIBRARY IRELAND WEEK',title:data.title,text:data.author,url:LIW.url,label:'Visit libraryirelandweek.ie'});else showNotice(`${data.title}: ${data.author}`,9);return true}
+      if(data.type==='irish-letters'){if(!openLink){showNotice(data.author,14);return true}openLink({kicker:'An seanchló',title:'The old letters',text:data.author+' For any word that will not give in, Teanglann, the dictionaries of Foras na Gaeilge, has its meaning, its grammar and a recording of it spoken.',url:'https://www.teanglann.ie/en/',label:'Teanglann'});return true}
       if(data.type==='irish-card'){showNotice(`${data.title}: ${data.author}`,9);return true}
       if(data.type==='irish-sod'){liftSod();return true}
       if(data.type==='irish-kells'){kells?.open();return true}

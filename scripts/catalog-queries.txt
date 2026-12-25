@@ -1,8 +1,24 @@
-# Another scan of Hammershaimb's Færøsk Anthologi, or a proofread text of it (25 December 2026).
-page https://archive.org/advancedsearch.php?q=hammershaimb&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=date&fl%5B%5D=language&rows=50&output=csv
-page https://archive.org/advancedsearch.php?q=title%3A%28anthologi+OR+anthologie%29+AND+%28f%C3%A6r%C3%B8sk+OR+faerosk+OR+faeroesk%29&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=date&rows=50&output=csv
-page https://archive.org/advancedsearch.php?q=language%3A%28fao+OR+faroese%29&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=date&rows=100&output=csv
-page https://runeberg.org/authors/hammeven.html
-page https://runeberg.org/search.pl?q=hammershaimb
-wp@fo Kópakonan
-wp@fo V. U. Hammershaimb
+# Books in Irish for Seomra na hÉireann, read from wikisource.org (25 December 2026).
+ws-try@ga Séadna ; Peadar Ua Laoghaire
+ws-try@ga Mo Sgéal Féin ; Peadar Ua Laoghaire
+ws-try@ga Aesop a tháinig go h-Éirinn ; Peadar Ua Laoghaire
+ws-try@ga Deoraidheacht ; Pádraic Ó Conaire
+ws-try@ga An Crann Géagach ; Pádraic Ó Conaire
+ws-try@ga Tír na n-Iongantas ; Pádraic Ó Conaire
+ws-try@ga Seacht mBuaidh an Eirghe-amach ; Pádraic Ó Conaire
+ws-try@ga An Mháthair agus Sgéalta Eile ; Pádraig Mac Piarais
+ws-try@ga Suantraidhe agus Goltraidhe ; Pádraig Mac Piarais
+ws-try@ga An t-Oileánach ; Tomás Ó Criomhthain
+ws-try@ga Eachtradh Eibhlís i dTír na nIongantas ; Pádraig Ó Cadhla
+ws-try@ga Cnuasacht trágha ; Michael Sheehan
+ws-try@ga Cnó coilleadh craobhaighe ; Michael Sheehan
+ws-try@ga Leabhar Sgeulaigheachta ; Douglas Hyde
+ws-try@ga An Cómhgar ; Norma Borthwick
+ws-try@ga Caoimhghin Ó Cearnaigh ; Liam Pádraig Ó Riain
+page https://wikisource.org/wiki/Index:C%C3%BAirt_an_%E1%B9%80ea%E1%B8%8Bon_Oi%E1%B8%8B%C4%8Be_(1910).djvu
+page https://wikisource.org/wiki/Index:Don_C%C3%ADoch%C3%B3t%C3%A9_-_Ua_Laoghaire.pdf
+page https://wikisource.org/wiki/Index:%C3%8Dosag%C3%A1n_agus_sg%C3%A9alta_eile_-_Mac_Piarais.pdf
+page https://wikisource.org/wiki/Cathair_Phortlairge_agus_na_D%C3%A9ise
+page https://wikisource.org/wiki/Category:Cathair_Phortlairge_agus_na_D%C3%A9ise
+page https://wikisource.org/wiki/Author:P%C3%A1draig_Mac_Piarais
+page https://wikisource.org/wiki/Author:P%C3%A1draic_%C3%93_Conaire

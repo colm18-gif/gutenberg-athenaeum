@@ -25,6 +25,11 @@ export const WIKISOURCE_LANGUAGES={uk:{name:'Ukrainian',host:'uk.wikisource.org'
     editorial:/^(Oharrak|Aurkibidea|Edukiak|Edukia|Bibliografia|Argitaratzailearen oharra)$/i,
     // Its contents pages may link a chapter as "Garoa - Agerpenak", a redirect to the subpage "Garoa/Agerpenak".
     chapterLinks:[' - ']},
+  // Irish has no Wikisource of its own: its books are kept on the old many-languaged one, wikisource.org (25 December 2026,
+  // for the Irish Room's shelf in Irish, at a librarian's suggestion). Its author pages and notices are in English.
+  ga:{name:'Irish',host:'wikisource.org',author:'Author',credit:'Téacs ó Vicífhoinse (wikisource.org), san fhearann poiblí.',
+      editorial:/^(Clár|Clár an Leabhair|An Clár|Innéacs|Contents|Nótaí|Notes|Earráidí|Errata)$/i,
+    licence:/^(This work|The author died|This author) .*(public domain|copyright|died)/i},
   // Bengali Wikisource (উইকিসংকলন), for the Indian room's books in Bengali (Gutenberg has none).
   bn:{name:'Bengali',host:'bn.wikisource.org',author:'লেখক',credit:'উইকিসংকলন (bn.wikisource.org) থেকে নেওয়া পাঠ, পাবলিক ডোমেইনে।',
     editorial:/^(সূচিপত্র|সূচী|সূচি|টীকা|টীকা ও টিপ্পনী|পাদটীকা|গ্রন্থপরিচয়|সম্পাদকের নিবেদন|প্রকাশকের নিবেদন)$/,
@@ -177,9 +182,30 @@ export async function fetchWikisource(page,author,lang='uk',say=()=>{}){
   return {page:book,url:wikisourceUrl(book,lang),body};
 }
 
+// A book in Irish as wikisource.org gives it, less what is not the book's own: the scan's page numbers ("[ 23 ]"), its
+// printer's ornaments, the soft hyphens left where a line broke, and, at the head of each chapter, the list by which
+// its volunteers' modern-spelling gadget works ("fad ó: fadó", "ana shocair: an-shocair // not 'anacair'!").
+// Only a line whose two halves are nearly the same word is one of those: a line of verse may end in a colon ("Mise Éire:").
+const spelt=s=>s.toLowerCase().replace(/[^\p{L}]/gu,'');
+function apart(a,b){let row=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const next=[i];for(let j=1;j<=b.length;j++)next.push(Math.min(row[j]+1,next[j-1]+1,row[j-1]+(a[i-1]===b[j-1]?0:1)));row=next}return row[b.length]}
+// The few whose two halves are not alike, as found in the books on the shelves.
+const ODD_SPELLINGS=new Set('am’: do mo|ad’: do do|do dhéin: a rinne|Do chloiseas: Chuala mé|chloiseas: chuala mé|fá: faoi|labhruigheas: a labhraíonn|té: tae|thánadar: tháinig|dhein: rinne|do mhairbh: mharaigh|ré: réidhe|do rádh: a rá|do dhein: rinne|radh: rá|am: i mo|dhé: de'.split('|'));
+export function irishGloss(line){
+  if(ODD_SPELLINGS.has(line))return true;
+  const m=line.replace(/\s*\/\/.*$/,'').match(/^([^:“”"!?]{1,44}?)\s?: ?([^:“”"!?]{1,44})$/);if(!m)return false;
+  const a=spelt(m[1]),b=spelt(m[2]);return !!a&&!!b&&apart(a,b)<=Math.max(1,Math.max(a.length,b.length)*.6);
+}
+// Parts of a scan that are not yet free of copyright in Ireland, by where they start and stop: An t-Oileánach's foreword is by its
+// editor, An Seabhac, who died in 1964 (the book is Ó Criomhthain's, who died in 1937).
+const IRISH_CUTS=[[/\nTAGRADH\n[\s\S]{200,6000}?\nAN FEAR EAGAIR\.?\n/,'\n']];
+export function cleanIrish(body,say=()=>{}){
+  body=body.replace(/\u00ad/g,'');for(const [from,to] of IRISH_CUTS)body=body.replace(from,to);
+  return body.split('\n').map(line=>irishGloss(line.trim())?(say(line.trim()),''):line.replace(/\s*\[ ?(?:page|[ivxlc]+|\d+) ?\]\s*/gi,' ').replace(/➰/g,'').replace(/ {2,}/g,' ').trim()).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+
 // The kept text: a Gutenberg-like header (so the rest of the library can read it) and Wikisource's credit.
 export function wikisourceText({title,author,lang='uk',page,url,body}){
-  const L=WIKISOURCE_LANGUAGES[lang];
+  const L=WIKISOURCE_LANGUAGES[lang];if(lang==='ga'){const out=[];body=cleanIrish(body,l=>out.push(l));if(out.length)console.log(`  spelling list left out of ${title}: ${[...new Set(out)].join(' | ')}`)}
   return `Title: ${title}\nAuthor: ${author}\nLanguage: ${L.name}\nSource: Wikisource, ${url}\nRights: Public domain. Transcribed and proofread by the contributors to ${L.host}.\n\n`+
     `*** START OF THE WIKISOURCE TEXT: ${title.toUpperCase()} ***\n\n${L.credit}\n\n${body}\n\n*** END OF THE WIKISOURCE TEXT ***\n`;
 }

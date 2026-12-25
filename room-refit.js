@@ -28,6 +28,7 @@
     haggard:{wall:[.74,.82,.8],ceiling:'boards'},doyle:{wall:[.2,.34,.31],ceiling:'lime'},
     sorting:{wall:[.55,.95,1.3],ceiling:'boards'},departures:{wall:[.26,.54,1.1],ceiling:'coffers'},office:{wall:[.24,.5,.5],ceiling:'coffers'},
     naturalist:{wall:[.42,.8,.72],ceiling:'boards'},food:{wall:[.72,1.2,1.62],ceiling:'coffers'},daily:{wall:[.4,.7,1],ceiling:'coffers'},
+    irish:{wall:[.52,.84,.88],ceiling:'lime'},
     corridor:{wall:[.62,.86,1.08],ceiling:'coffers'},
     hub:{wall:[.42,.72,1.2],ceiling:'coffers'},ukrainian:{wall:[1.15,1.5,1.95],ceiling:'boards'}
   };
