@@ -6,19 +6,20 @@
   'use strict';
 
   window.createDailyRoom=function(options){
-    const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,registerBook,showNotice,playSample,sound,move,analytics,now=()=>new Date(),registerSeat=null,doorKit=null}=options;
+    const {refit=null,THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,registerBook,showNotice,playSample,sound,move,analytics,now=()=>new Date(),registerSeat=null,doorKit=null}=options;
     const schedule=window.ATHENAEUM_DAILY_ROOMS;if(!schedule?.days?.length)return null;
     const room={cx:-240,cz:110,w:14,d:14,h:5.2},door={x:-18.72,z:-14.5,yaw:Math.PI/2};
     const KEEP_WARM_SECONDS=25,PRELOAD_DISTANCE=9,DAY_MS=86400000,ARCHIVE=Math.max(1,schedule.archiveDays||14);
+    // `room`: the walls inside; `wall`: the door's leaf and the calendar.
     const PALETTES={
-      'mood':{wall:0x2d3446,rug:'#28324a',ink:'#dfe6f2',accent:'#9fb3d6',light:0xbcd0ff},
-      'journeys':{wall:0x23413f,rug:'#1f3a38',ink:'#f1e6c8',accent:'#d9c28a',light:0xffe2b0},
-      'curiosities':{wall:0x4a2f45,rug:'#3d2539',ink:'#f3e1c6',accent:'#e6c7a0',light:0xffd0e8},
-      'seasons':{wall:0x4a3322,rug:'#4a2c18',ink:'#f6e3c0',accent:'#e7b870',light:0xffc070},
-      'on-this-day':{wall:0x3a2a1d,rug:'#3b2616',ink:'#f2e2bb',accent:'#e5c98f',light:0xffd49a},
-      'short-reads':{wall:0x3d4a2c,rug:'#34401f',ink:'#f1ecd0',accent:'#e8dcae',light:0xfff0c0},
-      'deep-dive':{wall:0x2b2f3a,rug:'#23283a',ink:'#ebe3cf',accent:'#d8b26a',light:0xffdca0},
-      'firsts':{wall:0x4b2324,rug:'#3f1a1c',ink:'#f5e3c2',accent:'#f0d49a',light:0xffc890}
+      'mood':{room:[.3,.55,1.15],wall:0x2d3446,rug:'#28324a',ink:'#dfe6f2',accent:'#9fb3d6',light:0xbcd0ff},
+      'journeys':{room:[.28,.66,.8],wall:0x23413f,rug:'#1f3a38',ink:'#f1e6c8',accent:'#d9c28a',light:0xffe2b0},
+      'curiosities':{room:[.52,.6,1.05],wall:0x4a2f45,rug:'#3d2539',ink:'#f3e1c6',accent:'#e6c7a0',light:0xffd0e8},
+      'seasons':{room:[.62,.86,.8],wall:0x4a3322,rug:'#34331f',ink:'#f6e3c0',accent:'#e7b870',light:0xffc070},
+      'on-this-day':{room:[.4,.7,1],wall:0x3a2a1d,rug:'#26302f',ink:'#f2e2bb',accent:'#e5c98f',light:0xffd49a},
+      'short-reads':{room:[.5,.78,.62],wall:0x3d4a2c,rug:'#34401f',ink:'#f1ecd0',accent:'#e8dcae',light:0xfff0c0},
+      'deep-dive':{room:[.36,.55,.95],wall:0x2b2f3a,rug:'#23283a',ink:'#ebe3cf',accent:'#d8b26a',light:0xffdca0},
+      'firsts':{room:[.78,.92,1.05],wall:0x4b2324,rug:'#3a2426',ink:'#f5e3c2',accent:'#f0d49a',light:0xffc890}
     };
     let root=null,active=false,lastNeeded=0,time=0,dressing=null,dressedKey=null,shownOffset=0,todayKey=dateKey(now()),nextDayCheck=0,doorParts=null;
     const disposables=[],dayBooks=[],blockers=[];
@@ -130,7 +131,7 @@
     // ---------- the room ----------
     function buildShell(){
       root=new THREE.Group();root.name='daily-room';const {cx,cz,w,d,h}=room;
-      const wallMaterial=new THREE.MeshStandardMaterial({color:0x3a2a1d,roughness:.88});root.userData.wallMaterial=wallMaterial;
+      const wallMaterial=new THREE.MeshStandardMaterial({color:0x6f7d76,roughness:.88});root.userData.wallMaterial=wallMaterial;
       box(w,.3,d,MAT.wood,cx,-.15,cz,root);
       box(w,h,.3,wallMaterial,cx,h/2,cz-d/2,root);box(.3,h,d,wallMaterial,cx-w/2,h/2,cz,root);box(.3,h,d,wallMaterial,cx+w/2,h/2,cz,root);box(w,h,.3,wallMaterial,cx,h/2,cz+d/2,root);
       box(w,.25,d,MAT.darkWood,cx,h+.12,cz,root);
@@ -155,7 +156,7 @@
       if(!doorKit?.hang(root,{data:exitData,mark,x:cx,z:cz+d/2-.2,yaw:Math.PI,label:'THE GRAND HALL',...DOOR_LOOK()})){mark(box(1.9,3.1,.16,MAT.darkWood,cx,1.55,cz+d/2-.2,root),exitData);
         for(const px of [-1.05,1.05])box(.16,3.35,.24,MAT.brass,cx+px,1.68,cz+d/2-.22,root);box(2.3,.16,.24,MAT.brass,cx,3.3,cz+d/2-.22,root)}
       root.userData.lights=[light(root,0xffd49a,14,16,cx,h-.5,cz-2.5),light(root,0xffd49a,10,14,cx,h-.5,cz+3.5),light(root,0xffd49a,7,9,cx,3.1,cz-d/2+2.6)];
-      scene.add(root);active=true;
+      scene.add(root);refit?.(root,'daily',{size:[w,d]});active=true;
     }
     function block(x,z,w,d){blockers.push({minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2})}
 
@@ -172,7 +173,7 @@
     function dress(offset){
       const key=addDays(todayKey,-offset),found=entryFor(key);clearDressing();dressedKey=`${todayKey}:${offset}`;shownOffset=offset;if(!found)return;
       const {entry}=found,{cx,cz,w,d}=room,p=PALETTES[entry.kind]||PALETTES['on-this-day'],label=labelFor(found),{list,featured}=booksFor(entry);
-      dressing=new THREE.Group();dressing.name='daily-dressing';root.add(dressing);root.userData.wallMaterial.color.setHex(p.wall);for(const l of root.userData.lights)l.color.setHex(p.light);
+      dressing=new THREE.Group();dressing.name='daily-dressing';root.add(dressing);(root.userData.walls||(root.userData.walls=root.children.filter(m=>m.material===root.userData.wallMaterial))).length&&refit?.walls?.(root.userData.walls,p.room);for(const l of root.userData.lights)l.color.setHex(p.light);
       const own=(thing)=>{disposables.push(thing);return thing};
       // The placard on the far wall.
       const placardTexture=own(canvasTexture((c,W,H)=>{

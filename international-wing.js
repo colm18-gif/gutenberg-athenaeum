@@ -183,6 +183,8 @@
   // Franko's Малий Мирон (it ends foretelling the boy's ruin) and Marko Vovchok's Дев'ять братів і десята сестриця Галя
   // (Halia ends in the Dnipro) were read too, and stand on the main racks only.
   const OLDER=['Коли ще звірі говорили','Лис Микита','Олеся','Захар Беркут','За сестрою','Харитя','Ялинка','Грицева шкільна наука'];
+  // The lobby's and the Ukrainian room's walls, light by channel, as the stone is warm (25 December 2026; they were brick red).
+  // They are in room-refit.js's LOOKS.
   const CHILDREN_ROOM={w:18,d:15,h:5,cx:-509,cz:100},ARCH={half:1.8,h:3.4};
   // The Ukrainian room was made 5 m deeper to the south on 22 November 2026 (its north wall, the arch and everything on
   // its east wall stayed where they were: the arch is at the children's room's middle, CHILDREN_ROOM.cz, not the reading
@@ -285,7 +287,7 @@
 
   window.createInternationalWing=Object.assign(function(options){
     const {placeVisitorsBook=null,THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals=()=>[],showNotice,playSample,move,analytics,isHolding=()=>false,today=()=>new Date(),
-      wallMaterial=null,wallTint=null,furnishing=null,finishWalls=null,registerSeat=null,doorKit=null,tone=null,gospel=null,forestSong=null,carpathians=null,openLink=null,showPicture=null,purr=null,storage=window.localStorage}=options;   // the library's own stone walls and contact shadows (wall-finish.js), when game.js offers them
+      wallMaterial=null,wallTint=null,refit=null,furnishing=null,finishWalls=null,registerSeat=null,doorKit=null,tone=null,gospel=null,forestSong=null,carpathians=null,openLink=null,showPicture=null,purr=null,storage=window.localStorage}=options;   // the library's own stone walls and contact shadows (wall-finish.js), when game.js offers them
     const DOOR={x:8.6,z:30.45,yaw:Math.PI};
     // The doors in the lobby's walls, one to each reading room, and a second door to the Italian in the Latin room's east
     // wall (room: the room a door opens on, when it is not its key; from: the room a door is in, when it is not the lobby).
@@ -1364,7 +1366,7 @@
       const block=(x,z,bw,bd)=>room.blockers.push({minX:x-bw/2,maxX:x+bw/2,minZ:z-bd/2,maxZ:z+bd/2});
       // A language room has walls, woods, a floor and a ceiling of its own (language-rooms.js).
       const look=languageRooms?.look(key,own,w,d),mats=look?{...MAT,darkWood:look.wood}:MAT;
-      const wall=look&&wallTint?.(look.wall)||wallMaterial||own(new THREE.MeshStandardMaterial({color:look?0xc8bfa8:0x7a5236,roughness:.92})),tiles=own(tileTexture(def.tiles));tiles.wrapS=tiles.wrapT=THREE.RepeatWrapping;
+      const wall=wallTint?.(look?look.wall:window.createRoomRefit?.LOOKS[key]?.wall||[1,1.2,1.4])||wallMaterial||own(new THREE.MeshStandardMaterial({color:look?0xc8bfa8:0x7a5236,roughness:.92})),tiles=own(tileTexture(def.tiles));tiles.wrapS=tiles.wrapT=THREE.RepeatWrapping;
       box(w,.3,d,look?.floor||MAT.wood,cx,-.15,cz);box(w,.25,d,look?.ceiling||mats.darkWood,cx,h+.12,cz);
       const N=cz-d/2,S=cz+d/2,walls=[[box(w,h,.3,wall,cx,h/2,N),w,h,.3],[box(.3,h,d,wall,cx-w/2,h/2,cz),.3,h,d]];
       const dado=[[cx,N+.17,w-.4,.05,w],[cx-w/2+.17,cz,.05,d-.4,d]];
@@ -1392,7 +1394,7 @@
       mark(sign,{type:'intl-card',title:def.card[0],author:def.card[1],action:'READ'});
       // Every national-language room, and the central lobby, shares the library's visitors' book.
       placeVisitorsBook?.({parent:root,x:cx+(def.visitors?.[0]??8),z:cz+d/2-(def.visitors?.[1]??3.5),mark,own,language:def.language||'en'});
-      if(def.hub){buildHub({cx,cz,w,d,h,box,own,mark,root,block,room});scene.add(root);return}
+      if(def.hub){buildHub({cx,cz,w,d,h,box,own,mark,root,block,room});scene.add(root);refit?.(root,'hub',{size:[w,d]});return}
       // Books face-out on sloping racks: three tiers along the north wall, three along the west wall.
       // A room with a window in its west wall (def.window) has racks on the north wall only, so they are set closer: twelve
       // columns to a tier instead of ten.
@@ -1467,7 +1469,7 @@
       const exit=key==='italian'?italianExit({type:'intl-go',action:'RETURN'})
         :{type:'intl-go',room:'hub',back:key,title:'The International Wing',author:({spanish:'Volver al ala internacional. ',portuguese:'Voltar à ala internacional. ',chinese:'回到國際館。',french:'Retour à l’aile internationale. ',latin:'Redi. ',ukrainian:'Назад до Міжнародного крила. '}[key]||'')+'Back to the International Wing.',action:'RETURN'};
       if(!hangWing(root,key,{data:exit,mark,x:cx,z:cz+d/2-.2,yaw:Math.PI,label:EXIT_LABELS[key],own}))plainDoor(cx,cz+d/2-.2,0,DOOR_LOOKS[key].color,exit);
-      room.exit=exit;scene.add(root);
+      room.exit=exit;scene.add(root);if(!look)refit?.(root,key,{size:[w,d]});
     }
     // The Italian room's way out goes back through the door the reader came in by: to the Latin room, or the Spanish.
     function italianExit(exit){

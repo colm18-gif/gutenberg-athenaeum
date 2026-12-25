@@ -1835,6 +1835,18 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   hall-ceiling.js; painted a plain blue for a few hours that day, they looked like open sky, the owner's word: don't put it
   back): walnut ribs under ivory plaster panels, with a painted roundel in the middle of each, a compass rose in the west
   (true overhead) and an open book in laurel in the east. No lights.
+- The older rooms refitted (`room-refit.js`, `room-refit.test.cjs`, 25 December 2026, the owner's wish: the banned books room and some
+  others still had the old textures and colours: orange boards, maroon rugs, drawn brick, black ceilings). Fifteen rooms share one set
+  of materials, each made once: walnut boards, three ceilings (`CEILINGS`: ivory coffers, painted boards, limewash), and the hall's own
+  woods (`publicFinish`, less its leather, which was too green there). `LOOKS` gives each room its walls (light by channel over the
+  sandstone, which is warm, as are the lamps: blue is set higher than it looks; plain hex colours all came out olive) and its ceiling:
+  the Unwelcome Spines, the Restricted Catalogue, the Chart Room, A Room for Doubt, the Extraordinary Voyages, the Lost Kingdoms, the
+  Consulting Room, the Sorting Room, Departures, the Librarian's Office, the Naturalist's Cabinet, the Gastronomic Athenaeum's hall,
+  the Room of the Day (walls by its kind, `room` in `PALETTES`), the International Wing's lobby and the Ukrainian room. A room calls
+  `refit(root, key, {size, walls})` once built; floor and ceiling slabs are known by the room's size. No light was added; the theme
+  rooms' own lamps are whiter and brighter. Rugs are cut into squares, since a rug of two triangles drew one of them blank underfoot.
+  Refitted walls carry `userData.wall`, or `dressExitDoors` hides them (the office had lost the wall round its door).
+  Rooms with a look of their own (the cinema, the Map Room, the kitchens, the Poe Room) were left alone.
 - The Grand Hall has no columns (all sixteen were taken out on 14 November 2026, at the owner's wish: they cluttered the
   floor and half blocked the Gastronomic Athenaeum's door). Don't put them back; hang things on the walls instead.
 - Doors come from the shared kit in `library-doors.js`. A room behind a door is given `doorKit` and hangs both sides of

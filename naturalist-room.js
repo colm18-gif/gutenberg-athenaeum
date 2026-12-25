@@ -35,7 +35,7 @@
   };
 
   window.createNaturalistRoom=function(options){
-    const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,doorKit=null,storage=window.localStorage,audubon=null,
+    const {refit=null,THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,doorKit=null,storage=window.localStorage,audubon=null,
       medicineRoom={cx:-420,cz:-140,w:16,d:14}}=options;
     // At the south end of the Medicine Room's west wall, facing into the Medicine Room (medicine-room.js stops its west
     // shelf short to leave that end of the wall clear).
@@ -88,7 +88,7 @@
     function buildRoom(){
       root=new THREE.Group();root.name='naturalist-room';const {cx,cz,w,d,h}=ROOM;
       // Sage-green walls above a mahogany dado, a boarded floor and a dark ceiling.
-      const wall=own(new THREE.MeshStandardMaterial({color:0x6c7558,roughness:.95})),mahogany=own(new THREE.MeshStandardMaterial({color:0x5a2e1c,roughness:.6,map:MAT.wood?.map||null}));
+      const wall=own(new THREE.MeshStandardMaterial({color:0x8b9678,roughness:.95})),mahogany=own(new THREE.MeshStandardMaterial({color:0x5b5140,roughness:.6,map:MAT.wood?.map||null}));
       box(w,.3,d,MAT.wood,cx,-.15,cz,root);box(w,.25,d,MAT.darkWood,cx,h+.12,cz,root);
       box(w,h,.3,wall,cx,h/2,cz-d/2,root);box(w,h,.3,wall,cx,h/2,cz+d/2,root);box(.3,h,d,wall,cx-w/2,h/2,cz,root);box(.3,h,d,wall,cx+w/2,h/2,cz,root);
       for(const [x,z,sw,sd] of [[cx,cz-d/2+.17,w-.4,.05],[cx,cz+d/2-.17,w-.4,.05],[cx-w/2+.17,cz,.05,d-.4],[cx+w/2-.17,cz,.05,d-.4]]){box(sw,.95,sd,mahogany,x,.47,z,root);box(sw+.02,.06,sd+.03,MAT.darkWood,x,.97,z,root)}
@@ -109,7 +109,7 @@
       // The door back to the Medicine Room.
       const exit={type:'naturalist-exit',title:'Back to the Medicine Room',author:'The Fabrica of Vesalius is just the other side.',action:'RETURN'};
       if(!doorKit?.hang(root,{data:exit,mark,x:cx+w/2-.2,z:DOOR_Z,yaw:-Math.PI/2,onward:'towards the Grand Hall',label:'THE MEDICINE ROOM',own,...DOOR_LOOK}))mark(box(.16,3.1,1.9,own(new THREE.MeshStandardMaterial({color:DOOR_LOOK.color,roughness:.7})),cx+w/2-.2,1.55,DOOR_Z,root),exit);
-      scene.add(root);
+      scene.add(root);refit?.(root,'naturalist',{size:[w,d],walls:[wall]});
     }
     // Two rows of books on each of three walls: the origin on the west, the collectors on the north (short of the
     // specimen cabinet in the corner), the observers on the west half of the south wall (the window has the rest).

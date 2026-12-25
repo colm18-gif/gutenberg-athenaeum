@@ -21,7 +21,7 @@ const facing=yaw=>({x:-Math.sin(yaw),z:-Math.cos(yaw)});// where a plane's front
 test('the portrait on four boards stands in the Restricted Catalogue, against its south wall, clear of the case of ciphers, and adds no light',()=>{
   const {r,scene,interactables,colliders}=room(),portrait=interactables.find(o=>o.userData.type==='chance-door');
   assert(portrait,'the portrait hangs');const f=facing(portrait.rotation.y+Math.PI);assert(f.z<-.99,'its picture faces north, into the room');
-  assert(/addBox\(20,8,\.5,MAT\.stone,47,4,8\)/.test(game),'the Catalogue’s south wall is where it was, at z 8');
+  assert(/addBox\(20,8,\.5,wall,47,4,8\)/.test(game),'the Catalogue’s south wall is where it was, at z 8');
   assert(/curatedShelf\(newArrivals\.list\('ciphers'\)[^;]*,47,7\.3,/.test(game),'the ciphers case is at x 47');
   scene.updateMatrixWorld(true);const all=new THREE.Box3().setFromObject(r.front.root);
   assert(all.min.x>37.4,'clear of the west wall');assert(all.max.x<47-4.5-.3,`clear of the ciphers case, nine metres wide: ${all.max.x}`);

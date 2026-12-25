@@ -41,7 +41,7 @@
   const ROS=['Sympathise with me, indeed! Ah, no! Cast your sympathy on the chill waves of troubled waters'];
   const KEY_KEY='athenaeum-office-key',CUPBOARD_KEY='athenaeum-office-cupboard',ENEMIES=1302;
   const SNUG_KEY='athenaeum-office-snug',IRENE_KEY='athenaeum-office-irene',IRENE=34181;
-  window.createLibrarianOffice=function({THREE,scene,MAT,publicStone,publicParquet,player,interactables,books,coverTexture,canvasTexture,showNotice,move,playSample,registerSeat=null,doorKit=null,storage=window.localStorage,search=location.search,analytics=window.libraryAnalytics}){
+  window.createLibrarianOffice=function({refit=null,THREE,scene,MAT,publicStone,publicParquet,player,interactables,books,coverTexture,canvasTexture,showNotice,move,playSample,registerSeat=null,doorKit=null,storage=window.localStorage,search=location.search,analytics=window.libraryAnalytics}){
     const cx=300,cz=-70,w=18,d=16,root=new THREE.Group();root.name='librarian-office';let built=false;
     // The snug lies south of the office's south wall (z −62), behind the east bookcase, which slides west to show its door.
     const SNUG={caseX:cx+5.6,slide:2,door0:cx+5.9,door1:cx+7.3,doorH:2.4,x0:cx+4.6,x1:cx+8.6,z0:cz+d/2+.225,z1:cz+d/2+3.1,h:2.7},SEAT_IDS=[1497,3207,5740,103,164,19103];
@@ -121,7 +121,7 @@
 
     function build(){if(built)return;built=true;scene.add(root);
       box(w,.42,d,MAT.wood,cx,-.21,cz);const floorGeometry=new THREE.PlaneGeometry(w-.3,d-.3),floorUV=floorGeometry.attributes.uv;for(let i=0;i<floorUV.count;i++)floorUV.setXY(i,floorUV.getX(i)*(w-.3)/37.8,floorUV.getY(i)*(d-.3)/61.8);const floorOverlay=add(floorGeometry,publicParquet,cx,.006,cz);floorOverlay.rotation.x=-Math.PI/2;box(w,.35,d,MAT.darkWood,cx,6.05,cz);box(w,6,.45,publicStone,cx,3,cz-d/2);{const a=cx-w/2,b=SNUG.door0,c=SNUG.door1,e=cx+w/2;box(b-a,6,.45,publicStone,(a+b)/2,3,cz+d/2);box(e-c,6,.45,publicStone,(c+e)/2,3,cz+d/2);box(c-b,6-SNUG.doorH,.45,publicStone,(b+c)/2,(6+SNUG.doorH)/2,cz+d/2)}box(.45,6,d,publicStone,cx-w/2,3,cz);box(.45,6,d,publicStone,cx+w/2,3,cz);box(w-.5,2.1,.12,MAT.wood2,cx,1.05,cz-d/2+.36);box(w-.5,.13,.18,MAT.darkWood,cx,2.06,cz-d/2+.43);
-      const rug=add(new THREE.PlaneGeometry(10,7),new THREE.MeshStandardMaterial({color:0x4b2026,roughness:1}),cx,.015,cz);rug.rotation.x=-Math.PI/2;
+      const rug=add(new THREE.PlaneGeometry(10,7),new THREE.MeshStandardMaterial({color:0x26343a,roughness:1}),cx,.015,cz);rug.rotation.x=-Math.PI/2;
       box(7,.35,3,MAT.darkWood,cx,1.38,cz-1);for(const dx of [-3,3])for(const dz of [-1.05,1.05])box(.28,1.4,.28,MAT.wood,cx+dx,.7,cz-1+dz);
       note(box(2.15,.08,1.45,paper,cx-1.5,1.61,cz-1),'The appointments ledger','Tomorrow is fully booked in several different handwritings, including yours.','READ');
       note(box(1.65,.07,1.15,paper,cx+1.15,1.62,cz-.7),'An unsent letter','“Dear Conductor, the Moon shipment arrived nine years before we dispatched it. Please adjust the ledger, not the books.”','READ');
@@ -136,7 +136,7 @@
       const returnData={type:'librarian-office-exit',title:'Return to the east wing',author:'The office door remembers which side of the wall you entered from.',action:'RETURN'};
       const exit=box(2.4,3.9,.2,MAT.darkWood,cx,1.95,cz+d/2-.28);exit.userData=returnData;interactables.push(exit);officeDoorDetails(root,cx,1.95,cz+d/2-.15);for(const ex of [cx-1.34,cx+1.34])box(.18,4.2,.28,MAT.brass,ex,2.1,cz+d/2-.18);box(2.85,.18,.28,MAT.brass,cx,4.18,cz+d/2-.18);
       const lamp=new THREE.PointLight(0xffc982,19,18,2);lamp.position.set(cx,4.3,cz);root.add(lamp);box(.35,.55,.35,brassGlow,cx,3.95,cz);
-      dress();
+      dress();refit?.(root,'office',{size:[w,d],walls:[publicStone]});
     }
 
     // ---------- the dressing: the librarian's humour, and the STAFF ONLY cupboard ----------

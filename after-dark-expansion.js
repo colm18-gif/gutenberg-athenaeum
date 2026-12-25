@@ -2,7 +2,7 @@
   'use strict';
 
   window.createAfterDarkExpansion=function(options){
-    const {doorKit,THREE,scene,MAT,publicStone,publicParquet,player,camera,interactables,books,bookMaterial,canvasTexture,showNotice,playSample,sound,move,modelTemplate,isLowBandwidth,analytics}=options;
+    const {refit=null,doorKit,THREE,scene,MAT,publicStone,publicParquet,player,camera,interactables,books,bookMaterial,canvasTexture,showNotice,playSample,sound,move,modelTemplate,isLowBandwidth,analytics}=options;
     const KEEP_WARM_SECONDS=20,PRELOAD_DISTANCE=8;
     const rooms={
       sorting:{key:'sorting',cx:-180,cz:-24,w:28,d:23,entrance:{x:-36.72,z:8.5,yaw:Math.PI/2},title:'The Sorting Room'},
@@ -47,7 +47,7 @@
       box(.42,6,room.d,material,room.cx+room.w/2,3,room.cz,root);
       box((room.w-3)/2,6,.42,material,room.cx-(room.w+3)/4,3,room.cz+room.d/2,root);
       box((room.w-3)/2,6,.42,material,room.cx+(room.w+3)/4,3,room.cz+room.d/2,root);
-      box(3,.9,.42,material,room.cx,5.55,room.cz+room.d/2,root);
+      box(3,1.98,.42,material,room.cx,5.01,room.cz+room.d/2,root);
       box(room.w,.28,room.d,new THREE.MeshStandardMaterial({color:0x25231f,roughness:.96}),room.cx,6.05,room.cz,root);
       const exitData={type:'after-dark-exit',room:room.key,title:'Return to the Grand Hall',author:'The warm light beneath the door remembers the way back.',action:'RETURN'};
       const exit=mark(box(2.55,4.25,.22,MAT.darkWood,room.cx,2.13,room.cz+room.d/2-.22,root),exitData);
@@ -353,7 +353,7 @@
     }
     function build(room){
       if(room.built)return;room.built=true;room.root=new THREE.Group();room.root.name=`deferred-after-dark-${room.key}`;
-      if(room.key==='sorting')buildSorting(room);else buildDepartures(room);scene.add(room.root);room.active=true;room.lastNeeded=currentTime;
+      if(room.key==='sorting')buildSorting(room);else buildDepartures(room);scene.add(room.root);refit?.(room.root,room.key,{size:[room.w,room.d],walls:[publicStone]});room.active=true;room.lastNeeded=currentTime;
     }
 
     function activate(room){build(room);if(!room.active){scene.add(room.root);room.active=true}room.lastNeeded=currentTime}
