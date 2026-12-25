@@ -271,8 +271,8 @@
       const runner=own(canvasTexture((c,W,H)=>{c.fillStyle='#5a1a16';c.fillRect(0,0,W,H);c.strokeStyle='#c9a24a';c.lineWidth=6;c.strokeRect(14,14,W-28,H-28)},160,1280));
       const rm=add(own(new THREE.PlaneGeometry(1.8,w-1.6)),own(new THREE.MeshStandardMaterial({map:runner,roughness:.95})),cx,.005,cz,root);rm.rotation.x=-Math.PI/2;rm.rotation.z=Math.PI/2;
       const name=own(canvasTexture((c,W,H)=>{c.fillStyle='#24170d';c.fillRect(0,0,W,H);c.strokeStyle='#c9a24a';c.lineWidth=5;c.strokeRect(6,6,W-12,H-12);c.fillStyle='#e6c675';c.textAlign='center';c.textBaseline='middle';
-        c.font='bold 38px Georgia';c.fillText('THE NORTH BRANCH',W/2,H/2-12);c.font='italic 22px Georgia';c.fillText('for the rooms still to come',W/2,H/2+24)},512,110));
-      const data={type:'corridor-card',title:'The north branch',author:'The corridor turns here, east and west, for the rooms still to come. Its bays are being got ready, behind scaffolding and dust sheets, and each gets its door only when its room is ready: no door in the library opens on nothing.',action:'READ'};
+        c.font='bold 38px Georgia';c.fillText('THE NORTH BRANCH',W/2,H/2-12);c.font='italic 22px Georgia';c.fillText('swords, monsters, wisdom and gold',W/2,H/2+24)},512,110));
+      const data={type:'corridor-card',title:'The north branch',author:'The corridor turns here, east and west, swords, monsters, wisdom and gold. Its bays are being got ready, behind scaffolding and dust sheets, and each gets its door only when its room is ready: no door in the library opens on nothing.',action:'READ'};
       box(2.5,.56,.06,panel,cx,3.95,z0+.33,root);mark(add(own(new THREE.PlaneGeometry(2.3,.5)),own(new THREE.MeshStandardMaterial({map:name,roughness:.5,emissive:0x2a1a0c,emissiveIntensity:.5})),cx,3.95,z0+.37,root),data);
       // One lamp of its own, in the middle of the branch.
       const l=new THREE.PointLight(0xffc98a,5,15,2);l.position.set(cx,h-.7,cz);root.add(l);lights.push(l);
