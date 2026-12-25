@@ -25,6 +25,10 @@ export const WIKISOURCE_LANGUAGES={uk:{name:'Ukrainian',host:'uk.wikisource.org'
     editorial:/^(Oharrak|Aurkibidea|Edukiak|Edukia|Bibliografia|Argitaratzailearen oharra)$/i,
     // Its contents pages may link a chapter as "Garoa - Agerpenak", a redirect to the subpage "Garoa/Agerpenak".
     chapterLinks:[' - ']},
+  // Polish Wikisource (Wikiźródła), for the Polish Reading Room (25 December 2026).
+  pl:{name:'Polish',host:'pl.wikisource.org',author:'Autor',credit:'Tekst z Wikiźródeł (pl.wikisource.org), w domenie publicznej.',
+    editorial:/^(Spis treści|Spis rzeczy|Spis rozdziałów|Przypisy|Objaśnienia|Errata|Omyłki druku|Okładka|Całość|Reklamy)$/i,
+    licence:/^(Tekst jest własnością publiczną|Tekst lub tłumaczenie|Ten utwór|Tłumaczenie jest własnością).*/i},
   // Irish has no Wikisource of its own: its books are kept on the old many-languaged one, wikisource.org (25 December 2026,
   // for the Irish Room's shelf in Irish, at a librarian's suggestion). Its author pages and notices are in English.
   ga:{name:'Irish',host:'wikisource.org',author:'Author',credit:'Téacs ó Vicífhoinse (wikisource.org), san fhearann poiblí.',
@@ -119,6 +123,8 @@ export function byAuthor(links,categories,author,lang){
 // Collections whose front page holds only a preface or a contents, with their tales in the book's own order (Franko's
 // numbered preface; the 1920 collection's ЗМІСТ). A tale missing from Wikisource is left out and said so in the log.
 export const COLLECTIONS={
+  // Yeats in Polish (Lwów, 1925): the front page reaches only the translator's preface; the stories stand on pages of their own.
+  'Opowiadania o Hanrahanie Rudym; Tajemnicza róża; Rosa alchemica':{base:'',tales:['Hanrahan Rudy','Kręcenie powrósła','Hanrahan i Kasieńka, córka Hoolihana','Klątwa Hanrahana Rudego','Widzenie Hanrahana','Śmierć Hanrahana','Dedykacja A. E.','Do róży tajemniczej','Ukrzyżowanie powsinogi','Głos róży','Mądrość króla','Śródwiośnie','Klątwa płomyków i cieni','Starcy z przedświtu','Gdzie nic niema, tam jest Bóg','Rosa alchemica/I','Rosa alchemica/II','Rosa alchemica/III','Rosa alchemica/IV','Rosa alchemica/V']},
   // Cheremshyna's Верховина (Kraków, 1940): its front page is the edition's introduction, so the book is read from its
   // title story on, then the other four. The edition's order is not known here: they follow the year's feasts.
   'Верховина і інші оповідання/Верховина':{base:'Верховина і інші оповідання/',tales:['Коляда','Писанки','На Купала — на Івана','Ласка']},
@@ -203,9 +209,20 @@ export function cleanIrish(body,say=()=>{}){
   return body.split('\n').map(line=>irishGloss(line.trim())?(say(line.trim()),''):line.replace(/\s*\[ ?(?:page|[ivxlc]+|\d+) ?\]\s*/gi,' ').replace(/➰/g,'').replace(/ {2,}/g,' ').trim()).join('\n').replace(/\n{3,}/g,'\n\n').trim();
 }
 
+// Polish pages (25 December 2026): the names of other languages' Wikisources run into the first line, a printed book's
+// contents come through as rows of numerals, and scans have the Russian censor's stamp. The Faraon of 1935 opens with its
+// editor's remarks, which are not Prus's.
+const POLISH_LINKS=/^(?:(?:eesti|English|Esperanto|español|français|русский|українська|беларуская|čeština|עברית|português|Deutsch|Latina|italiano|magyar|lietuvių|slovenčina|svenska|Nederlands|suomi)\s*|[\p{L} ]{3,40} \(wyd\. \d{4}\)\s*)+/u;
+export function cleanPolish(body,title=''){
+  body=body.trim().replace(POLISH_LINKS,'');
+  if(title==='Faraon')body=body.replace(/\n[^\n]*„Faraona“ Prus skończył[\s\S]*?\n(?=\s*WSTĘP)/,'\n\n');
+  return body.split('\n').filter(l=>{const s=l.trim();return !(/^(?:[IVXLC]+|Tom [IVX]+|TOM [IVX]+)(?:\s*[•—|]?\s*(?:[IVXLC]+|Tom [IVX]+|TOM [IVX]+))+$/.test(s)||/^Дозволено/.test(s)||/^Варшава,? \d/.test(s)||/^Skan zawiera grafikę/.test(s)||/^[¤❀✽פּ\s•]+$/.test(s)&&s)}).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+
 // The kept text: a Gutenberg-like header (so the rest of the library can read it) and Wikisource's credit.
 export function wikisourceText({title,author,lang='uk',page,url,body}){
   const L=WIKISOURCE_LANGUAGES[lang];if(lang==='ga'){const out=[];body=cleanIrish(body,l=>out.push(l));if(out.length)console.log(`  spelling list left out of ${title}: ${[...new Set(out)].join(' | ')}`)}
+  if(lang==='pl')body=cleanPolish(body,title);
   return `Title: ${title}\nAuthor: ${author}\nLanguage: ${L.name}\nSource: Wikisource, ${url}\nRights: Public domain. Transcribed and proofread by the contributors to ${L.host}.\n\n`+
     `*** START OF THE WIKISOURCE TEXT: ${title.toUpperCase()} ***\n\n${L.credit}\n\n${body}\n\n*** END OF THE WIKISOURCE TEXT ***\n`;
 }

@@ -695,6 +695,30 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 556,
    "words": 74281
   },
+  "Ireland and Poland: A Comparison": {
+   "id": 27057,
+   "words": 4660
+  },
+  "Pan Tadeusz; or, The last foray in Lithuania": {
+   "id": 28240,
+   "words": 114075
+  },
+  "The Peasants: Autumn": {
+   "id": 75846,
+   "words": 86650
+  },
+  "Selected Polish Tales": {
+   "id": 8378,
+   "words": 93971
+  },
+  "Polish Fairy Tales": {
+   "id": 36668,
+   "words": 21063
+  },
+  "Chopin: The Man and His Music": {
+   "id": 4939,
+   "words": 77065
+  },
   "The Kobzar of the Ukraine": {
    "id": 68486,
    "words": 15945
@@ -6276,6 +6300,232 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "words": 8497,
    "source": "wikisource",
    "page": "https://uk.wikisource.org/wiki/%D0%A1%D0%BB%D0%B0%D0%B2%D0%BD%D1%96_%D0%BF%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%B8%D0%BC%D0%B8_(1919)"
+  },
+  "Pan Tadeusz [pl]": {
+   "id": 984640,
+   "words": 69781,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Pan_Tadeusz_(wyd._1834)"
+  },
+  "Balady i romanse [pl]": {
+   "id": 28049,
+   "words": 11180
+  },
+  "Sonety Adama Mickiewicza [pl]": {
+   "id": 27081,
+   "words": 4981
+  },
+  "Grażyna [pl]": {
+   "id": 28153,
+   "words": 6469
+  },
+  "Bajki [pl]": {
+   "id": 27729,
+   "words": 3395
+  },
+  "Konrad Wallenrod [pl]": {
+   "id": 976892,
+   "words": 13340,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Konrad_Wallenrod"
+  },
+  "Threny [pl]": {
+   "id": 27208,
+   "words": 3873
+  },
+  "Anhelli [pl]": {
+   "id": 28121,
+   "words": 9133
+  },
+  "Balladyna [pl]": {
+   "id": 954287,
+   "words": 23858,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Balladyna"
+  },
+  "Nie-boska komedia [pl]": {
+   "id": 954109,
+   "words": 15795,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Nie-boska_komedja"
+  },
+  "Zemsta [pl]": {
+   "id": 993838,
+   "words": 12078,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Zemsta_(Fredro)"
+  },
+  "Mikołaja Doświadczyńskiego przypadki [pl]": {
+   "id": 978793,
+   "words": 37153,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Miko%C5%82aja_Do%C5%9Bwiadczy%C5%84skiego_przypadki"
+  },
+  "Pamiętniki [pl]": {
+   "id": 970543,
+   "words": 118342,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Pami%C4%99tniki_(Pasek)"
+  },
+  "Rękopis znaleziony w Saragossie [pl]": {
+   "id": 954133,
+   "words": 189618,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/R%C4%99kopis_znaleziony_w_Saragossie"
+  },
+  "Stara baśń [pl]": {
+   "id": 966684,
+   "words": 116468,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Stara_ba%C5%9B%C5%84"
+  },
+  "Mistrz Twardowski [pl]": {
+   "id": 950127,
+   "words": 51927,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Mistrz_Twardowski_(Kraszewski)"
+  },
+  "Quo vadis [pl]": {
+   "id": 972409,
+   "words": 167678,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Quo_vadis"
+  },
+  "W pustyni i w puszczy [pl]": {
+   "id": 971867,
+   "words": 99393,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/W_pustyni_i_w_puszczy"
+  },
+  "Faraon [pl]": {
+   "id": 978748,
+   "words": 192739,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Faraon"
+  },
+  "Lalka [pl]": {
+   "id": 971488,
+   "words": 242206,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Lalka_(Prus)"
+  },
+  "Nad Niemnem [pl]": {
+   "id": 960708,
+   "words": 177905,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Nad_Niemnem_(wyd._1899)"
+  },
+  "Marta [pl]": {
+   "id": 992925,
+   "words": 61902,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Marta"
+  },
+  "Chłopi [pl]": {
+   "id": 986376,
+   "words": 304125,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Ch%C5%82opi_(Reymont)"
+  },
+  "Ludzie bezdomni [pl]": {
+   "id": 963845,
+   "words": 97598,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Ludzie_bezdomni"
+  },
+  "Moralność pani Dulskiej [pl]": {
+   "id": 976589,
+   "words": 15248,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Moralno%C5%9B%C4%87_pani_Dulskiej_(1907)"
+  },
+  "Wesele [pl]": {
+   "id": 986643,
+   "words": 21855,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Wesele_(Wyspia%C5%84ski)"
+  },
+  "Noc listopadowa [pl]": {
+   "id": 973463,
+   "words": 19427,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Noc_listopadowa_(Wyspia%C5%84ski%2C_1904)"
+  },
+  "Na srebrnym globie [pl]": {
+   "id": 970554,
+   "words": 83297,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Na_srebrnym_globie"
+  },
+  "Sklepy cynamonowe [pl]": {
+   "id": 8119,
+   "words": 25173
+  },
+  "O krasnoludkach i o sierotce Marysi [pl]": {
+   "id": 967611,
+   "words": 45147,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/O_krasnoludkach_i_o_sierotce_Marysi"
+  },
+  "Szopka [pl]": {
+   "id": 28009,
+   "words": 2255
+  },
+  "O odkryciach i wynalazkach [pl]": {
+   "id": 30407,
+   "words": 5641
+  },
+  "Wiesław [pl]": {
+   "id": 27835,
+   "words": 5065
+  },
+  "O obrotach ciał niebieskich [pl]": {
+   "id": 968018,
+   "words": 1599,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/O_obrotach_cia%C5%82_niebieskich/Miko%C5%82aja_Kopernika_Przedmowa"
+  },
+  "Księżniczka Kasia [pl]": {
+   "id": 979789,
+   "words": 9230,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Ksi%C4%99%C5%BCniczka_Kasia"
+  },
+  "Opowiadania o Hanrahanie Rudym [pl]": {
+   "id": 975792,
+   "words": 33458,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Opowiadania_o_Hanrahanie_Rudym%3B_Tajemnicza_r%C3%B3%C5%BCa%3B_Rosa_alchemica"
+  },
+  "Podróże Gulliwera [pl]": {
+   "id": 958664,
+   "words": 78932,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Podr%C3%B3%C5%BCe_Gulliwera"
+  },
+  "Portret Doriana Graya [pl]": {
+   "id": 982076,
+   "words": 60847,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Portret_Dorjana_Gray'a"
+  },
+  "Zbrodnia lorda Artura Savile [pl]": {
+   "id": 963231,
+   "words": 10123,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Zbrodnia_lorda_Artura_Savile"
+  },
+  "Duch z Kenterwilu [pl]": {
+   "id": 967052,
+   "words": 9094,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Duch_z_Kenterwilu_(opowiadanie)"
+  },
+  "Pan Twardowski [pl]": {
+   "id": 969204,
+   "words": 7352,
+   "source": "wikisource",
+   "page": "https://pl.wikisource.org/wiki/Pan_Twardowski_(Rydel%2C_1923)"
   }
  },
  "missing": [

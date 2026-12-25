@@ -171,7 +171,7 @@ test('the wing’s rooms stand clear of every other place, Crusoe’s island inc
   const rooms=[...wing.matchAll(/(\w+):\{cx:(-?\d+),cz:(-?[\d.]+),w:(\d+),d:(\d+)/g)].map(m=>({key:m[1],cx:+m[2],cz:+m[3],w:+m[4],d:+m[5]}));
   // The Ukrainian room's memorial bay reaches south of its south wall: count it in.
   const bay=+wing.match(/const BAY=\{[^}]*depth:([\d.]+)/)[1],U=rooms.find(r=>r.key==='ukrainian');U.cz+=bay/2;U.d+=bay;
-  assert.equal(rooms.length,8,'the lobby and seven reading rooms');
+  assert.equal(rooms.length,9,'the lobby and eight reading rooms');
   const isle=fs.readFileSync('crusoe-island.js','utf8'),[,ix,iz]=isle.match(/ISLE=\{x:(-?\d+),z:(-?\d+)/),[,rx,rz]=isle.match(/SAND=\{rx:(\d+),rz:(\d+)\}/);
   for(const a of rooms){
     // The nearest point of the room to the island's centre must lie outside its sand.
@@ -205,7 +205,7 @@ test('the Latin Reading Room: Latin texts behind a stone door off the lobby, wit
 
 test('the wing’s books load only on the way there, or on a link that may lead there',()=>{
   const main=load('data/new-books.js','ATHENAEUM_NEW_BOOKS'),wingList=load('data/new-books-wing.js','ATHENAEUM_NEW_BOOKS_WING');
-  const WING=new Set(['spanish','portuguese','french','latin','italian','chinese','ukrainian']);
+  const WING=new Set(['spanish','portuguese','french','latin','italian','chinese','ukrainian','polish','polish-irish','polish-moon']);
   assert.ok(main.every(entry=>!WING.has(entry[4])),'the wing’s books belong in data/new-books-wing.js');
   assert.ok(wingList.length>150&&wingList.every(entry=>WING.has(entry[4])),'only the wing’s books in data/new-books-wing.js');
   // Not among the files every visitor downloads: only for a ?book= or a ?room= in the wing.
@@ -287,7 +287,7 @@ test('the Ukrainian Reading Room: classics from Wikisource behind a blue door wi
 
 test('a reader whose browser speaks one of the wing\'s languages is shown the way to its room, and books can report a mistake',()=>{
   const html=fs.readFileSync('index.html','utf8'),game=fs.readFileSync('game.js','utf8');
-  for(const code of ['es','pt','fr','it','zh','uk'])assert.ok(html.includes(`href="/?room=${code}"`),code);
+  for(const code of ['es','pt','fr','it','zh','uk','pl'])assert.ok(html.includes(`href="/?room=${code}"`),code);
   assert.match(html,/navigator\.languages/);assert.match(html,/class="reader-source reader-report"/);
   assert.match(game,/const REPORT_LABELS=\{en:\['Report a mistake'/);assert.match(game,/uk:\['Повідомити про помилку'/);
   assert.match(game,/report\.href='mailto:libraryafterdark1@gmail\.com\?subject='/);

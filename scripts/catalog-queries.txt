@@ -1,24 +1,13 @@
-# Books in Irish for Seomra na hÉireann, read from wikisource.org (25 December 2026).
-ws-try@ga Séadna ; Peadar Ua Laoghaire
-ws-try@ga Mo Sgéal Féin ; Peadar Ua Laoghaire
-ws-try@ga Aesop a tháinig go h-Éirinn ; Peadar Ua Laoghaire
-ws-try@ga Deoraidheacht ; Pádraic Ó Conaire
-ws-try@ga An Crann Géagach ; Pádraic Ó Conaire
-ws-try@ga Tír na n-Iongantas ; Pádraic Ó Conaire
-ws-try@ga Seacht mBuaidh an Eirghe-amach ; Pádraic Ó Conaire
-ws-try@ga An Mháthair agus Sgéalta Eile ; Pádraig Mac Piarais
-ws-try@ga Suantraidhe agus Goltraidhe ; Pádraig Mac Piarais
-ws-try@ga An t-Oileánach ; Tomás Ó Criomhthain
-ws-try@ga Eachtradh Eibhlís i dTír na nIongantas ; Pádraig Ó Cadhla
-ws-try@ga Cnuasacht trágha ; Michael Sheehan
-ws-try@ga Cnó coilleadh craobhaighe ; Michael Sheehan
-ws-try@ga Leabhar Sgeulaigheachta ; Douglas Hyde
-ws-try@ga An Cómhgar ; Norma Borthwick
-ws-try@ga Caoimhghin Ó Cearnaigh ; Liam Pádraig Ó Riain
-page https://wikisource.org/wiki/Index:C%C3%BAirt_an_%E1%B9%80ea%E1%B8%8Bon_Oi%E1%B8%8B%C4%8Be_(1910).djvu
-page https://wikisource.org/wiki/Index:Don_C%C3%ADoch%C3%B3t%C3%A9_-_Ua_Laoghaire.pdf
-page https://wikisource.org/wiki/Index:%C3%8Dosag%C3%A1n_agus_sg%C3%A9alta_eile_-_Mac_Piarais.pdf
-page https://wikisource.org/wiki/Cathair_Phortlairge_agus_na_D%C3%A9ise
-page https://wikisource.org/wiki/Category:Cathair_Phortlairge_agus_na_D%C3%A9ise
-page https://wikisource.org/wiki/Author:P%C3%A1draig_Mac_Piarais
-page https://wikisource.org/wiki/Author:P%C3%A1draic_%C3%93_Conaire
+# The Polish Reading Room: the rest of Pan Tadeusz, and Yeats's stories (25 December 2026).
+Pan Tadeusz ; Mickiewicz ; pl
+ws?@pl Pan Tadeusz Mickiewicz księga dwunasta
+ws?@pl Pan Tadeusz wyd. 1834
+ws?@pl Hanrahan Rudy Yeats
+ws?@pl Kręcenie powrósła
+ws?@pl Klątwa Hanrahana Rudego
+ws?@pl Yeats Birkenmajer
+ws-try@pl Pan Tadeusz (wyd. 1834) ; Adam Mickiewicz
+ws-try@pl Pan Tadeusz ; Adam Mickiewicz
+ws-try@pl Pan Tadeusz (Mickiewicz) ; Adam Mickiewicz
+ws-try@pl Hanrahan Rudy ; William Butler Yeats
+ws-try@pl Opowiadania o Hanrahanie Rudym ; William Butler Yeats
