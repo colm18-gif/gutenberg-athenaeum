@@ -24,7 +24,7 @@
   // blue is higher than the wall looks), and its ceiling. The Room of the Day's walls change with its kind.
   const LOOKS={
     contested:{wall:[.36,.54,.9],ceiling:'lime'},restricted:{wall:[.2,.38,.47],ceiling:'coffers'},
-    chart:{wall:[.27,.5,.82],ceiling:'boards'},study:{wall:[.62,.9,1.12],ceiling:'lime'},verne:{wall:[.16,.5,.7],ceiling:'coffers'},
+    chart:{wall:[.27,.5,.82],ceiling:'boards'},study:{wall:[.62,.9,1.12],ceiling:'lime'},verne:{wall:[.3,.52,.78],ceiling:'coffers'},
     haggard:{wall:[.74,.82,.8],ceiling:'boards'},doyle:{wall:[.2,.34,.31],ceiling:'lime'},
     sorting:{wall:[.55,.95,1.3],ceiling:'boards'},departures:{wall:[.26,.54,1.1],ceiling:'coffers'},office:{wall:[.24,.5,.5],ceiling:'coffers'},
     naturalist:{wall:[.42,.8,.72],ceiling:'boards'},food:{wall:[.72,1.2,1.62],ceiling:'coffers'},daily:{wall:[.4,.7,1],ceiling:'coffers'},

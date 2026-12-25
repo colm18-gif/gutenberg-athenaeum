@@ -8,6 +8,7 @@
 (()=>{
   'use strict';
   const Q={
+    whirl:'disappear below, leaving a whirlpool eddying in the water',head:'All at once an enormous head is darted up',cavern:'has he returned to his submarine cavern?',
     spring:'Could anything be more delicious than the sensation that our burning intolerable thirst was passing away, and leaving us to enjoy comfort and pleasure?',
     whisper:'It arose from the concave form of the gallery and the conducting power of the rock.',
     sea:'The waves broke on this shore with the hollow echoing murmur peculiar to vast inclosed spaces.',
@@ -32,18 +33,20 @@
     slab:['A. S.','“%” Arne Saknussemm had been here three hundred years before, and had cut his name with his dagger where the way went on. But since his day a rock had come down across the tunnel. The Professor’s answer to that was fifty pounds of guncotton.'],
     sea:['The Liedenbrock Sea','The Professor named it after himself, and did not expect to be challenged. “%” The light has no sun in it. “It was like an aurora borealis,” Axel says, and he found it sad.']};
   // The ride: what happens, from which second to which.
-  const T={sail:0,fight:9,turn:22,blast:29,dark:31.5,chimney:37,day:51,home:59,end:60.2};
+  // `dive`: both monsters go under; `death`: the plesiosaur comes up alone, and dies.
+  const T={sail:0,fight:8,dive:18.5,death:21,turn:28,blast:34.5,dark:38.6,chimney:44.5,day:57,home:65,end:66.2};
   const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=k=>k*k*(3-2*k),span=(t,a,b)=>clamp((t-a)/(b-a));
 
   // Where everything on the raft's way is at a moment, from the time alone.
   function pose(t,calm=false){
-    const out=ease(span(t,0,20)),afloat=t<T.blast+1?1:0,roll=calm?0:Math.sin(t*1.1)*.025*(1+2.4*span(t,T.fight,T.turn))+(t>T.chimney&&t<T.day?Math.sin(t*2.3)*.05:0);
-    const look=t<T.turn?0:t<T.blast+4?ease(span(t,T.turn,T.turn+2.5)):1;
+    const out=ease(span(t,0,20)),afloat=t<T.blast+1?1:0,roll=calm?0:Math.sin(t*1.1)*.025*(1+2.4*span(t,T.fight,T.fight+3)*(1-span(t,T.death+3,T.turn)))+(t>T.chimney&&t<T.day?Math.sin(t*2.3)*.05:0);
+    const look=t<T.turn?0:ease(span(t,T.turn,T.turn+2.6)),rush=Math.pow(span(t,T.blast+1.2,T.dark),2);
     const scene=t<T.dark?'sea':t<T.chimney?'dark':t<T.day?'chimney':'day';
     const veil=Math.max(span(t,T.dark-1.3,T.dark)*(1-span(t,T.dark,T.dark+.7)),span(t,T.chimney-.5,T.chimney)*(1-span(t,T.chimney,T.chimney+1.2)),span(t,T.day-.9,T.day)*(1-span(t,T.day,T.day+1.6)),span(t,T.home,T.end-.3)*(1-span(t,T.end-.1,T.end+.6)));
-    return {z:256.5+out*36,rise:t>T.blast?-1.5*span(t,T.blast,T.blast+.8)+4.5*span(t,T.blast+.6,T.dark):0,roll,turn:look,scene,veil,afloat,
-      fight:Math.min(span(t,T.fight,T.fight+2),1-span(t,T.turn+1,T.turn+4)),split:span(t,T.blast,T.blast+1.4),
-      climb:span(t,T.chimney,T.day),pitch:scene==='chimney'?.3+.85*span(t,T.chimney,T.chimney+5):scene==='day'?-.08:t<T.fight?-.02:.02};
+    return {z:256.5+out*36,rush,rise:t>T.blast?1.7*ease(span(t,T.blast+.7,T.dark)):0,roll,turn:look,scene,veil,afloat,
+      lizard:ease(Math.min(span(t,T.fight,T.fight+2),1-span(t,T.dive,T.dive+1.6))),swan:ease(t<T.death?Math.min(span(t,T.fight,T.fight+2),1-span(t,T.dive,T.dive+1.6)):Math.min(span(t,T.death,T.death+.7),1-span(t,T.turn+1.5,T.turn+4))),droop:t<T.death?0:ease(span(t,T.death+2.6,T.death+5.4)),whirl:Math.min(span(t,T.dive+.5,T.dive+1.6),1-span(t,T.death+1,T.death+3)),
+      fuse:span(t,T.turn+1.6,T.blast),split:span(t,T.blast,T.blast+1.4),
+      climb:span(t,T.chimney,T.day),pitch:scene==='chimney'?.3+.85*span(t,T.chimney,T.chimney+5):scene==='dark'?-.42:scene==='day'?-.08:t<T.fight?-.02:.02};
   }
 
   window.createVerneUnderworld=function(o){
@@ -219,12 +222,15 @@
       const eyes=[-1,1].map(()=>add(new THREE.SphereGeometry(.24,12,8),new THREE.MeshBasicMaterial({color:0xb8412a}),0,0,0,beasts));// “glowing like a red-hot coal”
       const jawTop=add(bake(new THREE.ConeGeometry(.62,4.6,8).rotateZ(-Math.PI/2),0x66726f,{low:.5}),lit(null),0,0,0,beasts),jawLow=add(bake(new THREE.ConeGeometry(.5,4.3,8).rotateZ(-Math.PI/2),0x7d867e,{low:.5}),lit(null),0,0,0,beasts);
       const splash=[0,1,2,3,4].map(()=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:mist,transparent:true,opacity:0,depthWrite:false}));s.raycast=()=>{};beasts.add(s);return s});
-      function fight(t,k){beasts.visible=k>.01;if(!beasts.visible)return;const W=Y-.1-(1-k)*9,cx=43,cz=314,s=Math.sin(t*.9),w=Math.sin(t*1.7);
-        swan.set((q,v)=>{if(q<.42)v.set(cx+15-q*20,W-.9+1.5*Math.sin(q*7.5),cz+3*Math.sin(q*3));else{const n=(q-.42)/.58;v.set(cx+6.6-n*(4.4+2.6*s)-1.9*Math.sin(n*Math.PI*1.5+t*.8),W+9.4*Math.sin(n*Math.PI*.62)*(.86+.14*w)-(n>.85?(n-.85)*9:0),cz+1.6*Math.sin(n*3+t))}});
+      // At the end both go under and leave a whirlpool; the plesiosaur's head comes up alone, lashes, droops and lies still.
+      const whirlTex=canvasTexture((c,w,h)=>{const g=c.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);g.addColorStop(0,'rgba(12,28,30,.95)');g.addColorStop(.35,'rgba(30,60,60,.7)');g.addColorStop(1,'rgba(70,110,108,0)');c.fillStyle=g;c.fillRect(0,0,w,h);c.strokeStyle='rgba(222,236,228,.5)';for(let a=0;a<5;a++){c.lineWidth=3;c.beginPath();for(let k=0;k<60;k++){const q=k/60,r=w*(.05+.4*q),b=a*1.257+q*5;c.lineTo(w/2+Math.cos(b)*r,h/2+Math.sin(b)*r)}c.stroke()}},256,256);
+      const whirl=new THREE.Mesh(new THREE.CircleGeometry(12,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:whirlTex,transparent:true,depthWrite:false}));whirl.position.set(42,Y+.1,312);whirl.visible=false;root.add(whirl);
+      function fight(t,f){const k=f.lizard;beasts.visible=k>.01||f.swan>.01;whirl.visible=f.whirl>.01;whirl.rotation.y=t*2.2;whirl.scale.set(.4+.6*f.whirl,1,.4+.6*f.whirl);whirl.material.opacity=f.whirl;if(!beasts.visible&&!whirl.visible)return;const W=Y-.1-(1-k)*9,S=Y-.1-(1-f.swan)*9,cx=43,cz=314,d=f.droop,alone=t>=T.death,lash=alone?1-d:0,s=Math.sin(t*(alone?3.1:.9))*(1-d),w=Math.sin(t*(alone?4.3:1.7))*(1-d);for(const m of [lizard.m,fin,...eyes,jawTop,jawLow])m.visible=k>.01;swan.m.visible=f.swan>.01;
+        swan.set((q,v)=>{if(q<.42)v.set(cx+15-q*20,S-.9-.7*d+1.5*Math.sin(q*7.5),cz+3*Math.sin(q*3));else{const n=(q-.42)/.58;v.set(cx+6.6-n*(4.4+(2.6+2.4*lash)*s+7*d)-1.9*(1-.5*d)*Math.sin(n*Math.PI*1.5+t*.8*(1-d)),S+9.4*(1-.94*d)*Math.sin(n*Math.PI*.62)*(.86+(.14+.3*lash)*w)-(n>.85?(n-.85)*9*(1-d):0),cz+(1.6+2.2*lash)*Math.sin(n*3+t*(alone?3:1)*(1-d)))}});
         const X=cx-3.2+1.6*s,U=W+1.5+.9*w;lizard.set((q,v)=>v.set(X-21*(1-q),U-1.3-2.2*Math.pow(1-q,1.4)+1.1*Math.sin(q*5+t*1.2),cz+1.4*Math.sin(q*4-t*.8)));
         const end=.95+.35*Math.sin(t*2.1),hy=U-1.3+1.1*Math.sin(5+t*1.2),hz=cz+1.4*Math.sin(4-t*.8);jawTop.position.set(X+1.6,hy+.45,hz);jawTop.rotation.z=.12+.17*end;jawLow.position.set(X+1.5,hy-.35,hz);jawLow.rotation.z=-.1-.13*end;
         fin.position.set(X-8.4,U+1.1+1.1*Math.sin(3+t*1.2),cz+1.4*Math.sin(2.4-t*.8));eyes.forEach((e,i)=>e.position.set(X-1.5,hy+.42,hz+(i?.86:-.86)));
-        splash.forEach((p,i)=>{const q=(t*.55+i*.21)%1;p.position.set(cx+[-9,-3,2,6,11][i],W+.6+q*3,cz-3);p.scale.setScalar(3+q*7);p.material.opacity=k*.75*Math.sin(Math.PI*q)})}
+        splash.forEach((p,i)=>{const q=(t*.55+i*.21)%1;p.position.set(cx+[-9,-3,2,6,11][i],W+.6+q*3,cz-3);p.scale.setScalar(3+q*7);p.material.opacity=Math.max(k,f.whirl,f.swan*(1-d))*.75*Math.sin(Math.PI*q)})}
 
       // ---------- The chimney and Stromboli ----------
       const away=new THREE.Group();away.visible=false;group.add(away);
@@ -249,26 +255,44 @@
       const day=new THREE.Mesh(new THREE.SphereGeometry(40,40,24),new THREE.MeshBasicMaterial({map:strombTex,color:0xb0aca4,side:THREE.BackSide,fog:false}));day.frustumCulled=false;away.add(day);
       const dark=new THREE.Mesh(new THREE.SphereGeometry(6,12,8),new THREE.MeshBasicMaterial({color:0x040303,side:THREE.BackSide,fog:false}));away.add(dark);
 
+      // ---------- The blast ----------
+      // The fuse, a spark along the sand to the rock; a flash, dust and flying stone; and then the pit it opens, into which the sea and the raft both go.
+      const PIT={x:57.4,y:Y+2.4,z:242.6},sparkMap=canvasTexture((c,w,h)=>{const g=c.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);g.addColorStop(0,'rgba(255,244,214,1)');g.addColorStop(.2,'rgba(255,206,130,.85)');g.addColorStop(1,'rgba(240,150,70,0)');c.fillStyle=g;c.fillRect(0,0,w,h)},128,128);
+      const sprite=(map,color=0xffffff)=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map,color,transparent:true,opacity:0,depthWrite:false,fog:false}));m.raycast=()=>{};m.visible=false;root.add(m);return m};
+      const spark=sprite(sparkMap),flash=sprite(sparkMap),dust=Array.from({length:9},()=>sprite(mist,0x8d8577));flash.renderOrder=6;
+      const pitTex=canvasTexture((c,w,h)=>{c.clearRect?.(0,0,w,h);for(const [q,a] of [[1,.25],[.94,.5],[.88,1]]){c.fillStyle=`rgba(5,5,6,${a})`;c.beginPath();[[.5,0],[.56,.12],[.52,.2],[.66,.3],[.74,.27],[.8,.42],[.97,.55],[.84,.62],[.9,.8],[.72,.86],[.66,1],[.4,.94],[.3,1],[.2,.84],[.04,.78],[.18,.6],[.1,.46],[.27,.38],[.3,.22],[.42,.2]].forEach(([x,y],i)=>c[i?'lineTo':'moveTo'](w*(.5+(x-.5)*q),h*(.5+(y-.5)*q)));c.closePath();c.fill()}},256,256);
+      const abyss=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.MeshBasicMaterial({map:pitTex,transparent:true,depthWrite:false,depthTest:false,fog:false}));abyss.renderOrder=5;abyss.position.set(PIT.x,PIT.y,PIT.z);abyss.visible=false;root.add(abyss);
+      function burst(t,p){
+        const f=p.fuse,b=t-T.blast,on=f>0&&b<0;spark.visible=on;if(on){spark.position.set(48+f*9.4,Y+.45,249-f*7.6);const q=1.5+.5*Math.sin(t*31);spark.scale.set(q,q,1);spark.material.opacity=1}
+        flash.visible=b>=0&&b<1.1;if(flash.visible){flash.position.set(PIT.x,PIT.y,PIT.z+1);const q=calm?18:8+b*46;flash.scale.set(q,q,1);flash.material.opacity=(calm?.55:1)*(1-b/1.1)}
+        dust.forEach((m,i)=>{const q=(b-.12*(i%3))/4.2;m.visible=q>0&&q<1;if(!m.visible)return;const a=i*.7;m.position.set(PIT.x+Math.cos(a)*(2+q*13),PIT.y+Math.abs(Math.sin(a*1.3))*(1+q*12),PIT.z+1.5+Math.sin(a)*3);const z=5+q*15;m.scale.set(z,z,1);m.material.opacity=.85*(1-q)*Math.min(1,q*9)});
+        const g=span(b,.7,4.1);abyss.visible=g>0;if(abyss.visible){const q=2+11*g*g;abyss.scale.set(q*.85,q*1.3,1);abyss.material.opacity=Math.min(1,g*5)}
+      }
+
       let ride=null,calm=false,whisper=null,drunk=false;const shake=new V();
       function cast(){if(ride)return;ride={t:0,said:0,from:{x:player.pos.x,z:player.pos.z}};hold();sound(150,.5,'triangle',.08);track('Verne Raft')}
-      const SAY=[[.6,()=>'Hans takes the tiller. The sail is a blanket from your own bedding.'],[T.fight+.6,()=>'“Tva,” says Hans. There are two of them.'],[T.fight+6,()=>'One is '+Q.monsters.replace(/^/,'“')+'.” The other has a neck like a swan’s.'],[T.turn+.8,()=>'Behind you, on the shore, a fuse is burning. “Five minutes more!” he said. “Four! Three!”'],[T.blast-1.6,()=>`“${Q.count}”`],[T.blast+1.2,()=>`The rocks: “${Q.blast}”.`],[T.dark+1.2,()=>'You are falling. So is the sea.'],[T.chimney+1.4,()=>`Now you are going up. “${Q.chimney}”`],[T.day+1.4,()=>`“STROMBOLI,” ${Q.home}, and ran off through the olive trees.`]];
-      function settle(){raft.position.copy(raftHome);raft.rotation.set(0,0,0);root.add(raft);root.visible=true;away.visible=false;for(const s of stairs)s.visible=true;beasts.visible=false;plug.forEach(p=>{p.visible=true;p.position.copy(p.userData.at)});raft.visible=sail.visible=true;fade(0)}
+      const SAY=[[.6,()=>'Hans takes the tiller. The sail is a blanket from your own bedding. (E goes on to the next part of the voyage.)'],[T.fight+.6,()=>'“Tva,” says Hans. There are two of them.'],[T.fight+5.2,()=>'One is '+Q.monsters.replace(/^/,'“')+'.” The other has a neck like a swan’s.'],[T.dive+.4,()=>`Both of them “${Q.whirl}.”`],[T.death+.5,()=>`“${Q.head}.” It is the plesiosaurus, and it has lost.`],[T.death+5.2,()=>`As for the other: “${Q.cavern}” Nobody aboard is anxious to know.`],[T.turn+1.4,()=>'Behind you, on the shore, a fuse is burning. “Five minutes more!” he said. “Four! Three!”'],[T.blast-1.6,()=>`“${Q.count}”`],[T.blast+1.2,()=>`The rocks: “${Q.blast}”. And the sea goes in after them.`],[T.dark+1.2,()=>'You are falling. So is the sea.'],[T.chimney+1.4,()=>`Now you are going up. “${Q.chimney}”`],[T.day+1.4,()=>`“STROMBOLI,” ${Q.home}, and ran off through the olive trees.`]];
+      function settle(){raft.position.copy(raftHome);raft.rotation.set(0,0,0);root.add(raft);root.visible=true;away.visible=false;for(const s of stairs)s.visible=true;beasts.visible=false;plug.forEach(p=>{p.visible=true;p.position.copy(p.userData.at)});raft.visible=sail.visible=true;whirl.visible=abyss.visible=spark.visible=flash.visible=false;for(const m of dust)m.visible=false;surge.position.y=-.1;surge.material.color.setHex(0x8a4a2c);fade(0)}
       plug.forEach(p=>p.userData.at=p.position.clone());
       function cancel(){if(!ride)return;ride=null;settle()}
-      function skip(){if(!ride||ride.t<1.5)return;const next=[T.fight,T.turn,T.blast-1.8,T.dark,T.chimney,T.day,T.home].find(x=>x>ride.t+.4);if(next){ride.t=next;while(ride.said<SAY.length&&SAY[ride.said][0]<next)ride.said++}}
+      function skip(){if(!ride||ride.t<1.5)return;const next=[T.fight,T.dive,T.turn,T.blast-1.8,T.dark,T.chimney,T.day,T.home].find(x=>x>ride.t+.4);if(next){ride.t=next;while(ride.said<SAY.length&&SAY[ride.said][0]<next)ride.said++}}
       function sailOn(dt){
-        ride.t+=dt;const t=ride.t,p=pose(t,calm);while(ride.said<SAY.length&&t>=SAY[ride.said][0]){notice(SAY[ride.said][1](),4.6);if(ride.said===4)boom();ride.said++}
+        ride.t+=dt;const t=ride.t,p=pose(t,calm);while(ride.said<SAY.length&&t>=SAY[ride.said][0]){notice(SAY[ride.said][1](),4.6);ride.said++}
+        if(!ride.boomed&&t>=T.blast){ride.boomed=true;boom()}
         fade(p.veil);
         if(t>=T.end){ride=null;settle();player.pos.set(ride?0:46,Y,251.5);home();return}
         const inside=p.scene!=='sea';root.visible=!inside;away.visible=inside;const bob=calm?0:Math.sin(t*1.6)*.07;
-        if(!inside){if(raft.parent!==root)root.add(raft);raft.position.set(46-9*ease(span(t,0,16)),Y+.02+bob+(calm?0:p.rise),p.z);raft.rotation.set(calm?0:Math.sin(t*1.3)*.02+p.split*.08,0,p.roll);fight(t,p.fight);
+        if(!inside){if(raft.parent!==root)root.add(raft);const go=calm?0:p.rush;raft.position.set(46-9*ease(span(t,0,16))+20.4*go,Y+.02+bob+(calm?0:p.rise),p.z-44*go);raft.rotation.set(calm?0:Math.sin(t*1.3)*.02+p.split*.05,0,p.roll);fight(t,p);burst(t,p);
           plug.forEach((q,i)=>{const a=q.userData.at;q.position.set(a.x+(i-1||.3)*3.4*p.split,a.y-2.4*p.split*p.split,a.z+2*p.split);q.visible=p.split<.98})}
         else{away.position.set(37,Y+30,330);if(raft.parent!==away)away.add(raft);raft.position.set(0,bob-.2,0);raft.rotation.set(0,p.scene==='day'?.5:0,p.roll);
-          dark.visible=p.scene==='dark';well.visible=mouth.visible=surge.visible=p.scene==='chimney';day.visible=p.scene==='day';raft.visible=p.scene!=='day';
+          const falling=p.scene==='dark';dark.visible=false;well.visible=surge.visible=p.scene!=='day';mouth.visible=p.scene==='chimney';surge.position.y=falling?-6.4:-.1;surge.material.color.setHex(falling?0x000000:0x8a4a2c);
+          // The fall: the shaft's own walls going up past the lamp.
+          if(falling){const q=t-T.dark;wellTex.offset.y=1-((calm?q*.5:q*1.1+q*q*.22)%1);wellMat.color.setRGB(.15,.21,.25);if(!calm)raft.rotation.set(.3+.06*Math.sin(t*3),.1*Math.sin(t*1.4),.09*Math.sin(t*2.2))}
+          day.visible=p.scene==='day';raft.visible=p.scene!=='day';
           if(p.scene==='chimney'){wellTex.offset.y=(p.climb*(calm?4:11))%1;wellMat.color.setRGB(.42+.55*p.climb,.36+.36*p.climb,.34+.26*p.climb);mouth.position.y=62-34*ease(p.climb);}}
-        sail.visible=p.scene!=='chimney';
-        const b=new V();raft.updateWorldMatrix(true,false);raft.getWorldPosition(b);const look=Math.PI+(p.scene==='sea'?-p.turn*Math.PI*.94:p.scene==='day'?(calm?0:-.35+.07*(t-T.day)):p.scene==='chimney'?0:0);
-        camera.position.set(b.x,b.y+(p.scene==='sea'?1.72:1.55),b.z-.95);camera.position.x+=p.scene==='day'?0:p.scene==='sea'?.6:.3;camera.rotation.set(p.pitch,look,p.roll*.5,'YXZ');camera.updateMatrixWorld();
+        sail.visible=p.scene==='sea';
+        const b=new V();raft.updateWorldMatrix(true,false);raft.getWorldPosition(b);const look=Math.PI+(p.scene==='sea'?-p.turn*(Math.PI+.36)+p.rush*.3:p.scene==='day'?(calm?0:-.35+.07*(t-T.day)):p.scene==='chimney'?0:0);
+        camera.position.set(b.x,b.y+(p.scene==='sea'?1.72:1.55),b.z-.95);camera.position.x+=p.scene==='day'?0:p.scene==='sea'?.6:.3;{const j=calm?0:p.scene==='dark'?.03:t>T.blast?.16*(1-span(t,T.blast,T.blast+2.4))+.05*p.rush:0;if(j){camera.position.x+=Math.sin(t*47)*j;camera.position.y+=Math.sin(t*59)*j}}camera.rotation.set(p.pitch,look,p.roll*.5,'YXZ');camera.updateMatrixWorld();
       }
       function show(key){const c=CARDS[key];if(!c)return;card({kicker:'Journey to the Centre of the Earth',title:c[0],text:c[1].replace('%',Q[key]),label:'Open the book at the place',go:()=>openBook(3748,Q[key])})}
       function interact(m){
