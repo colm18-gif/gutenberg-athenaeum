@@ -187,6 +187,11 @@ def rep(m):
     return y
 assert len(A)==len(W.findall(text))
 out=W.sub(rep,text)
+out=re.sub(r'(?<=[a-záíóúýæøöð,] )Í(?=\s)','í',out)
+# A few places put right by hand from the two scans together.
+for a,b in [('Tað Tar (um)','Tað var (um)'),('á skógrin burt','á skógvin burt'),('Skrímslið koin úr jöröfni upp»','Skrímslið kom úr jörðini upp,'),('skrfmslið','skrímslið'),('Ifktust','líktust'),('orötakið','orðtakið'),('Mikladall ','Mikladali '),('köpagentan','kópagentan'),('Zópakonan','Kópakonan'),('rættullga','rættuliga')]:
+    if a not in out: print('not found:',a)
+    out=out.replace(a,b)
 low0=collections.Counter(w.lower() for w in W.findall(body));now=collections.Counter(w.lower() for w in W.findall(out))
 share=lambda c,t:sum(1 for w in W.findall(t) if c[w.lower()]>=3 or w.lower() in gloss)/len(W.findall(t))
 print(dict(stats),'words',len(W.findall(out)),'changed',sum(changes.values()),'recurring or in the glossary: %.3f before, %.3f after'%(share(low0,body),share(now,out)))
