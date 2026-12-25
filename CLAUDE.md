@@ -2111,11 +2111,26 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   printed like a coloured engraving at the end of its shader, no neon greens, thin-tongued fires, and flowers after a botanical plate. The
   Veiled Widow hangs in the Gothic Parlour (`assets/portrait-veiled-widow.jpg`): the file was deleted when the portrait left Clio's corner,
   and until this day the parlour showed flat purple shapes; it is not to go back over Clio's corner.
+- The Polish Reading Room (`polish-room.js`, `polish-room.test.cjs`, 25 December 2026, the owner's wish: exciting, with the Irish links;
+  `?room=polish`, `pl`, `polska`, `krakow`, `twardowski`), Czytelnia polska, in the International Wing at x −530, z 164, through the white
+  painted door between the Spanish and Ukrainian ones. The wing builds its shell and language-rooms.js calls `build` with its workshop.
+  A room in Kraków on a winter night: the west window on the Market Square (OPEN IT: the real trumpet call, `polish-hejnal.ogg`, comes in
+  and breaks off; keep its card gentle, about no attack and with the arrow only as a story first written in 1928); Copernicus's table (`paths`:
+  the planets' true distances and years; with the Earth in the middle they tie themselves in loops, with the Sun they are circles); the
+  Straw-man of Wyspiański's Wedding; a wind-up Kraków crib; a piano (Field's left hand, then Chopin's Op. 9 No. 2); a straw
+  chandelier, which the Poles call a spider; and Twardowski's mirror (`MIRROR`, a shadow play: silhouettes, no faces, as the first drawn
+  devils looked like cartoons), Mickiewicz's ballad in five looks. The secret: once the devil has fled, a spider comes down on a thread by
+  the window; followed, Twardowski is on the Moon and Rydel's Pan Twardowski (`polish-moon`) on the sill, for good (`athenaeum-polish-moon`;
+  `?spider`). On the east wall, a map, IRLANDIA · POLSKA, with a red thread and seven labels (`PINS`: Connor, Field, Strzelecki, the
+  Markieviczes, Rolleston, the containers of 1981, today), each saying only what its linked source says; and a case of Yeats, Swift and Wilde in
+  Polish (`polish-irish`). By the door, Poland in English (`polish-english` in `data/new-books.js`). Seven pictures from Commons (`polish-*` in
+  `scripts/fetch-maps.mjs`). Books are Gutenberg's and Polish Wikisource's (`cleanPolish`); no Russian authors. No lights added. Notes are in
+  Polish with an English one each; a Polish speaker has yet to check them and the signs. `/pl/` is its landing page.
 - **The International Wing** (door beside the visitors' book) opens on its lobby (`hub` in `ROOMS`, x −470, z 66, no
-  books; `?room=international-wing`, `wing`, `lobby`): a great globe with the seven languages marked where they are spoken
+  books; `?room=international-wing`, `wing`, `lobby`): a great globe with the eight languages marked where they are spoken
   (`SPOKEN`, coasts from antipodes.js's `ATHENAEUM_LAND`), set left of the way in so nothing hides the Ukrainian door,
   a compass rose in the floor, an atlas open at the world and at a page of welcomes, pennants in the doors' colours,
-  and a door to each reading room (`HUB_DOORS`, `ROOM_DOORS`): Spanish, Ukrainian (in the middle) and French in the north
+  and a door to each reading room (`HUB_DOORS`, `ROOM_DOORS`): Spanish, Polish, Ukrainian (in the middle) and French in the north
   wall, Portuguese and Latin in the west, Chinese and Italian in the east; every room's way out leads back to the lobby
   (the Italian's to whichever door the reader came in by). `?room=es` (`spanish-room`) goes to the Spanish room, and the
   Spanish book pages link there. The rooms: the Spanish Reading Room (room `spanish` in

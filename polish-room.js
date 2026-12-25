@@ -71,7 +71,7 @@
   // The frieze under the ceiling: cocks and trees by turns.
   function frieze(c,w,h){c.clearRect(0,0,w,h);const k=h/128;c.save();c.scale(k,k);const W=w/k;for(let i=0;i<2;i++){const x=W*(i+.5)/2;c.save();c.translate(x,64);tree(c);c.restore();for(const s of [-1,1]){c.save();c.translate(x-s*68,72);cock(c,s,i?RED:BLUE);c.restore()}flower(c,W*i/2,60,17,i?RED:GREEN);flower(c,W*i/2,98,10,OCHRE,RED);if(!i){flower(c,W,60,17,GREEN);flower(c,W,98,10,OCHRE,RED)}}c.restore()}
   // The dado's tile: a cut-out star on cream, with leaves in the corners.
-  function tile(c,W,H){rect(c,'#d3cbb6',0,0,W,H);const x=W/2,y=H/2,r=Math.min(W,H)*.36;for(const [a,b] of [[0,0],[W,0],[0,H],[W,H]]){el(c,GREEN,a,b,r*.52);el(c,'#d3cbb6',a,b,r*.36);el(c,RED,a,b,r*.2)}for(let i=0;i<8;i++){const a=i*Math.PI/4;poly(c,i%2?BLUE:RED,[[x,y],[x+Math.cos(a-.22)*r*.62,y+Math.sin(a-.22)*r*.62],[x+Math.cos(a)*r,y+Math.sin(a)*r],[x+Math.cos(a+.22)*r*.62,y+Math.sin(a+.22)*r*.62]])}el(c,'#d3cbb6',x,y,r*.3);el(c,OCHRE,x,y,r*.19)}
+  function tile(c,W,H){rect(c,'#bdb49b',0,0,W,H);const x=W/2,y=H/2,r=Math.min(W,H)*.36;for(const [a,b] of [[0,0],[W,0],[0,H],[W,H]]){el(c,GREEN,a,b,r*.52);el(c,'#bdb49b',a,b,r*.36);el(c,RED,a,b,r*.2)}for(let i=0;i<8;i++){const a=i*Math.PI/4;poly(c,i%2?BLUE:RED,[[x,y],[x+Math.cos(a-.22)*r*.62,y+Math.sin(a-.22)*r*.62],[x+Math.cos(a)*r,y+Math.sin(a)*r],[x+Math.cos(a+.22)*r*.62,y+Math.sin(a+.22)*r*.62]])}el(c,'#bdb49b',x,y,r*.3);el(c,OCHRE,x,y,r*.19)}
 
   const GROUNDS={
     scrubbed:[512,512,(c,w,h)=>{const q=seeded(5);for(let i=0;i<8;i++){rect(c,['#b79c74','#bda37c','#b1966d','#b99f78'][Math.floor(q()*4)],i*w/8,0,w/8,h);for(let k=0;k<7;k++)line(c,'rgba(94,70,42,.16)',1.4,[[i*w/8+6+q()*52,q()*h],[i*w/8+6+q()*52,q()*h]]);rect(c,'rgba(70,48,26,.55)',i*w/8,0,2.5,h);const y=q()*h;rect(c,'rgba(70,48,26,.45)',i*w/8,y,w/8,2)}}],
@@ -81,13 +81,13 @@
   // ---------- the door off the lobby: white boards painted as at Zalipie, a cut-out over it ----------
   function door({THREE,canvasTexture,own,part,leaf}){
     const paint=(draw,w,h,extra={})=>own(new THREE.MeshStandardMaterial({map:own(canvasTexture(draw,w,h)),roughness:.85,...extra}));
-    const face=paint((c,w,h)=>{rect(c,'#cbc4b0',0,0,w,h);for(let i=1;i<5;i++)rect(c,'rgba(90,80,60,.35)',i*w/5,0,3,h);
+    const face=paint((c,w,h)=>{rect(c,'#b5ad97',0,0,w,h);for(let i=1;i<5;i++)rect(c,'rgba(90,80,60,.35)',i*w/5,0,3,h);
       for(const y of [h*.2,h*.5,h*.8]){for(const s of [-1,1]){c.strokeStyle=GREEN;c.lineWidth=6;c.beginPath();c.moveTo(w/2,y+70);c.quadraticCurveTo(w/2+s*30,y+20,w/2+s*92,y+8);c.stroke();el(c,GREEN,w/2+s*52,y+34,22,9,-s*.5);el(c,GREEN,w/2+s*78,y-22,17,8,s*.6);flower(c,w/2+s*100,y,30,s*y>0&&y<h*.6?BLUE:OCHRE,RED);flower(c,w/2+s*58,y-44,20,s>0?RED:BLUE)}flower(c,w/2,y,54,RED)}
       c.strokeStyle=BLUE;c.lineWidth=8;c.strokeRect(14,14,w-28,h-28)},384,768);
     for(const s of [-1,1]){const m=part(new THREE.PlaneGeometry(1.56,2.7),face,0,1.5,s*.075,leaf);if(s<0)m.rotation.y=Math.PI}
     const wreath=paint((c,w,h)=>{c.clearRect(0,0,w,h);el(c,'#d8d0ba',w/2,h/2,w*.49);for(let i=0;i<24;i++){const a=i*Math.PI/12;el(c,i%2?GREEN:RED,w/2+Math.cos(a)*w*.44,h/2+Math.sin(a)*w*.44,13,8,a)}c.save();c.translate(w/2,h/2);c.scale(1.62,1.62);tree(c);for(const s of [-1,1]){c.save();c.translate(-s*60,16);c.scale(.86,.86);cock(c,s,s>0?BLUE:INK);c.restore()}c.restore()},384,384,{transparent:true,alphaTest:.4});
     part(new THREE.CircleGeometry(.6,40),wreath,0,3.72,.36);
-    const band=paint((c,w,h)=>{rect(c,'#c4bca6',0,0,w,h);for(let i=0;i<5;i++)flower(c,w/2,h*(i+.5)/5,w*.34,[RED,BLUE,OCHRE,RED,GREEN][i],i===2?RED:OCHRE)},96,512);
+    const band=paint((c,w,h)=>{rect(c,'#b0a78f',0,0,w,h);for(let i=0;i<5;i++)flower(c,w/2,h*(i+.5)/5,w*.34,[RED,BLUE,OCHRE,RED,GREEN][i],i===2?RED:OCHRE)},96,512);
     for(const s of [-1,1])part(new THREE.PlaneGeometry(.42,2.9),band,s*1.3,1.6,.05);
   }
 
