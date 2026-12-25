@@ -55,7 +55,7 @@ test('Copernicus: with the Sun in the middle the planets’ paths are circles, a
 });
 test('seven pins for Ireland and Poland, each with its source, and the pictures are the ones fetched',()=>{
   const o=build();assert.equal(P.PINS.length,7);
-  for(const p of P.PINS){o.use('pin-'+p.key);const c=o.cards.at(-1);assert.ok(c.text&&c.note);assert.ok(c.url?.startsWith('https://en.wikipedia.org/')||p.book===27057,p.key);assert.ok([p.from,p.to].some(([x])=>x<-5.5)&&[p.from,p.to].some(([x])=>x>14),`${p.key} joins the two countries`)}
+  for(const p of P.PINS){o.use('pin-'+p.key);const c=o.cards.at(-1);assert.ok(c.text.includes(p.text)&&c.text.includes(p.en),'in Polish, then in English');assert.ok(c.url?.startsWith('https://en.wikipedia.org/')||p.book===27057,p.key);assert.ok([p.from,p.to].some(([x])=>x<-5.5)&&[p.from,p.to].some(([x])=>x>14),`${p.key} joins the two countries`)}
   assert.equal(o.state('pins'),7);
   const keys=o.interactables.map(m=>m.userData.key).filter(k=>/^picture-/.test(k));assert.equal(new Set(keys).size,7);for(const k of keys){const n=k.slice(8);assert.ok(pictures[n],n);assert.match(pictures[n].licence,/public domain/i);assert.ok(fs.existsSync(`assets/pictures/${n}-wall.jpg`));o.use(k);assert.ok(fs.existsSync(o.shown.at(-1).src))}
 });
