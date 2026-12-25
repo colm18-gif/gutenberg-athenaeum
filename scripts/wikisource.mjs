@@ -25,6 +25,11 @@ export const WIKISOURCE_LANGUAGES={uk:{name:'Ukrainian',host:'uk.wikisource.org'
     editorial:/^(Oharrak|Aurkibidea|Edukiak|Edukia|Bibliografia|Argitaratzailearen oharra)$/i,
     // Its contents pages may link a chapter as "Garoa - Agerpenak", a redirect to the subpage "Garoa/Agerpenak".
     chapterLinks:[' - ']},
+  // Irish has no Wikisource of its own: its books are kept on the old many-languaged one, wikisource.org (25 December 2026,
+  // for the Irish Room's shelf in Irish, at a librarian's suggestion). Its author pages and notices are in English.
+  ga:{name:'Irish',host:'wikisource.org',author:'Author',credit:'Téacs ó Vicífhoinse (wikisource.org), san fhearann poiblí.',
+    editorial:/^(Clár|Clár an Leabhair|An Clár|Innéacs|Nótaí|Notes|Contents|Foclóir|Vocabulary|Glossary|Earráidí|Errata)$/i,
+    licence:/^(This work|The author died|This author) .*(public domain|copyright|died)/i},
   // Bengali Wikisource (উইকিসংকলন), for the Indian room's books in Bengali (Gutenberg has none).
   bn:{name:'Bengali',host:'bn.wikisource.org',author:'লেখক',credit:'উইকিসংকলন (bn.wikisource.org) থেকে নেওয়া পাঠ, পাবলিক ডোমেইনে।',
     editorial:/^(সূচিপত্র|সূচী|সূচি|টীকা|টীকা ও টিপ্পনী|পাদটীকা|গ্রন্থপরিচয়|সম্পাদকের নিবেদন|প্রকাশকের নিবেদন)$/,
