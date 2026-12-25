@@ -28,6 +28,14 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
 - The Irish Room (`irish-room.js`, x −330, z −205), Seomra na hÉireann, is behind a green Georgian door in the Grand Hall's
   south wall (x −8.3; `?room=irish`), gilded IRELAND & SCOTLAND on the hall side because the Burns Room opens off it: shelves `irish-myth`, `irish-revival`, `irish-writers` and `irish-gaeilge` in
   `data/new-books.js` (the last checked as Irish, `ga`), round a turf fire, with a harp, a St Brigid's cross and an ogham stone.
+  Books in Irish (25 December 2026, the owner's wish, from what librarians and Foras na Gaeilge said a reader of Irish would look for):
+  a case either side of the door (`irish-gaeilge`, nine; `irish-scealta`, novels and stories, nine) and a stand for learners
+  (`irish-foghlaim`, three; `STAND`, `buildStand`) under a chart of the old dotted letters and spellings (`CHART`; its card links to
+  Teanglann). Thirteen are proofread texts from the old many-languaged Wikisource (`ga` in `WIKISOURCE_LANGUAGES`, host
+  wikisource.org; `cleanIrish` takes out page numbers and its volunteers' spelling lists; vocabularies are kept). Notes are in English.
+  Both cases are full. Not to be had: Dúil (in copyright), Jimín Mháire Thaidhg (in copyright in Ireland), and a clean text of Cúirt an
+  Mheán Oíche or Tóraíocht Dhiarmada agus Ghráinne (only scans in Gaelic type, which machines read badly). The room was refitted the
+  same day (`irish` in room-refit.js) and its ogham stone moved past the second case. `irish-books.test.cjs` checks texts, notes and chart.
   In the middle of the room, under a glass case on a plinth, the facsimile of the Book of Kells (`kells-book.js`) lies open at
   a real opening (folio 32v, Christ enthroned, facing 33r, the carpet page); anything on the case opens it in its own viewer:
   eighteen public-domain pages from Wikimedia Commons (`scripts/fetch-book-pages.mjs`, Book images workflow, `assets/kells`),
