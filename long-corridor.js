@@ -97,12 +97,12 @@
     // ---------- the corridor ----------
     // The runner, in the hall's inky blue (25 December 2026: it was maroon): a border of small flowers between two lines,
     // and lozenges down the field, in the dull ochre, madder and bone of an old rug.
-    const drawRunner=(c,W,H)=>{c.fillStyle='#1d3350';c.fillRect(0,0,W,H);c.fillStyle='#294564';c.fillRect(W*.16,W*.16,W*.68,H-W*.32);
+    const drawRunner=(c,W,H)=>{c.fillStyle='#142439';c.fillRect(0,0,W,H);c.fillStyle='#1b2f4a';c.fillRect(W*.16,W*.16,W*.68,H-W*.32);
       c.strokeStyle='#8d7c4e';c.lineWidth=W*.014;c.strokeRect(W*.04,W*.04,W*.92,H-W*.08);c.strokeRect(W*.16,W*.16,W*.68,H-W*.32);
       const flower=(x,y,t)=>{c.fillStyle='#5f3a31';for(let i=0;i<4;i++){c.beginPath();c.arc(x+Math.cos(i*Math.PI/2)*t,y+Math.sin(i*Math.PI/2)*t,t*.72,0,7);c.fill()}c.fillStyle='#aa9c7c';c.beginPath();c.arc(x,y,t*.6,0,7);c.fill()};
       const n=Math.round(H/(W*.2));for(let i=0;i<=n;i++){const y=W*.1+(H-W*.2)*i/n;for(const x of [W*.1,W*.9])flower(x,y,W*.02)}for(const x of [.3,.5,.7])for(const y of [W*.1,H-W*.1])flower(W*x,y,W*.02);
       const k=Math.round((H-W*.5)/(W*.62)),step=(H-W*.5)/k,lozenge=(y,a,colour,line)=>{c.beginPath();c.moveTo(W/2,y-step*a);c.lineTo(W/2+W*.3*a*2,y);c.lineTo(W/2,y+step*a);c.lineTo(W/2-W*.3*a*2,y);c.closePath();c.fillStyle=colour;c.fill();if(line){c.strokeStyle=line;c.lineWidth=W*.01;c.stroke()}};
-      for(let i=0;i<k;i++){const y=W*.25+step*(i+.5);lozenge(y,.44,'#182b45','#8d7c4e');lozenge(y,.28,'#6a4038','#aa9c7c');flower(W/2,y,W*.035);for(const s of [-1,1])flower(W/2+s*W*.27,y+step/2,W*.018)}};
+      for(let i=0;i<k;i++){const y=W*.25+step*(i+.5);lozenge(y,.44,'#101d30','#8d7c4e');lozenge(y,.28,'#54332d','#aa9c7c');flower(W/2,y,W*.035);for(const s of [-1,1])flower(W/2+s*W*.27,y+step/2,W*.018)}};
     function buildRoom(){
       root=new THREE.Group();root.name='long-corridor';
       const {cx,cz,w,d,h}=ROOM,x0=cx-w/2,x1=cx+w/2,z0=cz-d/2,z1=cz+d/2;
@@ -146,7 +146,7 @@
         const [x,s]=q.side==='west'?[x0,1]:[x1,-1],z=bayZ(q.bay),y=4.55,data={type:'corridor-card',title:q.name.replace('&','and').toLowerCase().replace(/(^|\s)\S/g,m=>m.toUpperCase()),author:q.text,action:'READ'};
         add(signBoard,panel,x+s*.2,y,z,root);const face=add(signGeo,signMats.get(q.name),x+s*.25,y,z,root);face.rotation.y=s*Math.PI/2;mark(face,data)}
       // A long runner down the middle of the floor.
-      const runner=own(canvasTexture(window.ATHENAEUM_PERIOD?window.ATHENAEUM_PERIOD.print(drawRunner):drawRunner,256,2048));
+      const runner=own(canvasTexture(window.ATHENAEUM_PERIOD?window.ATHENAEUM_PERIOD.print(drawRunner,{how:.35}):drawRunner,256,2048));
       add(own(new THREE.PlaneGeometry(1.8,d-1.6)),own(new THREE.MeshStandardMaterial({map:runner,roughness:.95})),cx,.005,cz,root).rotation.x=-Math.PI/2;
       buildBranch(plaster,panel,ceiling,brass,glow,field);
       buildWorks(x0);
@@ -282,7 +282,7 @@
         add(own(new THREE.PlaneGeometry(2,3.6)),own(new THREE.MeshStandardMaterial({map:view,emissive:0xffffff,emissiveMap:view,emissiveIntensity:.55,roughness:.3})),x,2.6,cz,root).rotation.y=yaw;
         const s=Math.sign(cx-x);for(const dz of [-1,0,1])box(.08,3.7,.08,panel,x+s*.03,2.6,cz+dz,root);for(const y of [.8,2.6,4.4])box(.1,.1,2.1,panel,x+s*.03,y,cz,root)});
       // A runner along the branch, and over the bay facing the arch, the branch's name.
-      const runner=own(canvasTexture(window.ATHENAEUM_PERIOD?window.ATHENAEUM_PERIOD.print(drawRunner):drawRunner,256,2048));
+      const runner=own(canvasTexture(window.ATHENAEUM_PERIOD?window.ATHENAEUM_PERIOD.print(drawRunner,{how:.35}):drawRunner,256,2048));
       const rm=add(own(new THREE.PlaneGeometry(1.8,w-1.6)),own(new THREE.MeshStandardMaterial({map:runner,roughness:.95})),cx,.005,cz,root);rm.rotation.x=-Math.PI/2;rm.rotation.z=Math.PI/2;
       const name=own(canvasTexture((c,W,H)=>{c.fillStyle='#24170d';c.fillRect(0,0,W,H);c.strokeStyle='#c9a24a';c.lineWidth=5;c.strokeRect(6,6,W-12,H-12);c.fillStyle='#e6c675';c.textAlign='center';c.textBaseline='middle';
         c.font='bold 38px Georgia';c.fillText('THE NORTH BRANCH',W/2,H/2-12);c.font='italic 22px Georgia';c.fillText('swords, monsters, wisdom and gold',W/2,H/2+24)},512,110));
