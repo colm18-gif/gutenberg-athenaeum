@@ -1,0 +1,21 @@
+name: Cover sources
+
+# Finds which printed edition each illustrated cover is of, from the Open Library, and prints it in the log
+# (scripts/cover-sources.py). It changes nothing in the repository. By hand, and when the script changes on a branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['scripts/cover-sources.py']
+
+permissions:
+  contents: read
+
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow
+      - run: python3 scripts/cover-sources.py

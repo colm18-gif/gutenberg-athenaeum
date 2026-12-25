@@ -1,9 +1,8 @@
-# Looked at for the shore of the Liedenbrock Sea (25 December 2026).
-smoky god ; emerson ; en
-atvatabar ; bradshaw ; en
-etidorhpa ; lloyd ; en
-mizora ; ; en
-symzonia ; ; en
-pellucidar ; burroughs ; en
-consolations in travel ; davy ; en
-third world ; fairman ; en
+# Another scan of Hammershaimb's Færøsk Anthologi, or a proofread text of it (25 December 2026).
+page https://archive.org/advancedsearch.php?q=hammershaimb&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=date&fl%5B%5D=language&rows=50&output=csv
+page https://archive.org/advancedsearch.php?q=title%3A%28anthologi+OR+anthologie%29+AND+%28f%C3%A6r%C3%B8sk+OR+faerosk+OR+faeroesk%29&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=date&rows=50&output=csv
+page https://archive.org/advancedsearch.php?q=language%3A%28fao+OR+faroese%29&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=date&rows=100&output=csv
+page https://runeberg.org/authors/hammeven.html
+page https://runeberg.org/search.pl?q=hammershaimb
+wp@fo Kópakonan
+wp@fo V. U. Hammershaimb
