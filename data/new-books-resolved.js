@@ -4475,6 +4475,90 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 378,
    "words": 161698
   },
+  "Of Natural & Supernatural Things": {
+   "id": 26340,
+   "words": 30398
+  },
+  "A New Light of Alchymie": {
+   "id": 61112,
+   "words": 90946
+  },
+  "A Discovrse of Fire and Salt": {
+   "id": 47365,
+   "words": 69803
+  },
+  "The Works of John Rudolph Glauber": {
+   "id": 74240,
+   "words": 902802
+  },
+  "Elements of Chemistry": {
+   "id": 30775,
+   "words": 106041
+  },
+  "The Story of Alchemy and the Beginnings of Chemistry": {
+   "id": 14218,
+   "words": 48786
+  },
+  "Alchemy: Ancient and Modern": {
+   "id": 43240,
+   "words": 41430
+  },
+  "The Mystery and Romance of Alchemy and Pharmacy": {
+   "id": 47004,
+   "words": 65846
+  },
+  "Lives of Alchemystical Philosophers": {
+   "id": 68687,
+   "words": 94643
+  },
+  "Bygone Beliefs": {
+   "id": 1271,
+   "words": 53986
+  },
+  "Extraordinary Popular Delusions and the Madness of Crowds": {
+   "id": 24518,
+   "words": 278533
+  },
+  "Hidden Symbolism of Alchemy and the Occult Arts": {
+   "id": 27755,
+   "words": 113623
+  },
+  "The Alchemist": {
+   "id": 4081,
+   "words": 48721
+  },
+  "The Tragical History of Doctor Faustus": {
+   "id": 811,
+   "words": 21453
+  },
+  "The Alkahest": {
+   "id": 1453,
+   "words": 70715
+  },
+  "Zanoni": {
+   "id": 2664,
+   "words": 156158
+  },
+  "Rosa Alchemica": {
+   "id": 5794,
+   "words": 7811
+  },
+  "Septimius Felton": {
+   "id": 7372,
+   "words": 64001
+  },
+  "The Devil’s Elixir, Vol. 1": {
+   "id": 36494,
+   "words": 69683
+  },
+  "Auriol; or, The Elixir of Life": {
+   "id": 36481,
+   "words": 56121
+  },
+  "The Golden Calf": {
+   "id": 14641,
+   "words": 15869
+  },
   "Don Quijote [es]": {
    "id": 2000,
    "words": 383633
