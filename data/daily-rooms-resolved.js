@@ -1,7 +1,7 @@
 // Written by scripts/daily-room.mjs (the nightly "Room of the Day" workflow): the checked book lists for the
 // days around today, keyed by the schedule date in data/daily-rooms.js. Do not edit by hand.
 window.ATHENAEUM_DAILY_RESOLVED={
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "days": {
   "2026-09-25": {
    "books": [
@@ -773,57 +773,57 @@ window.ATHENAEUM_DAILY_RESOLVED={
    ],
    "missing": []
   },
-  "2026-11-02": {
+  "2026-10-09": {
    "books": [
     {
-     "id": 3420,
-     "title": "A Vindication of the Rights of Woman",
-     "author": "Mary Wollstonecraft"
+     "id": 205,
+     "title": "Walden, and On The Duty Of Civil Disobedience",
+     "author": "Henry David Thoreau"
     },
     {
-     "id": 27083,
-     "title": "The Subjection of Women",
-     "author": "John Stuart Mill"
+     "id": 2944,
+     "title": "Essays — First Series",
+     "author": "Ralph Waldo Emerson"
     },
     {
-     "id": 8642,
-     "title": "Woman in the Nineteenth Century",
-     "author": "Margaret Fuller"
+     "id": 29433,
+     "title": "Nature",
+     "author": "Ralph Waldo Emerson"
     },
     {
-     "id": 32,
-     "title": "Herland",
-     "author": "Charlotte Perkins Gilman"
+     "id": 33,
+     "title": "The Scarlet Letter",
+     "author": "Nathaniel Hawthorne"
     },
     {
-     "id": 160,
-     "title": "The Awakening, and Selected Short Stories",
-     "author": "Kate Chopin"
+     "id": 1322,
+     "title": "Leaves of Grass",
+     "author": "Walt Whitman"
     },
     {
-     "id": 57913,
-     "title": "Women and Economics",
-     "author": "Charlotte Perkins Gilman"
+     "id": 2945,
+     "title": "Essays — Second Series",
+     "author": "Ralph Waldo Emerson"
     },
     {
-     "id": 12352,
-     "title": "Iola Leroy",
-     "author": "Frances Ellen Watkins Harper"
+     "id": 514,
+     "title": "Little Women",
+     "author": "Louisa May Alcott"
     },
     {
-     "id": 11030,
-     "title": "Incidents in the Life of a Slave Girl",
-     "author": "Harriet Jacobs"
+     "id": 46209,
+     "title": "Concord Days",
+     "author": "Amos Bronson Alcott"
     },
     {
-     "id": 34856,
-     "title": "My Own Story",
-     "author": "Emmeline Pankhurst"
+     "id": 42500,
+     "title": "The Maine Woods",
+     "author": "Henry David Thoreau"
     },
     {
-     "id": 11982,
-     "title": "Eighty Years and More",
-     "author": "Elizabeth Cady Stanton"
+     "id": 6312,
+     "title": "Representative Men",
+     "author": "Ralph Waldo Emerson"
     }
    ],
    "missing": []
