@@ -1,0 +1,152 @@
+// The two who live in the Grand Hall, Clio and the librarian (26 December 2026, the owner's wish: they were balls, cones and
+// tubes, and looked cartoony). Their skins are sculpted by scripts/figures (assets/figures/*.bin.gz), fetched here, and
+// moved by bones. game.js still steers the old simple shapes, now unseen: they answer the reader's look, and each frame
+// this reads where they have been put (Clio's head, tail, breath, blink and curl) and poses the figure to match. If a file
+// cannot be had, the simple shapes are shown again. Clio's coat is drawn in shells, fewer the further off she is; no lights.
+window.createResidents=function({THREE,load,lowPower=false}){
+  const {MathUtils:{damp,clamp,lerp}}=THREE,PI=Math.PI;
+  load=load||(async name=>{const r=await fetch(`assets/figures/${name}.bin.gz?v=2`);if(!r.ok)throw Error(`${name}: ${r.status}`);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()});
+  function read(buffer){
+    const len=new DataView(buffer).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,4,len))),n=h.n,B=new Uint8Array(buffer,4+len);let o=0;
+    const words=m=>{const a=new Uint32Array(m);let v=0;for(let i=0;i<m;i++){v=(v+B[o+i]+(B[o+m+i]<<8))&65535;a[i]=v}o+=m*2;return a},bytes=()=>{const a=B.subarray(o,o+n);o+=n;return a};
+    const [lo,hi]=h.box,P=new Float32Array(n*3);for(let a=0;a<3;a++){const w=words(n);for(let i=0;i<n;i++)P[i*3+a]=lo[a]+w[i]*16/65535*(hi[a]-lo[a])}
+    const weave=(k,T)=>{const a=new T(n*k);for(let c=0;c<k;c++){const b=bytes();for(let i=0;i<n;i++)a[i*k+c]=b[i]}return a};
+    const N=weave(3,Int8Array),C=weave(3,Uint8Array),fur=weave(2,Uint8Array),comb=weave(3,Int8Array),J=weave(4,Uint8Array),W=weave(4,Uint8Array),I=words(h.i);
+    const g=new THREE.InstancedBufferGeometry();g.instanceCount=1;const F=THREE.BufferAttribute;
+    const color=new Float32Array(n*3);for(let i=0;i<n*3;i++)color[i]=(C[i]/255)**2;
+    const four=(a)=>{const b=new Int8Array(n*4);for(let i=0;i<n;i++)for(let c=0;c<3;c++)b[i*4+c]=a[i*3+c];return b};
+    const weights=new Float32Array(n*4);for(let i=0;i<n;i++){let s=0;for(let c=0;c<4;c++)s+=W[i*4+c];for(let c=0;c<4;c++)weights[i*4+c]=W[i*4+c]/(s||1)}
+    g.setIndex(new F(n>65535?I:new Uint16Array(I),1));g.setAttribute('position',new F(P,3));g.setAttribute('normal',new F(four(N),4,true));g.setAttribute('color',new F(color,3));g.setAttribute('fur',new F(fur,2,false));g.setAttribute('comb',new F(four(comb),4,true));g.setAttribute('skinIndex',new F(J,4));g.setAttribute('skinWeight',new F(weights,4));
+    const bones={},list=[],rest=h.bones.map(b=>b.slice(2));for(const [name,p,x,y,z] of h.bones){const b=new THREE.Bone();b.name=name;const q=p<0?[0,0,0]:rest[p];b.position.set(x-q[0],y-q[1],z-q[2]);if(p>=0)list[p].add(b);list.push(b);bones[name]=b;b.userData.rest=new THREE.Vector3(x,y,z)}
+    return {g,bones,list}}
+  const NOISE=`float hsh(vec3 p){p=fract(p*.3183099+vec3(.71,.113,.419));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+    float nse(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hsh(i),hsh(i+vec3(1,0,0)),f.x),mix(hsh(i+vec3(0,1,0)),hsh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hsh(i+vec3(0,0,1)),hsh(i+vec3(1,0,1)),f.x),mix(hsh(i+vec3(0,1,1)),hsh(i+vec3(1,1,1)),f.x),f.y),f.z);}`;
+  function finish(kind,shells){
+    const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:kind==='fur'?.88:.9}),u={shells:{value:1},long:{value:.075}};m.userData.u=u;m.customProgramCacheKey=()=>'resident-'+kind;
+    m.onBeforeCompile=s=>{s.uniforms.shells=u.shells;s.uniforms.furLong=u.long;
+      s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 fur;attribute vec3 comb;varying vec3 vRest;varying vec3 vComb;varying vec2 vFur;varying float vLay;uniform float shells;uniform float furLong;');
+      s.vertexShader=s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+        vRest=position;vComb=comb;vFur=vec2(fur.x/255.,fur.y);vLay=shells>1.?float(gl_InstanceID)/(shells-1.):0.;
+        ${kind==='fur'?`vec3 lie=comb-normal*dot(comb,normal);lie/=max(length(lie),.001);vec3 lift=normalize(normal*(1.-.55*vLay)+lie*(.35+.95*vLay));transformed+=lift*furLong*vFur.x*(shells>1.?vLay:.4);`:''}`);
+      s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vRest;varying vec3 vComb;varying vec2 vFur;varying float vLay;uniform float shells;\n${NOISE}`);
+      s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',kind==='fur'?`#include <color_fragment>
+        vec3 cd=normalize(vComb+vec3(1e-4));vec3 q=vRest-cd*dot(vRest,cd)*.86;float strand=nse(q*vec3(190.))*.62+nse(q*vec3(390.)+7.)*.38;float lock=nse((vRest-cd*dot(vRest,cd)*.6)*24.);
+        float hairy=smoothstep(.02,.12,vFur.x);if(vLay>0.&&(vFur.x<.015||strand*.86+lock*.3<vLay*.86+.12))discard;
+        float depth=shells>1.?mix(1.,mix(.36,1.18,pow(vLay,.8)),hairy):1.;diffuseColor.rgb*=depth*mix(1.,.62+.62*strand+.25*(lock-.5),hairy);`
+      :`#include <color_fragment>
+        float k=vFur.y+.1;vec3 R=vRest;
+        if(k>2.&&k<3.&&R.y<.768||k>3.&&k<4.&&R.y<.222)discard;
+        float open=abs(R.x)-(R.y>1.16?(R.y-1.16)*.36+.004:.0-.001);bool front=R.z>.02&&R.y<1.5&&R.y>.76&&abs(R.x)<.16;
+        if(k>2.&&k<3.&&(front&&open<0.||R.y>1.45&&length(vec2(R.x,R.z+.025))<.088)){k=6.1;diffuseColor.rgb=vec3(.56,.52,.44)*(.62+.38*smoothstep(0.,.03,-open+(R.y>1.45?.03:0.)))*(R.y<1.45?mix(.6,1.,smoothstep(.0,.0028,abs(R.x))):1.);if(R.y<1.45)for(int i=0;i<3;i++){float d=length(vec2(R.x,R.y-1.42+float(i)*.065));diffuseColor.rgb*=mix(.55,1.,smoothstep(.0045,.0062,d));}}
+        else if(k>2.&&k<3.&&front&&open<.024){float side=R.x>0.?1.:0.;diffuseColor.rgb*=.78+.3*abs(fract(R.y*110.)-.5)*2.;diffuseColor.rgb*=mix(.4,1.,smoothstep(0.,.003,open))*mix(.55,1.,smoothstep(0.,.0025,.024-open));if(R.y<1.15)for(int i=0;i<5;i++){float d=length(vec2(R.x-.012,R.y-1.13+float(i)*.082));if(d<.0085){diffuseColor.rgb=vec3(.09,.05,.03)*(d>.0068?1.6:1.);if(length(vec2(abs(R.x-.012)-.0022,R.y-1.13+float(i)*.082))<.0012)diffuseColor.rgb*=.2;}}}
+        else if(k>2.&&k<3.&&R.y<.81){diffuseColor.rgb*=.7+.35*abs(fract(atan(R.x,R.z+.02)*30.)-.5)*2.;}
+        else if(k>2.&&k<3.){float a=atan(R.x,R.z+.02);float rib=abs(fract(a*17.)-.5)*2.;float st=abs(fract(R.y*150.+rib*.5)-.5)*2.;diffuseColor.rgb*=.66+.3*rib+.16*st;}
+        else if(k>3.&&k<4.){float a=atan(R.x,R.z);float t=nse(vec3(a*60.,R.y*240.,1.))*.5+nse(vec3(a*120.,R.y*110.,4.))*.5;diffuseColor.rgb*=.55+.9*t;}
+        else if(k>4.&&k<5.){diffuseColor.rgb*=.95+.1*nse(R*620.);}
+        else if(k>5.&&k<6.){vec3 q=vec3(atan(R.x,R.y-1.62)*46.,R.z*26.,R.y*14.);float s=nse(q)*.6+nse(q*vec3(3.1,1.4,1.4))*.4;diffuseColor.rgb*=.42+1.1*s;}
+        else if(k>6.&&k<7.){diffuseColor.rgb*=.92+.14*nse(R*vec3(700.,700.,300.));}`);
+      if(kind==='fur')s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',`float rimF=pow(1.-clamp(dot(normalize(vNormal),normalize(vViewPosition)),0.,1.),3.);outgoingLight+=vec3(.05,.045,.04)*rimF*vFur.x*(.4+.6*vLay);\n#include <opaque_fragment>`);
+      else s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nif(vFur.y>3.5&&vFur.y<4.5)roughnessFactor=.58;if(vFur.y>4.5&&vFur.y<5.5)roughnessFactor=.6;if(vFur.y>6.5)roughnessFactor=.4;');};
+    return m}
+  // The hall's lamps and the reader's lantern are strong and near: let down what they do, so black stays black and skin stays skin.
+  const temper=(m,k=1,dark=.6)=>{const own=m.onBeforeCompile,key=m.customProgramCacheKey?.()??'';m.onBeforeCompile=s=>{own?.call(m,s);s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',`float lit=dot(outgoingLight,vec3(.3,.5,.2))/max(dot(diffuseColor.rgb,vec3(.3,.5,.2)),.02);outgoingLight*=${dark.toFixed(2)}/(1.+${(dark*k).toFixed(3)}*lit);\n#include <opaque_fragment>`)};m.customProgramCacheKey=()=>'tempered-'+key+k+'-'+dark;return m};
+  function stand(data,kind){const m=temper(finish(kind),1,kind==='fur'?.55:.6),mesh=new THREE.SkinnedMesh(data.g,m);mesh.add(data.list[0]);mesh.bind(new THREE.Skeleton(data.list));mesh.frustumCulled=false;mesh.raycast=()=>{};mesh.userData.performanceDynamic=true;return mesh}
+  const small=(g,m,p,parent)=>{const o=new THREE.Mesh(g,m);o.position.set(...p);o.raycast=()=>{};o.userData.performanceDynamic=true;parent.add(o);return o};
+  // Fixed parts under one bone become one mesh a material.
+  function fuse(root){root.updateMatrixWorld(true);const back=root.matrixWorld.clone().invert(),sets=new Map();root.traverse(o=>{if(o.isMesh)(sets.get(o.material)||sets.set(o.material,[]).get(o.material)).push(o)});
+    const made=[];for(const [m,list] of sets){const P=[],N=[],v=new THREE.Vector3();for(const o of list){const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry,M=back.clone().multiply(o.matrixWorld),Q=new THREE.Matrix3().getNormalMatrix(M),p=g.attributes.position,n=g.attributes.normal;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(M);P.push(v.x,v.y,v.z);v.fromBufferAttribute(n,i).applyMatrix3(Q).normalize();N.push(v.x,v.y,v.z)}o.geometry.dispose()}
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));made.push([g,m])}
+    root.clear();for(const [g,m] of made)small(g,m,[0,0,0],root)}
+  function iris(draw,size=128){const c=document.createElement('canvas');c.width=c.height=size;draw(c.getContext('2d'),size);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+  const local=(bone,p)=>[p[0]-bone.userData.rest.x,p[1]-bone.userData.rest.y,p[2]-bone.userData.rest.z];
+
+  // ---- Clio ----
+  // handles: {cat, head, body, tail, legs, eyes}, the shapes game.js steers. Everything below is worked out in her own frame.
+  async function clio(handles){
+    const {cat,head,body,tail,legs,eyes}=handles,data=read(await load('clio')),B=data.bones,mesh=stand(data,'fur'),u=mesh.material.userData.u;mesh.name='clio';cat.add(mesh);
+    // Her eyes: pale green, a slit in the lamplight, and lids that close over them.
+    const eyeMap=iris((c,S)=>{const g=c.createRadialGradient(S/2,S/2,S*.03,S/2,S/2,S*.5);g.addColorStop(0,'#c9d58f');g.addColorStop(.45,'#a9bd78');g.addColorStop(.8,'#7f9a5e');g.addColorStop(1,'#2a3320');c.fillStyle=g;c.fillRect(0,0,S,S);c.globalAlpha=.25;for(let i=0;i<90;i++){const a=i/90*PI*2;c.strokeStyle=i%2?'#dfe7ae':'#55703f';c.beginPath();c.moveTo(S/2+Math.cos(a)*S*.12,S/2+Math.sin(a)*S*.12);c.lineTo(S/2+Math.cos(a)*S*.45,S/2+Math.sin(a)*S*.45);c.stroke()}c.globalAlpha=1;c.fillStyle='#070706';c.beginPath();c.ellipse(S/2,S/2,S*.13,S*.36,0,0,PI*2);c.fill();c.fillStyle='rgba(255,250,235,.85)';c.beginPath();c.ellipse(S*.62,S*.3,S*.05,S*.06,0,0,PI*2);c.fill()});
+    const ball=new THREE.SphereGeometry(.0285,18,14),disc=(()=>{const g=new THREE.SphereGeometry(.0292,20,12,0,PI*2,0,1.12);const p=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,.5+p.getX(i)/.0292*.55,.5-p.getZ(i)/.0292*.55);g.rotateZ(-PI/2);return g})(),lidG=new THREE.SphereGeometry(.0312,18,10,0,PI*2,0,PI/2);
+    const dark=new THREE.MeshStandardMaterial({color:0x0b0a08,roughness:.4}),iri=temper(new THREE.MeshStandardMaterial({map:eyeMap,roughness:.18,emissive:0x8fa866,emissiveMap:eyeMap,emissiveIntensity:.18}),1,.55),lidM=temper(new THREE.MeshStandardMaterial({color:0x15100e,roughness:.95}),1.3,.5),lids=[];
+    for(const s of [-1,1]){const at=local(B.head,[.842,1.117,s*.0725]),g=new THREE.Group();g.position.set(...at);g.rotation.y=-s*.24;B.head.add(g);small(ball,dark,[0,0,0],g);const d=small(disc,iri,[0,0,0],g);d.rotation.x=PI/2;for(const up of [1,-1]){const l=small(lidG,lidM,[0,0,0],g);l.userData.up=up;lids.push(l)}}
+    {// whiskers: long and white, drooping a little
+      const w=[];for(const s of [-1,1])for(let i=0;i<7;i++){const a=local(B.head,[.905-.006*(i%3),1.03-.008*Math.floor(i/3),s*(.045+.004*(i%3))]),L=.2+.03*((i*7)%4),y=.35-.16*i,p=t=>[a[0]+(-.18-.1*(i%3))*L*t+.02*t,a[1]+y*L*t*.55-.07*t*t,a[2]+s*L*t];for(let k=0;k<6;k++)w.push(...p(k/6),...p((k+1)/6))}
+      const l=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(w,3)),new THREE.LineBasicMaterial({color:0xece6da,transparent:true,opacity:.34}));l.raycast=()=>{};l.userData.performanceDynamic=true;B.head.add(l)}
+    const hat=head.children.find(o=>o.name==='clio-hat');if(hat){hat.position.set(.085,.205,0);hat.scale.setScalar(.72);hat.rotation.set(0,0,.3);B.head.add(hat);
+      // knitted, soft, and falling over to one side
+      const [brim,crown,tip,bobble]=hat.children,wobble=(g,k)=>{const p=g.attributes.position,q=new THREE.Vector3();for(let i=0;i<p.count;i++){q.fromBufferAttribute(p,i);const n=1+k*(Math.sin(q.x*73+q.y*51)*Math.sin(q.y*67+q.z*83)*.6+Math.sin(q.z*131+q.x*97)*.4);p.setXYZ(i,q.x*n,q.y*n,q.z*n)}g.computeVertexNormals();return g};
+      brim.geometry=wobble(new THREE.TorusGeometry(.17,.058,14,48),.045);bobble.geometry=wobble(new THREE.IcosahedronGeometry(.066,3),.09);bobble.position.set(0,.235,.33);tip.visible=false;crown.position.y=0;
+      const g=new THREE.CylinderGeometry(1,1,1,28,22,true),p=g.attributes.position;for(let i=0;i<p.count;i++){const t=p.getY(i)+.5,a=Math.atan2(p.getX(i),p.getZ(i)),r=(.172*(1-t)**.85+.012)*(1+.05*Math.sin(a*3+t*9)*t+.03*Math.sin(t*34)*Math.sin(a+1)),y=.33*Math.sin(t*2.05),z=.34*t**2.3,tilt=1.75*t**1.6;p.setXYZ(i,Math.sin(a)*r,y-Math.cos(a)*r*Math.sin(tilt),z+Math.cos(a)*r*Math.cos(tilt))}g.computeVertexNormals();crown.geometry=g;
+      crown.material=temper(new THREE.MeshStandardMaterial({color:0x7d1016,roughness:.95,side:THREE.DoubleSide}),1,.55);brim.material=bobble.material=temper(new THREE.MeshStandardMaterial({color:0xd8d0c2,roughness:1}),1,.55)}
+    // The poses. Each: where the hips are, how the back bends, and where the feet go.
+    const R=n=>B[n].userData.rest,O=(n,p,v)=>v.copy(R(n)).sub(R(p));
+    const POSE={
+      stand:{root:[-.42,.72],pitch:0,loin:0,chest:0,neck:.12,yaw:[0,0,0,0],tail:[.35,.25,.15,-.15,-.25,-.2],ty:[0,0,0,0,0,0],fore:[.36,.12],hind:[-.52,.24],hock:0,paw:0,lie:0},
+      sit:{root:[-.2,.235],pitch:.72,loin:.1,chest:-.02,neck:-.02,yaw:[0,0,0,0],tail:[-.72,-.05,0,0,0,0],ty:[.7,.75,.7,.55,.45,.3],fore:[.36,.12],hind:[-.1,.06],hock:1.25,paw:0,lie:0},
+      lap:{root:[-.42,.66],pitch:-.2,loin:-.06,chest:-.08,neck:-.72,yaw:[0,0,0,0],tail:[-.1,-.05,.1,.1,.1,.1],ty:[.1,.1,.1,.2,.2,.2],fore:[.4,.12],hind:[-.52,.24],hock:0,paw:0,lie:0},
+      curl:{root:[-.36,.19],pitch:0,loin:0,chest:-.12,neck:-.8,yaw:[.55,-.75,-1.15,-1.7],tail:[-.12,.0,0,0,0,0],ty:[.85,.7,.6,.5,.45,.4],fore:[.46,.06],hind:[-.3,.05],hock:1.35,paw:1.2,lie:1}};
+    const s=JSON.parse(JSON.stringify(POSE.stand));let name='stand',still=0,phase=0,go=0,blink=1,shells=0,last=new THREE.Vector3().copy(cat.position),hy=0,hx=0,hz=0,gy=0,gp=0;
+    const mixTo=(to,k)=>{const m=(a,b)=>{for(const key in b)if(Array.isArray(b[key])||typeof b[key]==='object')m(a[key],b[key]);else a[key]=lerp(a[key],b[key],k)};m(s,to)};
+    // One leg: hip, knee and ankle in the plane of her side, the ankle put at (tx,ty).
+    const leg=(a,b,c,par,ang,ox,oy,tx,ty,bend,foot)=>{const l1=Math.hypot(R(b).x-R(a).x,R(b).y-R(a).y),l2=Math.hypot(R(c).x-R(b).x,R(c).y-R(b).y),dx=tx-ox,dy=ty-oy,d=clamp(Math.hypot(dx,dy),Math.abs(l1-l2)+.012,l1+l2-.002),base=Math.atan2(dy,dx),A=Math.acos(clamp((l1*l1+d*d-l2*l2)/(2*l1*d),-1,1)),w1=base+bend*A,kx=ox+Math.cos(w1)*l1,ky=oy+Math.sin(w1)*l1,w2=Math.atan2(oy+Math.sin(base)*d-ky,ox+Math.cos(base)*d-kx),r1=Math.atan2(R(b).y-R(a).y,R(b).x-R(a).x),r2=Math.atan2(R(c).y-R(b).y,R(c).x-R(b).x);
+      B[a].rotation.z=w1-r1-ang;B[b].rotation.z=(w2-r2)-(w1-r1);B[c].rotation.z=foot-(w2-r2)};
+    const rot=(x,y,a)=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];
+    const feet=new THREE.Vector3();
+    function tick(dt,t,camera){
+      dt=Math.min(dt,.1);const moved=Math.hypot(cat.position.x-last.x,cat.position.z-last.z),speed=dt>0?Math.min(4,moved/dt):0;last.copy(cat.position);const curled=legs.length&&!legs[0].visible;
+      mesh.position.y=!curled&&cat.position.y>.3?.1:0;// on her perches: they were measured for the old shape, whose paws hung lower
+      still=speed>.08?0:still+dt;const lowHead=head.position.y<.95&&!curled,want=curled?'curl':lowHead?'lap':still>1.1&&head.position.y<1.32?'sit':'stand';
+      const snap=(want==='curl')!==(name==='curl');name=want;mixTo(POSE[name],snap?1:1-Math.exp(-dt*(name==='stand'?7:4)));
+      go=damp(go,speed>.08&&!curled?1:0,8,dt);phase+=(moved/cat.scale.x)*PI*2/(speed>1.5?1.25:.92);
+      hx=damp(hx,head.position.x-(curled?.6:.68),12,dt);hy=damp(hy,head.position.y-(curled?.6:lowHead?.6:1.12),12,dt);hz=damp(hz,head.position.z,12,dt);
+      const pant=(body.scale.y-.8)/.8+Math.sin(t*1.9)*.008,bob=go*Math.sin(phase*2)*.008;
+      const y0=s.root[1]+bob;let mx=0,mz=0;if(s.lie>.5){let a=s.yaw[0],x=0,z=0;const J=['root','loin','chest','neck','head'];for(let i=1;i<5;i++){const l=R(J[i]).x-R(J[i-1]).x;x+=Math.cos(a)*l;z-=Math.sin(a)*l;a+=i<3?s.yaw[i]:s.yaw[3]*.6;mx+=x/4.4;mz+=z/4.4}mx+=s.root[0]}
+      B.root.position.set(s.root[0]-hx*.3-mx,y0,-mz);B.root.rotation.set(0,s.yaw[0],s.pitch);B.loin.rotation.set(0,s.yaw[1]+go*Math.sin(phase)*.05,s.loin);B.chest.rotation.set(0,s.yaw[2]-go*Math.sin(phase)*.06,s.chest);
+      const breathe=1+pant;B.loin.scale.set(1,breathe,1+pant*1.2);
+      const total=s.pitch+s.loin+s.chest,up=clamp(hy*1.1,-.5,.6);B.neck.rotation.set(0,s.yaw[3]*.6-hz*1.2+gy*.35,-total*.42+s.neck+up*.6+go*Math.sin(phase*2)*.02);
+      // awake and still, she turns her head to a reader who is close
+      let ly=0,lp=0;if(camera&&!curled&&name!=='lap'&&go<.3){camera.getWorldPosition(feet);cat.worldToLocal(feet);const d=Math.hypot(feet.x-.5,feet.z);if(feet.x>.2&&d*cat.scale.x<4.5){ly=clamp(Math.atan2(-feet.z,feet.x-.5),-.9,.9);lp=clamp(Math.atan2(feet.y-1,d),-.2,.75)}}gy=damp(gy,ly,3.5,dt);gp=damp(gp,lp,3.5,dt);
+      const look=name==='sit'||name==='stand'?Math.sin(t*.37)*.09+Math.sin(t*.91)*.03:0;
+      B.head.rotation.set(head.rotation.z*1.1-s.lie*.45,s.yaw[3]*.4+look*(1-go)*(gy?.4:1)+gy*.65,-(total+B.neck.rotation.z)*(name==='curl'?.35:name==='lap'?.35:1)+up*.35+gp*.75);
+      // the legs, each worked out in the frame of the bone it hangs from
+      const [cx,cy]=(()=>{let [x,y]=[s.root[0],y0],a=s.pitch,p=rot(R('loin').x-R('root').x,R('loin').y-R('root').y,a);x+=p[0];y+=p[1];a+=s.loin;p=rot(R('chest').x-R('loin').x,(R('chest').y-R('loin').y)*breathe,a);return [x+p[0],y+p[1]]})();
+      for(const [k,S] of [['L',0],['R',PI]]){const step=(p,on)=>{const c=((p/(PI*2))%1+1)%1,stance=c<.62?c/.62:0;return c<.62?[.15-.3*stance,0]:[-.15+.3*((c-.62)/.38),Math.sin((c-.62)/.38*PI)*.085]};
+        let [fx,fy]=step(phase+S);fx*=go;fy*=go;const a=rot(R('armL').x-R('chest').x,R('armL').y-R('chest').y,total);
+        leg('arm'+k,'fore'+k,'paw'+k,'chest',total,cx+a[0],cy+a[1],s.fore[0]+fx,s.fore[1]+fy,-1,s.paw-fy*5);
+        [fx,fy]=step(phase+S+PI*.5);fx*=go;fy*=go;const h=rot(R('thighL').x-R('root').x,R('thighL').y-R('root').y,s.pitch);
+        leg('thigh'+k,'shin'+k,'hock'+k,'root',s.pitch,s.root[0]+h[0],y0+h[1],s.hind[0]+fx,s.hind[1]+fy,1,s.hock-fy*5);B['toe'+k].rotation.z=-s.hock+fy*4;
+        const side=k==='L'?-1:1;B['thigh'+k].rotation.y=side*-.1*(name==='sit'?1:0)}
+      const lash=curled?0:tail.rotation.x;for(let i=0;i<6;i++){const b=B['t'+(i+1)];b.rotation.set(0,s.ty[i]+(name==='sit'||curled?.12:.75)*lash*(.4+i*.22)*Math.cos(t*1.3-i*.7)+(curled?0:Math.sin(t*.8-i*.8)*.035),-s.tail[i])}
+      if(name!=='sit'&&name!=='curl')B.t1.rotation.z-=0;
+      const shut=curled?1:1-clamp((((eyes[0]?.scale.y??1)-.1)/.9),0,1);blink=damp(blink,shut,16,dt);const live=((t*.23)%1)<.012?1:0,k=Math.max(blink,live,.02);for(const l of lids)l.rotation.z=l.userData.up>0?lerp(.78,-.78,k):PI+lerp(-.86,-.76,k);
+      if(camera){camera.getWorldPosition(feet);const d=feet.distanceTo(cat.getWorldPosition(new THREE.Vector3())),n=lowPower?(d<5?6:d<10?3:1):d<4.5?14:d<8?9:d<14?5:d<24?2:1;if(n!==shells){shells=n;data.g.instanceCount=n;u.shells.value=n}}
+    }
+    tick(.001,0,null);data.g.instanceCount=u.shells.value=lowPower?6:14;
+    return {mesh,tick,bones:B,poses:POSE,get pose(){return name}}}
+
+  // ---- the librarian ----
+  async function librarian(group,{height=1.1}={}){
+    const data=read(await load('librarian')),B=data.bones,mesh=stand(data,'cloth');mesh.name='librarian';mesh.rotation.y=PI;mesh.scale.setScalar(height);group.add(mesh);
+    const white=iris((c,S)=>{c.fillStyle='#d9d0c2';c.fillRect(0,0,S,S);const g=c.createRadialGradient(S/2,S/2,S*.05,S/2,S/2,S*.27);g.addColorStop(0,'#6d6a52');g.addColorStop(.7,'#5a6350');g.addColorStop(1,'#262a24');c.fillStyle=g;c.beginPath();c.arc(S/2,S/2,S*.27,0,PI*2);c.fill();c.fillStyle='#0a0908';c.beginPath();c.arc(S/2,S/2,S*.115,0,PI*2);c.fill();c.fillStyle='rgba(255,250,240,.8)';c.beginPath();c.arc(S*.58,S*.4,S*.032,0,PI*2);c.fill()});
+    const eyeG=new THREE.SphereGeometry(.0128,18,14);{const p=eyeG.attributes.position,uv=eyeG.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,.5+p.getX(i)/.0128*.5,.5+p.getY(i)/.0128*.5)}const eyeM=temper(new THREE.MeshStandardMaterial({map:white,roughness:.3}),1,.6);
+    const balls=[-1,1].map(s=>small(eyeG,eyeM,local(B.head,[s*.0305,1.6035,.0735]),B.head));
+    // spectacles, thin and round, a little down the nose
+    const wire=new THREE.MeshStandardMaterial({color:0x8a6a35,roughness:.35,metalness:.7}),specs=new THREE.Group();specs.position.set(...local(B.head,[0,1.594,.1065]));specs.rotation.x=.1;B.head.add(specs);
+    for(const s of [-1,1]){const r=small(new THREE.TorusGeometry(.0205,.00105,6,30),wire,[s*.031,0,-.001],specs);r.rotation.y=s*.12;const arm=small(new THREE.CylinderGeometry(.0009,.0009,.108,5),wire,[s*.0655,.004,-.056],specs);arm.rotation.x=PI/2;arm.rotation.z=s*.2;const hinge=small(new THREE.CylinderGeometry(.0011,.0011,.012,5),wire,[s*.056,.003,-.004],specs);hinge.rotation.z=PI/2;}
+    const bridge=small(new THREE.TorusGeometry(.0108,.00105,6,14,PI),wire,[0,-.001,0],specs);bridge.rotation.x=.3;fuse(specs);
+    // two old books held against the chest
+    const paper=temper(new THREE.MeshStandardMaterial({color:0xa89470,roughness:.95}),1,.6),books=new THREE.Group();books.position.set(...local(B.chest,[0,1.15,.2]));B.chest.add(books);
+    for(const [x,y,z,w,h,d,tilt,cover,gilt] of [[.004,-.004,-.022,.215,.275,.034,-.05,0x4a2a22,0],[-.006,.0,.02,.19,.245,.038,.03,0x5d2a26,1]]){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.z=tilt;books.add(g);const cloth=temper(new THREE.MeshStandardMaterial({color:cover,roughness:.78}),1,.6);
+      for(const f of [-1,1])small(new THREE.BoxGeometry(w,h,.0032),cloth,[0,0,f*d/2],g);small(new THREE.BoxGeometry(w-.008,h-.01,d-.003),paper,[-.003,0,0],g);const sp=small(new THREE.CylinderGeometry(d/2+.0015,d/2+.0015,h,14,1,false,0,PI),cloth,[w/2-.002,0,0],g);sp.scale.z=1;sp.rotation.y=0;
+      if(gilt){const gold=new THREE.MeshStandardMaterial({color:0xa9843f,roughness:.45,metalness:.55});for(const yy of [h/2-.012,-h/2+.012])small(new THREE.BoxGeometry(w-.022,.0011,.0004),gold,[0,yy,d/2+.0018],g);for(const xx of [-w/2+.012,w/2-.012])small(new THREE.BoxGeometry(.0011,h-.024,.0004),gold,[xx,0,d/2+.0018],g)}}
+    fuse(books);
+    const last=group.position.clone(),v=new THREE.Vector3(),eye=new THREE.Vector3();let go=0,phase=0,hy=0,hp=0,turn=0,lastYaw=group.rotation.y;
+    function tick(dt,t,camera){dt=Math.min(dt,.1);const moved=Math.hypot(group.position.x-last.x,group.position.z-last.z);last.copy(group.position);go=damp(go,moved/Math.max(dt,.001)>.08?1:0,6,dt);phase+=moved/height*PI*2/1.15;
+      const a=Math.sin(phase)*go,b=Math.cos(phase*2)*go;B.hips.position.set(Math.sin(phase)*go*.012,.98+b*.008,0);B.hips.rotation.set(0,-a*.05,Math.sin(phase)*go*.012);B.chest.rotation.set(.015+Math.sin(t*1.25)*.006,a*.07+Math.sin(t*.31)*.02,0);
+      for(const [k,s] of [['L',1],['R',-1]]){const w=Math.sin(phase)*s,l=Math.max(0,Math.cos(phase)*s);B['leg'+k].rotation.x=-w*.3*go;B['shin'+k].rotation.x=(l*.55+.04)*go;B['foot'+k].rotation.x=(-l*.25+w*.12)*go}
+      // the head turns to a reader who is near and more or less in front
+      let ty=Math.sin(t*.23)*.1,tp=.08;if(camera){camera.getWorldPosition(eye);v.copy(eye);mesh.worldToLocal(v);const d=Math.hypot(v.x,v.z)*height;if(v.z>-.2&&d<6){ty=clamp(Math.atan2(v.x,v.z),-.85,.85);tp=clamp(-Math.atan2(v.y-1.6,Math.hypot(v.x,v.z)),-.4,.35)}}
+      hy=damp(hy,ty,3,dt);hp=damp(hp,tp,3,dt);B.neck.rotation.set(hp*.35,hy*.4,0);B.head.rotation.set(hp*.65,hy*.6,0);
+      const shut=((t*.21)%1)<.012;for(const e of balls)e.scale.y=shut?.2:1}
+    tick(.001,0,null);return {mesh,tick,bones:B,books}}
+  return {clio,librarian,read}};
