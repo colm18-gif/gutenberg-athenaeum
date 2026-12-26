@@ -886,6 +886,11 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   fine book: Lecküchner's Art of the Messer (`messer-book.js`, Heidelberg Cpg 430, 1478, `assets/fight`, with its whole scan); the
   owner sent a modern translation, which is in copyright, so only the manuscript is used, and what is quoted was read off it. Six
   leaves of Talhoffer (1467, `assets/talhoffer`) on the south wall. Shelves `combat-arms`, `-sword`, `-chronicles`, `-tales`.
+  Its figures were made again on 26 December 2026 (the owner's wish: they were tubes and balls, and looked like toys) in
+  `combat-figures.js`: a German harness of about 1480 in eight pieces (`harness`), the armourer's dummy under it (`dummy`) and
+  two scholars carved in limewood (`scholar`, moved by combat-room.js), surfaces bent out of a grid with the colour and the dark
+  of the seams in the vertices. Keep them so: no plain tubes, no egg heads, no drawn eyes or mouths. A piece is made the first time it goes on, and
+  the suit in the corridor (`HOLD`) a piece a frame when a reader first comes in; `bare` is the same steel for the helmets on the bench.
 - The Alchemist's Laboratory (`alchemist-room.js`, `alchemist-room.test.cjs`, x 5200, z 300; `?room=alchemy`, `alchemist`,
   `splendor-solis`, `ripley-scroll`; 25 December 2026, the owner's wish): a workshop of about 1600, in the third bay of the same
   wall (`alchemistDoor`), under a lunette of the sun and moon and a gilt flask on a bracket. Five things to do (`WORKS`), and a roundel
