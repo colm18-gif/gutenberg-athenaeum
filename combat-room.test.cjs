@@ -10,7 +10,7 @@ const load=(file,name)=>{const c={window:{}};vm.runInNewContext(read(file),c);re
 const S=load('combat-room.js','ATHENAEUM_COMBAT_FURNISHINGS'),arrivals=load('data/new-books.js','ATHENAEUM_NEW_BOOKS'),listed=k=>arrivals.filter(e=>e[4]===k).map(e=>e[0]);
 const DOOR={x:1694,z:-12.17,yaw:Math.PI},near=THREE.TextureLoader;
 function build({kept={},shown={},calm=false}={}){
-  const warned=[],window={},store={getItem:k=>kept[k]??null,setItem:(k,v)=>{kept[k]=v}},ctx={window,console:{warn:(...a)=>warned.push(a.join(' '))},Math,Date,Float32Array,setTimeout:()=>0};vm.createContext(ctx);for(const f of ['period-finish.js','combat-room.js','late-rooms.js'])vm.runInContext(read(f),ctx);
+  const warned=[],window={},store={getItem:k=>kept[k]??null,setItem:(k,v)=>{kept[k]=v}},ctx={window,console:{warn:(...a)=>warned.push(a.join(' '))},Math,Date,Float32Array,setTimeout:()=>0};vm.createContext(ctx);for(const f of ['period-finish.js','combat-figures.js','combat-room.js','late-rooms.js'])vm.runInContext(read(f),ctx);
   const scene=new THREE.Scene(),interactables=[],notices=[],cards=[],opened=[],seats=[],pictures=[],M=()=>new THREE.MeshStandardMaterial(),player={pos:new THREE.Vector3(),radius:.42,yaw:0},canvasTexture=(draw,w=512,h=256)=>{draw(pen,w,h);return new THREE.Texture()},showNotice=n=>notices.push(n),findBook=id=>({id,title:'Book '+id,author:'Somebody'});
   const late=window.createLateRooms({THREE,MAT:{darkWood:M()},interactables,canvasTexture,showNotice,findBook,bookMaterial:M,showCard:c=>cards.push(c),openBook:(id,p)=>opened.push([id,p]),calm:()=>calm,storage:store,shown});
   const T=Object.assign(Object.create(null),THREE,{TextureLoader:function(){return {load(){}}}}),fight=[];
@@ -29,7 +29,7 @@ test('its shelves are full of books the library has, and its door, sign-post and
   const o=build();for(const g of o.r.catalogue()){assert.ok(g.books.length>=3,g.name);assert.equal(new Set(g.books.map(b=>b.id)).size,g.books.length)}
   for(const id of [...['arms','sword','chronicles','tales','challenge'].flatMap(k=>listed('combat-'+k)),...Object.values(o.r.own).flat()])assert.ok(fs.existsSync(`texts/bundled-gzip/pg${id}.txt.gz`)||fs.existsSync(`texts/pg${id}.txt`),`${id} is bundled`);
   assert.deepEqual([...listed('combat-challenge')],[378]);const c=read('long-corridor.js');assert.match(c,/COMBAT_DOOR=\{x:branchBays\('south'\)\[1\]/);assert.match(c,/if\(x===COMBAT_DOOR\.x/);assert.match(c,/works\(COMBAT_POST\.x,COMBAT_POST\.z/);
-  const order=[...read('index.html').matchAll(/startupScript\('([^']+)'\)/g)].map(m=>m[1]);assert.ok(order.indexOf('combat-room.js')<order.indexOf('late-rooms.js')&&order.indexOf('messer-book.js')>order.indexOf('fine-books.js'));
+  const order=[...read('index.html').matchAll(/startupScript\('([^']+)'\)/g)].map(m=>m[1]);assert.ok(order.indexOf('combat-figures.js')<order.indexOf('combat-room.js')&&order.indexOf('combat-room.js')<order.indexOf('late-rooms.js')&&order.indexOf('messer-book.js')>order.indexOf('fine-books.js'));
   for(const s of ["'combat-room':combatRoom&&(()=>combatRoom.enter())","['combat-room','The Fighting School']","return 'combat-room'","messerBook?.isOpen","combat:'combat-room'"])assert.ok(game.includes(s),s);
   assert.ok(read('room-ambience.js').includes("'combat-room':{beds:"));assert.ok(read('exploration.js').includes("'combat-room':['"));
 });
@@ -45,6 +45,20 @@ test('a reader can walk to everything in it, and it has two lights',()=>{
 test('the scholars go through four guards and a parry, and their hands go where the pose says',()=>{
   const o=build();assert.deepEqual([...S.GUARDS].map(g=>g[0]),['luginsland','pastei','stier','eber','cut']);let high;for(let i=0;i<4;i++){o.use('guards');o.run(1.5);if(i===0)high=o.w.uses.figures()[0].y;if(i===1)assert.ok(high-o.w.uses.figures()[0].y>.4,'the watch-tower is high and the bastion low')}
   assert.equal(o.w.uses.lessons(),0);assert.match(o.use('guards'),/Entrüsthaw/);assert.equal(o.w.uses.lessons(),1);o.run(6);o.use('guards');assert.equal(o.fight.length,1,'then LOOK opens the book')});
+
+// combat-figures.js: shaped plates and carved wood in place of tubes and balls, and light enough for a phone.
+test('the figures: every piece of the harness is sound, sits on the man, and none is heavy',()=>{
+  const F=load('combat-figures.js','createCombatFigures')({THREE}),faces=g=>g.index.count/3,sum=o=>Object.values(o).reduce((n,g)=>n+faces(g),0),box=new THREE.Box3();
+  assert.deepEqual([...F.PIECES],['feet','shins','thighs','mail','breast','arms','hands','helm']);
+  const sound=(g,name)=>{for(const k of ['position','normal','uv','color'])assert.ok(g.attributes[k]&&[...g.attributes[k].array].every(Number.isFinite),`${name} ${k}`);assert.ok(g.index.array.every(i=>i<g.attributes.position.count),name)};
+  for(const pose of [F.STAND,F.HOLD]){const all=[F.dummy(pose),...Object.values(F.harness(pose))];for(const o of all)for(const [k,g] of Object.entries(o))sound(g,k);assert.ok(all.reduce((n,o)=>n+sum(o),0)<66000);
+    const one=F.merge(all);assert.deepEqual(Object.keys(one).sort(),['mail','plain','steel','wood']);for(const [k,g] of Object.entries(one))sound(g,'merged '+k);one.steel.computeBoundingBox();box.copy(one.steel.boundingBox);assert.ok(box.min.y>-.01&&box.max.y>1.76&&box.max.y<1.86,'he stands on the ground and is a man’s height');assert.ok(Math.abs(box.min.x+box.max.x)<.02,'the same on both sides')}
+  const S=F.scholar();let n=0;for(const [k,g] of Object.entries(S)){sound(g,k);n+=faces(g)}assert.ok(n<17000,String(n));for(const k of ['thigh','shin','upper','lower']){S[k].computeBoundingBox();const b=S[k].boundingBox;assert.ok(Math.abs(b.min.y+.5)<.03&&Math.abs(b.max.y-.5)<.03,k+' is one unit long, to be stretched')}
+});
+
+test('the suit of armour in the corridor is made when a reader comes in, in a few pieces, behind its board',()=>{
+  const o=build(),post=o.scene.getObjectByName('combat-post'),worn=()=>post.children.filter(m=>m.name==='armour');assert.equal(worn().length,0,'nobody is in the corridor');
+  o.player.pos.set(1700,0,8);o.run(1);assert.equal(worn().length,4);o.run(1);assert.equal(worn().length,4,'once');assert.ok(o.interactables.some(m=>m.parent===post&&m.userData.type==='combat-door'));let lights=0;post.traverse(m=>{if(m.isLight)lights++});assert.equal(lights,0)});
 
 test('the harness goes on in one order, the axe outweighs the book, and the bag comes round',()=>{
   const o=build();for(let i=1;i<=8;i++){o.use('harness');assert.equal(o.w.uses.worn(),i)}assert.equal(o.w.uses.lessons(),1);
