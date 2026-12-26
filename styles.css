@@ -288,27 +288,74 @@ body.reader-open .now-playing button{height:26px;min-width:32px;font-size:12px}
 .word-card .wc-save:disabled{background:transparent;color:#6b4a22;cursor:default}
 #reader.tone-night .word-card{background:#262019;color:#e3d6ba;border-color:#6a5638}#reader.tone-night .old-word{text-decoration-color:rgba(196,154,90,.8)}
 #reader.tone-night .reader-foot .word-help-toggle.on{background:#c49a5a;color:#1c1813;border-color:#c49a5a}
-/* The visitors' book (visitors-book.js): the signatures and the form to sign, in the same dress as the support card. */
-#visitorsBook{position:fixed;inset:0;z-index:42;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,rgba(55,39,22,.34),rgba(5,7,6,.86));backdrop-filter:blur(6px);padding:18px}
+/* The visitors' book (visitors-book.js): a great volume bound in oxblood leather, lying open (26 December 2026, the owner's
+   wish). The signatures are on the left-hand page and the form on the right; on a narrow screen one page follows the other. */
+@font-face{font-family:'La Belle Aurore';src:url(assets/fonts/la-belle-aurore-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+#visitorsBook{--gilt:#cda052;--ink:#1c2744;--hand:'La Belle Aurore','Cormorant Garamond',Georgia,serif;--leather:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='1.5'%3E%3CfeDistantLight azimuth='50' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");position:fixed;inset:0;z-index:42;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,rgba(55,39,22,.34),rgba(5,7,6,.86));backdrop-filter:blur(6px);padding:14px}
 #visitorsBook.hidden{display:none}
-.vb-card{position:relative;width:min(640px,94vw);max-height:92vh;overflow:auto;padding:30px 34px 24px;background:linear-gradient(145deg,#281b12,#111b18 62%,#0c1210);border:1px solid #b18b51;box-shadow:0 24px 100px #000;color:#ded1b9;font-family:Georgia,serif}
-.vb-card small{color:#c9a46b;letter-spacing:.22em}.vb-card h2{font-weight:normal;font-size:30px;color:#f0dfbd;margin:8px 0 6px}.vb-card h3{font-weight:normal;color:#f0dfbd;margin:18px 0 8px;font-size:21px}
-.vb-intro{margin:0 0 10px;color:#bfae8e;font-style:italic}
-.vb-list{list-style:none;margin:0;padding:10px 14px;max-height:34vh;overflow:auto;background:#efe4c8;color:#2a1d10;border-radius:4px}
-.vb-list li{padding:8px 0;border-bottom:1px solid rgba(120,90,50,.2);display:grid;gap:2px}.vb-list li:last-child{border-bottom:0}
-.vb-list strong{color:#2c3e66;font-style:italic;font-weight:600}.vb-list q{color:#3a2a1a}.vb-list small{color:#7a5a38;letter-spacing:0;font-size:13px}.vb-list .vb-empty{font-style:italic;color:#5a4630}
-.vb-form label{display:grid;gap:4px;margin:10px 0;font-size:15px;color:#e6d6b6}.vb-form em{color:#a8987a;font-size:13px}
-.vb-form input,.vb-form select{font:inherit;font-size:16px;padding:9px 10px;border:1px solid #8a6a3e;border-radius:6px;background:#f6ecd4;color:#2a1d10;max-width:100%}
-.vb-privacy{font-size:13px;color:#a8987a;margin:8px 0 0}.vb-status{min-height:1.3em;color:#f0c27a;margin:8px 0 0}
-.vb-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.vb-signed p{font-style:italic;color:#e6c98f}.vb-signed.hidden,.vb-form.hidden{display:none}
-/* The reader's own words, and the letter to the librarian (never shown in the book). */
-.vb-letter label{display:grid;gap:4px;margin:10px 0;font-size:15px;color:#e6d6b6}.vb-letter em{color:#a8987a;font-size:13px}
-.vb-letter input,.vb-form textarea,.vb-letter textarea{font:inherit;font-size:16px;padding:9px 10px;border:1px solid #8a6a3e;border-radius:6px;background:#f6ecd4;color:#2a1d10;max-width:100%;resize:vertical}
-.vb-letter-intro{margin:0 0 6px;color:#bfae8e;font-style:italic}.vb-write-open{margin:14px 0 0;text-align:right}
-.vb-letter.hidden,.vb-write-open.hidden,.vb-list.hidden,.vb-intro.hidden{display:none}
-@media(max-width:560px){.vb-card{padding:24px 18px 18px}.vb-card h2{font-size:25px}}
-
-
+.vb-book{position:relative;width:min(1060px,100%);height:min(720px,calc(100dvh - 28px));perspective:2400px}
+.vb-card{position:absolute;inset:0;padding:24px;box-sizing:border-box;border-radius:9px;color:#2f2114;font-family:Georgia,serif;outline:0;background:linear-gradient(90deg,transparent 48%,rgba(20,3,2,.6) 49.6%,rgba(255,190,150,.1) 50%,rgba(20,3,2,.6) 50.4%,transparent 52%),radial-gradient(ellipse at 50% 40%,#8a3026,#4a1310),var(--leather);background-blend-mode:normal,multiply,normal;box-shadow:inset 0 0 0 2px #2c0a08,inset 0 0 0 7px transparent,inset 0 2px 5px rgba(255,190,150,.3),0 30px 90px #000}
+.vb-card:before{content:'';position:absolute;inset:8px;border:1px solid var(--gilt);outline:1px dotted var(--gilt);outline-offset:-5px;border-radius:5px;pointer-events:none;opacity:.85}
+.vb-brass{position:absolute;width:44px;height:44px;background:linear-gradient(135deg,#f0d493,#a97b34 45%,#6d4a1b);clip-path:path('M0 0H44Q20 20 0 44Z');border-top-left-radius:9px;z-index:1}
+.vb-brass:nth-of-type(1){left:-2px;top:-2px}.vb-brass:nth-of-type(2){right:-2px;top:-2px;transform:rotate(90deg)}.vb-brass:nth-of-type(3){right:-2px;bottom:-2px;transform:rotate(180deg)}.vb-brass:nth-of-type(4){left:-2px;bottom:-2px;transform:rotate(-90deg)}
+.vb-leaves{position:relative;height:100%;display:grid;grid-template-columns:1fr 1fr;border-radius:3px;box-shadow:-2px 1px 0 #cdb585,-3px 1px 0 #8d7345,-5px 2px 0 #d8c293,-6px 2px 0 #8d7345,2px 1px 0 #cdb585,3px 1px 0 #8d7345,5px 2px 0 #d8c293,6px 2px 0 #8d7345,0 5px 12px rgba(0,0,0,.6)}
+.vb-page{box-sizing:border-box;min-width:0;min-height:0;overflow:auto;padding:26px 34px 22px;background-color:#e9d9b3;scrollbar-width:thin;scrollbar-color:#a78a59 transparent}
+.vb-verso{display:flex;flex-direction:column;border-radius:3px 0 0 3px;background-image:linear-gradient(270deg,rgba(74,44,16,.5),rgba(74,44,16,.14) 5%,transparent 15%),radial-gradient(ellipse at 30% 40%,transparent 55%,rgba(128,84,34,.26))}
+.vb-recto{border-radius:0 3px 3px 0;background-image:linear-gradient(90deg,rgba(74,44,16,.5),rgba(74,44,16,.14) 5%,transparent 15%),radial-gradient(ellipse at 70% 40%,transparent 55%,rgba(128,84,34,.26))}
+.vb-card small{color:#75502a;letter-spacing:.2em;font-size:12px}.vb-card h2,.vb-card h3{font-family:'IM Fell English SC',Georgia,serif;font-weight:normal;color:#5c1b16;letter-spacing:.02em}
+.vb-card h2{font-size:34px;line-height:1.1;margin:8px 0 4px}.vb-card h3{margin:0 0 8px;font-size:26px;line-height:1.15;min-height:46px;padding:10px 46px 0 0;background:url(assets/quill.svg) right top/auto 54px no-repeat;border-bottom:3px double rgba(110,70,30,.5)}
+.vb-intro{margin:0;padding-bottom:10px;color:#5d452a;font-style:italic;border-bottom:3px double rgba(110,70,30,.5)}
+.vb-list{list-style:none;margin:0;padding:0 8px 0 0;flex:1 1 auto;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#a78a59 transparent}
+.vb-list li{position:relative;padding:9px 0 8px;border-bottom:1px solid rgba(110,70,30,.28);display:grid;gap:1px}.vb-list li:last-child{border-bottom:0}
+.vb-list strong,.vb-list q{font-family:var(--hand);font-weight:400;overflow-wrap:anywhere}.vb-list strong{color:var(--ink);font-size:25px;line-height:1.25;-webkit-text-stroke:.35px}.vb-list q{color:#2c1e12;font-size:20px;line-height:1.3;quotes:none}
+.vb-list li:nth-child(3n+2) :is(strong,q){color:#3a2413}.vb-list li:nth-child(4n+3) :is(strong,q){color:#173a35}.vb-list li:nth-child(odd) strong{transform:rotate(-.5deg);transform-origin:left}
+.vb-list .vb-roman :is(strong,q){font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;-webkit-text-stroke:0}
+.vb-list small{color:#6b4a28;letter-spacing:0;font-size:13px}.vb-list .vb-empty{font-style:italic;color:#5a4630}
+.vb-card label{display:grid;gap:3px;margin:9px 0;font-size:14px;color:#5d3f20}.vb-card em{color:#6f5535;font-size:13px}
+.vb-card :is(input,select,textarea){box-sizing:border-box;width:100%;max-width:100%;font-family:var(--hand);font-size:21px;line-height:1.3;padding:4px 4px 3px;border:0;border-bottom:1px solid #6b4a28;border-radius:0;background:transparent;color:var(--ink);cursor:url(assets/quill-cursor.svg) 3 48,text}
+.vb-card select{cursor:url(assets/quill-cursor.svg) 3 48,pointer;text-overflow:ellipsis}.vb-card option{font-family:Georgia,serif;font-size:16px;background:#f3e7c9;color:#2a1d10}
+.vb-card textarea{resize:vertical;line-height:30px;padding:0 4px;border-bottom:0;background:repeating-linear-gradient(transparent 0 29px,rgba(107,74,40,.75) 29px 30px) local}
+.vb-card ::placeholder{color:#7a6242;opacity:1}
+.vb-card :is(input,select,textarea):focus-visible{outline:2px solid #7c2a22;outline-offset:2px;background-color:rgba(255,248,226,.55)}
+.vb-privacy{font-size:12.5px;line-height:1.4;color:#5d452a;margin:8px 0 0}.vb-status{min-height:1.3em;color:#8a1d12;margin:6px 0 0;font-size:15px}
+.vb-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.vb-card .primary{background:#6a211b;border-color:#3d0f0c;color:#f4dca6;box-shadow:inset 0 0 0 2px #6a211b,inset 0 0 0 3px rgba(205,160,82,.75)}.vb-card .primary:hover{background:#842c24}.vb-card .ghost{color:#5a3517;border-color:#8d6a3c}.vb-card .ghost:hover{color:#2f1a08;border-color:#5a3517}
+.vb-card button:focus-visible{outline:2px solid #7c2a22;outline-offset:2px}
+.vb-signed p{font-family:var(--hand);font-size:25px;line-height:1.35;color:var(--ink);margin:0 0 14px;padding-top:62px;background:url(assets/quill.svg) left top/auto 56px no-repeat}
+.vb-letter-intro{margin:0 0 6px;color:#5d452a;font-style:italic}.vb-write-open{margin:14px 0 0}
+.vb-letter.hidden,.vb-write-open.hidden,.vb-signed.hidden,.vb-form.hidden{display:none}
+.vb-shut{position:absolute;right:26px;top:26px;width:40px;height:40px;padding:0;border:0;background:transparent;color:#5a3517;font:28px/1 Georgia,serif;cursor:pointer;z-index:2}.vb-shut:hover{color:#8a1d12}
+.vb-recto{padding-right:66px}.vb-ribbon{position:absolute;left:calc(50% - 7px);bottom:-20px;width:14px;height:64px;background:linear-gradient(90deg,#1c4136,#3f7a65 45%,#1c4136);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);filter:drop-shadow(0 2px 2px #0008)}
+/* The inkwell stands on the desk beside the book, where there is room for it. */
+.vb-inkwell{display:none}
+@media(min-width:1290px){.vb-inkwell{display:block;position:absolute;left:calc(100% + 14px);bottom:6px;width:64px;height:62px;background:radial-gradient(ellipse at 34% 34%,rgba(190,215,240,.55),transparent 32%),linear-gradient(90deg,#0d1119,#2b3546 45%,#0a0d13);border-radius:12px 12px 16px 16px/26px 26px 12px 12px;box-shadow:0 10px 18px #000a}
+  .vb-inkwell:before{content:'';position:absolute;left:15px;top:-9px;width:34px;height:12px;border-radius:4px;background:linear-gradient(90deg,#6d4a1b,#f0d493 45%,#7f5a24)}
+  .vb-inkwell:after{content:'';position:absolute;left:22px;bottom:60px;width:125px;height:174px;background:url(assets/quill.svg) center/contain no-repeat;transform:rotate(-24deg);transform-origin:8% 96%;clip-path:inset(0 0 5% 0);transition:opacity .3s}}
+#visitorsBook.vb-inking .vb-inkwell:after{opacity:0}
+/* A new signature is written while the quill crosses the page. */
+.vb-fresh :is(strong,q){animation:vb-write 1.1s .15s linear both}.vb-fresh q{animation-delay:1.3s}.vb-fresh small{animation:vb-fade .4s 2.3s both}
+.vb-fresh:after{content:'';position:absolute;left:0;bottom:calc(100% - 38px);width:58px;height:80px;background:url(assets/quill.svg) center/contain no-repeat;pointer-events:none;animation:vb-quill 2.5s .15s linear both}
+@keyframes vb-write{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% -5% -10% 0)}}@keyframes vb-fade{from{opacity:0}}
+@keyframes vb-quill{0%{left:0}44%{left:100%;transform:none}46%{left:0;transform:translateY(30px)}90%{left:100%;transform:translateY(30px);opacity:1}100%{left:100%;transform:translate(20px,-20px);opacity:0}}
+/* Opening it: the cover lifts from the right, turns on the spine and comes to rest on the left. */
+.vb-cover{display:none}
+@media(min-width:760px){
+  .vb-cover{display:block;position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left;transform-style:preserve-3d;pointer-events:none;visibility:hidden;animation:vb-turn 1s cubic-bezier(.45,.05,.4,1) both}
+  .vb-cover i{position:absolute;inset:0;backface-visibility:hidden;border-radius:3px 9px 9px 3px;background:radial-gradient(ellipse at 50% 40%,#8a3026,#4a1310),var(--leather);background-blend-mode:multiply}
+  .vb-cover i:first-child:before{content:'';position:absolute;inset:16px;border:2px solid var(--gilt);outline:1px solid var(--gilt);outline-offset:-9px;border-radius:4px}
+  .vb-cover i+i{transform:rotateY(180deg);border-radius:9px 3px 3px 9px}.vb-cover i+i:after{content:'';position:absolute;inset:24px 0 24px 24px;background:#e9d9b3}
+  .vb-cover i:first-child:after{content:'';position:absolute;left:50%;top:50%;width:150px;height:208px;transform:translate(-50%,-50%);background:var(--gilt);-webkit-mask:url(assets/quill.svg) center/contain no-repeat;mask:url(assets/quill.svg) center/contain no-repeat}
+  .vb-card{animation:vb-open 1s both}.vb-inkwell{animation:vb-fade .5s .6s both}}
+@keyframes vb-turn{0%{visibility:visible;transform:rotateY(0)}85%,99%{visibility:visible;transform:rotateY(-180deg)}100%{visibility:hidden;transform:rotateY(-180deg)}}
+@keyframes vb-open{0%,84%{clip-path:inset(-120px -40px -120px 50%)}85%,100%{clip-path:inset(-120px -40px -120px -120px)}}
+.vb-calm .vb-cover{display:none}.vb-calm :is(.vb-card,.vb-inkwell,.vb-fresh :is(strong,q,small)){animation:none}.vb-calm .vb-fresh:after{display:none}
+@media(prefers-reduced-motion:reduce){#visitorsBook .vb-cover,#visitorsBook .vb-fresh:after{display:none}#visitorsBook :is(.vb-card,.vb-inkwell,.vb-fresh :is(strong,q,small)){animation:none}}
+/* One page after the other on a narrow screen: the leather and brass stay where they are and the leaves are scrolled. */
+@media(max-width:759px){#visitorsBook{padding:8px}.vb-book{height:calc(100dvh - 16px)}.vb-card{padding:15px}.vb-card:before{inset:5px;outline:0}.vb-brass{width:32px;height:32px;clip-path:path('M0 0H32Q14 14 0 32Z')}
+  .vb-leaves{display:block;overflow:auto}.vb-page{overflow:visible;padding:22px 20px 18px;background-image:radial-gradient(ellipse at 50% 40%,transparent 60%,rgba(128,84,34,.2))}.vb-verso{display:block}.vb-list{max-height:46vh;max-height:46dvh}.vb-recto{border-top:1px solid rgba(110,70,30,.5)}
+  .vb-verso h2{font-size:29px;padding-right:34px}.vb-shut{right:17px;top:17px}.vb-ribbon{display:none}.vb-writing .vb-verso{display:none}.vb-writing .vb-recto h3{margin-top:26px}}
+@media(max-height:480px) and (min-width:760px){.vb-card{padding:16px}.vb-page{padding:14px 20px}.vb-recto{padding-right:56px}.vb-card h2{font-size:25px;margin:3px 0}.vb-verso>small{display:none}.vb-shut{right:18px;top:16px}}
+.large-text .vb-card label,.large-text .vb-privacy,.large-text .vb-list small,.large-text .vb-card em{font-size:17px}.large-text .vb-list q,.large-text .vb-card :is(input,select,textarea){font-size:25px}.large-text .vb-list strong{font-size:29px}
+.high-contrast .vb-page{background:#fff6e2}.high-contrast .vb-card{color:#17120d;--ink:#0a0f1e;--hand:Georgia,serif}.high-contrast .vb-card :is(label,em,small,.vb-privacy,.vb-intro){color:#17120d}.high-contrast .vb-list li :is(strong,q){color:#0a0f1e!important}
 
 /* The reading card, in the settings panel. */
 .card-sync{margin:14px 0 4px;padding:12px 14px;border:1px solid rgba(214,172,104,.35);border-radius:8px}.card-sync h3{margin:0 0 6px;font-size:15px;letter-spacing:.04em}.card-sync p{margin:0 0 8px;font-size:14px;line-height:1.4}.card-state{color:#7a4a14;font-weight:600;word-break:break-word}.card-actions,.card-join{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}.card-join label{flex:1 1 200px;display:flex;flex-direction:column;gap:4px;font-size:14px}.card-join input{padding:8px;border-radius:6px;border:1px solid #b89a6a;background:#fffaf0;color:#2a2118;font:15px/1.2 system-ui,sans-serif}

@@ -2183,7 +2183,13 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
 ## Services
 
 - The visitors' book's lectern (`other-readers.js`, `LECTERN`) stands on the rug's west side a few steps ahead of where
-  readers arrive (x 0, z 24, facing north), turned to them; its plaque stays on the south wall. Its open pages are aged paper and dark ink with only a faint glow (22 December 2026, the owner's wish: they glared and the names were too pale to read). The ✒ button and the pause
+  readers arrive (x 0, z 24, facing north), turned to them; its plaque stays on the south wall. Its open pages are aged paper and dark ink with only a faint glow (22 December 2026, the owner's wish: they glared and the names were too pale to read). Since 26 December 2026 (the owner's
+  wish) the book is a great volume in oxblood leather, gilt and brass, with a ribbon and a goose quill in an inkwell on the ledge
+  behind it (to the left: the sign hides the right), and the dialog is the same book lying open (`.vb-book`, `.vb-verso` the
+  signatures, `.vb-recto` the form or the letter; one page after the other under 760 px): the cover turns as it opens, a new
+  signature is written while a quill crosses the page (`vb-fresh`), and neither moves with less motion. Signatures are in La Belle
+  Aurore (Latin only: one with any other letter is set whole in the italic, `HAND`). On touch screens no field takes the cursor on
+  opening, so the keyboard does not cover the book. The ✒ button and the pause
   menu open it from anywhere, and a reader who has never signed is reminded once, six minutes in.
 - Readers may add a few words of their own to a signature (`words`, at most 200 characters, shown at once after the
   worker's filter: unsuitable words, links, email addresses and long numbers are refused; the owner's choice, 20

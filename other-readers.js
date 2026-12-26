@@ -117,7 +117,8 @@
     }
     // Once the real visitors' book is set up (visitors-book.js), the lectern shows real signatures and can be signed;
     // until then it holds the invented entries above.
-    const signed=entries();let shown=visitorsBook?[]:signed;
+    const signed=entries(),HAND='"La Belle Aurore"',handOf=text=>/[^\u0000-\u00ff\u2010-\u2026]/.test(text)?'Georgia':`${HAND},Georgia`;// a name the hand has no letters for is all in Georgia, never half and half
+    let shown=visitorsBook?[]:signed;
     // Aged paper and dark iron-gall ink (22 December 2026, the owner's wish: the pages glared and the names were pale).
     // Laid out at 640 by 400, drawn larger so that the names are sharp.
     function drawPage(c,width,height){
@@ -128,24 +129,66 @@
       {const g=c.createLinearGradient(W/2-34,0,W/2+34,0);g.addColorStop(0,'rgba(70,42,16,0)');g.addColorStop(.5,'rgba(70,42,16,.5)');g.addColorStop(1,'rgba(70,42,16,0)');c.fillStyle=g;c.fillRect(W/2-34,0,68,H)}
       c.fillStyle='#24150a';c.textAlign='center';c.font='bold 22px Georgia';c.fillText('VISITORS',W/4,40);c.fillText(visitorsBook?'— sign the book —':'— tonight —',W*.75,40);
       if(!shown.length){c.font='italic 22px Georgia';c.fillStyle='#24150a';c.fillText('Be the first to sign.',W/4,190);return}
-      c.textAlign='left';shown.slice(0,6).forEach((entry,i)=>{const x=i<3?26:W/2+22,y=86+(i%3)*104;c.font='italic bold 20px Georgia';c.fillStyle='#0d1730';c.fillText(`${entry.name}, ${entry.place}`.slice(0,30),x,y);c.font='16px Georgia';c.fillStyle='#1d1108';
+      c.textAlign='left';shown.slice(0,6).forEach((entry,i)=>{const x=i<3?26:W/2+22,y=86+(i%3)*104;const who=`${entry.name}, ${entry.place}`.slice(0,30),hand=handOf(who+entry.note);c.font=`${hand==='Georgia'?'italic bold 20px':'bold 25px'} ${hand}`;c.fillStyle='#0d1730';c.fillText(who,x,y);c.font=`${hand==='Georgia'?16:20}px ${hand}`;c.fillStyle='#1d1108';
         const note=entry.note.length>88?entry.note.slice(0,86).replace(/\s+\S*$/,'')+'…':entry.note,words=`“${note}”`.split(' ');let line='',row=0;for(const w of words){if(c.measureText(line+w).width>W/2-54){c.fillText(line,x,y+24+row*20);line='';row++}line+=w+' '}c.fillText(line,x,y+24+row*20);
-        if(entry.book){c.font='italic 14px Georgia';c.fillStyle='#4a2508';c.fillText(entry.book.length>34?entry.book.slice(0,33)+'…':entry.book,x,y+70)}});
+        if(entry.book){c.font='italic 14px Georgia';c.fillStyle='#4a2508';c.fillText(entry.book.length>34?entry.book.slice(0,33)+'…':entry.book,x,Math.max(y+70,y+43+row*20))}});
     }
     const pageMap=canvasTexture(drawPage,1024,640);pageMap.anisotropy=8;
+    const redrawPage=()=>{const canvas=pageMap?.image;if(canvas?.getContext){drawPage(canvas.getContext('2d'),canvas.width,canvas.height);pageMap.needsUpdate=true}};
+    if(typeof document!=='undefined')document.fonts?.load?.(`20px ${HAND}`).then(redrawPage,()=>{});
     if(visitorsBook){
-      visitorsBook.onChange(list=>{shown=list;const canvas=pageMap?.image;if(canvas?.getContext){drawPage(canvas.getContext('2d'),canvas.width,canvas.height);pageMap.needsUpdate=true}});
+      visitorsBook.onChange(list=>{shown=list;redrawPage()});
       setTimeout(()=>visitorsBook.refresh().catch(()=>{}),6000);
     }
     // Readers arrive at x 0, z 24 facing north: the lectern stands a few steps ahead, on the rug's west side, turned to them.
     const LECTERN={x:-2.4,z:19.6,yaw:Math.atan2(2.4,4.4)};
     const lectern=new THREE.Group();lectern.position.set(LECTERN.x,0,LECTERN.z);lectern.rotation.y=LECTERN.yaw;scene.add(lectern);collider?.(LECTERN.x+.35,LECTERN.z,1.7,1.1);
-    box(.5,1.05,.4,MAT.darkWood,0,.52,0,lectern);box(.9,.06,.7,MAT.darkWood,0,.08,0,lectern);
-    const desk=box(.86,.05,.58,MAT.darkWood,0,1.12,.02,lectern);desk.rotation.x=.32;
+    box(.5,1.05,.4,MAT.darkWood,0,.52,0,lectern);box(.95,.06,.75,MAT.darkWood,0,.08,0,lectern);
+    // The book itself (26 December 2026, the owner's wish): a great volume bound in oxblood leather, tooled in gilt with brass
+    // at its corners, lying open on the slope with a ribbon down the gutter, and behind it, on a ledge, an inkwell with a
+    // goose quill standing in it. The slope tips towards the reader; everything of the book's is in `volume`, whose y=0 is the wood.
+    const TILT=.32,volume=new THREE.Group();volume.position.set(0,1.14,.02);volume.rotation.x=TILT;lectern.add(volume);
+    const desk=box(1.3,.05,.86,MAT.darkWood,0,-.025,0,volume),lip=box(1.3,.075,.03,MAT.darkWood,0,.0125,.43,volume);
+    const HALF=.53,DEEP=.65,BOARD={half:.6,deep:.78,thick:.024};
+    // Leather: a grain of small creases, darker at the edges, with two gilt fillets and a roll of dots between them.
+    const leatherMap=canvasTexture((c,W,H)=>{
+      const rand=seeded('visitors-leather');c.fillStyle='#6a211b';c.fillRect(0,0,W,H);
+      for(let i=0;i<2600;i++){c.strokeStyle=rand()<.5?'rgba(24,5,4,.22)':'rgba(190,92,66,.13)';c.lineWidth=.6+rand();const x=rand()*W,y=rand()*H,a=rand()*6.3,l=2+rand()*6;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+Math.cos(a)*l,y+Math.sin(a)*l,x+Math.cos(a+.9)*l*1.6,y+Math.sin(a+.9)*l*1.6);c.stroke()}
+      c.strokeStyle='#c99a48';c.lineWidth=3;c.strokeRect(7,7,W-14,H-14);c.lineWidth=1.5;c.strokeRect(20,20,W-40,H-40);
+      c.fillStyle='#c99a48';for(let x=14;x<W-10;x+=9)for(const y of [13.5,H-13.5]){c.beginPath();c.arc(x,y,1.7,0,7);c.fill()}for(let y=14;y<H-10;y+=9)for(const x of [13.5,W-13.5]){c.beginPath();c.arc(x,y,1.7,0,7);c.fill()}
+    },384,512);
+    // The hall's lamps are strong and near: these are all set darker than they are to look.
+    const leather=std({map:leatherMap,color:0x5c4a48,roughness:.8}),brass=std({color:0x8a6830,roughness:.35,metalness:.55});
+    const boards=[-1,1].map(side=>box(BOARD.half,BOARD.thick,BOARD.deep,leather,side*(BOARD.half/2+.004),BOARD.thick/2,0,volume));
+    const spine=cyl(.034,.034,BOARD.deep-.004,leather,0,-.004,0,volume,14);spine.rotation.x=Math.PI/2;
+    for(const sx of [-1,1])for(const sz of [-1,1]){const x=sx*(BOARD.half+.004),z=sz*BOARD.deep/2,shape=new THREE.Shape();shape.moveTo(0,0);shape.lineTo(-sx*.1,0);shape.quadraticCurveTo(-sx*.045,-sz*.045,0,-sz*.1);shape.closePath();
+      const corner=part(new THREE.ExtrudeGeometry(shape,{depth:BOARD.thick+.008,bevelEnabled:false,curveSegments:6}),brass,x+sx*.004,BOARD.thick+.004,z+sz*.004,volume);corner.rotation.x=Math.PI/2;corner.material.side=THREE.DoubleSide;}
+    // The leaves rise out of the gutter and fall away to the fore-edge, thicker on the left: that many have signed.
+    const leaf=x=>{const u=Math.min(1,Math.abs(x)/HALF),thick=x<0?.062:.05;return BOARD.thick+.012+thick*Math.pow(Math.min(1,u/.2),.55)*(1-.42*Math.max(0,(u-.2)/.8)**1.5)};
+    const bend=(geometry,fn)=>{const p=geometry.attributes.position;for(let i=0;i<p.count;i++)p.setXYZ(i,...fn(p.getX(i),p.getY(i),p.getZ(i)));geometry.computeVertexNormals();return geometry};
+    const edgeMap=canvasTexture((c,W,H)=>{const rand=seeded('visitors-edges');c.fillStyle='#a98a52';c.fillRect(0,0,W,H);for(let y=0;y<H;y+=2){c.fillStyle=rand()<.5?`rgba(70,44,16,${(.1+rand()*.35).toFixed(2)})`:`rgba(240,214,150,${(rand()*.3).toFixed(2)})`;c.fillRect(0,y,W,1+rand())}},64,64);
+    const block=part(bend(new THREE.BoxGeometry(HALF*2,1,DEEP,48,1,1),(x,y,z)=>[x,y>0?leaf(x)-.002:BOARD.thick,z]),std({map:edgeMap,color:0x6a6050,roughness:.9}),0,0,0,volume);
     // The open pages glow very faintly, as if a reading lamp were on them; more than this washed the ink out, and so did the
     // lamps' sheen, so the paper is matt.
-    const pages=part(new THREE.PlaneGeometry(.8,.5),new THREE.MeshLambertMaterial({map:pageMap,color:0x645c4e,emissive:0xffffff,emissiveMap:pageMap,emissiveIntensity:.035}),0,1.155,.03,lectern);pages.rotation.x=-Math.PI/2+.32;
-    const pen=cyl(.006,.006,.2,colours.metal,.3,1.17,-.1,lectern,5);pen.rotation.set(Math.PI/2+.32,0,.6);
+    const pages=part(bend(new THREE.PlaneGeometry(HALF*2,DEEP,48,1),(x,y)=>[x,leaf(x),-y]),new THREE.MeshLambertMaterial({map:pageMap,color:0x645c4e,emissive:0xffffff,emissiveMap:pageMap,emissiveIntensity:.035}),0,0,0,volume);
+    // The ribbon: down the gutter, over the tail of the book and the lip of the lectern, its end hanging.
+    const RIBBON=[[-.34,.05],[.33,.05],[.375,.044],[.41,.06],[.452,.056],[.462,.02],[.44,-.1],[.4,-.23]];
+    const ribbon=part(bend(new THREE.PlaneGeometry(.03,1,1,RIBBON.length-1),(x,y)=>{const i=Math.round((.5-y)*(RIBBON.length-1)),[z,up]=RIBBON[i];return [x+.012+i*.003,up,z]}),std({color:0x173229,roughness:.75,side:THREE.DoubleSide}),0,0,0,volume);
+    // The ledge, the inkwell and the quill, upright behind the book.
+    const ledge=box(1.3,.04,.24,MAT.darkWood,0,1.27,-.5,lectern);for(const x of [-.5,.5])box(.05,.3,.16,MAT.darkWood,x,1.11,-.46,lectern);
+    const glass=std({color:0x141a24,roughness:.12,metalness:.2}),well=new THREE.Group();well.position.set(-.42,1.29,-.5);lectern.add(well);
+    const bottle=cyl(.055,.085,.09,glass,0,.045,0,well,8);cyl(.032,.05,.03,glass,0,.105,0,well,12);cyl(.044,.044,.02,brass,0,.125,0,well,16);cyl(.095,.1,.012,brass,0,.006,0,well,20);
+    const featherMap=canvasTexture((c,W,H)=>{
+      const rand=seeded('goose'),vane=(side,w)=>{c.beginPath();c.moveTo(W/2,H*.03);let y=H*.03;while(y<H*.74){const u=(y/H-.03)/.71,out=w*Math.pow(Math.sin(Math.PI*Math.min(1,.06+u*.94)),.6),split=rand()<.12&&u>.12;c.lineTo(W/2+side*out,y);if(split){c.lineTo(W/2+side*out*.55,y+H*.02);y+=H*.006;c.lineTo(W/2+side*out*.97,y+H*.012)}y+=H*.018}c.lineTo(W/2,H*.76);c.closePath();c.fill()};
+      c.clearRect(0,0,W,H);c.fillStyle='#e6dac0';vane(-1,W*.3);vane(1,W*.46);
+      c.globalCompositeOperation='source-atop';c.lineWidth=1;for(let y=-20;y<H*.8;y+=4){c.strokeStyle=`rgba(112,88,52,${(.12+rand()*.3).toFixed(2)})`;c.beginPath();c.moveTo(W/2,y+34);c.lineTo(0,y-8);c.moveTo(W/2,y+34);c.lineTo(W,y-14);c.stroke()}
+      const g=c.createLinearGradient(0,0,0,H*.5);g.addColorStop(0,'rgba(92,66,38,.6)');g.addColorStop(1,'rgba(92,66,38,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+      c.globalCompositeOperation='source-over';c.strokeStyle='#f4ead2';c.lineWidth=5;c.beginPath();c.moveTo(W/2,H*.05);c.lineTo(W/2,H*.8);c.stroke();
+    },128,512);
+    const QUILL=.66,sweep=y=>[-.13*(y/QUILL)**2-.02*y/QUILL,-.04*(y/QUILL)**2];// it leans to the left, clear of the sign, more towards its tip
+    const quill=new THREE.Group();quill.position.set(0,.07,0);quill.rotation.set(-.1,.35,.2);well.add(quill);
+    const feather=part(bend(new THREE.PlaneGeometry(.15,QUILL,2,16),(x,y)=>{const up=y+QUILL/2,[dx,dz]=sweep(up);return [x+dx,up,dz-Math.abs(x)*.25]}),std({map:featherMap,color:0x8f8672,alphaTest:.5,side:THREE.DoubleSide,roughness:.9}),0,0,0,quill);
+    const barrel=part(new THREE.CylinderGeometry(.0055,.007,.22,7),std({color:0xd8c79c,roughness:.5}),-.004,.1,0,quill);barrel.rotation.z=.05;
     let page=0;
     const bookData={type:'reader-trace',id:'visitors-book',title:'The visitors’ book',author:visitorsBook?'Signed by readers from all over the world. Add your name.':'Signed by readers who came in after dark.',action:visitorsBook?'READ & SIGN':'READ'};
     // A lit sign on a brass stand beside the lectern, so nobody walks past the book without noticing it.
@@ -166,7 +209,7 @@
     const wall=new THREE.Group();wall.position.set(4.5,0,29.7);wall.rotation.y=Math.PI;scene.add(wall);
     box(2.5,.48,.06,MAT.darkWood,0,3.05,-.68,wall);
     const plaque=part(new THREE.PlaneGeometry(2.4,.41),std({map:plaqueMap,emissive:0xffffff,emissiveMap:plaqueMap,emissiveIntensity:.6,roughness:.8}),0,3.05,-.645,wall);
-    for(const m of [pages,desk,board,sign,plaque]){m.userData=bookData;interactables.push(m)}
+    for(const m of [pages,block,...boards,spine,ribbon,desk,lip,ledge,bottle,feather,barrel,board,sign,plaque]){m.userData=bookData;interactables.push(m)}
 
     function interact(object){
       const data=object?.userData;if(data?.type!=='reader-trace')return false;
