@@ -87,7 +87,7 @@
   // Jonathan's pace: Darwin's tortoise walked sixty yards in ten minutes; a tortoise in a hurry, on a lawn, and a reader
   // with a little less time, are allowed a quarter of a metre a second.
   // The colour at the foot of the painted view, where the pasture meets it, and the sky's at its top.
-  const VIEW_FOOT=0x727949,VIEW_SKY='#98a4b0',VIEW_DIM=0xa6a6a6;// the library's exposure is set for lamplight: a painted sky is let down to suit
+  const MAHOGANY=0x46291b,VIEW_FOOT=0x727949,VIEW_SKY='#98a4b0',VIEW_DIM=0xa6a6a6;// the library's exposure is set for lamplight: a painted sky is let down to suit
   const PACE=.25,WAIT=2.5,REACH=10,STOP=1.5;
 
   window.createStHelena=function(options){
@@ -99,7 +99,7 @@
     const PILLARS=[ROOM.cx-ROOM.w/2+.25,ROOM.cx-1.3,ROOM.cx+1.3,ROOM.cx+ROOM.w/2-.25],BENCH={x:ROOM.cx-5,z:z0-3.2};
     const KEEP=25,R=26,EYE=1.72,HORIZON=.6,PANO=26;
     const wasFound=()=>{try{return storage?.getItem(FOUND_KEY)==='1'||/[?&](jonathan|tortoise)\b/.test(search)}catch(e){return false}};
-    let root=null,craft=null,time=0,lastNeeded=-1e9,bench=null,benchBook=null,lamp=null,jonathan=null;
+    let root=null,craft=null,frameWood=null,gilt=null,flameMat=null,painted=null,time=0,lastNeeded=-1e9,bench=null,benchBook=null,lamp=null,jonathan=null;
     const owned=[],ours=[],books=[],blockers=[],alive=[];
     // Jonathan's place on the lawn, which way he faces, what he is doing, and how long the reader has stood still.
     const jon={x:ROOM.cx+5,z:z0-8.5,yaw:-2.4,mode:'grazing',still:0,last:null,arrived:false};
@@ -111,9 +111,9 @@
     function block(x,z,w,d){blockers.push({minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2})}
     const card=key=>({type:'sthelena-card',key,title:CARDS[key][0],author:CARDS[key][1],action:'READ'});
     function sign(parent,text,sub,w,h,x,y,z){
-      const map=own(canvasTexture((c,W,H)=>{c.fillStyle='#eef0e6';c.fillRect(0,0,W,H);c.strokeStyle='#2c5a3e';c.lineWidth=3;c.strokeRect(7,7,W-14,H-14);
-        c.fillStyle='#1c2a20';c.textAlign='center';c.font='bold 27px Georgia';c.fillText(text,W/2,sub?50:H/2+10);if(sub){c.font='italic 19px Georgia';c.fillText(sub,W/2,82)}},620,sub?104:70));
-      return add(own(new THREE.PlaneGeometry(w,h)),std({map,emissive:0x2a3630,emissiveIntensity:.25,roughness:.9}),x,y,z,parent)}
+      const map=own(canvasTexture((c,W,H)=>{c.fillStyle='#22382d';c.fillRect(0,0,W,H);c.strokeStyle='#a98b4c';c.lineWidth=3;c.strokeRect(7,7,W-14,H-14);
+        c.fillStyle='#e2cf9c';c.textAlign='center';c.font='bold 27px Georgia';c.fillText(text,W/2,sub?50:H/2+10);if(sub){c.font='italic 19px Georgia';c.fillText(sub,W/2,82)}},620,sub?104:70));
+      return add(own(new THREE.PlaneGeometry(w,h)),std({map,roughness:.9}),x,y,z,parent)}
     const shelfBooks=(ids,key,max)=>[...new Set([...ids,...(arrivals[key]||[])])].map(id=>findBook(id)).filter(Boolean).slice(0,max);
     function catalogue(){return {groups:GROUPS.map(group=>({...group,books:shelfBooks(group.ids,group.key,group.max)})),secret:(arrivals.jonathan||[]).map(id=>findBook(id)).filter(Boolean)}}
 
@@ -124,13 +124,13 @@
     // ---------- the garden room and the lawn ----------
     function build(){
       root=new THREE.Group();root.name='st-helena';const {cx,cz,w,d,h}=ROOM;
-      let k=17;const r=()=>(k=(k*9301+49297)%233280)/233280;
+      const craft0=!!window.createIslandCamp;let k=17;const r=()=>(k=(k*9301+49297)%233280)/233280;
       const grassTex=own(canvasTexture((c,W,H)=>{c.fillStyle='#4f7a3a';c.fillRect(0,0,W,H);for(let i=0;i<1600;i++){c.fillStyle=`rgba(${40+r()*50},${90+r()*60},${30+r()*30},.5)`;c.fillRect(r()*W,r()*H,1.5,3+r()*4)}},256,256));
       grassTex.wrapS=grassTex.wrapT=THREE.RepeatWrapping;grassTex.repeat?.set?.(8,6);
       const stoneTex=own(canvasTexture((c,W,H)=>{c.fillStyle='#b9b3a4';c.fillRect(0,0,W,H);let y=0;while(y<H){const sh=26+r()*14;let x=-r()*40;while(x<W){const sw=44+r()*40,v=176+r()*30;c.fillStyle=`rgb(${v},${v-4},${v-14})`;c.fillRect(x+2,y+2,sw-4,sh-4);x+=sw}y+=sh}},256,256));
       stoneTex.wrapS=stoneTex.wrapT=THREE.RepeatWrapping;stoneTex.repeat?.set?.(3,1.2);
-      const grass=std({color:0x7a9a60,map:grassTex,roughness:1}),stone=std({color:0xd8d2c2,map:stoneTex,roughness:.95}),plaster=std({color:0xcfc6b0,roughness:.95}),
-        flags=std({color:0x8a8478,roughness:.9}),wood=MAT.darkWood||std({color:0x3a2416,roughness:.7}),white=std({color:0xf0ece0,roughness:.8});
+      const grass=std({color:0x7a9a60,map:grassTex,roughness:1}),stone=std({color:0xd8d2c2,map:stoneTex,roughness:.95}),plaster=std({color:craft0?0x87977f:0xcfc6b0,roughness:.95}),
+        flags=std({color:0x8a8478,roughness:.9}),wood=MAT.darkWood||std({color:0x3a2416,roughness:.7}),white=std({color:craft0?0x8f8a7b:0xf0ece0,roughness:.8});
       // Ground: the lawn, a little wider than the walking (the grass itself is grown in `growLawn`), and the garden room's flagstones.
       craft=window.createIslandCamp?.({THREE,canvasTexture,own,seed:1882})||null;if(!craft)box(LAWN.w+6,.3,LAWN.d+6,grass,cx,-.15,z0-LAWN.d/2,root);box(w,.3,d,flags,cx,-.149,cz,root);
       // Walls: west, east and south, stone outside and plaster within; the north side open, on four pillars.
@@ -140,16 +140,16 @@
       box(w+.6,.35,d+.6,white,cx,h+.17,cz,root);box(w+.8,.08,d+.8,stone,cx,h+.38,cz,root);
       // Inside: the sign, the shelves on the side walls, the pictures, the table with the bottle home.
       mark(sign(root,'ST HELENA','Plantation House, in the middle of the island',2.6,.42,cx,2.55,z1-.2),card('sign')).rotation.y=Math.PI;
-      const {groups}=catalogue(),geometry=own(new THREE.BoxGeometry(.62,.86,.12)),ROWS=[1.05,1.95],length=3.4;
+      const {groups}=catalogue(),geometry=own(new THREE.BoxGeometry(.62,.86,.12)),ROWS=[1.05,1.95],length=2.7,sz=cz+.6;
       for(const group of groups){
         const per=group.books.length>3?Math.ceil(group.books.length/2):Math.max(1,group.books.length),step=Math.min(1.0,(length-.3)/Math.max(1,per));
         const side=group.wall==='west'?1:-1,sx=group.wall==='west'?x0+.32:x1-.32,yaw=side*Math.PI/2;
-        group.books.forEach((book,i)=>{const row=i<per?0:1,n=row?group.books.length-per:per,col=row?i-per:i,offset=(col-(n-1)/2)*step;placeBook(book,{x:sx,y:ROWS[row],z:cz+.2+offset,yaw},geometry,group.key)});
-        const rows=group.books.length>per?ROWS:ROWS.slice(0,1);for(const y of rows)box(.34,.05,length,wood,sx-side*.02,y-.46,cz+.2,root);block(sx,cz+.2,.7,length+.2);
-        const label=sign(root,group.name,group.sub,2.2,.36,group.wall==='west'?x0+.2:x1-.2,rows.at(-1)+.66,cz+.2);label.rotation.y=yaw;mark(label,card(group.key));
+        group.books.forEach((book,i)=>{const row=i<per?0:1,n=row?group.books.length-per:per,col=row?i-per:i,offset=(col-(n-1)/2)*step;placeBook(book,{x:sx,y:ROWS[row],z:sz+offset,yaw},geometry,group.key)});
+        const rows=group.books.length>per?ROWS:ROWS.slice(0,1);if(craft)bookcase(side>0?x0+.19:x1-.19,sz,side,length,rows.length);else for(const y of rows)box(.34,.05,length,wood,sx-side*.02,y-.46,sz,root);block(sx,sz,.7,length+.2);
+        const label=sign(root,group.name,group.sub,1.75,.29,group.wall==='west'?x0+.56:x1-.56,rows.at(-1)+.615,sz);label.rotation.y=yaw;mark(label,card(group.key));
       }
-      hang('governor',cx-2.45,1.85,z1-.2,Math.PI,1.05);hang('jonathan',cx+2.45,1.85,z1-.2,Math.PI,.9);
-      hang('longwood',x0+.2,2.6,cz-1.75,Math.PI/2,.7);hang('dwelling',x1-.2,2.6,cz-1.75,-Math.PI/2,.75);
+      hang('governor',cx-2.45,1.98,z1-.2,Math.PI,1.05);hang('jonathan',cx+2.45,2.06,z1-.2,Math.PI,.9);
+      hang('longwood',x0+.21,1.72,cz-1.4,Math.PI/2,.82);hang('dwelling',x1-.21,1.72,cz-1.4,-Math.PI/2,.82);
       hang('ladder',cx-1.15,1.3,z1-.2,Math.PI,.42);hang('space',cx+1.15,1.3,z1-.2,Math.PI,.62);
       // The Sentinel's page of letters of 3 December 2026, framed over the table between Jacob's Ladder and the island from space.
       {const paper=own(canvasTexture((c,W,H)=>{c.fillStyle='#f2eee3';c.fillRect(0,0,W,H);c.fillStyle='#1b1b1b';c.textAlign='center';
@@ -161,28 +161,33 @@
           c.fillStyle='#1b1b1b';c.font=`${Math.round(W*.04)}px Georgia`;c.fillText('Colm O’Connor, Librarian',W*.08,H*.965)},512,720));
         const g=new THREE.Group();g.position.set(cx,1.7,z1-.2);g.rotation.y=Math.PI;root.add(g);const data={...card('sentinel'),type:'sthelena-sentinel',action:'READ THE LETTER'};
         // The drawn page stands in until the cutting itself (the letter as printed) has loaded.
-        const sheet=std({map:paper,roughness:.9});mark(box(.62,.9,.04,MAT.darkWood||std({color:0x2c1c12,roughness:.6}),0,0,0,g),data);mark(add(own(new THREE.PlaneGeometry(.54,.82)),sheet,0,0,.025,g),data);
+        const sheet=std({map:paper,roughness:.9});mark(box(.62,.9,.04,framing(),0,0,0,g),data);if(craft)box(.565,.845,.047,gilding(),0,0,0,g);mark(add(own(new THREE.PlaneGeometry(.54,.82)),sheet,0,0,.025,g),data);
         try{new THREE.TextureLoader().load(`${pictures}${SENTINEL.file}-wall.jpg`,texture=>{if(!root)return texture.dispose?.();texture.colorSpace=THREE.SRGBColorSpace;own(texture);sheet.map=texture;sheet.needsUpdate=true})}catch(e){}}
       // Cards on the walls by the pillars: the island's history, small brass plates.
-      const plate=(key,x,z,yaw)=>{const p=add(own(new THREE.PlaneGeometry(.42,.26)),std({color:0xb08d3a,metalness:.6,roughness:.4}),x,1.45,z,root);p.rotation.y=yaw;mark(p,card(key))};
-      plate('found',x0+.19,cz+1.85,Math.PI/2);plate('napoleon',x0+.19,cz-1.05,Math.PI/2);plate('africans',x1-.19,cz+1.85,-Math.PI/2);plate('boers',x1-.19,cz-1.05,-Math.PI/2);
+      const plate=(key,x,y,line,years)=>{const map=own(canvasTexture((c,W,H)=>{const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#80662f');g.addColorStop(.5,'#957840');g.addColorStop(1,'#705626');c.fillStyle=g;c.fillRect(0,0,W,H);c.strokeStyle='#5b431c';c.lineWidth=3;c.strokeRect(9,9,W-18,H-18);
+          c.fillStyle='#160d02';for(const [px,py] of [[20,20],[W-20,20],[20,H-20],[W-20,H-20]]){c.beginPath();c.arc(px,py,4,0,7);c.fill()}c.textAlign='center';c.font='bold 36px Georgia';c.fillText(line,W/2,H*.47);c.font='italic 32px Georgia';c.fillText(years,W/2,H*.72)},384,176));
+        const p=add(own(new THREE.PlaneGeometry(.48,.22)),std({map,metalness:.25,roughness:.5}),x,y,z1-.205,root);p.rotation.y=Math.PI;mark(p,card(key))};
+      plate('found',cx-2.75,1.2,'FOUND','1502 and 1659');plate('napoleon',cx-2.12,1.2,'NAPOLEON','1815 to 1840');plate('africans',cx-1.15,1.95,'RUPERT’S VALLEY','from 1840');plate('boers',cx+1.15,1.95,'BOER PRISONERS','1900 to 1902');
+      if(craft)furnishRoom();
       buildTable(cx,cz+.55,wood);buildLawn(wood,white,r);buildView();
       // The hazy sun, low in the west, and the lamp in the garden room.
       const sun=new THREE.DirectionalLight(0xfff0d8,1.05);sun.position.set(cx-30,14,cz-10);sun.target.position.set(cx,0,cz-4);root.add(sun);root.add(sun.target);
-      lamp=new THREE.PointLight(0xffd9a0,.7,9,2);lamp.position.set(cx,2.4,cz+.4);root.add(lamp);
+      lamp=new THREE.PointLight(0xffd9a0,.7,9,2);lamp.position.set(cx,craft?2.2:2.4,craft?cz-.85:cz+.4);root.add(lamp);
       if(wasFound())leaveBook();
-      placeVisitorsBook?.({parent:root,x:cx+2.2,z:cz+1.4,mark,own});
+      placeVisitorsBook?.({parent:root,x:cx+2.2,z:cz+1.4,mark,own,rotation:Math.PI,...craft?{wood:std({color:MAHOGANY,roughness:.7})}:{}});
       scene.add(root);
     }
     function placeBook(book,spot,geometry,shelf,parent=root){
       const mesh=add(geometry,own(bookMaterial(book)),spot.x,spot.y,spot.z,parent);mesh.rotation.order='YXZ';mesh.rotation.y=spot.yaw||0;mesh.rotation.x=spot.tilt??-.08;
       mesh.userData={type:'book',book,loaded:false,sthelena:true,shelf,home:{position:mesh.position.clone(),quaternion:mesh.quaternion.clone(),parent}};
       interactables.push(mesh);ours.push(mesh);books.push(mesh);return mesh}
+    const paint=()=>painted||=own(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.88,side:THREE.DoubleSide}));
+    const framing=()=>craft?frameWood||=std({color:MAHOGANY,roughness:.6}):MAT.darkWood||std({color:0x2c1c12,roughness:.6}),gilding=()=>gilt||=std({color:0x8a7040,metalness:.25,roughness:.5});
     // A framed picture from assets/pictures: a mount until the picture arrives, then the picture at its own shape.
     function hang(key,x,y,z,yaw,width){
       const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=yaw;root.add(g);const p=PICTURES[key],height=width*p.ratio;
       const data={type:'sthelena-picture',picture:key,title:p.title,author:CARDS[p.card][1],action:'LOOK CLOSELY'};
-      const frame=mark(box(width+.1,height+.1,.04,MAT.darkWood||std({color:0x2c1c12,roughness:.6}),0,0,0,g),data);
+      const frame=mark(box(width+.1,height+.1,.04,framing(),0,0,0,g),data);if(craft)box(width+.035,height+.035,.047,gilding(),0,0,0,frame);
       const mat=std({color:0x9a927f,roughness:.9}),sheet=mark(add(own(new THREE.PlaneGeometry(width,height)),mat,0,0,.025,g),data);
       try{new THREE.TextureLoader().load(`${pictures}${p.file}-wall.jpg`,texture=>{if(!root)return texture.dispose?.();texture.colorSpace=THREE.SRGBColorSpace;own(texture);mat.map=texture;mat.color?.set?.(0xd8d4c8);mat.needsUpdate=true;
         const image=texture.image;if(image?.width&&image?.height){const k=image.height/image.width/p.ratio;sheet.scale.y=k;frame.scale.y=(height*k+.1)/(height+.1)}})}catch(e){}
@@ -190,13 +195,13 @@
     // The table with a lamp and the bottle home, and two chairs that are the library's seats.
     function buildTable(x,z,wood){
       const g=new THREE.Group();g.position.set(x,0,z);root.add(g);
-      box(1.5,.05,.85,wood,0,.76,0,g);for(const [lx,lz] of [[-.66,-.36],[.66,-.36],[-.66,.36],[.66,.36]])box(.06,.75,.06,wood,lx,.375,lz,g);
-      add(own(new THREE.CylinderGeometry(.06,.05,.18,12,1,true)),std({color:0xfff4d6,emissive:0xffc070,emissiveIntensity:1.3,transparent:true,opacity:.8}),-.5,.88,-.1,g);
+      if(craft)craftTable(g);else{box(1.5,.05,.85,wood,0,.76,0,g);for(const [lx,lz] of [[-.66,-.36],[.66,-.36],[-.66,.36],[.66,.36]])box(.06,.75,.06,wood,lx,.375,lz,g);
+      add(own(new THREE.CylinderGeometry(.06,.05,.18,12,1,true)),std({color:0xfff4d6,emissive:0xffc070,emissiveIntensity:1.3,transparent:true,opacity:.8}),-.5,.88,-.1,g)}
       const glass=std({color:0xd9efe6,transparent:true,opacity:.22,roughness:.05,metalness:.1,depthWrite:false}),exit={type:'sthelena-exit',title:'Back to the Long Corridor',author:'Into the bottle, and out again on the shelf in the Long Corridor, towards the Grand Hall.',action:'RETURN'};
       const b=new THREE.Group();b.position.set(.3,.88,0);g.add(b);const body=add(own(new THREE.CylinderGeometry(.085,.085,.38,18,1,true)),glass,0,0,0,b);body.rotation.z=Math.PI/2;
       const neck=add(own(new THREE.CylinderGeometry(.028,.032,.12,10,1,true)),glass,-.25,0,0,b);neck.rotation.z=Math.PI/2;add(own(new THREE.CylinderGeometry(.026,.022,.05,10)),std({color:0x9a7448,roughness:.9}),-.33,0,0,b).rotation.z=Math.PI/2;
       const hull=box(.12,.022,.035,std({color:0x3b2414,roughness:.6}),-.04,-.03,0,b);box(.003,.1,.003,std({color:0x5a3a1e}),-.04,.02,0,b);add(own(new THREE.PlaneGeometry(.05,.05)),std({color:0xf1e9d4,side:THREE.DoubleSide}),-.04,.02,.003,b);
-      box(.4,.03,.12,wood,0,-.1,0,b);
+      box(.4,.03,.12,craft?framing():wood,0,-.1,0,b);
       const plateTex=own(canvasTexture((c,W,H)=>{c.fillStyle='#caa15a';c.fillRect(0,0,W,H);c.strokeStyle='#6b4d22';c.lineWidth=4;c.strokeRect(5,5,W-10,H-10);c.fillStyle='#2b1d0e';c.textAlign='center';
         c.font='bold 26px Georgia';c.fillText('THE LONG CORRIDOR',W/2,40);c.font='italic 18px Georgia';c.fillText('towards the Grand Hall',W/2,68)},400,86));
       const label=add(own(new THREE.PlaneGeometry(.34,.075)),std({map:plateTex,roughness:.5,metalness:.3}),0,-.1,-.065,b);label.rotation.y=Math.PI;
@@ -208,9 +213,73 @@
       for(const part of [body,neck,hull,label,...signParts])mark(part,exit);
       block(x,z,1.7,1.05);
       for(const side of [-1,1]){const chair=new THREE.Group();chair.position.set(x+side*1.1,0,z);chair.rotation.y=side*Math.PI/2;root.add(chair);
-        const parts=[box(.44,.04,.42,wood,0,.46,0,chair),box(.44,.55,.035,wood,0,.8,.2,chair)];for(const [lx,lz] of [[-.19,-.18],[.19,-.18],[-.19,.18],[.19,.18]])box(.035,.46,.035,wood,lx,.23,lz,chair);
+        const parts=craft?[craftChair(chair)]:[box(.44,.04,.42,wood,0,.46,0,chair),box(.44,.55,.035,wood,0,.8,.2,chair)];if(!craft)for(const [lx,lz] of [[-.19,-.18],[.19,-.18],[-.19,.18],[.19,.18]])box(.035,.46,.035,wood,lx,.23,lz,chair);
         block(x+side*1.1,z,.5,.5);registerSeat?.(parts,chair,new THREE.Vector3(0,1.18,-.05),side*Math.PI/2,{title:'A chair at the table',author:'Sit in the garden room and read one of the island’s books.',bookIds:books.map(b=>b.userData.book.id)});for(const part of parts)ours.push(part)}
     }
+    // The garden room furnished by hand (26 December 2026, the owner's wish: it was bare white boxes and black sticks): a painted
+    // dado and cornice on green walls, a boarded ceiling, worn flags and a rush mat, pots of fern between the pillars, blinds rolled
+    // up over them, and the lantern that is the room's one lamp.
+    function furnishRoom(){
+      const {cx,cz,w,d,h}=ROOM,CREAM=0x9f9a86,LIGHT=0xaaa591,TRIM=0x8b8774,wx=w/2-.186,wz=z1-.186,k=craft.kit(cx,0,cz),P={wear:.0015};
+      // The dado stops at the bookcases; the cornice goes all round.
+      const run=(y,hh,out,colour)=>{const l=y<1?1.32:d-.2;for(const s of [-1,1])k.plank(cx+s*(wx-out/2),y,y<1?z0+.1+l/2:cz-.02,out,hh,l,{...P,colour});k.plank(cx,y,wz-out/2,w-.36,hh,out,{...P,colour})};
+      run(.09,.18,.05,TRIM);run(.47,.62,.018,CREAM);run(.8,.05,.055,LIGHT);run(.845,.035,.035,TRIM);run(h-.05,.1,.13,LIGHT);run(h-.13,.07,.07,TRIM);
+      // Raised panels along the dado of the south wall, and dentils under the cornice.
+      for(let i=0;i<8;i++){const x=cx-2.94+i*.84;k.plank(x,.47,wz-.022,.68,.44,.012,{...P,colour:TRIM});k.plank(x,.47,wz-.028,.6,.36,.016,{...P,colour:LIGHT})}
+      for(let i=0;i<46;i++)k.plank(cx-3.24+i*.144,h-.118,wz-.085,.06,.05,.05,{...P,colour:LIGHT});
+      // The beam over the pillars, and the blinds of split cane rolled up under it.
+      k.plank(cx,h-.06,z0,w-.3,.12,.34,{...P,colour:LIGHT});
+      for(const [a,b] of [[0,1],[1,2],[2,3]]){const m=(PILLARS[a]+PILLARS[b])/2,l=PILLARS[b]-PILLARS[a]-.44;k.pole([[m-l/2,h-.2,z0+.02],[m,h-.21,z0+.02],[m+l/2,h-.2,z0+.02]],.062,{sides:9,colour:(u,v)=>{const t=.8+.2*Math.sin(u*70);return [.36*t,.27*t,.14*t]},wobble:.05,cut:0x7d6a45});for(const e of [-.32,.32])k.pole([[m+e*l,h-.12,z0-.05],[m+e*l,h-.29,z0+.02],[m+e*l,h-.12,z0+.09]],.008,{sides:4,colour:0x5c4a30,wobble:0})}
+      // The lantern: brass and glass, on a chain.
+      const lx=cx,ly=2.3,lzz=cz-.85,BRASS=0x6f5729;k.pole([[lx,h-.02,lzz],[lx,ly+.24,lzz]],.008,{sides:5,colour:BRASS,wobble:0});k.lathe(lx,ly,lzz,[[0,.26],[.03,.24],[.035,.2],[.11,.15],[.115,.13],[.1,.13]],BRASS,{sides:6,plain:true});k.lathe(lx,ly,lzz,[[.09,-.13],[.095,-.15],[.05,-.17],[.02,-.2],[0,-.21]],BRASS,{sides:6,plain:true});
+      for(let i=0;i<6;i++){const a=i*Math.PI/3;k.pole([[lx+Math.cos(a)*.088,ly-.14,lzz+Math.sin(a)*.088],[lx+Math.cos(a)*.105,ly+.14,lzz+Math.sin(a)*.105]],.006,{sides:4,colour:BRASS,wobble:0})}
+      const glow=add(own(new THREE.CylinderGeometry(.098,.082,.27,6,1,true)),own(new THREE.MeshBasicMaterial({color:0xffd795,transparent:true,opacity:.17,side:THREE.DoubleSide,depthWrite:false})),lx,ly,lzz,root);glow.raycast=()=>{};flame(root,lx,ly-.06,lzz,1.2);
+      // Fern in pots of red clay, out on the lawn against the end pillars.
+      for(const px of [PILLARS[0],PILLARS[3]]){const z=z0-.52;k.lathe(px,0,z,[[.13,0],[.15,.02],[.2,.3],[.235,.31],[.235,.37],[.2,.37],[.19,.33],[0,.33]],0x5c3828,{sides:20,plain:true});
+        for(let i=0;i<20;i++){const a=i*2.4,l=.56+.22*((i*5)%7)/6,o=.45+.5*(i/20),D=[Math.cos(a)*o,1,Math.sin(a)*o],n=Math.hypot(...D),at=t=>[px+D[0]/n*l*t+Math.cos(a)*.16*t*t,.33+D[1]/n*l*t-.34*t*t*o,z+D[2]/n*l*t+Math.sin(a)*.16*t*t];
+          for(let j=1;j<15;j++){const t=j/15,p=at(t),len=.17*Math.sin(Math.PI*(.12+.8*t));for(const s of [-1,1])k.blade(p,[-Math.sin(a)*s+Math.cos(a)*.5,.1,Math.cos(a)*s+Math.sin(a)*.5],len,.017,.25,0x2c4424,0x587238,1)}k.pole([at(0),at(.5),at(1)],.004,{sides:3,colour:0x5d5a34,wobble:0})}block(px,z,.44,.44)}
+      const built=k.mesh(root,[paint(),paint()]);built.name='st-helena-panelling';built.raycast=()=>{};
+      // Ceiling boards; flags, worn and laid by hand; and the mat.
+      let g=41;const n=()=>(g=g*16807%2147483647)/2147483647;
+      const flat=(map,ww,dd,x,y,z,down)=>{const m=add(own(new THREE.PlaneGeometry(ww,dd)),std({map,color:0xb4b2ac,roughness:.95}),x,y,z,root);m.rotation.x=down?Math.PI/2:-Math.PI/2;m.raycast=()=>{};return m};
+      const wash=(c,W,H,many,a)=>{for(let i=0;i<many;i++){const x=n()*W,y=n()*H,R=20+n()*90,f=c.createRadialGradient(x,y,1,x,y,R);f.addColorStop(0,n()>.5?`rgba(40,34,24,${a})`:`rgba(230,222,196,${a})`);f.addColorStop(1,'rgba(130,120,100,0)');c.fillStyle=f;c.fillRect(x-R,y-R,R*2,R*2)}};
+      flat(own(canvasTexture((c,W,H)=>{const rows=22;for(let i=0;i<rows;i++){const y=i*H/rows,v=n()*10;c.fillStyle=`rgb(${128+v},${124+v},${108+v})`;c.fillRect(0,y,W,H/rows);c.fillStyle='rgba(38,34,26,.55)';c.fillRect(0,y,W,1.6);c.fillStyle='rgba(235,230,210,.25)';c.fillRect(0,y+2,W,1);for(let j=0;j<16;j++){c.fillStyle='rgba(60,52,38,.09)';c.fillRect(n()*W,y+n()*H/rows,40+n()*160,1)}}wash(c,W,H,30,.07)},1024,640)),w-.3,d-.1,cx,h-.012,cz,true).material.color?.setRGB?.(1.02,1.25,1.7);
+      const slabs=flat(own(canvasTexture((c,W,H)=>{c.fillStyle='#3f3a31';c.fillRect(0,0,W,H);let y=0,row=0;while(y<H){const sh=H/6;let x=-(row%2)*90-n()*40;while(x<W){const sw=120+n()*90,v=n()*26-13,m=n()*8;c.fillStyle=`rgb(${116+v+m},${109+v},${96+v-m})`;c.beginPath();c.moveTo(x+3+n()*3,y+2+n()*2);c.lineTo(x+sw-3-n()*3,y+2+n()*2);c.lineTo(x+sw-2-n()*2,y+sh-3-n()*2);c.lineTo(x+2+n()*3,y+sh-3-n()*2);c.fill();
+          for(let i=0;i<70;i++){c.fillStyle=n()>.5?'rgba(50,42,30,.16)':'rgba(226,216,190,.14)';c.fillRect(x+4+n()*(sw-10),y+4+n()*(sh-9),1+n()*3,1+n()*2)}x+=sw}y+=sh;row++}wash(c,W,H,40,.1);
+          const worn=c.createRadialGradient(W/2,H*.12,10,W/2,H*.12,W*.4);worn.addColorStop(0,'rgba(222,212,186,.16)');worn.addColorStop(1,'rgba(222,212,186,0)');c.fillStyle=worn;c.fillRect(0,0,W,H)},1024,640)),w,d+.08,cx,.006,cz-.04);slabs.name='st-helena-flags';
+      flat(own(canvasTexture((c,W,H)=>{c.fillStyle='#75643f';c.fillRect(0,0,W,H);const q=9;for(let y=0;y<H;y+=q)for(let x=0;x<W;x+=q*2){const o=(y/q)%2*q,v=n()*26;c.fillStyle=`rgb(${132+v},${113+v},${72+v*.7})`;c.beginPath();c.ellipse(x+o+q,y+q/2,q*.98,q*.4,.14*((y/q)%2?1:-1),0,7);c.fill()}c.strokeStyle='rgba(38,62,48,.75)';for(const [i,l] of [[26,12],[46,3]]){c.lineWidth=l;c.strokeRect(i,i,W-i*2,H-i*2)}wash(c,W,H,24,.08)},768,448)),3.1,1.75,cx,.012,cz+.5).name='st-helena-mat';
+      craft.shade([[cx,cz+.55,.95,.6,.9],[cx-1.1,cz+.55,.34,.34,.7],[cx+1.1,cz+.55,.34,.34,.7],[cx+2.2,cz+1.4,.6,.45,.8]],root,.02,[.004,.003,.002]);
+      craft.shade([[PILLARS[0],z0-.52,.4,.4,.8],[PILLARS[3],z0-.52,.4,.4,.8]],root,.014,[.003,.006,.002])}
+    // A drawn flame; it gives no light of its own.
+    function flame(parent,x,y,z,s=1){const f=add(own(new THREE.SphereGeometry(.012*s,8,8)),flameMat||=own(new THREE.MeshBasicMaterial({color:0xffe2a4})),x,y,z,parent);f.scale.set(1,2.6,1);f.raycast=()=>{}}
+    // A bookcase of mahogany against a side wall: cupboards below, the books face out, a frieze for its name and a cornice.
+    function bookcase(wall,z,side,length,rows){
+      const k=craft.kit(wall,0,z),P={wear:.0015},M=MAHOGANY,D=0x38201a,top=rows>1?2.41:1.51,X=o=>wall+side*o,L=length+.06,put=(o,y,zz,dd,hh,ll,colour=M)=>k.plank(X(o),y,z+zz,dd,hh,ll,{...P,colour});
+      put(.012,top/2+.15,0,.018,top+.3,L,0x2e1c14);put(.2,.05,0,.4,.1,L+.04,D);put(.19,.33,0,.36,.46,L);put(.2,.578,0,.42,.036,L+.05);if(rows>1)put(.18,1.478,0,.32,.036,L);
+      for(const e of [-1,1]){put(.18,top/2+.28,e*(L/2-.02),.34,top-.55,.04);put(.35,top/2+.28,e*(L/2-.045),.02,top-.55,.09,D)}
+      put(.18,top+.02,0,.34,.04,L);put(.18,top+.19,0,.34,.32,L);put(.2,top+.36,0,.42,.035,L+.08);put(.21,top+.39,0,.47,.035,L+.13,D);
+      for(let i=0;i<4;i++){const zz=(i-1.5)*(L-.14)/4;put(.374,.33,zz,.012,.38,.6,D);put(.38,.33,zz,.016,.29,.51);k.lathe(X(.395),.33,z+zz+(i%2?-.23:.23),[[0,-.014],[.012,-.01],[.014,0],[.012,.01],[0,.014]],0xa98a4a,{sides:8,plain:true})}
+      if(rows<2){ // On the lower case: a brass telescope on its stand, and a jar.
+        const y=top+.408,b=0x7a5f30;k.lathe(X(.2),y,z+.75,[[.07,0],[.075,.02],[.13,.1],[.145,.18],[.12,.27],[.07,.31],[.065,.34],[.075,.35],[.08,.37],[.05,.4],[.015,.415],[.02,.44],[0,.45]],(u,v)=>{const a=Math.sin(u*Math.PI*8)*Math.sin(v*19),t=a>.35?1:0;return t?[.05,.08,.2]:[.42,.45,.45]},{sides:32,plain:true});
+        const pt=(t,o=0)=>[X(.2),y+.3+t*.16,z-.45+t*.42+o];k.pole([pt(-1),pt(-.3)],.036,{sides:14,colour:b,wobble:0,cut:0x2a2a2a});k.pole([pt(-.32),pt(.35)],.03,{sides:14,colour:0x54301f,wobble:0});k.pole([pt(.33),pt(.7)],.024,{sides:14,colour:b,wobble:0});k.pole([pt(.7),pt(1)],.019,{sides:12,colour:b,wobble:0,cut:0x2a2a2a});
+        k.pole([[X(.2),y+.3,z-.45],[X(.2),y+.17,z-.45]],.014,{sides:8,colour:b,wobble:0});for(let i=0;i<3;i++){const a=i*2.094+.5;k.pole([[X(.2),y+.18,z-.45],[X(.2)+Math.cos(a)*.08,y+.12,z-.45+Math.sin(a)*.08],[X(.2)+Math.cos(a)*.15,y+.006,z-.45+Math.sin(a)*.15]],.009,{sides:6,colour:b,wobble:0})}}
+      const m=k.mesh(root);m.name='st-helena-bookcase';m.raycast=()=>{};return m}
+    // The table's legs, and the chairs', turned; on the table a candle under a glass against the wind.
+    function craftTable(g){
+      const k=craft.kit(),M=MAHOGANY,P={wear:.0015};k.plank(0,.768,0,1.5,.034,.85,{...P,colour:0x4c2d1e});k.plank(0,.744,0,1.45,.016,.8,{...P,colour:0x3a2217});
+      for(const s of [-1,1]){k.plank(0,.68,s*.35,1.3,.11,.022,{...P,colour:M});k.plank(s*.66,.68,0,.022,.11,.68,{...P,colour:M})}
+      for(const x of [-.66,.66])for(const z of [-.35,.35]){k.plank(x,.68,z,.062,.13,.062,{...P,colour:M});k.lathe(x,0,z,[[.012,0],[.02,.02],[.018,.05],[.024,.08],[.017,.1],[.022,.3],[.03,.5],[.024,.53],[.034,.56],[.026,.59],[.032,.62]],M,{sides:12,plain:true})}
+      const y=.785,x=-.5,z=-.1;k.lathe(x,y,z,[[.065,0],[.068,.008],[.05,.018],[.016,.03],[.013,.06],[.02,.07],[.014,.08],[.03,.092],[.015,.1],[.012,.098]],0xa98a4a,{sides:16,plain:true});k.pole([[x,y+.09,z],[x,y+.17,z]],.011,{sides:9,colour:0xb5aa8c,wobble:.04,cut:0xb5aa8c});
+      const m=k.mesh(g);m.name='st-helena-table';m.raycast=()=>{};flame(g,x,y+.195,z);
+      const shade=add(own(new THREE.CylinderGeometry(.045,.058,.24,18,1,true)),std({color:0xd9efe6,transparent:true,opacity:.16,roughness:.05,depthWrite:false,side:THREE.DoubleSide}),x,y+.135,z,g);shade.raycast=()=>{}}
+    function craftChair(g){
+      const k=craft.kit(0,.46,0),M=0x4a2c1e,P={wear:.0015};
+      for(const x of [-.19,.19]){k.lathe(x,0,-.17,[[.011,0],[.018,.02],[.014,.05],[.019,.25],[.023,.36],[.018,.38],[.024,.41],[.022,.44]],M,{sides:10,plain:true});k.pole([[x,0,.29],[x,.2,.21],[x,.45,.185],[x*1.02,.7,.21],[x*1.05,.98,.3]],v=>.017+.004*Math.sin(v*3.1),{sides:8,colour:M,wobble:0,cut:M});k.plank(x,.43,0,.028,.055,.36,{...P,colour:M})}
+      for(const z of [-.17,.185])k.plank(0,.43,z,.38,.055,.028,{...P,colour:M});
+      // The rails of the back, curved to the sitter, and a cushion of faded green stuff.
+      const rail=(y,hh,z,t)=>k.grid(10,6,(u,v)=>{const a=(u-.5)*2,q=v*6,c=[[0,0],[1,0],[1,1],[0,1],[0,1],[0,0],[0,0]][Math.round(q)];return [a*.225,y+(c[1]-.5)*hh+(c[1]?.012*(1-a*a):0),z+.035*(1-a*a)+c[0]*t]},()=>[.155,.07,.035],{uv:(u,v)=>[v*.2,u*.4]});rail(.93,.105,.27,.022);rail(.7,.035,.195,.018);
+      k.grid(14,14,(u,v)=>{const a=(u-.5)*2,b=(v-.5)*2,e=Math.max(0,(1-a**6)*(1-b**6));return [a*.205,.455+.05*Math.sqrt(e)+.006*e*(1-a*a)*(1-b*b),-b*.185]},(u,v)=>{const t=(Math.floor(u*14)%2?.82:1);return [.1*t,.15*t,.11*t]},{plain:true});
+      const m=k.mesh(g);m.name='st-helena-chair';return m}
     // The lawn: a low stone edge, flax and agapanthus along it, a bench, the two younger tortoises, and Jonathan.
     function buildLawn(wood,white,r){
       const {cx}=ROOM,edge=std({color:0x8a8478,roughness:1}),data=card('plantation');
@@ -252,7 +321,7 @@
       for(const m of [C.many(tuft(7,.085,.07,0x2a4424,0x55703a),short,root,'st-helena-grass'),C.many(tuft(13,.34,.14,0x465c2c,0x7c8a50),long,root,'st-helena-long-grass')])m.raycast=()=>{};
       // A dry-stone wall, two courses and a cope. Each side is laid from one stone of its own, turned and tipped about, since
       // to shape every stone took half a second.
-      const wall=(x,z,length,along)=>{const w=C.kit();w.stone(0,0,0,1,{squash:1,detail:2,jag:.42,moss:.4,colour:0xb4b6b0});const one=w.mesh(root);root.remove(one);const laid=[],q=new THREE.Quaternion(),e=new THREE.Euler(),m=new THREE.Matrix4(),p=new THREE.Vector3(),sc=new THREE.Vector3(),c=new THREE.Color();
+      const wall=(x,z,length,along)=>{const w=C.kit();w.stone(0,0,0,1,{squash:1,detail:1,jag:.42,moss:.4,colour:0xb4b6b0});const one=w.mesh(root);root.remove(one);const laid=[],q=new THREE.Quaternion(),e=new THREE.Euler(),m=new THREE.Matrix4(),p=new THREE.Vector3(),sc=new THREE.Vector3(),c=new THREE.Color();
         const put=(t,y,o,s,squash,long)=>laid.push([t,y,o,s*long,s*squash,s,Math.floor(r(0,4))]);
         for(let c=0;c<2;c++)for(let t=-length/2+.1;t<length/2;t+=r(.27,.37))for(const o of c?[r(-.04,.04)]:[-.09,.1])put(t,.07+c*.15,o+r(-.02,.02),r(.13,.17),.72,1.25);
         for(let t=-length/2+.16;t<length/2;t+=r(.36,.47))put(t,.36+r(-.012,.012),0,r(.19,.225),.32,1.1);
@@ -278,7 +347,7 @@
     // A bench of weathered teak, slatted, and the garden room's pillars, turned.
     function craftBench(parent){const b=craft.kit(0,.45,0),W=0x8d8270;for(let i=0;i<4;i++)b.plank(0,.45,-.18+i*.12,1.62,.03,.1,{colour:[W,0x857a68,0x968b78,W][i],wear:.004});for(const x of [-.74,.74]){b.plank(x,.22,-.19,.06,.45,.06,{colour:0x7c725f,wear:.004});b.plank(x,.52,.235,.06,1.04,.055,{colour:0x7c725f,wear:.004,pitch:.05});b.plank(x,.66,.02,.075,.03,.5,{colour:W,wear:.004});b.plank(x,.55,-.19,.05,.22,.05,{colour:0x7c725f,wear:.004})}
       b.plank(0,1.02,.262,1.62,.09,.035,{colour:0x968b78,wear:.005});b.plank(0,.56,.24,1.5,.05,.03,{colour:W,wear:.004});for(let i=0;i<13;i++)b.plank(-.66+i*.11,.79,.25,.045,.42,.018,{colour:i%2?W:0x857a68,wear:.003});b.plank(0,.38,-.19,1.46,.07,.03,{colour:0x7c725f,wear:.004});const m=b.mesh(parent);m.name='st-helena-bench';return m}
-    function column(x,z,h,white){const p=craft.kit(x,h/2,z);p.lathe(x,0,z,[[.2,0],[.2,.1],[.185,.12],[.19,.17],[.155,.21],[.15,.5],[.152,h*.4],[.142,h*.7],[.128,h-.32],[.128,h-.27],[.15,h-.25],[.15,h-.22],[.13,h-.2],[.165,h-.12],[.2,h-.1],[.2,h]],0xe9e4d6,{sides:20,plain:true});p.plank(x,.045,z,.42,.09,.42,{colour:0xd9d3c4,wear:.003});return p.mesh(root)}
+    function column(x,z,h,white){const p=craft.kit(x,h/2,z);p.lathe(x,0,z,[[.2,0],[.2,.1],[.185,.12],[.19,.17],[.155,.21],[.15,.5],[.152,h*.4],[.142,h*.7],[.128,h-.32],[.128,h-.27],[.15,h-.25],[.15,h-.22],[.13,h-.2],[.165,h-.12],[.2,h-.1],[.2,h]],0x958f80,{sides:20,plain:true});p.plank(x,.045,z,.42,.09,.42,{colour:0x89836f,wear:.003});return p.mesh(root,[paint(),paint()])}
     // The tortoises themselves are sculpted (residents.js, scripts/figures/tortoise.mjs): these simple shapes, unseen, say where each
     // stands, answer the reader's look, and are shown only if the figure cannot be fetched. Each faces +z.
     function sculpted(group,about){const f=figure('tortoise',group,about);if(f)alive.push(own(f));craft?.shade([[0,0,.6,.78,1.2]],group,.014,[.003,.006,.002])}
@@ -360,7 +429,7 @@
     // ---------- lifecycle ----------
     function activate(){if(!root)build();lastNeeded=time}
     function unload(){
-      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;bench=null;benchBook=null;lamp=null;jonathan=null;craft=null;
+      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;bench=null;benchBook=null;lamp=null;jonathan=null;craft=null;frameWood=null;gilt=null;flameMat=null;painted=null;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;alive.length=0;books.length=0;blockers.length=0}
     function update(t){
