@@ -3487,7 +3487,7 @@ var verneVoyages;
     }
     // The Galápagos (galapagos-island.js), the seventh bottle, the first on the shelf's lower tier: Post Office Bay on
     // Floreana at dusk, a shelter of driftwood with the Beagle's books, the whalers' and the Origin; the barrel's secret.
-    var galapagosIsland=window.createGalapagosIsland?.({bottles:shipsInBottles,THREE,scene,MAT,player,interactables,registerSeat,canvasTexture,bookMaterial,showNotice,playSample,showPicture:showRoomPicture,
+    var galapagosIsland=window.createGalapagosIsland?.({bottles:shipsInBottles,figure:isleFigure,THREE,scene,MAT,player,interactables,registerSeat,canvasTexture,bookMaterial,showNotice,playSample,showPicture:showRoomPicture,
       findBook:id=>books.find(b=>b.id===id),arrivals:{beagle:arrivalIds('galapagos-beagle'),whalers:arrivalIds('galapagos-whalers'),encantadas:arrivalIds('galapagos-encantadas')},
       analytics:window.libraryAnalytics,isHolding:()=>!!selected,move:forestMove,storage:localStorage,search:location.search,placeVisitorsBook})||null;
     if(galapagosIsland){
