@@ -1346,7 +1346,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   cones and tubes, and looked cartoony). `scripts/figures` holds the sculpture: `clio.mjs` (after her photographs) and `librarian.mjs`
   (middle-aged and not clearly a man or a woman, the owner's wish the same day, so say they, never he or she: short brown hair greying at the
   temples, spectacles, the cardigan, tweed trousers, two books) describe rounded forms tied to bones, `sculpt.mjs` finds
-  the skin, and `node scripts/figures/make.mjs [clio|librarian|kitten|crusoe|dog|goat|parrot|tortoise]` writes `assets/figures/*.bin.gz` (never edit those; after a change bump
+  the skin, and `node scripts/figures/make.mjs [clio|librarian|kitten|crusoe|dog|goat|parrot|tortoise|sealion|iguana]` writes `assets/figures/*.bin.gz` (never edit those; after a change bump
   `?v=` in residents.js). game.js still builds and steers the old simple shapes, now unseen: they answer the reader's look, and all
   Clio's errands, the curl and the blink move them; residents.js reads them each frame and poses the figure (stand, sit, lap, curl,
   and a walk worked out from how far she has gone). If a file cannot be fetched, the simple shapes are shown. A still Clio sits down and
@@ -1376,6 +1376,13 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   over a painted dado, a boarded ceiling, worn flags, a rush mat, two mahogany bookcases, a turned table and chairs, blinds rolled up between the pillars,
   ferns in pots, and the room's lamp in a brass lantern. The four brass plates are lettered and hang on the south wall (they used to be blank, behind the
   books). Its shades are set darker than they look: the lamp and exposure bleach anything pale.
+- The Galápagos the same day (the owner's wish; `galapagos-shore.test.cjs`): made again by island-camp.js's kit, as St Helena was. The tortoise is
+  Jonathan's sculpture bent into a saddleback (`saddled` in residents.js, after the Cassell's plate in the shelter), a long neck, eating a fallen
+  pad and putting up his head to a reader; a sea lion asleep (`sealion.mjs`) and nine marine iguanas in one InstancedMesh (`iguana.mjs`, `SPOTS`). Black sand, a flow of
+  lava that is level where an iguana lies (`lavaAt`), crabs, prickly pears grown to trees, palo santo, a shelter of a ship's timbers under palm. The view is
+  `assets/pictures/galapagos-view.jpg` (`scripts/galapagos-view.py`, by hand, about two minutes); the sea laid flat out to the ring carries the same
+  picture as seen from the middle of the beach, so there is no edge between them: change `EYE`, `HORIZON` or the sea's height in both. Colours are set much darker
+  than they look (`dim`): the lamplight turns wood and rock orange. No lights added.
 - Crusoe's camp and island (`island-camp.js`, `crusoe-island.test.cjs`, 26 December 2026, the owner's wish: beside the sculpted figures it was
   boxes, cones and cylinders). crusoe-island.js says what stands where, what blocks and what answers; island-camp.js makes each thing, with no
   files: `kit(x,y,z)` gathers shapes in the island's own metres (`grid`, `pole`, `plank`, `lathe`, `stone`, `blade`), coloured by the vertex,

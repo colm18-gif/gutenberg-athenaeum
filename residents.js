@@ -6,7 +6,7 @@
 window.createResidents=function({THREE,load,lowPower=false}){
   const {MathUtils:{damp,clamp,lerp}}=THREE,PI=Math.PI;
   const kept=new Map(),fetched=name=>{if(!kept.has(name))kept.set(name,load(name).catch(e=>{kept.delete(name);throw e}));return kept.get(name)};
-  load=load||(async name=>{const r=await fetch(`assets/figures/${name}.bin.gz?v=4`);if(!r.ok)throw Error(`${name}: ${r.status}`);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()});
+  load=load||(async name=>{const r=await fetch(`assets/figures/${name}.bin.gz?v=5`);if(!r.ok)throw Error(`${name}: ${r.status}`);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()});
   function read(buffer){
     const len=new DataView(buffer).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,4,len))),n=h.n,B=new Uint8Array(buffer,4+len);let o=0;
     const words=m=>{const a=new Uint32Array(m);let v=0;for(let i=0;i<m;i++){v=(v+B[o+i]+(B[o+m+i]<<8))&65535;a[i]=v}o+=m*2;return a},bytes=()=>{const a=B.subarray(o,o+n);o+=n;return a};
@@ -56,10 +56,10 @@ window.createResidents=function({THREE,load,lowPower=false}){
   // Shell and hide (the tortoises): the seams and growth rings of the shell's plates, and the scales of the skin, drawn and
   // raised here, as the skin's own points are too far apart for them. PLATES is scripts/figures/tortoise.mjs's (a test checks).
   const PLATES=[[0,.66,.44],[0,.744,.22],[0,.76,0],[0,.744,-.22],[0,.66,-.44],[.32,.597,.36],[.32,.673,.12],[.32,.673,-.12],[.32,.597,-.36]];
-  function hide(){
-    const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8}),u={shells:{value:1},long:{value:0},worn:{value:.5}};m.userData.u=u;m.customProgramCacheKey=()=>'resident-hide';
+  function hide(warped=false){
+    const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8}),u={shells:{value:1},long:{value:0},worn:{value:.5}};m.userData.u=u;m.customProgramCacheKey=()=>'resident-hide'+(warped?'-warped':'');
     m.onBeforeCompile=s=>{s.uniforms.worn=u.worn;
-      s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 fur;varying vec3 vRest;varying vec2 vFur;').replace('#include <begin_vertex>','#include <begin_vertex>\nvRest=position;vFur=vec2(fur.x/255.,fur.y);');
+      s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 fur;varying vec3 vRest;varying vec2 vFur;'+(warped?'attribute vec3 rest;':'')).replace('#include <begin_vertex>','#include <begin_vertex>\nvRest='+(warped?'rest':'position')+';vFur=vec2(fur.x/255.,fur.y);');
       s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vRest;varying vec2 vFur;uniform float worn;float relief=0.;\n${NOISE}
         vec2 plate(vec3 R){vec3 q=vec3(abs(R.x),R.y,R.z);if(q.y<.4){float a=atan(q.x/.5,q.z/.63)/3.14159*11.,f=fract(a);return vec2(min(.4-q.y,(.5-abs(f-.5))*.155),floor(a)+(R.x<0.?20.:40.));}
           float a=9.,b=9.,id=0.;${PLATES.map((p,i)=>`{float d=distance(q,vec3(${p.map(v=>v.toFixed(3)).join()}));if(d<a){b=a;a=d;id=${i}.;}else if(d<b)b=d;}`).join('')}return vec2(min((b-a)*.5,q.y-.4),id+(R.x<0.&&id>4.5?9.:0.));}
@@ -85,7 +85,7 @@ window.createResidents=function({THREE,load,lowPower=false}){
     return m}
   // The hall's lamps and the reader's lantern are strong and near: let down what they do, so black stays black and skin stays skin.
   const temper=(m,k=1,dark=.6)=>{const own=m.onBeforeCompile,key=m.customProgramCacheKey?.()??'';m.onBeforeCompile=s=>{own?.call(m,s);s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',`float lit=dot(outgoingLight,vec3(.3,.5,.2))/max(dot(diffuseColor.rgb,vec3(.3,.5,.2)),.02);outgoingLight*=${dark.toFixed(2)}/(1.+${(dark*k).toFixed(3)}*lit);\n#include <opaque_fragment>`)};m.customProgramCacheKey=()=>'tempered-'+key+k+'-'+dark;return m};
-  function stand(data,kind){const m=temper(kind==='hide'?hide():finish(kind),1,kind==='fur'?.55:.6),mesh=new THREE.SkinnedMesh(data.g,m);mesh.add(data.list[0]);mesh.bind(new THREE.Skeleton(data.list));mesh.frustumCulled=false;mesh.raycast=()=>{};mesh.userData.performanceDynamic=true;return mesh}
+  function stand(data,kind){const m=temper(kind==='hide'?hide(!!data.g.attributes.rest):finish(kind),1,kind==='fur'?.55:.6),mesh=new THREE.SkinnedMesh(data.g,m);mesh.add(data.list[0]);mesh.bind(new THREE.Skeleton(data.list));mesh.frustumCulled=false;mesh.raycast=()=>{};mesh.userData.performanceDynamic=true;return mesh}
   const small=(g,m,p,parent)=>{const o=new THREE.Mesh(g,m);o.position.set(...p);o.raycast=()=>{};o.userData.performanceDynamic=true;parent.add(o);return o};
   // Fixed parts under one bone become one mesh a material.
   function fuse(root){root.updateMatrixWorld(true);const back=root.matrixWorld.clone().invert(),sets=new Map();root.traverse(o=>{if(o.isMesh)(sets.get(o.material)||sets.set(o.material,[]).get(o.material)).push(o)});
@@ -259,23 +259,41 @@ window.createResidents=function({THREE,load,lowPower=false}){
     tick(.001,0,null);return {...f,tick}}
   // A giant tortoise. handles.now() says what he is about: 'grazing', 'coming' or 'arrived'. `old` is Jonathan: his shell worn, his eyes
   // clouded over. Another tortoise is given a size, a colour of shell and a time of its own.
-  async function tortoise(group,{now=()=>'grazing',old=false,tint=null,since=0}={}){
-    const data=read(await fetched('tortoise'));if(tint){const c=data.g.attributes.color.array,k=data.g.attributes.fur.array;for(let i=0;i<k.length/2;i++)if(k[i*2+1]===1)for(let a=0;a<3;a++)c[i*3+a]*=tint[a]}
+  // `saddle` is a tortoise of the drier Galápagos islands, as in the plate in the shelter there: the shell turned up in front like a
+  // saddle, the neck and legs long. The same sculpture, bent; `rest` keeps where each point was, for the plates drawn on it.
+  function saddled(g){const p=g.attributes.position,k=g.attributes.fur.array,s=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t)};g.setAttribute('rest',p.clone());for(let i=0;i<p.count;i++){if(k[i*2+1]!==1)continue;const x=p.getX(i),y=p.getY(i),z=p.getZ(i),f=s(-.12,.6,z),u=s(.33,.48,y);p.setXYZ(i,x*(1-.24*f*u)*(1-.05*u),y+.23*f*f*u-.05*s(.05,-.6,z)*u,z+.035*f*u)}
+    const kept=g.attributes.normal.clone(),flat=new THREE.BufferGeometry();flat.setIndex(g.index);flat.setAttribute('position',p);flat.computeVertexNormals();const n=flat.attributes.normal;for(let i=0;i<p.count;i++)if(k[i*2+1]===1)kept.setXYZ(i,n.getX(i),n.getY(i),n.getZ(i));g.setAttribute('normal',kept)}
+  async function tortoise(group,{now=()=>'grazing',old=false,tint=null,since=0,saddle=false}={}){
+    const data=read(await fetched('tortoise'));if(tint){const c=data.g.attributes.color.array,k=data.g.attributes.fur.array;for(let i=0;i<k.length/2;i++)if(saddle||k[i*2+1]===1)for(let a=0;a<3;a++)c[i*3+a]*=tint[a]}
+    if(saddle)saddled(data.g);const tall=saddle?.075:0;
     const f=creature(data,old?'jonathan':'tortoise',group,{kind:'hide',sphere:[0,.42,.1,1.05]}),B=f.bones,v=new THREE.Vector3(),R=n=>B[n].userData.rest;f.mesh.material.userData.u.worn.value=old?.95:.25;
     const balls=f.eyes(old?ball('#1d1813','#2a251f','#57564e',.27,.46):ball('#1d1510','#0d0907','#33241a',.24,.44),.0142,[[-.0515,.464,.908],[.0515,.464,.908]],B.head,{turn:1.2});
+    if(saddle){for(const [n,k] of [['neck2',1.75],['neck3',1.75],['head',1.35]])B[n].position.multiplyScalar(k);for(const n of ['foreL','foreR','shinL','shinR'])B[n].position.y-=tall*.55}
     const last=group.position.clone();let face=group.rotation.y,phase=since,go=0,down=1,up=0,hy=0;
     function tick(dt,t,camera){dt=Math.min(dt,.1);t+=since;f.shed(camera);const size=group.scale.x,moved=Math.hypot(group.position.x-last.x,group.position.z-last.z)/size;let turned=group.rotation.y-face;turned=Math.abs(Math.atan2(Math.sin(turned),Math.cos(turned)));last.copy(group.position);face=group.rotation.y;
       const went=moved+turned*.3;go=damp(go,dt>0&&went/dt>.02?1:0,5,dt);phase+=went*PI*2/.34;
       // One foot at a time, each on the ground for three quarters of its step; the shell heaves over the feet that carry it.
-      const leg=(o,a,b,fore)=>{const p=((phase/(PI*2)+o)%1+1)%1,s=p<.74?1-2*p/.74:-1+2*(p-.74)/.26,l=p<.74?0:Math.sin((p-.74)/.26*PI);B[a].rotation.x=(-s*.3-l*.16)*go;B[b].rotation.x=(s*.24+l*.42)*go;B[a].position.y=R(a).y-R('body').y+(l*.035+.012*(1-Math.abs(s)))*go;if(fore)B[a].rotation.y=0};
+      const leg=(o,a,b,fore)=>{const p=((phase/(PI*2)+o)%1+1)%1,s=p<.74?1-2*p/.74:-1+2*(p-.74)/.26,l=p<.74?0:Math.sin((p-.74)/.26*PI);B[a].rotation.x=(-s*.3-l*.16)*go;B[b].rotation.x=(s*.24+l*.42)*go;B[a].position.y=R(a).y-R('body').y-tall*.45+(l*.035+.012*(1-Math.abs(s)))*go;if(fore)B[a].rotation.y=0};
       leg(0,'thighL','shinL');leg(.25,'armL','foreL',true);leg(.5,'thighR','shinR');leg(.75,'armR','foreR',true);
-      const b=Math.sin(t*.9);B.body.rotation.set(Math.sin(phase*2)*.012*go,Math.sin(phase)*.025*go,Math.sin(phase+.8)*.03*go);B.body.position.y=R('body').y+b*.0022;
+      const b=Math.sin(t*.9);B.body.rotation.set(Math.sin(phase*2)*.012*go,Math.sin(phase)*.025*go,Math.sin(phase+.8)*.03*go);B.body.position.y=R('body').y+tall+b*.0022;
       // Grazing, his head is down in the grass for the most part, and comes up now and then to look about and swallow.
       const mode=now(),look=Math.sin(t*.13+3.4)+Math.sin(t*.071+3)>1.2,g=mode==='grazing'&&!look?1:0,a=mode==='arrived'?1:0;down=damp(down,g,1.1,dt);up=damp(up,a,.9,dt);
       let ty=mode==='grazing'?Math.sin(t*.23)*(g?.42:.75):0;if(camera&&mode!=='grazing'){v.copy(f.seen(camera));ty=clamp(Math.atan2(v.x,v.z-.4),-.7,.7)}hy=damp(hy,ty,1.4,dt);
       const tear=down*Math.max(0,Math.sin(t*1.5))**6,chew=Math.max(0,Math.sin(t*4.6))*(down*.6+(look?1:0)*(1-down)*(1-up));
-      B.neck.rotation.set(down*.48-up*.5,hy*.3,0);B.neck2.rotation.set(down*.28-up*.42,hy*.32,0);B.neck3.rotation.set(down*.2-up*.12,hy*.2,0);B.head.rotation.set(-down*.25+up*.95-tear*.18,hy*.25,Math.sin(t*.31)*.03);
-      B.neck.position.z=R('neck').z-R('body').z-.05*(1-Math.max(down,up,go))+.03*up;B.jaw.rotation.x=.02+chew*.16+tear*.24;B.tail.rotation.y=Math.sin(phase)*.2*go+Math.sin(t*.4)*.05;
+      const high=saddle?1-down:0;B.neck.position.y=R('neck').y-R('body').y+(saddle?.05:0);const rise=Math.max(up,high);B.neck.rotation.set(saddle?down*.72-rise*.3:down*.48-up*.5,hy*(saddle?.12:.3),0);B.neck2.rotation.set(saddle?down*.28-rise*.62:down*.28-up*.42,hy*.32,0);B.neck3.rotation.set(down*.2-(saddle?rise*.3:up*.12),hy*.2,0);B.head.rotation.set(-down*.25+(saddle?rise*1.05:up*.95)-tear*.18,hy*.25,Math.sin(t*.31)*.03);
+      B.neck.position.z=R('neck').z-R('body').z-.05*(1-Math.max(down,up,go,high))+.03*up+(saddle?.17*rise:0);B.jaw.rotation.x=.02+chew*.16+tear*.24;B.tail.rotation.y=Math.sin(phase)*.2*go+Math.sin(t*.4)*.05;
       const shut=((t*.071)%1)<.02||((t*.071+.4)%1)<.012;for(const e of balls)e.scale.y=shut?.15:1}
     tick(.001,0,null);return {...f,tick}}
-  return {clio,kitten,librarian,crusoe,dog,goat,parrot,tortoise,read}};
+  // The sea lion at Post Office Bay, who does not wake: she breathes, and now and then a flipper scratches or a dream goes through her.
+  async function sealion(group,{tint=null}={}){
+    const data=read(await fetched('sealion')),c=data.g.attributes.color.array;if(tint)for(let i=0;i<c.length;i++)c[i]*=tint[i%3];
+    const f=creature(data,'sea-lion',group,{fur:.02,near:2.4,sphere:[0,.18,0,1.15]}),B=f.bones;
+    function tick(dt,t,camera){f.shed(camera);const b=Math.max(0,Math.sin(t*1.05))**1.6,dream=((t*.043)%1)<.06?Math.sin(t*9):0,itch=((t*.029+.5)%1)<.07?Math.sin(t*11):0;
+      B.body.scale.set(1+b*.022,1+b*.045,1);B.chest.scale.set(1+b*.012,1+b*.02,1);B.hips.rotation.y=-.16;B.neck.rotation.set(.02,.34+dream*.012,.1);B.head.rotation.set(-.02+dream*.02,.24,.2);B.foreL.rotation.set(0,itch*.09-.1,-Math.abs(itch)*.1);B.foreR.rotation.set(0,.12,0);B.hindL.rotation.y=.12+itch*.05;B.hindR.rotation.y=-.02}
+    tick(.001,0,null);return {...f,tick}}
+  // The marine iguanas, all from one sculpture. list: [x, y, z, yaw, size, tint].
+  async function iguanas(group,{list=[]}={}){
+    const {g}=read(await fetched('iguana'));g.deleteAttribute('skinIndex');g.deleteAttribute('skinWeight');const m=temper(hide(),1,.6);m.userData.u?.worn&&(m.userData.u.worn.value=0);const mesh=new THREE.InstancedMesh(g,m,list.length),o=new THREE.Object3D(),c=new THREE.Color();
+    list.forEach(([x,y,z,yaw=0,size=1,tint=0xffffff,tip=0],i)=>{o.position.set(x,y,z);o.rotation.set(tip,yaw,0,'YXZ');o.scale.setScalar(size);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,c.set(tint))});mesh.name='iguanas';mesh.raycast=()=>{};mesh.frustumCulled=false;mesh.userData.performanceDynamic=true;group.add(mesh);
+    return {mesh,tick(){},dispose(){g.dispose();m.dispose();mesh.dispose()}}}
+  return {clio,kitten,librarian,crusoe,dog,goat,parrot,tortoise,sealion,iguanas,read}};
