@@ -1342,6 +1342,15 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   unclaimed present is tidied away. Her walks now go round the shelves on the night porter's grid (`routeTo`) once it is
   surveyed, falling back to the old waypoints. The slow blink (`slowBlink`): a reader standing still within 6.5 m who
   looks at her for 2.4 s gets one back (her eyes close and open), at most every 25 s.
+- Clio and the librarian are sculpted figures (`residents.js`, `residents.test.cjs`, 26 December 2026, the owner's wish: they were balls,
+  cones and tubes, and looked cartoony). `scripts/figures` holds the sculpture: `clio.mjs` (after her photographs) and `librarian.mjs`
+  (grey hair in a knot, spectacles, the cardigan, a tweed skirt, two books) describe rounded forms tied to bones, `sculpt.mjs` finds
+  the skin, and `node scripts/figures/make.mjs [clio|librarian]` writes `assets/figures/*.bin.gz` (never edit those; after a change bump
+  `?v=` in residents.js). game.js still builds and steers the old simple shapes, now unseen: they answer the reader's look, and all
+  Clio's errands, the curl and the blink move them; residents.js reads them each frame and poses the figure (stand, sit, lap, curl,
+  and a walk worked out from how far she has gone). If a file cannot be fetched, the simple shapes are shown. A still Clio sits down and
+  looks up at a reader close by. Her coat is shells of one instanced mesh, fourteen close to, fewer further off or on a phone. `temper`
+  lets down the lamps on both, or black fur goes brown and skin white. No lights. The kittens are still the old simple kind.
 - Clio climbs (6 December 2026, the owner's wish; `clio-errands.test.cjs`): now and then she walks to the foot of something
   and is up it (`goUp`, kinds in `UP`): on top of the long bookcase nearest the reader (`HIGH`, y 7.71), along the gallery
   handrail (`RAIL`, x 11.5, z 16.2–28.2, there and back), or, on real full-moon nights (exploration.js `moonPhase`, or
