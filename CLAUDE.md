@@ -1346,7 +1346,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   cones and tubes, and looked cartoony). `scripts/figures` holds the sculpture: `clio.mjs` (after her photographs) and `librarian.mjs`
   (middle-aged and not clearly a man or a woman, the owner's wish the same day, so say they, never he or she: short brown hair greying at the
   temples, spectacles, the cardigan, tweed trousers, two books) describe rounded forms tied to bones, `sculpt.mjs` finds
-  the skin, and `node scripts/figures/make.mjs [clio|librarian|kitten]` writes `assets/figures/*.bin.gz` (never edit those; after a change bump
+  the skin, and `node scripts/figures/make.mjs [clio|librarian|kitten|crusoe|dog|goat|parrot]` writes `assets/figures/*.bin.gz` (never edit those; after a change bump
   `?v=` in residents.js). game.js still builds and steers the old simple shapes, now unseen: they answer the reader's look, and all
   Clio's errands, the curl and the blink move them; residents.js reads them each frame and poses the figure (stand, sit, lap, curl,
   and a walk worked out from how far she has gone). If a file cannot be fetched, the simple shapes are shown. A still Clio sits down and
@@ -1356,6 +1356,13 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   tail, painted as Marmalade, a ginger tabby; residents.js turns the ginger to grey for the kitten of the lullaby. curious-doors.js and
   international-wing.js still build and steer their old shapes (which face +z) and are handed `kitten` by game.js: sit, walk, lap,
   `reach` (up at the scratching post) and curl.
+- Crusoe, his dog, his three goats and Poll are sculpted figures too (26 December 2026, the owner's wish; `crusoe.mjs`, `dog.mjs`, `goat.mjs`,
+  `parrot.mjs` in `scripts/figures`, `residents.test.cjs`). Crusoe is dressed as he sketches himself in the book (pg521, "Be pleased to take a
+  sketch of my figure"): keep him to it, the short beard and the monstrous moustachios too (he used to have a long pointed beard, which is
+  wrong). sculpt.mjs also makes parts directly (`sheet`, `tube`, `plate`, each `rigid` to one bone) for the umbrella, gun, saw, hatchet and
+  basket. crusoe-island.js still builds and steers the old shapes and hands each to `figure` (game.js's `figureOver`, which the kittens use
+  as well); residents.js's `creature` gives them their coat in shells, eyes and fewer shells further off. The dog lifts his head for a reader and
+  wags when patted; the goats' coats are cream, brown and pied from the one file. The rest of the island is still simple shapes.
 - Clio climbs (6 December 2026, the owner's wish; `clio-errands.test.cjs`): now and then she walks to the foot of something
   and is up it (`goUp`, kinds in `UP`): on top of the long bookcase nearest the reader (`HIGH`, y 7.71), along the gallery
   handrail (`RAIL`, x 11.5, z 16.2–28.2, there and back), or, on real full-moon nights (exploration.js `moonPhase`, or

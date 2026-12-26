@@ -1,0 +1,26 @@
+// One of Crusoe's goats: small and rough-haired, with a beard, a tuft of a tail and ridged horns swept back. Painted brown with
+// pale points; residents.js gives each of the three a coat of its own. Faces +z, in metres, standing.
+import {limb,egg,squash,skinOf,mesh,noise,mix,smooth,hill,V,rigid,tube} from './sculpt.mjs';
+export const JOINTS={body:[0,.58,-.2],chest:[0,.58,.1],neck:[0,.6,.24],head:[0,.86,.4],beard:[0,.8,.55],tail:[0,.65,-.35],armL:[.075,.5,.19],foreL:[.07,.27,.2],pawL:[.07,.06,.205],armR:[-.075,.5,.19],foreR:[-.07,.27,.2],pawR:[-.07,.06,.205],thighL:[.08,.54,-.24],shinL:[.085,.36,-.19],hockL:[.08,.26,-.305],toeL:[.08,.055,-.285],thighR:[-.08,.54,-.24],shinR:[-.085,.36,-.19],hockR:[-.08,.26,-.305],toeR:[-.08,.055,-.285]};
+export const PARENT={body:null,chest:'body',neck:'chest',head:'neck',beard:'head',tail:'body',armL:'chest',foreL:'armL',pawL:'foreL',armR:'chest',foreR:'armR',pawR:'foreR',thighL:'body',shinL:'thighL',hockL:'shinL',toeL:'hockL',thighR:'body',shinR:'thighR',hockR:'shinR',toeR:'hockR'};
+const both=fn=>[1,-1].flatMap(s=>fn(s,s>0?'L':'R'));
+const trunk=[{bone:'body',f:egg([0,.545,-.05],[.135,.15,.25])},{bone:'body',f:egg([0,.575,-.24],[.11,.125,.13]),k:.08},{bone:'chest',f:egg([0,.545,.15],[.112,.15,.15]),k:.09},{bone:'chest',f:limb([0,.67,.13],[0,.665,-.25],.035,.035),k:.08},{bone:'neck',f:limb([0,.6,.22],[0,.83,.385],.092,.055),k:.07},{bone:'tail',f:limb([0,.65,-.34],[0,.725,-.4],.03,.018),k:.03},
+  ...both((s,b)=>[{bone:'thigh'+b,f:egg([s*.075,.49,-.225],[.055,.13,.09]),k:.04},{bone:'arm'+b,f:egg([s*.07,.5,.185],[.046,.12,.07]),k:.04}])];
+const legs=both((s,b)=>[{bone:'arm'+b,f:limb([s*.075,.48,.19],[s*.07,.28,.2],.044,.026)},{bone:'fore'+b,f:limb([s*.07,.28,.2],[s*.07,.07,.203],.0255,.018),k:.015},{bone:'fore'+b,f:egg([s*.07,.27,.206],[.026,.034,.027]),k:.012},{bone:'paw'+b,f:limb([s*.07,.068,.205],[s*.07,.022,.222],.021,.026),k:.01},
+  {bone:'thigh'+b,f:limb([s*.08,.48,-.225],[s*.085,.35,-.2],.062,.038)},{bone:'shin'+b,f:limb([s*.085,.35,-.2],[s*.08,.262,-.3],.036,.023),k:.02},{bone:'hock'+b,f:limb([s*.08,.262,-.302],[s*.08,.065,-.287],.022,.018),k:.012},{bone:'toe'+b,f:limb([s*.08,.065,-.287],[s*.08,.022,-.268],.021,.026),k:.01}]);
+const head=[{bone:'neck',f:limb([0,.76,.335],[0,.85,.4],.06,.052)},{bone:'head',f:egg([0,.882,.43],[.051,.054,.072]),k:.04},{bone:'head',f:limb([0,.868,.475],[0,.817,.59],.041,.028),k:.03},{bone:'head',f:egg([0,.806,.605],[.026,.022,.022]),k:.014},{bone:'head',f:limb([0,.826,.47],[0,.796,.58],.026,.017),k:.016},...both(s=>[{bone:'head',f:egg([s*.041,.898,.456],[.015,.017,.022]),k:.012},{bone:'head',f:squash(limb([s*.045,.9,.402],[s*.098,.885,.392],.017,.026),[s*.09,.88,.39],[0,.35,1],.32),k:.01},{bone:'head',f:squash(limb([s*.098,.885,.392],[s*.15,.86,.398],.026,.009),[s*.09,.88,.39],[0,.35,1],.32),k:.008}])];
+const beard=[{bone:'beard',f:limb([0,.8,.55],[0,.74,.54],.017,.015)},{bone:'beard',f:limb([0,.74,.54],[0,.685,.52],.015,.004),k:.01}];
+const COAT=[.26,.14,.065],DARK=[.06,.035,.02],PALE=[.6,.5,.36],HORN=[.12,.095,.07],HOOF=[.04,.032,.026];
+function paint(p,n,name){const [x,y,z]=p,ax=Math.abs(x),w=noise(x*26,y*26,z*26);let col=COAT,fur=.75,kind=0,comb=[x*2,-1,-.55],pale=0,dark=0;
+  if(name==='horn'){const r=Math.hypot(y-.93,z-.43);return {color:HORN.map(c=>Math.sqrt(c*(.75+.5*Math.sin(r*210)**2))),fur:0,kind:1,comb:[0,1,0]}}
+  if(name==='trunk'){dark=hill(x,.022)*smooth(.6,.66,y)*(z<.25?1:0);pale=smooth(.47,.41,y);if(z>.28)comb=[x*2,-1,-.2];if(z<-.33){fur=1;comb=[0,.6,-1];pale=y>.66?.4:pale}}
+  else if(name==='legs'){fur=y>.4?.6:y>.3?.4:.1;comb=[0,-1,0];pale=.0;dark=smooth(.3,.2,y)*.75;if(y<.052){col=HOOF;fur=0;kind=1;dark=0;if(ax>.0&&Math.abs(ax-(z>0?.07:.08))<.004)col=HOOF.map(c=>c*.3)}}
+  else if(name==='beard'){fur=.55;comb=[0,-1,-.1];pale=.35}
+  else{fur=mix(.42,.1,smooth(.42,.5,z));comb=[x*3,-.4,-1];const stripe=hill(ax-(.036-.12*(z-.47)),.009)*smooth(.44,.47,z)*smooth(.6,.57,z);pale=Math.max(stripe*.9,smooth(.575,.6,z)*.55);if(ax>.062){fur=.18;comb=[Math.sign(x),-.3,0];if(n[2]>.35){col=[.4,.22,.16];kind=2}}
+    const e=Math.min(...[-1,1].map(s=>V.len(V.sub(p,[s*.0445,.8985,.462]))));if(e<.019){col=DARK;kind=2;fur=0;pale=0}if(z>.608&&Math.abs(ax-.0115)<.005&&Math.abs(y-.812)<.005||z>.575&&Math.abs(y-.7985)<.0025){col=DARK;kind=2;fur=0;pale=0}}
+  if(!kind)col=col.map((c,i)=>mix(mix(c,DARK[i],dark),PALE[i],pale)*(.8+.4*w));return {color:col.map(Math.sqrt),fur,kind,comb:V.norm(comb)}}
+export default function make(q=1){const parts=[],add=(name,f,lo,hi,h,forms)=>parts.push({...mesh(f,lo,hi,h*q),name,forms});
+  add('trunk',skinOf(trunk,[],p=>.007*(noise(p[0]*18,p[1]*14,p[2]*18)-.5)),[-.2,.33,-.46],[.2,.93,.47],.0205,trunk);for(const s of [1,-1]){const f=legs.filter(o=>o.bone.endsWith(s>0?'L':'R')),lo=s>0?0:-.16;for(const [a,b] of [[.1,.29],[-.39,-.12]])add('legs',p=>Math.max(skinOf(f)(p),.001-p[1]),[lo,-.02,a],[lo+.16,.56,b],.0145,f)}
+  add('head',skinOf(head),[-.18,.7,.27],[.18,.98,.65],.0112,head);add('beard',skinOf(beard),[-.04,.66,.48],[.04,.84,.59],.01,beard);
+  for(const s of [1,-1])parts.push(rigid(tube([[s*.022,.915,.43],[s*.03,.98,.418],[s*.043,1.03,.375],[s*.06,1.05,.315],[s*.078,1.035,.25]],v=>.0175*(1-v)**.8*(1+.07*Math.sin(v*70))+.0015,26,8),'horn','head'));
+  return {parts,joints:JOINTS,parent:PARENT,paint,soft:.03,box:[[-.4,-.1,-.6],[.4,1.2,.8]]}}
