@@ -117,7 +117,9 @@
 
     let root=null,isle=null,time=0,lastNeeded=-1e9,dawn=0,landed=false,travel=null,transition=null,spy=null,saved=null,applied=false,doorParts=null;
     const owned=[],ours=[],blockers=[],flames=[],books=[];
-    const state={robinson:null,goats:[],footprintSeen:false,heard:0,chest:null,chestOpen:0,dug:false,fire:null,fireLit:0,poll:null,pollTalk:0,sea:null,sky:null,boat:null,bottle:null,bottleSeen:false,ship:null,calendar:null};
+    // The figures as they are seen: sculpted, drawn over the shapes built here and posed from where those are put (residents.js).
+    const seen=[],figure=(kind,group,handles)=>{const f=options.figure?.(kind,group,handles);if(f){own(f);seen.push(f)}return f};
+    const state={dog:null,robinson:null,goats:[],footprintSeen:false,heard:0,chest:null,chestOpen:0,dug:false,fire:null,fireLit:0,poll:null,pollTalk:0,sea:null,sky:null,boat:null,bottle:null,bottleSeen:false,ship:null,calendar:null};
     const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,smooth=t=>t*t*(3-2*t);
 
     // ---------- small builders ----------
@@ -287,7 +289,7 @@
       const body=add(new THREE.SphereGeometry(.13,12,10),green,0,.2,0,poll);body.scale.set(1,1.45,1);const head=add(new THREE.SphereGeometry(.09,12,10),red,0,.43,.02,poll);
       const beak=add(new THREE.ConeGeometry(.035,.09,8),grey,0,.42,.11,poll);beak.rotation.x=Math.PI/2;const tail=box(.07,.26,.03,green,0,.05,-.1,poll);tail.rotation.x=.45;
       for(const side of [-1,1]){const wing=box(.03,.2,.14,std({color:0xe0b43a,roughness:.7}),side*.12,.22,-.01,poll);wing.rotation.z=side*.12}
-      const pollData={type:'isle-poll',title:'Poll the parrot',author:'She watches you with one bright eye.',action:'SPEAK TO POLL'};for(const part of [body,head,beak,tail])mark(part,pollData);state.poll={group:poll,head};
+      const pollData={type:'isle-poll',title:'Poll the parrot',author:'She watches you with one bright eye.',action:'SPEAK TO POLL'};for(const part of [body,head,beak,tail])mark(part,pollData);state.poll={group:poll,head};figure('parrot',poll,{head});
       // The castaways' library: a driftwood shelf, and Crusoe's own story on a sea chest.
       const drift=std({color:0x9a8b72,roughness:1}),sx=ix+10.8,sz=iz-2.5;
       for(const y of [.95,2.05])box(.4,.08,4.4,drift,sx,y,sz,isle);for(const dz of [-2.1,2.1])box(.12,2.4,.12,drift,sx,1.2,sz+dz,isle);block(sx,sz,.7,4.6);
@@ -344,7 +346,7 @@
       const dog=new THREE.Group();dog.position.set(ix-2.2,0,iz+2.6);dog.rotation.y=.3;isle.add(dog);const coat=std({color:0x8c7a62,roughness:1}),muzzle=std({color:0x5b4a38,roughness:1});
       const dparts=[box(.3,.24,.68,coat,0,.14,0,dog),box(.2,.18,.24,coat,0,.14,.44,dog),box(.12,.1,.16,muzzle,0,.1,.6,dog),box(.06,.13,.08,muzzle,-.1,.14,.42,dog),box(.06,.13,.08,muzzle,.1,.14,.42,dog),
         box(.08,.06,.3,coat,-.09,.03,.5,dog),box(.08,.06,.3,coat,.09,.03,.5,dog),box(.24,.08,.26,coat,0,.06,-.22,dog)];const tail=box(.05,.05,.34,coat,.1,.06,-.48,dog);tail.rotation.y=.4;dparts.push(tail);
-      for(const part of dparts)quoteMark(part,'Crusoe’s dog','dog','PAT THE DOG');block(ix-2.2,iz+2.6,.7,1);
+      for(const part of dparts)quoteMark(part,'Crusoe’s dog','dog','PAT THE DOG');state.dog={pat:0};figure('dog',dog,state.dog);block(ix-2.2,iz+2.6,.7,1);
       // The goats in their pen, and the pen's stakes.
       const px=ix-13.5,pz=iz-2.5,pw=3.2,pd=2.6,wattle=std({color:0x6a5338,roughness:1}),posts=[];
       for(let k=0;k<=8;k++){const f=k/8;posts.push([px-pw/2+f*pw,pz-pd/2],[px-pw/2+f*pw,pz+pd/2])}for(let k=1;k<6;k++){const f=k/6;posts.push([px-pw/2,pz-pd/2+f*pd],[px+pw/2,pz-pd/2+f*pd])}
@@ -357,7 +359,7 @@
         for(const side of [-1,1]){const h=add(new THREE.ConeGeometry(.025,.18,5),horn,side*.05,.13,0,head);h.rotation.x=-.5;parts.push(h)}
         for(const [lx,lz] of [[-.08,-.2],[.08,-.2],[-.08,.2],[.08,.2]])parts.push(box(.05,.38,.05,coat,lx,.19,lz,g));
         for(const part of parts)mark(part,{type:'isle-goat',title:'Crusoe’s goats',author:'',action:'LOOK'});
-        state.goats.push({group:g,head,x:g.position.x,z:g.position.z,phase:i*2.1})});
+        figure('goat',g,{head,coat:['cream','brown','pied'][i],size:[.86,.92,.74][i]});state.goats.push({group:g,head,x:g.position.x,z:g.position.z,phase:i*2.1})});
       // The barley that came up by the rock.
       const bx=ix+3.6,bz=iz-7.2;quoteMark(box(2.4,.08,1.4,earth,bx,.04,bz,isle),'A patch of barley','barley');block(bx,bz,2.6,1.6);
       const stalks=[];for(let k=0;k<64;k++)stalks.push([bx-1.1+(k%16)*.147+(Math.random()-.5)*.05,bz-.6+Math.floor(k/16)*.4+(Math.random()-.5)*.08]);
@@ -403,7 +405,7 @@
       const umbrella=new THREE.Group();umbrella.position.set(.29,1.42,.33);umbrella.rotation.x=-.25;g.add(umbrella);
       p(cyl(.015,.015,1.15,6,MAT.darkWood,0,.55,0,umbrella));const canopy=p(add(new THREE.SphereGeometry(.8,14,6,0,Math.PI*2,0,Math.PI/2.4),std({color:0x6e5235,roughness:1,side:THREE.DoubleSide}),0,1,0,umbrella));canopy.scale.y=.55;
       const data={type:'isle-robinson',title:'Robinson Crusoe',author:'Eight-and-twenty years on this island, by his own count.',action:'SPEAK TO ROBINSON'};
-      for(const part of parts)mark(part,data);block(x,z,.7,.7);
+      for(const part of parts)mark(part,data);block(x,z,.7,.7);figure('crusoe',g,{head});
       return {group:g,head,x,z,talk:0,yaw:0};
     }
     function isFriday(){return new Date().getDay()===5}
@@ -499,7 +501,7 @@
         case 'isle-robinson':speakRobinson();return true;
         case 'isle-journal':readJournal();return true;
         case 'isle-goat':sound?.(420,.35,'sawtooth',.04);setTimeout(()=>sound?.(380,.3,'sawtooth',.035),180);showNotice(SAYS.goats,8);return true;
-        case 'isle-says':if(data.key==='dog')sound?.(90,.3,'triangle',.03);showNotice(SAYS[data.key],9);return true;
+        case 'isle-says':if(data.key==='dog'&&state.dog)state.dog.pat=4;if(data.key==='dog')sound?.(90,.3,'triangle',.03);showNotice(SAYS[data.key],9);return true;
       }
       return false;
     }
@@ -528,8 +530,8 @@
     function unload(){
       restoreAtmosphere();for(const group of [root,isle]){if(!group)continue;group.removeFromParent();group.traverse(o=>{o.geometry?.dispose?.()})}
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
-      for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;blockers.length=0;flames.length=0;books.length=0;
-      root=isle=null;Object.assign(state,{robinson:null,goats:[],footprintSeen:false,heard:0,chest:null,chestOpen:0,dug:false,fire:null,poll:null,sea:null,seaMat:null,sky:null,boat:null,bottle:null,ship:null,calendar:null});landed=false;dawn=0;
+      for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;blockers.length=0;flames.length=0;seen.length=0;books.length=0;
+      root=isle=null;Object.assign(state,{dog:null,robinson:null,goats:[],footprintSeen:false,heard:0,chest:null,chestOpen:0,dug:false,fire:null,poll:null,sea:null,seaMat:null,sky:null,boat:null,bottle:null,ship:null,calendar:null});landed=false;dawn=0;
     }
     function reset(){travel=null;transition=null;spy=null;if(camera.userData)camera.userData.zoom=0;fade?.(0);restoreAtmosphere()}
     function update(t,dt){
@@ -567,6 +569,7 @@
       }
       if(!reduced)for(const goat of state.goats){const a=t*.15+goat.phase;goat.group.position.x=goat.x+Math.sin(a)*.35;goat.group.position.z=goat.z+Math.sin(a*1.3)*.2;goat.group.rotation.y=Math.atan2(Math.cos(a)*.35,Math.cos(a*1.3)*.26);goat.head.rotation.x=.35+Math.sin(t*1.1+goat.phase)*.3}
       if(state.poll){state.pollTalk=Math.max(0,state.pollTalk-dt);state.poll.head.rotation.x=state.pollTalk>0?Math.sin(t*14)*.25:0}
+      for(const f of seen)f.tick(t,dt);
       if(state.chest?.group.visible){const c=state.chest.group;c.position.y=Math.min(.02,c.position.y+dt*.55);if(state.chestOpen)state.chest.lid.rotation.x=Math.max(-1.9,state.chest.lid.rotation.x-dt*1.6)}
       if(spy){spy.t+=dt;const moved=Math.hypot(player.pos.x-spy.x,player.pos.z-spy.z)>.6;camera.userData.zoom=spy.t<5.5&&!moved?46:0;if(spy.t>6||moved){spy=null;camera.userData.zoom=0}}
     }

@@ -1508,7 +1508,10 @@ const verneEngraving=plateTexture('assets/plates/verne-nautilus-window.jpg',vern
     const standIn=(root,keep,on)=>root.traverse(o=>{if(!o.isMesh&&!o.isLineSegments||keep.includes(o))return;o.material=on?o.userData.plain||o.material:(o.userData.plain||=o.material,o.isLineSegments?unseenLine:unseenShape)}),unseenShape=new THREE.MeshBasicMaterial({visible:false}),unseenLine=new THREE.LineBasicMaterial({visible:false});
     const takeOver=(key,root,keep,make)=>{if(!residents)return;standIn(root,keep,false);make().then(f=>{residentFigures[key]=f}).catch(error=>{console.warn('A figure could not be fetched:',error?.message||error);standIn(root,keep,true)})};
     // The kittens of the attic and the children's room, the same way: their rooms build and steer the old shapes, and call tick.
-    const kittenFigure=(coat,shapes)=>{if(!residents)return null;let figure=null,gone=false;standIn(shapes.cat,[],false);residents.kitten(shapes,{coat}).then(f=>{if(gone)f.dispose();else figure=f}).catch(error=>{console.warn('A figure could not be fetched:',error?.message||error);standIn(shapes.cat,[],true)});return {tick(t,dt){figure?.tick(dt,t,camera)},dispose(){gone=true;figure?.dispose()},get figure(){return figure}}};
+    const figureOver=(root,make)=>{if(!residents)return null;let figure=null,gone=false;standIn(root,[],false);make().then(f=>{if(gone)f.dispose();else figure=f}).catch(error=>{console.warn('A figure could not be fetched:',error?.message||error);standIn(root,[],true)});return {tick(t,dt){figure?.tick(dt,t,camera)},dispose(){gone=true;figure?.dispose()},get figure(){return figure}}};
+    const kittenFigure=(coat,shapes)=>figureOver(shapes.cat,()=>residents.kitten(shapes,{coat}));
+    // Crusoe, his dog, his goats and Poll, on the island.
+    const isleFigure=(kind,group,handles)=>figureOver(group,()=>residents[kind](group,handles));
     takeOver('clio',cat,catHat,()=>residents.clio({cat,head,body,tail,legs:cat.children.filter(o=>o.geometry?.type==='CylinderGeometry'),eyes:cat.children.filter(o=>o.userData.catEye)}));
 
     // Per-book librarian commentary for "Ask the librarian about this book", loaded once from a local JSON file (mirrors the covers/ shard pattern) so new editions only need a data edit.
@@ -2937,7 +2940,7 @@ var verneVoyages;
     }
     const openRoomVisitorsBook=(locale='en')=>{if(visitorsBook)visitorsBook.open(locale);else showNotice("The visitors' book is unavailable just now.",5)};
     // The Boathouse and Crusoe's island (crusoe-island.js): a door in the hall, a sunrise crossing, an island.
-    const crusoeIsland=window.createCrusoeIsland?.({doorKit:getDoorKit(),THREE,scene,MAT,player,camera,interactables,canvasTexture,bookMaterial,renderer,ambient,moon,showNotice,playSample,sound,
+    const crusoeIsland=window.createCrusoeIsland?.({doorKit:getDoorKit(),figure:isleFigure,THREE,scene,MAT,player,camera,interactables,canvasTexture,bookMaterial,renderer,ambient,moon,showNotice,playSample,sound,
       findBook:id=>books.find(b=>b.id===id),noise:(d,v,f)=>paperNoise(d,v,f),fade:o=>{returnFade.style.opacity=String(o)},analytics:window.libraryAnalytics,
       isReducedMotion:()=>reducedMotion,isHolding:()=>!!selected,storage:(()=>{try{return localStorage}catch(e){return null}})(),placeVisitorsBook,openVisitorsBook:openRoomVisitorsBook,
       move:(x,z,yaw)=>{finishTrainPass();for(const k in keys)keys[k]=false;touchMoveX=touchMoveY=0;touchSprint=false;player.pos.set(x,0,z);player.vel.set(0,0,0);player.yaw=yaw;player.pitch=0;lastSafePosition.copy(player.pos);camera.position.set(x,1.72,z);camera.rotation.set(0,yaw,0,'YXZ');camera.updateMatrixWorld();focus=null}

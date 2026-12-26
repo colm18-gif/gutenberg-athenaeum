@@ -177,4 +177,54 @@ window.createResidents=function({THREE,load,lowPower=false}){
       hy=damp(hy,ty,3,dt);hp=damp(hp,tp,3,dt);B.neck.rotation.set(hp*.35,hy*.4,0);B.head.rotation.set(hp*.65,hy*.6,0);
       const shut=((t*.21)%1)<.012;for(const e of balls)e.scale.y=shut?.2:1}
     tick(.001,0,null);return {mesh,tick,bones:B,books}}
-  return {clio,kitten,librarian,read}};
+
+  // ---- Crusoe, his dog, his goats and Poll (crusoe-island.js builds and steers their old shapes, and calls tick) ----
+  // What they share: a coat in shells, eyes, a look towards the reader, and nothing drawn once they are far off.
+  function creature(data,called,parent,{fur,near,sphere}){
+    const mesh=stand(data,'fur'),u=mesh.material.userData.u,at=new THREE.Vector3(),eye=new THREE.Vector3(),bits=[];mesh.name=called;u.long.value=fur;mesh.frustumCulled=true;mesh.boundingSphere=new THREE.Sphere(new THREE.Vector3(...sphere.slice(0,3)),sphere[3]);parent.add(mesh);let shells=0;
+    const shed=camera=>{if(!camera)return 99;camera.getWorldPosition(eye);const d=eye.distanceTo(mesh.localToWorld(at.copy(mesh.boundingSphere.center))),n=(lowPower?[5,4,2,1]:[8,5,3,1])[d<near?0:d<near*2?1:d<near*4?2:3];if(n!==shells){shells=n;data.g.instanceCount=n;u.shells.value=n}return d};
+    // where the reader is, in the figure's own frame
+    const seen=camera=>{camera.getWorldPosition(eye);return mesh.worldToLocal(eye)};
+    const eyes=(draw,r,places,bone,{turn=0,lid=null}={})=>{const map=iris(draw,64),g=new THREE.SphereGeometry(r,16,12),p=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,.5+p.getX(i)/r*.5,.5+p.getY(i)/r*.5);const m=temper(new THREE.MeshStandardMaterial({map,roughness:.25}),1,.6);bits.push(map,g,m);return places.map(q=>{const e=small(g,m,local(bone,q),bone);e.rotation.y=Math.sign(q[0])*turn;return e})};
+    data.g.instanceCount=u.shells.value=lowPower?3:5;
+    return {mesh,bones:data.bones,shed,seen,eyes,dispose(){data.g.dispose();mesh.skeleton.dispose();mesh.material.dispose();for(const b of bits)b.dispose()}}}
+  const ball=(white,rim,middle,pupil,ring,wide=1)=>(c,S)=>{c.fillStyle=white;c.fillRect(0,0,S,S);const g=c.createRadialGradient(S/2,S/2,S*.04,S/2,S/2,S*ring);g.addColorStop(0,middle);g.addColorStop(.7,middle);g.addColorStop(1,rim);c.fillStyle=g;c.beginPath();c.arc(S/2,S/2,S*ring,0,PI*2);c.fill();c.fillStyle='#080706';c.beginPath();c.ellipse(S/2,S/2,S*pupil*wide,S*pupil/wide,0,0,PI*2);c.fill();c.fillStyle='rgba(255,250,240,.8)';c.beginPath();c.arc(S*.59,S*.39,S*.035,0,PI*2);c.fill()};
+  // handles.head: the old head, which nods as he speaks.
+  async function crusoe(group,{head}={}){
+    const data=read(await fetched('crusoe')),f=creature(data,'crusoe',group,{fur:.05,near:2.6,sphere:[0,1.25,0,1.4]}),B=f.bones,mesh=f.mesh,balls=f.eyes(ball('#cfc4b2','#1f2a30','#5d7078',.11,.27),.0128,[[-.0305,1.6035,.0735],[.0305,1.6035,.0735]],B.head),v=new THREE.Vector3();
+    let hy=0,hp=0,last=group.rotation.y,step=0,go=0;
+    function tick(dt,t,camera){dt=Math.min(dt,.1);const d=f.shed(camera);let turned=group.rotation.y-last;last=group.rotation.y;turned=Math.atan2(Math.sin(turned),Math.cos(turned));go=damp(go,dt>0&&Math.abs(turned)/dt>.12?1:0,6,dt);step+=Math.abs(turned)*5.5;
+      // he shifts from foot to foot as he turns, and his weight goes over slowly as he stands
+      for(const [k,s] of [['L',0],['R',PI]]){const l=Math.max(0,Math.sin(step+s))*go;B['leg'+k].rotation.x=-l*.3;B['shin'+k].rotation.x=l*.62;B['foot'+k].rotation.x=-l*.2}
+      const sway=Math.sin(t*.37);B.hips.rotation.set(0,0,sway*.008);B.chest.rotation.set(Math.sin(t*1.3)*.008-.01,sway*.025,-sway*.012);
+      let ty=Math.sin(t*.21)*.35,tp=.04+Math.sin(t*.33)*.05;if(camera&&d<8){v.copy(f.seen(camera));if(v.z>-.3){ty=clamp(Math.atan2(v.x,v.z),-.9,.9);tp=clamp(-Math.atan2(v.y-1.6,Math.hypot(v.x,v.z)),-.35,.4)}}
+      hy=damp(hy,ty,3,dt);hp=damp(hp,tp,3,dt);const nod=(head?.rotation.x||0)*.9;B.neck.rotation.set(hp*.35+nod*.3,hy*.4,0);B.head.rotation.set(hp*.65+nod*.7,hy*.6,Math.sin(t*.27)*.03);
+      const shut=((t*.19)%1)<.012;for(const e of balls)e.scale.y=shut?.2:1}
+    tick(.001,0,null);return {...f,tick}}
+  async function dog(group,handles={}){
+    const f=creature(read(await fetched('dog')),'crusoe-dog',group,{fur:.05,near:2.4,sphere:[0,.15,0,.85]}),B=f.bones,v=new THREE.Vector3(),balls=f.eyes(ball('#2a1a10','#0c0705','#3a2212',.2,.4),.0108,[[-.0395,.1595,.4665],[.0395,.1595,.4665]],B.head,{turn:.5});let up=0,hy=0,wag=0;
+    function tick(dt,t,camera){dt=Math.min(dt,.1);const d=f.shed(camera),b=Math.sin(t*1.35);B.chest.scale.set(1+b*.018,1+b*.028,1);B.body.scale.set(1,1+b*.01,1);
+      // he is old: he lifts his chin for a reader who comes close, or who pats him, and puts it down again
+      const patted=handles.pat>0;if(patted)handles.pat-=dt;let ty=0;if(camera){v.copy(f.seen(camera));ty=clamp(Math.atan2(v.x,v.z-.3),-.7,.7)}const near=d<2.1||patted;up=damp(up,near?1:0,near?1.6:.8,dt);hy=damp(hy,near?ty:0,2,dt);B.neck.rotation.set(-up*.38,hy*.35*up,0);B.head.rotation.set(up*.12,hy*.5*up,0);
+      wag=damp(wag,patted?1:near?.35:0,3,dt);const w=Math.sin(t*9)*wag;B.t1.rotation.y=w*.28;B.t2.rotation.y=w*.3;B.t3.rotation.y=w*.35;const flick=((t*.13)%1)<.02?Math.sin(t*40)*.25:0;B.earL.rotation.z=flick;B.earR.rotation.z=-((t*.09+.4)%1<.015?Math.sin(t*38)*.25:0);
+      const lids=Math.max(.28,up*.95)*(((t*.17)%1)<.014?.2:1);for(const e of balls)e.scale.y=lids}
+    tick(.001,0,null);return {...f,tick}}
+  // coat: brown (as painted), cream or pied. handles.head: the old head, whose nod says how far down she is grazing.
+  async function goat(group,{head,coat='brown',size=.9}={}){
+    const data=read(await fetched('goat')),c=data.g.attributes.color.array,p=data.g.attributes.position.array,k=data.g.attributes.fur.array;
+    if(coat!=='brown')for(let i=0;i<k.length/2;i++){if(k[i*2+1])continue;const l=(c[i*3]*.4+c[i*3+1]*.4+c[i*3+2]*.2)/.16,x=p[i*3],y=p[i*3+1],z=p[i*3+2],patch=Math.sin(z*9+x*7+1)+Math.sin(y*13-z*5)*.7;const to=coat==='cream'||patch>.25?[.56,.49,.375]:[.1,.075,.055],s=coat==='cream'?.62+.38*Math.min(1.3,l):.7+.3*Math.min(1.3,l);for(let a=0;a<3;a++)c[i*3+a]=to[a]*s}
+    const f=creature(data,'crusoe-goat',group,{fur:.05,near:2.1,sphere:[0,.6,0,.85]}),B=f.bones;f.mesh.scale.setScalar(size);f.eyes(ball('#b98f3a','#4a2f10','#c79a41',.17,.46,1.9),.0135,[[-.0445,.899,.462],[.0445,.899,.462]],B.head,{turn:1.15});
+    const last=group.position.clone();let phase=Math.random()*6,go=0,down=0;
+    function tick(dt,t,camera){dt=Math.min(dt,.1);f.shed(camera);const moved=Math.hypot(group.position.x-last.x,group.position.z-last.z);last.copy(group.position);go=damp(go,dt>0&&moved/dt>.008?1:0,4,dt);phase+=moved/size*PI*2/.3;
+      const step=o=>{const a=((phase+o)/(PI*2)%1+1)%1;return a<.7?[1-2*a/.7,0]:[-1+2*(a-.7)/.3,Math.sin((a-.7)/.3*PI)]};for(const [n,o] of [['L',0],['R',PI]]){let [s,l]=step(o);B['arm'+n].rotation.x=-s*.17*go-l*.12*go;B['fore'+n].rotation.x=l*.5*go;B['paw'+n].rotation.x=l*.3*go;[s,l]=step(o+PI*.6);B['thigh'+n].rotation.x=-s*.15*go-l*.12*go;B['shin'+n].rotation.x=l*.42*go;B['hock'+n].rotation.x=-l*.42*go}
+      const want=clamp(((head?.rotation.x??.05)-.2)/.42,0,1);down=damp(down,want,2,dt);B.neck.rotation.set(down*1.62,Math.sin(t*.4+phase*.02)*.18*(1-down*.6),0);B.head.rotation.set(-down*.5+Math.sin(t*6)*.025*down,Math.sin(t*.53)*.16*(1-down),0);
+      B.beard.rotation.x=-(B.neck.rotation.x+B.head.rotation.x)*.8;B.chest.rotation.x=down*.07;B.tail.rotation.y=((t*.21+phase*.01)%1)<.09?Math.sin(t*26)*.5:0;const b=Math.sin(t*1.9+phase*.02);B.body.scale.set(1+b*.012,1,1)}
+    tick(.001,0,null);return {...f,tick}}
+  async function parrot(group,{head,size=1.3}={}){
+    const f=creature(read(await fetched('parrot')),'poll',group,{fur:.016,near:1.8,sphere:[0,.1,0,.3]}),B=f.bones,v=new THREE.Vector3();f.mesh.scale.setScalar(size);const balls=f.eyes(ball('#c9772a','#3a1a08','#d98a30',.24,.46),.0068,[[-.0338,.274,.04],[.0338,.274,.04]],B.head,{turn:1.25});let hy=0,cock=0,to=0;
+    function tick(dt,t,camera){dt=Math.min(dt,.1);const d=f.shed(camera),said=(head?.rotation.x||0);
+      // parrots look at you with one eye: she turns her head side on, and tips it
+      let ty=Math.sin(Math.floor(t*.4)*2.3)*.7;if(camera&&d<6){v.copy(f.seen(camera));const a=Math.atan2(v.x,v.z);ty=clamp(a+(a>0?-.75:.75),-1.5,1.5)}hy=damp(hy,ty,9,dt);to=Math.sin(Math.floor(t*.55)*1.7)*.3;cock=damp(cock,to,8,dt);
+      B.body.rotation.set(Math.sin(t*.9)*.02+Math.abs(said)*.2,0,Math.sin(t*.5)*.03);B.neck.rotation.y=hy*.4;B.head.rotation.set(said*.5,hy*.6,cock);B.jaw.rotation.x=Math.abs(said)*2.2;const shut=((t*.27)%1)<.02;for(const e of balls)e.scale.y=shut?.15:1}
+    tick(.001,0,null);return {...f,tick}}
+  return {clio,kitten,librarian,crusoe,dog,goat,parrot,read}};

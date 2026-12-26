@@ -35,6 +35,18 @@ export function mesh(f,lo,hi,h){
     if(a!==D[at(i,j+1,k)]<0)quad(id[at(i-1,j,k-1)],id[at(i-1,j,k)],id[at(i,j,k)],id[at(i,j,k-1)],!a);
     if(a!==D[at(i,j,k+1)]<0)quad(id[at(i-1,j-1,k)],id[at(i,j-1,k)],id[at(i,j,k)],id[at(i-1,j,k)],!a)}
   return {P,I,N:P.map(grad)}}
+// ---- parts made directly, not found: each {P,I,N}, moved whole by one bone ----
+export const rigid=(m,name,bone)=>({...m,name,forms:[{bone,f:()=>0}]});
+// A sheet of points: at(u,v) for u and v from 0 to 1. The side seen is the one from which u turns to v anticlockwise.
+export function sheet(at,nu,nv){const P=[],N=[],I=[],e=1e-3,x=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++){const u=i/nu,v=j/nv;P.push(at(u,v));N.push(V.norm(x(V.sub(at(min(1,u+e),v),at(max(0,u-e),v)),V.sub(at(u,min(1,v+e)),at(u,max(0,v-e))))))}
+  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=i*(nv+1)+j,b=a+nv+1;I.push(a,b,b+1,a,b+1,a+1)}return {P,N,I}}
+// A tube along a smooth path through points, its radius r(t).
+export function tube(path,r,nt=16,na=8){const n=path.length-1,at=t=>{const s=min(n-1e-6,max(0,t*n)),i=floor(s),f=s-i,p=k=>path[clamp(k,0,n)],q=[p(i-1),p(i),p(i+1),p(i+2)];return [0,1,2].map(a=>.5*(2*q[1][a]+(q[2][a]-q[0][a])*f+(2*q[0][a]-5*q[1][a]+4*q[2][a]-q[3][a])*f*f+(3*q[1][a]-q[0][a]-3*q[2][a]+q[3][a])*f*f*f))},x=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  return sheet((u,v)=>{const c=at(v),d=V.norm(V.sub(at(min(1,v+.01)),at(max(0,v-.01)))),a=V.norm(x(d,abs(d[1])<.9?[0,1,0]:[1,0,0])),b=x(d,a),k=u*Math.PI*2,R=typeof r==='function'?r(v,u):r;return V.add(c,V.add(V.mul(a,Math.cos(k)*R),V.mul(b,sin(k)*R)))},na,nt)}
+// A flat piece, cut to an outline [[a,b],...] in the plane of two directions, of some thickness.
+export function plate(o,a,b,outline,thick){const c=V.norm([a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]),P=[],N=[],I=[],at=(q,s)=>V.add(o,V.add(V.add(V.mul(a,q[0]),V.mul(b,q[1])),V.mul(c,s*thick/2))),n=outline.length;
+  for(const s of [1,-1]){const k=P.length;for(const q of outline){P.push(at(q,s));N.push(V.mul(c,s))}for(let i=1;i<n-1;i++)I.push(k,s>0?k+i:k+i+1,s>0?k+i+1:k+i)}
+  for(let i=0;i<n;i++){const p=outline[i],q=outline[(i+1)%n],k=P.length,m=V.norm(V.sub(V.mul(a,q[1]-p[1]),V.mul(b,q[0]-p[0])));P.push(at(p,1),at(q,1),at(q,-1),at(p,-1));N.push(m,m,m,m);I.push(k,k+2,k+1,k,k+3,k+2)}return {P,N,I}}
 // Cut a mesh down to what `keep(p)` keeps (a part that runs on inside another).
 export function trim(m,keep){const map=new Int32Array(m.P.length).fill(-1),I=[],P=[],N=[];for(let t=0;t<m.I.length;t+=3){const a=m.I.slice(t,t+3);if(!a.some(i=>keep(m.P[i])))continue;for(const i of a){if(map[i]<0){map[i]=P.length;P.push(m.P[i]);N.push(m.N[i])}I.push(map[i])}}return {P,I,N}}
 // How much each bone moves a point: by how near it is to the forms that belong to that bone.
