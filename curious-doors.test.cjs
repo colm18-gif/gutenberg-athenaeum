@@ -150,9 +150,9 @@ test('when Clio sleeps in the attic, Marmalade curls up against her on the rug i
   f.doors.interact({userData:{type:'curious-door',room:'attic'}});let t=0;for(;t<3;t+=.05)f.doors.update(t,.05,false);
   const spot=/if\(zone==='attic'&&curiousDoors\?\.attic\)\{const r=curiousDoors\.rooms\.attic;return \{x:r\.cx-([\d.]+),y:0,z:r\.cz\+([\d.]+)/.exec(game);assert(spot,'Clio’s place in the attic');
   const x=room.cx-Number(spot[1]),z=room.cz+Number(spot[2]);
-  for(const [px,pz] of [[x,z],[x+.55,z],[x-.55,z],[x+.15,z+.62]]){assert.ok(f.doors.allowed(px,pz),'open floor');assert.ok(Math.hypot(px-room.cx,pz-(room.cz+1.2))<1.5,'inside the train’s ring')}
-  cat.meet(x+.15,z+.62);for(const end=t+30;t<end&&!cat.asleep;t+=.05)f.doors.update(t,.05,false);
-  assert.ok(cat.asleep,'she curls up');assert.ok(Math.hypot(cat.kitten.x-(x+.15),cat.kitten.z-(z+.62))<.1,'against Clio');
+  for(const [px,pz] of [[x,z],[x+.55,z],[x-.55,z],[x+.15,z+.5]]){assert.ok(f.doors.allowed(px,pz),'open floor');assert.ok(Math.hypot(px-room.cx,pz-(room.cz+1.2))<1.5,'inside the train’s ring')}
+  cat.meet(x+.15,z+.5);for(const end=t+30;t<end&&!cat.asleep;t+=.05)f.doors.update(t,.05,false);
+  assert.ok(cat.asleep,'she curls up');assert.ok(Math.hypot(cat.kitten.x-(x+.15),cat.kitten.z-(z+.5))<.1,'against Clio');
   for(const end=t+60;t<end&&cat.asleep;t+=.05)f.doors.update(t,.05,false);assert.ok(!cat.asleep,'and gets up again');
 });
 

@@ -42,9 +42,10 @@ export function weigh(p,forms,bones,soft){const w={};for(const o of forms){const
   let top=Object.entries(w).sort((a,b)=>b[1]-a[1]).slice(0,4);const m=top[0][1];top=top.map(([b,v])=>[bones.indexOf(b),Math.pow(v/m,2.2)]).filter(x=>x[1]>.02);const s=top.reduce((a,x)=>a+x[1],0);return top.map(([b,v])=>[b,v/s])}
 
 // Pack: positions as steps of a small grid, everything told as the change from the point before, so that it squeezes well.
-export function pack({parts,joints,parent,paint,forms,soft,box}){
+// `warp` and `turn`, if given, reshape the finished skin and its normals.
+export function pack({parts,joints,parent,paint,forms,soft,box,warp=p=>p,turn=(p,n)=>n}){
   const bones=Object.keys(joints);
-  const P=[],N=[],I=[],W=[],C=[],F=[];for(const m of parts){const base=P.length;for(let i=0;i<m.P.length;i++){const p=m.P[i];P.push(p);N.push(m.N[i]);W.push(weigh(p,m.forms||forms,bones,soft));const q=paint(p,m.N[i],m.name);C.push(q.color);F.push([q.fur||0,q.kind||0,...(q.comb||[0,0,0])])}for(const i of m.I)I.push(base+i)}
+  const P=[],N=[],I=[],W=[],C=[],F=[];for(const m of parts){const base=P.length;for(let i=0;i<m.P.length;i++){const p=m.P[i];P.push(warp(p));N.push(turn(p,m.N[i]));W.push(weigh(p,m.forms||forms,bones,soft));const q=paint(p,m.N[i],m.name);C.push(q.color);F.push([q.fur||0,q.kind||0,...(q.comb||[0,0,0])])}for(const i of m.I)I.push(base+i)}
   const n=P.length,[lo,hi]=box,out=[];const u16=a=>{const b=Buffer.alloc(a.length*2);a.forEach((v,i)=>b.writeUInt16LE(v&65535,i*2));return Buffer.concat([Buffer.from(a.map((_,i)=>b[i*2])),Buffer.from(a.map((_,i)=>b[i*2+1]))])},delta=a=>a.map((v,i)=>(v-(i?a[i-1]:0)+65536)&65535);
   for(let a=0;a<3;a++)out.push(u16(delta(P.map(p=>Math.round(clamp((p[a]-lo[a])/(hi[a]-lo[a]))*65535/16)))));
   const b8=(fn)=>out.push(Buffer.from(P.map((_,i)=>fn(i)&255)));for(let a=0;a<3;a++)b8(i=>Math.round(N[i][a]*127));for(let a=0;a<3;a++)b8(i=>Math.round(clamp(C[i][a])*255));b8(i=>Math.round(clamp(F[i][0])*255));b8(i=>F[i][1]);for(let a=0;a<3;a++)b8(i=>Math.round(clamp(F[i][2+a],-1,1)*127));

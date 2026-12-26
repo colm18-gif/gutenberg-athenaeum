@@ -1507,6 +1507,8 @@ const verneEngraving=plateTexture('assets/plates/verne-nautilus-window.jpg',vern
     // The simple shapes are put out of sight at once, and shown again only if a figure cannot be fetched.
     const standIn=(root,keep,on)=>root.traverse(o=>{if(!o.isMesh&&!o.isLineSegments||keep.includes(o))return;o.material=on?o.userData.plain||o.material:(o.userData.plain||=o.material,o.isLineSegments?unseenLine:unseenShape)}),unseenShape=new THREE.MeshBasicMaterial({visible:false}),unseenLine=new THREE.LineBasicMaterial({visible:false});
     const takeOver=(key,root,keep,make)=>{if(!residents)return;standIn(root,keep,false);make().then(f=>{residentFigures[key]=f}).catch(error=>{console.warn('A figure could not be fetched:',error?.message||error);standIn(root,keep,true)})};
+    // The kittens of the attic and the children's room, the same way: their rooms build and steer the old shapes, and call tick.
+    const kittenFigure=(coat,shapes)=>{if(!residents)return null;let figure=null,gone=false;standIn(shapes.cat,[],false);residents.kitten(shapes,{coat}).then(f=>{if(gone)f.dispose();else figure=f}).catch(error=>{console.warn('A figure could not be fetched:',error?.message||error);standIn(shapes.cat,[],true)});return {tick(t,dt){figure?.tick(dt,t,camera)},dispose(){gone=true;figure?.dispose()},get figure(){return figure}}};
     takeOver('clio',cat,catHat,()=>residents.clio({cat,head,body,tail,legs:cat.children.filter(o=>o.geometry?.type==='CylinderGeometry'),eyes:cat.children.filter(o=>o.userData.catEye)}));
 
     // Per-book librarian commentary for "Ask the librarian about this book", loaded once from a local JSON file (mirrors the covers/ shard pattern) so new editions only need a data edit.
@@ -2866,7 +2868,7 @@ var verneVoyages;
     const preAfterDarkAllowed=allowed;allowed=function(x,z,y=floorHeight(x,z)){return afterDarkExpansion.contains(x,z)?afterDarkExpansion.allowed(x,z):preAfterDarkAllowed(x,z,y)};
     const preAfterDarkInteract=interact;interact=function(){if(focus&&!selected&&afterDarkExpansion.interact(focus)){focus=null;ui.prompt.style.opacity=0;return}return preAfterDarkInteract()};
     // Four curious doors in the Grand Hall, each opening onto a small themed room built on demand.
-    const curiousDoors=window.createCuriousDoors?.({rugTexture:ground=>canvasTexture(drawFieldRug(ground),1024,853),furnish:key=>ctx=>{ctx.root.traverse(o=>{if(o.isMesh&&(o.material===MAT.wood||o.material===MAT.darkWood||o.material===MAT.wood2))o.material=publicFinish.get(o.material)});return furnishLate(key)(ctx)},doorKit:getDoorKit(),THREE,scene,MAT,player,camera,interactables,books,bookMaterial,canvasTexture,showNotice,playSample,sound,purr,registerSeat,analytics:window.libraryAnalytics,isLowBandwidth:()=>lowBandwidth,isReducedMotion:()=>reducedMotion,
+    const curiousDoors=window.createCuriousDoors?.({rugTexture:ground=>canvasTexture(drawFieldRug(ground),1024,853),furnish:key=>ctx=>{ctx.root.traverse(o=>{if(o.isMesh&&(o.material===MAT.wood||o.material===MAT.darkWood||o.material===MAT.wood2))o.material=publicFinish.get(o.material)});return furnishLate(key)(ctx)},doorKit:getDoorKit(),THREE,scene,MAT,player,camera,interactables,books,bookMaterial,canvasTexture,showNotice,playSample,sound,kitten:kittenFigure,purr,registerSeat,analytics:window.libraryAnalytics,isLowBandwidth:()=>lowBandwidth,isReducedMotion:()=>reducedMotion,
       move:(x,z,yaw)=>{finishTrainPass();for(const k in keys)keys[k]=false;touchMoveX=touchMoveY=0;touchSprint=false;const spot=nearestWalkable(x,z)||{x,z};x=spot.x;z=spot.z;player.pos.set(x,0,z);player.vel.set(0,0,0);player.yaw=yaw;player.pitch=0;lastSafePosition.copy(player.pos);camera.position.set(x,1.72,z);camera.rotation.set(0,yaw,0,'YXZ');camera.updateMatrixWorld();focus=null}
     });
     if(curiousDoors){
@@ -3801,7 +3803,7 @@ var verneVoyages;
     }
     // The International Wing (international-wing.js), behind a door on the Grand Hall's south wall beside the visitors'
     // book: the Spanish Reading Room and, through its green door, the Portuguese Reading Room; Chinese to follow.
-    const internationalWing=window.createInternationalWing?.({doorKit:getDoorKit(),tone:pianoTone,gospel:peresopnytsiaBook,forestSong:forestSong&&(()=>forestSong.enter('sopilka')),carpathians:carpathians&&(()=>carpathians.enter('trembita')),refit:refitRoom,THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,showNotice,openLink:openLinkCard,showPicture:showRoomPicture,playSample,purr:(d,v)=>purr(d,v),
+    const internationalWing=window.createInternationalWing?.({doorKit:getDoorKit(),tone:pianoTone,gospel:peresopnytsiaBook,forestSong:forestSong&&(()=>forestSong.enter('sopilka')),carpathians:carpathians&&(()=>carpathians.enter('trembita')),refit:refitRoom,THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,showNotice,openLink:openLinkCard,showPicture:showRoomPicture,playSample,kitten:kittenFigure,purr:(d,v)=>purr(d,v),
       findBook:id=>books.find(b=>b.id===id),arrivals:room=>newArrivals.list(room).map(book=>book.id),analytics:window.libraryAnalytics,isHolding:()=>!!selected,registerSeat,
       wallMaterial:wallFinish?photoWall('sandstone_blocks_08',[2.4,2.4],0xb07a50,2):null,
       // The language rooms' own walls and things to use (language-rooms.js); a colour's wall is made once.
@@ -4065,7 +4067,7 @@ var verneVoyages;
             if(away.key==='ukrainian'&&away.kitten){showNotice(away.line+' Softly the bandura plays «Котику сіренький», the kitten’s own lullaby.',12);playKotyku()}
             else if(away.key==='ukrainian'){showNotice('Clio is asleep on the reading table, and softly the bandura plays «Котику сіренький», the lullaby Ukrainian children are sung to sleep with: «Котику сіренький, котику біленький, котку волохатий, не ходи по хаті». Кіт спить. (The cat is asleep.)',12);playKotyku()}
             else showNotice(away.line,7);
-            const kitten=away.kitten?.();if(kitten?.meet){kitten.meet(away.x+.15,away.z+.62);away.groomAt=5}}}
+            const kitten=away.kitten?.();if(kitten?.meet){kitten.meet(away.x+.15,away.z+.5);away.groomAt=5}}}
         // On arriving in a room, Clio is there half the time on a first visit and one in three after (never while leading the reader somewhere).
         if(where&&where!==lastZone&&!away&&!catGuideTarget){const s=spot(zone);if(s&&(alwaysClio||Math.random()<(s.chance||(haunts[where]===undefined?.5:.33)))){clioCorner.cancel?.();home=cat.position.clone();cat.position.set(s.x,s.y,s.z);cat.rotation.set(0,s.yaw,0);curl(true);away=clioCorner.away={...s,where};greeted=false}haunts[where]=true}
         lastZone=where}}

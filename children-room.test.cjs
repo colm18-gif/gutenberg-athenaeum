@@ -218,9 +218,9 @@ test('when Clio comes to sleep in the children’s room, the kitten trots over a
   // Clio's place there (game.js) is open floor, and so is the kitten's beside her.
   const spot=/x:K\.cx\+([\d.]+),y:0,z:K\.cz-([\d.]+),yaw:0,key:'ukrainian'/.exec(game);assert(spot,'Clio’s place in the children’s room');
   const cx=K.cx+Number(spot[1]),cz=K.cz-Number(spot[2]);
-  for(const [x,z] of [[cx,cz],[cx+.5,cz],[cx-.5,cz],[cx+.15,cz+.62]])assert(inK(x,z)&&a.w.allowed(x,z),`(${x.toFixed(1)}, ${z.toFixed(1)}) is open floor`);
-  k.meet(cx+.15,cz+.62);let t=1;for(;t<40&&!k.asleep;t+=.1)a.w.update(t);
-  assert(k.asleep,'she curls up');assert(Math.hypot(k.x-(cx+.15),k.z-(cz+.62))<.1,'against Clio');
+  for(const [x,z] of [[cx,cz],[cx+.5,cz],[cx-.5,cz],[cx+.15,cz+.5]])assert(inK(x,z)&&a.w.allowed(x,z),`(${x.toFixed(1)}, ${z.toFixed(1)}) is open floor`);
+  k.meet(cx+.15,cz+.5);let t=1;for(;t<40&&!k.asleep;t+=.1)a.w.update(t);
+  assert(k.asleep,'she curls up');assert(Math.hypot(k.x-(cx+.15),k.z-(cz+.5))<.1,'against Clio');
   assert.match(a.interactables.find(o=>o.userData?.type==='intl-kitten').userData.title,/Clio/);
   for(;t<90&&k.asleep;t+=.1)a.w.update(t);assert(!k.asleep,'and wakes, and goes back to her rounds');
 });

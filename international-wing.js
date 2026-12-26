@@ -978,11 +978,12 @@
         mark(tinBody,{type:'intl-treats',title:'Ласощі для котика · Treats for the kitten',author:'Бляшанка з ласощами. Потруси — і котик прибіжить. (A tin of treats. Give it a shake and the kitten will come running.)',action:'SHAKE'});
         const spots=[[K.cx-1,K.cz-4.5],[post.x+.42,post.z],[K.cx+4.5,K.cz-3.6],[K.cx+4,K.cz+.4],[K.cx-.5,K.cz+2.6],[K.cx-5.6,K.cz-1.8],[K.cx+1.6,K.cz-1.2]],POST=1;
         const kitten={x:K.cx+1.6,z:K.cz-1.2,yaw:0,goal:0,wait:2,sleep:0,since:0};cat.position.set(kitten.x,0,kitten.z);
+        const figure=options.kitten?.('grey',{cat,head,body,tail,legs});if(figure)own(figure);// residents.js draws her over these shapes
         const setCard=card=>{for(const part of catParts)part.userData=card};
         // Stroked, she purrs (game.js's own purr, made from pulsed noise; softly in her sleep).
         let now=0,scratching=0,meetAt=null;const treats=[];
         const withClio={...asleep,title:'Котик спить біля Кліо · The kitten is asleep against Clio',author:`Котик згорнувся клубочком біля бібліотечної кішки. (The kitten has curled up against the library cat.) ${KITTEN}.`};
-        room.kitten={get asleep(){return kitten.sleep>0},
+        room.kitten={figure,get asleep(){return kitten.sleep>0},
           // Clio, come over from the Grand Hall to sleep here: the kitten trots over and curls up against her.
           meet:(x,z)=>{if(kitten.sleep>0){kitten.sleep=0;body.scale.set(1,.85,1.5);head.position.set(0,.25,.2);head.rotation.set(0,0,0);tail.rotation.set(-.9,0,0);for(const l of legs)l.visible=true}meetAt={x,z};kitten.goal=-4;kitten.wait=0},get x(){return kitten.x},get z(){return kitten.z},basket,post,tin,nap:()=>{kitten.goal=-1;kitten.wait=0},
           stroke:()=>{if(kitten.sleep>0){purr?.(2.5,.12);return false}kitten.wait=Math.max(kitten.wait,3);purr?.(3.2,.26);return true},
@@ -1004,7 +1005,8 @@
             if(kitten.goal===POST){scratching=3;cat.rotation.y=-Math.PI/2}
             kitten.since++;kitten.goal=kitten.since%5===0?-1:(kitten.goal+1)%spots.length;kitten.wait=2+((kitten.since*7)%5);return}
           const step=Math.min(dist,(kitten.goal===-2?1.6:kitten.goal===-4?1:.45)*dt);kitten.x+=dx/dist*step;kitten.z+=dz/dist*step;kitten.yaw=Math.atan2(dx,dz);
-          cat.position.set(kitten.x,Math.abs(Math.sin(t*9))*.012,kitten.z);cat.rotation.y=kitten.yaw;legs.forEach((l,i)=>{l.rotation.x=Math.sin(t*9+(i%3?Math.PI:0))*.5});tail.rotation.z=Math.sin(t*4)*.2})}
+          cat.position.set(kitten.x,Math.abs(Math.sin(t*9))*.012,kitten.z);cat.rotation.y=kitten.yaw;legs.forEach((l,i)=>{l.rotation.x=Math.sin(t*9+(i%3?Math.PI:0))*.5});tail.rotation.z=Math.sin(t*4)*.2});
+        if(figure){let before=null;room.ticks.push(t=>{figure.tick(t,before==null?0:Math.min(.1,t-before));before=t})}}
 
       // Picture covers for the children's room's own copies: each a painted scene from its book under the title, drawn
       // here (no image files). The game's real-cover swap leaves them be (userData.pictureCover).

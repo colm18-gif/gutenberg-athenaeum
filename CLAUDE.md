@@ -1346,12 +1346,16 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   cones and tubes, and looked cartoony). `scripts/figures` holds the sculpture: `clio.mjs` (after her photographs) and `librarian.mjs`
   (middle-aged and not clearly a man or a woman, the owner's wish the same day, so say they, never he or she: short brown hair greying at the
   temples, spectacles, the cardigan, tweed trousers, two books) describe rounded forms tied to bones, `sculpt.mjs` finds
-  the skin, and `node scripts/figures/make.mjs [clio|librarian]` writes `assets/figures/*.bin.gz` (never edit those; after a change bump
+  the skin, and `node scripts/figures/make.mjs [clio|librarian|kitten]` writes `assets/figures/*.bin.gz` (never edit those; after a change bump
   `?v=` in residents.js). game.js still builds and steers the old simple shapes, now unseen: they answer the reader's look, and all
   Clio's errands, the curl and the blink move them; residents.js reads them each frame and poses the figure (stand, sit, lap, curl,
   and a walk worked out from how far she has gone). If a file cannot be fetched, the simple shapes are shown. A still Clio sits down and
   looks up at a reader close by. Her coat is shells of one instanced mesh, fourteen close to, fewer further off or on a phone. `temper`
-  lets down the lamps on both, or black fur goes brown and skin white. No lights. The kittens are still the old simple kind.
+  lets down the lamps on both, or black fur goes brown and skin white. No lights.
+  The two kittens the same day (`kitten.mjs`, one file, a third of Clio's size): Clio's form with a bigger head, shorter legs and a stub of a
+  tail, painted as Marmalade, a ginger tabby; residents.js turns the ginger to grey for the kitten of the lullaby. curious-doors.js and
+  international-wing.js still build and steer their old shapes (which face +z) and are handed `kitten` by game.js: sit, walk, lap,
+  `reach` (up at the scratching post) and curl.
 - Clio climbs (6 December 2026, the owner's wish; `clio-errands.test.cjs`): now and then she walks to the foot of something
   and is up it (`goUp`, kinds in `UP`): on top of the long bookcase nearest the reader (`HIGH`, y 7.71), along the gallery
   handrail (`RAIL`, x 11.5, z 16.2–28.2, there and back), or, on real full-moon nights (exploration.js `moonPhase`, or
