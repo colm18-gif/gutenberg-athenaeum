@@ -161,3 +161,10 @@ test('the signing form sends everything a reader fills in, their own words too',
   const fields=[...form.matchAll(/<(?:input|select|textarea) name="(\w+)"/g)].map(m=>m[1]);assert.deepEqual(fields,['name','country','book','phrase','words']);
   const sent=source.match(/await sign\(\{([^}]*)\}\)/)[1];for(const field of fields)assert.match(sent,new RegExp(`(^|,)${field}:`),field);
 });
+
+test('the open book is dressed in photographed paper and leather and a drawn quill, all of them there and light',()=>{
+  const css=fs.readFileSync('styles.css','utf8'),lectern=fs.readFileSync('other-readers.js','utf8');let total=0;
+  for(const name of ['paper.jpg','leather.jpg','quill.webp','ink.webp']){assert.ok(css.includes(`url(assets/guest-book/${name})`),name);total+=fs.statSync(`assets/guest-book/${name}`).size}
+  assert.ok(total<220000,`${total} bytes`);
+  assert.match(lectern,/photo\('paper'/);assert.match(lectern,/photo\('leather'/);assert.doesNotMatch(css,/vb-brass/);
+});

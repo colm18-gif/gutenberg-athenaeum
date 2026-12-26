@@ -121,10 +121,13 @@
     let shown=visitorsBook?[]:signed;
     // Aged paper and dark iron-gall ink (22 December 2026, the owner's wish: the pages glared and the names were pale).
     // Laid out at 640 by 400, drawn larger so that the names are sharp.
+    // Its paper and its leather are photographs, the same as the open book's on the screen (assets/guest-book, made by
+    // scripts/guest-book-art.py); until they have come, plain colours stand in.
+    const photos={},photo=(name,then)=>{if(typeof Image==='undefined')return;const i=new Image();i.onload=()=>{photos[name]=i;then()};i.src=`assets/guest-book/${name}.jpg`};
     function drawPage(c,width,height){
       const W=640,H=400;c.setTransform(width/W,0,0,height/H,0,0);
-      c.fillStyle='#d9c396';c.fillRect(0,0,W,H);
-      const rand=seeded('visitors-paper');for(let i=0;i<46;i++){c.fillStyle=`rgba(${100+rand()*30|0},${66+rand()*20|0},28,${(.02+rand()*.05).toFixed(3)})`;c.beginPath();c.ellipse(rand()*W,rand()*H,4+rand()*34,3+rand()*20,rand()*3,0,7);c.fill()}
+      c.fillStyle='#d9c396';c.fillRect(0,0,W,H);if(photos.paper)for(const x of [0,W/2])c.drawImage(photos.paper,x?200:0,0,440,550,x,0,W/2,H);
+      const rand=seeded('visitors-paper');if(!photos.paper)for(let i=0;i<46;i++){c.fillStyle=`rgba(${100+rand()*30|0},${66+rand()*20|0},28,${(.02+rand()*.05).toFixed(3)})`;c.beginPath();c.ellipse(rand()*W,rand()*H,4+rand()*34,3+rand()*20,rand()*3,0,7);c.fill()}
       for(const [x0,y0,x1,y1] of [[0,0,46,0],[W,0,W-46,0],[0,0,0,38],[0,H,0,H-38]]){const g=c.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'rgba(92,56,20,.42)');g.addColorStop(1,'rgba(92,56,20,0)');c.fillStyle=g;c.fillRect(0,0,W,H)}
       {const g=c.createLinearGradient(W/2-34,0,W/2+34,0);g.addColorStop(0,'rgba(70,42,16,0)');g.addColorStop(.5,'rgba(70,42,16,.5)');g.addColorStop(1,'rgba(70,42,16,0)');c.fillStyle=g;c.fillRect(W/2-34,0,68,H)}
       c.fillStyle='#24150a';c.textAlign='center';c.font='bold 22px Georgia';c.fillText('VISITORS',W/4,40);c.fillText(visitorsBook?'— sign the book —':'— tonight —',W*.75,40);
@@ -136,6 +139,7 @@
     const pageMap=canvasTexture(drawPage,1024,640);pageMap.anisotropy=8;
     const redrawPage=()=>{const canvas=pageMap?.image;if(canvas?.getContext){drawPage(canvas.getContext('2d'),canvas.width,canvas.height);pageMap.needsUpdate=true}};
     if(typeof document!=='undefined')document.fonts?.load?.(`20px ${HAND}`).then(redrawPage,()=>{});
+    photo('paper',redrawPage);
     if(visitorsBook){
       visitorsBook.onChange(list=>{shown=list;redrawPage()});
       setTimeout(()=>visitorsBook.refresh().catch(()=>{}),6000);
@@ -144,25 +148,23 @@
     const LECTERN={x:-2.4,z:19.6,yaw:Math.atan2(2.4,4.4)};
     const lectern=new THREE.Group();lectern.position.set(LECTERN.x,0,LECTERN.z);lectern.rotation.y=LECTERN.yaw;scene.add(lectern);collider?.(LECTERN.x+.35,LECTERN.z,1.7,1.1);
     box(.5,1.05,.4,MAT.darkWood,0,.52,0,lectern);box(.95,.06,.75,MAT.darkWood,0,.08,0,lectern);
-    // The book itself (26 December 2026, the owner's wish): a great volume bound in oxblood leather, tooled in gilt with brass
-    // at its corners, lying open on the slope with a ribbon down the gutter, and behind it, on a ledge, an inkwell with a
+    // The book itself (26 December 2026, the owner's wish): a great volume bound in oxblood leather, with one thin gilt
+    // line, lying open on the slope with a ribbon down the gutter, and behind it, on a ledge, an inkwell with a
     // goose quill standing in it. The slope tips towards the reader; everything of the book's is in `volume`, whose y=0 is the wood.
     const TILT=.32,volume=new THREE.Group();volume.position.set(0,1.14,.02);volume.rotation.x=TILT;lectern.add(volume);
     const desk=box(1.3,.05,.86,MAT.darkWood,0,-.025,0,volume),lip=box(1.3,.075,.03,MAT.darkWood,0,.0125,.43,volume);
     const HALF=.53,DEEP=.65,BOARD={half:.6,deep:.78,thick:.024};
-    // Leather: a grain of small creases, darker at the edges, with two gilt fillets and a roll of dots between them.
-    const leatherMap=canvasTexture((c,W,H)=>{
-      const rand=seeded('visitors-leather');c.fillStyle='#6a211b';c.fillRect(0,0,W,H);
+    // Leather: a grain of small creases, with one worn gilt line round it.
+    const drawLeather=(c,W,H)=>{
+      const rand=seeded('visitors-leather');c.fillStyle='#6a211b';c.fillRect(0,0,W,H);if(photos.leather)for(let x=0;x<W;x+=256)for(let y=0;y<H;y+=256)c.drawImage(photos.leather,x,y,256,256);else
       for(let i=0;i<2600;i++){c.strokeStyle=rand()<.5?'rgba(24,5,4,.22)':'rgba(190,92,66,.13)';c.lineWidth=.6+rand();const x=rand()*W,y=rand()*H,a=rand()*6.3,l=2+rand()*6;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+Math.cos(a)*l,y+Math.sin(a)*l,x+Math.cos(a+.9)*l*1.6,y+Math.sin(a+.9)*l*1.6);c.stroke()}
-      c.strokeStyle='#c99a48';c.lineWidth=3;c.strokeRect(7,7,W-14,H-14);c.lineWidth=1.5;c.strokeRect(20,20,W-40,H-40);
-      c.fillStyle='#c99a48';for(let x=14;x<W-10;x+=9)for(const y of [13.5,H-13.5]){c.beginPath();c.arc(x,y,1.7,0,7);c.fill()}for(let y=14;y<H-10;y+=9)for(const x of [13.5,W-13.5]){c.beginPath();c.arc(x,y,1.7,0,7);c.fill()}
-    },384,512);
+      c.strokeStyle='#a98246';c.lineWidth=2;for(const [x0,y0,x1,y1] of [[12,12,W-12,12],[12,H-12,W-12,H-12],[12,12,12,H-12],[W-12,12,W-12,H-12]])for(let i=0;i<40;i++){c.globalAlpha=.25+rand()*.65;c.beginPath();c.moveTo(x0+(x1-x0)*i/40,y0+(y1-y0)*i/40);c.lineTo(x0+(x1-x0)*(i+1)/40,y0+(y1-y0)*(i+1)/40);c.stroke()}c.globalAlpha=1;
+    },leatherMap=canvasTexture(drawLeather,384,512);
+    photo('leather',()=>{const canvas=leatherMap?.image;if(canvas?.getContext){drawLeather(canvas.getContext('2d'),canvas.width,canvas.height);leatherMap.needsUpdate=true}});
     // The hall's lamps are strong and near: these are all set darker than they are to look.
-    const leather=std({map:leatherMap,color:0x5c4a48,roughness:.8}),brass=std({color:0x8a6830,roughness:.35,metalness:.55});
+    const leather=std({map:leatherMap,color:0xa89490,roughness:.72});
     const boards=[-1,1].map(side=>box(BOARD.half,BOARD.thick,BOARD.deep,leather,side*(BOARD.half/2+.004),BOARD.thick/2,0,volume));
     const spine=cyl(.034,.034,BOARD.deep-.004,leather,0,-.004,0,volume,14);spine.rotation.x=Math.PI/2;
-    for(const sx of [-1,1])for(const sz of [-1,1]){const x=sx*(BOARD.half+.004),z=sz*BOARD.deep/2,shape=new THREE.Shape();shape.moveTo(0,0);shape.lineTo(-sx*.1,0);shape.quadraticCurveTo(-sx*.045,-sz*.045,0,-sz*.1);shape.closePath();
-      const corner=part(new THREE.ExtrudeGeometry(shape,{depth:BOARD.thick+.008,bevelEnabled:false,curveSegments:6}),brass,x+sx*.004,BOARD.thick+.004,z+sz*.004,volume);corner.rotation.x=Math.PI/2;corner.material.side=THREE.DoubleSide;}
     // The leaves rise out of the gutter and fall away to the fore-edge, thicker on the left: that many have signed.
     const leaf=x=>{const u=Math.min(1,Math.abs(x)/HALF),thick=x<0?.062:.05;return BOARD.thick+.012+thick*Math.pow(Math.min(1,u/.2),.55)*(1-.42*Math.max(0,(u-.2)/.8)**1.5)};
     const bend=(geometry,fn)=>{const p=geometry.attributes.position;for(let i=0;i<p.count;i++)p.setXYZ(i,...fn(p.getX(i),p.getY(i),p.getZ(i)));geometry.computeVertexNormals();return geometry};
@@ -176,15 +178,20 @@
     const ribbon=part(bend(new THREE.PlaneGeometry(.03,1,1,RIBBON.length-1),(x,y)=>{const i=Math.round((.5-y)*(RIBBON.length-1)),[z,up]=RIBBON[i];return [x+.012+i*.003,up,z]}),std({color:0x173229,roughness:.75,side:THREE.DoubleSide}),0,0,0,volume);
     // The ledge, the inkwell and the quill, upright behind the book.
     const ledge=box(1.3,.04,.24,MAT.darkWood,0,1.27,-.5,lectern);for(const x of [-.5,.5])box(.05,.3,.16,MAT.darkWood,x,1.11,-.46,lectern);
-    const glass=std({color:0x141a24,roughness:.12,metalness:.2}),well=new THREE.Group();well.position.set(-.42,1.29,-.5);lectern.add(well);
-    const bottle=cyl(.055,.085,.09,glass,0,.045,0,well,8);cyl(.032,.05,.03,glass,0,.105,0,well,12);cyl(.044,.044,.02,brass,0,.125,0,well,16);cyl(.095,.1,.012,brass,0,.006,0,well,20);
+    const stoneware=std({color:0x4d3f2c,roughness:.45}),dip=std({color:0x3a2010,roughness:.35}),ink=std({color:0x07070a,roughness:.3}),well=new THREE.Group();well.position.set(-.42,1.29,-.5);lectern.add(well);
+    const bottle=cyl(.075,.078,.075,stoneware,0,.0375,0,well,20);cyl(.03,.075,.03,dip,0,.09,0,well,20);cyl(.026,.028,.025,dip,0,.115,0,well,16);cyl(.033,.03,.012,dip,0,.13,0,well,16);cyl(.021,.021,.002,ink,0,.1365,0,well,12);
     const featherMap=canvasTexture((c,W,H)=>{
-      const rand=seeded('goose'),vane=(side,w)=>{c.beginPath();c.moveTo(W/2,H*.03);let y=H*.03;while(y<H*.74){const u=(y/H-.03)/.71,out=w*Math.pow(Math.sin(Math.PI*Math.min(1,.06+u*.94)),.6),split=rand()<.12&&u>.12;c.lineTo(W/2+side*out,y);if(split){c.lineTo(W/2+side*out*.55,y+H*.02);y+=H*.006;c.lineTo(W/2+side*out*.97,y+H*.012)}y+=H*.018}c.lineTo(W/2,H*.76);c.closePath();c.fill()};
-      c.clearRect(0,0,W,H);c.fillStyle='#e6dac0';vane(-1,W*.3);vane(1,W*.46);
-      c.globalCompositeOperation='source-atop';c.lineWidth=1;for(let y=-20;y<H*.8;y+=4){c.strokeStyle=`rgba(112,88,52,${(.12+rand()*.3).toFixed(2)})`;c.beginPath();c.moveTo(W/2,y+34);c.lineTo(0,y-8);c.moveTo(W/2,y+34);c.lineTo(W,y-14);c.stroke()}
-      const g=c.createLinearGradient(0,0,0,H*.5);g.addColorStop(0,'rgba(92,66,38,.6)');g.addColorStop(1,'rgba(92,66,38,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
-      c.globalCompositeOperation='source-over';c.strokeStyle='#f4ead2';c.lineWidth=5;c.beginPath();c.moveTo(W/2,H*.05);c.lineTo(W/2,H*.8);c.stroke();
-    },128,512);
+      // Each vane is laid in and then its barbs drawn one by one, with a place or two where they have parted.
+      const rand=seeded('goose'),M=W*.46,wide=(side,u)=>W*(side<0?.27:.43)*Math.min(1,(u/.2)**.6)*Math.min(1,((1-u)/.2)**.6);
+      c.clearRect(0,0,W,H);
+      for(const side of [-1,1]){
+        c.fillStyle=side<0?'#c9bca2':'#d9cdb4';c.beginPath();c.moveTo(M,H*.02);for(let i=0;i<=40;i++){const u=1-i/40;c.lineTo(M+side*wide(side,u)*.93,H*(.02+.74*(1-u))-W*.16*Math.sin(Math.PI*u))}c.lineTo(M,H*.76);c.closePath();c.fill();
+        let tone=0;for(let i=0;i<760;i++){const u=i/760,y=H*(.02+.74*(1-u)),l=wide(side,u)*(.95+rand()*.07);tone=tone*.94+(rand()-.5)*13;const v=(side<0?198:218)+tone-Math.max(0,u-.66)*110;
+          c.strokeStyle=`rgba(${v|0},${v*.95|0},${v*.84|0},.85)`;c.lineWidth=1.1;c.beginPath();c.moveTo(M,y+W*.12);c.quadraticCurveTo(M+side*l*.6,y+W*.05,M+side*l,y-W*.16*Math.sin(Math.PI*u));c.stroke()}
+        c.globalCompositeOperation='destination-out';c.lineWidth=2.5;for(const u of side<0?[.62]:[.3,.74]){const y=H*(.02+.74*(1-u)),l=wide(side,u);c.beginPath();c.moveTo(M+side*l*.45,y+W*.03);c.lineTo(M+side*l*1.1,y-W*.17);c.stroke()}c.globalCompositeOperation='source-over';
+      }
+      const shaft=c.createLinearGradient(M-3,0,M+3,0);shaft.addColorStop(0,'#f1e7d0');shaft.addColorStop(1,'#a8977a');c.fillStyle=shaft;c.beginPath();c.moveTo(M,H*.02);c.lineTo(M+3,H*.8);c.lineTo(M-3,H*.8);c.closePath();c.fill();
+    },192,768);
     const QUILL=.66,sweep=y=>[-.13*(y/QUILL)**2-.02*y/QUILL,-.04*(y/QUILL)**2];// it leans to the left, clear of the sign, more towards its tip
     const quill=new THREE.Group();quill.position.set(0,.07,0);quill.rotation.set(-.1,.35,.2);well.add(quill);
     const feather=part(bend(new THREE.PlaneGeometry(.15,QUILL,2,16),(x,y)=>{const up=y+QUILL/2,[dx,dz]=sweep(up);return [x+dx,up,dz-Math.abs(x)*.25]}),std({map:featherMap,color:0x8f8672,alphaTest:.5,side:THREE.DoubleSide,roughness:.9}),0,0,0,quill);
