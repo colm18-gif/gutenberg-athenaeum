@@ -360,9 +360,10 @@
         const catParts=[body,chest,...headParts,...legs,tail];for(const part of catParts)mark(part,awake);const setCard=card=>{for(const part of catParts)part.userData=card};
         const SPOTS=[[cx-6.8,cz-2],[cx+1.5,cz-4.4],[cx+.5,cz+4],[cx+5.4,cz+4.6],[cx+.5,cz+4],[saucer.x+.32,saucer.z]],MILK=5;
         const kitten={x:cx+.5,z:cz+4,yaw:0,goal:0,wait:2,sleep:0,since:0,head:0,treats:[],purred:false};cat.position.set(kitten.x,0,kitten.z);
+        const figure=options.kitten?.('ginger',{cat,head,body,tail,legs});// residents.js draws her over these shapes, posed from where they are put
         const pose=sleeping=>{if(sleeping){body.scale.set(1.25,.62,1.25);head.position.set(.14,.12,.12);head.rotation.set(.5,0,0);tail.rotation.set(-1.5,0,.9)}else{body.scale.set(1,.85,1.5);head.position.set(0,.25,.2);head.rotation.set(0,0,0);tail.rotation.set(-.9,0,0)}for(const l of legs)l.visible=!sleeping;setCard(sleeping?asleep:awake)};
         const wake=()=>{if(kitten.sleep>0){kitten.sleep=0;pose(false);kitten.goal=0;kitten.wait=.5}};
-        attic={kitten,bed,saucer,tin,yarn,spots:SPOTS,yarnSpots:YARN,
+        attic={kitten,figure,bed,saucer,tin,yarn,spots:SPOTS,yarnSpots:YARN,
           get asleep(){return kitten.sleep>0},
           stroke(){if(kitten.sleep>0){purr?.(2.5,.12);showNotice('She stretches one paw in her sleep, and purrs.',4);return}kitten.wait=Math.max(kitten.wait,3.5);purr?.(3.2,.26);showNotice('Marmalade leans into your hand and purrs like a little engine.',4)},
           shake(){[1320,1180,1320].forEach((f,i)=>setTimeout(()=>sound?.(f,.04,'square',.02),i*70));while(kitten.treats.length&&time-kitten.treats[0]>300)kitten.treats.shift();
@@ -605,7 +606,7 @@
         else if(a.kind==='rock'){const since=a.kick!==undefined?t-a.kick:99;a.object.rotation.x=(since<6?Math.sin(since*3.2)*.16*Math.exp(-since*.45):Math.sin(t*.8)*.012)*(motion||.2)}
         else if(a.kind==='train'){const base=t*.45*(motion||.25);a.train.children.forEach((car,i)=>{const ang=base-i*.25;car.position.set(a.cx+Math.cos(ang)*1.7,car.position.y,a.cz+Math.sin(ang)*1.7);car.rotation.y=-ang})}
       }
-      if(room.key==='attic'){attic?.update(t,dt);attic?.updateToys?.(t,dt,motion||.3)}
+      if(room.key==='attic'){attic?.update(t,dt);attic?.figure?.tick(t,dt);attic?.updateToys?.(t,dt,motion||.3)}
       if(room.key==='horologist'&&Math.floor(t*2)!==Math.floor((t-dt)*2))sound?.(Math.floor(t*2)%2?2800:2300,.025,'square',.006);
     }
 

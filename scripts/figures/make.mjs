@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Sculpts Clio and the librarian into assets/figures/*.bin.gz, which residents.js reads.
-//   node scripts/figures/make.mjs [clio|librarian] [coarseness, 1]
+// Sculpts Clio, the kittens and the librarian into assets/figures/*.bin.gz, which residents.js reads.
+//   node scripts/figures/make.mjs [clio|librarian|kitten] [coarseness, 1]
 import {writeFileSync,mkdirSync} from 'node:fs';import {gzipSync} from 'node:zlib';import {pack} from './sculpt.mjs';
 const only=process.argv[2],q=+process.argv[3]||1;mkdirSync(new URL('../../assets/figures/',import.meta.url),{recursive:true});
-for(const name of ['clio','librarian'])if(!only||only===name){const t=Date.now(),m=await import(`./${name}.mjs`),f=m.default(q),r=pack(f),z=gzipSync(r.buffer,{level:9});writeFileSync(new URL(`../../assets/figures/${name}.bin.gz`,import.meta.url),z);console.log(name,r.n,'points',r.tris,'faces',Math.round(z.length/1024)+' KB',f.parts.map(p=>p.name+':'+p.P.length).join(' '),((Date.now()-t)/1000).toFixed(1)+' s')}
+for(const name of ['clio','librarian','kitten'])if(!only||only===name){const t=Date.now(),m=await import(`./${name}.mjs`),f=m.default(q),r=pack(f),z=gzipSync(r.buffer,{level:9});writeFileSync(new URL(`../../assets/figures/${name}.bin.gz`,import.meta.url),z);console.log(name,r.n,'points',r.tris,'faces',Math.round(z.length/1024)+' KB',f.parts.map(p=>p.name+':'+p.P.length).join(' '),((Date.now()-t)/1000).toFixed(1)+' s')}

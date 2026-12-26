@@ -5,6 +5,7 @@
 // cannot be had, the simple shapes are shown again. Clio's coat is drawn in shells, fewer the further off she is; no lights.
 window.createResidents=function({THREE,load,lowPower=false}){
   const {MathUtils:{damp,clamp,lerp}}=THREE,PI=Math.PI;
+  const kept=new Map(),fetched=name=>{if(!kept.has(name))kept.set(name,load(name).catch(e=>{kept.delete(name);throw e}));return kept.get(name)};
   load=load||(async name=>{const r=await fetch(`assets/figures/${name}.bin.gz?v=3`);if(!r.ok)throw Error(`${name}: ${r.status}`);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()});
   function read(buffer){
     const len=new DataView(buffer).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,4,len))),n=h.n,B=new Uint8Array(buffer,4+len);let o=0;
@@ -32,7 +33,7 @@ window.createResidents=function({THREE,load,lowPower=false}){
       s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',kind==='fur'?`#include <color_fragment>
         vec3 cd=normalize(vComb+vec3(1e-4));vec3 q=vRest-cd*dot(vRest,cd)*.86;float strand=nse(q*vec3(190.))*.62+nse(q*vec3(390.)+7.)*.38;float lock=nse((vRest-cd*dot(vRest,cd)*.6)*24.);
         float hairy=smoothstep(.02,.12,vFur.x);if(vLay>0.&&(vFur.x<.015||strand*.86+lock*.3<vLay*.86+.12))discard;
-        float depth=shells>1.?mix(1.,mix(.36,1.18,pow(vLay,.8)),hairy):1.;diffuseColor.rgb*=depth*mix(1.,.62+.62*strand+.25*(lock-.5),hairy);`
+        float depth=shells>1.?mix(1.,mix(.36,1.18,pow(vLay,.8)),hairy):1.;float far=clamp(length(fwidth(vRest))*130.-.25,0.,1.);strand=mix(strand,.52,far);/* too far to tell the hairs apart: no speckle */diffuseColor.rgb*=mix(depth,mix(1.,.86,hairy),far*.6)*mix(1.,.62+.62*strand+.25*(lock-.5),hairy);`
       :`#include <color_fragment>
         float k=vFur.y+.1;vec3 R=vRest;
         if(k>2.&&k<3.&&R.y<.768||k>3.&&k<4.&&R.y<.062)discard;
@@ -65,18 +66,41 @@ window.createResidents=function({THREE,load,lowPower=false}){
   const local=(bone,p)=>[p[0]-bone.userData.rest.x,p[1]-bone.userData.rest.y,p[2]-bone.userData.rest.z];
 
   // ---- Clio ----
-  // handles: {cat, head, body, tail, legs, eyes}, the shapes game.js steers. Everything below is worked out in her own frame.
+  // handles: {cat, head, body, tail, legs, eyes}, the shapes game.js steers.
   async function clio(handles){
-    const {cat,head,body,tail,legs,eyes}=handles,data=read(await load('clio')),B=data.bones,mesh=stand(data,'fur'),u=mesh.material.userData.u;mesh.name='clio';cat.add(mesh);
+    const {cat,head,body,tail,legs,eyes}=handles;
+    return feline(read(await fetched('clio')),{name:'clio',frame:cat,mover:cat,size:()=>cat.scale.x,hat:head.children.find(o=>o.name==='clio-hat'),
+      steer(){const curled=!!legs.length&&!legs[0].visible,low=!curled&&head.position.y<.95;return {curled,low,sits:head.position.y<1.32,lift:!curled&&cat.position.y>.3?.1:0/* on her perches: they were measured for the old shape, whose paws hung lower */,
+        hx:head.position.x-(curled?.6:.68),hy:head.position.y-(curled?.6:low?.6:1.12),hz:head.position.z,roll:head.rotation.z,lash:tail.rotation.x,breath:(body.scale.y-.8)/.8,shut:1-clamp(((eyes[0]?.scale.y??1)-.1)/.9,0,1)}}})}
+
+  // ---- the kittens: Marmalade in the attic (ginger) and the little grey one of the lullaby ----
+  // handles: {cat, head, body, tail, legs}, the old shapes their rooms steer; they face +z, and are a third of Clio's size.
+  async function kitten(handles,{coat='ginger',size=.37}={}){
+    const {cat,head,body,tail,legs}=handles,data=read(await fetched('kitten')),R=n=>data.bones[n].userData.rest;
+    if(coat==='grey'){const c=data.g.attributes.color.array,k=data.g.attributes.fur.array;for(let i=0;i<k.length/2;i++)if(!k[i*2+1]){const l=Math.sqrt(c[i*3]*.45+c[i*3+1]*.45+c[i*3+2]*.1);c[i*3]=.5*l**1.5;c[i*3+1]=.515*l**1.5;c[i*3+2]=.56*l**1.5}}
+    const frame=new THREE.Group(),up=new THREE.Vector3(0,1,0),q=new THREE.Quaternion(),turn=new THREE.Quaternion().setFromAxisAngle(up,-PI/2);frame.scale.setScalar(size);frame.quaternion.copy(turn);cat.add(frame);
+    const f=feline(data,{name:'kitten-'+coat,frame,mover:cat,size:()=>size,head:[1.17,1.24,1.3],fur:.062,stride:.72,pupil:.17,iris:coat==='grey'?['#e8dc9a','#d9bf63','#b08a36','#3a2c12']:['#cfe3a0','#9cc070','#5f8d45','#22331a'],lid:coat==='grey'?0x77787e:0xb8622a,
+      poses:P=>{P.stand.root=[R('root').x,R('root').y];P.stand.fore=[R('pawL').x,R('pawL').y];P.stand.hind=[R('hockL').x,R('hockL').y];P.stand.neck=.08;P.stand.tail=[.5,.35,.15,-.1,-.2,-.2];
+        Object.assign(P.sit,{root:[-.2,.225],pitch:.62,fore:[.28,.115],hind:[-.07,.06]});Object.assign(P.lap,{root:[R('root').x,.55],fore:[.34,.115],hind:[...P.stand.hind],neck:-.62});Object.assign(P.curl,{root:[-.3,.18],fore:[.36,.06],hind:[-.26,.05]});
+        P.reach=Object.assign(JSON.parse(JSON.stringify(P.stand)),{root:[.02,.43],pitch:.95,loin:.12,chest:.02,neck:-.1,fore:[.86,1.02],hind:[-.1,.2],hock:.1,tail:[-.5,-.2,.1,.1,.2,.2]})},
+      steer(t){const curled=!legs[0].visible,reach=cat.rotation.x<-.4;// the old shape was tipped over to scratch: this one stands up to it
+        if(reach){q.copy(cat.quaternion).invert();frame.quaternion.setFromAxisAngle(up,cat.rotation.y).premultiply(q).multiply(turn)}else frame.quaternion.copy(turn);
+        const low=!curled&&!reach&&head.rotation.x>.3;frame.position.z=lerp(frame.position.z,low?-.13:0,.12);// a longer neck than the old shape: she stands back from the dish
+        return {curled,reach,low,sits:true,lift:0,hx:0,hy:0,hz:0,roll:0,lash:tail.rotation.z*.7,breath:curled?(body.scale.y-.61)/.61:0,shut:0,claw:reach?t*14:0}}});return f}
+
+  // A cat of any size: her eyes, whiskers and poses, worked out in her own frame (she faces +x).
+  // `mover` is what goes about the room, `steer()` says how she is just now.
+  function feline(data,{name:called,frame:cat,mover,size,steer,hat,poses,head:HS=[1,1,1],fur=.075,stride=1,pupil=.13,iris:shades=['#c9d58f','#a9bd78','#7f9a5e','#2a3320'],lid:lidShade=0x15100e}){
+    const B=data.bones,mesh=stand(data,'fur'),u=mesh.material.userData.u;mesh.name=called;u.long.value=fur;cat.add(mesh);const face=new THREE.Group();face.scale.set(...HS);B.head.add(face);
     // Her eyes: pale green, a slit in the lamplight, and lids that close over them.
-    const eyeMap=iris((c,S)=>{const g=c.createRadialGradient(S/2,S/2,S*.03,S/2,S/2,S*.5);g.addColorStop(0,'#c9d58f');g.addColorStop(.45,'#a9bd78');g.addColorStop(.8,'#7f9a5e');g.addColorStop(1,'#2a3320');c.fillStyle=g;c.fillRect(0,0,S,S);c.globalAlpha=.25;for(let i=0;i<90;i++){const a=i/90*PI*2;c.strokeStyle=i%2?'#dfe7ae':'#55703f';c.beginPath();c.moveTo(S/2+Math.cos(a)*S*.12,S/2+Math.sin(a)*S*.12);c.lineTo(S/2+Math.cos(a)*S*.45,S/2+Math.sin(a)*S*.45);c.stroke()}c.globalAlpha=1;c.fillStyle='#070706';c.beginPath();c.ellipse(S/2,S/2,S*.13,S*.36,0,0,PI*2);c.fill();c.fillStyle='rgba(255,250,235,.85)';c.beginPath();c.ellipse(S*.62,S*.3,S*.05,S*.06,0,0,PI*2);c.fill()});
+    const eyeMap=iris((c,S)=>{const g=c.createRadialGradient(S/2,S/2,S*.03,S/2,S/2,S*.5);[0,.45,.8,1].forEach((k,i)=>g.addColorStop(k,shades[i]));c.fillStyle=g;c.fillRect(0,0,S,S);c.globalAlpha=.25;for(let i=0;i<90;i++){const a=i/90*PI*2;c.strokeStyle=i%2?'#dfe7ae':'#55703f';c.beginPath();c.moveTo(S/2+Math.cos(a)*S*.12,S/2+Math.sin(a)*S*.12);c.lineTo(S/2+Math.cos(a)*S*.45,S/2+Math.sin(a)*S*.45);c.stroke()}c.globalAlpha=1;c.fillStyle='#070706';c.beginPath();c.ellipse(S/2,S/2,S*pupil,S*.36,0,0,PI*2);c.fill();c.fillStyle='rgba(255,250,235,.85)';c.beginPath();c.ellipse(S*.62,S*.3,S*.05,S*.06,0,0,PI*2);c.fill()});
     const ball=new THREE.SphereGeometry(.0285,18,14),disc=(()=>{const g=new THREE.SphereGeometry(.0292,20,12,0,PI*2,0,1.12);const p=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,.5+p.getX(i)/.0292*.55,.5-p.getZ(i)/.0292*.55);g.rotateZ(-PI/2);return g})(),lidG=new THREE.SphereGeometry(.0312,18,10,0,PI*2,0,PI/2);
-    const dark=new THREE.MeshStandardMaterial({color:0x0b0a08,roughness:.4}),iri=temper(new THREE.MeshStandardMaterial({map:eyeMap,roughness:.18,emissive:0x8fa866,emissiveMap:eyeMap,emissiveIntensity:.18}),1,.55),lidM=temper(new THREE.MeshStandardMaterial({color:0x15100e,roughness:.95}),1.3,.5),lids=[];
-    for(const s of [-1,1]){const at=local(B.head,[.842,1.117,s*.0725]),g=new THREE.Group();g.position.set(...at);g.rotation.y=-s*.24;B.head.add(g);small(ball,dark,[0,0,0],g);const d=small(disc,iri,[0,0,0],g);d.rotation.x=PI/2;for(const up of [1,-1]){const l=small(lidG,lidM,[0,0,0],g);l.userData.up=up;lids.push(l)}}
-    {// whiskers: long and white, drooping a little
-      const w=[];for(const s of [-1,1])for(let i=0;i<7;i++){const a=local(B.head,[.905-.006*(i%3),1.03-.008*Math.floor(i/3),s*(.045+.004*(i%3))]),L=.2+.03*((i*7)%4),y=.35-.16*i,p=t=>[a[0]+(-.18-.1*(i%3))*L*t+.02*t,a[1]+y*L*t*.55-.07*t*t,a[2]+s*L*t];for(let k=0;k<6;k++)w.push(...p(k/6),...p((k+1)/6))}
-      const l=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(w,3)),new THREE.LineBasicMaterial({color:0xece6da,transparent:true,opacity:.34}));l.raycast=()=>{};l.userData.performanceDynamic=true;B.head.add(l)}
-    const hat=head.children.find(o=>o.name==='clio-hat');if(hat){hat.position.set(.085,.205,0);hat.scale.setScalar(.72);hat.rotation.set(0,0,.3);B.head.add(hat);
+    const dark=new THREE.MeshStandardMaterial({color:0x0b0a08,roughness:.4}),iri=temper(new THREE.MeshStandardMaterial({map:eyeMap,roughness:.18,emissive:0x8fa866,emissiveMap:eyeMap,emissiveIntensity:.18}),1,.55),lidM=temper(new THREE.MeshStandardMaterial({color:lidShade,roughness:.95}),1.3,.5),lids=[];
+    for(const s of [-1,1]){const at=[.222,.117,s*.0725],g=new THREE.Group();g.position.set(...at);g.rotation.y=-s*.24;face.add(g);small(ball,dark,[0,0,0],g);const d=small(disc,iri,[0,0,0],g);d.rotation.x=PI/2;for(const up of [1,-1]){const l=small(lidG,lidM,[0,0,0],g);l.userData.up=up;lids.push(l)}}
+    let whiskers;{// whiskers: long and white, drooping a little
+      const w=[];for(const s of [-1,1])for(let i=0;i<7;i++){const a=[.285-.006*(i%3),.03-.008*Math.floor(i/3),s*(.045+.004*(i%3))],L=.2+.03*((i*7)%4),y=.35-.16*i,p=t=>[a[0]+(-.18-.1*(i%3))*L*t+.02*t,a[1]+y*L*t*.55-.07*t*t,a[2]+s*L*t];for(let k=0;k<6;k++)w.push(...p(k/6),...p((k+1)/6))}
+      const l=whiskers=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(w,3)),new THREE.LineBasicMaterial({color:0xece6da,transparent:true,opacity:.34}));l.raycast=()=>{};l.userData.performanceDynamic=true;face.add(l)}
+    if(hat){hat.position.set(.085,.205,0);hat.scale.setScalar(.72);hat.rotation.set(0,0,.3);B.head.add(hat);
       // knitted, soft, and falling over to one side
       const [brim,crown,tip,bobble]=hat.children,wobble=(g,k)=>{const p=g.attributes.position,q=new THREE.Vector3();for(let i=0;i<p.count;i++){q.fromBufferAttribute(p,i);const n=1+k*(Math.sin(q.x*73+q.y*51)*Math.sin(q.y*67+q.z*83)*.6+Math.sin(q.z*131+q.x*97)*.4);p.setXYZ(i,q.x*n,q.y*n,q.z*n)}g.computeVertexNormals();return g};
       brim.geometry=wobble(new THREE.TorusGeometry(.17,.058,14,48),.045);bobble.geometry=wobble(new THREE.IcosahedronGeometry(.066,3),.09);bobble.position.set(0,.235,.33);tip.visible=false;crown.position.y=0;
@@ -88,8 +112,8 @@ window.createResidents=function({THREE,load,lowPower=false}){
       stand:{root:[-.42,.72],pitch:0,loin:0,chest:0,neck:.12,yaw:[0,0,0,0],tail:[.35,.25,.15,-.15,-.25,-.2],ty:[0,0,0,0,0,0],fore:[.36,.12],hind:[-.52,.24],hock:0,paw:0,lie:0},
       sit:{root:[-.2,.235],pitch:.72,loin:.1,chest:-.02,neck:-.02,yaw:[0,0,0,0],tail:[-.72,-.05,0,0,0,0],ty:[.7,.75,.7,.55,.45,.3],fore:[.36,.12],hind:[-.1,.06],hock:1.25,paw:0,lie:0},
       lap:{root:[-.42,.66],pitch:-.2,loin:-.06,chest:-.08,neck:-.72,yaw:[0,0,0,0],tail:[-.1,-.05,.1,.1,.1,.1],ty:[.1,.1,.1,.2,.2,.2],fore:[.4,.12],hind:[-.52,.24],hock:0,paw:0,lie:0},
-      curl:{root:[-.36,.19],pitch:0,loin:0,chest:-.12,neck:-.8,yaw:[.55,-.75,-1.15,-1.7],tail:[-.12,.0,0,0,0,0],ty:[.85,.7,.6,.5,.45,.4],fore:[.46,.06],hind:[-.3,.05],hock:1.35,paw:1.2,lie:1}};
-    const s=JSON.parse(JSON.stringify(POSE.stand));let name='stand',still=0,phase=0,go=0,blink=1,shells=0,last=new THREE.Vector3().copy(cat.position),hy=0,hx=0,hz=0,gy=0,gp=0;
+      curl:{root:[-.36,.19],pitch:0,loin:0,chest:-.12,neck:-.8,yaw:[.55,-.75,-1.15,-1.7],tail:[-.12,.0,0,0,0,0],ty:[.85,.7,.6,.5,.45,.4],fore:[.46,.06],hind:[-.3,.05],hock:1.35,paw:1.2,lie:1}};poses?.(POSE);
+    const s=JSON.parse(JSON.stringify(POSE.stand));let name='stand',still=0,phase=0,go=0,blink=1,shells=0,last=new THREE.Vector3().copy(mover.position),hy=0,hx=0,hz=0,gy=0,gp=0;
     const mixTo=(to,k)=>{const m=(a,b)=>{for(const key in b)if(Array.isArray(b[key])||typeof b[key]==='object')m(a[key],b[key]);else a[key]=lerp(a[key],b[key],k)};m(s,to)};
     // One leg: hip, knee and ankle in the plane of her side, the ankle put at (tx,ty).
     const leg=(a,b,c,par,ang,ox,oy,tx,ty,bend,foot)=>{const l1=Math.hypot(R(b).x-R(a).x,R(b).y-R(a).y),l2=Math.hypot(R(c).x-R(b).x,R(c).y-R(b).y),dx=tx-ox,dy=ty-oy,d=clamp(Math.hypot(dx,dy),Math.abs(l1-l2)+.012,l1+l2-.002),base=Math.atan2(dy,dx),A=Math.acos(clamp((l1*l1+d*d-l2*l2)/(2*l1*d),-1,1)),w1=base+bend*A,kx=ox+Math.cos(w1)*l1,ky=oy+Math.sin(w1)*l1,w2=Math.atan2(oy+Math.sin(base)*d-ky,ox+Math.cos(base)*d-kx),r1=Math.atan2(R(b).y-R(a).y,R(b).x-R(a).x),r2=Math.atan2(R(c).y-R(b).y,R(c).x-R(b).x);
@@ -97,40 +121,40 @@ window.createResidents=function({THREE,load,lowPower=false}){
     const rot=(x,y,a)=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];
     const feet=new THREE.Vector3();
     function tick(dt,t,camera){
-      dt=Math.min(dt,.1);const moved=Math.hypot(cat.position.x-last.x,cat.position.z-last.z),speed=dt>0?Math.min(4,moved/dt):0;last.copy(cat.position);const curled=legs.length&&!legs[0].visible;
-      mesh.position.y=!curled&&cat.position.y>.3?.1:0;// on her perches: they were measured for the old shape, whose paws hung lower
-      still=speed>.08?0:still+dt;const lowHead=head.position.y<.95&&!curled,want=curled?'curl':lowHead?'lap':still>1.1&&head.position.y<1.32?'sit':'stand';
+      dt=Math.min(dt,.1);const moved=Math.hypot(mover.position.x-last.x,mover.position.z-last.z),speed=dt>0?Math.min(4,moved/dt):0;last.copy(mover.position);const now=steer(t),curled=now.curled,big=size();
+      mesh.position.y=now.lift;
+      still=speed>.08?0:still+dt;const want=curled?'curl':now.reach?'reach':now.low?'lap':still>1.1&&now.sits?'sit':'stand';
       const snap=(want==='curl')!==(name==='curl');name=want;mixTo(POSE[name],snap?1:1-Math.exp(-dt*(name==='stand'?7:4)));
-      go=damp(go,speed>.08&&!curled?1:0,8,dt);phase+=(moved/cat.scale.x)*PI*2/(speed>1.5?1.25:.92);
-      hx=damp(hx,head.position.x-(curled?.6:.68),12,dt);hy=damp(hy,head.position.y-(curled?.6:lowHead?.6:1.12),12,dt);hz=damp(hz,head.position.z,12,dt);
-      const pant=(body.scale.y-.8)/.8+Math.sin(t*1.9)*.008,bob=go*Math.sin(phase*2)*.008;
+      go=damp(go,speed>.08&&!curled?1:0,8,dt);phase+=(moved/big)*PI*2/((speed>1.5*Math.min(1,big/.6)?1.25:.92)*stride);
+      hx=damp(hx,now.hx,12,dt);hy=damp(hy,now.hy,12,dt);hz=damp(hz,now.hz,12,dt);
+      const pant=now.breath+Math.sin(t*1.9)*.008,bob=go*Math.sin(phase*2)*.008;
       const y0=s.root[1]+bob;let mx=0,mz=0;if(s.lie>.5){let a=s.yaw[0],x=0,z=0;const J=['root','loin','chest','neck','head'];for(let i=1;i<5;i++){const l=R(J[i]).x-R(J[i-1]).x;x+=Math.cos(a)*l;z-=Math.sin(a)*l;a+=i<3?s.yaw[i]:s.yaw[3]*.6;mx+=x/4.4;mz+=z/4.4}mx+=s.root[0]}
       B.root.position.set(s.root[0]-hx*.3-mx,y0,-mz);B.root.rotation.set(0,s.yaw[0],s.pitch);B.loin.rotation.set(0,s.yaw[1]+go*Math.sin(phase)*.05,s.loin);B.chest.rotation.set(0,s.yaw[2]-go*Math.sin(phase)*.06,s.chest);
       const breathe=1+pant;B.loin.scale.set(1,breathe,1+pant*1.2);
       const total=s.pitch+s.loin+s.chest,up=clamp(hy*1.1,-.5,.6);B.neck.rotation.set(0,s.yaw[3]*.6-hz*1.2+gy*.35,-total*.42+s.neck+up*.6+go*Math.sin(phase*2)*.02);
       // awake and still, she turns her head to a reader who is close
-      let ly=0,lp=0;if(camera&&!curled&&name!=='lap'&&go<.3){camera.getWorldPosition(feet);cat.worldToLocal(feet);const d=Math.hypot(feet.x-.5,feet.z);if(feet.x>.2&&d*cat.scale.x<4.5){ly=clamp(Math.atan2(-feet.z,feet.x-.5),-.9,.9);lp=clamp(Math.atan2(feet.y-1,d),-.2,.75)}}gy=damp(gy,ly,3.5,dt);gp=damp(gp,lp,3.5,dt);
+      let ly=0,lp=0;if(camera&&!curled&&name!=='lap'&&name!=='reach'&&go<.3){camera.getWorldPosition(feet);cat.worldToLocal(feet);const d=Math.hypot(feet.x-.5,feet.z);if(feet.x>.2&&d*big<4.5){ly=clamp(Math.atan2(-feet.z,feet.x-.5),-.9,.9);lp=clamp(Math.atan2(feet.y-1,d),-.2,.75)}}gy=damp(gy,ly,3.5,dt);gp=damp(gp,lp,3.5,dt);
       const look=name==='sit'||name==='stand'?Math.sin(t*.37)*.09+Math.sin(t*.91)*.03:0;
-      B.head.rotation.set(head.rotation.z*1.1-s.lie*.45,s.yaw[3]*.4+look*(1-go)*(gy?.4:1)+gy*.65,-(total+B.neck.rotation.z)*(name==='curl'?.35:name==='lap'?.35:1)+up*.35+gp*.75);
+      B.head.rotation.set(now.roll*1.1-s.lie*.45,s.yaw[3]*.4+look*(1-go)*(gy?.4:1)+gy*.65,-(total+B.neck.rotation.z)*(name==='curl'?.35:name==='lap'?.35:1)+up*.35+gp*.75);
       // the legs, each worked out in the frame of the bone it hangs from
       const [cx,cy]=(()=>{let [x,y]=[s.root[0],y0],a=s.pitch,p=rot(R('loin').x-R('root').x,R('loin').y-R('root').y,a);x+=p[0];y+=p[1];a+=s.loin;p=rot(R('chest').x-R('loin').x,(R('chest').y-R('loin').y)*breathe,a);return [x+p[0],y+p[1]]})();
-      for(const [k,S] of [['L',0],['R',PI]]){const step=(p,on)=>{const c=((p/(PI*2))%1+1)%1,stance=c<.62?c/.62:0;return c<.62?[.15-.3*stance,0]:[-.15+.3*((c-.62)/.38),Math.sin((c-.62)/.38*PI)*.085]};
-        let [fx,fy]=step(phase+S);fx*=go;fy*=go;const a=rot(R('armL').x-R('chest').x,R('armL').y-R('chest').y,total);
-        leg('arm'+k,'fore'+k,'paw'+k,'chest',total,cx+a[0],cy+a[1],s.fore[0]+fx,s.fore[1]+fy,-1,s.paw-fy*5);
+      for(const [k,S] of [['L',0],['R',PI]]){const step=(p,on)=>{const c=((p/(PI*2))%1+1)%1,stance=c<.62?c/.62:0;return c<.62?[(.15-.3*stance)*stride,0]:[(-.15+.3*((c-.62)/.38))*stride,Math.sin((c-.62)/.38*PI)*.085]};
+        let [fx,fy]=step(phase+S);fx*=go;fy*=go;const claw=now.claw?Math.sin(now.claw+S)*.09:0;const a=rot(R('armL').x-R('chest').x,R('armL').y-R('chest').y,total);
+        leg('arm'+k,'fore'+k,'paw'+k,'chest',total,cx+a[0],cy+a[1],s.fore[0]+fx,s.fore[1]+fy+claw,-1,s.paw-fy*5+(now.claw?1.1:0));
         [fx,fy]=step(phase+S+PI*.5);fx*=go;fy*=go;const h=rot(R('thighL').x-R('root').x,R('thighL').y-R('root').y,s.pitch);
         leg('thigh'+k,'shin'+k,'hock'+k,'root',s.pitch,s.root[0]+h[0],y0+h[1],s.hind[0]+fx,s.hind[1]+fy,1,s.hock-fy*5);B['toe'+k].rotation.z=-s.hock+fy*4;
         const side=k==='L'?-1:1;B['thigh'+k].rotation.y=side*-.1*(name==='sit'?1:0)}
-      const lash=curled?0:tail.rotation.x;for(let i=0;i<6;i++){const b=B['t'+(i+1)];b.rotation.set(0,s.ty[i]+(name==='sit'||curled?.12:.75)*lash*(.4+i*.22)*Math.cos(t*1.3-i*.7)+(curled?0:Math.sin(t*.8-i*.8)*.035),-s.tail[i])}
+      const lash=curled?0:now.lash;for(let i=0;i<6;i++){const b=B['t'+(i+1)];b.rotation.set(0,s.ty[i]+(name==='sit'||curled?.12:.75)*lash*(.4+i*.22)*Math.cos(t*1.3-i*.7)+(curled?0:Math.sin(t*.8-i*.8)*.035),-s.tail[i])}
       if(name!=='sit'&&name!=='curl')B.t1.rotation.z-=0;
-      const shut=curled?1:1-clamp((((eyes[0]?.scale.y??1)-.1)/.9),0,1);blink=damp(blink,shut,16,dt);const live=((t*.23)%1)<.012?1:0,k=Math.max(blink,live,.02);for(const l of lids)l.rotation.z=l.userData.up>0?lerp(.78,-.78,k):PI+lerp(-.86,-.76,k);
-      if(camera){camera.getWorldPosition(feet);const d=feet.distanceTo(cat.getWorldPosition(new THREE.Vector3())),n=lowPower?(d<5?6:d<10?3:1):d<4.5?14:d<8?9:d<14?5:d<24?2:1;if(n!==shells){shells=n;data.g.instanceCount=n;u.shells.value=n}}
+      const shut=curled?1:now.shut;blink=damp(blink,shut,16,dt);const live=((t*.23)%1)<.012?1:0,k=Math.max(blink,live,.02);for(const l of lids)l.rotation.z=l.userData.up>0?lerp(.78,-.78,k):PI+lerp(-.86,-.76,k);
+      if(camera){camera.getWorldPosition(feet);const d=feet.distanceTo(cat.getWorldPosition(new THREE.Vector3()));whiskers.material.opacity=clamp(.4*big/Math.max(.4,d),.02,.36);const n=lowPower?(d<5?6:d<10?3:1):d<4.5?14:d<8?9:d<14?5:d<24?2:1;if(n!==shells){shells=n;data.g.instanceCount=n;u.shells.value=n}}
     }
     tick(.001,0,null);data.g.instanceCount=u.shells.value=lowPower?6:14;
-    return {mesh,tick,bones:B,poses:POSE,get pose(){return name}}}
+    return {mesh,tick,bones:B,poses:POSE,get pose(){return name},dispose(){data.g.dispose();mesh.skeleton.dispose();mesh.material.dispose();eyeMap.dispose()}}}
 
   // ---- the librarian ----
   async function librarian(group,{height=1.1}={}){
-    const data=read(await load('librarian')),B=data.bones,mesh=stand(data,'cloth');mesh.name='librarian';mesh.rotation.y=PI;mesh.scale.setScalar(height);group.add(mesh);
+    const data=read(await fetched('librarian')),B=data.bones,mesh=stand(data,'cloth');mesh.name='librarian';mesh.rotation.y=PI;mesh.scale.setScalar(height);group.add(mesh);
     const white=iris((c,S)=>{c.fillStyle='#d9d0c2';c.fillRect(0,0,S,S);const g=c.createRadialGradient(S/2,S/2,S*.05,S/2,S/2,S*.27);g.addColorStop(0,'#6d6a52');g.addColorStop(.7,'#5a6350');g.addColorStop(1,'#262a24');c.fillStyle=g;c.beginPath();c.arc(S/2,S/2,S*.27,0,PI*2);c.fill();c.fillStyle='#0a0908';c.beginPath();c.arc(S/2,S/2,S*.115,0,PI*2);c.fill();c.fillStyle='rgba(255,250,240,.8)';c.beginPath();c.arc(S*.58,S*.4,S*.032,0,PI*2);c.fill()});
     const eyeG=new THREE.SphereGeometry(.0128,18,14);{const p=eyeG.attributes.position,uv=eyeG.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,.5+p.getX(i)/.0128*.5,.5+p.getY(i)/.0128*.5)}const eyeM=temper(new THREE.MeshStandardMaterial({map:white,roughness:.3}),1,.6);
     const balls=[-1,1].map(s=>small(eyeG,eyeM,local(B.head,[s*.0305,1.6035,.0735]),B.head));
@@ -153,4 +177,4 @@ window.createResidents=function({THREE,load,lowPower=false}){
       hy=damp(hy,ty,3,dt);hp=damp(hp,tp,3,dt);B.neck.rotation.set(hp*.35,hy*.4,0);B.head.rotation.set(hp*.65,hy*.6,0);
       const shut=((t*.21)%1)<.012;for(const e of balls)e.scale.y=shut?.2:1}
     tick(.001,0,null);return {mesh,tick,bones:B,books}}
-  return {clio,librarian,read}};
+  return {clio,kitten,librarian,read}};
