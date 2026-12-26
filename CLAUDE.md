@@ -1362,7 +1362,15 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   wrong). sculpt.mjs also makes parts directly (`sheet`, `tube`, `plate`, each `rigid` to one bone) for the umbrella, gun, saw, hatchet and
   basket. crusoe-island.js still builds and steers the old shapes and hands each to `figure` (game.js's `figureOver`, which the kittens use
   as well); residents.js's `creature` gives them their coat in shells, eyes and fewer shells further off. The dog lifts his head for a reader and
-  wags when patted; the goats' coats are cream, brown and pied from the one file. The rest of the island is still simple shapes.
+  wags when patted; the goats' coats are cream, brown and pied from the one file.
+- Crusoe's camp and island (`island-camp.js`, `crusoe-island.test.cjs`, 26 December 2026, the owner's wish: beside the sculpted figures it was
+  boxes, cones and cylinders). crusoe-island.js says what stands where, what blocks and what answers; island-camp.js makes each thing, with no
+  files: `kit(x,y,z)` gathers shapes in the island's own metres (`grid`, `pole`, `plank`, `lathe`, `stone`, `blade`), coloured by the vertex,
+  and `mesh` stands them at x, y, z, which must be the thing's own place or the reader's look misses it. Grained things take `solid`, mottled
+  ones (`plain:true`) `soft`, the beach `sandy`. The camp is as the book has it: two rows of stakes with the ship's cable between and turf
+  outside, a tent under a rock with the cave behind, a short ladder (leaning by a gap left for readers), a table and chair. The whole
+  island is built a piece a frame from the boathouse (`makeIsland`), and is a few merged meshes and three InstancedMeshes (fronds, scrub, grass); shade on the sand is painted (`shade`), flames are drawn; no
+  lights added. The boathouse itself is still plain boards.
 - Clio climbs (6 December 2026, the owner's wish; `clio-errands.test.cjs`): now and then she walks to the foot of something
   and is up it (`goUp`, kinds in `UP`): on top of the long bookcase nearest the reader (`HIGH`, y 7.71), along the gallery
   handrail (`RAIL`, x 11.5, z 16.2–28.2, there and back), or, on real full-moon nights (exploration.js `moonPhase`, or
