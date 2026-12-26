@@ -1370,7 +1370,11 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   ones (`plain:true`) `soft`, the beach `sandy`. The camp is as the book has it: two rows of stakes with the ship's cable between and turf
   outside, a tent under a rock with the cave behind, a short ladder (leaning by a gap left for readers), a table and chair. The whole
   island is built a piece a frame from the boathouse (`makeIsland`), and is a few merged meshes and three InstancedMeshes (fronds, scrub, grass); shade on the sand is painted (`shade`), flames are drawn; no
-  lights added. The boathouse itself is still plain boards.
+  lights added.
+  The boathouse the same day (the owner's wish), by the same kit: `raiseHouse` in crusoe-island.js, a piece a frame while the reader is still in
+  the hall. Boards between posts under a trussed roof, a plank jetty on roped piles, its three lamps now lanterns hung from the beams, a boat
+  turned over on trestles, nets, casks, creels, oars, a bench and an anchor. The night has stars (`nightTexture`, laid over the painted
+  dawn and let go in `applyAtmosphere`), and the sea's ripples no longer make a lattice.
 - Clio climbs (6 December 2026, the owner's wish; `clio-errands.test.cjs`): now and then she walks to the foot of something
   and is up it (`goUp`, kinds in `UP`): on top of the long bookcase nearest the reader (`HIGH`, y 7.71), along the gallery
   handrail (`RAIL`, x 11.5, z 16.2–28.2, there and back), or, on real full-moon nights (exploration.js `moonPhase`, or
