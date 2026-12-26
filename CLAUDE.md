@@ -543,6 +543,11 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   the islanders' own words of 1814, and Ballantyne's The Lonely Island (`pitcairn-bell`) is left on its ledge, found
   for good (`athenaeum-pitcairn-sail`). Twain's Great Revolution in Pitcairn is not in Gutenberg's Stolen White
   Elephant (3181 is the title story alone), and Nordhoff and Hall's Faery Lands did not resolve: neither is shelved.
+  Made again by hand on 26 December 2026 (the owner's wish; `pitcairn-square.test.cjs`) with island-camp.js's kit, as St Helena and the
+  Galápagos were: the boarded hall under an iron roof, the church, the bell, the anchor, a dry-stone wall, palms, bananas and hibiscus. The view is
+  `assets/pictures/pitcairn-view.jpg` (`scripts/pitcairn-view.py`, by hand, about two minutes), after Beechey's chart and Lady Belcher's
+  Bounty Bay; the bank out to it is `bankY`, the same line as the script's `near`: change both. Whites are set blue and everything dark, for the lamplight.
+  At the shelf it is built a piece a frame (`byPieces`). The simple shapes are kept only for the older test. No lights added.
 - Tristan da Cunha (`tristan-island.js`, the cottage x 2600, z 1200, its yard to the north; `?room=tristan`,
   `tristan-da-cunha`, `edinburgh`, `seven-seas`, `glass`): the third bottle (a ship for a lone cone with a cap of cloud).
   A stone cottage in the Settlement on an evening after a gale, thatched, limewashed inside, its beams and boards from
