@@ -9,7 +9,7 @@ const oval=(c,rx,rz)=>p=>{const x=(p[0]-c[0])/rx,z=(p[2]-c[2])/rz,r=Math.hypot(x
 // Tweed trousers, cut straight, creased down the front and breaking a little over the shoes.
 const LEG=both((s,b)=>[{bone:'leg'+b,f:limb([s*.082,.92,-.005],[s*.094,.5,.006],.1,.079),k:.03,soft:.05},{bone:'shin'+b,f:limb([s*.094,.5,.006],[s*.101,.02,-.004],.079,.071),k:.03,soft:.05}]);
 const HIPS={bone:'hips',f:egg([0,.93,-.01],[.172,.13,.132]),k:.05,soft:.07};
-const trousers=[HIPS,...LEG],trouserSkin=skinOf(trousers,[],p=>{const [x,y,z]=p,ax=Math.abs(x);return .005*hill(ax-.094,.007)*(z>0?1:0)*smooth(.85,.7,y)+.005*hill(y-.14,.05)*Math.sin(y*95+z*16)+.003*hill(y-.5,.07)*Math.sin(y*80+ax*30)*(z<.02?1:0)});
+const trousers=[HIPS,...LEG],trouserSkin=skinOf(trousers,[{f:p=>Math.max(Math.abs(p[0])-.011,p[1]-.7),k:.012}],p=>{const [x,y,z]=p,ax=Math.abs(x);return -.022*smooth(.735,.81,y)+.005*hill(ax-.094,.007)*(z>0?1:0)*smooth(.85,.7,y)+.005*hill(y-.14,.05)*Math.sin(y*95+z*16)+.003*hill(y-.5,.07)*Math.sin(y*80+ax*30)*(z<.02?1:0)});
 const cloth=[{bone:'hips',f:egg([0,.95,-.012],[.178,.14,.14]),k:.05},{bone:'chest',f:egg([0,1.13,-.002],[.15,.16,.116]),k:.12},{bone:'chest',f:egg([0,1.28,-.008],[.17,.155,.122]),k:.1},{bone:'chest',f:egg([0,1.24,.03],[.142,.1,.086]),k:.09},
   {bone:'chest',f:limb([-.13,1.385,-.02],[.13,1.385,-.02],.062,.062),k:.07},{bone:'chest',f:limb([0,1.4,-.03],[0,1.46,-.022],.075,.056),k:.05},
   {bone:'hips',f:p=>{const y=p[1],r=.183+.006*smooth(1.0,.76,y)-.045*smooth(.93,1.1,y);return Math.max(oval([0,0,-.008],r,r*.84)(p),y-1.12,.74-y)},k:.07}];

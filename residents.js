@@ -147,7 +147,7 @@ window.createResidents=function({THREE,load,lowPower=false}){
     const last=group.position.clone(),v=new THREE.Vector3(),eye=new THREE.Vector3();let go=0,phase=0,hy=0,hp=0,turn=0,lastYaw=group.rotation.y;
     function tick(dt,t,camera){dt=Math.min(dt,.1);const moved=Math.hypot(group.position.x-last.x,group.position.z-last.z);last.copy(group.position);go=damp(go,moved/Math.max(dt,.001)>.08?1:0,6,dt);phase+=moved/height*PI*2/1.15;
       const a=Math.sin(phase)*go,b=Math.cos(phase*2)*go;B.hips.position.set(Math.sin(phase)*go*.012,.98+b*.008,0);B.hips.rotation.set(0,-a*.05,Math.sin(phase)*go*.012);B.chest.rotation.set(.015+Math.sin(t*1.25)*.006,a*.07+Math.sin(t*.31)*.02,0);
-      for(const [k,s] of [['L',1],['R',-1]]){const w=Math.sin(phase)*s,l=Math.max(0,Math.cos(phase)*s);B['leg'+k].rotation.x=-w*.3*go;B['shin'+k].rotation.x=(l*.55+.04)*go;B['foot'+k].rotation.x=(-l*.25+w*.12)*go}
+      for(const [k,s] of [['L',1],['R',-1]]){const w=Math.sin(phase)*s,l=Math.max(0,Math.cos(phase)*s);B['leg'+k].rotation.x=-w*.25*go;B['shin'+k].rotation.x=(l*.55+.04)*go;B['foot'+k].rotation.x=(-l*.25+w*.12)*go}
       // the head turns to a reader who is near and more or less in front
       let ty=Math.sin(t*.23)*.1,tp=.08;if(camera){camera.getWorldPosition(eye);v.copy(eye);mesh.worldToLocal(v);const d=Math.hypot(v.x,v.z)*height;if(v.z>-.2&&d<6){ty=clamp(Math.atan2(v.x,v.z),-.85,.85);tp=clamp(-Math.atan2(v.y-1.6,Math.hypot(v.x,v.z)),-.4,.35)}}
       hy=damp(hy,ty,3,dt);hp=damp(hp,tp,3,dt);B.neck.rotation.set(hp*.35,hy*.4,0);B.head.rotation.set(hp*.65,hy*.6,0);
