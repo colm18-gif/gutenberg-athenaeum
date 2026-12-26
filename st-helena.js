@@ -5,7 +5,7 @@
 // thought to be the oldest living land animal. The library has put a small stone garden room at the lawn's edge, open to
 // the grass, with the island's books, its pictures and the bottle home; the lawn runs out before it, with Jonathan and two
 // other tortoises on it and a bench; all round, painted inside a ring, are the house among its trees, the Norfolk pines,
-// the hills going up into cloud towards Diana's Peak, and to the west, far below, the sea. Two lights: the hazy sun, and
+// the hills going up into cloud towards Diana's Peak, and to the west, far below, the sea (scripts/st-helena-view.py). Two lights: the hazy sun, and
 // the lamp in the garden room.
 //
 // The cards keep to what is attested: found uninhabited by the Portuguese in 1502; the East India Company from 1659;
@@ -86,6 +86,8 @@
   const FOUND_KEY='athenaeum-sthelena-jonathan';
   // Jonathan's pace: Darwin's tortoise walked sixty yards in ten minutes; a tortoise in a hurry, on a lawn, and a reader
   // with a little less time, are allowed a quarter of a metre a second.
+  // The colour at the foot of the painted view, where the pasture meets it, and the sky's at its top.
+  const VIEW_FOOT=0x727949,VIEW_SKY='#98a4b0',VIEW_DIM=0xa6a6a6;// the library's exposure is set for lamplight: a painted sky is let down to suit
   const PACE=.25,WAIT=2.5,REACH=10,STOP=1.5;
 
   window.createStHelena=function(options){
@@ -97,7 +99,7 @@
     const PILLARS=[ROOM.cx-ROOM.w/2+.25,ROOM.cx-1.3,ROOM.cx+1.3,ROOM.cx+ROOM.w/2-.25],BENCH={x:ROOM.cx-5,z:z0-3.2};
     const KEEP=25,R=26,EYE=1.72,HORIZON=.6,PANO=26;
     const wasFound=()=>{try{return storage?.getItem(FOUND_KEY)==='1'||/[?&](jonathan|tortoise)\b/.test(search)}catch(e){return false}};
-    let root=null,time=0,lastNeeded=-1e9,bench=null,benchBook=null,lamp=null,jonathan=null;
+    let root=null,craft=null,time=0,lastNeeded=-1e9,bench=null,benchBook=null,lamp=null,jonathan=null;
     const owned=[],ours=[],books=[],blockers=[],alive=[];
     // Jonathan's place on the lawn, which way he faces, what he is doing, and how long the reader has stood still.
     const jon={x:ROOM.cx+5,z:z0-8.5,yaw:-2.4,mode:'grazing',still:0,last:null,arrived:false};
@@ -129,12 +131,12 @@
       stoneTex.wrapS=stoneTex.wrapT=THREE.RepeatWrapping;stoneTex.repeat?.set?.(3,1.2);
       const grass=std({color:0x7a9a60,map:grassTex,roughness:1}),stone=std({color:0xd8d2c2,map:stoneTex,roughness:.95}),plaster=std({color:0xcfc6b0,roughness:.95}),
         flags=std({color:0x8a8478,roughness:.9}),wood=MAT.darkWood||std({color:0x3a2416,roughness:.7}),white=std({color:0xf0ece0,roughness:.8});
-      // Ground: the lawn, a little wider than the walking, and the garden room's flagstones.
-      box(LAWN.w+6,.3,LAWN.d+6,grass,cx,-.15,z0-LAWN.d/2,root);box(w,.3,d,flags,cx,-.149,cz,root);
+      // Ground: the lawn, a little wider than the walking (the grass itself is grown in `growLawn`), and the garden room's flagstones.
+      craft=window.createIslandCamp?.({THREE,canvasTexture,own,seed:1882})||null;if(!craft)box(LAWN.w+6,.3,LAWN.d+6,grass,cx,-.15,z0-LAWN.d/2,root);box(w,.3,d,flags,cx,-.149,cz,root);
       // Walls: west, east and south, stone outside and plaster within; the north side open, on four pillars.
       const T=.35;
       for(const [ww,hh,dd,x,z,ix,iz] of [[w+T,h,T,cx,z1,0,-1],[T,h,d,x0,cz,1,0],[T,h,d,x1,cz,-1,0]]){box(ww,hh,dd,stone,x,hh/2,z,root);box(ix?.02:ww-T,hh,iz?.02:dd,plaster,x+ix*(T/2+.011),hh/2,z+iz*(T/2+.011),root)}
-      for(const px of PILLARS){box(.32,h,.32,white,px,h/2,z0,root);block(px,z0,.42,.42)}
+      for(const px of PILLARS){if(craft)column(px,z0,h,white);else box(.32,h,.32,white,px,h/2,z0,root);block(px,z0,.42,.42)}
       box(w+.6,.35,d+.6,white,cx,h+.17,cz,root);box(w+.8,.08,d+.8,stone,cx,h+.38,cz,root);
       // Inside: the sign, the shelves on the side walls, the pictures, the table with the bottle home.
       mark(sign(root,'ST HELENA','Plantation House, in the middle of the island',2.6,.42,cx,2.55,z1-.2),card('sign')).rotation.y=Math.PI;
@@ -212,13 +214,13 @@
     // The lawn: a low stone edge, flax and agapanthus along it, a bench, the two younger tortoises, and Jonathan.
     function buildLawn(wood,white,r){
       const {cx}=ROOM,edge=std({color:0x8a8478,roughness:1}),data=card('plantation');
-      for(const part of [box(LAWN.w,.35,.3,edge,cx,.17,lz,root),box(.3,.35,LAWN.d,edge,lx0,.17,z0-LAWN.d/2,root),box(.3,.35,LAWN.d,edge,lx1,.17,z0-LAWN.d/2,root)])mark(part,data);
+      for(const part of craft?growLawn():[box(LAWN.w,.35,.3,edge,cx,.17,lz,root),box(.3,.35,LAWN.d,edge,lx0,.17,z0-LAWN.d/2,root),box(.3,.35,LAWN.d,edge,lx1,.17,z0-LAWN.d/2,root)])mark(part,data);
       const leaf=std({color:0x3e6a34,roughness:.9,side:THREE.DoubleSide}),flower=std({color:0x6a7ad8,roughness:.8});
-      for(let i=0;i<14;i++){const side=i%2?1:-1,fx=side>0?lx1-.6:lx0+.6,fz=z0-1-i*.8;for(let j=0;j<5;j++){const blade=add(own(new THREE.PlaneGeometry(.06,.8)),leaf,fx+(r()-.5)*.4,.38,fz+(r()-.5)*.4,root);blade.rotation.set((r()-.5)*.5,r()*3,(r()-.5)*.5)}
+      if(!craft)for(let i=0;i<14;i++){const side=i%2?1:-1,fx=side>0?lx1-.6:lx0+.6,fz=z0-1-i*.8;for(let j=0;j<5;j++){const blade=add(own(new THREE.PlaneGeometry(.06,.8)),leaf,fx+(r()-.5)*.4,.38,fz+(r()-.5)*.4,root);blade.rotation.set((r()-.5)*.5,r()*3,(r()-.5)*.5)}
         if(i%3===0)add(own(new THREE.SphereGeometry(.12,8,6)),flower,fx,.85,fz,root)}
       // The bench, a seat, where the book is left.
       bench=new THREE.Group();bench.position.set(BENCH.x,0,BENCH.z);bench.rotation.y=Math.PI;root.add(bench);
-      const parts=[box(1.6,.06,.45,white,0,.45,0,bench),box(1.6,.5,.05,white,0,.78,.22,bench)];for(const lx of [-.7,.7])for(const lz of [-.18,.18])box(.06,.45,.06,white,lx,.22,lz,bench);
+      const parts=craft?[craftBench(bench)]:[box(1.6,.06,.45,white,0,.45,0,bench),box(1.6,.5,.05,white,0,.78,.22,bench)];if(!craft)for(const lx of [-.7,.7])for(const lz of [-.18,.18])box(.06,.45,.06,white,lx,.22,lz,bench);
       for(const part of parts)mark(part,card('bench'));block(BENCH.x,BENCH.z,1.7,.6);
       registerSeat?.(parts,bench,new THREE.Vector3(0,1.18,-.05),Math.PI,{title:'The bench on the lawn',author:'Sit and watch the tortoises.',bookIds:books.map(b=>b.userData.book.id)});
       // The two younger tortoises, grazing, smaller and paler.
@@ -226,9 +228,60 @@
       jonathan=tortoise(1,0x4a3e30);jonathan.position.set(jon.x,0,jon.z);jonathan.rotation.y=jon.yaw;root.add(jonathan);sculpted(jonathan,{old:true,now:()=>jon.mode});
       const jd={type:'sthelena-jonathan',title:CARDS.jonathan[0],author:CARDS.jonathan[1],action:'LOOK'};for(const part of jonathan.userData.parts)mark(part,jd);
     }
+    // The lawn made by hand with island-camp.js's tools (26 December 2026, the owner's wish: beside the sculpted Jonathan it was a
+    // green box): mown grass, tufts of it, the pasture beyond, a dry-stone wall, New Zealand flax, agapanthus, two Norfolk pines.
+    // Gives back the three sides of the wall, which carry the card on the house.
+    function growLawn(){
+      const {cx}=ROOM,zc=z0-LAWN.d/2,C=craft;let k=1886;const r=(a=0,b=1)=>a+(b-a)*((k=k*16807%2147483647)/2147483647);
+      const turf=own(canvasTexture((c,W,H)=>{let g=7;const n=()=>(g=g*16807%2147483647)/2147483647;c.fillStyle='#d2d2c6';c.fillRect(0,0,W,H);
+        for(let i=0;i<70;i++){const x=n()*W,y=n()*H,R=20+n()*60,dark=n()>.5;for(const dx of [-W,0,W])for(const dy of [-H,0,H]){const f=c.createRadialGradient(x+dx,y+dy,1,x+dx,y+dy,R);f.addColorStop(0,dark?'rgba(120,122,96,.16)':'rgba(255,250,214,.16)');f.addColorStop(1,'rgba(200,200,180,0)');c.fillStyle=f;c.fillRect(x+dx-R,y+dy-R,R*2,R*2)}}
+        for(let i=0;i<9000;i++){const x=n()*W,y=n()*H,l=5+n()*11,a=n()*6.3;c.strokeStyle=['rgba(92,96,70,.34)','rgba(255,252,220,.34)','rgba(150,146,104,.3)','rgba(214,206,160,.3)'][i%4];c.lineWidth=.7+n()*.9;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);c.stroke()}},512,512));
+      if(THREE.RepeatWrapping)turf.wrapS=turf.wrapT=THREE.RepeatWrapping;
+      const mown=own(new THREE.MeshStandardMaterial({map:turf,vertexColors:true,roughness:1})),pasture=own(new THREE.MeshBasicMaterial({map:turf,vertexColors:true,fog:false,color:VIEW_DIM}));
+      const lin=hex=>{const c=new THREE.Color(hex);return [c.r,c.g,c.b]},GREEN=lin(0x3b5a33),DRY=lin(0x5f6a3e),FOOT=lin(VIEW_FOOT),near=lin(0x6c7a3e),mixed=(a,b,t,s=1)=>[0,1,2].map(m=>(a[m]+(b[m]-a[m])*t)*s),wave=(x,z)=>.5+.25*Math.sin(x*.7+Math.sin(z*.9)*1.3)+.25*Math.sin(z*1.1+x*.33);
+      const lawn=C.kit(cx,0,zc);lawn.grid(28,20,(u,v)=>{const x=lx0+.1+u*(LAWN.w-.2),z=z0-v*(LAWN.d-.1);return [x,-.012+.01*wave(x*2,z*2),z]},(u,v,p)=>mixed(GREEN,DRY,.32*wave(p[0],p[2])+.25*Math.max(0,1-Math.hypot(p[0]-cx,p[2]-z0)/2.6),1+.12*Math.sin(p[2]*2.6)),{uv:(u,v)=>[u*LAWN.w/2.4,v*LAWN.d/2.4]});
+      const grass=lawn.mesh(root,mown);grass.name='st-helena-lawn';grass.raycast=()=>{};
+      // The pasture beyond the wall, out to the foot of the painted view, whose colour it takes.
+      const zv=z0-4,field=C.kit(cx,0,zv);field.grid(72,12,(u,v)=>{const a=u*Math.PI*2,q=.01+v*(R-.21);return [cx+Math.cos(a)*q,-.05-.03*Math.sin(v*9),zv+Math.sin(a)*q]},(u,v,p)=>{const t=Math.min(1,Math.max(0,(v-.35)/.6));return mixed(mixed(near,FOOT,.5*wave(p[0],p[2])),FOOT,t,1.85)},{round:true,uv:(u,v)=>[Math.cos(u*Math.PI*2)*v*9,Math.sin(u*Math.PI*2)*v*9]});field.mesh(root,pasture).raycast=()=>{};
+      // Tufts: short over the lawn, long against the wall and out in the pasture.
+      const tuft=(n,h,spread,low,high)=>{const t=C.kit();for(let i=0;i<n;i++){const a=i*2.4;t.blade([Math.cos(a)*spread*.5,-.01,Math.sin(a)*spread*.5],[Math.cos(a)*(.35+.3*(i%3)),1,Math.sin(a)*(.35+.3*(i%3))],h*(.6+.4*((i*7)%5)/4),h*.055,.22,low,high,1+(h>.2))}return own(t.geometry())};
+      const short=[],long=[],tones=[0xffffff,0xe6e2c0,0xcfd8b4,0xf2e6b8];
+      for(let i=0;i<1500;i++)short.push([r(lx0+.35,lx1-.35),0,r(lz+.35,z0-.35),r(0,6.3),0,0,r(.6,1.25),tones[i%4]]);
+      for(let i=0;i<150;i++){const t=r(0,LAWN.w+LAWN.d*2),out=r(.18,.42)*(i%3?1:-1),[x,z]=t<LAWN.w?[lx0+t,lz+out]:t<LAWN.w+LAWN.d?[lx0+out,lz+t-LAWN.w]:[lx1-out,lz+t-LAWN.w-LAWN.d];long.push([x,0,z,r(0,6.3),0,0,r(.6,1.15),tones[i%4]])}
+      for(let i=0;i<260;i++){const a=r(0,Math.PI*2),q=r(9,24),x=cx+Math.cos(a)*q,z=zv+Math.sin(a)*q;if(x>lx0-.5&&x<lx1+.5&&z>lz-.5&&z<z1+1)continue;long.push([x,-.06,z,r(0,6.3),0,0,r(.8,1.7),tones[i%4]])}
+      for(const m of [C.many(tuft(7,.085,.07,0x2a4424,0x55703a),short,root,'st-helena-grass'),C.many(tuft(13,.34,.14,0x465c2c,0x7c8a50),long,root,'st-helena-long-grass')])m.raycast=()=>{};
+      // A dry-stone wall, two courses and a cope. Each side is laid from one stone of its own, turned and tipped about, since
+      // to shape every stone took half a second.
+      const wall=(x,z,length,along)=>{const w=C.kit();w.stone(0,0,0,1,{squash:1,detail:2,jag:.42,moss:.4,colour:0xb4b6b0});const one=w.mesh(root);root.remove(one);const laid=[],q=new THREE.Quaternion(),e=new THREE.Euler(),m=new THREE.Matrix4(),p=new THREE.Vector3(),sc=new THREE.Vector3(),c=new THREE.Color();
+        const put=(t,y,o,s,squash,long)=>laid.push([t,y,o,s*long,s*squash,s,Math.floor(r(0,4))]);
+        for(let c=0;c<2;c++)for(let t=-length/2+.1;t<length/2;t+=r(.27,.37))for(const o of c?[r(-.04,.04)]:[-.09,.1])put(t,.07+c*.15,o+r(-.02,.02),r(.13,.17),.72,1.25);
+        for(let t=-length/2+.16;t<length/2;t+=r(.36,.47))put(t,.36+r(-.012,.012),0,r(.19,.225),.32,1.1);
+        const mesh=new THREE.InstancedMesh(one.geometry,one.material,laid.length),tint=[0xb8bab4,0x9da1a0,0xc6c5bc,0x8f9494,0xaeaba0],turn=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),along?0:Math.PI/2);
+        // Turned by whole half-turns, so that a stone keeps its long side to the wall, and a little out of true.
+        laid.forEach(([t,y,o,a,b_,d,k],i)=>{e.set((k&1)*Math.PI+r(-.12,.12),(k>>1)*Math.PI+r(-.16,.16),r(-.08,.08));q.setFromEuler(e).premultiply(turn);p.set(along?t:o,y-.2,along?o:t);sc.set(a,b_,d);mesh.setMatrixAt(i,m.compose(p,q,sc));mesh.setColorAt(i,c.set(tint[Math.floor(r(0,5))]))});
+        mesh.position.set(x,.2,z);mesh.name='st-helena-wall';root.add(mesh);return mesh};
+      const walls=[wall(cx,lz,LAWN.w,true),wall(lx0,zc,LAWN.d,false),wall(lx1,zc,LAWN.d,false)];
+      // Flax, grown on the island for its fibre for the best part of a century, and agapanthus in flower, outside the way.
+      const flax=C.kit();for(let i=0;i<30;i++){const a=i*2.4,l=1.0+.55*((i*7)%11)/10,o=.15+.5*(i/30);flax.blade([Math.cos(a)*.1*(i/30+.3),-.03,Math.sin(a)*.1*(i/30+.3)],[Math.cos(a)*o,1,Math.sin(a)*o],l,.034,.1+.34*(i/30),0x34482a,i%5?0x64784a:0x7a7a50,4)}
+      const lily=C.kit();for(let i=0;i<22;i++){const a=i*2.4;lily.blade([Math.cos(a)*.05,-.02,Math.sin(a)*.05],[Math.cos(a)*(.5+.5*(i%3)),1,Math.sin(a)*(.5+.5*(i%3))],.42+.12*(i%4)/3,.017,.42,0x3c4f27,0x6f8446,3)}
+      const heads=C.kit();for(const [dx,dz,h] of [[.03,.02,.82],[-.12,.07,.7],[.1,-.11,.74]]){heads.pole([[dx*.3,0,dz*.3],[dx*.7,h*.55,dz*.7],[dx,h,dz]],.007,{sides:5,colour:0x5c7038,wobble:0});for(let i=0;i<34;i++){const y=1-(i+.5)/34*1.55,s=Math.sqrt(Math.max(0,1-y*y)),a=i*2.4,d=[Math.cos(a)*s,y,Math.sin(a)*s],e=[dx+d[0]*.055,h+.02+d[1]*.05,dz+d[2]*.055];heads.blade([dx,h,dz],d,.06,.0022,0,0x6a7a4a,0x6a7a4a,1);for(let j=0;j<3;j++){const b=j*2.1+i;heads.blade(e,[d[0]+Math.cos(b)*.45,d[1]+Math.sin(b*1.7)*.4,d[2]+Math.sin(b)*.45],.036,.0065,-.1,0x5560a8,0x9aa0d8,2)}}}
+      const beds=[],blooms=[];for(const [x,z,s] of [[lx0+.55,lz+.55,1],[lx0+.45,lz+4.6,.8],[lx1-.55,lz+.6,1.1],[lx1-.45,lz+5.2,.85],[lx1+.7,lz+2.8,1.05],[lx0-.8,lz+7.5,1.1],[cx-3.4,lz-.7,.9],[cx+2.2,lz-.8,1.05],[lx1+.8,lz+8.6,1],[lx0-.7,lz+2.4,.95]])beds.push([x,0,z,r(0,6.3),0,0,s,tones[beds.length%4]]);
+      for(const side of [lx0+.42,lx1-.42])for(let i=0;i<8;i++)blooms.push([side+r(-.08,.08),0,z0-1-i*1.25-r(0,.4),r(0,6.3),0,0,r(.8,1.15),0xffffff]);for(let i=0;i<5;i++)blooms.push([cx-6+i*2.9+r(-.4,.4),0,lz+.42,r(0,6.3),0,0,r(.8,1.1),0xffffff]);
+      for(const m of [C.many(own(flax.geometry()),beds,root,'st-helena-flax'),C.many(own(lily.geometry()),blooms,root,'st-helena-agapanthus'),C.many(own(heads.geometry()),blooms,root,'st-helena-flowers')])m.raycast=()=>{};
+      C.shade([...beds.map(b=>[b[0],b[2],.5*b[6],.5*b[6],.8]),...blooms.map(b=>[b[0],b[2],.24,.24,.6]),[cx,lz+.22,LAWN.w/2,.3,.8],[lx0+.22,zc,.3,LAWN.d/2,.8],[lx1-.22,zc,.3,LAWN.d/2,.8],[BENCH.x,BENCH.z,1,.42,.8]],root,.012,[.003,.006,.002]);
+      // Two Norfolk pines near by, in front of the painted ones: a mast, and tiers of boughs that turn up at their ends.
+      const mast=C.kit(cx-11.5,0,lz-4),bough=C.kit();bough.pole([[0,0,0],[.35,-.05,0],[.7,-.03,0],[1,.09,0]],v=>.018*(1-v*.7),{sides:3,colour:0x3c4a30});
+      for(let i=0;i<40;i++){const t=.12+.88*i/40,y=t<.7?-.05+.03*(t-.35):-.03+(t-.7)*.4,s=i%2?1:-1;for(const lift of [.5,1.1])bough.blade([t,y,0],[.7,lift,s*(1.15-lift*.45)],.25*(1.15-t*.45),.042,.05,0x2c4228,i%3?0x546e42:0x456038,1)}
+      const boughs=[];for(const [x,z,ht] of [[cx-11.5,lz-4,11.5],[cx+12.6,lz-1.5,9.6]]){mast.pole(Array.from({length:9},(_,i)=>[x,-.1+ht*i/8,z]),v=>.17*(1-v)+.02,{sides:8,colour:0x4b4e4c,wobble:.12});const n=Math.round(ht*1.75);for(let i=0;i<n;i++){const t=(i+.4)/n,y=ht*(.13+.86*t),l=ht*.215*Math.pow(1-t,.78)+.2,turn=r(0,6.3);for(let j=0;j<6;j++)boughs.push([x,y+r(-.05,.05),z,turn+j*Math.PI/3+r(-.12,.12),0,0,l*r(.88,1.08),[0xffffff,0xdde2c8,0xc8d0b8][j%3]])}}
+      mast.mesh(root).raycast=()=>{};C.many(own(bough.geometry()),boughs,root,'st-helena-pines').raycast=()=>{};
+      return walls}
+    // A bench of weathered teak, slatted, and the garden room's pillars, turned.
+    function craftBench(parent){const b=craft.kit(0,.45,0),W=0x8d8270;for(let i=0;i<4;i++)b.plank(0,.45,-.18+i*.12,1.62,.03,.1,{colour:[W,0x857a68,0x968b78,W][i],wear:.004});for(const x of [-.74,.74]){b.plank(x,.22,-.19,.06,.45,.06,{colour:0x7c725f,wear:.004});b.plank(x,.52,.235,.06,1.04,.055,{colour:0x7c725f,wear:.004,pitch:.05});b.plank(x,.66,.02,.075,.03,.5,{colour:W,wear:.004});b.plank(x,.55,-.19,.05,.22,.05,{colour:0x7c725f,wear:.004})}
+      b.plank(0,1.02,.262,1.62,.09,.035,{colour:0x968b78,wear:.005});b.plank(0,.56,.24,1.5,.05,.03,{colour:W,wear:.004});for(let i=0;i<13;i++)b.plank(-.66+i*.11,.79,.25,.045,.42,.018,{colour:i%2?W:0x857a68,wear:.003});b.plank(0,.38,-.19,1.46,.07,.03,{colour:0x7c725f,wear:.004});const m=b.mesh(parent);m.name='st-helena-bench';return m}
+    function column(x,z,h,white){const p=craft.kit(x,h/2,z);p.lathe(x,0,z,[[.2,0],[.2,.1],[.185,.12],[.19,.17],[.155,.21],[.15,.5],[.152,h*.4],[.142,h*.7],[.128,h-.32],[.128,h-.27],[.15,h-.25],[.15,h-.22],[.13,h-.2],[.165,h-.12],[.2,h-.1],[.2,h]],0xe9e4d6,{sides:20,plain:true});p.plank(x,.045,z,.42,.09,.42,{colour:0xd9d3c4,wear:.003});return p.mesh(root)}
     // The tortoises themselves are sculpted (residents.js, scripts/figures/tortoise.mjs): these simple shapes, unseen, say where each
     // stands, answer the reader's look, and are shown only if the figure cannot be fetched. Each faces +z.
-    function sculpted(group,about){const f=figure('tortoise',group,about);if(f)alive.push(own(f))}
+    function sculpted(group,about){const f=figure('tortoise',group,about);if(f)alive.push(own(f));craft?.shade([[0,0,.6,.78,1.2]],group,.014,[.003,.006,.002])}
     function tortoise(scale,color){
       const g=new THREE.Group();g.scale.set(scale,scale,scale);
       const shellMat=std({color,roughness:.85}),skin=std({color:0x6a6050,roughness:.95}),plate=std({color:0x2e2620,roughness:.9});
@@ -239,37 +292,24 @@
       const neck=new THREE.Group();neck.position.set(0,.3,.52);g.add(neck);const n=add(own(new THREE.CylinderGeometry(.08,.1,.42,8)),skin,0,.06,.16,neck);n.rotation.x=Math.PI/2-.5;
       const head=add(own(new THREE.SphereGeometry(.12,10,8)),skin,0,.18,.38,neck);head.scale.set(.9,.8,1.25);
       g.userData.shell=shell;g.userData.neck=neck;g.userData.parts=[shell,n,head];return g}
-    // The view: the house across the lawn among its trees to the east, Norfolk pines, the hills up into cloud to the south
-    // towards Diana's Peak, and to the west, far below past the falling ground, the sea under a hazy sun.
+    // The view (scripts/st-helena-view.py, after Daniell's drawing in the garden room): Plantation House north-east across the lawn
+    // among its trees, Norfolk pines, the hills up into cloud to the south towards Diana's Peak, and to the west, below the
+    // falling ground, the sea under a hazy sun. Until the picture comes, only the sky's mist and the green of the pasture.
     function buildView(){
       const {cx}=ROOM;
-      const pano=own(canvasTexture((c,W,H)=>{c.translate(W,0);c.scale(-1,1);// seen from inside: drawn mirrored. North at 0 and W, east at W/4, south at W/2, west at 3W/4.
-        let k=41;const r=()=>(k=(k*9301+49297)%233280)/233280,hz=H*HORIZON;
-        const sky=c.createLinearGradient(0,0,0,hz);sky.addColorStop(0,'#8c9cae');sky.addColorStop(.6,'#c6ccce');sky.addColorStop(1,'#e8e2d2');c.fillStyle=sky;c.fillRect(0,0,W,H);
-        // The hazy sun in the west, and the sea far below it, between the hills.
-        const sx=W*.75;const glow=c.createRadialGradient(sx,hz-H*.12,4,sx,hz-H*.12,W*.12);glow.addColorStop(0,'rgba(255,248,226,.95)');glow.addColorStop(1,'rgba(255,240,210,0)');c.fillStyle=glow;c.fillRect(0,0,W,hz);
-        c.fillStyle='#7a8ea0';c.fillRect(W*.62,hz-H*.02,W*.26,H*.05);
-        // Hills all round, green, rising highest in the south into cloud.
-        const hills=(top,color,amp,seed)=>{c.fillStyle=color;c.beginPath();c.moveTo(0,H);for(let x=0;x<=W;x+=8){const t=x/W,south=Math.exp(-((t-.5)**2)/.02),west=Math.exp(-((t-.75)**2)/.006);c.lineTo(x,hz-H*(top+.18*south-.12*west+amp*Math.sin(t*seed)+amp*.6*Math.sin(t*seed*2.7)))}c.lineTo(W,H);c.fill()};
-        hills(.06,'#6a8a5a',.015,31);hills(.02,'#4e7442',.012,53);
-        c.fillStyle='rgba(235,236,236,.9)';for(let i=0;i<16;i++){c.beginPath();c.ellipse(W*(.38+r()*.24),hz-H*(.18+r()*.1),W*(.03+r()*.05),H*(.03+r()*.02),0,0,7);c.fill()}
-        // Norfolk pines: tall, with level tiers of branches, here and there.
-        for(let i=0;i<22;i++){const x=W*r(),base=hz+H*(.02+r()*.06),ht=H*(.18+r()*.14);c.fillStyle='#24402a';c.fillRect(x-1,base-ht,2.5,ht);for(let j=0;j<9;j++){const y=base-ht+j*ht/9,w=6+j*3.4;c.fillRect(x-w,y,w*2,4);c.fillRect(x-w,y+4,4,3);c.fillRect(x+w-4,y+4,4,3)}}
-        // Plantation House to the east: white, two storeys, a row of windows, among dark trees.
-        const hx=W*.25,hy=hz+H*.03;c.fillStyle='#5f8a4a';c.beginPath();c.ellipse(hx,hy+H*.01,W*.08,H*.03,0,0,7);c.fill();c.fillStyle='#2e4a30';for(let i=0;i<10;i++){c.beginPath();c.ellipse(hx-W*.06+r()*W*.12,hy-H*.1-r()*H*.06,W*.012,H*.06,0,0,7);c.fill()}
-        c.fillStyle='#f2efe6';c.fillRect(hx-W*.035,hy-H*.11,W*.07,H*.11);c.fillStyle='#8a8a86';c.beginPath();c.moveTo(hx-W*.038,hy-H*.11);c.lineTo(hx,hy-H*.15);c.lineTo(hx+W*.038,hy-H*.11);c.fill();
-        c.fillStyle='#3a4a52';for(let row=0;row<2;row++)for(let i=0;i<7;i++)c.fillRect(hx-W*.03+i*W*.0095,hy-H*(.095-row*.05),W*.004,H*.03);
-        // The near grass of the paddock, all round.
-        c.fillStyle='#5a8442';c.beginPath();c.moveTo(0,H);for(let x=0;x<=W;x+=16)c.lineTo(x,H*(.8+.015*Math.sin(x/W*Math.PI*2*7)));c.lineTo(W,H);c.fill()},4096,512));
+      const mist=own(canvasTexture((c,W,H)=>{const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,VIEW_SKY);sky.addColorStop(HORIZON-.01,'#dcd8cc');sky.addColorStop(HORIZON+.02,'#727949');sky.addColorStop(1,'#727949');c.fillStyle=sky;c.fillRect(0,0,W,H)},16,512));
       const g=new THREE.Group();g.position.set(cx,0,z0-4);root.add(g);
-      const ring=add(own(new THREE.CylinderGeometry(R,R,PANO,64,1,true,-Math.PI,Math.PI*2)),own(new THREE.MeshBasicMaterial({map:pano,side:THREE.BackSide,fog:false})),0,EYE+PANO*(HORIZON-.5),0,g);ring.raycast=()=>{};
-      const domeTex=own(canvasTexture((c,W,H)=>{const gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#7a8a9c');gr.addColorStop(1,'#8c9cae');c.fillStyle=gr;c.fillRect(0,0,W,H)},64,64));
-      const dome=add(own(new THREE.SphereGeometry(R+.5,32,12,0,Math.PI*2,0,Math.PI/2)),own(new THREE.MeshBasicMaterial({map:domeTex,side:THREE.BackSide,fog:false})),0,EYE+PANO*HORIZON-.4,0,g);dome.raycast=()=>{};
-      const under=add(own(new THREE.CircleGeometry(R-.2,48)),own(new THREE.MeshBasicMaterial({color:0x4a6a3a,fog:false})),0,EYE+PANO*(HORIZON-.5)-PANO/2+.05,0,g);under.rotation.x=-Math.PI/2;under.raycast=()=>{};
+      const air=own(new THREE.MeshBasicMaterial({map:mist,side:THREE.BackSide,fog:false,color:VIEW_DIM}));
+      const ring=add(own(new THREE.CylinderGeometry(R,R,PANO,64,1,true,-Math.PI,Math.PI*2)),air,0,EYE+PANO*(HORIZON-.5),0,g);ring.raycast=()=>{};
+      // The picture runs north, east, south, west; the ring is seen from inside, so it is laid on turned about.
+      try{new THREE.TextureLoader().load(`${pictures}sthelena-view.jpg`,texture=>{if(!root)return texture.dispose?.();texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=THREE.RepeatWrapping;texture.repeat.x=-1;texture.anisotropy=4;own(texture);air.map=texture;air.needsUpdate=true})}catch(e){}
+      const domeTex=own(canvasTexture((c,W,H)=>{const gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#8e9aa8');gr.addColorStop(1,VIEW_SKY);c.fillStyle=gr;c.fillRect(0,0,W,H)},64,64));
+      const dome=add(own(new THREE.SphereGeometry(R+.5,32,12,0,Math.PI*2,0,Math.PI/2)),own(new THREE.MeshBasicMaterial({map:domeTex,side:THREE.BackSide,fog:false,color:VIEW_DIM})),0,EYE+PANO*HORIZON-.4,0,g);dome.raycast=()=>{};
+      const under=add(own(new THREE.CircleGeometry(R-.2,48)),own(new THREE.MeshBasicMaterial({color:VIEW_FOOT,fog:false})),0,EYE+PANO*(HORIZON-.5)-PANO/2+.05,0,g);under.rotation.x=-Math.PI/2;under.raycast=()=>{};
     }
     function leaveBook(){
       const book=catalogue().secret[0];if(!book||benchBook||!bench)return;
-      benchBook=placeBook(book,{x:.3,y:.5,z:0,yaw:0,tilt:-Math.PI/2},own(new THREE.BoxGeometry(.62,.86,.12)),'secret',bench)}
+      benchBook=placeBook(book,{x:.3,y:.51,z:-.01,yaw:0,tilt:-Math.PI/2},own(new THREE.BoxGeometry(.33,.44,.075)),'secret',bench)}
 
     // ---------- walking ----------
     function onLawn(x,z){return x>lx0&&x<lx1&&z>lz&&z<z0}
@@ -320,7 +360,7 @@
     // ---------- lifecycle ----------
     function activate(){if(!root)build();lastNeeded=time}
     function unload(){
-      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;bench=null;benchBook=null;lamp=null;jonathan=null;
+      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;bench=null;benchBook=null;lamp=null;jonathan=null;craft=null;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;alive.length=0;books.length=0;blockers.length=0}
     function update(t){

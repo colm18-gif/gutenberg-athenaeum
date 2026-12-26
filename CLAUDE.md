@@ -1367,6 +1367,11 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   after the photograph of about 1886 in the room). They have no fur: residents.js's `hide` draws the shell's seams and rings, on the same
   `PLATES` as the sculpture (a test checks), and the scales. `old` is Jonathan: his shell worn, his eyes a little clouded. He grazes, walks one foot at a time and
   puts up his head to a reader. st-helena.js keeps its old shapes, unseen, to answer the reader's look.
+  Their lawn the same day (the owner's wish: beside them it looked cartoony; `growLawn` in st-helena.js, `st-helena-lawn.test.cjs`), by
+  island-camp.js's kit: mown grass, tufts, a dry-stone wall, New Zealand flax, agapanthus, two Norfolk pines, a teak bench and turned pillars. All round
+  is one painted picture, `assets/pictures/sthelena-view.jpg`, made by `scripts/st-helena-view.py` (run by hand, about 45 s: a height map washed in
+  after Daniell's drawing of 1794 in the room), north to east to south to west; `VIEW_FOOT` and `VIEW_SKY` in st-helena.js are its colours at foot and top:
+  keep them the same if it is painted again. No lights added.
 - Crusoe's camp and island (`island-camp.js`, `crusoe-island.test.cjs`, 26 December 2026, the owner's wish: beside the sculpted figures it was
   boxes, cones and cylinders). crusoe-island.js says what stands where, what blocks and what answers; island-camp.js makes each thing, with no
   files: `kit(x,y,z)` gathers shapes in the island's own metres (`grid`, `pole`, `plank`, `lathe`, `stone`, `blade`), coloured by the vertex,
