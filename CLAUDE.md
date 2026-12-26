@@ -1346,7 +1346,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   cones and tubes, and looked cartoony). `scripts/figures` holds the sculpture: `clio.mjs` (after her photographs) and `librarian.mjs`
   (middle-aged and not clearly a man or a woman, the owner's wish the same day, so say they, never he or she: short brown hair greying at the
   temples, spectacles, the cardigan, tweed trousers, two books) describe rounded forms tied to bones, `sculpt.mjs` finds
-  the skin, and `node scripts/figures/make.mjs [clio|librarian|kitten|crusoe|dog|goat|parrot]` writes `assets/figures/*.bin.gz` (never edit those; after a change bump
+  the skin, and `node scripts/figures/make.mjs [clio|librarian|kitten|crusoe|dog|goat|parrot|tortoise]` writes `assets/figures/*.bin.gz` (never edit those; after a change bump
   `?v=` in residents.js). game.js still builds and steers the old simple shapes, now unseen: they answer the reader's look, and all
   Clio's errands, the curl and the blink move them; residents.js reads them each frame and poses the figure (stand, sit, lap, curl,
   and a walk worked out from how far she has gone). If a file cannot be fetched, the simple shapes are shown. A still Clio sits down and
@@ -1363,6 +1363,10 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   basket. crusoe-island.js still builds and steers the old shapes and hands each to `figure` (game.js's `figureOver`, which the kittens use
   as well); residents.js's `creature` gives them their coat in shells, eyes and fewer shells further off. The dog lifts his head for a reader and
   wags when patted; the goats' coats are cream, brown and pied from the one file.
+- Jonathan and the two younger tortoises on St Helena's lawn are sculpted too (26 December 2026, the owner's wish; `tortoise.mjs`, one file,
+  after the photograph of about 1886 in the room). They have no fur: residents.js's `hide` draws the shell's seams and rings, on the same
+  `PLATES` as the sculpture (a test checks), and the scales. `old` is Jonathan: his shell worn, his eyes a little clouded. He grazes, walks one foot at a time and
+  puts up his head to a reader. st-helena.js keeps its old shapes, unseen, to answer the reader's look.
 - Crusoe's camp and island (`island-camp.js`, `crusoe-island.test.cjs`, 26 December 2026, the owner's wish: beside the sculpted figures it was
   boxes, cones and cylinders). crusoe-island.js says what stands where, what blocks and what answers; island-camp.js makes each thing, with no
   files: `kit(x,y,z)` gathers shapes in the island's own metres (`grid`, `pole`, `plank`, `lathe`, `stone`, `blade`), coloured by the vertex,
@@ -2238,12 +2242,13 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   opened with the `VISITORS_BOOK_ADMIN_TOKEN` password; it can also remove signatures), and emailed through Cloudflare
   Email Routing when the `LIBRARIAN_EMAIL` and `LIBRARIAN_EMAIL_FROM` secrets are set (never put the owner's address
   in the repository). The dialog's new strings are in `EXTRA_UI`, one list per language.
-- The decorators' easel (`renovation-card.js`, `renovation-card.test.cjs`, 23 December 2026, the owner's wish): on the rug's
-  east side, across from the visitors' book (`EASEL`), a sign, The library has undergone some renovations. Let us know what
-  you think, with three tins of paint and Clio's paw prints. It opens a comment card (four verdicts to choose from, words,
-  name, email, all optional but one of the first two), sent as a private letter to the librarian (`visitorsBook.write`,
-  headed COMMENT CARD), so it is read in the same inbox. Meant for a while, not for good: to take it down, remove its
-  script from `index.html` (and the count in `experience.test.cjs`). It is only there when the visitors' book service is.
+- The easel by the rug (`comment-card.js`, `comment-card.test.cjs`; first the decorators', 23 December 2026, asking about the renovations;
+  since 26 December, the owner's wish, about the new Clio and librarian): on the rug's east side, across from the visitors' book (`EASEL`), a
+  sign with their portraits (`assets/pictures/new-faces.jpg`, a toned picture of the two sculpted figures) opens a comment card (`ASK`: a
+  verdict on each, words, name, email; one verdict or a few words will do), sent as a private letter to the librarian
+  (`visitorsBook.write`, headed COMMENT CARD), so it is read in the same inbox. Meant for a while, not for good: to ask about something
+  else change `ASK`, `TITLE`, `HEADING`, `SENT_KEY`, the sign and the picture; to take it down, remove its script from `index.html` (and
+  the count in `experience.test.cjs`). It is only there when the visitors' book service is.
 - The visitors' book is a Cloudflare Worker (`worker/visitors-book`, workflow `visitors-book.yml`) at
   library-visitors-book.colm18.workers.dev with KV storage. Never touch the owner's other worker, `theaijournal-mcp`.
   Secrets live in GitHub (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, optionally `VISITORS_BOOK_ADMIN_TOKEN`);
