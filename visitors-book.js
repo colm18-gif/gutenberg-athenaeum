@@ -93,7 +93,7 @@
     // ---------- the dialog ----------
     function build(){
       dialog=document.createElement('div');dialog.id='visitorsBook';dialog.className='hidden';dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-labelledby','vbTitle');
-      dialog.innerHTML=`<div class="vb-book"><section class="vb-card" tabindex="-1"><i class="vb-brass" aria-hidden="true"></i><i class="vb-brass" aria-hidden="true"></i><i class="vb-brass" aria-hidden="true"></i><i class="vb-brass" aria-hidden="true"></i>
+      dialog.innerHTML=`<div class="vb-book"><section class="vb-card" tabindex="-1">
         <div class="vb-leaves"><div class="vb-page vb-verso"><small>THE LIBRARY AFTER DARK</small><h2 id="vbTitle">The visitors’ book</h2>
         <p class="vb-intro">Readers who came in after dark, most recent first.</p><ol class="vb-list" aria-live="polite"></ol></div><div class="vb-page vb-recto">
         <form class="vb-form" novalidate><h3>Sign the book</h3>
