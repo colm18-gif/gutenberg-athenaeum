@@ -90,7 +90,7 @@
 
   window.createStHelena=function(options){
     const {placeVisitorsBook=null,THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,
-      bottles=null,showPicture=null,storage=null,search='',pictures='assets/pictures/'}=options;
+      bottles=null,showPicture=null,storage=null,search='',figure=()=>null,pictures='assets/pictures/'}=options;
     // The garden room (open to the north, onto the lawn) and the lawn before it.
     const ROOM={cx:2600,cz:1500,w:7,d:4.4,h:3},LAWN={w:18,d:12};
     const x0=ROOM.cx-ROOM.w/2,x1=ROOM.cx+ROOM.w/2,z0=ROOM.cz-ROOM.d/2,z1=ROOM.cz+ROOM.d/2,lx0=ROOM.cx-LAWN.w/2,lx1=ROOM.cx+LAWN.w/2,lz=z0-LAWN.d;
@@ -98,7 +98,7 @@
     const KEEP=25,R=26,EYE=1.72,HORIZON=.6,PANO=26;
     const wasFound=()=>{try{return storage?.getItem(FOUND_KEY)==='1'||/[?&](jonathan|tortoise)\b/.test(search)}catch(e){return false}};
     let root=null,time=0,lastNeeded=-1e9,bench=null,benchBook=null,lamp=null,jonathan=null;
-    const owned=[],ours=[],books=[],blockers=[];
+    const owned=[],ours=[],books=[],blockers=[],alive=[];
     // Jonathan's place on the lawn, which way he faces, what he is doing, and how long the reader has stood still.
     const jon={x:ROOM.cx+5,z:z0-8.5,yaw:-2.4,mode:'grazing',still:0,last:null,arrived:false};
     const own=thing=>{owned.push(thing);return thing};
@@ -222,19 +222,21 @@
       for(const part of parts)mark(part,card('bench'));block(BENCH.x,BENCH.z,1.7,.6);
       registerSeat?.(parts,bench,new THREE.Vector3(0,1.18,-.05),Math.PI,{title:'The bench on the lawn',author:'Sit and watch the tortoises.',bookIds:books.map(b=>b.userData.book.id)});
       // The two younger tortoises, grazing, smaller and paler.
-      for(const [tx,tz,yaw,s] of [[cx-6,z0-9,.6,.75],[cx-2.5,z0-10.3,-.4,.68]]){const t=tortoise(s,0x6a5a44);t.position.set(tx,0,tz);t.rotation.y=yaw;root.add(t);mark(t.userData.shell,card('tortoises'));block(tx,tz,1.1*s,1.4*s)}
-      jonathan=tortoise(1,0x4a3e30);jonathan.position.set(jon.x,0,jon.z);jonathan.rotation.y=jon.yaw;root.add(jonathan);
+      for(const [tx,tz,yaw,s,since,tint] of [[cx-6,z0-9,.6,.75,40,[.72,.7,.68]],[cx-2.5,z0-10.3,-.4,.68,95,[1.02,.94,.84]]]){const t=tortoise(s,0x6a5a44);sculpted(t,{tint,since});t.position.set(tx,0,tz);t.rotation.y=yaw;root.add(t);mark(t.userData.shell,card('tortoises'));block(tx,tz,1.1*s,1.4*s)}
+      jonathan=tortoise(1,0x4a3e30);jonathan.position.set(jon.x,0,jon.z);jonathan.rotation.y=jon.yaw;root.add(jonathan);sculpted(jonathan,{old:true,now:()=>jon.mode});
       const jd={type:'sthelena-jonathan',title:CARDS.jonathan[0],author:CARDS.jonathan[1],action:'LOOK'};for(const part of jonathan.userData.parts)mark(part,jd);
     }
-    // A giant tortoise: a high domed shell with its plates, a long neck and head, four pillar legs. Faces +z.
+    // The tortoises themselves are sculpted (residents.js, scripts/figures/tortoise.mjs): these simple shapes, unseen, say where each
+    // stands, answer the reader's look, and are shown only if the figure cannot be fetched. Each faces +z.
+    function sculpted(group,about){const f=figure('tortoise',group,about);if(f)alive.push(own(f))}
     function tortoise(scale,color){
       const g=new THREE.Group();g.scale.set(scale,scale,scale);
       const shellMat=std({color,roughness:.85}),skin=std({color:0x6a6050,roughness:.95}),plate=std({color:0x2e2620,roughness:.9});
-      const shell=add(own(new THREE.SphereGeometry(.6,18,10,0,Math.PI*2,0,Math.PI/2)),shellMat,0,.32,0,g);shell.scale.set(1,.95,1.25);
-      add(own(new THREE.CylinderGeometry(.62,.6,.1,18)),plate,0,.32,0,g).scale.set(1,1,1.25);
-      for(let i=0;i<9;i++){const a=i/9*Math.PI*2,p=add(own(new THREE.CircleGeometry(.12,6)),plate,Math.sin(a)*.36,.68,Math.cos(a)*.45,g);p.rotation.x=-Math.PI/2+.5*Math.cos(a);p.rotation.z=.5*Math.sin(a)}
-      for(const [lx,lz] of [[-.42,.45],[.42,.45],[-.42,-.45],[.42,-.45]])add(own(new THREE.CylinderGeometry(.11,.13,.34,8)),skin,lx,.17,lz,g);
-      const neck=new THREE.Group();neck.position.set(0,.36,.66);g.add(neck);const n=add(own(new THREE.CylinderGeometry(.08,.1,.42,8)),skin,0,.06,.16,neck);n.rotation.x=Math.PI/2-.5;
+      const shell=add(own(new THREE.SphereGeometry(.5,18,10,0,Math.PI*2,0,Math.PI/2)),shellMat,0,.32,0,g);shell.scale.set(1,.95,1.25);
+      add(own(new THREE.CylinderGeometry(.52,.5,.1,18)),plate,0,.32,0,g).scale.set(1,1,1.25);
+      for(let i=0;i<9;i++){const a=i/9*Math.PI*2,p=add(own(new THREE.CircleGeometry(.12,6)),plate,Math.sin(a)*.3,.62,Math.cos(a)*.37,g);p.rotation.x=-Math.PI/2+.5*Math.cos(a);p.rotation.z=.5*Math.sin(a)}
+      for(const [lx,lz] of [[-.33,.42],[.33,.42],[-.32,-.37],[.32,-.37]])add(own(new THREE.CylinderGeometry(.11,.13,.34,8)),skin,lx,.17,lz,g);
+      const neck=new THREE.Group();neck.position.set(0,.3,.52);g.add(neck);const n=add(own(new THREE.CylinderGeometry(.08,.1,.42,8)),skin,0,.06,.16,neck);n.rotation.x=Math.PI/2-.5;
       const head=add(own(new THREE.SphereGeometry(.12,10,8)),skin,0,.18,.38,neck);head.scale.set(.9,.8,1.25);
       g.userData.shell=shell;g.userData.neck=neck;g.userData.parts=[shell,n,head];return g}
     // The view: the house across the lawn among its trees to the east, Norfolk pines, the hills up into cloud to the south
@@ -320,7 +322,7 @@
     function unload(){
       if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;bench=null;benchBook=null;lamp=null;jonathan=null;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
-      for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;books.length=0;blockers.length=0}
+      for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;alive.length=0;books.length=0;blockers.length=0}
     function update(t){
       // Built ahead while the reader stands by the bottles' shelf, so that looking in does not wait.
       const dt=Math.min(.1,Math.max(0,t-time));time=t;const inside=contains(player.pos.x,player.pos.z),bay=bottles?.bay,near=!!bay&&Math.hypot(player.pos.x-bay.x,player.pos.z-bay.z)<3.2;
@@ -328,7 +330,8 @@
       else if(root&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==b.userData.home.parent))unload();
       if(!inside||!root)return;
       tend(dt);
-      if(jonathan){jonathan.position.set(jon.x,0,jon.z);jonathan.rotation.y=jon.yaw;const neck=jonathan.userData.neck;if(neck)neck.rotation.x=jon.mode==='grazing'?.35+.12*Math.sin(t*.8):jon.mode==='arrived'?-.25:0}}
+      if(jonathan){jonathan.position.set(jon.x,0,jon.z);jonathan.rotation.y=jon.yaw;const neck=jonathan.userData.neck;if(neck)neck.rotation.x=jon.mode==='grazing'?.35+.12*Math.sin(t*.8):jon.mode==='arrived'?-.25:0}
+      for(const f of alive)f.tick(t,dt)}
     return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,catalogue,room:ROOM,lawn:LAWN,bench:BENCH,groups:GROUPS,own:OWN,quotes:QUOTES,sources:SOURCES,cards:CARDS,pictures:PICTURES,sentinel:SENTINEL,jonathan:jon,
       get built(){return !!root},get books(){return books.slice()},get found(){return wasFound()},zoneAt:(x,z)=>contains(x,z)?'st-helena':null,inRoom,onLawn};
   };
