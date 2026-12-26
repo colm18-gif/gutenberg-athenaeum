@@ -119,7 +119,7 @@
       document.body.appendChild(dialog);
       const form=dialog.querySelector('form'),country=form.elements.country,phrase=form.elements.phrase;
       for(const code of [...COUNTRIES].sort((a,b)=>countryName(a).localeCompare(countryName(b)))){const o=document.createElement('option');o.value=code;o.textContent=countryName(code);country.append(o)}
-      const region=(String(language()||'').match(/[-_]([A-Za-z]{2})$/)||[])[1];if(region&&COUNTRIES.includes(region.toUpperCase()))country.value=region.toUpperCase();
+      country.value='IE';// Ireland for everyone, the library's own country (the owner's wish, 26 December 2026), whatever the browser's language
       PHRASES.forEach((text,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=text;phrase.append(o)});
       const list=dialog.querySelector('#vbBooks');for(const b of books().slice().sort((a,b)=>a.title.localeCompare(b.title))){const o=document.createElement('option');o.value=b.title;list.append(o)}
       localize();

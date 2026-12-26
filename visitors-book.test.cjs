@@ -168,3 +168,8 @@ test('the open book is dressed in photographed paper and leather and a drawn qui
   assert.ok(total<220000,`${total} bytes`);
   assert.match(lectern,/photo\('paper'/);assert.match(lectern,/photo\('leather'/);assert.doesNotMatch(css,/vb-brass/);
 });
+
+test('the form starts on Ireland, whatever the browser’s language',()=>{
+  const source=fs.readFileSync('visitors-book.js','utf8');assert.match(source,/country\.value='IE';/);assert.doesNotMatch(source,/country\.value=region/);
+  assert.ok(client(async()=>({ok:true,json:async()=>({entries:[]})})).vb.COUNTRIES.includes('IE'));
+});
