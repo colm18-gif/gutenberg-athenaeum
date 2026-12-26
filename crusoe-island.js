@@ -16,7 +16,7 @@
     const HALL_SPOT={x:DOOR.x+Math.sin(DOOR.yaw)*1.9,z:DOOR.z+Math.cos(DOOR.yaw)*1.9,yaw:DOOR.yaw+Math.PI};
     const HOUSE={x0:-426,x1:-414,z0:325,z1:335},JETTY={x0:-421.2,x1:-418.8,z0:312,z1:325};
     const ISLE={x:-420,z:182,rx:19,rz:13},SAND={rx:23,rz:17};
-    const BOAT_START={x:-420,z:310.4},LANDING={x:-420,z:193.4},SHIP={x:-326,z:180};
+    const BOAT_START={x:-420,z:309.85},LANDING={x:-420,z:193.4},SHIP={x:-326,z:180};
     const SEA_Y=-.6,PRELOAD=5.5,KEEP=25,DAY_MS=86400000;
     const SHELF_BOOKS=[1268,46597,829,159,421],CRUSOE=521,TREASURE=120,SEA_BOOKS=[2701,164,3704,103];
     const QUOTES={
@@ -119,7 +119,7 @@
     const owned=[],ours=[],blockers=[],flames=[],books=[];
     // The figures as they are seen: sculpted, drawn over the shapes built here and posed from where those are put (residents.js).
     const seen=[],figure=(kind,group,handles)=>{const f=options.figure?.(kind,group,handles);if(f){own(f);seen.push(f)}return f};
-    const state={dog:null,robinson:null,goats:[],footprintSeen:false,heard:0,chest:null,chestOpen:0,dug:false,fire:null,fireLit:0,poll:null,pollTalk:0,sea:null,sky:null,boat:null,bottle:null,bottleSeen:false,ship:null,calendar:null};
+    const state={night:null,dog:null,robinson:null,goats:[],footprintSeen:false,heard:0,chest:null,chestOpen:0,dug:false,fire:null,fireLit:0,poll:null,pollTalk:0,sea:null,sky:null,boat:null,bottle:null,bottleSeen:false,ship:null,calendar:null};
     const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,smooth=t=>t*t*(3-2*t);
 
     // ---------- small builders ----------
@@ -134,7 +134,7 @@
     // The door in the hall stays when the boathouse is freed, so its parts are not among the room's own.
     function markDoor(object,data){object.userData=data;interactables.push(object);return object}
     // The boathouse side of its door: sea-blue boards with a porthole (the hall side is walnut), hung in the library's own kit (library-doors.js).
-    const DOOR_LOOK={style:'painted',color:0x2f5561,planked:true,fanlight:false,pediment:false,width:1.9,height:3.1};
+    const DOOR_LOOK={style:'painted',color:0x34474a,planked:true,fanlight:false,pediment:false,width:1.9,height:3.1};
     const through=(data,go)=>doorKit&&data.kit?doorKit.pass(data.kit,data,go):go();
     // A brass porthole through the leaf, dark with the sea behind it.
     function porthole(door,glass){if(!door)return;const ring=new THREE.TorusGeometry(.33,.05,8,24),pane=new THREE.CircleGeometry(.3,24);
@@ -142,10 +142,6 @@
     function lamp(parent,color,intensity,distance,x,y,z){const l=new THREE.PointLight(color,intensity,distance,2);l.position.set(x,y,z);l.castShadow=false;parent.add(l);return l}
     function block(x,z,w,d){blockers.push({minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2})}
     function texture(draw,w,h,linear=false){const t=own(canvasTexture(draw,w,h));if(linear)t.colorSpace=THREE.NoColorSpace;return t}
-    function sign(text,w,h,parent,x,y,z,sub=''){
-      const map=texture((c,W,H)=>{c.fillStyle='#24170d';c.fillRect(0,0,W,H);c.strokeStyle='#d7ae60';c.lineWidth=6;c.strokeRect(5,5,W-10,H-10);c.fillStyle='#ffe2a0';c.textAlign='center';c.font=`bold ${sub?30:34}px Georgia`;c.fillText(text,W/2,sub?44:H/2+12);if(sub){c.font='italic 22px Georgia';c.fillText(sub,W/2,78)}},512,sub?100:72);
-      return add(new THREE.PlaneGeometry(w,h),std({map,emissive:0x6b461e,emissiveIntensity:.3,roughness:.8}),x,y,z,parent);
-    }
     // A book standing face-out, ready to be taken down like any other in the library.
     const displayGeometry=()=>own(new THREE.BoxGeometry(.82,1.08,.14));
     function placeBook(id,parent,x,y,z,yaw,tilt=-.08,ownCopy=false){
@@ -177,7 +173,7 @@
     // ---------- textures ----------
     function seaTextures(){
       const N=256,normal=texture((c,W,H)=>{
-        const img=c.createImageData(W,H),h=(x,y)=>Math.sin(2*Math.PI*(2*x+y)/N)*.5+Math.sin(2*Math.PI*(3*x-2*y)/N)*.3+Math.sin(2*Math.PI*(5*x+4*y)/N)*.16+Math.sin(2*Math.PI*(9*x-7*y)/N)*.07;
+        const img=c.createImageData(W,H),W2=[[2,1,.4,0],[-1,2,.34,1.3],[3,-2,.27,2.1],[1,4,.22,4],[-4,3,.18,.7],[5,2,.15,5.2],[-3,6,.12,3.3],[7,1,.1,1.9],[4,-7,.09,2.7],[-8,5,.07,.4],[9,6,.055,4.6],[-6,11,.045,3.1],[13,-4,.035,1.1]],f=Array.from({length:N*N},(_,i)=>{const x=i%N,y=i/N|0;let v=0;for(const [a,b,w,p] of W2)v+=w*Math.sin(2*Math.PI*(a*x+b*y)/N+p);return v}),h=(x,y)=>f[((y+N)%N)*N+(x+N)%N];
         for(let y=0;y<H;y++)for(let x=0;x<W;x++){const dx=h(x+1,y)-h(x-1,y),dy=h(x,y+1)-h(x,y-1),nx=-dx*3,ny=-dy*3,len=Math.hypot(nx,ny,1),i=(y*W+x)*4;img.data[i]=(nx/len*.5+.5)*255;img.data[i+1]=(ny/len*.5+.5)*255;img.data[i+2]=(1/len*.5+.5)*255;img.data[i+3]=255}
         c.putImageData(img,0,0)},N,N,true);
       const colour=texture((c,W,H)=>{c.fillStyle='#1f5d6b';c.fillRect(0,0,W,H);for(let k=0;k<400;k++){c.fillStyle=Math.random()<.5?'rgba(16,58,70,.35)':'rgba(60,130,140,.25)';c.fillRect(Math.random()*W,Math.random()*H,3,3)}},64,64);
@@ -194,6 +190,13 @@
       c.fillStyle='#ffd27a';c.beginPath();c.arc(sx,sy,18,0,7);c.fill();c.fillStyle='#fff0c8';c.beginPath();c.arc(sx,sy,12,0,7);c.fill();
       for(let k=0;k<9;k++){const y=H*(.62+Math.random()*.2),x=Math.random()*W,w=80+Math.random()*220;c.fillStyle=`rgba(255,${170+Math.random()*50|0},${150+Math.random()*40|0},.35)`;c.beginPath();c.ellipse(x,y,w,4+Math.random()*5,0,0,7);c.fill()}
     },1024,512)}
+    // The night the reader sets out in: stars over a dark sea, laid over the painted dawn and let go as the light comes.
+    function nightTexture(){return texture((c,W,H)=>{let q=1659;const r=()=>(q=q*16807%2147483647)/2147483647,g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0e131f');g.addColorStop(.6,'#161e2c');g.addColorStop(.88,'#262f3d');g.addColorStop(1,'#303a46');c.fillStyle=g;c.fillRect(0,0,W,H);
+      for(let i=0;i<260;i++){const t=.12+.76*r(),x=W*t+(r()-.5)*70,y=H*(.12+.55*Math.sin(t*3.1))+(r()+r()-1)*70,R=14+r()*46,s=c.createRadialGradient(x,y,1,x,y,R);s.addColorStop(0,`rgba(150,160,184,${.045*Math.sin((t-.12)/.76*Math.PI)})`);s.addColorStop(1,'rgba(150,164,196,0)');c.fillStyle=s;c.fillRect(x-R,y-R,R*2,R*2)}
+      for(let i=0;i<1500;i++){const m=Math.pow(r(),7),y=Math.pow(r(),.8)*H*.9,a=(.25+.75*m)*(1-Math.pow(y/H,5));c.fillStyle=`rgba(${r()>.8?'255,226,190':'222,232,255'},${a})`;c.beginPath();c.arc(r()*W,y,.45+m*1.5,0,7);c.fill()}
+      for(let i=0;i<7;i++){c.fillStyle='rgba(12,18,32,.35)';c.beginPath();c.ellipse(r()*W,H*(.84+r()*.05),90+r()*200,3+r()*5,0,0,7);c.fill()}},2048,1024)}
+    // White lead on a board, worn by the weather.
+    function paintedTexture(text,w,h,size=40){return texture((c,W,H)=>{c.clearRect(0,0,W,H);c.fillStyle='#d9cfb4';c.textAlign='center';c.font=`bold ${size}px Georgia`;c.fillText(text,W/2,H/2+size*.34);c.globalCompositeOperation='destination-out';let q=77;const r=()=>(q=q*16807%2147483647)/2147483647;for(let i=0;i<220;i++){c.fillStyle=`rgba(0,0,0,${.2+r()*.5})`;c.fillRect(r()*W,r()*H,2+r()*14,.7+r()*1.2)}c.globalCompositeOperation='source-over'},w,h)}
     function firstLanding(){try{return storage?.getItem('athenaeum-island-first')||null}catch(e){return null}}
     function daysAshore(){const first=firstLanding();if(!first)return 0;return Math.max(0,Math.floor((Date.now()-Number(first))/DAY_MS))}
     // Cut with a knife into the wood that is already there, so the canvas is clear but for the cuts.
@@ -223,31 +226,40 @@
       state.seaMat=std({map:sea.colour,normalMap:sea.normal,roughnessMap:sea.rough,normalScale:new THREE.Vector2(.55,.55),roughness:.32,metalness:.12});add(new THREE.PlaneGeometry(380,380),state.seaMat,cx,SEA_Y,250,root).rotation.x=-Math.PI/2;
       const skyGeometry=new THREE.CylinderGeometry(105,105,90,48,1,true);skyGeometry.scale(-1,1,1);// turned inside out, so it is seen from within
       const sky=add(skyGeometry,own(new THREE.MeshBasicMaterial({map:skyTexture(),fog:false})),cx,38,cz,root);sky.frustumCulled=false;state.sky=sky;
-      // The boathouse: planked floor, three walls, a pitched roof and a wide mouth open to the sea.
-      box(12,.3,10,MAT.wood,cx,-.15,cz,root);
-      box(12,4.2,.3,MAT.wood2,cx,2.1,HOUSE.z1,root);box(.3,4.2,10,MAT.wood2,HOUSE.x0,2.1,cz,root);box(.3,4.2,10,MAT.wood2,HOUSE.x1,2.1,cz,root);
-      for(const side of [-1,1]){const r=box(6.6,.2,10.6,MAT.darkWood,cx+side*3.1,4.9,cz,root);r.rotation.z=side*-.42}
-      box(12.2,.3,.3,MAT.darkWood,cx,4.1,HOUSE.z0,root);for(const x of [HOUSE.x0,HOUSE.x1])cyl(.14,.16,4.2,8,MAT.darkWood,x,2.1,HOUSE.z0,root);
-      // Lanterns either side of the open mouth, and one by the door.
-      const lanternGlass=std({color:0xffe2b0,emissive:0xffb35c,emissiveIntensity:1.2,roughness:.6});
-      for(const [x,z] of [[HOUSE.x0+1.2,HOUSE.z0+1],[HOUSE.x1-1.2,HOUSE.z0+1],[cx+2.2,HOUSE.z1-1]]){box(.22,.32,.22,lanternGlass,x,2.6,z,root);box(.3,.05,.3,MAT.brass,x,2.8,z,root);lamp(root,0xffb866,5.5,11,x,2.4,z)}
-      // A shelf of sea books along the west wall.
-      box(.36,.06,6.4,MAT.darkWood,HOUSE.x0+.35,.95,cz-.4,root);SEA_BOOKS.forEach((id,i)=>placeBook(id,root,HOUSE.x0+.38,1.5,cz-2.6+i*1.5,Math.PI/2));
-      sign('BOOKS FOR A SEA VOYAGE',2.6,.36,root,HOUSE.x0+.18,2.45,cz-.4).rotation.y=Math.PI/2;
-      // Barrels, oars and a coil of rope for company.
-      for(const [x,z] of [[HOUSE.x1-1,HOUSE.z1-1.4],[HOUSE.x1-1.8,HOUSE.z1-1]]){cyl(.42,.36,1,14,MAT.wood2,x,.5,z,root);block(x,z,1,1)}
-      for(const k of [0,1]){const oar=box(.08,2.8,.12,MAT.wood,HOUSE.x1-.3,1.4,cz+k*.5-1,root);oar.rotation.z=.18}
-      cyl(.5,.5,.18,18,std({color:0x9c8458,roughness:1}),cx-3,.09,HOUSE.z1-1.5,root);
+      const nightGeometry=new THREE.CylinderGeometry(103.5,103.5,90,48,1,true);nightGeometry.scale(-1,1,1);state.night=add(nightGeometry,own(new THREE.MeshBasicMaterial({map:nightTexture(),fog:false,transparent:true,depthWrite:false,color:0xd6dcea})),0,0,0,sky);state.night.frustumCulled=false;state.night.renderOrder=-1;
+      SEA_BOOKS.forEach((id,i)=>placeBook(id,root,HOUSE.x0+.38,1.5,cz-2.6+i*1.5,Math.PI/2));
       // The door home.
       const exit={type:'isle-exit',title:'Back to the Grand Hall',author:'The lamplit hall is just the other side.',action:'RETURN'};
       const exitDoor=doorKit?.hang(root,{data:exit,mark,x:cx,z:HOUSE.z1-.2,yaw:Math.PI,label:'THE GRAND HALL',...DOOR_LOOK});if(exitDoor)porthole(exitDoor,std({color:0x3a2a18,emissive:0xffb35c,emissiveIntensity:.9,roughness:.3}));
       else{mark(box(1.9,3.1,.16,MAT.darkWood,cx,1.55,HOUSE.z1-.2,root),exit);for(const px of [-1.05,1.05])box(.16,3.35,.24,MAT.brass,cx+px,1.68,HOUSE.z1-.22,root);box(2.3,.16,.24,MAT.brass,cx,3.3,HOUSE.z1-.22,root)}
-      // The jetty, and the boat at the end of it.
-      const jx=(JETTY.x0+JETTY.x1)/2,jl=JETTY.z1-JETTY.z0;box(JETTY.x1-JETTY.x0,.2,jl,MAT.wood,jx,-.1,(JETTY.z0+JETTY.z1)/2,root);
-      for(let z=JETTY.z0+.3;z<JETTY.z1;z+=3)for(const x of [JETTY.x0,JETTY.x1])cyl(.1,.12,1.6,8,MAT.darkWood,x,-.5,z,root);
-      const post=cyl(.08,.08,1.8,8,MAT.darkWood,JETTY.x1-.2,.9,JETTY.z0+1.2,root);sign('TO THE ISLAND',1.3,.3,root,JETTY.x1-.2,1.65,JETTY.z0+1.25,).rotation.y=0;post.name='jetty-sign';
       state.boat=buildBoat(root,BOAT_START.x,BOAT_START.z,{type:'isle-boat',title:'A rowing boat',author:'The oars are shipped and the painter is loosely tied. Someone has left a note: “To the island, at first light.”',action:'ROW TO THE ISLAND'});
-      scene.add(root);
+      // The timbers go up a piece a frame while the reader is still in the hall (raiseHouse), and all at once if they are quicker.
+      raising=raiseHouse(cx,cz);scene.add(root);
+    }
+    let raising=null;function nextTimber(){if(raising?.next().done)raising=null}
+    // The boathouse: old boards between posts, a trussed roof, a wide mouth open to the sea, and a jetty out to the boat.
+    function* raiseHouse(cx,cz){
+      const C=craft(),k=C.kit(cx,0,cz),panes=C.kit(cx,0,cz),shades=[];
+      yield;C.floorboards(k,HOUSE);yield;C.walls(k,HOUSE);yield;C.roof(k,HOUSE);yield;C.jetty(k,JETTY);yield;
+      // Three lanterns hung from the beams: two towards the sea and one by the door.
+      for(const [x,z] of [[HOUSE.x0+1.9,HOUSE.z0+2.5],[HOUSE.x1-1.9,HOUSE.z0+2.5],[cx+2.3,HOUSE.z0+7.5]]){C.lantern(k,panes,x,2.72,z,3.96);C.flame(root,x,2.6,z,.1,.17,2).forEach((mesh,i)=>flames.push({mesh,phase:x+i}));lamp(root,0xffb866,5.5,11,x,2.5,z)}
+      // The shelf of sea books along the west wall, and its board.
+      k.plank(HOUSE.x0+.38,.915,cz-.4,.42,.07,6.5,{colour:0x82705a});for(const z of [-3.3,-1.4,.6,2.5]){k.plank(HOUSE.x0+.36,.8,cz-.4+z+.4,.36,.16,.07,{colour:0x5f4e3b});k.pole(C.line([HOUSE.x0+.16,.35,cz+z],[HOUSE.x0+.5,.84,cz+z],2),.035,{sides:5,colour:0x5f4e3b})}
+      const words=(text,w,h,x,y,z,yaw,size)=>{const m=add(new THREE.PlaneGeometry(w,h),std({map:paintedTexture(text,640,96,size),transparent:true,roughness:1,emissive:0x6a5f48,emissiveIntensity:.35,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),x,y,z,root);m.rotation.y=yaw;return m};
+      k.plank(HOUSE.x0+.29,2.5,cz-.4,3.2,.42,.05,{yaw:Math.PI/2,colour:0x3f4a48,wear:.012});words('BOOKS FOR A SEA VOYAGE',3,.45,HOUSE.x0+.335,2.5,cz-.4,Math.PI/2,42);
+      yield;
+      // A boat turned over to have her seams seen to, under a net hung to dry; casks, creels, oars, an anchor, a bench.
+      const bx=HOUSE.x1-1.7,bz=HOUSE.z0+3.1,upturned=new THREE.Group(),hull=C.kit();C.trestles(k,bx,bz,1.05);C.boat(hull,{bare:true});hull.mesh(upturned);upturned.position.set(bx,1.17,bz);upturned.rotation.set(0,Math.PI,Math.PI);root.add(upturned);block(bx,bz,1.6,4.1);
+      C.net(root,k,HOUSE.x1-.04,-1,3.55,HOUSE.z0+.6,HOUSE.z0+6.6);yield;
+      for(const [x,z,h] of [[HOUSE.x1-.95,HOUSE.z1-1,1.02],[HOUSE.x1-1.85,HOUSE.z1-.85,.92]]){C.cask(k,x,0,z,h);block(x,z,.8,.8)}
+      C.creel(k,HOUSE.x1-.7,0,HOUSE.z1-2.1,1.15);C.creel(k,HOUSE.x1-.62,.5,HOUSE.z1-2.02,1);C.creel(k,HOUSE.x1-1.35,0,HOUSE.z1-2.25,1.05);block(HOUSE.x1-1,HOUSE.z1-2.15,1.3,.7);
+      for(const d of [0,.34])C.oar(k,[HOUSE.x1-3-d,3.05,HOUSE.z1-.16],[HOUSE.x1-2.85-d*1.2,.02,HOUSE.z1-.62]);
+      C.bench(k,cx-3.6,HOUSE.z1-.5);block(cx-3.6,HOUSE.z1-.5,2.5,.75);C.coil(k,HOUSE.x0+.85,0,HOUSE.z1-.95,.32,8);C.coil(k,HOUSE.x0+.85,.2,HOUSE.z1-.95,.2,4);
+      C.anchor(k,HOUSE.x0+.75,HOUSE.z0+.45);block(HOUSE.x0+.75,HOUSE.z0+.45,1.2,.5);C.coil(k,JETTY.x0+.4,0,JETTY.z0+3.4,.2,4,.02);
+      // The board at the end of the jetty.
+      const px=JETTY.x1-.16,pz=JETTY.z0+1.3;C.post(k,px,pz,1.95);k.plank(px-.02,1.62,pz+.09,1.4,.34,.045,{colour:0x3f4a48,wear:.01});words('TO THE ISLAND',1.3,.3,px-.02,1.62,pz+.125,0,60);
+      for(const [x,z,w,d,q] of [[bx,bz,1.1,2.2,.8],[HOUSE.x1-1.4,HOUSE.z1-.9,1.2,.8,.8],[HOUSE.x1-1,HOUSE.z1-2.15,.9,.6,.8],[cx-3.6,HOUSE.z1-.45,1.5,.6,.8],[HOUSE.x0+.4,cz-.4,.5,3.6,.7],[HOUSE.x0+.85,HOUSE.z1-.95,.5,.5,.7]])shades.push([x,z,w,d,q]);
+      yield;k.mesh(root).name='boathouse-timbers';panes.mesh(root,own(new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.34,depthWrite:false,side:THREE.DoubleSide}))).name='boathouse-panes';C.shade(shades,root,.012,[.012,.008,.005]).name='boathouse-shade';
     }
     function buildBoat(parent,x,z,data,yaw=0,ashore=false){
       const g=new THREE.Group();g.position.set(x,ashore?.2:SEA_Y+.15,z);g.rotation.y=yaw;if(ashore)g.rotation.x=.07;parent.add(g);const k=craft().kit();craft().boat(k);const hull=k.mesh(g);hull.name='rowing-boat';if(data)mark(hull,data);return g;
@@ -438,13 +450,13 @@
     // ---------- the sunrise ----------
     // Reuses the library's own moonlight and sky light: coloured and turned toward the rising sun while the
     // reader is out here, and put back exactly as they were on the way home. No new lights, no new shaders.
-    const NIGHT={background:new THREE.Color(0x070a14),fog:new THREE.Color(0x0e1520),sky:new THREE.Color(0x1b2433),sea:new THREE.Color(0x2c434d)},DAWN={background:new THREE.Color(0x6d86b8),fog:new THREE.Color(0xf0c49c),sky:new THREE.Color(0xffffff),sun:new THREE.Color(0xffc27d),skyLight:new THREE.Color(0xffe0bd),ground:new THREE.Color(0xd8b27c)};
+    const NIGHT={background:new THREE.Color(0x070a14),fog:new THREE.Color(0x0e1520),sky:new THREE.Color(0x35292c),sea:new THREE.Color(0x2c434d)},DAWN={background:new THREE.Color(0x6d86b8),fog:new THREE.Color(0xf0c49c),sky:new THREE.Color(0xffffff),sun:new THREE.Color(0xffc27d),skyLight:new THREE.Color(0xffe0bd),ground:new THREE.Color(0xd8b27c)};
     const tmp=new THREE.Color(),sunPosition=new THREE.Vector3(0,22,-100);
     function applyAtmosphere(d){
       if(!applied){saved={background:scene.background.clone(),fogDensity:scene.fog.density,moonColor:moon.color.clone(),moonPosition:moon.position.clone(),skyColor:ambient.color.clone(),groundColor:ambient.groundColor?.clone()}}
       applied=true;
       scene.background.copy(NIGHT.background).lerp(DAWN.background,d);scene.fog.color.copy(NIGHT.fog).lerp(DAWN.fog,d);scene.fog.density=lerp(.012,.0045,d);
-      state.sky?.material.color.copy(NIGHT.sky).lerp(DAWN.sky,d);state.seaMat?.color.copy(NIGHT.sea).lerp(DAWN.sky,d);
+      if(state.night){const o=clamp(1-d*1.5,0,1);state.night.material.opacity=o*o*(3-2*o);state.night.visible=o>0}state.sky?.material.color.copy(NIGHT.sky).lerp(DAWN.sky,d);state.seaMat?.color.copy(NIGHT.sea).lerp(DAWN.sky,d);
       moon.color.copy(saved.moonColor).lerp(DAWN.sun,d);moon.intensity=lerp(1.1,2.5,d);moon.position.copy(saved.moonPosition).lerp(sunPosition,d);
       ambient.color.copy(saved.skyColor).lerp(DAWN.skyLight,d);if(ambient.groundColor)ambient.groundColor.copy(saved.groundColor).lerp(DAWN.ground,d);ambient.intensity=lerp(1.3,1.75,d);
       renderer.toneMappingExposure=lerp(1.85,1.4,d);
@@ -517,13 +529,14 @@
       restoreAtmosphere();for(const group of [root,isle]){if(!group)continue;group.removeFromParent();group.traverse(o=>{o.geometry?.dispose?.()})}
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;made=null;blockers.length=0;flames.length=0;seen.length=0;books.length=0;
-      root=isle=null;making=null;Object.assign(state,{dog:null,robinson:null,goats:[],footprintSeen:false,heard:0,chest:null,chestOpen:0,dug:false,fire:null,poll:null,sea:null,seaMat:null,sky:null,boat:null,bottle:null,ship:null,calendar:null});landed=false;dawn=0;
+      root=isle=null;making=raising=null;Object.assign(state,{dog:null,robinson:null,goats:[],footprintSeen:false,heard:0,chest:null,chestOpen:0,dug:false,fire:null,poll:null,sea:null,seaMat:null,sky:null,night:null,boat:null,bottle:null,ship:null,calendar:null});landed=false;dawn=0;
     }
     function reset(){travel=null;transition=null;spy=null;if(camera.userData)camera.userData.zoom=0;fade?.(0);restoreAtmosphere()}
     function update(t,dt){
       time=t;const reduced=isReducedMotion();
       let where=zoneAt(player.pos.x,player.pos.z);const nearDoor=Math.hypot(player.pos.x-DOOR.x,player.pos.z-DOOR.z)<PRELOAD;
       if(where||nearDoor||travel||transition)activate();
+      if(raising){if(where||travel||transition)while(raising)nextTimber();else nextTimber()}
       if(where==='boathouse'&&!isle&&!travel)buildIsland();if(making){if(where==='crusoe-island'||transition)finishIsland();else nextPiece()}
       if(root&&!where&&!travel&&!transition&&!nearDoor&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==b.userData.home.parent))unload();
       if(transition){

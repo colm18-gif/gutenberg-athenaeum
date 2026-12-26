@@ -146,3 +146,15 @@ test('the camp is as he says he made it',()=>{
   for(const f of ['pale','dwelling','table','hearth'])assert(source.includes(`C.${f}(camp,`),f);
   const w=ashore(),ship=()=>w.isle.children.find(o=>Math.abs(o.position.x+326)<.1);assert(ship(),'the far ship is there');assert(ship().rotation.y===0||ship().rotation.y===Math.PI,'broadside on, the way she sails');
 });
+
+test('the boathouse is raised a piece a frame, whole before anyone is in it, with a clear way from the door to the boat',()=>{
+  const w=world({reduced:true}),named=n=>{let f=null;w.scene.traverse(o=>{if(o.name===n)f=o});return f};w.player.pos.set(-4.5,0,26);w.run(.04);assert.equal(w.island.built,true);assert.equal(named('boathouse-timbers'),null,'not all in one frame');
+  w.run(1);const t=named('boathouse-timbers');assert(t,'up before the door is opened');assert(t.geometry.attributes.position.array.every(Number.isFinite));const n=t.geometry.index.count/3;assert(n>8000&&n<45000,`${n} faces`);
+  const quick=world();quick.player.pos.set(-4.5,0,26);quick.run(.04);quick.island.interact(quick.find('isle-door'));quick.run(.04);let up=false;quick.scene.traverse(o=>{if(o.name==='boathouse-timbers')up=true});assert(up,'whole for a reader who is quicker');
+  for(let z=333.4;z>312.6;z-=.2)assert(w.island.allowed(-420,z),`z ${z}`);
+  for(const b of w.island.books){const p=b.getWorldPosition(new THREE.Vector3());assert(w.island.allowed(p.x+1.2,p.z),`${b.userData.book.title} can be stood before`)}
+  // The deck's top is where the reader's feet are.
+  const v=new THREE.Vector3(),a=t.geometry.attributes.position;t.updateWorldMatrix(true,false);let top=-9;for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(t.matrixWorld);if(Math.abs(v.x+420)<.3&&v.z<324&&v.z>314)top=Math.max(top,v.y)}assert(Math.abs(top)<.05,`${top}`);
+  w.island.interact(w.find('isle-door'));w.run(.1);let night=null;w.scene.traverse(o=>{if(o.material===undefined)return;if(o.geometry?.type==='CylinderGeometry'&&o.material.transparent)night=o});assert(night?.visible,'stars at the jetty');
+  w.island.interact(w.find('isle-boat'));w.run(15);assert.equal(night.visible,false,'and none by day');
+});
