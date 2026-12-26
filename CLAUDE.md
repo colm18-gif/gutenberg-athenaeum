@@ -1372,6 +1372,10 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   is one painted picture, `assets/pictures/sthelena-view.jpg`, made by `scripts/st-helena-view.py` (run by hand, about 45 s: a height map washed in
   after Daniell's drawing of 1794 in the room), north to east to south to west; `VIEW_FOOT` and `VIEW_SKY` in st-helena.js are its colours at foot and top:
   keep them the same if it is painted again. No lights added.
+  The garden room the same day (the owner's wish: bare white boxes and black sticks; `furnishRoom`, `bookcase`, `craftTable`, `craftChair`): green walls
+  over a painted dado, a boarded ceiling, worn flags, a rush mat, two mahogany bookcases, a turned table and chairs, blinds rolled up between the pillars,
+  ferns in pots, and the room's lamp in a brass lantern. The four brass plates are lettered and hang on the south wall (they used to be blank, behind the
+  books). Its shades are set darker than they look: the lamp and exposure bleach anything pale.
 - Crusoe's camp and island (`island-camp.js`, `crusoe-island.test.cjs`, 26 December 2026, the owner's wish: beside the sculpted figures it was
   boxes, cones and cylinders). crusoe-island.js says what stands where, what blocks and what answers; island-camp.js makes each thing, with no
   files: `kit(x,y,z)` gathers shapes in the island's own metres (`grid`, `pole`, `plank`, `lathe`, `stone`, `blade`), coloured by the vertex,
