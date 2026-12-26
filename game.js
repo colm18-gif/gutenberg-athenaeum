@@ -2919,9 +2919,9 @@ var verneVoyages;
     }
     // A small, room-local lectern that opens the one shared visitors' book.
     // Each room owns its geometry and textures so lazy unloading remains safe.
-    function placeVisitorsBook({parent,x,z,mark,own,rotation=0,language='en'}){
+    function placeVisitorsBook({parent,x,z,mark,own,rotation=0,language='en',wood=MAT.darkWood}){
       const group=new THREE.Group();group.position.set(x,0,z);group.rotation.y=rotation;parent.add(group);
-      const wood=MAT.darkWood,brass=MAT.brass;
+      const brass=MAT.brass;
       const add=(geo,mat,px,py,pz)=>{const mesh=new THREE.Mesh(own(geo),mat);mesh.position.set(px,py,pz);group.add(mesh);return mesh};
       add(new THREE.BoxGeometry(.94,.09,.63),wood,0,.95,0);
       for(const dx of [-.39,.39])for(const dz of [-.24,.24])add(new THREE.BoxGeometry(.055,.9,.055),wood,dx,.46,dz);

@@ -8,31 +8,21 @@ const game=fs.readFileSync('game.js','utf8');
 const source=fs.readFileSync('crusoe-island.js','utf8');
 const ambience=fs.readFileSync('room-ambience.js','utf8');
 
-// A small stand-in for three.js: enough to build the world, walk it and take it down again.
-class Vector{constructor(x=0,y=0,z=0){this.x=x;this.y=y;this.z=z}set(x,y,z){this.x=x;this.y=y;this.z=z;return this}copy(v){return this.set(v.x,v.y,v.z)}clone(){return new Vector(this.x,this.y,this.z)}lerp(v,t){return this.set(this.x+(v.x-this.x)*t,this.y+(v.y-this.y)*t,this.z+(v.z-this.z)*t)}}
-class Color{constructor(hex=0){this.setHex(hex)}setHex(h){this.r=(h>>16&255)/255;this.g=(h>>8&255)/255;this.b=(h&255)/255;return this}getHex(){return Math.round(this.r*255)<<16|Math.round(this.g*255)<<8|Math.round(this.b*255)}copy(c){this.r=c.r;this.g=c.g;this.b=c.b;return this}clone(){return new Color().copy(this)}lerp(c,t){this.r+=(c.r-this.r)*t;this.g+=(c.g-this.g)*t;this.b+=(c.b-this.b)*t;return this}}
-class Object3D{constructor(){this.children=[];this.parent=null;this.position=new Vector();this.scale=new Vector(1,1,1);this.rotation={x:0,y:0,z:0,order:'XYZ',set(x,y,z){this.x=x;this.y=y;this.z=z}};this.quaternion={clone:()=>({})};this.visible=true;this.userData={}}
-  add(...items){for(const m of items){m.parent=this;this.children.push(m)}return this}removeFromParent(){if(this.parent){this.parent.children.splice(this.parent.children.indexOf(this),1);this.parent=null}return this}traverse(fn){fn(this);for(const m of this.children.slice())m.traverse(fn)}}
-let disposed=0;
-class Geometry{constructor(){this.params=[...arguments]}scale(){return this}dispose(){disposed++}}
-class Material{constructor(p={}){Object.assign(this,p);this.color=new Color(p.color??0xffffff)}dispose(){disposed++}}
-class Mesh extends Object3D{constructor(geometry,material){super();this.geometry=geometry;this.material=material;this.isMesh=true}}
-class InstancedMesh extends Mesh{constructor(g,m,count){super(g,m);this.count=count;this.instanceMatrix={}}setMatrixAt(){}}
-class PointLight extends Object3D{constructor(color,intensity,distance){super();Object.assign(this,{color,intensity,distance,isPointLight:true})}}
-const THREE={Group:Object3D,Mesh,InstancedMesh,PointLight,BoxGeometry:Geometry,PlaneGeometry:Geometry,CylinderGeometry:Geometry,SphereGeometry:Geometry,ConeGeometry:Geometry,TorusGeometry:Geometry,DodecahedronGeometry:Geometry,
-  MeshStandardMaterial:Material,MeshBasicMaterial:Material,Color,Vector3:Vector,Vector2:class{constructor(x,y){this.x=x;this.y=y}},
-  Matrix4:class{makeTranslation(){return this}compose(){return this}},Quaternion:class{setFromEuler(){return this}},Euler:class{set(){return this}},RepeatWrapping:1000,NoColorSpace:''};
+const craft=fs.readFileSync('island-camp.js','utf8');
+// The library's own three.js, with what is given back counted.
+const THREE=require('./vendor/three@0.160.1/build/three.min.js'),{Color,PointLight,Object3D}=THREE,Vector=THREE.Vector3,Material=THREE.MeshStandardMaterial;
+let disposed=0;for(const kind of [THREE.BufferGeometry,THREE.Material]){const was=kind.prototype.dispose;kind.prototype.dispose=function(){disposed++;return was.call(this)}}
 
 function world({reduced=false,stored=null}={}){
   disposed=0;
-  const context={window:{},Math,Date,setTimeout:(fn)=>{fn();return 0},console};vm.runInNewContext(source,context);
+  const context={window:{},Math,Date,setTimeout:(fn)=>{fn();return 0},console};vm.createContext(context);vm.runInContext(craft,context);vm.runInContext(source,context);
   const scene=new Object3D();scene.background=new Color(0x251e19);scene.fog={color:new Color(0x251e19),density:.012};
   const moon=new PointLight(new Color(0xbfcfff),1.2,0);moon.position.set(-10,20,10);
   const ambient={color:new Color(0x8a90a8),groundColor:new Color(0x2a1d14),intensity:1.7};
   const player={pos:new Vector(0,0,24),vel:new Vector(),yaw:0,pitch:0,radius:.42};
   const camera={position:new Vector(0,1.72,24),rotation:{set(){}},userData:{}};
   const notices=[],sounds=[],interactables=[],store={value:stored};
-  const texture=()=>({wrapS:0,wrapT:0,repeat:new Vector(),offset:new Vector(),dispose(){disposed++}});
+  const texture=()=>new THREE.Texture();
   const books={521:'Robinson Crusoe',120:'Treasure Island',1268:'The Mysterious Island',46597:'In Search of the Castaways',829:'Gulliver’s Travels',159:'The Island of Doctor Moreau',421:'Kidnapped',2701:'Moby-Dick',164:'Twenty Thousand Leagues',3704:'The Voyage of the Beagle',103:'Around the World in Eighty Days'};
   const island=context.window.createCrusoeIsland({THREE,scene,MAT:{wood:new Material(),wood2:new Material(),darkWood:new Material(),brass:new Material()},player,camera,interactables,
     canvasTexture:texture,bookMaterial:()=>new Material(),findBook:id=>books[id]&&{id,title:books[id]},showNotice:text=>notices.push(text),playSample:()=>{},sound:(...a)=>sounds.push(a),noise:()=>{},
@@ -62,7 +52,7 @@ test('nothing is built until the reader walks up to the door, and it is all free
   const w=world(),doorOnly=w.scene.children.length,doorLights=w.lights();
   w.run(1);assert.equal(w.island.built,false,'the entrance is far enough away not to build it');
   w.player.pos.set(-4.5,0,26);w.run(.2);assert.equal(w.island.built,true);assert.equal(w.island.islandBuilt,false,'the island waits for the boathouse');
-  w.island.interact(w.find('isle-door'));w.run(.2);assert.equal(w.island.islandBuilt,true);assert.equal(w.island.zoneAt(w.player.pos.x,w.player.pos.z),'boathouse');
+  w.island.interact(w.find('isle-door'));w.run(.1);assert.equal(w.island.islandBuilt,false,'a piece a frame, not all at once');w.run(1.5);assert.equal(w.island.islandBuilt,true);assert.equal(w.island.zoneAt(w.player.pos.x,w.player.pos.z),'boathouse');
   assert(w.lights()-doorLights<=4,'three boathouse lanterns and one campfire at most');
   const shelf=[...w.island.books.map(b=>b.userData.book.id)].sort((a,b)=>a-b);assert.deepEqual(shelf,[103,159,164,421,521,829,1268,2701,3704,46597]);
   w.island.interact(w.find('isle-exit'));assert(Math.abs(w.player.pos.z-28.55)<.01);
@@ -128,4 +118,31 @@ test('the journal runs one entry a day from the landing',()=>{
   const journal=new Function(source.match(/const JOURNAL=\[[\s\S]*?\n    \];/)[0]+';return JOURNAL')();
   assert.equal(journal[0][0],'09-30');assert(journal.some(e=>e[0]==='10-25'&&/the ship broke in pieces/.test(e[2])));
   const days=new Set(journal.map(e=>e[0]));assert.equal(days.size,journal.length,'one entry a day');
+});
+
+const ashore=()=>{const w=world({reduced:true});w.player.pos.set(-4.5,0,26);w.run(.2);w.island.interact(w.find('isle-door'));w.island.interact(w.find('isle-boat'));w.run(15);w.isle=w.scene.children.find(o=>o.name==='crusoe-island');w.isle.updateMatrixWorld(true);return w};
+test('the camp is made by hand: no plain cones or boxes stand for palms, tent, fence or boat, and it is light enough for a phone',()=>{
+  const w=ashore();let faces=0;const names=new Set();w.isle.traverse(o=>{if(!o.isMesh)return;names.add(o.name);const g=o.geometry,n=(g.index||g.attributes.position).count/3*(o.isInstancedMesh?o.count:1);if(/^isle-|rowing/.test(o.name)||g.type==='BufferGeometry')faces+=n;
+    for(const k of ['position','normal','color'])if(g.attributes[k])assert(g.attributes[k].array.every(Number.isFinite),`${o.name} ${k}`)});
+  for(const n of ['isle-land','isle-beach','isle-camp','isle-shade','isle-fronds','isle-scrub','isle-grass','rowing-boat'])assert(names.has(n),n);
+  assert(faces>60000&&faces<170000,`${faces} faces`);
+  assert.doesNotMatch(source.slice(source.indexOf('function buildIsland'),source.indexOf('// Poll on her perch')),/ConeGeometry|DodecahedronGeometry|MAT\./);
+});
+
+test('what can be looked at stands where the reader’s look finds it, and can be walked up to',()=>{
+  const w=ashore(),v=new THREE.Vector3(),box=new THREE.Box3();
+  for(const o of w.interactables){if(!/^isle-(calendar|dig|map|fire|spyglass|return|journal|says)$/.test(o.userData.type))continue;let top=o;while(top.parent)top=top.parent;if(top!==w.scene||o.isInstancedMesh)continue;o.updateWorldMatrix(true,false);
+    o.getWorldPosition(v);box.setFromObject(o);assert(box.distanceToPoint(v)<.5,`${o.userData.title}: its place is off its shape`);
+    let ok=false;for(let a=0;a<6.28&&!ok;a+=.2)for(const r of [1.2,1.8,2.4,3])if(w.island.allowed(v.x+Math.cos(a)*r,v.z+Math.sin(a)*r)){ok=true;break}assert(ok,`${o.userData.title} cannot be reached`)}
+  // From the landing to the table inside the stockade, through the gap by the ladder.
+  const key=(x,z)=>`${x.toFixed(1)},${z.toFixed(1)}`,seen=new Set([key(-420,193.4)]),queue=[[-420,193.4]];let inside=false;
+  while(queue.length){const [x,z]=queue.pop();if(Math.hypot(x+424,z-176)<2.6)inside=true;for(const [dx,dz] of [[.3,0],[-.3,0],[0,.3],[0,-.3]]){const k=key(x+dx,z+dz);if(!seen.has(k)&&w.island.allowed(x+dx,z+dz)){seen.add(k);queue.push([x+dx,z+dz])}}}
+  assert(inside,'the stockade can be walked into');
+});
+
+test('the camp is as he says he made it',()=>{
+  const book=fs.readFileSync('texts/pg521.txt','utf8').replace(/\s+/g,' ');
+  for(const q of ['two rows of strong stakes','the pieces of cable','my tent under a rock','a kind of wall up against it of turfs','a short ladder to go over the top'])assert(book.includes(q),q);
+  for(const f of ['pale','dwelling','table','hearth'])assert(source.includes(`C.${f}(camp,`),f);
+  const w=ashore(),ship=()=>w.isle.children.find(o=>Math.abs(o.position.x+326)<.1);assert(ship(),'the far ship is there');assert(ship().rotation.y===0||ship().rotation.y===Math.PI,'broadside on, the way she sails');
 });
