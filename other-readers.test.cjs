@@ -4,17 +4,14 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 
 const source=fs.readFileSync('other-readers.js','utf8'),game=fs.readFileSync('game.js','utf8'),html=fs.readFileSync('index.html','utf8');
-class V{constructor(){this.x=0;this.y=0;this.z=0}set(x,y,z){Object.assign(this,{x,y,z});return this}setScalar(s){return this.set(s,s,s)}}
-class O{constructor(){this.children=[];this.position=new V();this.scale=new V().setScalar(1);this.rotation={x:0,y:0,z:0,set(x,y,z){Object.assign(this,{x,y,z})}};this.userData={};this.visible=true}add(...m){for(const c of m){c.parent=this;this.children.push(c)}}traverse(fn){fn(this);this.children.forEach(c=>c.traverse(fn))}}
-class Mesh extends O{constructor(g,m){super();this.geometry=g;this.material=m}}
-const G=class{},M=class{constructor(p){Object.assign(this,p)}};
-const THREE={Group:O,Mesh,BoxGeometry:G,CylinderGeometry:G,SphereGeometry:G,ConeGeometry:G,TorusGeometry:G,PlaneGeometry:G,CircleGeometry:G,MeshStandardMaterial:M,MeshBasicMaterial:M,MeshLambertMaterial:M};
+const THREE=(()=>{const exports={},ctx={exports,module:{exports},console:{warn(){},log(){}},self:{},window:{}};vm.runInNewContext(fs.readFileSync('vendor/three@0.160.1/build/three.min.js','utf8'),ctx);return exports})();
+const O=THREE.Object3D,M=THREE.MeshStandardMaterial;
 const titles={16:'Peter Pan',164:'Twenty Thousand Leagues',1342:'Pride and Prejudice',11:'Alice’s Adventures in Wonderland',120:'Treasure Island',84:'Frankenstein',521:'Robinson Crusoe',103:'Around the World in Eighty Days',2701:'Moby-Dick',345:'Dracula'};
 
 function make(day,quiet=()=>true){
   const context={window:{},Math,Date,setTimeout:fn=>fn()};vm.runInNewContext(source,context);
   const scene=new O(),interactables=[],notices=[],samples=[];
-  const readers=context.window.createOtherReaders({THREE,scene,MAT:{darkWood:new M({})},interactables,canvasTexture:()=>({}),findBook:id=>titles[id]&&{id,title:titles[id]},
+  const readers=context.window.createOtherReaders({THREE,scene,MAT:{darkWood:new M({})},interactables,canvasTexture:()=>new THREE.Texture(),findBook:id=>titles[id]&&{id,title:titles[id]},
     showNotice:t=>notices.push(t),playSample:(...a)=>samples.push(a),isQuietMoment:quiet,today:()=>new Date(day+'T20:00:00Z')});
   return {readers,scene,interactables,notices,samples};
 }
@@ -53,4 +50,16 @@ test('someone else is heard now and then, but never while reading',()=>{
   const busy=make('2026-09-26',()=>false);for(let i=0;i<6000;i++)busy.readers.update(.1);assert.equal(busy.samples.length,0);
   const quiet=make('2026-09-26');for(let i=0;i<6000;i++)quiet.readers.update(.1);
   assert(quiet.samples.length>=3,'a few sounds in ten minutes');assert(quiet.samples.every(([,volume])=>volume<=.35),'always faint');
+});
+
+test('the visitors’ book is a leather volume with a ribbon and a quill, and all of it opens the book',()=>{
+  const w=make('2026-12-26'),parts=w.interactables.filter(o=>o.userData.id==='visitors-book');assert(parts.length>=14);
+  w.scene.updateMatrixWorld(true);
+  for(const o of parts){const p=o.geometry.attributes.position;for(let i=0;i<p.count;i++)assert(Number.isFinite(p.getX(i)+p.getY(i)+p.getZ(i)))}
+  const box=o=>new THREE.Box3().setFromObject(o),leaves=parts.filter(o=>o.geometry.type==='PlaneGeometry'&&o.geometry.parameters.widthSegments===48)[0],feather=parts.find(o=>o.material.alphaTest);
+  assert(leaves&&feather);assert(box(feather).max.y>box(leaves).max.y+.4,'the quill stands up behind the open pages');
+  // Seen from where readers arrive (x 0, z 24), the sign must not hide the quill.
+  const sign=parts.find(o=>o.geometry.type==='BoxGeometry'&&o.geometry.parameters.width===1.04),eye=new THREE.Vector3(0,1.7,24);
+  const q=box(feather).getCenter(new THREE.Vector3()),ray=new THREE.Raycaster(eye,q.clone().sub(eye).normalize(),0,eye.distanceTo(q));assert.equal(ray.intersectObject(sign).length,0);
+  for(const asset of ['assets/quill.svg','assets/quill-cursor.svg','assets/fonts/la-belle-aurore-latin-400-normal.woff2'])assert(fs.existsSync(asset)&&fs.readFileSync('styles.css','utf8').includes(asset),asset);
 });

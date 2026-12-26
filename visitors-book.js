@@ -93,8 +93,9 @@
     // ---------- the dialog ----------
     function build(){
       dialog=document.createElement('div');dialog.id='visitorsBook';dialog.className='hidden';dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-labelledby','vbTitle');
-      dialog.innerHTML=`<section class="vb-card"><small>THE LIBRARY AFTER DARK</small><h2 id="vbTitle">The visitors’ book</h2>
-        <p class="vb-intro">Readers who came in after dark, most recent first.</p><ol class="vb-list" aria-live="polite"></ol>
+      dialog.innerHTML=`<div class="vb-book"><section class="vb-card" tabindex="-1"><i class="vb-brass" aria-hidden="true"></i><i class="vb-brass" aria-hidden="true"></i><i class="vb-brass" aria-hidden="true"></i><i class="vb-brass" aria-hidden="true"></i>
+        <div class="vb-leaves"><div class="vb-page vb-verso"><small>THE LIBRARY AFTER DARK</small><h2 id="vbTitle">The visitors’ book</h2>
+        <p class="vb-intro">Readers who came in after dark, most recent first.</p><ol class="vb-list" aria-live="polite"></ol></div><div class="vb-page vb-recto">
         <form class="vb-form" novalidate><h3>Sign the book</h3>
           <label>Your first name or initials<input name="name" maxlength="24" autocomplete="given-name" required></label>
           <label>Where you are reading from<select name="country" required><option value="">Choose a country…</option></select></label>
@@ -113,7 +114,8 @@
           <label>Your message<textarea name="text" maxlength="2000" rows="5" required></textarea></label>
           <p class="vb-privacy vb-letter-privacy"></p><p class="vb-status vb-letter-status" role="status"></p>
           <div class="vb-actions"><button type="submit" class="primary">Send to the librarian</button><button type="button" class="ghost vb-back">Back to the book</button></div>
-        </form></section>`;
+        </form></div></div><i class="vb-ribbon" aria-hidden="true"></i><button type="button" class="vb-shut">×</button></section>
+        <div class="vb-cover" aria-hidden="true"><i></i><i></i></div><div class="vb-inkwell" aria-hidden="true"></div></div>`;
       document.body.appendChild(dialog);
       const form=dialog.querySelector('form'),country=form.elements.country,phrase=form.elements.phrase;
       for(const code of [...COUNTRIES].sort((a,b)=>countryName(a).localeCompare(countryName(b)))){const o=document.createElement('option');o.value=code;o.textContent=countryName(code);country.append(o)}
@@ -123,7 +125,7 @@
       localize();
       form.addEventListener('submit',async e=>{e.preventDefault();const status=dialog.querySelector('.vb-status'),button=form.querySelector('button[type=submit]');
         button.disabled=true;status.textContent=ui()[17];const result=await sign({name:form.elements.name.value,country:country.value,book:form.elements.book.value,phrase:phrase.value,words:form.elements.words.value});button.disabled=false;
-        if(result.error){status.textContent=result.error;return}status.textContent='';render()});
+        if(result.error){status.textContent=result.error;return}status.textContent='';written(result.entry)});
       const letter=dialog.querySelector('.vb-letter');
       letter.addEventListener('submit',async e=>{e.preventDefault();const status=letter.querySelector('.vb-letter-status'),button=letter.querySelector('button[type=submit]');
         button.disabled=true;status.textContent=xt(10);const result=await write({name:letter.elements.name.value,reply:letter.elements.reply.value,text:letter.elements.text.value});button.disabled=false;
@@ -131,19 +133,24 @@
       dialog.addEventListener('click',e=>{
         if(e.target.closest('.vb-to-librarian')){showLetter(true);return}
         if(e.target.closest('.vb-back')){showLetter(false);return}
-        if(e.target.closest('.vb-close')||e.target===dialog)close()});
+        if(e.target.closest('.vb-close,.vb-shut')||e.target===dialog)close()});
     }
-    let writing=false;
+    let writing=false,fresh=null;
+    // The letters the handwriting has (La Belle Aurore, Latin only). A signature that needs any other is set whole in the italic.
+    const HAND=/^[\u0000-\u00ff\u2010-\u2026]*$/;
+    // A new signature is written at the top of the page while the quill crosses it (styles.css), then lies there like the rest.
+    function written(entry){fresh=entry.id;dialog.classList.add('vb-inking');render();fresh=null;const card=dialog.querySelector('.vb-card');
+      dialog.querySelector('.vb-signed button')?.focus({preventScroll:true});for(const part of [card,dialog.querySelector('.vb-leaves'),dialog.querySelector('.vb-list'),dialog.querySelector('.vb-verso')])part.scrollTop=0;
+      setTimeout(()=>dialog.classList.remove('vb-inking'),2600)}
     function showLetter(on){
-      writing=on;if(!dialog)return;const letter=dialog.querySelector('.vb-letter');letter.classList.toggle('hidden',!on);dialog.querySelector('.vb-write-open').classList.toggle('hidden',on);
-      for(const part of dialog.querySelectorAll('.vb-list,.vb-intro'))part.classList.toggle('hidden',on);
+      writing=on;if(!dialog)return;dialog.classList.toggle('vb-writing',on);const letter=dialog.querySelector('.vb-letter');letter.classList.toggle('hidden',!on);dialog.querySelector('.vb-write-open').classList.toggle('hidden',on);
       if(on){dialog.querySelector('.vb-form').classList.add('hidden');dialog.querySelector('.vb-signed').classList.add('hidden');letter.querySelector('.vb-letter-status').textContent='';setTimeout(()=>letter.elements.text.focus(),30)}else render()}
     function localize(){
       if(!dialog)return;const t=ui(),form=dialog.querySelector('form');dialog.lang=locale;
       dialog.querySelector('#vbTitle').textContent=t[0];dialog.querySelector('.vb-intro').textContent=t[1];form.querySelector('h3').textContent=t[2];
       const labels=form.querySelectorAll('label');labels[0].firstChild.textContent=t[3];labels[1].firstChild.textContent=t[4];labels[2].firstChild.textContent=t[6]+' ';labels[2].querySelector('em').textContent=t[7];labels[3].firstChild.textContent=t[9];
       form.elements.book.placeholder=t[8];form.querySelector('.vb-privacy').textContent=t[10];form.querySelector('button[type=submit]').textContent=t[11];
-      dialog.querySelector('.vb-signed p').textContent=t[13];dialog.querySelectorAll('.vb-close').forEach(b=>b.textContent=t[12]);
+      dialog.querySelector('.vb-signed p').textContent=t[13];dialog.querySelectorAll('.vb-close').forEach(b=>b.textContent=t[12]);dialog.querySelector('.vb-shut').setAttribute('aria-label',t[12]);
       const country=form.elements.country;country.options[0].textContent=t[5];for(let i=1;i<country.options.length;i++)country.options[i].textContent=countryLabel(country.options[i].value);
       for(let i=0;i<form.elements.phrase.options.length;i++)form.elements.phrase.options[i].textContent=phraseText(i);
       const words=form.querySelector('.vb-words');words.firstChild.textContent=xt(0)+' ';words.querySelector('em').textContent=xt(1);form.elements.words.placeholder=xt(2);form.querySelector('.vb-privacy').textContent=xt(3);
@@ -157,14 +164,16 @@
       else if(!entries.length){const li=document.createElement('li');li.className='vb-empty';li.textContent=ui()[16];list.append(li)}
       for(const e of entries.slice(0,40)){
         const li=document.createElement('li'),who=document.createElement('strong'),line=document.createElement('q'),meta=document.createElement('small');
-        who.textContent=`${e.name} · ${countryLabel(e.country)}`;line.textContent=lineOf(e);meta.textContent=[e.book,e.date].filter(Boolean).join(' · ');li.append(who,line,meta);list.append(li);
+        who.textContent=`${e.name} · ${countryLabel(e.country)}`;line.textContent=lineOf(e);meta.textContent=[e.book,e.date].filter(Boolean).join(' · ');if(!HAND.test(who.textContent+line.textContent))li.classList.add('vb-roman');if(e.id===fresh)li.classList.add('vb-fresh');li.append(who,line,meta);list.append(li);
       }
       if(writing)return;const done=signedToday();dialog.querySelector('.vb-form').classList.toggle('hidden',done);dialog.querySelector('.vb-signed').classList.toggle('hidden',!done);
     }
     function openBook(requestedLocale){
-      locale=normalizedLocale(requestedLocale||language());if(!dialog)build();localize();writing=false;showLetter(false);open=true;dialog.classList.remove('hidden');onOpen();render();
+      locale=normalizedLocale(requestedLocale||language());if(!dialog)build();localize();writing=false;showLetter(false);open=true;dialog.classList.toggle('vb-calm',store.get('athenaeum-reduced-motion')==='1');dialog.classList.remove('hidden','vb-inking');for(const part of dialog.querySelectorAll('.vb-card,.vb-leaves,.vb-page,.vb-list'))part.scrollTop=0;onOpen();render();
       refresh().then(render,render);
-      setTimeout(()=>{const first=signedToday()?dialog.querySelector('.vb-signed button'):dialog.querySelector('input[name=name]');first?.focus()},50);
+      // On a touch screen, putting the cursor in a field would bring the keyboard up over the book before it had been read.
+      const touch=!!window.matchMedia?.('(hover:none) and (pointer:coarse)').matches;
+      setTimeout(()=>{const first=touch?dialog.querySelector('.vb-card'):signedToday()?dialog.querySelector('.vb-signed button'):dialog.querySelector('input[name=name]');first?.focus({preventScroll:true})},50);
     }
     function close(){if(!open)return;open=false;dialog.classList.add('hidden');onClose()}
     return {open:openBook,close,refresh,sign,write,writeToLibrarian(locale,{text}={}){openBook(locale);showLetter(true);const field=dialog?.querySelector('.vb-letter')?.elements?.text;if(field&&text&&!field.value.trim()){field.value=text;setTimeout(()=>{field.focus();field.setSelectionRange(field.value.length,field.value.length)},80)}},onChange(fn){listeners.push(fn)},get entries(){return entries.slice()},get loaded(){return loaded},get isOpen(){return open},PHRASES,COUNTRIES,countryName};
