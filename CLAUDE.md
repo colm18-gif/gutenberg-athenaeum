@@ -1344,7 +1344,8 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   looks at her for 2.4 s gets one back (her eyes close and open), at most every 25 s.
 - Clio and the librarian are sculpted figures (`residents.js`, `residents.test.cjs`, 26 December 2026, the owner's wish: they were balls,
   cones and tubes, and looked cartoony). `scripts/figures` holds the sculpture: `clio.mjs` (after her photographs) and `librarian.mjs`
-  (grey hair in a knot, spectacles, the cardigan, a tweed skirt, two books) describe rounded forms tied to bones, `sculpt.mjs` finds
+  (middle-aged and not clearly a man or a woman, the owner's wish the same day, so say they, never he or she: short brown hair greying at the
+  temples, spectacles, the cardigan, tweed trousers, two books) describe rounded forms tied to bones, `sculpt.mjs` finds
   the skin, and `node scripts/figures/make.mjs [clio|librarian]` writes `assets/figures/*.bin.gz` (never edit those; after a change bump
   `?v=` in residents.js). game.js still builds and steers the old simple shapes, now unseen: they answer the reader's look, and all
   Clio's errands, the curl and the blink move them; residents.js reads them each frame and poses the figure (stand, sit, lap, curl,

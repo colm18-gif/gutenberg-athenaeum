@@ -5,7 +5,7 @@
 // cannot be had, the simple shapes are shown again. Clio's coat is drawn in shells, fewer the further off she is; no lights.
 window.createResidents=function({THREE,load,lowPower=false}){
   const {MathUtils:{damp,clamp,lerp}}=THREE,PI=Math.PI;
-  load=load||(async name=>{const r=await fetch(`assets/figures/${name}.bin.gz?v=2`);if(!r.ok)throw Error(`${name}: ${r.status}`);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()});
+  load=load||(async name=>{const r=await fetch(`assets/figures/${name}.bin.gz?v=3`);if(!r.ok)throw Error(`${name}: ${r.status}`);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()});
   function read(buffer){
     const len=new DataView(buffer).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,4,len))),n=h.n,B=new Uint8Array(buffer,4+len);let o=0;
     const words=m=>{const a=new Uint32Array(m);let v=0;for(let i=0;i<m;i++){v=(v+B[o+i]+(B[o+m+i]<<8))&65535;a[i]=v}o+=m*2;return a},bytes=()=>{const a=B.subarray(o,o+n);o+=n;return a};
@@ -35,14 +35,18 @@ window.createResidents=function({THREE,load,lowPower=false}){
         float depth=shells>1.?mix(1.,mix(.36,1.18,pow(vLay,.8)),hairy):1.;diffuseColor.rgb*=depth*mix(1.,.62+.62*strand+.25*(lock-.5),hairy);`
       :`#include <color_fragment>
         float k=vFur.y+.1;vec3 R=vRest;
-        if(k>2.&&k<3.&&R.y<.768||k>3.&&k<4.&&R.y<.222)discard;
+        if(k>2.&&k<3.&&R.y<.768||k>3.&&k<4.&&R.y<.062)discard;
         float open=abs(R.x)-(R.y>1.16?(R.y-1.16)*.36+.004:.0-.001);bool front=R.z>.02&&R.y<1.5&&R.y>.76&&abs(R.x)<.16;
         if(k>2.&&k<3.&&(front&&open<0.||R.y>1.45&&length(vec2(R.x,R.z+.025))<.088)){k=6.1;diffuseColor.rgb=vec3(.56,.52,.44)*(.62+.38*smoothstep(0.,.03,-open+(R.y>1.45?.03:0.)))*(R.y<1.45?mix(.6,1.,smoothstep(.0,.0028,abs(R.x))):1.);if(R.y<1.45)for(int i=0;i<3;i++){float d=length(vec2(R.x,R.y-1.42+float(i)*.065));diffuseColor.rgb*=mix(.55,1.,smoothstep(.0045,.0062,d));}}
         else if(k>2.&&k<3.&&front&&open<.024){float side=R.x>0.?1.:0.;diffuseColor.rgb*=.78+.3*abs(fract(R.y*110.)-.5)*2.;diffuseColor.rgb*=mix(.4,1.,smoothstep(0.,.003,open))*mix(.55,1.,smoothstep(0.,.0025,.024-open));if(R.y<1.15)for(int i=0;i<5;i++){float d=length(vec2(R.x-.012,R.y-1.13+float(i)*.082));if(d<.0085){diffuseColor.rgb=vec3(.09,.05,.03)*(d>.0068?1.6:1.);if(length(vec2(abs(R.x-.012)-.0022,R.y-1.13+float(i)*.082))<.0012)diffuseColor.rgb*=.2;}}}
         else if(k>2.&&k<3.&&R.y<.81){diffuseColor.rgb*=.7+.35*abs(fract(atan(R.x,R.z+.02)*30.)-.5)*2.;}
         else if(k>2.&&k<3.){float a=atan(R.x,R.z+.02);float rib=abs(fract(a*17.)-.5)*2.;float st=abs(fract(R.y*150.+rib*.5)-.5)*2.;diffuseColor.rgb*=.66+.3*rib+.16*st;}
-        else if(k>3.&&k<4.){float a=atan(R.x,R.z);float t=nse(vec3(a*60.,R.y*240.,1.))*.5+nse(vec3(a*120.,R.y*110.,4.))*.5;diffuseColor.rgb*=.55+.9*t;}
-        else if(k>4.&&k<5.){diffuseColor.rgb*=.95+.1*nse(R*620.);}
+        else if(k>3.&&k<4.){float t=nse(R*vec3(230.,240.,230.))*.5+nse(R*vec3(420.,130.,420.)+4.)*.5;diffuseColor.rgb*=.55+.9*t;}
+        else if(k>4.&&k<5.){diffuseColor.rgb*=.95+.1*nse(R*620.);
+          if(R.y>1.5&&R.z>.045){float ax=abs(R.x);// brows, lashes and mouth, too fine for the skin's own points
+            float arch=1.6272+.0035*smoothstep(.012,.036,ax)-.006*smoothstep(.036,.054,ax),wide=mix(.0033,.0014,smoothstep(.02,.053,ax));float hair=nse(vec3(R.x*900.-R.y*500.*sign(R.x),R.y*260.,3.));
+            float brow=smoothstep(wide,wide*.35,abs(R.y-arch))*smoothstep(.0125,.018,ax)*smoothstep(.055,.047,ax);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.12,.075,.05),brow*(.35+.45*hair));
+            if(R.z>.075&&ax<.0235){float line=1.5403+ax*ax*6.,up=.0048*(1.-ax*ax*1900.)*(1.-.22*smoothstep(.004,.0,ax)),down=.0066*(1.-ax*ax*2000.),d=R.y-line;float lip=d>0.?smoothstep(up+.0012,up-.0008,d):smoothstep(down+.0014,down-.001,-d);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.44,.215,.17),lip*.62*smoothstep(.0235,.019,ax));diffuseColor.rgb*=1.-.68*smoothstep(.0011,.0002,abs(d))*smoothstep(.0225,.0185,ax);}}}
         else if(k>5.&&k<6.){vec3 q=vec3(atan(R.x,R.y-1.62)*46.,R.z*26.,R.y*14.);float s=nse(q)*.6+nse(q*vec3(3.1,1.4,1.4))*.4;diffuseColor.rgb*=.42+1.1*s;}
         else if(k>6.&&k<7.){diffuseColor.rgb*=.92+.14*nse(R*vec3(700.,700.,300.));}`);
       if(kind==='fur')s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',`float rimF=pow(1.-clamp(dot(normalize(vNormal),normalize(vViewPosition)),0.,1.),3.);outgoingLight+=vec3(.05,.045,.04)*rimF*vFur.x*(.4+.6*vLay);\n#include <opaque_fragment>`);
@@ -143,7 +147,7 @@ window.createResidents=function({THREE,load,lowPower=false}){
     const last=group.position.clone(),v=new THREE.Vector3(),eye=new THREE.Vector3();let go=0,phase=0,hy=0,hp=0,turn=0,lastYaw=group.rotation.y;
     function tick(dt,t,camera){dt=Math.min(dt,.1);const moved=Math.hypot(group.position.x-last.x,group.position.z-last.z);last.copy(group.position);go=damp(go,moved/Math.max(dt,.001)>.08?1:0,6,dt);phase+=moved/height*PI*2/1.15;
       const a=Math.sin(phase)*go,b=Math.cos(phase*2)*go;B.hips.position.set(Math.sin(phase)*go*.012,.98+b*.008,0);B.hips.rotation.set(0,-a*.05,Math.sin(phase)*go*.012);B.chest.rotation.set(.015+Math.sin(t*1.25)*.006,a*.07+Math.sin(t*.31)*.02,0);
-      for(const [k,s] of [['L',1],['R',-1]]){const w=Math.sin(phase)*s,l=Math.max(0,Math.cos(phase)*s);B['leg'+k].rotation.x=-w*.3*go;B['shin'+k].rotation.x=(l*.55+.04)*go;B['foot'+k].rotation.x=(-l*.25+w*.12)*go}
+      for(const [k,s] of [['L',1],['R',-1]]){const w=Math.sin(phase)*s,l=Math.max(0,Math.cos(phase)*s);B['leg'+k].rotation.x=-w*.25*go;B['shin'+k].rotation.x=(l*.55+.04)*go;B['foot'+k].rotation.x=(-l*.25+w*.12)*go}
       // the head turns to a reader who is near and more or less in front
       let ty=Math.sin(t*.23)*.1,tp=.08;if(camera){camera.getWorldPosition(eye);v.copy(eye);mesh.worldToLocal(v);const d=Math.hypot(v.x,v.z)*height;if(v.z>-.2&&d<6){ty=clamp(Math.atan2(v.x,v.z),-.85,.85);tp=clamp(-Math.atan2(v.y-1.6,Math.hypot(v.x,v.z)),-.4,.35)}}
       hy=damp(hy,ty,3,dt);hp=damp(hp,tp,3,dt);B.neck.rotation.set(hp*.35,hy*.4,0);B.head.rotation.set(hp*.65,hy*.6,0);
