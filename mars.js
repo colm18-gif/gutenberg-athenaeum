@@ -112,10 +112,13 @@
     function buildRocket(){
       const red=std({color:0x9b2a20,roughness:.5,metalness:.3}),hull=std({color:0x8a857a,metalness:.7,roughness:.4});
       const g=new THREE.Group();g.position.set(ROCKET.x,0,ROCKET.z);root.add(g);
+      // The same projectile as in the Rocket Hall, its hatch towards the reader (moon-outpost.js).
+      const made=window.createLunarProjectile?.({THREE,canvasTexture,plate:'ONE RETURN TICKET'}),data={type:'mars-rocket',title:'The return projectile',author:QUOTES.rocket,action:'BOARD · RETURN TO EARTH'};block(ROCKET.x,ROCKET.z,2.2,2.2);
+      if(made){g.rotation.y=Math.atan2(-1.6,-2.2);g.add(...made);if(made.rivets)g.add(made.rivets);for(const p of made)mark(p,data);return}
       const parts=[add(new THREE.CylinderGeometry(.7,.86,3.35,12),hull,0,2.05,0,g),add(new THREE.ConeGeometry(.72,1.6,12),red,0,4.52,0,g),add(new THREE.CylinderGeometry(.9,.9,.16,12),red,0,.1,0,g)];
       for(let i=0;i<3;i++){const a=i/3*Math.PI*2,fin=add(new THREE.BoxGeometry(.12,1.15,1.05),red,Math.cos(a)*.82,.75,Math.sin(a)*.82,g);fin.rotation.y=-a;parts.push(fin)}
       const port=add(new THREE.CircleGeometry(.26,16),std({color:0xffd9a0,emissive:0xffb35c,emissiveIntensity:1.2}),0,2.6,.87,g);parts.push(port);
-      const data={type:'mars-rocket',title:'The return projectile',author:QUOTES.rocket,action:'BOARD · RETURN TO EARTH'};for(const p of parts)mark(p,data);block(ROCKET.x,ROCKET.z,2.2,2.2);
+      for(const p of parts)mark(p,data);
     }
     function buildSky(rand){
       // A dome that follows the reader: dust-brown at the horizon, black overhead, full of stars, with Earth low in the west.
