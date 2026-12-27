@@ -47,12 +47,12 @@ test('each bottle stands in its own room, against a wall or on its table, with t
     assert(inside(room,b.x,b.z),`${link.key}: the bottle is in ${end.place}`);
     const wall=Math.min(Math.abs(b.z-(room.cz-room.d/2)),Math.abs(b.z-(room.cz+room.d/2)),Math.abs(b.x-(room.cx-room.w/2)),Math.abs(b.x-(room.cx+room.w/2)));
     // A bottle on a table lies beside the island's own bottle home, at the table's height.
-    if(b.table)assert(Math.abs(b.y-.79)<.03,`${link.key}: on the table in ${end.place}`);else assert(wall<.9,`${link.key}: against a wall of ${end.place}`);
+    if(b.table)assert(Math.abs(b.y-(s.y||0)-.79)<.03,`${link.key}: on the table in ${end.place}`);else assert(wall<.9,`${link.key}: against a wall of ${end.place}`);
     // Its plate faces out from the wall it stands against, into the room.
     assert(inside(room,b.x+Math.sin(b.yaw)*1.2,b.z+Math.cos(b.yaw)*1.2),`${link.key}: it faces into ${end.place}`);
     assert(inside(room,s.x,s.z,.85),`${link.key}: the reader arrives within ${end.place}, clear of its walls`);
     const dist=Math.hypot(s.x-b.x,s.z-b.z),ahead=(-Math.sin(s.yaw)*(b.x-s.x)-Math.cos(s.yaw)*(b.z-s.z))/dist;
-    assert(dist>.9&&dist<3.2,'a step or two from the bottle');assert(ahead>.9,`${link.key}: the reader faces the bottle`);assert(b.y>.75&&b.y<3,'within reach of the eye')}
+    assert(dist>.9&&dist<3.2,'a step or two from the bottle');assert(ahead>.9,`${link.key}: the reader faces the bottle`);assert(b.y-(s.y||0)>.75&&b.y-(s.y||0)<3,'within reach of the eye')}
 });
 
 test('a bottle appears only while its room is built, and looking in takes the reader to the other end, builds it first and stands them before its bottle',()=>{

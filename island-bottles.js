@@ -44,7 +44,7 @@
         arrive:'The Australian Room, at the Antipodes. The bottle by the north wall sails back to Norfolk Island; the globe in the hall goes home.'}]},
     // On the islands' own tables, beside each bottle home (`table`): the voyage of 1856, and the South Atlantic.
     {key:'pitcairn-norfolk',ends:[
-      {place:'pitcairn',name:'Pitcairn Island',bottle:{x:2598.85,y:.79,z:896.62,yaw:0,table:true},stand:{x:2598.85,z:898.6,yaw:0},
+      {place:'pitcairn',name:'Pitcairn Island',bottle:{x:8998.85,y:17.04,z:-3003.38,yaw:0,table:true},stand:{x:8998.85,y:16.25,z:-3001.4,yaw:0},
         label:'NORFOLK ISLAND',sub:'the voyage of 1856',land:0x2f5a34,island:[[.08,.04,.04],[.1,.012,.09],[.13,.012,.08]],
         author:'The Morayshire under sail for Norfolk Island, as she sailed in 1856 with all of Pitcairn’s people aboard. Look in, and you are at Kingston, where she brought them.',
         arrive:'Pitcairn Island, at dawn: the square at Adamstown. The bottle at the west end of the hall table sails for Norfolk Island, as the islanders did in 1856; the one at the east end, to the Long Corridor.'},
@@ -68,7 +68,7 @@
         label:'PITCAIRN ISLAND',sub:'as the Bounty sailed, 1789',land:0x3f6b35,island:[[.1,.05,.07],[.13,.035,.05]],
         author:'The Bounty under sail from Tahiti for Pitcairn, as she sailed in September 1789 with nine of the mutineers and the Tahitians who went with them, some of whom had not come by choice. Look in, and you are in the square at Adamstown.',
         arrive:'Tahiti, at sunset: the fare at Matavai Bay. The bottle at the back of the table sails for Pitcairn; the one at the front, to the Long Corridor.'},
-      {place:'pitcairn',name:'Pitcairn Island',bottle:{x:2599.75,y:.79,z:896.62,yaw:0,table:true},stand:{x:2599.75,z:898.6,yaw:0},
+      {place:'pitcairn',name:'Pitcairn Island',bottle:{x:8999.75,y:17.04,z:-3003.38,yaw:0,table:true},stand:{x:8999.75,y:16.25,z:-3001.4,yaw:0},
         label:'TAHITI',sub:'whence the Bounty came',land:0x2f6a34,island:[[.07,.045,.06],[.1,.05,.085],[.135,.035,.045]],
         author:'The Bounty under sail back to Tahiti, where she had lain five months for her breadfruit, and from where she sailed for Pitcairn in 1789. Look in, and you are on the beach at Matavai Bay.',
         arrive:'Pitcairn Island, at dawn: the square at Adamstown. The bottle in the middle of the hall table sails for Tahiti; the one at its west end, for Norfolk Island; the one at the east end, to the Long Corridor.'}]},
@@ -143,7 +143,7 @@
       if(isHolding()){showNotice('Your hands are full: put the book down before you look into the bottle.',5);return true}
       playSample?.('pageTurn',.35,.6);
       if(place.go)place.go();else place.activate?.();
-      const s=other.stand;move(s.x,s.z,s.yaw);showNotice(other.arrive,10);
+      const s=other.stand;move(s.x,s.z,s.yaw,s.y||0);showNotice(other.arrive,10);
       if(!found.has(e.link.key)){found.add(e.link.key);try{storage?.setItem(KEY,JSON.stringify([...found]))}catch(err){}}
       analytics?.track('Room Explored',{room:other.place,via:'island-bottle'});return true}
     function interact(object){const data=object?.userData;if(data?.type!=='island-bottle')return false;const e=ends.find(x=>x.link.key===data.link&&x.i===data.end);return e?go(e):false}

@@ -541,7 +541,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   the rest. `montserrat-glow.jpg` is what glows in it, laid over it again (`GLOW`) and breathing. The ground out to it is `bankY`, the same line as the script's `near`: change
   both. The verandah's eaves are high enough that the dome shows from where a reader arrives (a test looks): keep them so. The mountain chicken is sculpted (`frog.mjs`,
   `frog` in residents.js, after the photograph on its card). At the shelf it is built a piece a frame (`byPieces`). The simple shapes are kept only for the older test. No lights added.
-- Pitcairn Island (`pitcairn-island.js`, the square x 2600, z 900; `?room=pitcairn`, `adamstown`, `bounty`, `sailho`):
+- Pitcairn Island (`pitcairn-island.js`, the square x 9000, z −3000; `?room=pitcairn`, `adamstown`, `bounty`, `sailho`):
   the second bottle (the Bounty under sail for a steep green island). The square at Adamstown at dawn, open ground
   walled on its south edge above Bounty Bay: the public hall on its north side (open-fronted, white ceiling, the
   shelves and pictures, a long table with two benches that are seats and the bottle home), the church to the east
@@ -567,6 +567,17 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   `assets/pictures/pitcairn-view.jpg` (`scripts/pitcairn-view.py`, by hand, about two minutes), after Beechey's chart and Lady Belcher's
   Bounty Bay; the bank out to it is `bankY`, the same line as the script's `near`: change both. Whites are set blue and everything dark, for the lamplight.
   At the shelf it is built a piece a frame (`byPieces`). The simple shapes are kept only for the older test. No lights added.
+  The whole island is there to be walked (27 December 2026, the owner's wish; `pitcairn-land.js`, `pitcairn-land.test.cjs`): a quarter of its real
+  size, in its true proportions, about 900 m by 520, and turned as it lies, so the square's sea wall (+z) faces nearly north and east is −x. It stands at x 9000,
+  z −3000, clear of everything and north of z 28 (above y 8 beyond that is the roof garden), with the sea at y 0 and the square lifted to `LIFT` 16.25: whatever stands there needs
+  that height (Island bottles' `stand` has a `y`). `scripts/pitcairn-land.py` (by hand, about 20 s; needs a Copernicus height tile and OpenStreetMap's data, fetched with the
+  Catalogue lookup) makes `assets/pitcairn`: `land.bin.gz` (heights, trees, where one can walk, undergrowth, distance from the shore, light), `ground.jpg` (the ground from above with its
+  sun and shade painted in) and `sky.jpg`; bump `?v=` in pitcairn-land.js after a change. Both sources must stay credited: the chart by the hall does it. The ground is fetched when the
+  reader looks at the bottle or arrives; until it is here, or if it fails, the painted ring (`outside`) stands and the square alone is walked. Eleven places (`PLACES`), each with a card that
+  opens Rosalind Young at the passage, are named on signposts worked out by the script and filled in on the chart (`athenaeum-pitcairn-places`); a test walks to each. Nothing there is lit: `sunny` shades
+  what stands on it, `grade` keeps every colour muted (at first it was poster-bright), and `sun.userData.shines` keeps the square's one sun over the animals. Trees, ferns and grass are
+  set out near the reader (`around`), the rest are one mesh of small pictures; the ground under the reader is laid in small squares (`underfoot`), or a wide one is drawn blank. `sightFor` lets the camera see 1,500 m there. The real
+  places' heights are the survey's, but the landing, the sand Down Rope, the zigzag to it and the way to the Lookout were shaped by the script, and the carved figures are the library's own drawing.
 - Tristan da Cunha (`tristan-island.js`, the cottage x 2600, z 1200, its yard to the north; `?room=tristan`,
   `tristan-da-cunha`, `edinburgh`, `seven-seas`, `glass`): the third bottle (a ship for a lone cone with a cap of cloud).
   A stone cottage in the Settlement on an evening after a gale, thatched, limewashed inside, its beams and boards from

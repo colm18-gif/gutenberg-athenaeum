@@ -1,10 +1,12 @@
 // Pitcairn Island: the square at Adamstown at dawn, reached through the second ship in a bottle on the Long Corridor's
 // shelf (ships-in-bottles.js, handed `bottles`). The island's one village stands at the top of the Hill of Difficulty,
-// above Bounty Bay: an open-fronted public hall on the north side of the square, with the shelves and pictures, the
-// church to the east with the Bounty's Bible under glass inside its door, the bell under its little roof to the west, and
-// the Bounty's anchor on its plinth. Beyond the low wall on the south edge the land drops to the bay and the Pacific;
-// the island rises behind. All of it painted inside a ring, with a dome of dawn sky; the square is all there is to walk.
-// One light, the sun, low in the east, while the square is built.
+// above Bounty Bay: an open-fronted public hall on the south side of the square, with the shelves and pictures, the
+// church beside it with the Bounty's Bible under glass inside its door, the bell under its little roof, and
+// the Bounty's anchor on its plinth. Beyond the low wall on the north edge the land drops to the bay and the Pacific;
+// the island rises behind. Since 27 December 2026 (the owner's wish) the whole island is there to be walked, a quarter of its real size
+// (pitcairn-land.js): the square opens on it at both sides. Its ground is fetched as the reader comes; until it is here, or if it
+// cannot be had, the old painted ring and dome stand round the square, and the square is all there is to walk.
+// One light, the sun, low in the east, while the square is built. The square stands `LIFT` above the sea, at y 0.
 //
 // The cards keep to what is attested: the mutiny of 28 April 1789, the nine mutineers and the Polynesian men and women
 // who came with them (some of the women not by choice), the burning of the ship, the killings of the early years, John
@@ -12,7 +14,7 @@
 // in 1949, the anchor raised in 1957. The shelves start with the only book here by an islander, Rosalind Amelia Young's
 // history (shelves `pitcairn-*` in data/new-books.js). Every quotation (`QUOTES`) is checked against the library's own
 // texts by a test. The secret is the bell: rung, it calls the island to the edge, and a sail comes up out of the sea to
-// the south, in the words of the islanders who first saw the frigates of 1814; Ballantyne's The Lonely Island is then on
+// the north, in the words of the islanders who first saw the frigates of 1814; Ballantyne's The Lonely Island is then on
 // the bell's ledge, found for good (athenaeum-pitcairn-sail; ?sailho).
 (function(){
   'use strict';
@@ -65,12 +67,12 @@
 
   window.createPitcairnIsland=function(options){
     const {placeVisitorsBook=null,THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,
-      bottles=null,showPicture=null,tone=null,storage=null,search='',pictures='assets/pictures/'}=options;
-    const SQ={cx:2600,cz:900,w:16,d:12},HALL={depth:5,w:10,h:3.4};
+      bottles=null,showPicture=null,openCard=null,figure=null,camera=null,ambient=null,low=()=>false,isReducedMotion=()=>false,loadLand,tone=null,storage=null,search='',pictures='assets/pictures/'}=options;
+    const SQ={cx:9000,cz:-3000,w:16,d:12},LIFT=16.25,HALL={depth:5,w:10,h:3.4};
     const x0=SQ.cx-SQ.w/2,x1=SQ.cx+SQ.w/2,z0=SQ.cz-SQ.d/2,z1=SQ.cz+SQ.d/2,hz=z0+HALL.depth,hx0=SQ.cx-HALL.w/2,hx1=SQ.cx+HALL.w/2;
     const KEEP=25,R=24,EYE=1.72,HORIZON=.6,PANO=24;
     const wasFound=()=>{try{return storage?.getItem(FOUND_KEY)==='1'||/[?&](sailho|sail-ho)\b/.test(search)}catch(e){return false}};
-    let root=null,time=0,lastNeeded=-1e9,sail=null,ringing=null,ledge=null,ledgeBook=null,craft=null,pending=[];
+    let root=null,time=0,lastNeeded=-1e9,sail=null,ringing=null,ledge=null,ledgeBook=null,craft=null,pending=[],outside=null,landed=false,chartBoard=null;
     const owned=[],ours=[],books=[],blockers=[];
     const own=thing=>{owned.push(thing);return thing};
     const std=params=>own(new THREE.MeshStandardMaterial(params));
@@ -91,6 +93,30 @@
     // ---------- the bottle on the corridor's shelf: the Bounty under sail for a steep green island ----------
     bottles?.add({key:'pitcairn',title:'Pitcairn Island',label:'PITCAIRN',author:'A ship under full sail for a small, steep island in a wide sea, with a wisp of cloud on its height.',
       island:[[.1,.035,.055],[.125,.03,.045]],land:0x3f6b3a,enter});
+
+    // ---------- the island round it ----------
+    const land=window.createPitcairnLand?.({THREE,player,camera,canvasTexture,at:{x:SQ.cx,y:-LIFT,z:SQ.cz},storage,search,showNotice,openCard,playSample,analytics,figure,low,isReducedMotion,...loadLand?{load:loadLand}:{}})||null;
+    // Its pieces are made a frame each once the ground has come; then the painted view is put away and the square is open.
+    function raiseLand(all=false){
+      if(!land||landed||!root||pending.length||!craft)return;if(!land.ready){land.load();return}
+      if(!land.begun)land.begin(root,craft);else land.next();while(all&&!land.built)land.next();if(!land.built)return;
+      landed=true;outside.visible=false;for(const m of land.marks){interactables.push(m);ours.push(m)}hangChart();
+      if(sail){sail.position.set(-70,-LIFT+15,560);sail.scale.setScalar(26)}
+      block(x1+2.35,SQ.cz+1.2,4.4,7.5);block(SQ.cx,z1+.2,SQ.w,.5);block(SQ.cx,z0-.1,HALL.w+.6,.4)}
+    // The chart of the island by the hall: the way in to all the rest, with the places found filled in on it.
+    function hangChart(){
+      const I=land.data.info,H=land.data.heights,W=1024,h=Math.round(W*I.nz/I.nx),g=new THREE.Group();g.position.set(x0+1.5,0,SQ.cz-.5);g.rotation.y=1.15;root.add(g);let ctx=null;
+      const draw=c=>{ctx=c;c.fillStyle='#b7a67f';c.fillRect(0,0,W,h+96);const u=W/I.nx;
+        for(let j=0;j<I.nz-1;j++)for(let i=0;i<I.nx-1;i++){const k=j*I.nx+i,y=H[k]/256;if(y<0)continue;const s=Math.max(-1,Math.min(1,(H[k+1]-H[k]+H[k+I.nx]-H[k])/256*.32)),v=.86+.26*s,t=Math.min(1,y/82);c.fillStyle=`rgb(${(118+42*t)*v|0},${(122+8*t)*v|0},${(78+2*t)*v|0})`;c.fillRect(i*u,j*u,u+.7,u+.7)}
+        const X=x=>(x-I.x0)/I.step*u,Z=z=>(z-I.z0)/I.step*u;c.strokeStyle='#5b3a26';c.lineWidth=2.2;c.lineJoin='round';for(const [,,pts] of I.tracks){c.beginPath();pts.forEach((p,i)=>c[i?'lineTo':'moveTo'](X(p[0]),Z(p[1])));c.stroke()}
+        const found=land.found;c.textAlign='center';for(const k of land.names){const p=I.spots[k],on=found.includes(k),x=X(p[0]),y=Z(p[1]);c.fillStyle=on?'#6e1f14':'#e6d9b4';c.strokeStyle='#2c1c10';c.lineWidth=2.5;c.beginPath();c.arc(x,y,7,0,7);c.fill();c.stroke();c.font='bold 24px Georgia';const t=on?land.places[k][0]:'?',w=c.measureText(t).width/2+6;c.lineWidth=5;c.strokeStyle='rgba(205,190,150,.85)';const tx=Math.max(w,Math.min(W-w,x));c.strokeText(t,tx,y-15);c.fillStyle='#23160c';c.fillText(t,tx,y-15)}
+        c.fillStyle='#6e1f14';c.beginPath();c.rect(X(0)-7,Z(0)-7,14,14);c.fill();c.fillStyle='#23160c';c.font='bold 24px Georgia';c.fillText('YOU ARE HERE',X(0),Z(0)-14);
+        // North, worked out from the way the square faces.
+        const a=I.turn,nx=Math.sin(a),nz=Math.cos(a);c.save();c.translate(W-80,h-90);c.strokeStyle=c.fillStyle='#2c1c10';c.lineWidth=3;c.beginPath();c.moveTo(-nx*42,-nz*42);c.lineTo(nx*42,nz*42);c.stroke();c.beginPath();c.moveTo(nx*54,nz*54);c.lineTo(nx*32-nz*10,nz*32+nx*10);c.lineTo(nx*32+nz*10,nz*32-nx*10);c.fill();c.font='bold 26px Georgia';c.fillText('N',nx*74,nz*74+9);c.restore();
+        c.fillStyle='#2f3b38';c.fillRect(0,h,W,96);c.fillStyle='#c4b48e';c.font='bold 34px Georgia';c.fillText('PITCAIRN ISLAND',W/2,h+42);c.font='italic 24px Georgia';c.fillText(`${found.length} of ${land.names.length} places found · follow the signposts`,W/2,h+76)};
+      const map=own(canvasTexture(draw,W,h+96)),w=2.3,H2=w*(h+96)/W,data={type:'pitcairn-chart',title:'A chart of the island',author:'The whole of Pitcairn, and the places you have found on it.',action:'LOOK'};
+      const face=mark(add(own(new THREE.PlaneGeometry(w,H2)),std({map,roughness:.95,color:0xb8b8b8}),0,1.62,.04,g),data),k=craft.kit();for(const s of [-1,1])k.pole([[s*(w/2+.07),-.2,0],[s*(w/2+.07),2.5,0]],.05,{sides:7,colour:0x4b3c2c});for(const y of [1.62-H2/2-.04,1.62+H2/2+.04])k.plank(0,y,0,w+.2,.09,.06,{colour:0x54442f});k.plank(0,1.62,-.005,w+.06,H2+.04,.03,{colour:0x3b2f22});stand(k,g,0x9ba0a8,'chart-board');block(g.position.x,g.position.z,1.3,1.9);
+      chartBoard={seen:land.found.length,again(){if(!ctx||this.seen===land.found.length)return;this.seen=land.found.length;draw(ctx);map.needsUpdate=true},face}}
 
     // ---------- made by hand ----------
     // With island-camp.js's tools (26 December 2026, the owner's wish, after St Helena and the Galápagos: the square was boxes, a
@@ -116,7 +142,7 @@
       map.anisotropy=8;const top=add(own(new THREE.PlaneGeometry(W0,D0)),std({map,roughness:1,color:0x868d96}),cx,0,cz+(FLAT.s-FLAT.n)/2,root);top.rotation.x=-Math.PI/2;top.name='pitcairn-ground';top.raycast=()=>{};
       // The bank, unlit as the painting is, out to where the painting takes over.
       const k=C.kit(cx,0,cz),col=[0x66704a,0x7c7a54,0x505a3a].map(h=>{const c=new THREE.Color(h);return [c.r,c.g,c.b]});k.grid(96,16,(u,v)=>{const a=u*Math.PI*2,s=Math.sin(a),c=Math.cos(a),q=Math.min(FLAT.x/Math.max(1e-6,Math.abs(s)),(c>0?FLAT.n:FLAT.s)/Math.max(1e-6,Math.abs(c)))-.06,m=q+(R-.04-q)*v,x=s*m,n=c*m;return [cx+x,bankY(x,n)+(v>.02?.07*N(x*.9,1,n*.9):-.01),cz-n]},(u,v,p)=>{const t=.5+.7*N(p[0]*.5,2,p[2]*.5)+.3*N(p[0]*3,5,p[2]*3),w=.88+.3*N(p[0]*1.6,p[1],p[2]*1.6);return [0,1,2].map(i=>(t<.5?col[2][i]+(col[0][i]-col[2][i])*t*2:col[0][i]+(col[1][i]-col[0][i])*(Math.min(1,t)*2-1))*w)},{round:true,plain:true,uv:(u,v)=>{const a=u*Math.PI*2,m=7+17*v;return [Math.sin(a)*m*.5,Math.cos(a)*m*.5]}});
-      const bank=k.mesh(root,own(new THREE.MeshBasicMaterial({map:C.sandy.map,vertexColors:true,fog:false,side:THREE.DoubleSide,color:VIEW_DIM})));bank.name='pitcairn-bank';bank.raycast=()=>{};}
+      const bank=k.mesh(outside,own(new THREE.MeshBasicMaterial({map:C.sandy.map,vertexColors:true,fog:false,side:THREE.DoubleSide,color:VIEW_DIM})));bank.name='pitcairn-bank';bank.raycast=()=>{};}
     // What grows about it: fern and scrub over the bank, grass at the slabs' edges, hibiscus, bananas and coconut palms.
     function grow(r){
       const {cx,cz}=SQ,C=craft,scrub=[],grass=[],tones=[0x76867c,0x5e7068,0x828676,0x54645c],put=(list,x,n,s,y=bankY(x,n))=>list.push([cx+x,y-.05,cz-n,r(0,6.3),0,0,s,tones[Math.floor(r(0,4))]]);
@@ -125,7 +151,7 @@
       for(let i=0;i<44;i++){const s=i%2?1:-1;put(scrub,s*(s>0?r(13.2,19):r(9.6,19)),r(-6.4,9),r(.5,1.25))}for(let i=0;i<30;i++)put(scrub,r(-13,13),r(8,16),r(.7,1.4));
       for(let i=0;i<9;i++)put(scrub,(i%2?1:-1)*r(6.3,7.6),r(2.4,5.6),r(.45,.75),0);
       for(let i=0;i<190;i++){const side=i%4,x=side<2?(side?1:-1)*r(side?12.2:7.3,side?12.9:9.4):r(-7.8,7.8),n=side<2?r(-6.4,1.2):-r(5.55,5.85);put(grass,x,n,r(.18,.42),0)}
-      C.many(C.bush(),scrub,root,'pitcairn-scrub').raycast=()=>{};C.many(C.tuft(),grass,root,'pitcairn-grass').raycast=()=>{};
+      C.many(C.bush(),scrub.filter(s=>Math.hypot(s[0]-cx,s[2]-cz)>9),outside,'pitcairn-scrub').raycast=()=>{};C.many(C.bush(),scrub.filter(s=>Math.hypot(s[0]-cx,s[2]-cz)<=9),root,'pitcairn-scrub-near').raycast=()=>{};C.many(C.tuft(),grass,root,'pitcairn-grass').raycast=()=>{};
       // Hibiscus against the hall and the wall's ends: a bush and its red flowers.
       const flower=C.kit();for(let i=0;i<5;i++){const a=i*1.257;flower.blade([0,0,0],[Math.cos(a),.55,Math.sin(a)],.085,.034,.2,0x7a1712,0xa83226,2)}flower.pole([[0,0,0],[.012,.09,.01]],.005,{sides:3,colour:0xb8923c,wobble:0});
       const hib=[],fl=[];for(const [x,n,s] of [[-5.75,1.6,1.1],[5.8,1.5,.95],[-7.3,-5.3,.9],[7.35,-5.6,.7]]){hib.push([cx+x,.02,cz-n,r(0,6),0,0,s,0x6c7e70],[cx+x,.32*s,cz-n+.05,r(0,6),0,0,s*.82,0x7a8a78]);for(let i=0;i<13;i++){const a=r(0,6.3),h=r(.25,1),w=.52*Math.sqrt(1.1-h*.7);fl.push([cx+x+Math.cos(a)*w*s,.2+h*.72*s,cz-n+Math.sin(a)*w*s,r(0,6.3),r(-.6,.6),r(-.6,.6),r(.8,1.2),[0xffffff,0xe8c8c0][i%2]])}}
@@ -135,10 +161,10 @@
       for(const [x,n,h] of [[-9.6,.4,1.9],[-10.5,-1.2,2.3],[-9.9,-2.4,1.7]]){stalks.pole([[cx+x,-.1,cz-n],[cx+x+.05,h*.6,cz-n],[cx+x+.02,h,cz-n]],v=>.11*(1-.45*v),{sides:9,colour:(u,v)=>v*9%1<.14?[.05,.035,.02]:[.075,.08,.035]});for(let i=0;i<9;i++)leaves.push([cx+x,h-.06,cz-n,i*2.4+r(-.2,.2),r(-.1,.55),r(-.2,.2),r(.8,1.1),[0xffffff,0xd8dcb8,0xc0b080][i%5>3?2:i%2]])}stand(stalks,root,0xffffff,'stalks');C.many(own(leaf.geometry()),leaves,root,'pitcairn-bananas').raycast=()=>{};
       // Coconut palms, three in the square's corners and others down the bank.
       const trunks=C.kit(cx,0,cz),crowns=[];for(const [x,z,h,lean,dir] of [[x0+.6,z1-.6,6.4,1.5,2.5],[x1-.6,z1-.4,5.9,1.2,.7],[x0+.4,cz-1,6.8,1.3,3.5]])crowns.push(...C.palm(trunks,x,z,{height:h,lean,dir}));stand(trunks,root,0x868a90,'palms');
-      const far=C.kit(cx,0,cz);for(const [x,n,h] of [[-14,-10,6.5],[14.5,3.5,7],[-15,9,7.4],[-4,13,7.2],[9,12,6.6]]){const y=bankY(x,n);const list=C.palm(far,cx+x,cz-n,{height:h,lean:1.3,dir:x+n});for(const f of list)f[1]+=y;crowns.push(...list)}
+      const far=C.kit(cx,0,cz),beyond=[];for(const [x,n,h] of [[-14,-10,6.5],[14.5,3.5,7],[-15,9,7.4],[-4,13,7.2],[9,12,6.6]]){const y=bankY(x,n);const list=C.palm(far,cx+x,cz-n,{height:h,lean:1.3,dir:x+n});for(const f of list)f[1]+=y;beyond.push(...list)}
       // (the further trunks stand at the bank's height)
-      const t=stand(far,root,0x868a90,'palms-far'),p=t.geometry.attributes.position;for(let i=0;i<p.count;i++){let best=0,q=1e9;for(const [x,n] of [[-14,-10],[14.5,3.5],[-15,9],[-4,13],[9,12]]){const d=Math.hypot(p.getX(i)-x,p.getZ(i)+n);if(d<q){q=d;best=bankY(x,n)}}p.setY(i,p.getY(i)+best)}t.geometry.computeBoundingSphere();
-      const g=C.many(C.frond(),crowns.map(f=>{f[7]=[0x6e7c78,0x5e6e68,0x747868][Math.floor(r(0,3))];return f}),root,'pitcairn-fronds');g.raycast=()=>{};
+      const t=stand(far,outside,0x868a90,'palms-far'),p=t.geometry.attributes.position;for(let i=0;i<p.count;i++){let best=0,q=1e9;for(const [x,n] of [[-14,-10],[14.5,3.5],[-15,9],[-4,13],[9,12]]){const d=Math.hypot(p.getX(i)-x,p.getZ(i)+n);if(d<q){q=d;best=bankY(x,n)}}p.setY(i,p.getY(i)+best)}t.geometry.computeBoundingSphere();
+      for(const [list,where,name] of [[crowns,root,'pitcairn-fronds'],[beyond,outside,'pitcairn-fronds-far']])C.many(C.frond(),list.map(f=>{f[7]=[0x6e7c78,0x5e6e68,0x747868][Math.floor(r(0,3))];return f}),where,name).raycast=()=>{};
       C.shade([[x0+.6,z1-.6,.55,.55,1],[x1-.6,z1-.4,.55,.55,1],[x0+.4,cz-1,.55,.55,1],[cx,z1+.1,SQ.w/2,.35,.9],...hib.filter((h,i)=>i%2===0).map(h=>[h[0],h[2],.75*h[6],.7*h[6],1])],root,.012,SHADE)}
     
     // The wall along the edge, laid dry of the island's black stone.
@@ -229,7 +255,7 @@
       for(const part of [plinth,iron_]){delete part.raycast;mark(part,data)}C.shade([[0,0,1.05,.62,1.1]],g,.012,SHADE);C.shade([[.1,0,.9,.45,.8]],g,.535,SHADE)}
     // The painted view, on a ring round the square, and a dome over it; and the frigate that comes up when the bell is rung.
     function paintedView(){
-      const {cx,cz}=SQ,g=new THREE.Group();g.position.set(cx,0,cz);root.add(g);
+      const {cx,cz}=SQ,g=new THREE.Group(),far=new THREE.Group();for(const [o,p] of [[g,outside],[far,root]]){o.position.set(cx,0,cz);p.add(o)}
       const dawn=own(canvasTexture((c,W,H)=>{const s=c.createLinearGradient(0,0,0,H);s.addColorStop(0,'#50627e');s.addColorStop(.4,'#9698a0');s.addColorStop(HORIZON-.005,'#c4ac98');s.addColorStop(HORIZON+.005,'#6c7a86');s.addColorStop(.8,'#3c4a40');s.addColorStop(1,'#4a4e30');c.fillStyle=s;c.fillRect(0,0,W,H)},16,512)),air=own(new THREE.MeshBasicMaterial({map:dawn,side:THREE.BackSide,fog:false,color:VIEW_DIM}));
       const ring=add(own(new THREE.CylinderGeometry(R,R,PANO,64,1,true,-Math.PI,Math.PI*2)),air,0,EYE+PANO*(HORIZON-.5),0,g);ring.name='pitcairn-view';ring.raycast=()=>{};
       // The picture runs north, east, south, west; the ring is seen from inside, so it is laid on turned about.
@@ -239,11 +265,11 @@
         c.fillStyle=DK;c.beginPath();[[-17,6],[-16,0],[15,0],[17.5,6.4],[6,5],[-8,5]].forEach((p,i)=>c[i?'lineTo':'moveTo'](X(p[0]),Y(p[1])));c.fill();c.fillStyle='#a89f8c';c.beginPath();[[-16.8,4.4],[-16.6,2.9],[16,2.9],[16.8,4.6],[0,3.9]].forEach((p,i)=>c[i?'lineTo':'moveTo'](X(p[0]),Y(p[1])));c.fill();c.fillStyle=DK;for(let i=0;i<13;i++)c.fillRect(X(-15+i*2.35),Y(3.8),W*.02,H*.013);
         L([16,6],[25,10],3,DK);for(const [m,h] of [[-10.5,33],[1,42],[11,37]]){L([m,4],[m-.4,h],2.6,DK);let y=6;for(const [f,w] of [[.31,8.4],[.29,7],[.2,5.2],[.13,3.6]]){const s=(h-6)*f,a=c.createLinearGradient(X(m-w),0,X(m+w),0);a.addColorStop(0,'#b3a893');a.addColorStop(.45,'#ddd2b8');a.addColorStop(1,'#8f8778');c.fillStyle=a;c.beginPath();c.moveTo(X(m-w*.86),Y(y+s*.96));c.lineTo(X(m+w*.86),Y(y+s*.96));c.quadraticCurveTo(X(m+w*.98),Y(y+s*.5),X(m+w),Y(y+.3));c.quadraticCurveTo(X(m),Y(y+s*.16),X(m-w),Y(y+.3));c.quadraticCurveTo(X(m-w*.98),Y(y+s*.5),X(m-w*.86),Y(y+s*.96));c.fill();L([m-w*.9,y+s*.97],[m+w*.9,y+s*.97],1.6,DK);y+=s}}
         c.fillStyle='rgba(206,194,170,.95)';for(const p of [[[12.4,30],[24.5,10],[14,12]],[[12.2,22],[20.5,8.2],[13.4,9]]]){c.beginPath();p.forEach((q,i)=>c[i?'lineTo':'moveTo'](X(q[0]),Y(q[1])));c.fill()}},256,256));
-      sail=add(own(new THREE.PlaneGeometry(1.3,1.3)),own(new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,fog:false,color:0x86827f})),3.5,EYE+.61,R-.8,g);sail.rotation.y=Math.PI;sail.raycast=()=>{};sail.visible=false;sail.userData.rise=0;sail.userData.map=t}
+      sail=add(own(new THREE.PlaneGeometry(1.3,1.3)),own(new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,fog:false,color:0x86827f})),3.5,EYE+.61,R-.8,far);sail.rotation.y=Math.PI;sail.raycast=()=>{};sail.visible=false;sail.userData.rise=0;sail.userData.map=t}
 
     // ---------- the square ----------
     function buildSquare(){
-      root=new THREE.Group();root.name='pitcairn';const {cx,cz,w,d}=SQ;dims.clear();craft=window.createIslandCamp?.({THREE,canvasTexture,own,seed:1790})||null;
+      root=new THREE.Group();root.name='pitcairn';root.position.y=LIFT;outside=new THREE.Group();outside.name='pitcairn-outside';root.add(outside);landed=false;const {cx,cz,w,d}=SQ;dims.clear();craft=window.createIslandCamp?.({THREE,canvasTexture,own,seed:1790})||null;
       // The ground: the square's concrete, red dust at its edges, and the low wall along the south edge.
       const ground=own(canvasTexture((c,W,H)=>{c.fillStyle='#a89c8a';c.fillRect(0,0,W,H);let k=5;const r=()=>(k=(k*9301+49297)%233280)/233280;for(let i=0;i<900;i++){c.fillStyle=`rgba(${120+r()*60},${70+r()*30},${50+r()*20},${r()*.18})`;c.fillRect(r()*W,r()*H,2+r()*8,2+r()*8)}
         c.strokeStyle='rgba(60,50,40,.25)';c.lineWidth=2;for(let x=0;x<W;x+=64){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}for(let y=0;y<H;y+=64){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}},256,256));
@@ -256,7 +282,7 @@
     }
     function finish(cx,cz){
       // The sun, low over the sea to the east, while the square is built: its one light.
-      const sun=new THREE.DirectionalLight(0xffd2a0,1.3);sun.position.set(cx+(craft?26:30),8,cz+(craft?19:10));sun.target.position.set(cx,0,cz);root.add(sun);root.add(sun.target);
+      const sun=new THREE.DirectionalLight(0xffd2a0,1.3);sun.position.set(cx-(craft?26:30),8,cz+(craft?8:10));sun.target.position.set(cx,0,cz);sun.userData.shines=()=>contains(player.pos.x,player.pos.z);root.add(sun);root.add(sun.target);
       placeVisitorsBook?.({parent:root,x:cx+2.4,z:z0+2.6,mark,own,...craft?{wood:std({color:0x3a2c20,roughness:.8})}:{}});
       scene.add(root);
     }
@@ -399,10 +425,11 @@
     }
 
     // ---------- walking ----------
-    function contains(x,z){return x>x0&&x<x1&&z>z0&&z<z1}
-    function floorAt(x,z){return contains(x,z)?0:null}
+    const inSquare=(x,z)=>x>x0&&x<x1&&z>z0&&z<z1,laid=(x,z)=>Math.abs(x-SQ.cx)<FLAT.x-.4&&z>SQ.cz-FLAT.n+.4&&z<SQ.cz+FLAT.s-.4;
+    function contains(x,z){return landed?land.onLand(x-SQ.cx,z-SQ.cz):inSquare(x,z)}
+    function floorAt(x,z){return !contains(x,z)?null:landed&&!laid(x,z)?Math.max(.05,land.floorAt(x-SQ.cx,z-SQ.cz)):LIFT}
     function allowed(x,z){
-      if(!contains(x,z))return false;const r=player.radius||.42;
+      if(!contains(x,z))return false;const r=player.radius||.42;if(landed)return !blockers.some(b=>x+r>b.minX&&x-r<b.maxX&&z+r>b.minZ&&z-r<b.maxZ)&&(laid(x,z)||land.open(x-SQ.cx,z-SQ.cz,r));
       if(x-r<x0+.4||x+r>x1-.4||z-r<z0+.45||z+r>z1-.1)return false;
       // The hall's back corners are outside it, behind its side walls.
       if(z<hz&&(x<hx0||x>hx1))return false;
@@ -411,29 +438,31 @@
     // ---------- doing things ----------
     function enter(){
       activate();move(SQ.cx,SQ.cz+1.6,0);playSample?.('pageTurn',.35,.6);
-      showNotice('Pitcairn Island, at dawn: the square at Adamstown, high above Bounty Bay. The public hall is open in front of you, with the island’s books; the church is to your right, the bell and the Bounty’s anchor to your left. The bottle you came through is on the hall table.',14);
+      showNotice('Pitcairn Island, at dawn: the square at Adamstown, high above Bounty Bay. The public hall is open in front of you, with the island’s books, the church to your right, the bell and the Bounty’s anchor to your left. The whole island is here to be walked, at a quarter of its size: tracks lead off on both sides of the square, with signposts, and the chart by the hall keeps count of the places you find. The bottle you came through is on the hall table.',17);
       analytics?.track('Room Explored',{room:'pitcairn'})}
     function leave(){const p=bottles?.standBefore?.('pitcairn')||{x:1701,z:-2,yaw:-Math.PI/2};move(p.x,p.z,p.yaw);playSample?.('pageTurn',.35,.6);showNotice('The Long Corridor again, and the bottle back on its shelf.',4)}
     function ring(){
       if(!ringing)return;ringing.t=0;for(let i=0;i<5;i++)tone?.(392,i*.9,1.6,.05);
       const first=!wasFound();if(sail){sail.visible=true;sail.userData.rise=0;if(sail.userData.map)sail.userData.map.offset.y=.97}
       if(first){try{storage?.setItem(FOUND_KEY,'1')}catch(e){}analytics?.track('Secret Found',{room:'pitcairn',secret:'sail-ho'})}
-      showNotice(first?`The bell rings out over the square, and far out to the south-east a sail is coming up out of the sea. When the first frigates came in 1814, the young woman who saw them ran to tell the others that ${q('paafata')}, the goats’ feeding platforms on their four posts, ${q('posts')} Someone has left a book on the ledge under the bell.`:'The bell rings out, and far out to the south-east the sail comes up again.',first?14:6);
+      showNotice(first?`The bell rings out over the square, and far out to the north a sail is coming up out of the sea. When the first frigates came in 1814, the young woman who saw them ran to tell the others that ${q('paafata')}, the goats’ feeding platforms on their four posts, ${q('posts')} Someone has left a book on the ledge under the bell.`:'The bell rings out, and far out to the north the sail comes up again.',first?14:6);
       if(first)leaveBook()}
     function interact(object){
-      const data=object?.userData;if(!data||typeof data.type!=='string'||!data.type.startsWith('pitcairn-'))return false;
+      const data=object?.userData;if(!data||typeof data.type!=='string'||!data.type.startsWith('pitcairn-'))return false;if(land?.interact(object))return true;
       if(data.type==='pitcairn-exit'){leave();return true}
       if(data.type==='pitcairn-bell'){ring();return true}
+      if(data.type==='pitcairn-chart'){const found=land.found,left=land.names.length-found.length,text=`Pitcairn, from east to west about two miles, set out here at a quarter of its size and in its true proportions, and turned as the island lies. ${found.length?`You have found ${found.map(k=>land.places[k][0]).join(', ')}.`:'You have not yet found any of the places on it.'} ${left?`There ${left===1?'is one':`are ${left}`} still to find: the signposts name them.`:'You have found them all.'}`,credit='Heights from the Copernicus DEM: © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. Coast, tracks, houses and names © OpenStreetMap contributors, under the Open Database License.';
+        if(openCard)openCard({kicker:'PITCAIRN ISLAND',title:'A chart of the island',text:`${text}\n\n${credit}`,url:'https://www.openstreetmap.org/copyright'});else showNotice(`${text} ${credit}`,18);return true}
       if(data.type==='pitcairn-picture'){const p=PICTURES[data.picture];if(showPicture)showPicture({kicker:'PITCAIRN ISLAND',title:p.title,src:`${pictures}${p.file}.jpg`,caption:data.author,credit:p.credit});else showNotice(`${p.title}: ${data.author}`,12);return true}
       if(data.type==='pitcairn-card'){showNotice(`${data.title}: ${data.author}`,data.author.length>320?18:data.author.length>160?13:9);return true}
       return false}
 
     // ---------- lifecycle ----------
-    function activate(){if(!root)buildSquare();while(pending.length)pending.shift()();lastNeeded=time}
+    function activate(){land?.load();if(!root)buildSquare();while(pending.length)pending.shift()();lastNeeded=time}
     // While the reader is only at the bottles' shelf the square is made a piece a frame; looking in finishes it at once.
-    function byPieces(){if(root&&!pending.length)return false;if(window.libraryMayBuild?.()!==false){if(!root)buildSquare();else pending.shift()()}lastNeeded=time;return true}
+    function byPieces(){land?.load();if(root&&!pending.length)return false;if(window.libraryMayBuild?.()!==false){if(!root)buildSquare();else pending.shift()()}lastNeeded=time;return true}
     function unload(){
-      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;sail=null;ringing=null;ledge=null;ledgeBook=null;pending.length=0;
+      if(!root)return;land?.end();landed=false;outside=null;chartBoard=null;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;sail=null;ringing=null;ledge=null;ledgeBook=null;pending.length=0;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;books.length=0;blockers.length=0}
     function update(t){
@@ -442,10 +471,13 @@
       if(!inside&&near&&byPieces())return;
       if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate();
       else if(root&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==b.userData.home.parent))unload();
-      if(!inside||!root)return;
+      if(!root)return;raiseLand();if(!inside)return;
+      if(landed){land.tick(t,dt,{scene,ambient});chartBoard?.again()}
       if(ringing&&ringing.t>=0){ringing.t+=dt;ringing.swing.rotation.x=Math.sin(ringing.t*4.2)*.35*Math.max(0,1-ringing.t/4.5);if(ringing.t>4.5)ringing.t=-1}
       if(sail?.visible&&sail.userData.rise<1){sail.userData.rise=Math.min(1,sail.userData.rise+dt/6);if(sail.userData.map)sail.userData.map.offset.y=(1-sail.userData.rise)*.97;else sail.position.y=EYE-.35+.6*sail.userData.rise}}
-    return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,catalogue,square:SQ,hall:HALL,groups:GROUPS,quotes:QUOTES,cards:CARDS,pictures:PICTURES,
+    // Under the open sky the camera must see to the horizon; on the slabs, boots ring, and elsewhere they do not.
+    const sight=(x,z)=>landed&&contains(x,z)?1500:0,surfaceAt=(x,z)=>laid(x,z)?'stone':'carpet';
+    return {contains,floorAt,allowed,sight,surfaceAt,land,raiseLand,lift:LIFT,get landed(){return landed},interact,update,enter,leave,activate,unload,catalogue,square:SQ,hall:HALL,groups:GROUPS,quotes:QUOTES,cards:CARDS,pictures:PICTURES,
       get built(){return !!root&&!pending.length},get books(){return books.slice()},get found(){return wasFound()},get sailing(){return !!sail?.visible},zoneAt:(x,z)=>contains(x,z)?'pitcairn':null};
   };
 })();
