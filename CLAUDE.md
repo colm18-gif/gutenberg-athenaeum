@@ -581,7 +581,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Trees, ferns and grass are
   set out near the reader (`around`), the rest are one mesh of small pictures; the ground under the reader is laid in small squares (`underfoot`), or a wide one is drawn blank. `sightFor` lets the camera see 1,500 m there. The real
   places' heights are the survey's, but the landing, the sand Down Rope, the zigzag to it and the way to the Lookout were shaped by the script, and the carved figures are the library's own drawing.
-- Tristan da Cunha (`tristan-island.js`, the cottage x 2600, z 1200, its yard to the north; `?room=tristan`,
+  `island-land.js` is what every walkable island shares (split from pitcairn-land.js the same day): `createIslandLand(spec, opts)` lays the ground, sea, sky, walls, trees, signposts and chart, and
+  knows where one can walk; a new island gives it a `spec` (places, quotes, leaves, plants, houses, `pieces`) and a script for its ground. A change there changes both islands: look at both.
+- Tristan da Cunha (`tristan-island.js`, the cottage x 9000, z −6000, its yard to the north; `?room=tristan`,
   `tristan-da-cunha`, `edinburgh`, `seven-seas`, `glass`): the third bottle (a ship for a lone cone with a cap of cloud).
   A stone cottage in the Settlement on an evening after a gale, thatched, limewashed inside, its beams and boards from
   wrecks; its door (the only way, `allowed`) opens north on a walled yard with a canvas longboat on trestles and flax;
@@ -607,6 +609,14 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   the common out to it is `bankY`, the same line as the script's `near`: change both. The yard could not be walked into before that day (a strip
   inside the door refused the reader): the test walks from the table to the wall. At the shelf it is built a piece a frame (`byPieces`). The simple
   shapes are kept only for the older test. No lights added.
+  The plain round it is there to be walked (27 December 2026, the owner's wish, after Pitcairn; `tristan-land.js`, `tristan-land.test.cjs`): Pigbite and the
+  lava of 1961, the village, the island's one road to the Potato Patches, and the real path up to the edge of the Base, at a quarter of its size, with the rest of the
+  mountain behind to be looked at (`far`, coarse). The cottage moved for it to x 9000, z −6000, lifted to `LIFT` 6.5, where the Thatched House Museum stands. North is −z. The way out is a
+  gate opposite the door (`hangGate`), a signpost and a chart: keep them the first things seen from the hearth. Until the land is laid, or if it cannot be fetched, the painted ring and
+  the whole wall (`outside`) stand as before. The cottage's back and gables are made with the land (`closeHouse`). `scripts/tristan-land.py` (by hand, about 20 s, as Pitcairn's; its three
+  arguments are the height tile, OpenStreetMap's data and a folder for previews) makes `assets/tristan`; bump `?v=` in tristan-land.js after. The heights, coast, tracks and walls are the
+  survey's; of 571 houses 112 are kept, as at this size they would touch; the harbour's basin, the trees' places and the spur to the lookout were shaped by the script. Ten places (`athenaeum-tristan-places`), a
+  test walks to each. The sheep are one sculpture (`sheep.mjs`, `flock` in residents.js), drawn a company at a time.
 - St Helena (`st-helena.js`, the garden room x 2600, z 1500, the lawn to its north; `?room=st-helena`, `sthelena`,
   `jonathan`, `tortoise`, `longwood`, `saints`): the fourth bottle (the owner's choice, 20 November 2026: a place whose
   people would be surprised to be in the library). The lawn of Plantation House, the governor's house, on a misty
@@ -1410,7 +1420,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   cones and tubes, and looked cartoony). `scripts/figures` holds the sculpture: `clio.mjs` (after her photographs) and `librarian.mjs`
   (middle-aged and not clearly a man or a woman, the owner's wish the same day, so say they, never he or she: short brown hair greying at the
   temples, spectacles, the cardigan, tweed trousers, two books) describe rounded forms tied to bones, `sculpt.mjs` finds
-  the skin, and `node scripts/figures/make.mjs [clio|librarian|kitten|crusoe|dog|goat|parrot|tortoise|sealion|iguana|frog]` writes `assets/figures/*.bin.gz` (never edit those; after a change bump
+  the skin, and `node scripts/figures/make.mjs [clio|librarian|kitten|crusoe|dog|goat|parrot|tortoise|sealion|iguana|frog|sheep]` writes `assets/figures/*.bin.gz` (never edit those; after a change bump
   `?v=` in residents.js). game.js still builds and steers the old simple shapes, now unseen: they answer the reader's look, and all
   Clio's errands, the curl and the blink move them; residents.js reads them each frame and poses the figure (stand, sit, lap, curl,
   and a walk worked out from how far she has gone). If a file cannot be fetched, the simple shapes are shown. A still Clio sits down and
