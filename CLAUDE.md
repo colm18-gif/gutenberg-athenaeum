@@ -613,6 +613,13 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   `TIDE` seconds, and looked at while it is out the Sirius is there as Raper painted her; Tench's Complete Account
   (`norfolk-sirius`) is then on the verandah table, found for good (`athenaeum-norfolk-sirius`; `?sirius`). Every quotation
   is checked by a test.
+  Made again by hand on 27 December 2026 (the owner's wish; `norfolk-verandah.test.cjs`) with island-camp.js's kit, as Pitcairn and Tristan were: grey-green plaster
+  over a painted dado, twelve-paned sashes, cedar cases (`bookcase`), a plaited mat, Windsor chairs; a verandah of flags with crossed rails, as in Wilson's drawing of
+  Government House; a garden wall, flax and two of the island's pines. The view is `assets/pictures/norfolk-view.jpg` at low water, and `norfolk-tide.jpg` is its bay
+  again with the tide in, laid over it and faded by the tide (`TIDE_AT`); both are painted by `scripts/norfolk-view.py` (by hand, about a minute and a half), and the
+  lawn out to them is `bankY`, the same line as the script's `near`: change both. The reef used to stand 24 m off, where game.js's focus never asks, so no reader could
+  find the Sirius (nor did anything's `reach` count past 6.5 m, the ray's own length, until `updateFocus` was mended that day: the hall ceiling's signs too): it now stands by the rail with its shape out in the bay (`reach`), and answers only from the verandah. The ship is drawn after Raper, sails and all.
+  At the shelf it is built a piece a frame (`byPieces`). The simple shapes are kept only for the older test. No lights added.
 - The Faroe Islands (`faroe-islands.js`, the house x 2600, z 2100, its yard to the south; `?room=faroe`, `faroes`,
   `foroyar`, `kirkjubour`, `torshavn`, `roykstova`, `sealwoman`, `kopakonan`): the sixth bottle (a ship for steep green islands
   with cloud on their tops). The roykstova, the smoke-room of an old farmhouse at Kirkjubøur, on a light night at midsummer,
