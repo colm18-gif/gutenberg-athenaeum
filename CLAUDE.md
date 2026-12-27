@@ -2253,6 +2253,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Holmes in profile, as the book has him (a hawk nose, a square chin), his old dressing-gown over a small round table, Moran's bullet hole in the back of the head. Look at it from inside the room, against the window.
   His chemical corner (`chemistry-bench.js`, `chemistry-bench.test.cjs`) has the retort of The Naval Treaty boiling over its Bunsen burner and dripping into the measure,
   with a card that opens the story there. Its glass is one material, clear face on and gathering at the edges; use it, not white balls, for any other glass.
+  `baker-street.js` has the coal-scuttle of cigars and the V. R. in bullet-pocks, both from The Musgrave Ritual (`baker-street.test.cjs`).
   Things under these lamps must be painted far darker than they look. Its back must stay in front of the room's dado and rail (`depth`), or they show through the bricks.
 - Five barer rooms furnished (`more-rooms.js`, `more-rooms.test.cjs`, 24 December 2026, the owner's wish): Books Within Books, the
   Australian and New Zealand Rooms, the Set Texts Room and the explorers' anteroom. `more-rooms.js` is loaded before
