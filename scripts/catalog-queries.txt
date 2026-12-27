@@ -1,16 +1,8 @@
-# The Polish Librarians' Association's six titles: which Wikisource pages hold them (25 December 2026).
-ws!@pl Dziady część II
-ws!@pl Dziady część II/Dziady (poema)
-ws!@pl Poezye Adama Mickiewicza/Dziady część II
-ws!@pl Dziady część I, II i IV
-ws!@pl Dym
-ws!@pl Na jagody
-ws!@pl Na jagody!
-ws!@pl Król Maciuś Pierwszy
-ws!@pl Król Maciuś na wyspie bezludnej
-ws-try@pl Dziady część II ; Adam Mickiewicz
-ws-try@pl Dziady część II/Dziady (poema) ; Adam Mickiewicz
-ws-try@pl Poezye Adama Mickiewicza/Dziady część II ; Adam Mickiewicz
-ws-try@pl Mendel Gdański (1893) ; Maria Konopnicka
-ws-try@pl Dym (Konopnicka) ; Maria Konopnicka
-ws-try@pl Król Maciuś na wyspie bezludnej ; Janusz Korczak
+# Pitcairn: its place names, tracks and buildings (27 December 2026).
+page https://overpass-api.de/api/interpreter?data=%5Bout%3Acsv%28%3A%3Atype%2C%3A%3Aid%2C%3A%3Alat%2C%3A%3Alon%2Cname%2Cnatural%2Cplace%2Chistoric%2Ctourism%2Camenity%2Cbuilding%2Cleisure%2Chighway%3Btrue%3B%22%7C%22%29%5D%5Btimeout%3A50%5D%3Bnwr%28-25.09%2C-130.13%2C-25.05%2C-130.08%29%5Bname%5D%3Bout%20center%3B
+page https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A50%5D%3Bway%28-25.09%2C-130.13%2C-25.05%2C-130.08%29%5Bhighway%5D%3Bout%20geom%3B
+page https://overpass-api.de/api/interpreter?data=%5Bout%3Acsv%28%3A%3Alat%2C%3A%3Alon%2Cbuilding%2Cname%3Bfalse%3B%22%2C%22%29%5D%5Btimeout%3A50%5D%3Bway%28-25.09%2C-130.13%2C-25.05%2C-130.08%29%5Bbuilding%5D%3Bout%20center%3B
+page https://en.wikipedia.org/wiki/Adamstown,_Pitcairn_Islands
+page https://en.wikipedia.org/wiki/Pitcairn_Island
+page https://en.wikipedia.org/wiki/Geography_of_the_Pitcairn_Islands
+page https://www.government.pn/pitcairn
