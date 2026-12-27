@@ -567,6 +567,13 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   telescope: "Do many ships put in to Tristan d'Acunha?" "As many as we require" (Verne's Glass). Each look brings a ship
   from a book (`SHIPS`: Poe's Jane, Verne's Duncan, Verne's Halbrane) fading in on the sea; after the third, An Antarctic
   Mystery (10339) is on the window sill, found for good (`athenaeum-tristan-ships`; `?glass`).
+  Made again by hand on 27 December 2026 (the owner's wish; `tristan-cottage.test.cjs`) with island-camp.js's kit, as Pitcairn was, after Barrow's
+  account of the houses and Earle's picture: a front of soft stone in courses (`blocks`), tussock thatch with turf along its ridge, limewash over a
+  boarded dado, ships' beams, a hearth with two iron bars and a newspaper cut in points, a longboat of canvas on ribs, dry-stone walls. The view is
+  `assets/pictures/tristan-view.jpg` (`scripts/tristan-view.py`, by hand, about two minutes); the south window shows a piece of the same picture;
+  the common out to it is `bankY`, the same line as the script's `near`: change both. The yard could not be walked into before that day (a strip
+  inside the door refused the reader): the test walks from the table to the wall. At the shelf it is built a piece a frame (`byPieces`). The simple
+  shapes are kept only for the older test. No lights added.
 - St Helena (`st-helena.js`, the garden room x 2600, z 1500, the lawn to its north; `?room=st-helena`, `sthelena`,
   `jonathan`, `tortoise`, `longwood`, `saints`): the fourth bottle (the owner's choice, 20 November 2026: a place whose
   people would be surprised to be in the library). The lawn of Plantation House, the governor's house, on a misty
