@@ -1,11 +1,13 @@
-# Norfolk Island: Kingston and the country round it, its roads, buildings and place names (27 December 2026).
-page https://api.openstreetmap.org/api/0.6/map.json?bbox=167.93,-29.07,168.0,-29.02
-page https://en.wikipedia.org/wiki/Kingston,_Norfolk_Island
-page https://en.wikipedia.org/wiki/Kingston_and_Arthurs_Vale_Historic_Area
-page https://en.wikipedia.org/wiki/Bloody_Bridge
-page https://en.wikipedia.org/wiki/Emily_Bay
-page https://en.wikipedia.org/wiki/Norfolk_Island
-page https://en.wikipedia.org/wiki/Norfolk_Island_Golf_Course
-page https://kavha.gov.au/discover/places-visit
-page https://kavha.gov.au/
-page https://www.norfolkisland.com.au/kingston
+# Norfolk Island: Kingston's places, checked (27 December 2026).
+page https://en.wikipedia.org/wiki/HMS_Sirius_(1786)
+page https://en.wikipedia.org/wiki/Phillip_Island_(Norfolk_Island)
+page https://en.wikipedia.org/wiki/Nepean_Island_(Norfolk_Island)
+page https://en.wikipedia.org/wiki/Government_House,_Norfolk_Island
+page https://en.wikivoyage.org/wiki/Norfolk_Island
+page https://en.wikipedia.org/wiki/All_Saints_Church,_Norfolk_Island
+page https://en.wikipedia.org/wiki/Kingston_and_Arthur%27s_Vale_Commemorative_Area
+page https://whc.unesco.org/en/list/1306/
+page https://norfolkislandmuseum.com.au/
+page https://www.norfolkisland.com.au/explore/history/convict-kingston
+page https://www.dcceew.gov.au/parks-heritage/heritage/places/national/norfolk-island
+page https://www.infrastructure.gov.au/territories-regions-cities/territories/norfolk-island/kavha
