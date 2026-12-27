@@ -2,7 +2,8 @@
 // ship in a bottle on the Long Corridor's shelf (ships-in-bottles.js, handed `bottles`; the first on its lower tier).
 // A shelter of driftwood and whale-ship timber at the head of the beach holds the books: the Beagle's on the west wall,
 // the whalers' on the east, and on the north, between FitzRoy's chart and Gould's finches, the argument the islands
-// started. Outside, on black sand among the lava, are the post-office barrel on its post, a giant tortoise, prickly
+// started. The bay faces north: +z is north here, and +x west. Since 27 December 2026 the north and west of the island itself are laid round it, to be
+// walked (galapagos-land.js); the painted ring is what is seen until its ground has been fetched. Outside, on the sand among the lava, are the post-office barrel on its post, a giant tortoise, prickly
 // pears, a sea lion asleep and marine iguanas on the rocks; all round, painted inside a ring, the bay at sunset, the other
 // islands, and a whale-ship at anchor. Two lights: the low sun, and the lantern in the shelter.
 //
@@ -76,14 +77,37 @@
 
   window.createGalapagosIsland=function(options){
     const {placeVisitorsBook=null,THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,
-      bottles=null,figure=null,showPicture=null,storage=null,search='',pictures='assets/pictures/'}=options;
-    // The shelter (open to the south) and the beach south of it, down to the lava and the sea.
-    const ROOM={cx:2600,cz:2400,w:8,d:4,h:2.8},SHORE=10,BEACH=8.5;
+      bottles=null,figure=null,showPicture=null,storage=null,search='',pictures='assets/pictures/',camera=null,ambient=null,low=()=>false,isReducedMotion=()=>false,openCard=null,loadLand=null}=options;
+    // The shelter (open to the north) and the beach before it, down to the lava and the sea, `LIFT` metres above it. The way to the rest of the
+    // island goes off along the beach to the right, under the board at `GATE`.
+    const ROOM={cx:9000,cz:-18000,w:8,d:4,h:2.8},SHORE=10,BEACH=8.5,LIFT=.25,GATE={x:-6.6,z:7.3,yaw:-1.19,half:1.35};
     const x0=ROOM.cx-ROOM.w/2,x1=ROOM.cx+ROOM.w/2,z0=ROOM.cz-ROOM.d/2,z1=ROOM.cz+ROOM.d/2,zs=z1+SHORE;
     const KEEP=25,R=26,EYE=1.72,HORIZON=.6,PANO=26;
-    const BARREL={x:ROOM.cx+4.6,z:z1+3},TORTOISE={x:ROOM.cx-4.2,z:z1+4.2},BENCH={x:ROOM.cx-.8,z:z1+5.4};
+    const BARREL={x:ROOM.cx+4.6,z:z1+3},TORTOISE={x:ROOM.cx-3.1,z:z1+7.0},BENCH={x:ROOM.cx-.8,z:z1+5.4};
     const wasFound=()=>{try{return storage?.getItem(FOUND_KEY)==='1'||/[?&](barrel|postoffice|post-office|encantadas)\b/.test(search)}catch(e){return false}};
-    let root=null,time=0,lastNeeded=-1e9,barrelTop=null,barrelBook=null,lantern=null,tortoise=null,craft=null,flames=[];
+    let root=null,time=0,lastNeeded=-1e9,barrelTop=null,barrelBook=null,lantern=null,tortoise=null,craft=null,flames=[],outside=null,landed=false,chartBoard=null,homely=[],away=null;
+    // ---------- the island round it ----------
+    const land=window.createGalapagosLand?.({THREE,player,camera,canvasTexture,at:{x:ROOM.cx,y:-LIFT,z:ROOM.cz},storage,search,showNotice,openCard,playSample,analytics,figure,low,isReducedMotion,...loadLand?{load:loadLand}:{}})||null;
+    // Once its ground has been fetched it is laid a piece a frame, and then the painted ring is put away.
+    function raiseLand(all=false){
+      if(!land||landed||!root||!craft)return;if(!land.ready){land.load();return}
+      if(!land.begun)land.begin(root,craft);else land.next();while(all&&!land.built)land.next();if(!land.built)return;
+      landed=true;outside.visible=false;homely=root.children.filter(o=>o!==outside&&o!==land.root&&!o.isLight);for(const m of land.marks){interactables.push(m);ours.push(m)}hangGate();hangChart()}
+    // The shelter and all that is in it is a speck from the hills, and dear to draw: beyond `FAR` it is not drawn, and comes back as it was.
+    const FAR=135;
+    function minding(){const off=landed&&Math.hypot(player.pos.x-ROOM.cx,player.pos.z-ROOM.cz)>FAR;if(off===!!away)return;if(off){away=homely.filter(o=>o.visible);for(const o of away)o.visible=false}else{for(const o of away)o.visible=true;away=null}}
+    // Two of the ship's timbers and a beam across the way out, with what is written on it from either side.
+    function hangGate(){
+      const g=new THREE.Group(),k=craft.kit(),W={colour:0x4a3a2c,wear:.02},b=GATE.half+.1;g.position.set(ROOM.cx+GATE.x,0,ROOM.cz+GATE.z);g.rotation.y=GATE.yaw;root.add(g);
+      for(const s of [-1,1]){k.plank(s*b,1.35,0,.2,3.1,.2,W);k.stone(s*b,.03,.02,.3,{squash:.55,detail:2,jag:.4,colour:0x2a2a2d});k.pole([[s*(b-.08),2.2,0],[s*(b-.42),2.68,0]],.05,{sides:6,colour:0x4f3e2f})}k.plank(0,2.82,0,b*2+.6,.18,.18,{...W,roll:.012});for(const s of [-1,1])k.pole([[s*.7,2.78,0],[s*.7,2.62,0]],.014,{sides:4,colour:0x7d6a45,wobble:0});stand(k,g,0x9da3ad).name='galapagos-gate';
+      for(const [text,sub,o,yaw] of [['TO THE ISLAND','the old trail inland · the flamingos',-.04,Math.PI],['THE POST OFFICE','books, the barrel, and the bottle home',.04,0]]){const f=sign(g,text,sub,2.0,.34,0,2.44,o);f.rotation.y=yaw;mark(f,{type:'galapagos-gate',title:yaw?'The way to the rest of the island':'The post office',author:!yaw?'The shelter, with the library’s books about the islands, the whalers’ barrel, and the bottle you came through.':'The signpost beyond this board names the places and how far they are. To the right the old trail goes inland, up through the dry wood to the green hills and the spring; straight on, the way goes along the shore to Punta Cormorant and its lagoon. Floreana is here at a ninth of its size, so a day’s walk takes about ten minutes.',action:'READ'})}
+      const c=Math.cos(GATE.yaw),q=Math.sin(GATE.yaw);for(const s of [-1,1])block(g.position.x+s*b*c,g.position.z-s*b*q,.3,.3)}
+    // A chart beside it, with the places found filled in.
+    function hangChart(){
+      const {w:W,h:H,draw:drawn}=land.chart({title:'FLOREANA, THE NORTH AND WEST',tall:62}),g=new THREE.Group();g.position.set(ROOM.cx-7.4,0,ROOM.cz+4.5);g.rotation.y=1.15;root.add(g);let ctx=null;const draw=c=>{ctx=c;drawn(c)};
+      const map=own(canvasTexture(draw,W,H)),h2=Math.min(1.8,1.6*H/W),w=h2*W/H,data={type:'galapagos-chart',title:'A chart of Floreana',author:'The shore, the trail, and the places you have found.',action:'LOOK'},y=1.5;
+      mark(add(own(new THREE.PlaneGeometry(w,h2)),std({map,roughness:.95,color:0xb0b2b6}),0,y,.04,g),data);const k=craft.kit();for(const s of [-1,1])k.plank(s*(w/2+.07),1.15,0,.1,2.6,.1,{colour:0x4e463c,wear:.012});for(const e of [-1,1])k.plank(0,y+e*(h2/2+.04),0,w+.2,.08,.06,{colour:0x544c42});for(let i=0;i<6;i++)k.plank((i-2.5)*(w+.06)/6,y,-.012,(w+.06)/6-.006,h2+.04,.035,{colour:[0x7c705e,0x6e6353,0x857966][i%3],wear:.004});stand(k,g,0x9da3ad).name='galapagos-chart-board';block(g.position.x,g.position.z,.8,w+.1);
+      chartBoard={seen:land.found.length,again(){if(!ctx||this.seen===land.found.length)return;this.seen=land.found.length;draw(ctx);map.needsUpdate=true}}}
     const alive=[],foam=[],VIEW_DIM=0xa6a6a6;// the library's exposure is set for lamplight: a painted sky is let down to suit
     const owned=[],ours=[],books=[],blockers=[];
     const own=thing=>{owned.push(thing);return thing};
@@ -120,8 +144,8 @@
       let y=.27+.24*N(x*.8,1,z*.9)+.05*Math.abs(N(x*2.6+z,2,z*2.2))+.022*Math.sin(z*17+4*N(x*1.2,5,z*1.4))+.03*N(x*6,4,z*6);for(const [dx,dz,,s] of SPOTS){const d=Math.hypot(x-cx-dx,(z-z1-BEACH-.05-dz)*1.1)/s;y+=(.3-y)*smooth(1.05,.5,d)}
       y=-.42+(y+.42)*Math.sqrt(e)*l*here;for(const [dx,dz,,s] of SPOTS)y+=(.3-y)*smooth(.62,.3,Math.hypot(x-cx-dx,(z-z1-BEACH-.05-dz)*1.1)/s);return y}
     function layGround(){
-      const {cx}=ROOM,C=craft,N=C.noise,X=16,za=z0-5.5,zb=z1+12,lin=hex=>{const c=new THREE.Color(hex);return [c.r,c.g,c.b]},DRY=lin(0x1e2228),WET=lin(0x0c0f13),PALE=lin(0x2d3139),mixed=(a,b,t,s=1)=>[0,1,2].map(m=>(a[m]+(b[m]-a[m])*t)*s);
-      // Black sand, drifted, with a wrack line, and dark where the sea has been; its edges are lost in the painted ground.
+      const {cx}=ROOM,C=craft,N=C.noise,X=16,za=z0-5.5,zb=z1+12,lin=hex=>{const c=new THREE.Color(hex);return [c.r,c.g,c.b]},DRY=lin(0x3b332b),WET=lin(0x1d1915),PALE=lin(0x574b3f),mixed=(a,b,t,s=1)=>[0,1,2].map(m=>(a[m]+(b[m]-a[m])*t)*s);
+      // Dark sand, drifted, with a wrack line, and dark where the sea has been; its edges are lost in the painted ground.
       const k=C.kit(cx,0,z1+3),fade=[];k.grid(64,56,(u,v)=>{const x=cx-X+u*X*2,z=zb-v*(zb-za);return [x,ground(x,z),z]},(u,v,p)=>{const o=p[2]-z1,wet=smooth(7.4,9.2,o+.35*N(p[0]*.6,1,2)),drift=.5+.5*N(p[0]*.5+p[2]*.3,2,p[2]*.9);fade.push(smooth(0,3.4,X-Math.abs(p[0]-cx)+1.1*N(p[0]*.6,6,p[2]*.6))*smooth(0,2.6,p[2]-za));return mixed(mixed(DRY,PALE,.55*drift*drift),WET,wet,1+.14*N(p[0]*2.2,3,p[2]*2.2))},{plain:true,uv:(u,v)=>[u*X*2*.42,v*(zb-za)*.42]});
       const g=k.geometry(),c=g.attributes.color,rgba=[];for(let i=0;i<c.count;i++)rgba.push(c.getX(i),c.getY(i),c.getZ(i),fade[i]);g.setAttribute('color',new THREE.Float32BufferAttribute(rgba,4));own(g);
       const sand=add(g,std({map:C.sandy.map,vertexColors:true,roughness:1,transparent:true}),cx,0,z1+3,root);sand.name='galapagos-sand';sand.raycast=()=>{};
@@ -129,7 +153,7 @@
       // Broken lava along the flow, at the sides and behind; pebbles; and red crabs on it.
       let q=31;const r=(a=0,b=1)=>a+(b-a)*((q=q*16807%2147483647)/2147483647),stone=(d,s)=>{const t=C.kit();t.stone(0,0,0,1,{squash:s,detail:d,jag:.55,colour:0x202328});return own(t.geometry())},tones=[0xffffff,0xd8d0cc,0xb4b0b4,0xe8d6c6],big=[],small=[],set=(list,x,z,s,y=ground(x,z))=>list.push([x,y,z,r(0,6.3),r(-.2,.2),r(-.2,.2),s,tones[Math.floor(r(0,4))]]);
       for(let i=0;i<15;i++){const x=cx-9.2+i*1.32+r(-.3,.3),z=z1+BEACH+r(1.1,1.9);if(!SPOTS.some(([dx,dz])=>Math.hypot(x-cx-dx,z-z1-BEACH-.05-dz)<1.15))set(big,x,z,r(.22,.5),r(-.05,.1))}
-      for(let i=0;i<22;i++){const s=i%2?1:-1;set(big,cx+s*r(12.7,15.6),r(z0-2,z1+9.6),r(.2,.62))}for(let i=0;i<9;i++)set(big,cx+r(-11,11),z0-r(1.2,4.4),r(.2,.5));for(let i=0;i<7;i++){const s=i%2?1:-1;set(big,cx+s*r(4.9,11.8),z1-r(.7,3.6),r(.18,.42))}
+      for(let i=0;i<22;i++){const s=i%2?1:-1;{const x=cx+s*r(12.7,15.6),z=r(z0-2,z1+9.6),e=r(.2,.62);if(s>0||z<ROOM.cz-9)set(big,x,z,e)}}for(let i=0;i<9;i++)set(big,cx+r(-11,11),z0-r(1.2,4.4),r(.2,.5));for(let i=0;i<7;i++){const s=i%2?1:-1;set(big,cx+s*r(4.9,11.8),z1-r(.7,3.6),r(.18,.42))}
       for(let i=0;i<150;i++)set(small,cx+r(-12.4,12.4),z1+(i%3?r(6.2,9.4):r(.6,9)),r(.018,.06));
       for(const m of [C.many(stone(2,.72),big,root,'galapagos-rocks'),C.many(stone(0,.6),small,root,'galapagos-pebbles')])m.raycast=()=>{};
       const crab=C.kit();crab.stone(0,.035,0,.045,{squash:.5,detail:1,sx:1.25,jag:.1,colour:0x3a120c});for(const s of [-1,1]){for(let i=0;i<4;i++){const a=(i-1.5)*.42;crab.pole([[s*.045,.036,-.012*i+.02],[s*(.085+.012*Math.cos(a)),.062,Math.sin(-a)*.07],[s*(.125+.012*Math.cos(a)),.002,Math.sin(-a)*.115]],v=>.0075-.005*v,{sides:3,colour:i%2?0x471a10:0x3b130c,wobble:0})}crab.pole([[s*.035,.034,.035],[s*.06,.03,.07],[s*.03,.026,.095]],v=>.008+.007*Math.sin(v*3),{sides:4,colour:0x55281a,wobble:0})}
@@ -137,16 +161,16 @@
       // The wash: a lace of foam that runs up the sand and back.
       const lace=own(canvasTexture((c,W,H)=>{c.clearRect(0,0,W,H);let g=19;const n=()=>(g=g*16807%2147483647)/2147483647;for(let i=0;i<620;i++){const t=n(),x=n()*W,y=H*(.05+.9*t*t),R=2+n()*13*(1-t*.5),a=(.62-.5*t)*(.4+n()*.6);for(const dx of [-W,0,W]){c.strokeStyle=`rgba(255,252,240,${a})`;c.lineWidth=.8+n()*2.4*(1-t);c.beginPath();c.ellipse(x+dx,y,R*1.9,R*.8,n()*.5-.25,n()*6,3+n()*4);c.stroke()}}const e=c.createLinearGradient(0,0,0,H*.12);e.addColorStop(0,'rgba(255,252,240,0)');e.addColorStop(.5,'rgba(255,252,240,.75)');e.addColorStop(1,'rgba(255,252,240,0)');c.fillStyle=e;for(let x=0;x<W;x+=6){c.globalAlpha=.35+.65*n();c.fillRect(x,3*Math.sin(x*.05),6,H*.12)}c.globalAlpha=1;c.globalCompositeOperation='destination-in';const edge=c.createLinearGradient(0,0,0,H);edge.addColorStop(0,'rgba(0,0,0,0)');edge.addColorStop(.14,'rgba(0,0,0,1)');edge.addColorStop(.7,'rgba(0,0,0,1)');edge.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=edge;c.fillRect(0,0,W,H)},512,128));if(THREE.RepeatWrapping)lace.wrapS=THREE.RepeatWrapping;
       const foamy=own(new THREE.MeshBasicMaterial({map:lace,transparent:true,depthWrite:false,fog:false,color:0x86837c}));
-      for(const [o,s,seed] of [[9.15,1,0],[10.2,.8,5]]){const f=C.kit(cx,0,z1+o);f.grid(60,8,(u,v)=>{const x=cx-15+u*30,z=z1+o+.35*Math.sin(x*.5+seed)+.2*Math.sin(x*1.3+seed)+(1-v)*1.7;return [x,Math.max(-.232,ground(x,z-.5)+.02),z]},()=>[1,1,1],{uv:(u,v)=>[u*7+seed*.13,v]});const m=f.mesh(root,foamy);m.raycast=()=>{};m.renderOrder=2;m.name='galapagos-foam';foam.push({m,z:m.position.z,s,seed})}
+      for(const [o,s,seed] of [[9.15,1,0],[10.2,.8,5]]){const f=C.kit(cx,0,z1+o);f.grid(60,8,(u,v)=>{const x=cx-15+u*30,z=z1+o+.35*Math.sin(x*.5+seed)+.2*Math.sin(x*1.3+seed)+(1-v)*1.7;return [x,Math.max(-.232,ground(x,z-.5)+.02),z]},()=>[1,1,1],{uv:(u,v)=>[u*7+seed*.13,v]});const m=f.mesh(outside,foamy);m.raycast=()=>{};m.renderOrder=2;m.name='galapagos-foam';foam.push({m,z:m.position.z,s,seed})}
       grow(lin,r,tones)}
     // What grows on the dry side of the beach: palo santo, leafless and grey for most of the year, and low scrub.
     function grow(lin,r,tones){
-      const {cx}=ROOM,C=craft,bushes=[];for(const [x,z,ht] of [[cx-7.2,z1-1.6,3.6],[cx+7.6,z1-2.4,4.1],[cx-13.3,z1+3.2,3.8],[cx+13.6,z1+1.6,3.4],[cx+1.6,z0-3,4.2]]){const k=C.kit(x,0,z);
+      const {cx}=ROOM,C=craft,bushes=[];for(const [x,z,ht] of [[cx-7.2,z1-1.6,3.6],[cx+7.6,z1-2.4,4.1],[cx-12.6,z1+13,0],[cx+13.6,z1+1.6,3.4],[cx+1.6,z0-3,4.2]]){if(!ht)continue;const k=C.kit(x,0,z);
         const fork=(p,d,l,w,n)=>{const e=[p[0]+d[0]*l,p[1]+d[1]*l,p[2]+d[2]*l],m=[0,1,2].map(i=>(p[i]+e[i])/2+(i===1?0:r(-.07,.07)*l));k.pole([p,m,e],v=>w*(1-.38*v),{sides:n>2?6:n?4:3,colour:n>2?0x4a4a4c:0x565457,wobble:.16});if(n)for(let i=0,c=n>2?3:2;i<c;i++){const a=r(0,6.3),s=r(.45,.85),q=[d[0]+Math.cos(a)*s,d[1]*.9+r(-.05,.25),d[2]+Math.sin(a)*s],L=Math.hypot(...q);fork(e,q.map(v=>v/L),l*r(.66,.84),w*.6,n-1)}};
         for(let i=0;i<2;i++){const a=r(0,6.3);fork([x+Math.cos(a)*.08,-.1,z+Math.sin(a)*.08],[Math.cos(a)*.22,.97,Math.sin(a)*.22],ht*.27,.075,4)}stand(k,root,0xb0b4bc).raycast=()=>{}}
-      for(let i=0;i<26;i++){const s=i%2?1:-1,back=i%3===0,x=cx+(back?r(-11,11):s*r(12.8,15.4)),z=back?z0-r(1,4.6):r(z0-1,z1+7);bushes.push([x,-.06,z,r(0,6.3),0,0,r(.4,.95),[0x6b6a62,0x5c5e58,0x78735f,0x565b58][i%4]])}C.many(C.bush(),bushes,root,'galapagos-scrub').raycast=()=>{};
+      for(let i=0;i<26;i++){const s=i%2?1:-1,back=i%3===0,x=cx+(back?r(-11,11):s*r(12.8,15.4)),z=back?z0-r(1,4.6):r(z0-1,z1+7);if(!back&&s<0)continue;bushes.push([x,-.06,z,r(0,6.3),0,0,r(.4,.95),[0x6b6a62,0x5c5e58,0x78735f,0x565b58][i%4]])}C.many(C.bush(),bushes,root,'galapagos-scrub').raycast=()=>{};
       C.shade(bushes.map(b=>[b[0],b[2],.7*b[6],.7*b[6],.8]),root,.012,SHADE)}
-    // The shelter: weathered planks on whale-ship timbers, open to the south; rafters, battens and a thatch of dry palm.
+    // The shelter: weathered planks on whale-ship timbers, open to the sea; rafters, battens and a thatch of dry palm.
     const WOODS=[0x5e5344,0x6b5f4e,0x54493c,0x74685a,0x625645];
     function raiseShelter(){
       const {cx,cz,w,d,h}=ROOM,C=craft,k=C.kit(cx,0,cz),front=roofY(z1),L=C.line;let n=0;const tone=()=>WOODS[(n++*7)%5];
@@ -197,7 +221,7 @@
 
     // ---------- the shelter and the beach ----------
     function build(){
-      root=new THREE.Group();root.name='galapagos';const {cx,cz,w,d,h}=ROOM;
+      root=new THREE.Group();root.name='galapagos';root.position.y=LIFT;outside=new THREE.Group();outside.name='galapagos-outside';root.add(outside);const {cx,cz,w,d,h}=ROOM;
       let k=31;const r=()=>(k=(k*9301+49297)%233280)/233280;
       const plankTex=own(canvasTexture((c,W,H)=>{c.fillStyle='#8a7a66';c.fillRect(0,0,W,H);for(let y=0;y<H;y+=32){const v=110+r()*40;c.fillStyle=`rgb(${v},${v-12},${v-30})`;c.fillRect(0,y+2,W,28);c.fillStyle='rgba(40,30,20,.35)';for(let i=0;i<6;i++)c.fillRect(r()*W,y+4+r()*22,20+r()*60,1)}},256,256));
       plankTex.wrapS=plankTex.wrapT=THREE.RepeatWrapping;plankTex.repeat?.set?.(2,1);
@@ -210,7 +234,7 @@
       // The ground: black sand from the shelter to the lava, and the sea beyond.
       box(w+16,.3,d+SHORE+2,sand,cx,-.15,cz+SHORE/2-1,root);
       const sea=add(own(new THREE.PlaneGeometry(60,30)),std({color:0x24506a,roughness:.3,metalness:.1,emissive:0x0a1a28,emissiveIntensity:.3}),cx,-.25,zs+15,root);sea.rotation.x=-Math.PI/2;
-      // The shelter: three walls of weathered planks on whale-ship timbers, open to the south, under a thatch of palm.
+      // The shelter: three walls of weathered planks on whale-ship timbers, open to the sea, under a thatch of palm.
       const T=.12;
       box(w+T,h,T,planks,cx,h/2,z0,root);box(T,h,d,planks,x0,h/2,cz,root);box(T,h,d,planks,x1,h/2,cz,root);
       for(const px of [x0,cx-1.4,cx+1.4,x1])box(.2,h+.15,.2,timber,px,(h+.15)/2,z1,root);for(const px of [x0,x1])box(.2,h+.15,.2,timber,px,(h+.15)/2,z0,root);
@@ -235,7 +259,7 @@
       hang('chart',cx-2.3,1.55,z0+.08,0,1.0);hang('finches',cx-.55,1.6,z0+.08,0,.8);hang('tortoise',cx+.65,1.6,z0+.08,0,.8);hang('map1794',cx+2.4,2.28,z0+.08,0,.5);
       buildTable(cx-1.6,cz+.6,wood);buildShore(lava,timber,wood);buildView();
       // The low sun in the west, and the lantern in the shelter.
-      const sun=new THREE.DirectionalLight(0xffc08a,1.35);sun.position.set(cx-30,7,cz+12);sun.target.position.set(cx,0,cz+4);root.add(sun);root.add(sun.target);
+      const sun=new THREE.DirectionalLight(0xffc08a,1.35);sun.userData.shines=()=>contains(player.pos.x,player.pos.z);sun.position.set(cx+30,7,cz+6);sun.target.position.set(cx,0,cz+4);root.add(sun);root.add(sun.target);
       lantern=new THREE.PointLight(0xffd090,.9,10,2);lantern.position.set(cx-1.6,1.4,cz+.6);root.add(lantern);
       if(wasFound())leaveBook();
       placeVisitorsBook?.({parent:root,x:cx+.4,z:cz-1.1,mark,own,...craft?{wood:std({color:0x3a2c20,roughness:.8})}:{}});
@@ -313,8 +337,8 @@
       block(TORTOISE.x,TORTOISE.z,1.6,1.9);
       // Prickly pears: a trunk of plates and pads, tree-high.
       const pad=std({color:0x5a7a3a,roughness:.85}),trunk=std({color:0x7a6a50,roughness:.9}),cdata=card('cactus');
-      if(craft)for(const [px,pz,s,seed] of [[cx-6.4,z1+1.4,1.05,1],[cx+6.6,z1+6.4,1.25,2],[cx-6.8,z1+7.6,.85,4]]){pearTree(px,pz,s,seed);block(px,pz,.7*s,.7*s)}
-      else for(const [px,pz,s] of [[cx-6.4,z1+1.4,1],[cx+6.6,z1+6.4,1.2],[cx-6.8,z1+7.6,.8]]){const c=new THREE.Group();c.position.set(px,0,pz);c.scale.set(s,s,s);root.add(c);
+      if(craft)for(const [px,pz,s,seed] of [[cx-6.4,z1+1.4,1.05,1],[cx+6.6,z1+6.4,1.25,2],[cx+7.4,z1+.9,.85,4]]){pearTree(px,pz,s,seed);block(px,pz,.7*s,.7*s)}
+      else for(const [px,pz,s] of [[cx-6.4,z1+1.4,1],[cx+6.6,z1+6.4,1.2],[cx+7.4,z1+.9,.8]]){const c=new THREE.Group();c.position.set(px,0,pz);c.scale.set(s,s,s);root.add(c);
         mark(box(.22,1.6,.22,trunk,0,.8,0,c),cdata);
         for(const [ox,oy,oz,ry,rz] of [[0,1.85,0,0,0],[.35,2.15,.1,.6,.5],[-.35,2.1,-.1,-.5,-.5],[.15,2.5,0,.2,.2],[-.1,2.55,.15,1.2,-.2]]){const p=add(own(new THREE.SphereGeometry(.28,10,8)),pad,ox,oy,oz,c);p.scale.set(1,1.3,.25);p.rotation.set(0,ry,rz);mark(p,cdata)}
         block(px,pz,.7*s,.7*s)}
@@ -325,7 +349,7 @@
       if(craft){sculpted('sealion',sl,{tint:[.52,.5,.5]});craft.shade([[0,-.05,.36,.95,1.2],[.02,.75,.18,.3,.9]],sl,.012,SHADE)}
       block(cx+1.8,z1+7.4,1.0,1.8);
       // The lava along the water, with marine iguanas basking on it: two InstancedMeshes.
-      if(craft){const ig=new THREE.Group();ig.position.set(cx,0,z1+BEACH+.05);root.add(ig);sculpted('iguanas',ig,{list:SPOTS.map(([dx,dz,yaw,s],i)=>[dx,lavaAt(cx+dx,z1+BEACH+.05+dz)-.004,dz,yaw,s,[0xffffff,0xd8d0c8,0xf0dcc8,0xc4c4c4][i%4]])});craft.shade(SPOTS.map(([dx,dz,yaw,s])=>[dx-Math.sin(yaw)*.05,dz-Math.cos(yaw)*.05,.24*s,.24*s,.9]),ig,.312,SHADE)}else{
+      if(craft){const ig=new THREE.Group();ig.position.set(cx,0,z1+BEACH+.05);root.add(ig);sculpted('iguanas',ig,{list:SPOTS.filter((_,i)=>!low()||i%2===0).map(([dx,dz,yaw,s],i)=>[dx,lavaAt(cx+dx,z1+BEACH+.05+dz)-.004,dz,yaw,s,[0xffffff,0xd8d0c8,0xf0dcc8,0xc4c4c4][i%4]])});craft.shade(SPOTS.map(([dx,dz,yaw,s])=>[dx-Math.sin(yaw)*.05,dz-Math.cos(yaw)*.05,.24*s,.24*s,.9]),ig,.312,SHADE)}else{
       const rocks=new THREE.InstancedMesh(own(new THREE.DodecahedronGeometry(.5,0)),lava,26),m=new THREE.Matrix4(),q4=new THREE.Quaternion(),e=new THREE.Euler(),s3=new THREE.Vector3(),p3=new THREE.Vector3();
       let n=0;for(let i=0;i<26;i++){const rx=cx-8+i*.62+(i%3)*.15,rz=z1+BEACH+.4+((i*37)%7)/7*1.2,sc=.5+((i*53)%10)/10*.7;e.set(i,i*1.7,i*.3);q4.setFromEuler(e);p3.set(rx,.1*sc,rz);s3.set(sc,sc*.6,sc);m.compose(p3,q4,s3);rocks.setMatrixAt(n++,m)}
       rocks.instanceMatrix.needsUpdate=true;root.add(rocks);ours.push(rocks);
@@ -345,19 +369,20 @@
       plate('bay',x0+.13,z1-.25,Math.PI/2);plate('beagle',cx-1.4,z1+.12,0);plate('different',cx+1.4,z1+.12,0);plate('whalers',x1-.13,z1-.25,-Math.PI/2);
       const mp=add(own(new THREE.PlaneGeometry(.42,.26)),std({color:0xb08d3a,metalness:.6,roughness:.4}),0,.58,.12,g);mark(mp,card('melville'));
     }
-    // The view: south over the bay at sunset, Champion and the other islets, a whale-ship at anchor; the dry hills and craters
-    // of Floreana behind, north.
+    // The view, until the island is here: north over the bay at sunset, Champion and the other islets, a whale-ship at anchor; the dry hills and craters
+    // of Floreana behind.
     function buildView(){
-      if(!craft)return;const {cx}=ROOM,g=new THREE.Group();g.position.set(cx,0,z1+4);root.add(g);
+      if(!craft)return;const {cx}=ROOM,g=new THREE.Group();g.position.set(cx,0,z1+4);outside.add(g);
       const dusk=own(canvasTexture((c,W,H)=>{const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#5c6676');sky.addColorStop(.42,'#a69c94');sky.addColorStop(HORIZON-.005,'#d6ba92');sky.addColorStop(HORIZON+.01,'#7f837e');sky.addColorStop(1,'#343c3e');c.fillStyle=sky;c.fillRect(0,0,W,H)},16,512));
       const air=own(new THREE.MeshBasicMaterial({map:dusk,side:THREE.BackSide,fog:false,color:VIEW_DIM})),floor=own(new THREE.MeshBasicMaterial({map:dusk,side:THREE.DoubleSide,fog:false,color:VIEW_DIM}));
       const ring=add(own(new THREE.CylinderGeometry(R,R,PANO,64,1,true,-Math.PI,Math.PI*2)),air,0,EYE+PANO*(HORIZON-.5),0,g);ring.raycast=()=>{};
-      // The picture runs north, east, south, west; the ring is seen from inside, so it is laid on turned about.
-      try{new THREE.TextureLoader().load(`${pictures}galapagos-view.jpg`,texture=>{if(!root)return texture.dispose?.();texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=THREE.RepeatWrapping;texture.repeat.x=-1;texture.anisotropy=8;own(texture);for(const m of [air,floor]){m.map=texture;m.needsUpdate=true}})}catch(e){}
+      // The picture was painted looking south, with the sun going down on the right: seen from inside the ring it is its own mirror, which is how a bay
+      // that faces north has it, with the sun on the left.
+      try{new THREE.TextureLoader().load(`${pictures}galapagos-view.jpg`,texture=>{if(!root)return texture.dispose?.();texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=THREE.RepeatWrapping;texture.anisotropy=8;own(texture);for(const m of [air,floor]){m.map=texture;m.needsUpdate=true}})}catch(e){}
       // The sea and the ground out to the ring carry the same picture, laid down flat as it is seen from the middle of the beach, so
       // that there is no edge where the one meets the other.
       const SEA=-.25,near=4.95,f=craft.kit(cx,SEA,z1+4);f.grid(64,18,(u,v)=>{const b=u*Math.PI*2,q=1/(1/near+(1/(R-.01)-1/near)*v);return [cx+Math.sin(b)*q,SEA,z1+4-Math.cos(b)*q]},()=>[1,1,1],{round:true,uv:(u,v)=>[-u,1-HORIZON-(EYE-SEA)*(1/near+(1/(R-.01)-1/near)*v)]});
-      const sea=f.mesh(root,floor);sea.name='galapagos-sea';sea.raycast=()=>{};
+      const sea=f.mesh(outside,floor);sea.name='galapagos-sea';sea.raycast=()=>{};
       const domeTex=own(canvasTexture((c,W,H)=>{const gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#4c5668');gr.addColorStop(1,'#5f6977');c.fillStyle=gr;c.fillRect(0,0,W,H)},64,64));
       const dome=add(own(new THREE.SphereGeometry(R+.5,32,12,0,Math.PI*2,0,Math.PI/2)),own(new THREE.MeshBasicMaterial({map:domeTex,side:THREE.BackSide,fog:false,color:VIEW_DIM})),0,EYE+PANO*HORIZON-.4,0,g);dome.raycast=()=>{}}
     function leaveBook(){
@@ -366,23 +391,27 @@
 
     // ---------- walking ----------
     // The shelter's floor and the beach in front of it, down to the lava; the shelter's three walls keep the reader in.
-    function contains(x,z){return x>x0-8.5&&x<x1+8.5&&z>z0&&z<zs}
-    function floorAt(x,z){return contains(x,z)?0:null}
+    const atHome=(x,z)=>x>x0-8.5&&x<x1+8.5&&z>z0&&z<zs;
+    function contains(x,z){return landed?land.onLand(x-ROOM.cx,z-ROOM.cz):atHome(x,z)}
+    // (the beach before the shelter was laid by hand, and the ground lies a hand's breadth under it)
+    const onLevel=(x,z)=>Math.abs(x-ROOM.cx)<14.5&&z>z0-3&&z<z1+BEACH;
+    function floorAt(x,z){return !contains(x,z)?null:!landed||onLevel(x,z)?LIFT:Math.max(.05,land.floorAt(x-ROOM.cx,z-ROOM.cz))}
     function allowed(x,z){
-      if(!contains(x,z))return false;const rad=player.radius||.42;
-      if(z<z1+.15){// in the shelter, or under its front beam: within its walls.
+      if(!contains(x,z))return false;const rad=player.radius||.42,behind=landed&&(x+rad<x0-.05||x-rad>x1+.05||z+rad<z0-.05);
+      if(z<z1+.15&&!behind){// in the shelter, or under its front beam: within its walls.
         if(x-rad<x0+.1||x+rad>x1-.1||z-rad<z0+.1)return false}
-      else if(x-rad<x0-8||x+rad>x1+8||z+rad>z1+BEACH)return false;
+      else if(!landed&&(x-rad<x0-8||x+rad>x1+8||z+rad>z1+BEACH)||landed&&Math.abs(x-ROOM.cx)<9.6&&z+rad>z1+BEACH)return false;
       // Its back corners are walled: no stepping round the side walls into them from the beach.
-      if(z<z1&&(x<x0||x>x1))return false;
+      if(!landed&&z<z1&&(x<x0||x>x1))return false;
       // The front posts.
       for(const px of [x0,ROOM.cx-1.4,ROOM.cx+1.4,x1])if(Math.abs(x-px)<.1+rad&&Math.abs(z-z1)<.1+rad)return false;
-      return !blockers.some(b=>x+rad>b.minX&&x-rad<b.maxX&&z+rad>b.minZ&&z-rad<b.maxZ)}
+      if(blockers.some(b=>x+rad>b.minX&&x-rad<b.maxX&&z+rad>b.minZ&&z-rad<b.maxZ))return false;
+      return !landed||z<z1+.15&&!behind||land.open(x-ROOM.cx,z-ROOM.cz,rad)}
 
     // ---------- doing things ----------
     function enter(){
-      activate();move(ROOM.cx,ROOM.cz+.6,Math.PI);playSample?.('pageTurn',.35,.6);
-      showNotice('The Galápagos, at dusk: Post Office Bay on Floreana, a shelter of driftwood at the head of a black beach, and beyond it the lava, the sea and a whale-ship at anchor. The bottle you came through is on the table, to take you back.',14);
+      activate();raiseLand(true);move(ROOM.cx+1,ROOM.cz+1.2,landed?2.3:Math.PI);playSample?.('pageTurn',.35,.6);
+      showNotice('The Galápagos, at dusk: Post Office Bay on Floreana, a shelter of driftwood at the head of a beach, and beyond it the lava, the sea and a whale-ship at anchor. Along the sand to the right, under the board, is the way to the island itself, to walk at a ninth of its size: a trail up to the green hills and the spring, and another to the flamingos. The signpost shows the ways. The bottle you came through is on the table behind you, to take you back.',18);
       analytics?.track('Room Explored',{room:'galapagos'})}
     function leave(){const p=bottles?.standBefore?.('galapagos')||{x:1701,z:-2,yaw:-Math.PI/2};move(p.x,p.z,p.yaw);playSample?.('pageTurn',.35,.6);showNotice('The Long Corridor again, and the bottle back on its shelf.',4)}
     function lookInBarrel(){
@@ -390,17 +419,20 @@
       if(!wasFound()){try{storage?.setItem(FOUND_KEY,'1')}catch(e){}leaveBook();analytics?.track('Secret Found',{room:'galapagos',secret:'barrel'});showNotice(`${CARDS.secret[0]}. ${CARDS.secret[1]}`,16);return}
       showNotice(`${CARDS.bay[0]}: ${CARDS.bay[1]}`,12)}
     function interact(object){
-      const data=object?.userData;if(!data||typeof data.type!=='string'||!data.type.startsWith('galapagos-'))return false;
+      const data=object?.userData;if(land?.interact(object))return true;if(!data||typeof data.type!=='string'||!data.type.startsWith('galapagos-'))return false;
       if(data.type==='galapagos-exit'){leave();return true}
+      if(data.type==='galapagos-gate'){showNotice(`${data.title}: ${data.author}`,14);return true}
+      if(data.type==='galapagos-chart'){const found=land.found,left=land.names.length-found.length,text=`Floreana is one of the smaller of the Galápagos, about fifteen kilometres across. This is its northern and western side, set out at a ninth of its size. ${found.length?`You have found ${found.map(k=>land.places[k][0]).join(', ')}.`:'You have not yet found any of the places on it.'} ${left?`There ${left===1?'is one':`are ${left}`} still to find: the signposts name them.`:'You have found them all.'} The coast, the hills, the road and the trails are where they are, but for the path along the shore to Punta Cormorant, which is the library’s own. The post office, the village and the spring are drawn larger than the rest, and there are fewer houses than there should be.`,credit='Heights from the Copernicus DEM: © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. Coast, roads, trails, houses and names © OpenStreetMap contributors, under the Open Database License.';
+        if(openCard)openCard({kicker:'THE GALÁPAGOS',title:'A chart of Floreana',text:`${text}\n\n${credit}`,url:'https://www.openstreetmap.org/copyright'});else showNotice(`${text} ${credit}`,18);return true}
       if(data.type==='galapagos-barrel'){lookInBarrel();return true}
       if(data.type==='galapagos-picture'){const p=PICTURES[data.picture];if(showPicture)showPicture({kicker:'THE GALÁPAGOS',title:p.title,src:`${pictures}${p.file}.jpg`,caption:data.author,credit:p.credit});else showNotice(`${p.title}: ${data.author}`,12);return true}
       if(data.type==='galapagos-card'){showNotice(`${data.title}: ${data.author}`,data.author.length>320?18:data.author.length>160?13:9);return true}
       return false}
 
     // ---------- lifecycle ----------
-    function activate(){if(!root)build();lastNeeded=time}
+    function activate(){land?.load();if(!root)build();lastNeeded=time}
     function unload(){
-      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;barrelTop=null;barrelBook=null;lantern=null;tortoise=null;craft=null;padShape=null;dims.clear();flames=[];alive.length=0;foam.length=0;
+      if(!root)return;land?.end();landed=false;outside=null;chartBoard=null;homely=[];away=null;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;barrelTop=null;barrelBook=null;lantern=null;tortoise=null;craft=null;padShape=null;dims.clear();flames=[];alive.length=0;foam.length=0;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;books.length=0;blockers.length=0}
     function update(t){
@@ -408,13 +440,15 @@
       const dt=Math.min(.1,Math.max(0,t-time));time=t;const inside=contains(player.pos.x,player.pos.z),bay=bottles?.bay,near=!!bay&&bottles.wants?.('galapagos')!==false&&Math.hypot(player.pos.x-bay.x,player.pos.z-bay.z)<3.2;
       if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate();
       else if(root&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==b.userData.home.parent))unload();
-      if(!inside||!root)return;
+      if(root)raiseLand();if(!inside||!root)return;if(landed){minding();land.tick(t,dt,{scene,ambient});chartBoard?.again()}
       // The lantern's flame, and the tortoise, which turns its head now and then.
       if(lantern)lantern.intensity=.85+.08*Math.sin(t*7.3)+.05*Math.sin(t*13.1);
       for(const f of flames)f.scale?.set?.(1+.06*Math.sin(t*9),1+.1*Math.sin(t*7.3),1);
       for(const {m,z,s,seed} of foam)m.position.z=z-.42*s*Math.sin(t*.42+seed);
-      for(const f of alive)f.tick(t,dt)}
-    return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,catalogue,room:ROOM,shore:SHORE,beach:BEACH,barrel:BARREL,groups:GROUPS,own:OWN,quotes:QUOTES,sources:SOURCES,cards:CARDS,pictures:PICTURES,
+      if(!landed||Math.hypot(player.pos.x-ROOM.cx,player.pos.z-ROOM.cz)<60)for(const f of alive)f.tick(t,dt)}
+    // Under the open sky the camera must see to the far side of the island.
+    const sight=(x,z)=>landed&&contains(x,z)?2900:0,surfaceAt=(x,z)=>x>x0&&x<x1&&z>z0&&z<z1?'wood':'carpet';
+    return {contains,floorAt,allowed,sight,surfaceAt,land,raiseLand,lift:LIFT,gate:GATE,get landed(){return landed},interact,update,enter,leave,activate,unload,catalogue,room:ROOM,shore:SHORE,beach:BEACH,barrel:BARREL,tortoise:TORTOISE,groups:GROUPS,own:OWN,quotes:QUOTES,sources:SOURCES,cards:CARDS,pictures:PICTURES,
       get built(){return !!root},get books(){return books.slice()},get found(){return wasFound()},zoneAt:(x,z)=>contains(x,z)?'galapagos':null};
   };
 })();

@@ -1,22 +1,15 @@
-# St Helena: Jamestown, Plantation House, the Tomb and Longwood, their roads, buildings and place names (27 December 2026).
-page https://api.openstreetmap.org/api/0.6/map.json?bbox=-5.75,-15.97,-5.71,-15.91
-page https://api.openstreetmap.org/api/0.6/map.json?bbox=-5.71,-15.97,-5.665,-15.91
-page https://en.wikipedia.org/wiki/Jamestown,_Saint_Helena
-page https://en.wikipedia.org/wiki/Longwood_House
-page https://en.wikipedia.org/wiki/Plantation_House,_Saint_Helena
-page https://en.wikipedia.org/wiki/Plantation_House_(Saint_Helena)
-page https://en.wikipedia.org/wiki/Jacob%27s_Ladder,_Saint_Helena
-page https://en.wikipedia.org/wiki/High_Knoll_Fort
-page https://en.wikipedia.org/wiki/The_Briars,_Saint_Helena
-page https://en.wikipedia.org/wiki/Napoleon%27s_tomb,_Saint_Helena
-page https://en.wikipedia.org/wiki/Saint_Helena_plover
-page https://en.wikipedia.org/wiki/Jonathan_(tortoise)
-page http://sainthelenaisland.info/jacobsladder.htm
-page http://sainthelenaisland.info/plantationhouse.htm
-page http://sainthelenaisland.info/highknollfort.htm
-page http://sainthelenaisland.info/heartshapedwaterfall.htm
-page http://sainthelenaisland.info/briars.htm
-page http://sainthelenaisland.info/rupertsvalley.htm
-page http://sainthelenaisland.info/jamestown.htm
-page http://sainthelenaisland.info/longwoodhouse.htm
-page http://sainthelenaisland.info/napoleonstomb.htm
+# The Galápagos: the north of Floreana, round Post Office Bay, its tracks and place names (27 December 2026).
+page https://api.openstreetmap.org/api/0.6/map.json?bbox=-90.50,-1.29,-90.40,-1.20
+page https://api.openstreetmap.org/api/0.6/map.json?bbox=-90.50,-1.33,-90.42,-1.27
+page https://en.wikipedia.org/wiki/Floreana_Island
+page https://en.wikipedia.org/wiki/Post_Office_Bay
+page https://en.wikivoyage.org/wiki/Floreana
+page https://en.wikipedia.org/wiki/Asilo_de_la_Paz
+page https://en.wikipedia.org/wiki/Champion_Island
+page https://en.wikipedia.org/wiki/Floreana_giant_tortoise
+page https://en.wikipedia.org/wiki/Floreana_mockingbird
+page https://en.wikipedia.org/wiki/Devil%27s_Crown
+page https://en.wikipedia.org/wiki/Punta_Cormorant
+page https://en.wikipedia.org/wiki/Gal%C3%A1pagos_affair
+page https://www.galapagos.org/about_galapagos/about-galapagos/the-islands/floreana/
+page https://www.galapagosconservation.org.uk/projects/floreana-restoration/

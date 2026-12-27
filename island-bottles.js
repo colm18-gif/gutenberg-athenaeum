@@ -76,7 +76,7 @@
     // bottle is on a little shelf on its east wall, between the specimen cabinet and the door; the island's on the east
     // wall of the shelter, south of the whalers' shelf.
     {key:'galapagos-naturalist',ends:[
-      {place:'galapagos',name:'The Galápagos',bottle:{x:2603.92,y:1.3,z:2401.1,yaw:-Math.PI/2,shelf:true},stand:{x:2602.7,z:2401.1,yaw:-Math.PI/2},
+      {place:'galapagos',name:'The Galápagos',bottle:{x:9003.92,y:1.55,z:-17998.9,yaw:-Math.PI/2,shelf:true},stand:{x:9002.7,y:.25,z:-17998.9,yaw:-Math.PI/2},
         label:'THE NATURALIST’S CABINET',sub:'Darwin’s study',land:0x3f6b35,island:[[.08,.05,.04],[.12,.04,.035]],
         author:'The Beagle under sail for home, as she sailed from the islands in October 1835, a year before she reached England. Look in, and you are in the Naturalist’s Cabinet, Darwin’s study, where the Origin waits on the shelf.',
         arrive:'The Galápagos, at dusk: Post Office Bay on Floreana. The bottle on the little shelf by the whalers sails for Darwin’s study; the one on the table, to the Long Corridor.'},

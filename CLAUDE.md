@@ -704,15 +704,15 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   them), 914 of 5,467 houses are kept, their colours are chosen, the cathedral's stones are laid by faroe-land.js, and Reynsmúlalág's exact spot is a guess (its card says so). Fifteen places (`athenaeum-faroe-places`), a test
   walks to each. The cathedral is not to be called never finished: research since says it was roofed and used for a time (Symington's own words may stay). The seal comes up in the real fjord (`SEAL`): keep the way from the yard to the sea clear.
   Its far houses are St Helena's (`createStHelenaLand.simple`), its churches' and sheds' way of building Norfolk's; load both first. HMS Clio, which took Skansin in 1808, is on its card.
-- The Galápagos (`galapagos-island.js`, the shelter x 2600, z 2400, its beach to the south; `?room=galapagos`, `floreana`,
+- The Galápagos (`galapagos-island.js`, the shelter x 9000, z −18000, its beach to the north; `?room=galapagos`, `floreana`,
   `post-office-bay`, `encantadas`, `beagle`, `barrel`): the seventh bottle, the first on the shelf's lower tier (the owner's
   wish, 28 November 2026). Post Office Bay on Floreana (Darwin's Charles Island) at dusk: a shelter of driftwood planks on
-  whale-ship timbers, open to the south, with three shelves (`beagle` on the west wall: the library's Voyage and Journal of
+  whale-ship timbers, open to the sea, with three shelves (`beagle` on the west wall: the library's Voyage and Journal of
   Researches, then `galapagos-beagle`: FitzRoy's Narrative vol. 2, the Beagle's Zoology, Gould's birds and Bell's reptiles;
   `whalers` on the east: Moby-Dick, then Chase's Essex; `taught` on the north: the Origin and Wallace's Island Life), and on
   the north wall FitzRoy's Admiralty chart (1841), the four finch heads after Gould (the 1845 Journal's figure, not a
   Zoology plate), Cassell's tortoises (1878) and a map of 1794, Galapagos or Inchanted Islands (all looked at). The table
-  has the lantern and the bottle home; a sea chest and a driftwood bench on the beach are seats. On black sand among the
+  has the lantern and the bottle home; a sea chest and a driftwood bench on the beach are seats. On the sand among the
   lava: the post-office barrel on its post, a giant tortoise, three prickly pears, a sea lion asleep, marine iguanas on the
   rocks (two InstancedMeshes, picked by a clear box); a painted ring of the bay at sunset with islets and a whale-ship at
   anchor. Two lights, the sun and the lantern. Cards keep to what is attested (the Beagle there 15 September to 20 October
@@ -725,6 +725,15 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   among the islands on the whaler Acushnet in 1841. A second bottle joins it to the Naturalist's Cabinet (Island
   bottles). Not on Gutenberg: Porter's Journal of a Cruise, Beebe's Galápagos: World's End, Colnett; Bullen's Cruise of
   the Cachalot did not resolve.
+  Floreana round it is there to be walked (27 December 2026, the owner's wish, after the Faroes; `galapagos-land.js`, `galapagos-land.test.cjs`): Post Office Bay, the old trail
+  up through the dry wood to Cerro Allieri, Cerro Pajas and Asilo de la Paz, the road down to Puerto Velasco Ibarra and La Lobería, and the shore to Punta Cormorant, at a ninth of its size.
+  The shelter moved for it to x 9000, z −18000, lifted to `LIFT` .25. The bay faces north: +z is north and the sea, +x is west, so the sun and the old painted view are turned to match (its beach is not black: Black
+  Beach is at the village). The shelter opens on the sea, so the way out is a gate on the beach to the right (`GATE`, `hangGate`), with the signpost seen through it and a chart beside it: the reader arrives looking
+  at them, keep it so. Until the ground is laid, or if it cannot be fetched, the painted ring (`outside`) stands. Beyond 135 m the shelter and its animals are not drawn (`minding`): they are heavier than the island.
+  `scripts/galapagos-land.py` (by hand, about 10 s; a Copernicus tile, OpenStreetMap's data and a folder for previews) makes `assets/galapagos`; bump `?v=` in galapagos-land.js after. The coast, heights, road, trails
+  and houses are the survey's. The library's own: the bay, the village and the spring are drawn larger (`lens`), 117 of 242 houses are kept, the path along the shore to Punta Cormorant (in life one goes by boat; its card
+  says so), the hill at the Baroness's lookout is raised, and what the Norwegians left is drawn. Fifteen places (`athenaeum-galapagos-places`), a test walks to each. Keep the Baroness's card gentle: nobody knows what
+  happened. Quotations are FitzRoy's, Darwin's and Melville's. For it island-land.js took `wash` (no foam over the shallows) and `above`/`below` (which heights an undergrowth keeps to); without them it is as it was.
 - Tahiti (`tahiti-island.js`, the fare x 2600, z 2700, its beach to the south; `?room=tahiti`, `otaheite`, `matavai`,
   `point-venus`, `venus`, `transit`): the eighth bottle, the second on the lower tier (11 December 2026, the owner's wish).
   Matavai Bay at sunset: a fare of plaited walls under thatch, open to the south, with four shelves (`ancient` on the west

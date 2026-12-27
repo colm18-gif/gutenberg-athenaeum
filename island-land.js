@@ -107,7 +107,7 @@
             float near=1.-smoothstep(20.,220.,d);vec3 n=normalize(vec3((a-.5)*.9+(c-.5)*.8*near,1.9+d*.004,(b-.5)*.9+(c-.5)*.6*near));
             float fres=pow(1.-max(dot(-v,n),0.),4.);vec3 deep=mix(vec3(.022,.095,.14),vec3(.032,.115,.15),b);vec3 col=mix(deep,vec3(.055,.20,.20),exp(-max(off,0.)/5.5));
             vec3 r=reflect(v,n);float toSun=pow(max(dot(normalize(vec3(r.x,abs(r.y),r.z)),uSun),0.),1.);vec3 air=mix(uHaze*.72,uGlow,pow(toSun,5.));col=mix(col,air,clamp(fres*.85,0.,.8));col+=uGlow*(pow(toSun,260.)*2.2+pow(toSun,26.)*.2);
-            float w=sin(off*1.15+uTime*.8+a*7.)*.5+.5;float foam=smoothstep(7.,0.,off)*smoothstep(.62,.95,w*.55+c*.45+.16*smoothstep(3.,0.,off))+smoothstep(1.5,.15,off+(c-.5)*1.6);foam*=step(.004,s);col=mix(col,vec3(.72,.76,.74),clamp(foam,0.,1.)*.86);
+            float w=sin(off*1.15+uTime*.8+a*7.)*.5+.5;float foam=smoothstep(7.,0.,off)*smoothstep(.62,.95,w*.55+c*.45+.16*smoothstep(3.,0.,off))+smoothstep(1.5,.15,off+(c-.5)*1.6);foam*=step(.004,s)${spec.wash?'*smoothstep(-1.5,-.1,off)':''};col=mix(col,vec3(.72,.76,.74),clamp(foam,0.,1.)*.86);
             col*=uDim;float f=1.-exp(-d*d*${FAR.toFixed(10)});col=mix(col,mix(uHaze,uGlow,pow(max(dot(normalize(vec3(v.x,.05,v.z)),normalize(vec3(uSun.x,.05,uSun.z))),0.),6.)*.55)*uDim,clamp(f,0.,1.));
             gl_FragColor=vec4(col,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}`}));
       const g=own(new THREE.CircleGeometry(spec.horizon||1400,72));g.rotateX(-Math.PI/2);grown.sea=put(g,sea,'sea');
@@ -189,7 +189,7 @@
         o.mine.forEach(([hx,hz,w,d,a],i)=>{const lit=.62+map(D.light,hx,hz)/260,k=.93+.14*hash(hx,hz);INK.setRGB(lit*k,lit*k,lit*k);M.compose(P3.set(hx,heightAt(hx,hz)-.05,hz),Q4.setFromAxisAngle(UP,a),S3.set(w,1,d));if(close.has(i)){o.near.setMatrixAt(n,M);o.near.setColorAt(n++,INK);M.makeScale(0,0,0)}o.far.setMatrixAt(i,M);o.far.setColorAt(i,INK)});
         o.near.count=n;for(const m of [o.near,o.far]){m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true}}
       for(const u of grown.under){let n=0;const c=Math.floor(x/u.step),d=Math.floor(z/u.step),w=Math.ceil(u.reach/u.step),part=u.part;
-        for(let ring=0;ring<=w&&n<u.cap;ring++)for(let i=-ring;i<=ring&&n<u.cap;i++)for(let j=-ring;j<=ring&&n<u.cap;j+=Math.abs(i)===ring?1:Math.max(1,ring*2)){const a=c+i,b=d+j,px=(a+hash(a,b))*u.step,pz=(b+hash(b+7,a))*u.step;if(!onLand(px,pz)||under(px,pz,.35))continue;if(inside(px,pz))continue;const thick=map(D.green,px,pz)/255;if(hash(a+3,b+5)>thick*u.chance)continue;
+        for(let ring=0;ring<=w&&n<u.cap;ring++)for(let i=-ring;i<=ring&&n<u.cap;i++)for(let j=-ring;j<=ring&&n<u.cap;j+=Math.abs(i)===ring?1:Math.max(1,ring*2)){const a=c+i,b=d+j,px=(a+hash(a,b))*u.step,pz=(b+hash(b+7,a))*u.step;if(!onLand(px,pz)||under(px,pz,.35))continue;if(inside(px,pz))continue;const thick=map(D.green,px,pz)/255;if(hash(a+3,b+5)>thick*u.chance||thick<(u.above||0)||thick>(u.below||1))continue;
           const s=u.size[0]+(u.size[1]-u.size[0])*hash(a,b+9),fade=smooth(u.reach,u.reach*.72,Math.hypot(px-x,pz-z));if(fade<.05)continue;const lit=.5+map(D.light,px,pz)/200;M.compose(P3.set(px,heightAt(px,pz)-.03,pz),Q4.setFromAxisAngle(UP,hash(b,a)*6.283),S3.set(s,s*fade,s));part.setMatrixAt(n,M);part.setColorAt(n,INK.setRGB(lit*(.95+.2*hash(a,1)),lit,lit*.88));n++}
         part.count=n;part.instanceMatrix.needsUpdate=true;part.instanceColor.needsUpdate=true}}
 
