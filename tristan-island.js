@@ -612,8 +612,8 @@
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;books.length=0;blockers.length=0}
     function update(t){
-      // Built ahead while the reader stands by the bottles' shelf, so that looking in does not wait.
-      const dt=Math.min(.1,Math.max(0,t-time));time=t;const inside=contains(player.pos.x,player.pos.z),bay=bottles?.bay,near=!!bay&&Math.hypot(player.pos.x-bay.x,player.pos.z-bay.z)<3.2;
+      // Built ahead while the reader looks at its bottle on the bottles' shelf, so that looking in does not wait.
+      const dt=Math.min(.1,Math.max(0,t-time));time=t;const inside=contains(player.pos.x,player.pos.z),bay=bottles?.bay,near=!!bay&&bottles.wants?.('tristan')!==false&&Math.hypot(player.pos.x-bay.x,player.pos.z-bay.z)<3.2;
       if(!inside&&near&&byPieces())return;
       if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate();
       else if(root&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==b.userData.home.parent))unload();

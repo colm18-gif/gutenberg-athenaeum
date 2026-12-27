@@ -26,14 +26,14 @@ function thing(){
 const THREE=new Proxy({},{get:()=>function(){return thing()}});
 function island({stored=[],search=''}={}){
   const context={window:{},Math,Object,Array,Number,String,Set,Date};for(const s of [corridorSource,shelfSource,source])vm.runInNewContext(s,context);
-  const player={pos:new V(),radius:.42},interactables=[],notices=[],seats=[],shown=[],tones=[],scene=thing(),store=new Map(stored.map(k=>[k,'1']));
+  const player={pos:new V(),radius:.42},interactables=[],notices=[],seats=[],shown=[],tones=[],gaze={at:null,now:0},scene=thing(),store=new Map(stored.map(k=>[k,'1']));
   const shared={THREE,scene,MAT:new Proxy({},{get:()=>thing()}),player,interactables,canvasTexture:()=>thing(),showNotice:t=>notices.push(t),playSample(){},move:(x,z)=>player.pos.set(x,0,z)};
   const corridor=context.window.createLongCorridor(shared);
-  const bottles=context.window.createShipsInBottles({...shared,corridor});
+  const bottles=context.window.createShipsInBottles({...shared,corridor,focused:()=>gaze.at,now:()=>gaze.now});
   const r=context.window.createMontserratRoom({...shared,bottles,bookMaterial:()=>thing(),findBook:id=>({id,title:'Book '+id}),registerSeat:(parts,group,at,yaw,data)=>seats.push(data),showPicture:p=>shown.push(p),tone:(...a)=>tones.push(a),
     arrivals:{voices:byRoom('montserrat-voices'),islands:byRoom('montserrat-islands'),travellers:byRoom('montserrat-travellers')},
     storage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},search});
-  return {r,corridor,bottles,player,interactables,notices,seats,shown,tones,store,find:type=>interactables.find(o=>o.userData.type===type)};
+  return {r,gaze,corridor,bottles,player,interactables,notices,seats,shown,tones,store,find:type=>interactables.find(o=>o.userData.type===type)};
 }
 
 test('they load before game.js and are wired into the library',()=>{
@@ -71,8 +71,9 @@ test('looking into the bottle goes to the island, and its own bottle brings the 
   assert.match(source,/THE LONG CORRIDOR',W\/2,40\);c\.font='italic 18px Georgia';c\.fillText\('towards the Grand Hall'/,'its brass plate names the corridor and the way on');
   h.r.update(1);h.player.pos.set(0,0,0);h.r.update(40);assert.ok(!h.r.built,'freed a while after the reader has gone');
   assert.ok(!h.interactables.some(o=>o.userData.montserrat||String(o.userData.type).startsWith('montserrat-')));assert.ok(h.find('bottle'),'the corridor’s bottle stays');
-  // It is built ahead while the reader stands at the shelf.
-  const g=island(),p=g.bottles.standBefore('montserrat');g.player.pos.set(p.x,0,p.z);g.r.update(1);assert.ok(g.r.built);
+  // It is built ahead once the reader at the shelf has looked at its bottle for a moment.
+  const g=island(),p=g.bottles.standBefore('montserrat');g.player.pos.set(p.x,0,p.z);g.r.update(1);assert.ok(!g.r.built,'nobody has looked at it');
+  g.gaze.at=g.find('bottle').userData;g.r.update(1.1);g.gaze.now=500;g.r.update(1.6);assert.ok(g.r.built);
 });
 
 test('the walls hold the Caribbean around the island, every book resolved and bundled, with open floor to reach them',()=>{

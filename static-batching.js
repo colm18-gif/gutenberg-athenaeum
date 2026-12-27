@@ -66,8 +66,12 @@ window.createStaticBatcher=function({THREE,scene,exclusions=()=>[],cell=14,wideC
     if(mesh.scale.x*mesh.scale.y*mesh.scale.z<=0)return false;
     return !!attributeSignature(geometry);
   }
-  function keyFor(mesh,place){if(place){mesh.getWorldPosition(spot);return `w${place.root.id}:${mesh.material.id}:${mesh.renderOrder}:${attributeSignature(mesh.geometry)}:${mesh.castShadow?1:0}${mesh.receiveShadow?1:0}:${Math.floor(spot.x/wideCell)},${Math.floor(spot.z/wideCell)}`}
-    return `${mesh.parent.id}:${mesh.material.id}:${mesh.renderOrder}:${attributeSignature(mesh.geometry)}:${mesh.castShadow?1:0}${mesh.receiveShadow?1:0}:${Math.floor(mesh.position.x/cell)},${Math.floor(mesh.position.z/cell)}`}
+  // Where a piece is, is the middle of its shape. Its own position will not do: pieces drawn out in the library's coordinates all stand
+  // at nought, and until 27 December 2026 those of rooms kilometres apart were merged into one, too large ever to be out of the picture.
+  function middle(mesh,matrix){const g=mesh.geometry;if(!g.boundingSphere)g.computeBoundingSphere();spot.copy(g.boundingSphere.center);return Number.isFinite(spot.x+spot.y+spot.z)?spot.applyMatrix4(matrix):spot.setFromMatrixPosition(matrix)}
+  function keyFor(mesh,place){if(place){mesh.updateWorldMatrix(true,false);middle(mesh,mesh.matrixWorld);return `w${place.root.id}:${mesh.material.id}:${mesh.renderOrder}:${attributeSignature(mesh.geometry)}:${mesh.castShadow?1:0}${mesh.receiveShadow?1:0}:${Math.floor(spot.x/wideCell)},${Math.floor(spot.z/wideCell)}`}
+    mesh.updateMatrix();middle(mesh,mesh.matrix);
+    return `${mesh.parent.id}:${mesh.material.id}:${mesh.renderOrder}:${attributeSignature(mesh.geometry)}:${mesh.castShadow?1:0}${mesh.receiveShadow?1:0}:${Math.floor(spot.x/cell)},${Math.floor(spot.z/cell)}`}
 
   function component(attribute,index,c){return c===0?attribute.getX(index):c===1?attribute.getY(index):c===2?attribute.getZ(index):attribute.getW(index)}
   function mergeGeometry(pieces,root){

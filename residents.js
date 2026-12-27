@@ -85,7 +85,15 @@ window.createResidents=function({THREE,load,lowPower=false}){
     return m}
   // The hall's lamps and the reader's lantern are strong and near: let down what they do, so black stays black and skin stays skin.
   const temper=(m,k=1,dark=.6)=>{const own=m.onBeforeCompile,key=m.customProgramCacheKey?.()??'';m.onBeforeCompile=s=>{own?.call(m,s);s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',`float lit=dot(outgoingLight,vec3(.3,.5,.2))/max(dot(diffuseColor.rgb,vec3(.3,.5,.2)),.02);outgoingLight*=${dark.toFixed(2)}/(1.+${(dark*k).toFixed(3)}*lit);\n#include <opaque_fragment>`)};m.customProgramCacheKey=()=>'tempered-'+key+k+'-'+dark;return m};
-  function stand(data,kind){const m=temper(kind==='hide'?hide(!!data.g.attributes.rest):finish(kind),1,kind==='fur'?.55:.6),mesh=new THREE.SkinnedMesh(data.g,m);mesh.add(data.list[0]);mesh.bind(new THREE.Skeleton(data.list));mesh.frustumCulled=false;mesh.raycast=()=>{};mesh.userData.performanceDynamic=true;return mesh}
+  function stand(data,kind){const m=temper(kind==='hide'?hide(!!data.g.attributes.rest):finish(kind),1,kind==='fur'?.55:.6),mesh=new THREE.SkinnedMesh(data.g,m);mesh.add(data.list[0]);mesh.bind(new THREE.Skeleton(data.list));mesh.raycast=()=>{};mesh.userData.performanceDynamic=true;
+    /* Not drawn when it is out of the picture, whatever pose it is in: the ball is the resting figure's, with room to stretch. */data.g.computeBoundingSphere();mesh.boundingSphere=data.g.boundingSphere.clone();mesh.boundingSphere.radius*=1.45;return mesh}
+  // How many shells of fur are drawn is settled each time a figure is about to be drawn, for whoever is looking. It used to be settled
+  // as the figure moved, and one whose room was asleep kept its whole coat: the attic's kitten cost 90,000 triangles in every frame,
+  // in the Grand Hall and on every island (27 December 2026). Past GONE metres nothing of it is drawn.
+  const GONE=60;
+  function coat(mesh,data,shellsAt){const u=mesh.material.userData.u,at=new THREE.Vector3(),eye=new THREE.Vector3();let shells=-1;
+    const shed=camera=>{if(!camera)return 99;camera.getWorldPosition(eye);const d=eye.distanceTo(mesh.localToWorld(at.copy(mesh.boundingSphere.center))),n=d>GONE?0:shellsAt(d);if(n!==shells){shells=n;data.g.instanceCount=n;u.shells.value=Math.max(1,n)}return d};
+    mesh.onBeforeRender=(renderer,scene,camera)=>{shed(camera)};return shed}
   const small=(g,m,p,parent)=>{const o=new THREE.Mesh(g,m);o.position.set(...p);o.raycast=()=>{};o.userData.performanceDynamic=true;parent.add(o);return o};
   // Fixed parts under one bone become one mesh a material.
   function fuse(root){root.updateMatrixWorld(true);const back=root.matrixWorld.clone().invert(),sets=new Map();root.traverse(o=>{if(o.isMesh)(sets.get(o.material)||sets.set(o.material,[]).get(o.material)).push(o)});
@@ -121,7 +129,7 @@ window.createResidents=function({THREE,load,lowPower=false}){
   // A cat of any size: her eyes, whiskers and poses, worked out in her own frame (she faces +x).
   // `mover` is what goes about the room, `steer()` says how she is just now.
   function feline(data,{name:called,frame:cat,mover,size,steer,hat,poses,head:HS=[1,1,1],fur=.075,stride=1,pupil=.13,iris:shades=['#c9d58f','#a9bd78','#7f9a5e','#2a3320'],lid:lidShade=0x15100e}){
-    const B=data.bones,mesh=stand(data,'fur'),u=mesh.material.userData.u;mesh.name=called;u.long.value=fur;cat.add(mesh);const face=new THREE.Group();face.scale.set(...HS);B.head.add(face);
+    const B=data.bones,mesh=stand(data,'fur'),u=mesh.material.userData.u;mesh.name=called;u.long.value=fur;cat.add(mesh);const shed=coat(mesh,data,d=>lowPower?(d<3?5:d<6?3:d<12?2:1):d<4.5?14:d<8?9:d<14?5:d<24?2:1);const face=new THREE.Group();face.scale.set(...HS);B.head.add(face);
     // Her eyes: pale green, a slit in the lamplight, and lids that close over them.
     const eyeMap=iris((c,S)=>{const g=c.createRadialGradient(S/2,S/2,S*.03,S/2,S/2,S*.5);[0,.45,.8,1].forEach((k,i)=>g.addColorStop(k,shades[i]));c.fillStyle=g;c.fillRect(0,0,S,S);c.globalAlpha=.25;for(let i=0;i<90;i++){const a=i/90*PI*2;c.strokeStyle=i%2?'#dfe7ae':'#55703f';c.beginPath();c.moveTo(S/2+Math.cos(a)*S*.12,S/2+Math.sin(a)*S*.12);c.lineTo(S/2+Math.cos(a)*S*.45,S/2+Math.sin(a)*S*.45);c.stroke()}c.globalAlpha=1;c.fillStyle='#070706';c.beginPath();c.ellipse(S/2,S/2,S*pupil,S*.36,0,0,PI*2);c.fill();c.fillStyle='rgba(255,250,235,.85)';c.beginPath();c.ellipse(S*.62,S*.3,S*.05,S*.06,0,0,PI*2);c.fill()});
     const ball=new THREE.SphereGeometry(.0285,18,14),disc=(()=>{const g=new THREE.SphereGeometry(.0292,20,12,0,PI*2,0,1.12);const p=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,.5+p.getX(i)/.0292*.55,.5-p.getZ(i)/.0292*.55);g.rotateZ(-PI/2);return g})(),lidG=new THREE.SphereGeometry(.0312,18,10,0,PI*2,0,PI/2);
@@ -143,7 +151,7 @@ window.createResidents=function({THREE,load,lowPower=false}){
       sit:{root:[-.2,.235],pitch:.72,loin:.1,chest:-.02,neck:-.02,yaw:[0,0,0,0],tail:[-.72,-.05,0,0,0,0],ty:[.7,.75,.7,.55,.45,.3],fore:[.36,.12],hind:[-.1,.06],hock:1.25,paw:0,lie:0},
       lap:{root:[-.42,.66],pitch:-.2,loin:-.06,chest:-.08,neck:-.72,yaw:[0,0,0,0],tail:[-.1,-.05,.1,.1,.1,.1],ty:[.1,.1,.1,.2,.2,.2],fore:[.4,.12],hind:[-.52,.24],hock:0,paw:0,lie:0},
       curl:{root:[-.36,.19],pitch:0,loin:0,chest:-.12,neck:-.8,yaw:[.55,-.75,-1.15,-1.7],tail:[-.12,.0,0,0,0,0],ty:[.85,.7,.6,.5,.45,.4],fore:[.46,.06],hind:[-.3,.05],hock:1.35,paw:1.2,lie:1}};poses?.(POSE);
-    const s=JSON.parse(JSON.stringify(POSE.stand));let name='stand',still=0,phase=0,go=0,blink=1,shells=0,last=new THREE.Vector3().copy(mover.position),hy=0,hx=0,hz=0,gy=0,gp=0;
+    const s=JSON.parse(JSON.stringify(POSE.stand));let name='stand',still=0,phase=0,go=0,blink=1,last=new THREE.Vector3().copy(mover.position),hy=0,hx=0,hz=0,gy=0,gp=0;
     const mixTo=(to,k)=>{const m=(a,b)=>{for(const key in b)if(Array.isArray(b[key])||typeof b[key]==='object')m(a[key],b[key]);else a[key]=lerp(a[key],b[key],k)};m(s,to)};
     // One leg: hip, knee and ankle in the plane of her side, the ankle put at (tx,ty).
     const leg=(a,b,c,par,ang,ox,oy,tx,ty,bend,foot)=>{const l1=Math.hypot(R(b).x-R(a).x,R(b).y-R(a).y),l2=Math.hypot(R(c).x-R(b).x,R(c).y-R(b).y),dx=tx-ox,dy=ty-oy,d=clamp(Math.hypot(dx,dy),Math.abs(l1-l2)+.012,l1+l2-.002),base=Math.atan2(dy,dx),A=Math.acos(clamp((l1*l1+d*d-l2*l2)/(2*l1*d),-1,1)),w1=base+bend*A,kx=ox+Math.cos(w1)*l1,ky=oy+Math.sin(w1)*l1,w2=Math.atan2(oy+Math.sin(base)*d-ky,ox+Math.cos(base)*d-kx),r1=Math.atan2(R(b).y-R(a).y,R(b).x-R(a).x),r2=Math.atan2(R(c).y-R(b).y,R(c).x-R(b).x);
@@ -177,14 +185,14 @@ window.createResidents=function({THREE,load,lowPower=false}){
       const lash=curled?0:now.lash;for(let i=0;i<6;i++){const b=B['t'+(i+1)];b.rotation.set(0,s.ty[i]+(name==='sit'||curled?.12:.75)*lash*(.4+i*.22)*Math.cos(t*1.3-i*.7)+(curled?0:Math.sin(t*.8-i*.8)*.035),-s.tail[i])}
       if(name!=='sit'&&name!=='curl')B.t1.rotation.z-=0;
       const shut=curled?1:now.shut;blink=damp(blink,shut,16,dt);const live=((t*.23)%1)<.012?1:0,k=Math.max(blink,live,.02);for(const l of lids)l.rotation.z=l.userData.up>0?lerp(.78,-.78,k):PI+lerp(-.86,-.76,k);
-      if(camera){camera.getWorldPosition(feet);const d=feet.distanceTo(cat.getWorldPosition(new THREE.Vector3()));whiskers.material.opacity=clamp(.4*big/Math.max(.4,d),.02,.36);const n=lowPower?(d<5?6:d<10?3:1):d<4.5?14:d<8?9:d<14?5:d<24?2:1;if(n!==shells){shells=n;data.g.instanceCount=n;u.shells.value=n}}
+      if(camera){camera.getWorldPosition(feet);const d=feet.distanceTo(cat.getWorldPosition(new THREE.Vector3()));whiskers.material.opacity=clamp(.4*big/Math.max(.4,d),.02,.36);shed(camera)}
     }
     tick(.001,0,null);data.g.instanceCount=u.shells.value=lowPower?6:14;
     return {mesh,tick,bones:B,poses:POSE,get pose(){return name},dispose(){data.g.dispose();mesh.skeleton.dispose();mesh.material.dispose();eyeMap.dispose()}}}
 
   // ---- the librarian ----
   async function librarian(group,{height=1.1}={}){
-    const data=read(await fetched('librarian')),B=data.bones,mesh=stand(data,'cloth');mesh.name='librarian';mesh.rotation.y=PI;mesh.scale.setScalar(height);group.add(mesh);
+    const data=read(await fetched('librarian')),B=data.bones,mesh=stand(data,'cloth');mesh.name='librarian';coat(mesh,data,()=>1);mesh.rotation.y=PI;mesh.scale.setScalar(height);group.add(mesh);
     const white=iris((c,S)=>{c.fillStyle='#d9d0c2';c.fillRect(0,0,S,S);const g=c.createRadialGradient(S/2,S/2,S*.05,S/2,S/2,S*.27);g.addColorStop(0,'#6d6a52');g.addColorStop(.7,'#5a6350');g.addColorStop(1,'#262a24');c.fillStyle=g;c.beginPath();c.arc(S/2,S/2,S*.27,0,PI*2);c.fill();c.fillStyle='#0a0908';c.beginPath();c.arc(S/2,S/2,S*.115,0,PI*2);c.fill();c.fillStyle='rgba(255,250,240,.8)';c.beginPath();c.arc(S*.58,S*.4,S*.032,0,PI*2);c.fill()});
     const eyeG=new THREE.SphereGeometry(.0128,18,14);{const p=eyeG.attributes.position,uv=eyeG.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,.5+p.getX(i)/.0128*.5,.5+p.getY(i)/.0128*.5)}const eyeM=temper(new THREE.MeshStandardMaterial({map:white,roughness:.3}),1,.6);
     const balls=[-1,1].map(s=>small(eyeG,eyeM,local(B.head,[s*.0305,1.6035,.0735]),B.head));
@@ -210,9 +218,9 @@ window.createResidents=function({THREE,load,lowPower=false}){
 
   // ---- Crusoe, his dog, his goats and Poll (crusoe-island.js builds and steers their old shapes, and calls tick) ----
   // What they share: a coat in shells, eyes, a look towards the reader, and nothing drawn once they are far off.
-  function creature(data,called,parent,{fur=0,near=2,sphere,kind='fur'}){
-    const mesh=stand(data,kind),u=mesh.material.userData.u,at=new THREE.Vector3(),eye=new THREE.Vector3(),bits=[];mesh.name=called;u.long.value=fur;mesh.frustumCulled=true;mesh.boundingSphere=new THREE.Sphere(new THREE.Vector3(...sphere.slice(0,3)),sphere[3]);parent.add(mesh);let shells=0;
-    const shed=camera=>{if(!camera)return 99;camera.getWorldPosition(eye);const d=eye.distanceTo(mesh.localToWorld(at.copy(mesh.boundingSphere.center))),n=kind==='hide'?1:(lowPower?[5,4,2,1]:[8,5,3,1])[d<near?0:d<near*2?1:d<near*4?2:3];if(n!==shells){shells=n;data.g.instanceCount=n;u.shells.value=n}return d};
+  function creature(data,called,parent,{fur=0,near=2,sphere,kind='fur',most=9}){
+    const mesh=stand(data,kind),u=mesh.material.userData.u,eye=new THREE.Vector3(),bits=[];mesh.name=called;u.long.value=fur;mesh.boundingSphere=new THREE.Sphere(new THREE.Vector3(...sphere.slice(0,3)),sphere[3]);parent.add(mesh);
+    const steps=lowPower?[Math.min(4,most),Math.min(3,most),2,1]:[8,5,3,1],shed=coat(mesh,data,d=>kind==='hide'?1:steps[d<near?0:d<near*2?1:d<near*4?2:3]);
     // where the reader is, in the figure's own frame
     const seen=camera=>{camera.getWorldPosition(eye);return mesh.worldToLocal(eye)};
     const eyes=(draw,r,places,bone,{turn=0,lid=null}={})=>{const map=iris(draw,64),g=new THREE.SphereGeometry(r,16,12),p=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,.5+p.getX(i)/r*.5,.5+p.getY(i)/r*.5);const m=temper(new THREE.MeshStandardMaterial({map,roughness:.25}),1,.6);bits.push(map,g,m);return places.map(q=>{const e=small(g,m,local(bone,q),bone);e.rotation.y=Math.sign(q[0])*turn;return e})};
@@ -287,7 +295,7 @@ window.createResidents=function({THREE,load,lowPower=false}){
   // The sea lion at Post Office Bay, who does not wake: she breathes, and now and then a flipper scratches or a dream goes through her.
   async function sealion(group,{tint=null}={}){
     const data=read(await fetched('sealion')),c=data.g.attributes.color.array;if(tint)for(let i=0;i<c.length;i++)c[i]*=tint[i%3];
-    const f=creature(data,'sea-lion',group,{fur:.02,near:2.4,sphere:[0,.18,0,1.15]}),B=f.bones;
+    const f=creature(data,'sea-lion',group,{fur:.02,near:2.4,most:2,sphere:[0,.18,0,1.15]}),B=f.bones;
     function tick(dt,t,camera){f.shed(camera);const b=Math.max(0,Math.sin(t*1.05))**1.6,dream=((t*.043)%1)<.06?Math.sin(t*9):0,itch=((t*.029+.5)%1)<.07?Math.sin(t*11):0;
       B.body.scale.set(1+b*.022,1+b*.045,1);B.chest.scale.set(1+b*.012,1+b*.02,1);B.hips.rotation.y=-.16;B.neck.rotation.set(.02,.34+dream*.012,.1);B.head.rotation.set(-.02+dream*.02,.24,.2);B.foreL.rotation.set(0,itch*.09-.1,-Math.abs(itch)*.1);B.foreR.rotation.set(0,.12,0);B.hindL.rotation.y=.12+itch*.05;B.hindR.rotation.y=-.02}
     tick(.001,0,null);return {...f,tick}}
@@ -301,6 +309,6 @@ window.createResidents=function({THREE,load,lowPower=false}){
   // The marine iguanas, all from one sculpture. list: [x, y, z, yaw, size, tint].
   async function iguanas(group,{list=[]}={}){
     const {g}=read(await fetched('iguana'));g.deleteAttribute('skinIndex');g.deleteAttribute('skinWeight');const m=temper(hide(),1,.6);m.userData.u?.worn&&(m.userData.u.worn.value=0);const mesh=new THREE.InstancedMesh(g,m,list.length),o=new THREE.Object3D(),c=new THREE.Color();
-    list.forEach(([x,y,z,yaw=0,size=1,tint=0xffffff,tip=0],i)=>{o.position.set(x,y,z);o.rotation.set(tip,yaw,0,'YXZ');o.scale.setScalar(size);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,c.set(tint))});mesh.name='iguanas';mesh.raycast=()=>{};mesh.frustumCulled=false;mesh.userData.performanceDynamic=true;group.add(mesh);
+    list.forEach(([x,y,z,yaw=0,size=1,tint=0xffffff,tip=0],i)=>{o.position.set(x,y,z);o.rotation.set(tip,yaw,0,'YXZ');o.scale.setScalar(size);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,c.set(tint))});mesh.name='iguanas';mesh.raycast=()=>{};mesh.userData.performanceDynamic=true;group.add(mesh);
     return {mesh,tick(){},dispose(){g.dispose();m.dispose();mesh.dispose()}}}
   return {clio,kitten,librarian,crusoe,dog,goat,parrot,tortoise,sealion,frog,iguanas,read}};
