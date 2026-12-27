@@ -1,13 +1,22 @@
-# Norfolk Island: Kingston's places, checked (27 December 2026).
-page https://en.wikipedia.org/wiki/HMS_Sirius_(1786)
-page https://en.wikipedia.org/wiki/Phillip_Island_(Norfolk_Island)
-page https://en.wikipedia.org/wiki/Nepean_Island_(Norfolk_Island)
-page https://en.wikipedia.org/wiki/Government_House,_Norfolk_Island
-page https://en.wikivoyage.org/wiki/Norfolk_Island
-page https://en.wikipedia.org/wiki/All_Saints_Church,_Norfolk_Island
-page https://en.wikipedia.org/wiki/Kingston_and_Arthur%27s_Vale_Commemorative_Area
-page https://whc.unesco.org/en/list/1306/
-page https://norfolkislandmuseum.com.au/
-page https://www.norfolkisland.com.au/explore/history/convict-kingston
-page https://www.dcceew.gov.au/parks-heritage/heritage/places/national/norfolk-island
-page https://www.infrastructure.gov.au/territories-regions-cities/territories/norfolk-island/kavha
+# St Helena: Jamestown, Plantation House, the Tomb and Longwood, their roads, buildings and place names (27 December 2026).
+page https://api.openstreetmap.org/api/0.6/map.json?bbox=-5.75,-15.97,-5.71,-15.91
+page https://api.openstreetmap.org/api/0.6/map.json?bbox=-5.71,-15.97,-5.665,-15.91
+page https://en.wikipedia.org/wiki/Jamestown,_Saint_Helena
+page https://en.wikipedia.org/wiki/Longwood_House
+page https://en.wikipedia.org/wiki/Plantation_House,_Saint_Helena
+page https://en.wikipedia.org/wiki/Plantation_House_(Saint_Helena)
+page https://en.wikipedia.org/wiki/Jacob%27s_Ladder,_Saint_Helena
+page https://en.wikipedia.org/wiki/High_Knoll_Fort
+page https://en.wikipedia.org/wiki/The_Briars,_Saint_Helena
+page https://en.wikipedia.org/wiki/Napoleon%27s_tomb,_Saint_Helena
+page https://en.wikipedia.org/wiki/Saint_Helena_plover
+page https://en.wikipedia.org/wiki/Jonathan_(tortoise)
+page http://sainthelenaisland.info/jacobsladder.htm
+page http://sainthelenaisland.info/plantationhouse.htm
+page http://sainthelenaisland.info/highknollfort.htm
+page http://sainthelenaisland.info/heartshapedwaterfall.htm
+page http://sainthelenaisland.info/briars.htm
+page http://sainthelenaisland.info/rupertsvalley.htm
+page http://sainthelenaisland.info/jamestown.htm
+page http://sainthelenaisland.info/longwoodhouse.htm
+page http://sainthelenaisland.info/napoleonstomb.htm
