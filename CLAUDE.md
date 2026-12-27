@@ -684,6 +684,12 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   by a test. The secret is the telescope: looked through, Venus crosses the sun as on 3 June 1769, and Bougainville's
   Voyage Round the World (`tahiti-venus`) is left on the camp table, found for good (`athenaeum-tahiti-venus`; `?venus`).
   A table bottle joins it to Pitcairn (Island bottles): the Bounty sailed from one to the other.
+  Made again by hand on 27 December 2026 (the owner's wish; `tahiti-beach.test.cjs`) with island-camp.js's kit, as the Galápagos and the Faroes were: a fare of
+  round posts, plaited walls and a pandanus roof with mats on its floor, a breadfruit with cut leaves, palms, a carved va'a, tiare, a brass telescope. The view is
+  `assets/pictures/tahiti-view.jpg` (`scripts/tahiti-view.py`, by hand, about three and a half minutes), with Hodges's evening of 1773 in mind; the sea laid flat out to the
+  ring carries the same picture as seen from the middle of the beach, and its sun stands where `SUN` says: change `SUN`, `EYE`, `HORIZON` or the sea's height in both. The
+  telescope now shows its own glass (`eyepiece`): the sun filling it and Venus crossing, hung before whatever is looking (`onBeforeRender`), so a headset sees it too. At the shelf it is
+  built a piece a frame (`byPieces`). The simple shapes are kept only for the older test. No lights added.
   Its sounds (`room-ambience.js`): the lagoon, the reef across the bay (Pitcairn's surf recording, low-passed), the palms,
   birds, a house gecko's chucks (synthesised, `gecko`), and now and then Ute, a Tahitian song from a Mareva record of 1950
   (public domain on Commons, `tahiti-ute.ogg`), far off along the shore. Commons has no usable reef, palm or island birds.
