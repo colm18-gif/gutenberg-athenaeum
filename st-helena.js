@@ -6,7 +6,8 @@
 // the grass, with the island's books, its pictures and the bottle home; the lawn runs out before it, with Jonathan and two
 // other tortoises on it and a bench; all round, painted inside a ring, are the house among its trees, the Norfolk pines,
 // the hills going up into cloud towards Diana's Peak, and to the west, far below, the sea (scripts/st-helena-view.py). Two lights: the hazy sun, and
-// the lamp in the garden room.
+// the lamp in the garden room. Since 27 December 2026 the middle of the island itself is laid round the lawn, to be walked (st-helena-land.js);
+// the painted ring is what is seen until its ground has been fetched.
 //
 // The cards keep to what is attested: found uninhabited by the Portuguese in 1502; the East India Company from 1659;
 // Napoleon's exile from October 1815 to his death at Longwood on 5 May 1821, and his body taken to France in 1840; the
@@ -92,14 +93,15 @@
 
   window.createStHelena=function(options){
     const {placeVisitorsBook=null,THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,
-      bottles=null,showPicture=null,storage=null,search='',figure=()=>null,pictures='assets/pictures/'}=options;
-    // The garden room (open to the north, onto the lawn) and the lawn before it.
-    const ROOM={cx:2600,cz:1500,w:7,d:4.4,h:3},LAWN={w:18,d:12};
+      bottles=null,showPicture=null,storage=null,search='',figure=()=>null,pictures='assets/pictures/',camera=null,ambient=null,low=()=>false,isReducedMotion=()=>false,openCard=null,loadLand=null}=options;
+    // The garden room (open to the north, onto the lawn) and the lawn before it, `LIFT` metres above the sea. The gate to the rest of the
+    // island is in the middle of the lawn's far wall, `GATE` metres to either side.
+    const ROOM={cx:9000,cz:-12000,w:7,d:4.4,h:3},LAWN={w:18,d:12},LIFT=91.25,GATE=1.05;
     const x0=ROOM.cx-ROOM.w/2,x1=ROOM.cx+ROOM.w/2,z0=ROOM.cz-ROOM.d/2,z1=ROOM.cz+ROOM.d/2,lx0=ROOM.cx-LAWN.w/2,lx1=ROOM.cx+LAWN.w/2,lz=z0-LAWN.d;
     const PILLARS=[ROOM.cx-ROOM.w/2+.25,ROOM.cx-1.3,ROOM.cx+1.3,ROOM.cx+ROOM.w/2-.25],BENCH={x:ROOM.cx-5,z:z0-3.2};
     const KEEP=25,R=26,EYE=1.72,HORIZON=.6,PANO=26;
     const wasFound=()=>{try{return storage?.getItem(FOUND_KEY)==='1'||/[?&](jonathan|tortoise)\b/.test(search)}catch(e){return false}};
-    let root=null,craft=null,frameWood=null,gilt=null,flameMat=null,painted=null,time=0,lastNeeded=-1e9,bench=null,benchBook=null,lamp=null,jonathan=null;
+    let fieldWall=null,root=null,craft=null,frameWood=null,gilt=null,flameMat=null,painted=null,time=0,lastNeeded=-1e9,bench=null,benchBook=null,lamp=null,jonathan=null,outside=null,landed=false,chartBoard=null;
     const owned=[],ours=[],books=[],blockers=[],alive=[];
     // Jonathan's place on the lawn, which way he faces, what he is doing, and how long the reader has stood still.
     const jon={x:ROOM.cx+5,z:z0-8.5,yaw:-2.4,mode:'grazing',still:0,last:null,arrived:false};
@@ -121,9 +123,45 @@
     bottles?.add({key:'st-helena',title:'St Helena',label:'ST HELENA',author:'A ship under sail for a steep dark island rising straight out of the sea, green on its tops, with cloud on them.',
       island:[[.09,.055,.05],[.12,.035,.035]],land:0x3e5a36,enter});
 
+    // ---------- the island round it ----------
+    const land=window.createStHelenaLand?.({THREE,player,camera,canvasTexture,at:{x:ROOM.cx,y:-LIFT,z:ROOM.cz},storage,search,showNotice,openCard,playSample,analytics,figure,low,isReducedMotion,...loadLand?{load:loadLand}:{}})||null;
+    // Once its ground has been fetched it is laid a piece a frame, and then the painted ring is put away.
+    function raiseLand(all=false){
+      if(!land||landed||!root||!craft)return;if(!land.ready){land.load();return}
+      if(!land.begun)land.begin(root,craft);else land.next();while(all&&!land.built)land.next();if(!land.built)return;
+      landed=true;outside.visible=false;for(const m of land.marks){interactables.push(m);ours.push(m)}closeRoom();hangGate();hangChart()}
+    const laid=(k,parent,name,stone)=>{const m=k.mesh(parent);m.name='st-helena-'+name;m.raycast=()=>{};if(stone)m.material=[0,1].map(()=>stone);return m};
+    let paleStone=null;const pale=()=>paleStone||=own(new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide,map:craft.sandy.map,color:0x67737f}));
+    // The gate in the lawn's far wall, and what is written on it.
+    function hangGate(){
+      const {cx}=ROOM,g=new THREE.Group();g.position.set(cx,0,lz);root.add(g);const k=craft.kit(),W=0x7d7867;
+      for(const s of [-1,1]){k.plank(s*(GATE+.12),1.5,0,.2,3.1,.2,{colour:W,wear:.005});k.plank(s*(GATE+.12),3.08,0,.28,.07,.28,{colour:0x8a8573,wear:.004})}k.plank(0,2.92,0,GATE*2+.5,.12,.12,{colour:W,wear:.004});
+      // the gate itself, five bars and a brace, folded back against the wall outside
+      for(let i=0;i<5;i++)k.plank(GATE+1.12,.22+i*.21,-.32,1.95,.075,.035,{colour:i%2?0x7d7867:0x878271,wear:.004});for(const e of [.18,2.06])k.plank(GATE+e,.64,-.32,.08,1.15,.045,{colour:W,wear:.004});laid(k,g,'gate');
+      for(const [t,sub,o,yaw] of [['TO THE ISLAND','Jamestown · High Knoll · Longwood',.09,0],['THE GARDEN ROOM','books, and the bottle home',-.09,Math.PI]]){const b=sign(g,t,sub,1.9,.34,0,2.64,o);b.rotation.y=yaw;mark(b,{type:'sthelena-gate',title:yaw?'The garden room':'The way to the rest of the island',author:yaw?'The library’s books about the island, the tortoises’ lawn, and the bottle you came through.':'The road runs past this gate. The signpost across it names the places and how far they are: Jacob’s Ladder goes down to Jamestown, and the other way are Napoleon’s tomb and Longwood. The middle of the island is here at a sixth of its size, so Longwood is a kilometre’s walk.',action:'READ'})}
+      for(const s of [-1,1])block(cx+s*(GATE+.12),lz,.24,.3);block(cx+GATE+1.12,lz-.32,2,.12)}
+    // A chart inside the wall by the gate, with the places found filled in.
+    function hangChart(){
+      const {w:W,h:H,draw:drawn}=land.chart({title:'THE MIDDLE OF ST HELENA',tall:108}),g=new THREE.Group();g.position.set(ROOM.cx+3.6,0,lz+1.25);g.rotation.y=-.42;root.add(g);let ctx=null;const draw=c=>{ctx=c;drawn(c)};
+      const map=own(canvasTexture(draw,W,H)),w=2.3,h2=w*H/W,data={type:'sthelena-chart',title:'A chart of the middle of St Helena',author:'The valleys, the roads, and the places you have found.',action:'LOOK'};
+      mark(add(own(new THREE.PlaneGeometry(w,h2)),std({map,roughness:.95,color:0xb0b2b6}),0,1.5,.04,g),data);const k=craft.kit();for(const s of [-1,1])k.pole([[s*(w/2+.07),-.1,0],[s*(w/2+.07),2.5,0]],.05,{sides:7,colour:0x4b3c2c});for(const y of [1.5-h2/2-.04,1.5+h2/2+.04])k.plank(0,y,0,w+.2,.08,.06,{colour:0x54442f});k.plank(0,1.5,-.005,w+.06,h2+.04,.03,{colour:0x7a6a54});laid(k,g,'chart-board');block(g.position.x,g.position.z,2.1,.9);
+      chartBoard={seen:land.found.length,again(){if(!ctx||this.seen===land.found.length)return;this.seen=land.found.length;draw(ctx);map.needsUpdate=true}}}
+    // The room's outside, which nobody could see until they could walk round it: cut stone in courses, a hipped roof of shingles, and the
+    // lawn's own wall carried on to meet it on either side.
+    function closeRoom(){
+      const {cx,cz,h}=ROOM,r=(k=>(a=0,b=1)=>a+(b-a)*((k=k*16807%2147483647)/2147483647))(1792),k=craft.kit(cx,h/2,cz),T=.35/2,tones=[0x8f9298,0x7d8088,0x9d9fa3,0x70737b],course=.3;
+      const face=(a,b,put)=>{for(let y=-.4,c=0;y<h-.02;y+=course,c++)for(let t=a,i=0;t<b-.02;i++){const l=Math.min(b-t,r(.42,.72)*(i||c%2?1:.6));put(t+l/2,y+course/2,l-.016);t+=l}},stone=()=>({colour:tones[Math.floor(r(0,4))],wear:.009});
+      face(x0-T,x1+T,(x,y,l)=>k.plank(x,y,z1+T+.03,l,course-.016,.08,stone()));for(const [x,s] of [[x0-T,-1],[x1+T,1]])face(z0-T,z1+T,(z,y,l)=>k.plank(x+s*.03,y,z,.08,course-.016,l,stone()));
+      laid(k,root,'outside-walls',pale());
+      const t=craft.kit(cx,h+1,cz),N=craft.noise,o=.5,X0=x0-o,X1=x1+o,Z0=z0-o,Z1=z1+o,y0=h+.36,y1=h+1.95,zm=(Z0+Z1)/2,rx=(X1-X0)/2-(Z1-Z0)/2+.35,rows=15,edge=v=>.045*(1-((v*rows)%1)),slate=(u,v,p,s)=>{const row=Math.floor(v*rows),c=Math.floor(u*40+(row%2)*.5),m=(.74+.42*Math.abs(Math.sin(c*91.7+row*47.3+s)))*((v*rows)%1<.13?.6:1)*(.9+.3*N(p[0]*.7,s,p[2]*.7));return [.15*m,.14*m,.122*m]};
+      for(const [z,s] of [[Z1,1],[Z0,-1]])t.grid(40,rows*2,(u,v)=>[cx+(u*2-1)*((X1-X0)/2+(rx-(X1-X0)/2)*v),y0+(y1-y0)*v+edge(v),z+(zm-z)*v],(u,v,p)=>slate(u,v,p,s),{plain:true});
+      for(const s of [-1,1])t.grid(26,rows*2,(u,v)=>{const x=s>0?X1:X0,z=Z0+(Z1-Z0)*u;return [x+(cx+s*rx-x)*v,y0+(y1-y0)*v+edge(v),z+(zm-z)*v]},(u,v,p)=>slate(u*.65,v,p,s+5),{plain:true});
+      t.pole([[cx-rx,y1+.02,zm],[cx+rx,y1+.02,zm]],.07,{sides:6,colour:0x5d574b,wobble:.02});for(const sx of [-1,1])for(const z of [Z0,Z1])t.pole([[sx>0?X1:X0,y0+.02,z],[cx+sx*rx,y1+.02,zm]],.06,{sides:5,colour:0x5d574b,wobble:.02});laid(t,root,'roof',pale());
+      for(const s of [-1,1]){const a=s<0?lx0:x1+T,b=s<0?x0-T:lx1;root.add(fieldWall((a+b)/2,z0,b-a,true))}}
+
     // ---------- the garden room and the lawn ----------
     function build(){
-      root=new THREE.Group();root.name='st-helena';const {cx,cz,w,d,h}=ROOM;
+      root=new THREE.Group();root.name='st-helena';root.position.y=LIFT;outside=new THREE.Group();outside.name='st-helena-outside';root.add(outside);const {cx,cz,w,d,h}=ROOM;
       const craft0=!!window.createIslandCamp;let k=17;const r=()=>(k=(k*9301+49297)%233280)/233280;
       const grassTex=own(canvasTexture((c,W,H)=>{c.fillStyle='#4f7a3a';c.fillRect(0,0,W,H);for(let i=0;i<1600;i++){c.fillStyle=`rgba(${40+r()*50},${90+r()*60},${30+r()*30},.5)`;c.fillRect(r()*W,r()*H,1.5,3+r()*4)}},256,256));
       grassTex.wrapS=grassTex.wrapT=THREE.RepeatWrapping;grassTex.repeat?.set?.(8,6);
@@ -171,7 +209,7 @@
       if(craft)furnishRoom();
       buildTable(cx,cz+.55,wood);buildLawn(wood,white,r);buildView();
       // The hazy sun, low in the west, and the lamp in the garden room.
-      const sun=new THREE.DirectionalLight(0xfff0d8,1.05);sun.position.set(cx-30,14,cz-10);sun.target.position.set(cx,0,cz-4);root.add(sun);root.add(sun.target);
+      const sun=new THREE.DirectionalLight(0xfff0d8,1.05);sun.position.set(cx-30,14,cz-10);sun.target.position.set(cx,0,cz-4);sun.userData.shines=()=>contains(player.pos.x,player.pos.z);root.add(sun);root.add(sun.target);
       lamp=new THREE.PointLight(0xffd9a0,.7,9,2);lamp.position.set(cx,craft?2.2:2.4,craft?cz-.85:cz+.4);root.add(lamp);
       if(wasFound())leaveBook();
       placeVisitorsBook?.({parent:root,x:cx+2.2,z:cz+1.4,mark,own,rotation:Math.PI,...craft?{wood:std({color:MAHOGANY,roughness:.7})}:{}});
@@ -311,17 +349,17 @@
       const lawn=C.kit(cx,0,zc);lawn.grid(28,20,(u,v)=>{const x=lx0+.1+u*(LAWN.w-.2),z=z0-v*(LAWN.d-.1);return [x,-.012+.01*wave(x*2,z*2),z]},(u,v,p)=>mixed(GREEN,DRY,.32*wave(p[0],p[2])+.25*Math.max(0,1-Math.hypot(p[0]-cx,p[2]-z0)/2.6),1+.12*Math.sin(p[2]*2.6)),{uv:(u,v)=>[u*LAWN.w/2.4,v*LAWN.d/2.4]});
       const grass=lawn.mesh(root,mown);grass.name='st-helena-lawn';grass.raycast=()=>{};
       // The pasture beyond the wall, out to the foot of the painted view, whose colour it takes.
-      const zv=z0-4,field=C.kit(cx,0,zv);field.grid(72,12,(u,v)=>{const a=u*Math.PI*2,q=.01+v*(R-.21);return [cx+Math.cos(a)*q,-.05-.03*Math.sin(v*9),zv+Math.sin(a)*q]},(u,v,p)=>{const t=Math.min(1,Math.max(0,(v-.35)/.6));return mixed(mixed(near,FOOT,.5*wave(p[0],p[2])),FOOT,t,1.85)},{round:true,uv:(u,v)=>[Math.cos(u*Math.PI*2)*v*9,Math.sin(u*Math.PI*2)*v*9]});field.mesh(root,pasture).raycast=()=>{};
+      const zv=z0-4,field=C.kit(cx,0,zv);field.grid(72,12,(u,v)=>{const a=u*Math.PI*2,q=.01+v*(R-.21);return [cx+Math.cos(a)*q,-.05-.03*Math.sin(v*9),zv+Math.sin(a)*q]},(u,v,p)=>{const t=Math.min(1,Math.max(0,(v-.35)/.6));return mixed(mixed(near,FOOT,.5*wave(p[0],p[2])),FOOT,t,1.85)},{round:true,uv:(u,v)=>[Math.cos(u*Math.PI*2)*v*9,Math.sin(u*Math.PI*2)*v*9]});field.mesh(outside,pasture).raycast=()=>{};
       // Tufts: short over the lawn, long against the wall and out in the pasture.
       const tuft=(n,h,spread,low,high)=>{const t=C.kit();for(let i=0;i<n;i++){const a=i*2.4;t.blade([Math.cos(a)*spread*.5,-.01,Math.sin(a)*spread*.5],[Math.cos(a)*(.35+.3*(i%3)),1,Math.sin(a)*(.35+.3*(i%3))],h*(.6+.4*((i*7)%5)/4),h*.055,.22,low,high,1+(h>.2))}return own(t.geometry())};
-      const short=[],long=[],tones=[0xffffff,0xe6e2c0,0xcfd8b4,0xf2e6b8];
+      const short=[],long=[],wild=[],tones=[0xffffff,0xe6e2c0,0xcfd8b4,0xf2e6b8];
       for(let i=0;i<1500;i++)short.push([r(lx0+.35,lx1-.35),0,r(lz+.35,z0-.35),r(0,6.3),0,0,r(.6,1.25),tones[i%4]]);
       for(let i=0;i<150;i++){const t=r(0,LAWN.w+LAWN.d*2),out=r(.18,.42)*(i%3?1:-1),[x,z]=t<LAWN.w?[lx0+t,lz+out]:t<LAWN.w+LAWN.d?[lx0+out,lz+t-LAWN.w]:[lx1-out,lz+t-LAWN.w-LAWN.d];long.push([x,0,z,r(0,6.3),0,0,r(.6,1.15),tones[i%4]])}
-      for(let i=0;i<260;i++){const a=r(0,Math.PI*2),q=r(9,24),x=cx+Math.cos(a)*q,z=zv+Math.sin(a)*q;if(x>lx0-.5&&x<lx1+.5&&z>lz-.5&&z<z1+1)continue;long.push([x,-.06,z,r(0,6.3),0,0,r(.8,1.7),tones[i%4]])}
-      for(const m of [C.many(tuft(7,.085,.07,0x2a4424,0x55703a),short,root,'st-helena-grass'),C.many(tuft(13,.34,.14,0x465c2c,0x7c8a50),long,root,'st-helena-long-grass')])m.raycast=()=>{};
+      for(let i=0;i<260;i++){const a=r(0,Math.PI*2),q=r(9,24),x=cx+Math.cos(a)*q,z=zv+Math.sin(a)*q;if(x>lx0-.5&&x<lx1+.5&&z>lz-.5&&z<z1+1)continue;wild.push([x,-.06,z,r(0,6.3),0,0,r(.8,1.7),tones[i%4]])}
+      const high=tuft(13,.34,.14,0x465c2c,0x7c8a50);for(const m of [C.many(tuft(7,.085,.07,0x2a4424,0x55703a),short,root,'st-helena-grass'),C.many(high,long.filter(l=>Math.abs(l[0]-cx)>GATE||l[2]>lz+1),root,'st-helena-long-grass'),C.many(high,wild,outside,'st-helena-wild-grass')])m.raycast=()=>{};
       // A dry-stone wall, two courses and a cope. Each side is laid from one stone of its own, turned and tipped about, since
       // to shape every stone took half a second.
-      const wall=(x,z,length,along)=>{const w=C.kit();w.stone(0,0,0,1,{squash:1,detail:1,jag:.42,moss:.4,colour:0xb4b6b0});const one=w.mesh(root);root.remove(one);const laid=[],q=new THREE.Quaternion(),e=new THREE.Euler(),m=new THREE.Matrix4(),p=new THREE.Vector3(),sc=new THREE.Vector3(),c=new THREE.Color();
+      const wall=fieldWall=(x,z,length,along)=>{const w=C.kit();w.stone(0,0,0,1,{squash:1,detail:low()?0:1,jag:.42,moss:.4,colour:0xb4b6b0});const one=w.mesh(root);root.remove(one);const laid=[],q=new THREE.Quaternion(),e=new THREE.Euler(),m=new THREE.Matrix4(),p=new THREE.Vector3(),sc=new THREE.Vector3(),c=new THREE.Color();
         const put=(t,y,o,s,squash,long)=>laid.push([t,y,o,s*long,s*squash,s,Math.floor(r(0,4))]);
         for(let c=0;c<2;c++)for(let t=-length/2+.1;t<length/2;t+=r(.27,.37))for(const o of c?[r(-.04,.04)]:[-.09,.1])put(t,.07+c*.15,o+r(-.02,.02),r(.13,.17),.72,1.25);
         for(let t=-length/2+.16;t<length/2;t+=r(.36,.47))put(t,.36+r(-.012,.012),0,r(.19,.225),.32,1.1);
@@ -329,20 +367,21 @@
         // Turned by whole half-turns, so that a stone keeps its long side to the wall, and a little out of true.
         laid.forEach(([t,y,o,a,b_,d,k],i)=>{e.set((k&1)*Math.PI+r(-.12,.12),(k>>1)*Math.PI+r(-.16,.16),r(-.08,.08));q.setFromEuler(e).premultiply(turn);p.set(along?t:o,y-.2,along?o:t);sc.set(a,b_,d);mesh.setMatrixAt(i,m.compose(p,q,sc));mesh.setColorAt(i,c.set(tint[Math.floor(r(0,5))]))});
         mesh.position.set(x,.2,z);mesh.name='st-helena-wall';root.add(mesh);return mesh};
-      const walls=[wall(cx,lz,LAWN.w,true),wall(lx0,zc,LAWN.d,false),wall(lx1,zc,LAWN.d,false)];
+      // (the middle of the far wall stands only until there is a way out through it)
+      const half=LAWN.w/2-GATE-.2;outside.add(wall(cx,lz,GATE*2+.4,true));const walls=[wall(cx-GATE-.2-half/2,lz,half,true),wall(cx+GATE+.2+half/2,lz,half,true),wall(lx0,zc,LAWN.d,false),wall(lx1,zc,LAWN.d,false)];
       // Flax, grown on the island for its fibre for the best part of a century, and agapanthus in flower, outside the way.
       const flax=C.kit();for(let i=0;i<30;i++){const a=i*2.4,l=1.0+.55*((i*7)%11)/10,o=.15+.5*(i/30);flax.blade([Math.cos(a)*.1*(i/30+.3),-.03,Math.sin(a)*.1*(i/30+.3)],[Math.cos(a)*o,1,Math.sin(a)*o],l,.034,.1+.34*(i/30),0x34482a,i%5?0x64784a:0x7a7a50,4)}
       const lily=C.kit();for(let i=0;i<22;i++){const a=i*2.4;lily.blade([Math.cos(a)*.05,-.02,Math.sin(a)*.05],[Math.cos(a)*(.5+.5*(i%3)),1,Math.sin(a)*(.5+.5*(i%3))],.42+.12*(i%4)/3,.017,.42,0x3c4f27,0x6f8446,3)}
       const heads=C.kit();for(const [dx,dz,h] of [[.03,.02,.82],[-.12,.07,.7],[.1,-.11,.74]]){heads.pole([[dx*.3,0,dz*.3],[dx*.7,h*.55,dz*.7],[dx,h,dz]],.007,{sides:5,colour:0x5c7038,wobble:0});for(let i=0;i<34;i++){const y=1-(i+.5)/34*1.55,s=Math.sqrt(Math.max(0,1-y*y)),a=i*2.4,d=[Math.cos(a)*s,y,Math.sin(a)*s],e=[dx+d[0]*.055,h+.02+d[1]*.05,dz+d[2]*.055];heads.blade([dx,h,dz],d,.06,.0022,0,0x6a7a4a,0x6a7a4a,1);for(let j=0;j<3;j++){const b=j*2.1+i;heads.blade(e,[d[0]+Math.cos(b)*.45,d[1]+Math.sin(b*1.7)*.4,d[2]+Math.sin(b)*.45],.036,.0065,-.1,0x5560a8,0x9aa0d8,2)}}}
       const beds=[],blooms=[];for(const [x,z,s] of [[lx0+.55,lz+.55,1],[lx0+.45,lz+4.6,.8],[lx1-.55,lz+.6,1.1],[lx1-.45,lz+5.2,.85],[lx1+.7,lz+2.8,1.05],[lx0-.8,lz+7.5,1.1],[cx-3.4,lz-.7,.9],[cx+2.2,lz-.8,1.05],[lx1+.8,lz+8.6,1],[lx0-.7,lz+2.4,.95]])beds.push([x,0,z,r(0,6.3),0,0,s,tones[beds.length%4]]);
-      for(const side of [lx0+.42,lx1-.42])for(let i=0;i<8;i++)blooms.push([side+r(-.08,.08),0,z0-1-i*1.25-r(0,.4),r(0,6.3),0,0,r(.8,1.15),0xffffff]);for(let i=0;i<5;i++)blooms.push([cx-6+i*2.9+r(-.4,.4),0,lz+.42,r(0,6.3),0,0,r(.8,1.1),0xffffff]);
+      for(const side of [lx0+.42,lx1-.42])for(let i=0;i<8;i++)blooms.push([side+r(-.08,.08),0,z0-1-i*1.25-r(0,.4),r(0,6.3),0,0,r(.8,1.15),0xffffff]);for(let i=0;i<5;i++)if(i!==2)blooms.push([cx-6+i*2.9+r(-.4,.4),0,lz+.42,r(0,6.3),0,0,r(.8,1.1),0xffffff]);
       for(const m of [C.many(own(flax.geometry()),beds,root,'st-helena-flax'),C.many(own(lily.geometry()),blooms,root,'st-helena-agapanthus'),C.many(own(heads.geometry()),blooms,root,'st-helena-flowers')])m.raycast=()=>{};
       C.shade([...beds.map(b=>[b[0],b[2],.5*b[6],.5*b[6],.8]),...blooms.map(b=>[b[0],b[2],.24,.24,.6]),[cx,lz+.22,LAWN.w/2,.3,.8],[lx0+.22,zc,.3,LAWN.d/2,.8],[lx1-.22,zc,.3,LAWN.d/2,.8],[BENCH.x,BENCH.z,1,.42,.8]],root,.012,[.003,.006,.002]);
       // Two Norfolk pines near by, in front of the painted ones: a mast, and tiers of boughs that turn up at their ends.
       const mast=C.kit(cx-11.5,0,lz-4),bough=C.kit();bough.pole([[0,0,0],[.35,-.05,0],[.7,-.03,0],[1,.09,0]],v=>.018*(1-v*.7),{sides:3,colour:0x3c4a30});
       for(let i=0;i<40;i++){const t=.12+.88*i/40,y=t<.7?-.05+.03*(t-.35):-.03+(t-.7)*.4,s=i%2?1:-1;for(const lift of [.5,1.1])bough.blade([t,y,0],[.7,lift,s*(1.15-lift*.45)],.25*(1.15-t*.45),.042,.05,0x2c4228,i%3?0x546e42:0x456038,1)}
       const boughs=[];for(const [x,z,ht] of [[cx-11.5,lz-4,11.5],[cx+12.6,lz-1.5,9.6]]){mast.pole(Array.from({length:9},(_,i)=>[x,-.1+ht*i/8,z]),v=>.17*(1-v)+.02,{sides:8,colour:0x4b4e4c,wobble:.12});const n=Math.round(ht*1.75);for(let i=0;i<n;i++){const t=(i+.4)/n,y=ht*(.13+.86*t),l=ht*.215*Math.pow(1-t,.78)+.2,turn=r(0,6.3);for(let j=0;j<6;j++)boughs.push([x,y+r(-.05,.05),z,turn+j*Math.PI/3+r(-.12,.12),0,0,l*r(.88,1.08),[0xffffff,0xdde2c8,0xc8d0b8][j%3]])}}
-      mast.mesh(root).raycast=()=>{};C.many(own(bough.geometry()),boughs,root,'st-helena-pines').raycast=()=>{};
+      mast.mesh(outside).raycast=()=>{};C.many(own(bough.geometry()),boughs,outside,'st-helena-pines').raycast=()=>{};
       return walls}
     // A bench of weathered teak, slatted, and the garden room's pillars, turned.
     function craftBench(parent){const b=craft.kit(0,.45,0),W=0x8d8270;for(let i=0;i<4;i++)b.plank(0,.45,-.18+i*.12,1.62,.03,.1,{colour:[W,0x857a68,0x968b78,W][i],wear:.004});for(const x of [-.74,.74]){b.plank(x,.22,-.19,.06,.45,.06,{colour:0x7c725f,wear:.004});b.plank(x,.52,.235,.06,1.04,.055,{colour:0x7c725f,wear:.004,pitch:.05});b.plank(x,.66,.02,.075,.03,.5,{colour:W,wear:.004});b.plank(x,.55,-.19,.05,.22,.05,{colour:0x7c725f,wear:.004})}
@@ -367,7 +406,7 @@
     function buildView(){
       const {cx}=ROOM;
       const mist=own(canvasTexture((c,W,H)=>{const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,VIEW_SKY);sky.addColorStop(HORIZON-.01,'#dcd8cc');sky.addColorStop(HORIZON+.02,'#727949');sky.addColorStop(1,'#727949');c.fillStyle=sky;c.fillRect(0,0,W,H)},16,512));
-      const g=new THREE.Group();g.position.set(cx,0,z0-4);root.add(g);
+      const g=new THREE.Group();g.position.set(cx,0,z0-4);outside.add(g);
       const air=own(new THREE.MeshBasicMaterial({map:mist,side:THREE.BackSide,fog:false,color:VIEW_DIM}));
       const ring=add(own(new THREE.CylinderGeometry(R,R,PANO,64,1,true,-Math.PI,Math.PI*2)),air,0,EYE+PANO*(HORIZON-.5),0,g);ring.raycast=()=>{};
       // The picture runs north, east, south, west; the ring is seen from inside, so it is laid on turned about.
@@ -383,10 +422,19 @@
     // ---------- walking ----------
     function onLawn(x,z){return x>lx0&&x<lx1&&z>lz&&z<z0}
     function inRoom(x,z){return x>x0&&x<x1&&z>=z0&&z<z1}
-    function contains(x,z){return x>lx0-.5&&x<lx1+.5&&z>lz-.5&&z<z1+.3}
-    function floorAt(x,z){return contains(x,z)?0:null}
+    const garden=(x,z)=>x>lx0-.5&&x<lx1+.5&&z>lz-.5&&z<z1+.3,atGate=(x,rad)=>Math.abs(x-ROOM.cx)<GATE-rad+.1;
+    function contains(x,z){return landed?land.onLand(x-ROOM.cx,z-ROOM.cz):garden(x,z)}
+    // (the lawn is level, and the ground is laid a hand's breadth under it)
+    const onLevel=(x,z)=>x>lx0-.3&&x<lx1+.3&&z>lz-.2&&(z<z0+.2||x>x0-.3&&x<x1+.3&&z<z1+.3);
+    function floorAt(x,z){return !contains(x,z)?null:!landed||onLevel(x,z)?LIFT:Math.max(.05,land.floorAt(x-ROOM.cx,z-ROOM.cz))}
     function allowed(x,z){
       if(!contains(x,z))return false;const rad=player.radius||.42;
+      if(landed){
+        const clear=()=>!blockers.some(b=>x+rad>b.minX&&x-rad<b.maxX&&z+rad>b.minZ&&z-rad<b.maxZ);
+        if(z>lz-1&&z<lz+1&&atGate(x,rad))return true;
+        // Outside the wall, and outside the room: anywhere on the island that can be walked.
+        const hits=(a,b,c,d)=>x+rad>a&&x-rad<b&&z+rad>c&&z-rad<d;if(!hits(lx0-.2,lx1+.2,lz-.2,z0+.2)&&!hits(x0-.3,x1+.3,z0,z1+.3))return clear()&&land.open(x-ROOM.cx,z-ROOM.cz,rad);
+        if(z<lz||x<lx0||x>lx1||z>z0&&(x<x0||x>x1))return false}
       if(z<z0){if(x-rad<lx0+.2||x+rad>lx1-.2||z-rad<lz+.2)return false;if(Math.hypot(x-jon.x,z-jon.z)<.85+rad*.6)return false}
       else if(x-rad<x0+.2||x+rad>x1-.2||z+rad>z1-.2)return false;
       return !blockers.some(b=>x+rad>b.minX&&x-rad<b.maxX&&z+rad>b.minZ&&z-rad<b.maxZ)}
@@ -413,12 +461,15 @@
 
     // ---------- doing things ----------
     function enter(){
-      activate();move(ROOM.cx,ROOM.cz-.6,Math.PI);playSample?.('pageTurn',.35,.6);
-      showNotice('St Helena, on a misty afternoon: a garden room at the edge of the lawn of Plantation House, the governor’s house, in the green hills in the middle of the island. Out on the grass, the tortoises. The bottle you came through is on the table, to take you back.',14);
+      activate();raiseLand(true);move(ROOM.cx,ROOM.cz-.7,0);playSample?.('pageTurn',.35,.6);
+      showNotice('St Helena, on a misty afternoon: a garden room at the edge of the lawn of Plantation House, the governor’s house, in the green hills in the middle of the island. Out on the grass, the tortoises; and beyond the gate straight ahead the island itself, from Jamestown to Longwood, to walk at a sixth of its size. The signpost across the road shows the ways. The bottle you came through is on the table behind you, to take you back.',17);
       analytics?.track('Room Explored',{room:'st-helena'})}
     function leave(){const p=bottles?.standBefore?.('st-helena')||{x:1701,z:-2,yaw:-Math.PI/2};move(p.x,p.z,p.yaw);playSample?.('pageTurn',.35,.6);showNotice('The Long Corridor again, and the bottle back on its shelf.',4)}
     function interact(object){
-      const data=object?.userData;if(!data||typeof data.type!=='string'||!data.type.startsWith('sthelena-'))return false;
+      const data=object?.userData;if(land?.interact(object))return true;if(!data||typeof data.type!=='string'||!data.type.startsWith('sthelena-'))return false;
+      if(data.type==='sthelena-gate'){showNotice(`${data.title}: ${data.author}`,12);return true}
+      if(data.type==='sthelena-chart'){const found=land.found,left=land.names.length-found.length,text=`St Helena is about seventeen kilometres long. This is the middle of it, about seven kilometres by five and a half, set out at a sixth of its size and in its true proportions; the rest is there to be looked at. ${found.length?`You have found ${found.map(k=>land.places[k][0]).join(', ')}.`:'You have not yet found any of the places on it.'} ${left?`There ${left===1?'is one':`are ${left}`} still to find: the signposts name them.`:'You have found them all.'} The coast, the valleys, the roads and the great buildings are where they are. There are far fewer houses than there should be, each larger than it should be, and Jamestown’s streets were lined with houses by the library.`,credit='Heights from the Copernicus DEM: © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. Coast, roads, walls, houses and names © OpenStreetMap contributors, under the Open Database License.';
+        if(openCard)openCard({kicker:'ST HELENA',title:'A chart of the middle of the island',text:`${text}\n\n${credit}`,url:'https://www.openstreetmap.org/copyright'});else showNotice(`${text} ${credit}`,18);return true}
       if(data.type==='sthelena-exit'){leave();return true}
       if(data.type==='sthelena-picture'){const p=PICTURES[data.picture];if(showPicture)showPicture({kicker:'ST HELENA',title:p.title,src:`${pictures}${p.file}.jpg`,caption:data.author,credit:p.credit});else showNotice(`${p.title}: ${data.author}`,12);return true}
       if(data.type==='sthelena-jonathan'){showNotice(`${data.title}: ${data.author}`,16);return true}
@@ -427,9 +478,9 @@
       return false}
 
     // ---------- lifecycle ----------
-    function activate(){if(!root)build();lastNeeded=time}
+    function activate(){land?.load();if(!root)build();lastNeeded=time}
     function unload(){
-      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;bench=null;benchBook=null;lamp=null;jonathan=null;craft=null;frameWood=null;gilt=null;flameMat=null;painted=null;
+      if(!root)return;land?.end();landed=false;outside=null;chartBoard=null;fieldWall=null;paleStone=null;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;bench=null;benchBook=null;lamp=null;jonathan=null;craft=null;frameWood=null;gilt=null;flameMat=null;painted=null;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;alive.length=0;books.length=0;blockers.length=0}
     function update(t){
@@ -437,11 +488,13 @@
       const dt=Math.min(.1,Math.max(0,t-time));time=t;const inside=contains(player.pos.x,player.pos.z),bay=bottles?.bay,near=!!bay&&bottles.wants?.('st-helena')!==false&&Math.hypot(player.pos.x-bay.x,player.pos.z-bay.z)<3.2;
       if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate();
       else if(root&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==b.userData.home.parent))unload();
-      if(!inside||!root)return;
+      if(!root)return;raiseLand();if(!inside)return;if(landed){land.tick(t,dt,{scene,ambient});chartBoard?.again()}
       tend(dt);
       if(jonathan){jonathan.position.set(jon.x,0,jon.z);jonathan.rotation.y=jon.yaw;const neck=jonathan.userData.neck;if(neck)neck.rotation.x=jon.mode==='grazing'?.35+.12*Math.sin(t*.8):jon.mode==='arrived'?-.25:0}
-      for(const f of alive)f.tick(t,dt)}
-    return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,catalogue,room:ROOM,lawn:LAWN,bench:BENCH,groups:GROUPS,own:OWN,quotes:QUOTES,sources:SOURCES,cards:CARDS,pictures:PICTURES,sentinel:SENTINEL,jonathan:jon,
+      if(!landed||Math.hypot(player.pos.x-ROOM.cx,player.pos.z-ROOM.cz)<45)for(const f of alive)f.tick(t,dt)}
+    // Under the open sky the camera must see to the far side of the island; the room's flags ring, and the grass does not.
+    const sight=(x,z)=>landed&&contains(x,z)?2900:0,surfaceAt=(x,z)=>inRoom(x,z)?'stone':'carpet';
+    return {contains,floorAt,allowed,sight,surfaceAt,land,raiseLand,lift:LIFT,gate:GATE,get landed(){return landed},interact,update,enter,leave,activate,unload,catalogue,room:ROOM,lawn:LAWN,bench:BENCH,groups:GROUPS,own:OWN,quotes:QUOTES,sources:SOURCES,cards:CARDS,pictures:PICTURES,sentinel:SENTINEL,jonathan:jon,
       get built(){return !!root},get books(){return books.slice()},get found(){return wasFound()},zoneAt:(x,z)=>contains(x,z)?'st-helena':null,inRoom,onLawn};
   };
 })();

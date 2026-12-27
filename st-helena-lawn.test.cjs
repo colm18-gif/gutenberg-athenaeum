@@ -5,7 +5,7 @@ const THREE=require('./vendor/three@0.160.1/build/three.min.js');
 const read=f=>fs.readFileSync(f,'utf8');
 function island(){
   const context={window:{},Math,Object,Array,Number,String,Set,Date,Map,Float64Array,console};vm.createContext(context);for(const f of ['island-camp.js','st-helena.js'])vm.runInContext(read(f),context);
-  const scene=new THREE.Scene(),player={pos:new THREE.Vector3(2600,0,1499),radius:.42},interactables=[],seats=[],figures=[],m=()=>new THREE.MeshStandardMaterial();
+  const scene=new THREE.Scene(),player={pos:new THREE.Vector3(9000,0,-12000.7),radius:.42},interactables=[],seats=[],figures=[],m=()=>new THREE.MeshStandardMaterial();
   const three=new Proxy(THREE,{get:(t,k)=>k==='TextureLoader'?class{load(src){loaded.push(src)}}:t[k]}),loaded=[];
   const r=context.window.createStHelena({THREE:three,scene,MAT:{darkWood:m()},player,interactables,canvasTexture:()=>new THREE.Texture(),showNotice(){},move:(x,z)=>player.pos.set(x,0,z),bookMaterial:m,findBook:id=>({id,title:'Book '+id}),
     registerSeat:(parts,g,at,yaw,data)=>seats.push({parts,data}),figure:(kind,group)=>{const f={ticks:0,tick(){f.ticks++},dispose(){f.gone=true}};figures.push(f);return f}});
@@ -23,7 +23,7 @@ test('the lawn is grown, not boxed: grass, wall, flax, flowers and pines, light 
 });
 test('nothing that grows stands in the reader’s way, and the wall answers with the house’s card',()=>{
   const h=island(),{cx}=h.r.room,m=new THREE.Matrix4(),p=new THREE.Vector3();for(const n of ['st-helena-flax','st-helena-flowers','st-helena-pines']){const o=find(h.scene,n);for(let i=0;i<o.count;i++){o.getMatrixAt(i,m);p.setFromMatrixPosition(m);assert.ok(!h.r.allowed(p.x,p.z),`${n} at ${p.x-cx}, ${p.z}`)}}
-  const walls=h.interactables.filter(o=>o.userData.key==='plantation'&&o.position.y<.5);assert.equal(walls.length,3);assert.equal(h.seats.length,3);assert.ok(h.seats.some(s=>s.parts.some(o=>o.name==='st-helena-bench')));
+  const walls=h.interactables.filter(o=>o.userData.key==='plantation'&&o.position.y<.5);assert.equal(walls.length,4,'the far wall is in two, either side of the gate');assert.equal(h.seats.length,3);assert.ok(h.seats.some(s=>s.parts.some(o=>o.name==='st-helena-bench')));
 });
 test('the garden room is furnished by hand: cases, table, chairs, panelling, and brass plates that can be read',()=>{
   const h=island(),{cx,cz}=h.r.room,count={};h.scene.traverse(o=>{if(o.name)count[o.name]=(count[o.name]||0)+1});

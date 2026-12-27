@@ -272,7 +272,7 @@ window.createResidents=function({THREE,load,lowPower=false}){
   function saddled(g){const p=g.attributes.position,k=g.attributes.fur.array,s=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t)};g.setAttribute('rest',p.clone());for(let i=0;i<p.count;i++){if(k[i*2+1]!==1)continue;const x=p.getX(i),y=p.getY(i),z=p.getZ(i),f=s(-.12,.6,z),u=s(.33,.48,y);p.setXYZ(i,x*(1-.24*f*u)*(1-.05*u),y+.23*f*f*u-.05*s(.05,-.6,z)*u,z+.035*f*u)}
     const kept=g.attributes.normal.clone(),flat=new THREE.BufferGeometry();flat.setIndex(g.index);flat.setAttribute('position',p);flat.computeVertexNormals();const n=flat.attributes.normal;for(let i=0;i<p.count;i++)if(k[i*2+1]===1)kept.setXYZ(i,n.getX(i),n.getY(i),n.getZ(i));g.setAttribute('normal',kept)}
   async function tortoise(group,{now=()=>'grazing',old=false,tint=null,since=0,saddle=false}={}){
-    const data=read(await fetched('tortoise'));if(tint){const c=data.g.attributes.color.array,k=data.g.attributes.fur.array;for(let i=0;i<k.length/2;i++)if(saddle||k[i*2+1]===1)for(let a=0;a<3;a++)c[i*3+a]*=tint[a]}
+    const data=read(await fetched(lowPower?'tortoise-light':'tortoise'));if(tint){const c=data.g.attributes.color.array,k=data.g.attributes.fur.array;for(let i=0;i<k.length/2;i++)if(saddle||k[i*2+1]===1)for(let a=0;a<3;a++)c[i*3+a]*=tint[a]}
     if(saddle)saddled(data.g);const tall=saddle?.075:0;
     const f=creature(data,old?'jonathan':'tortoise',group,{kind:'hide',sphere:[0,.42,.1,1.05]}),B=f.bones,v=new THREE.Vector3(),R=n=>B[n].userData.rest;f.mesh.material.userData.u.worn.value=old?.95:.25;
     const balls=f.eyes(old?ball('#1d1813','#2a251f','#57564e',.27,.46):ball('#1d1510','#0d0907','#33241a',.24,.44),.0142,[[-.0515,.464,.908],[.0515,.464,.908]],B.head,{turn:1.2});

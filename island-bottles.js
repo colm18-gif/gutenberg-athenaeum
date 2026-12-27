@@ -53,7 +53,7 @@
         author:'A ship under sail back to Pitcairn, the island the Morayshire’s people left in 1856; within a few years some of their families had sailed home again. Look in, and you are in the square at Adamstown.',
         arrive:'Norfolk Island: a house on Quality Row at Kingston, where the Morayshire brought the Pitcairners in 1856. The bottle at the near side of the table sails back to Pitcairn.'}]},
     {key:'sthelena-tristan',ends:[
-      {place:'sthelena',name:'St Helena',bottle:{x:2599.9,y:.785,z:1500.41,yaw:Math.PI,table:true},stand:{x:2599.9,z:1499.25,yaw:Math.PI},
+      {place:'sthelena',name:'St Helena',bottle:{x:8999.9,y:92.035,z:-11999.59,yaw:Math.PI,table:true},stand:{x:8999.9,y:91.25,z:-12000.75,yaw:Math.PI},
         label:'TRISTAN DA CUNHA',sub:'far to the south',land:0x4a5a3a,island:[[.1,.07,.09]],
         author:'A ship under sail for Tristan da Cunha, far to the south: St Helena, Ascension and Tristan da Cunha are one British overseas territory, and women from St Helena went out to make their lives there in 1827. Look in, and you are in a cottage in the Settlement.',
         arrive:'St Helena: the lawn of Plantation House on a misty afternoon. The bottle at the front of the table sails for Tristan da Cunha; the one behind it, to the Long Corridor.'},

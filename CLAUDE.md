@@ -617,7 +617,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   arguments are the height tile, OpenStreetMap's data and a folder for previews) makes `assets/tristan`; bump `?v=` in tristan-land.js after. The heights, coast, tracks and walls are the
   survey's; of 571 houses 112 are kept, as at this size they would touch; the harbour's basin, the trees' places and the spur to the lookout were shaped by the script. Ten places (`athenaeum-tristan-places`), a
   test walks to each. The sheep are one sculpture (`sheep.mjs`, `flock` in residents.js), drawn a company at a time.
-- St Helena (`st-helena.js`, the garden room x 2600, z 1500, the lawn to its north; `?room=st-helena`, `sthelena`,
+- St Helena (`st-helena.js`, the garden room x 9000, z −12000, the lawn to its north; `?room=st-helena`, `sthelena`,
   `jonathan`, `tortoise`, `longwood`, `saints`): the fourth bottle (the owner's choice, 20 November 2026: a place whose
   people would be surprised to be in the library). The lawn of Plantation House, the governor's house, on a misty
   afternoon: a small stone garden room the library has put at the lawn's edge, open to the grass on four pillars, with the
@@ -632,6 +632,15 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   tortoise's pace (`PACE`); the first time he arrives Lawrence's Tortoises (`st-helena-jonathan`) is on the bench, found
   for good (`athenaeum-sthelena-jonathan`; `?jonathan`). Slocum slept in Plantation House's haunted west room in 1898. Over the table, between Jacob's Ladder and the island from space, hangs a drawn cutting of The Sentinel's page of letters of 3 December 2026 (Vol. 15, Issue 36), which printed the librarian's letter about the room (card `sentinel`; it names the paper, not its editor). The frame shows the letter as printed, cropped from the paper's PDF to the librarian's own letter only (`SENTINEL`, `assets/pictures/sthelena-sentinel.jpg` and `-wall.jpg`; not in `PICTURES`, which are public domain), and READ THE LETTER opens it in the picture card.
   Every quotation (`QUOTES`, `SOURCES`) is checked by a test.
+  The middle of the island is there to be walked (27 December 2026, the owner's wish, after Norfolk; `st-helena-land.js`, `st-helena-land.test.cjs`): from Jamestown and
+  Rupert's Bay up to Plantation House, High Knoll and St Paul's, and over by the tomb to Longwood and Deadwood, a sixth of its real size, with the rest of the island behind. The garden room moved
+  for it to x 9000, z −12000, lifted to `LIFT` 91.25, by the Tortoise Corner of Plantation's paddock; north is −z. A reader arrives facing north over the lawn at a gate in its far wall (`hangGate`), with the
+  signpost seen through it and a chart beside it: keep them the first things seen. Until the ground is laid, or if it cannot be fetched, the painted ring and the whole wall (`outside`) stand; the room's back and
+  roof (`closeRoom`) are made with the land. `scripts/st-helena-land.py` (by hand, about 15 s; a Copernicus tile, OpenStreetMap's data, a folder for previews and the tile to the south) makes `assets/st-helena`; bump
+  `?v=` in st-helena-land.js after. Coast, heights, roads, walls, the great buildings and the wind turbines are the survey's; 551 of 2,478 houses are kept, larger than life; the rows along Jamestown's streets, the houses' looks,
+  the even slope under Jacob's Ladder and the cliff of the Heart Shaped Waterfall (the survey has it as a slope) are the library's. Fourteen places (`athenaeum-sthelena-places`), a test walks to each and down the Ladder. Its
+  pine, flax, masonry and way of building are Norfolk's (`createNorfolkLand.parts`). For so many houses island-land.js took `simple`: those far from the reader are plain shapes, the nearest are in full (`homes` metres).
+  The script paints roads from their own lines, not the four-metre squares, or footpaths vanish. Phones are given a lighter tortoise (`make.mjs tortoise 1.7`, `tortoise-light.bin.gz`): make both again after a change.
 - Norfolk Island (`norfolk-island.js`, the house x 9000, z −9000, its verandah to the south; `?room=norfolk`,
   `norfolk-island`, `kingston`, `sirius`, `morayshire`): the fifth bottle, Pitcairn's sequel. A room in a stone house of
   Quality Row at Kingston on an autumn evening, its south wall a doorway between two sash windows onto a verandah (posts,
