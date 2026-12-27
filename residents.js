@@ -6,7 +6,7 @@
 window.createResidents=function({THREE,load,lowPower=false}){
   const {MathUtils:{damp,clamp,lerp}}=THREE,PI=Math.PI;
   const kept=new Map(),fetched=name=>{if(!kept.has(name))kept.set(name,load(name).catch(e=>{kept.delete(name);throw e}));return kept.get(name)};
-  load=load||(async name=>{const r=await fetch(`assets/figures/${name}.bin.gz?v=8`);if(!r.ok)throw Error(`${name}: ${r.status}`);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()});
+  load=load||(async name=>{const r=await fetch(`assets/figures/${name}.bin.gz?v=9`);if(!r.ok)throw Error(`${name}: ${r.status}`);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()});
   function read(buffer){
     const len=new DataView(buffer).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,4,len))),n=h.n,B=new Uint8Array(buffer,4+len);let o=0;
     const words=m=>{const a=new Uint32Array(m);let v=0;for(let i=0;i<m;i++){v=(v+B[o+i]+(B[o+m+i]<<8))&65535;a[i]=v}o+=m*2;return a},bytes=()=>{const a=B.subarray(o,o+n);o+=n;return a};
@@ -368,4 +368,8 @@ window.createResidents=function({THREE,load,lowPower=false}){
     const {g}=read(await fetched(kind));for(const k of ['skinIndex','skinWeight','fur','comb'])g.deleteAttribute(k);const mesh=new THREE.InstancedMesh(g,material,list.length),o=new THREE.Object3D(),c=new THREE.Color();
     list.forEach(([x,y,z,yaw=0,size=1,light=1],i)=>{o.position.set(x,y-.02,z);o.rotation.set(0,yaw,0);o.scale.setScalar(size);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,c.setRGB(light,light,light))});mesh.computeBoundingSphere();mesh.name='flock';mesh.raycast=()=>{};mesh.userData.performanceDynamic=true;group.add(mesh);
     return {mesh,tick(){},dispose(){g.dispose();mesh.dispose()}}}
-  return {flock,clio,kitten,librarian,crusoe,dog,goat,parrot,tortoise,sealion,frog,rabbit,velveteen,realrabbit,iguanas,read}};
+  // Something carved or cast, which never moves: the wax bust of Holmes. One still mesh in the material given; `answers` lets the reader's look find it.
+  async function statue(group,{name,material,gone=()=>false}={}){
+    const {g}=read(await fetched(name));if(gone()){g.dispose();return null}const still=new THREE.BufferGeometry();still.setIndex(g.index);for(const k of ['position','normal','color'])still.setAttribute(k,g.attributes[k]);still.computeBoundingSphere();still.computeBoundingBox();
+    const mesh=new THREE.Mesh(still,material);mesh.name='statue-'+name;group.add(mesh);return mesh}
+  return {flock,statue,clio,kitten,librarian,crusoe,dog,goat,parrot,tortoise,sealion,frog,rabbit,velveteen,realrabbit,iguanas,read}};
