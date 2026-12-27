@@ -34,7 +34,7 @@
         author:'A little ship under sail for Ireland, and a green island ahead with no smoke over it. Look in, and you are in the Irish Room, by the turf fire.',
         arrive:'Montserrat, at night: a timber house in the north of the island, and to the south the Soufrière Hills, their dome glowing. The bottle on the little shelf in the corner sails back to the Irish Room; the one on the table, to the Long Corridor.'}]},
     {key:'norfolk-australian',ends:[
-      {place:'norfolk',name:'Norfolk Island',bottle:{x:2600,y:1.2,z:1797.66,yaw:0,shelf:true},stand:{x:2600,z:1798.6,yaw:0},
+      {place:'norfolk',name:'Norfolk Island',bottle:{x:9000,y:9.2,z:-9002.34,yaw:0,shelf:true},stand:{x:9000,y:8,z:-9001.4,yaw:0},
         label:'THE AUSTRALIAN ROOM',sub:'at the Antipodes',land:0x8a7a4a,island:[[.07,.06,.025],[.12,.06,.02]],
         author:'A ship under sail for the coast of New South Wales: Norfolk Island’s first settlement was made from Sydney in 1788, and it has been an Australian territory since 1914. Look in, and you are in the Australian Room at the Antipodes.',
         arrive:'Norfolk Island: a house on Quality Row at Kingston, on an autumn evening. The bottle on the north wall sails back to the Australian Room; the one on the table, to the Long Corridor.'},
@@ -48,7 +48,7 @@
         label:'NORFOLK ISLAND',sub:'the voyage of 1856',land:0x2f5a34,island:[[.08,.04,.04],[.1,.012,.09],[.13,.012,.08]],
         author:'The Morayshire under sail for Norfolk Island, as she sailed in 1856 with all of Pitcairn’s people aboard. Look in, and you are at Kingston, where she brought them.',
         arrive:'Pitcairn Island, at dawn: the square at Adamstown. The bottle at the west end of the hall table sails for Norfolk Island, as the islanders did in 1856; the one at the east end, to the Long Corridor.'},
-      {place:'norfolk',name:'Norfolk Island',bottle:{x:2599.9,y:.785,z:1799.84,yaw:0,table:true},stand:{x:2599.9,z:1801.0,yaw:0},
+      {place:'norfolk',name:'Norfolk Island',bottle:{x:8999.9,y:8.785,z:-9000.16,yaw:0,table:true},stand:{x:8999.9,y:8,z:-8999,yaw:0},
         label:'PITCAIRN ISLAND',sub:'whence they came',land:0x3f6b35,island:[[.1,.05,.07],[.13,.035,.05]],
         author:'A ship under sail back to Pitcairn, the island the Morayshire’s people left in 1856; within a few years some of their families had sailed home again. Look in, and you are in the square at Adamstown.',
         arrive:'Norfolk Island: a house on Quality Row at Kingston, where the Morayshire brought the Pitcairners in 1856. The bottle at the near side of the table sails back to Pitcairn.'}]},

@@ -13,6 +13,9 @@
 // against the library's own texts by a test: Hunter, the Sirius's captain; King's journal with his; the chaplain Johnson;
 // Rosalind Young of Pitcairn; and Clarke's novel, whose chaplain lands at Kingston.
 //
+// Since 27 December 2026 Kingston itself is laid round the house, to be walked (norfolk-land.js); the painted view is what is seen until its
+// ground has been fetched, or if it cannot be. The reef is then looked at from the beach, and the book left there.
+//
 // The secret is the reef. The tide goes out and comes in, and at low water the reef off Slaughter Bay lies bare; look at
 // it then, and the Sirius is there, as George Raper painted her. Tench's Complete Account, in which the
 // news of her loss reaches Sydney, is then on the verandah's table (shelf `norfolk-sirius`), found for good
@@ -48,13 +51,13 @@
     sign:['Norfolk Island','A green island of about thirty-five square kilometres in the south-western Pacific, some fourteen hundred kilometres east of Australia. About two thousand people live there, many of them descended from the Bounty’s mutineers and the Tahitians who came with them to Pitcairn, and they have a language of their own, Norf’k. It is an external territory of Australia.'],
     cook:['1774','Cook came on the island in October 1774, on his second voyage, and found it uninhabited, though Polynesian voyagers had lived there centuries before. He named it for the Duchess of Norfolk, and reported its tall pines and its flax, which the navy wanted for masts and sails.'],
     first:['6 March 1788','A few weeks after the First Fleet reached Sydney, Lieutenant Philip Gidley King landed on Norfolk Island on 6 March 1788 with a small party of free men and convicts to settle it, as the colony’s first offshoot. It never had a harbour: ships lay off, and boats went in through the surf, '+'and Hunter wrote of the island, '+`${q('surf')}. The first settlement was given up in 1814.`],
-    sirius:['The Sirius',`HMS Sirius, flagship of the First Fleet, was wrecked here on 19 March 1790, landing people and stores in Sydney Bay, the bay below this verandah: ${q('struck')}, her captain, John Hunter, wrote. ${q('masts')}. All were got ashore along a rope through the surf, and stranded on the island for most of a year. In Sydney, Tench wrote, ${q('news')}. ${q('saved')}`],
+    sirius:['The Sirius',`HMS Sirius, flagship of the First Fleet, was wrecked here on 19 March 1790, landing people and stores in Sydney Bay, the bay beyond the common: ${q('struck')}, her captain, John Hunter, wrote. ${q('masts')}. All were got ashore along a rope through the surf, and stranded on the island for most of a year. In Sydney, Tench wrote, ${q('news')}. ${q('saved')}`],
     second:['The second settlement','From 1825 to 1855 Norfolk Island was a prison for convicts already convicted again in the colonies: a place of hard labour and harsh punishment, meant to be feared. Most of the stone buildings of Kingston are from these years. In Marcus Clarke’s novel, its chaplain lands here: '+`${q('banishment')} ${q('wild')}.`],
     pitcairners:['8 June 1856',`By the 1850s Pitcairn could no longer hold its people, and the British government offered them Norfolk Island, ${q('penal')}, Rosalind Young of Pitcairn wrote. The whole community, nearly two hundred people, sailed in the Morayshire. Leaving, ${q('rock')}. ${q('arrived')}. They were given the convicts’ houses at first. Some went home to Pitcairn in 1858 and 1864; most stayed. The day is still kept every year as Bounty Day.`],
     kingston:['Kingston','The settlement on the south coast: the Georgian houses of Quality Row, built by convicts for the officers, the barracks, the gaol, the commissariat store, and the pier. Since 2010 it has been a World Heritage site, one of the Australian Convict Sites.'],
     pine:['The Norfolk Island pine',`A tall, level-branched tree found growing wild nowhere else, now planted on coasts all over the world. In Clarke’s novel, ${q('pine')}.`],
     johnson:['The chaplain',`Richard Johnson, chaplain to the colony, wrote an address in 1792 to all the people of Port Jackson and Norfolk Island, ${q('unhappy')}.`],
-    verandah:['The verandah','It looks south over the lawns of Kingston and the pines to Slaughter Bay, its reef, and Nepean and Phillip Islands beyond. At low water the reef comes out of the sea.'],
+    verandah:['The verandah','It looks south over the lawns of Kingston and its pines. Slaughter Bay lies beyond them, to the right, and the reef along its edge comes out of the sea at low water.'],
     reef:['The reef','The reef off Slaughter Bay, where the Sirius struck in 1790. The tide comes and goes over it.'],
     sirius_picture:['The loss of the Sirius','George Raper, a midshipman of the Sirius, painted her on the reef where she was lost, off Norfolk Island, on 19 March 1790.'],
     convicts:['The convict establishment, 1848','Kingston in the years of the second settlement: the prisoners’ barracks, the walls and the buildings along the shore.'],
@@ -80,13 +83,14 @@
 
   window.createNorfolkIsland=function(options){
     const {placeVisitorsBook=null,THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,
-      bottles=null,showPicture=null,storage=null,search='',pictures='assets/pictures/'}=options;
-    // The room (its south wall open on the verandah) and the verandah south of it.
-    const ROOM={cx:2600,cz:1800,w:8,d:5,h:3.2},VER=3.2;
+      bottles=null,showPicture=null,storage=null,search='',pictures='assets/pictures/',figure=null,camera=null,ambient=null,low=()=>false,isReducedMotion=()=>false,openCard=null,loadLand=null}=options;
+    // The room (its south wall open on the verandah) and the verandah south of it. Kingston is laid round the house (norfolk-land.js), which
+    // stands `LIFT` metres above the sea; the gate is in the garden's wall, `GATE` metres to either side of the middle.
+    const ROOM={cx:9000,cz:-9000,w:8,d:5,h:3.2},VER=3.2,LIFT=8,GATE=1,STEP=.85,YARD=10;
     const x0=ROOM.cx-ROOM.w/2,x1=ROOM.cx+ROOM.w/2,z0=ROOM.cz-ROOM.d/2,z1=ROOM.cz+ROOM.d/2,zv=z1+VER;
     const DOOR={x:ROOM.cx,w:2.2},KEEP=25,R=26,EYE=1.72,HORIZON=.6,PANO=26;
     const wasFound=()=>{try{return storage?.getItem(FOUND_KEY)==='1'||/[?&](sirius|reef)\b/.test(search)}catch(e){return false}};
-    let root=null,time=0,lastNeeded=-1e9,table=null,tableBook=null,lamp=null,water=null,ship=null,shipShow=0,craft=null,pending=[],reefs=null;
+    let root=null,time=0,lastNeeded=-1e9,table=null,tableBook=null,lamp=null,water=null,ship=null,shipShow=0,craft=null,pending=[],reefs=null,landed=false,outside=null,chartBoard=null;const EYES=[0,0];
     const owned=[],ours=[],books=[],blockers=[];
     const own=thing=>{owned.push(thing);return thing};
     const std=params=>own(new THREE.MeshStandardMaterial(params));
@@ -110,6 +114,52 @@
     bottles?.add({key:'norfolk',title:'Norfolk Island',label:'NORFOLK ISLAND',author:'A ship under sail for a low green island with a line of tall pines along it, and two islets off its shore.',
       island:[[.08,.06,.03],[.13,.02,.02],[.05,.02,.06]],land:0x3e6a3a,enter});
 
+    // ---------- Kingston round it ----------
+    const depthAt=()=>.5+.5*Math.cos((((time%TIDE)+TIDE)%TIDE/TIDE)*Math.PI*2);
+    const land=window.createNorfolkLand?.({THREE,player,camera,canvasTexture,at:{x:ROOM.cx,y:-LIFT,z:ROOM.cz},storage,search,showNotice,openCard,playSample,analytics,figure,low,isReducedMotion,tide:()=>smooth(.12,.8,depthAt()),...loadLand?{load:loadLand}:{}})||null;
+    // Once its ground has been fetched the town is laid a piece a frame, and then the painted view is put away.
+    function raiseLand(all=false){
+      if(!land||landed||!root||pending.length||!craft)return;if(!land.ready){land.load();return}
+      if(!land.begun)land.begin(root,craft);else land.next();while(all&&!land.built)land.next();if(!land.built)return;
+      landed=true;outside.visible=false;for(const m of land.marks){interactables.push(m);ours.push(m)}closeHouse();hangGate();hangChart();
+      for(const s of [-1,1])block(ROOM.cx+s*(GATE+4.05),z1+YARD,7.4,.5);
+      // The Sirius goes out to where the shipwreck register has her, and lies there at half as large again as she should.
+      const [wx,wz]=land.wreck;root.add(ship);ship.name='norfolk-sirius';ship.scale.setScalar(4);ship.position.set(ROOM.cx+wx,4.2-LIFT,ROOM.cz+wz);
+      // The reef can now be looked at from wherever the wreck's place can be seen: a pane that goes with the reader, turned that way.
+      if(tableBook&&tableBook.parent===table){const g=onStone(),o=g.userData.lie;g.add(tableBook);tableBook.position.set(o.x,o.y,o.z);tableBook.rotation.set(o.tilt,o.yaw,0,'YXZ');Object.assign(tableBook.userData.home,{position:tableBook.position.clone(),quaternion:tableBook.quaternion.clone(),parent:g})}
+      const old=reefs.userData;interactables.splice(interactables.indexOf(reefs),1);ours.splice(ours.indexOf(reefs),1);reefs.removeFromParent();
+      reefs=add(own(new THREE.PlaneGeometry(9,2.4)),own(new THREE.MeshBasicMaterial({visible:false,side:THREE.DoubleSide})),0,0,0,root);reefs.geometry.translate(0,-.35,-20);reefs.name='norfolk-reef';reefs.visible=false;reefs.matrixAutoUpdate=true;mark(reefs,old)}
+    function aimReef(){
+      const [wx,wz]=land.wreck,x=player.pos.x,z=player.pos.z,dx=ROOM.cx+wx-x,dz=ROOM.cz+wz-z,far=Math.hypot(dx,dz),eye=player.pos.y+1.72;let clear=far>6&&far<230;
+      if(clear)for(let i=1;i<12&&clear;i++){const t=i/12;if(land.heightAt(x+dx*t-ROOM.cx,z+dz*t-ROOM.cz)>eye*(1-t)+.8*t)clear=false}
+      reefs.visible=clear;if(!clear)return;reefs.position.set(x,eye-LIFT-20*Math.min(.3,(eye-1)/far),z);reefs.rotation.y=Math.atan2(-dx,-dz);ship.rotation.y=Math.atan2(-dx,-dz)}
+    // The gate, and what is written on it.
+    function hangGate(){
+      const {cx}=ROOM,z=z1+YARD,g=new THREE.Group();g.position.set(cx,bankY(0,-YARD),z);root.add(g);const k=craft.kit();for(const s of [-1,1]){k.plank(s*(GATE+.1),1.2,0,.13,2.7,.13,{colour:0x6d6a5c,wear:.004});k.plank(s*(GATE+.1),2.58,0,.19,.06,.19,{colour:0x7b7868,wear:.004})}k.plank(0,2.42,0,GATE*2+.5,.1,.1,{colour:0x6d6a5c,wear:.004});stand(k,g,0xa6aab0,'gate');
+      root.getObjectByName('norfolk-wall')?.userData.pathOnly?.();{const w=craft.kit(),r=chance(1836);for(const s of [-1,1])for(let c=0;c<4;c++)for(let t=GATE+.24+(c%2?.0:.0);t<8.6;){const l=Math.min(8.62-t,r(.42,.74)*(c%2&&t<GATE+.3?.55:1)),x=s*(t+l/2),y=bankY(x,-YARD)-bankY(0,-YARD);w.plank(x,y+(c<3?-.02+c*.22:.63),0,l-.012,c<3?.21:.1,c<3?.34:.44,{colour:[0xc9c3b0,0xbdb7a4,0xd2ccb9,0xb1ab99][Math.floor(r(0,4))],wear:.012});t+=l}coated(stand(w,g,0xffffff,'garden-wall'),true)}for(const s of [-1,1])block(cx+s*(GATE+.12),z,.22,.3);
+      for(const [t,sub,o,yaw] of [['TO KINGSTON','the pier · the gaol · Emily Bay',.08,0],['QUALITY ROW','books, and the bottle home',-.08,Math.PI]]){const b=sign(g,t,sub,1.6,.38,0,2.14,o);b.rotation.y=yaw;mark(b,{type:'norfolk-gate',title:yaw?'The house':'The way to the rest of Kingston',author:yaw?'The library’s books about the island, the verandah, and the bottle you came through.':'Quality Row runs past this gate. To the right along it are the officers’ houses, the barracks and the church, and beyond them the gaol and the pier; to the left, the cemetery and Bloody Bridge. The signpost across the road has the rest.',action:'READ'})}}
+    // A chart beside the path, with the places found filled in.
+    function hangChart(){
+      const {w:W,h:H,draw:drawn}=land.chart({title:'KINGSTON, NORFOLK ISLAND',tall:44}),g=new THREE.Group();g.position.set(ROOM.cx+4.3,bankY(4.3,-8.3),z1+8.3);g.rotation.y=Math.PI+.62;root.add(g);let ctx=null;const draw=c=>{ctx=c;drawn(c)};
+      const map=own(canvasTexture(draw,W,H)),w=2.1,h2=w*H/W,data={type:'norfolk-chart',title:'A chart of Kingston',author:'The town, the bays and the hills behind, and the places you have found.',action:'LOOK'};
+      mark(add(own(new THREE.PlaneGeometry(w,h2)),std({map,roughness:.95,color:0xb0b2b6}),0,1.5,.04,g),data);const k=craft.kit();for(const s of [-1,1])k.pole([[s*(w/2+.07),-.3,0],[s*(w/2+.07),2.45,0]],.05,{sides:7,colour:0x4b3c2c});for(const y of [1.5-h2/2-.04,1.5+h2/2+.04])k.plank(0,y,0,w+.2,.08,.06,{colour:0x54442f});k.plank(0,1.5,-.005,w+.06,h2+.04,.03,{colour:0x7a6a54});stand(k,g,0x9ba0a8,'chart-board');block(g.position.x,g.position.z,1.9,1.4);
+      chartBoard={seen:land.found.length,again(){if(!ctx||this.seen===land.found.length)return;this.seen=land.found.length;draw(ctx);map.needsUpdate=true}}}
+    // The house's other sides and its roof, which nobody could see until they could walk round it.
+    const COOL=0x95abbf;   // the lamps and the evening turn pale stone orange
+    function closeHouse(){
+      const {cx,cz,h}=ROOM,r=chance(1834),k=craft.kit(cx,h/2,cz),xw=x0-T/2-.3,xe=x1+T/2+.3,zn=z0-T/2-.05,zf=z1+T/2,P={wear:.003},joint=()=>[.2,.185,.15],win=[[cx-2.75,cx-1.65,.85,2.4],[cx+1.65,cx+2.75,.85,2.4]];
+      blocks(k,xw,xe,-.5,h,(x,y,o)=>[x,y,zn-.012-o],win,r);for(const [x,s] of [[xw,-1],[xe,1]]){blocks(k,zn,zf,-.5,h,(z,y,o)=>[x+s*(.012+o),y,z],[],r);k.grid(1,1,(u,v)=>[x-s*.02,-.5+(h+.5)*v,zn+(zf-zn)*u],joint,{plain:true})}k.grid(1,1,(u,v)=>[xw+(xe-xw)*u,-.5+(h+.5)*v,zn+.02],joint,{plain:true});
+      for(const [p,q,s,t] of win){const m=(p+q)/2,y=(s+t)/2;k.plank(m,y,zn+.03,q-p,t-s,.03,{wear:0,colour:0x1b2223});for(const e of [p+.03,q-.03])k.plank(e,y,zn+.0,.07,t-s,.07,{...P,colour:0xa19e90});for(const e of [s+.03,y,t-.03])k.plank(m,e,zn+.0,q-p,.06,.07,{...P,colour:0xa19e90});for(const e of [-1,1])k.plank(m+e*(q-p)/6,y,zn+.01,.02,t-s,.05,{...P,colour:0xa19e90});k.plank(m,s-.05,zn-.06,q-p+.24,.09,.18,{wear:.006,colour:0xc3baa4});k.plank(m,t+.1,zn-.02,q-p+.4,.2,.06,{wear:.006,colour:0xcfc6b0})}
+      coated(stand(k,root,0xffffff,'sides'),true);dims.get('stone').color.set(COOL);
+      // hipped and shingled, on boxed eaves, with a chimney at each end
+      const t=craft.kit(cx,h+1,cz),N=craft.noise,o=.42,X0=xw-o,X1=xe+o,Z0=zn-o,Z1=zf+.28,y0=h+.02,y1=h+2.05,zm=(Z0+Z1)/2,rx=2.5,rows=17,edge=v=>.045*(1-((v*rows)%1)),slate=(u,v,p,s)=>{const row=Math.floor(v*rows),c=Math.floor(u*46+(row%2)*.5),m=(.74+.42*Math.abs(Math.sin(c*91.7+row*47.3+s)))*((v*rows)%1<.13?.6:1)*(.9+.3*N(p[0]*.7,s,p[2]*.7));return [.155*m,.14*m,.118*m]};
+      for(const [z,s] of [[Z1,1],[Z0,-1]])t.grid(46,rows*2,(u,v)=>[cx+(u*2-1)*((X1-X0)/2+(rx-(X1-X0)/2)*v),y0+(y1-y0)*v+edge(v),z+(zm-z)*v],(u,v,p)=>slate(u,v,p,s),{plain:true,uv:(u,v)=>[u*9,v*2.6]});
+      for(const s of [-1,1])t.grid(30,rows*2,(u,v)=>{const x=s>0?X1:X0,z=Z0+(Z1-Z0)*u;return [x+(cx+s*rx-x)*v,y0+(y1-y0)*v+edge(v),z+(zm-z)*v]},(u,v,p)=>slate(u*.65,v,p,s+5),{plain:true,uv:(u,v)=>[u*6,v*2.6]});
+      t.pole([[cx-rx,y1+.02,zm],[cx+rx,y1+.02,zm]],.07,{sides:6,colour:0x5d574b,wobble:.02});for(const sx of [-1,1])for(const z of [Z0,Z1])t.pole([[sx>0?X1:X0,y0+.02,z],[cx+sx*rx,y1+.02,zm]],.06,{sides:5,colour:0x5d574b,wobble:.02});
+      for(const z of [Z0,Z1])t.plank(cx,y0-.05,z,X1-X0,.15,.05,{...P,colour:0x8f8c7d});for(const x of [X0,X1])t.plank(x,y0-.05,zm,.05,.15,Z1-Z0,{...P,colour:0x8f8c7d});t.plank(cx,y0-.1,zm,X1-X0-.04,.03,Z1-Z0-.04,{...P,colour:0x807d6f});
+      for(const s of [-1,1]){const x=cx+s*2.3;for(let i=0;i<6;i++)t.plank(x,h+1.15+i*.3,zm,.86,.29,.62,{wear:.012,colour:[0x848a8e,0x8f959a,0x7b8186][i%3]});t.plank(x,h+2.98,zm,1.02,.14,.78,{wear:.01,colour:0x969ca2});for(const e of [-.2,.2])t.lathe(x+e,h+3.04,zm,[[.1,0],[.09,.2],[.115,.24],[.07,.26]],0x6b4a38,{sides:10,plain:true})}
+      coated(stand(t,root,0x8593b0,'roof'))}
+
     // ---------- made by hand ----------
     // With island-camp.js's tools (27 December 2026, the owner's wish, after Pitcairn and Tristan: the room was plain boxes and the view flat
     // paint): a room of the officers' houses in Quality Row, plaster and painted joinery, cases of cedar, sashes of twelve panes; the verandah
@@ -127,20 +177,23 @@
     // The openings of the front wall: [from, to, foot, head].
     const HOLES=()=>[[ROOM.cx-3.16,ROOM.cx-2.04,.78,2.36],[DOOR.x-DOOR.w/2,DOOR.x+DOOR.w/2,-1,2.92],[ROOM.cx+2.04,ROOM.cx+3.16,.78,2.36]];
     function planByHand(){
+      outside=new THREE.Group();outside.name='norfolk-outside';root.add(outside);
       pending=[()=>layGround(),()=>raiseFront(),()=>raiseVerandah(),()=>lineRoom(),()=>{hangSashes();layFloor()},()=>furnish(),()=>grow(),()=>growPines(),()=>paintedView(),()=>finish()]}
 
     function layGround(){
       const {cx}=ROOM,C=craft,N=C.noise,lin=h=>{const c=new THREE.Color(h);return [c.r,c.g,c.b]},col=[0x7f8a54,0x98955f,0x647548].map(lin),k=C.kit(cx,0,z1);
       k.grid(96,20,(u,v)=>{const a=u*Math.PI*2,s=Math.sin(a),c=Math.cos(a),q=Math.min(4.3/Math.max(1e-6,Math.abs(s)),(c>0?5.1:2.9)/Math.max(1e-6,Math.abs(c))),m=q+(R-.04-q)*v,x=s*m,n=c*m;return [cx+x,bankY(x,n)+(v>.02?.08*N(x*.8,1,n*.8)*(1-v):-.02),z1-n]},(u,v,p)=>{const t=.5+.7*N(p[0]*.5,2,p[2]*.5)+.3*N(p[0]*3,5,p[2]*3),w=(.97+.14*N(p[0]*1.6,p[1],p[2]*1.6))*(1.08+.42*v);return [0,1,2].map(i=>(t<.5?col[2][i]+(col[0][i]-col[2][i])*t*2:col[0][i]+(col[1][i]-col[0][i])*(Math.min(1,t)*2-1))*w)},{round:true,plain:true,uv:(u,v)=>{const a=u*Math.PI*2,m=5+19*v;return [Math.sin(a)*m*.62,Math.cos(a)*m*.62]}});
       const turf=own(canvasTexture((c,W,H)=>{const n=chance(7);c.fillStyle='#d0d0c4';c.fillRect(0,0,W,H);for(let i=0;i<11000;i++){const x=n()*W,y=n()*H,l=5+n()*12,a=-Math.PI/2+n(-.7,.7);c.strokeStyle=['rgba(84,92,60,.42)','rgba(255,252,220,.4)','rgba(142,142,96,.36)','rgba(222,214,166,.34)'][i%4];c.lineWidth=.7+n()*1.1;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);c.stroke()}},512,512));turf.wrapS=turf.wrapT=THREE.RepeatWrapping;turf.anisotropy=8;
-      const bank=k.mesh(root,own(new THREE.MeshBasicMaterial({map:turf,vertexColors:true,fog:false,side:THREE.DoubleSide,color:VIEW_DIM})));bank.name='norfolk-bank';bank.raycast=()=>{};
+      const bank=k.mesh(outside,own(new THREE.MeshBasicMaterial({map:turf,vertexColors:true,fog:false,side:THREE.DoubleSide,color:VIEW_DIM})));bank.name='norfolk-bank';bank.raycast=()=>{};
       // The garden's wall, low and laid dry, with a gap for the gate, and the flags of the path down to it.
       const r=chance(1825),g=C.kit();g.stone(0,0,0,1,{squash:1,detail:1,jag:.46,colour:0x8c877a});const one=own(g.geometry()),mat=dim(C.many(one,[[0,0,0]],new THREE.Group(),'').material,0x9da0a4),laid=[];
-      for(const s of [-1,1])for(let c=0;c<3;c++)for(let t=.95;t<8.6;t+=r(.32,.48)){const x=s*t;if(c<2)for(const o of [-.1,.1])laid.push([x,bankY(x,-10)+.06+c*.16,10+o,r(.2,.28),r(.1,.12),r(.14,.18)]);else laid.push([x,bankY(x,-10)+.37,10,r(.26,.32),.06,.22])}
-      for(const s of [-1,1])for(let c=0;c<4;c++)laid.push([s*.72,bankY(0,-10)+.09+c*.18,10,.21,.12,.21]);
+      for(const s of [-1,1])for(let c=0;c<3;c++)for(let t=GATE+.28;t<8.6;t+=r(.32,.48)){const x=s*t;if(c<2)for(const o of [-.1,.1])laid.push([x,bankY(x,-10)+.06+c*.16,10+o,r(.2,.28),r(.1,.12),r(.14,.18)]);else laid.push([x,bankY(x,-10)+.37,10,r(.26,.32),.06,.22])}
+      for(const s of [-1,1])for(let c=0;c<4;c++)laid.push([s*(GATE+.05),bankY(0,-10)+.09+c*.18,10,.21,.12,.21]);
       for(let i=0;i<9;i++)laid.push([.1*Math.sin(i*2.1),bankY(0,-3.9-i*.7)-.035,3.9+i*.7,r(.36,.46),.06,r(.25,.3)]);
-      const m=new THREE.InstancedMesh(one,mat,laid.length),M=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),p=new THREE.Vector3(),s=new THREE.Vector3(),c=new THREE.Color();
-      laid.forEach(([a,y,b,sx,sy,sz],i)=>{e.set(Math.floor(r(0,2))*Math.PI+r(-.08,.08),Math.floor(r(0,2))*Math.PI+r(-.14,.14),r(-.05,.05));M.compose(p.set(a,y,b),q.setFromEuler(e),s.set(sx,sy,sz));m.setMatrixAt(i,M);m.setColorAt(i,c.set([0xffffff,0xd6cfc0,0xb9b6ac,0xe6dcc4,0xa8a392][Math.floor(r(0,5))]))});m.position.set(cx,0,z1);m.name='norfolk-wall';m.raycast=()=>{};root.add(m)}
+      const mend=laid.length-9,m=new THREE.InstancedMesh(one,mat,laid.length),M=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),p=new THREE.Vector3(),s=new THREE.Vector3(),c=new THREE.Color();
+      laid.forEach(([a,y,b,sx,sy,sz],i)=>{e.set(Math.floor(r(0,2))*Math.PI+r(-.08,.08),Math.floor(r(0,2))*Math.PI+r(-.14,.14),r(-.05,.05));M.compose(p.set(a,y,b),q.setFromEuler(e),s.set(sx,sy,sz));m.setMatrixAt(i,M);m.setColorAt(i,c.set([0xffffff,0xd6cfc0,0xb9b6ac,0xe6dcc4,0xa8a392][Math.floor(r(0,5))]))});m.position.set(cx,0,z1);m.name='norfolk-wall';m.raycast=()=>{};root.add(m);
+      // (in Kingston itself the wall is of cut stone, like the town's: then only the path is left of this one)
+      m.userData.pathOnly=()=>{M.makeScale(0,0,0);for(let i=0;i<mend;i++)m.setMatrixAt(i,M);m.instanceMatrix.needsUpdate=true}}
 
     // The stone the convicts cut from Nepean Island and the point, in courses `step` high over a..b and y0..y1, leaving the openings.
     const BU=[0,.035,.34,.66,.965,1],BV=[0,.07,.5,.93,1];
@@ -160,19 +213,22 @@
     function raiseVerandah(){
       const {cx}=ROOM,C=craft,r=chance(1844),a=x0-.55,b=x1+.55,f=z1+T/2,P={wear:.003},W=0x9a9788,W2=0x8a8779,posts=[x0-.3,cx-2,cx+2,x1+.3],zr=zv-.12,k=C.kit(cx,1.3,z1+1.7),flags=C.kit(cx,0,z1+1.7);
       for(let row=0,z=f-.02;z<zv+.02;row++){const d=Math.min([.52,.6,.47,.56,.5,.62][row%6],zv+.04-z);let x=a-.02;while(x<b){let w=r(.55,.98);if(b-x-w<.3)w=b-x;flags.plank(x+w/2,-.04+r(-.003,.003),z+d/2,w-.012,.08,d-.012,{wear:.006,colour:[0x5f5b50,0x6a6558,0x565248,0x726c5e,0x625e54][Math.floor(r(0,5))]});x+=w}z+=d}
-      coated(stand(flags,root,0xffffff,'flags'),true);k.plank(cx,-.09,(f+zv)/2,b-a,.04,zv-f,{wear:0,colour:0x211f1a});k.plank(cx,-.24,zv+.0,b-a+.04,.34,.08,{wear:.01,colour:0x7a725e});for(const x of [a,b])k.plank(x,-.24,(f+zv)/2,.08,.34,zv-f,{wear:.01,colour:0x7a725e});
+      const layFlags=()=>coated(stand(flags,root,0xffffff,'flags'),true);k.plank(cx,-.09,(f+zv)/2,b-a,.04,zv-f,{wear:0,colour:0x211f1a});k.plank(cx,-.24,zv+.0,b-a+.04,.34,.08,{wear:.01,colour:0x7a725e});for(const x of [a,b])k.plank(x,-.24,(f+zv)/2,.08,.34,zv-f,{wear:.01,colour:0x7a725e});
       const ends=[a+.08,b-.08];
       const post=(x,z,hh)=>{k.plank(x,.11,z,.19,.22,.19,{...P,colour:W2});k.pole([[x,.2,z],[x,1.2,z],[x,hh-.12,z]],.082,{sides:8,colour:W,wobble:.01});k.plank(x,1.02,z,.17,.2,.17,{...P,colour:W});k.plank(x,hh-.17,z,.19,.035,.19,{...P,colour:W2});k.plank(x,hh-.06,z,.17,.16,.17,{...P,colour:W})};
       for(const x of posts)post(x,zr,2.52);
       // Rails, and between them a run of crosses.
       const run=(from,to,put,bar)=>{const L=to-from,n=Math.max(1,Math.round(L/.68)),s=L/n;bar((from+to)/2,1.0,L,.055,.085,W);bar((from+to)/2,.9,L,.04,.045,W2);bar((from+to)/2,.2,L,.05,.055,W2);for(let i=0;i<n;i++){const p=from+i*s,q=p+s;put(p,.22,q,.88,.011);put(p,.88,q,.22,-.011);if(i)put(p,.2,p,.9,0)}};
       const along=z=>[(p,y,q,t,o)=>k.pole([[p,y,z+o],[q,t,z+o]],.018,{sides:4,colour:W2,wobble:.02}),(m,y,L,hh,dd,c)=>k.plank(m,y,z,L,hh,dd,{...P,colour:c})],across=x=>[(p,y,q,t,o)=>k.pole([[x+o,y,p],[x+o,t,q]],.018,{sides:4,colour:W2,wobble:.02}),(m,y,L,hh,dd,c)=>k.plank(x,y,m,dd,hh,L,{...P,colour:c})];
-      for(let i=0;i<3;i++)run(posts[i]+.08,posts[i+1]-.08,...along(zr));for(const x of ends)run(f+.02,zr-.06,...across(x));
+      run(posts[0]+.08,posts[1]-.08,...along(zr));run(posts[2]+.08,posts[3]-.08,...along(zr));for(const s of [-1,1]){run(Math.min(cx+s*(STEP+.05),cx+s*1.92),Math.max(cx+s*(STEP+.05),cx+s*1.92),...along(zr));k.plank(cx+s*STEP,.56,zr,.11,1.12,.11,{...P,colour:W});k.plank(cx+s*STEP,1.14,zr,.15,.05,.15,{...P,colour:W2})}
+      // (until there is ground to step down to, a rail is across the gap)
+      {const g=C.kit(cx,.6,zr);g.plank(cx,1.0,zr,STEP*2-.1,.055,.07,{...P,colour:W});g.plank(cx,.5,zr,STEP*2-.1,.045,.05,{...P,colour:W2});stand(g,outside,0xa6aab0,'gap')}
+      for(let i=0;i<2;i++)flags.plank(cx,-.17-i*.15,zv+.2+i*.32,STEP*2+.1+i*.2,.15,.36,{wear:.012,colour:i?0x6a6558:0x726c5e});for(const x of ends)run(f+.02,zr-.06,...across(x));
       // The beam, rafters and boards, and the ends of the shingles past them.
       k.plank(cx,2.56,zr,b-a+.3,.13,.12,{...P,colour:W});const yi=3.12,yo=2.66,tilt=Math.atan((yi-yo)/(zr-f));for(let i=0;i<13;i++){const x=a+.02+i*(b-a-.04)/12;k.pole([[x,yi-.07,f],[x,yo-.07,zr],[x,yo-.115,zr+.32]],.034,{sides:4,colour:0x807d70,wobble:.02})}
       const nb=17;for(let i=0;i<nb;i++){const t=(i+.5)/nb,z=f+t*(zr+.34-f);k.plank(cx,yi+(yo-yi)*(z-f)/(zr-f)+.01,z,b-a+.3,.018,(zr+.34-f)/nb+.004,{wear:.002,pitch:tilt,colour:[0x7f8790,0x79818a,0x868e97][i%3]})}
       k.plank(cx,yo-.06,zr+.36,b-a+.34,.13,.03,{...P,colour:W});
-      const m=looked(coated(stand(k,root,0xa6aab0,'verandah')),card('verandah'));C.shade([[cx-1.6,z1+T/2+.1,3,.4,.6],[cx+2.4,z1+T/2+.1,2,.4,.6]],root,.012,SHADE);return m}
+      layFlags();const m=looked(coated(stand(k,root,0xa6aab0,'verandah')),card('verandah'));C.shade([[cx-1.6,z1+T/2+.1,3,.4,.6],[cx+2.4,z1+T/2+.1,2,.4,.6]],root,.012,SHADE);return m}
 
     // Within: grey-green plaster over a painted dado, a cornice, boards overhead and underfoot of the island's own pine.
     function lineRoom(){
@@ -267,11 +323,11 @@
     function grow(){
       const {cx}=ROOM,C=craft,r=chance(1774),tones=[0x93a274,0x7a8c62,0xa8a476,0x68805a],far=[],spot=(x,n)=>[cx+x,bankY(x,n)-.05,z1-n];
       for(let i=0;i<300;i++){const a=r(1.2,5.08),m=r(4.2,23),x=Math.sin(a)*m,n=Math.cos(a)*m;if(Math.abs(x)<5&&n>-3.6||Math.abs(x)<.6&&n>-11)continue;far.push([...spot(x,n),r(0,6.3),0,0,r(.3,.75)*(.7+m/40),tones[Math.floor(r(0,4))]])}
-      for(let i=0;i<90;i++){const x=r(-8.6,8.6);if(Math.abs(x)<1)continue;far.push([...spot(x,-10+(i%2?.36:-.36)),r(0,6.3),0,0,r(.3,.6),tones[i%4]])}for(let i=0;i<46;i++)far.push([...spot(r(-4.7,4.7),-3.5-r(0,.2)),r(0,6.3),0,0,r(.3,.5),tones[i%4]]);
+      for(let i=0;i<90;i++){const x=r(-8.6,8.6);if(Math.abs(x)<GATE+.3)continue;far.push([...spot(x,-10+(i%2?.36:-.36)),r(0,6.3),0,0,r(.3,.6),tones[i%4]])}for(let i=0;i<46;i++)far.push([...spot(r(-4.7,4.7),-3.5-r(0,.2)),r(0,6.3),0,0,r(.3,.5),tones[i%4]]);
       const tuft=C.kit();for(let i=0;i<18;i++){const a=i*2.4,l=.45+.4*((i*7)%9)/8;tuft.blade([Math.cos(a)*.06,0,Math.sin(a)*.06],[Math.cos(a)*(.3+.3*(i%3)),1.1,Math.sin(a)*(.3+.3*(i%3))],l,.014,.26,0x56683a,i%6?0x8a9a5c:0xa39c66,2)}
-      C.many(own(tuft.geometry()),far,root,'norfolk-grass').raycast=()=>{};
+      C.many(own(tuft.geometry()),far,outside,'norfolk-grass').raycast=()=>{};
       const flax=C.kit();for(let i=0;i<30;i++){const a=i*2.4,l=1.0+.5*((i*7)%11)/10,o=.15+.5*(i/30);flax.blade([Math.cos(a)*.1*(i/30+.3),-.03,Math.sin(a)*.1*(i/30+.3)],[Math.cos(a)*o,1,Math.sin(a)*o],l,.034,.1+.34*(i/30),0x34482a,i%5?0x64784a:0x7a7a50,4)}
-      const beds=[];for(const [x,n,s] of [[-6.4,-9.4,1],[-7.4,-9,.8],[5.9,-9.4,1],[7.6,-9.2,.9],[-6.2,-3.6,.9],[6.1,-4.2,1],[9.5,-13,1],[-10,-14,1.1]])beds.push([...spot(x,n),r(0,6),0,0,s,0x8e9a86]);C.many(own(flax.geometry()),beds,root,'norfolk-flax').raycast=()=>{};
+      const beds=[];for(const [x,n,s] of [[-6.4,-9.4,1],[-7.4,-9,.8],[5.9,-9.4,1],[7.6,-9.2,.9],[-6.2,-3.6,.9],[6.1,-4.2,1],[9.5,-13,1],[-10,-14,1.1]])beds.push([...spot(x,n),r(0,6),0,0,s,0x8e9a86]);C.many(own(flax.geometry()),beds,outside,'norfolk-flax').raycast=()=>{};
       const pots=C.kit(cx,.3,zv-.4),fern=C.kit();for(const s of [-1,1]){const x=cx+s*3.95,z=zv-.52;pots.lathe(x,0,z,[[0,.01],[.12,.01],[.13,0],[.165,.24],[.185,.25],[.185,.3],[.16,.3],[.15,.26],[0,.255]],0x6b4a38,{sides:18,plain:true,wobble:.02});block(x,z,.42,.42)}stand(pots,root,0xacb0b6,'pots');
       for(let i=0;i<24;i++){const a=i*2.4,lift=1.3-.9*(i/24),D=[Math.cos(a),lift,Math.sin(a)],L=.62+.2*((i*5)%7)/6;fern.pole([0,.35,.7,1].map(t=>[D[0]*L*t*.8,L*(lift*t*.8-.75*t*t),D[2]*L*t*.8]),.004,{sides:3,colour:0x3a3a22,wobble:0});for(let j=1;j<11;j++){const t=j/11,p=[D[0]*L*t*.8,L*(lift*t*.8-.75*t*t),D[2]*L*t*.8];for(const s of [-1,1])fern.blade(p,[-D[2]*s+D[0]*.5,.1,D[0]*s+D[2]*.5],.17*Math.sin(.4+2.6*t),.016,.2,0x35502b,0x66804a,1)}}
       C.many(own(fern.geometry()),[-1,1].map((s,i)=>[cx+s*3.95,.28,zv-.52,i,0,0,1,i?0x9aa894:0x8e9c88]),root,'norfolk-fern').raycast=()=>{};C.shade([-1,1].map(s=>[cx+s*3.95,zv-.52,.3,.3,.8]),root,.013,SHADE)}
@@ -279,13 +335,13 @@
     function growPines(){
       const {cx}=ROOM,C=craft,r=chance(1778),mast=C.kit(cx,0,z1+7),bough=C.kit();bough.pole([[0,0,0],[.35,-.05,0],[.7,-.03,0],[1,.09,0]],v=>.018*(1-v*.7),{sides:3,colour:0x3c4a30});for(let i=0;i<40;i++){const t=.12+.88*i/40,y=t<.7?-.05+.03*(t-.35):-.03+(t-.7)*.4,s=i%2?1:-1;for(const lift of [.5,1.1])bough.blade([t,y,0],[.7,lift,s*(1.15-lift*.45)],.25*(1.15-t*.45),.042,.05,0x24381f,i%3?0x46603a:0x3a5432,1)}
       const boughs=[];for(const [x,n,ht] of [[11,-9.5,11],[-13.5,-6,12.5]]){const b=bankY(x,n),X=cx+x,Zp=z1-n;mast.pole(Array.from({length:9},(_,i)=>[X,b-.1+ht*i/8,Zp]),v=>.17*(1-v)+.02,{sides:8,colour:0x4b4a42,wobble:.12});const m=Math.round(ht*1.75);for(let i=0;i<m;i++){const t=(i+.4)/m,l=ht*.215*Math.pow(1-t,.78)+.2,turn=r(0,6.3);for(let j=0;j<6;j++)boughs.push([X,b+ht*(.13+.86*t)+r(-.05,.05),Zp,turn+j*Math.PI/3+r(-.12,.12),0,0,l*r(.88,1.08),[0xffffff,0xdde2c8,0xc8d0b8][j%3]])}}
-      stand(mast,root,0xb8babc,'masts');C.many(own(bough.geometry()),boughs,root,'norfolk-pines').raycast=()=>{}}
+      stand(mast,outside,0xb8babc,'masts');C.many(own(bough.geometry()),boughs,outside,'norfolk-pines').raycast=()=>{}}
 
     // The view, and over the bay the same water with the tide in (`TIDE_AT`: the piece of the picture it is, as the script has it).
     const TIDE_AT={a:112,b:262,t:462,f:630},REEF=[166,226,-.158,-.094],turnTo=deg=>deg*Math.PI/180;
     const patch=(nu,nv,at,extra)=>{const P=[],U=[],C=[],I=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const [p,uv,a]=at(i/nu,j/nv);P.push(...p);U.push(...uv);C.push(1,1,1,a)}for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i,b=a+nu+1;I.push(a,b,a+1,b,b+1,a+1)}const g=own(new THREE.BufferGeometry());g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setAttribute('color',new THREE.Float32BufferAttribute(C,4));g.setIndex(I);return g};
     function paintedView(){
-      const {cx}=ROOM,g=new THREE.Group();g.position.set(cx,0,z1);root.add(g);
+      const {cx}=ROOM,g=new THREE.Group();g.position.set(cx,0,z1);outside.add(g);
       const dusk=own(canvasTexture((c,W,H)=>{const s=c.createLinearGradient(0,0,0,H);s.addColorStop(0,'#5a6e8a');s.addColorStop(.4,'#9aa2a8');s.addColorStop(HORIZON-.005,'#b4a896');s.addColorStop(HORIZON+.005,'#4a6474');s.addColorStop(.7,'#56642f');s.addColorStop(1,'#5e6c34');c.fillStyle=s;c.fillRect(0,0,W,H)},16,512)),air=own(new THREE.MeshBasicMaterial({map:dusk,side:THREE.BackSide,fog:false,color:VIEW_DIM}));
       const ring=add(own(new THREE.CylinderGeometry(R,R,PANO,128,1,true,-Math.PI,Math.PI*2)),air,0,EYE+PANO*(HORIZON-.5),0,g);ring.name='norfolk-view';ring.raycast=()=>{};
       const high=own(canvasTexture((c,W,H)=>{const a=c.createLinearGradient(0,0,0,H);a.addColorStop(0,'#4a5e7c');a.addColorStop(1,'#5a6e8a');c.fillStyle=a;c.fillRect(0,0,W,H)},64,64)),dome=add(own(new THREE.SphereGeometry(R+.5,32,12,0,Math.PI*2,0,Math.PI/2)),own(new THREE.MeshBasicMaterial({map:high,side:THREE.BackSide,fog:false,color:VIEW_DIM})),0,EYE+PANO*HORIZON-.4,0,g);dome.raycast=()=>{};
@@ -295,7 +351,7 @@
       // The reef answers a look from the verandah. The library asks where a thing stands, and how far off it is: this one stands by the rail,
       // though its shape is out in the bay. (Until 27 December 2026 it stood in the bay, too far off for any reader to find the Sirius.)
       const near=[cx-.6,1.2,zv+.2],shape=patch(12,1,(u,v)=>{const p=on(REEF[0]+(REEF[1]-REEF[0])*u,REEF[2]+(REEF[3]-REEF[2])*v,R-1);return [[p[0]+cx-near[0],p[1]-near[1],p[2]+z1-near[2]],[u,v],1]});
-      const reef=add(shape,own(new THREE.MeshBasicMaterial({visible:false,side:THREE.DoubleSide})),...near,root);reef.name='norfolk-reef';mark(reef,{type:'norfolk-reef',title:CARDS.reef[0],author:CARDS.reef[1],action:'LOOK',reach:40});reefs=reef;
+      const reef=add(shape,own(new THREE.MeshBasicMaterial({visible:false,side:THREE.DoubleSide})),...near,root);reef.name='norfolk-reef';mark(reef,{performanceDynamic:true,type:'norfolk-reef',title:CARDS.reef[0],author:CARDS.reef[1],action:'LOOK',reach:40});reefs=reef;
       // The Sirius, on the reef's outer edge, about as large as she would look from here.
       const tex=own(canvasTexture(drawSirius,768,576)),w=4.6,deg=199,p=on(deg,-.113,R-.5);ship=add(own(new THREE.PlaneGeometry(w,w*.75)),own(new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:0,depthWrite:false,fog:false,color:0xa2a2a2,side:THREE.DoubleSide})),p[0],p[1]+w*.75*.33,p[2],g);ship.rotation.y=-turnTo(deg);ship.name='norfolk-sirius';ship.raycast=()=>{};ship.visible=false;ship.renderOrder=2;
       // Each picture is fetched once; the big one runs north, east, south, west, and the ring is seen from inside.
@@ -320,7 +376,7 @@
 
     // ---------- the room and the verandah ----------
     function build(){
-      root=new THREE.Group();root.name='norfolk';const {cx,cz,w,d,h}=ROOM;dims.clear();craft=window.createIslandCamp?.({THREE,canvasTexture,own,seed:1790})||null;if(craft)return planByHand();
+      root=new THREE.Group();root.name='norfolk';root.position.y=LIFT;const {cx,cz,w,d,h}=ROOM;dims.clear();craft=window.createIslandCamp?.({THREE,canvasTexture,own,seed:1790})||null;if(craft)return planByHand();
       let k=23;const r=()=>(k=(k*9301+49297)%233280)/233280;
       const stoneTex=own(canvasTexture((c,W,H)=>{c.fillStyle='#cbbf9e';c.fillRect(0,0,W,H);let y=0;while(y<H){const sh=30+r()*10;let x=-r()*40;while(x<W){const sw=50+r()*30,v=186+r()*26;c.fillStyle=`rgb(${v},${v-10},${v-34})`;c.fillRect(x+2,y+2,sw-4,sh-4);x+=sw}y+=sh}},256,256));
       stoneTex.wrapS=stoneTex.wrapT=THREE.RepeatWrapping;stoneTex.repeat?.set?.(3,1.2);
@@ -365,7 +421,7 @@
       scene.add(root);
     }
     function lights(x,z){
-      const {cx,cz}=ROOM,sun=new THREE.DirectionalLight(0xffd8a8,1.1);sun.position.set(x,8,z);sun.target.position.set(cx,0,cz+2);root.add(sun);root.add(sun.target);
+      const {cx,cz}=ROOM,sun=new THREE.DirectionalLight(0xffd8a8,1.1);sun.userData.shines=()=>contains(player.pos.x,player.pos.z);sun.position.set(x,8,z);sun.target.position.set(cx,0,cz+2);root.add(sun);root.add(sun.target);
       lamp=new THREE.PointLight(0xffd9a0,.8,9,2);lamp.position.set(cx,2.4,cz-.3);root.add(lamp)}
     function placeBook(book,spot,geometry,shelf,parent=root){
       const mesh=add(geometry,own(bookMaterial(book)),spot.x,spot.y,spot.z,parent);mesh.rotation.order='YXZ';mesh.rotation.y=spot.yaw||0;mesh.rotation.x=spot.tilt??-.08;
@@ -443,40 +499,55 @@
       // The reef, a pale band in the bay, south-west; the water over it; and the Sirius on it, hidden. All face the house.
       const at=(a,dist,y,w,h,map,opacity)=>{const m=add(own(new THREE.PlaneGeometry(w,h)),own(new THREE.MeshBasicMaterial({map,color:map?0xffffff:0x4a7a96,transparent:true,opacity,depthWrite:false,fog:false})),Math.sin(a)*dist,y,Math.cos(a)*dist,g);m.rotation.y=a+Math.PI;return m};
       const a=-.35,reefTex=own(canvasTexture((c,W,H)=>{c.clearRect(0,0,W,H);c.fillStyle='rgba(200,190,160,.95)';for(let i=0;i<40;i++){c.beginPath();c.ellipse(W*(.05+i*.023),H*(.5+.12*Math.sin(i)),W*.03,H*.18,0,0,7);c.fill()}c.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<30;i++)c.fillRect(W*Math.random(),H*.25,6,2)},256,32));
-      const reef=at(a,R-2,EYE-1.15,9,.5,reefTex,1);mark(reef,{type:'norfolk-reef',title:CARDS.reef[0],author:CARDS.reef[1],action:'LOOK'});
+      const reef=at(a,R-2,EYE-1.15,9,.5,reefTex,1);mark(reef,{performanceDynamic:true,type:'norfolk-reef',title:CARDS.reef[0],author:CARDS.reef[1],action:'LOOK'});
       water=at(a,R-2.1,EYE-1.15,9.4,.6,null,.92);water.raycast=()=>{};
       const shipTex=own(canvasTexture((c,W,H)=>{c.clearRect(0,0,W,H);c.save();c.translate(W*.5,H*.7);c.rotate(-.22);c.fillStyle='#2a2018';c.beginPath();c.moveTo(-W*.36,0);c.lineTo(W*.36,0);c.lineTo(W*.3,H*.12);c.lineTo(-W*.3,H*.12);c.fill();
         c.fillStyle='#e8ddc4';c.fillRect(-W*.3,-H*.03,W*.6,H*.03);c.fillStyle='#3a2a1e';for(const mx of [-.18,.02,.2]){c.fillRect(W*mx,-H*.14,4,H*.14)}c.restore();
         c.fillStyle='rgba(255,255,255,.75)';for(let i=0;i<24;i++){c.beginPath();c.ellipse(W*(.1+Math.random()*.8),H*(.78+Math.random()*.1),W*.04,H*.03,0,0,7);c.fill()}},256,128));
       ship=at(a-.04,R-2.3,EYE-.95,3,1.5,shipTex,0);ship.raycast=()=>{};ship.visible=false;
     }
+    // In Kingston the book is on the stone above the beach, by the reef itself.
+    function onStone(){
+      const m=root.getObjectByName('norfolk-land-sirius-stone');root.updateWorldMatrix(true,true);const b=new THREE.Box3().setFromObject(m),g=new THREE.Group();g.position.set((b.min.x+b.max.x)/2,b.max.y-LIFT-.1,(b.min.z+b.max.z)/2);g.userData.lie={x:0,y:.12,z:0,yaw:.4,tilt:-Math.PI/2+.1};root.add(g);return g}
     function leaveBook(){
       const book=catalogue().secret[0];if(!book||tableBook||!table)return;
+if(landed){const g=onStone();tableBook=placeBook(book,g.userData.lie,own(new THREE.BoxGeometry(.62,.86,.12)),'secret',g);return}
       tableBook=placeBook(book,{x:0,y:.76,z:0,yaw:.4,tilt:-Math.PI/2},own(new THREE.BoxGeometry(.62,.86,.12)),'secret',table)}
 
     // ---------- walking ----------
-    function contains(x,z){return x>x0-.6&&x<x1+.6&&z>z0&&z<zv+.2}
-    function floorAt(x,z){return contains(x,z)?0:null}
+    const inHouse=(x,z)=>x>x0-.6&&x<x1+.6&&z>z0&&z<zv+.2,onSteps=(x,z)=>Math.abs(x-ROOM.cx)<STEP+.1&&z>=zv+.02&&z<zv+.7;
+    function contains(x,z){return landed?land.onLand(x-ROOM.cx,z-ROOM.cz):inHouse(x,z)}
+    function floorAt(x,z){
+      if(!contains(x,z))return null;if(!landed||x>x0-.6&&x<x1+.6&&z>z0-.6&&z<zv+.02)return LIFT;const y=Math.max(.05,land.floorAt(x-ROOM.cx,z-ROOM.cz));
+      return onSteps(x,z)?Math.max(y,LIFT+(y-LIFT)*(z-zv)/.7):y}
+    const stopped=(x,z,rad)=>blockers.some(b=>x+rad>b.minX&&x-rad<b.maxX&&z+rad>b.minZ&&z-rad<b.maxZ);
     function allowed(x,z){
       if(!contains(x,z))return false;const rad=player.radius||.42;
+      if(landed){
+        // Down the steps, or anywhere in Kingston but through the house's own walls.
+        if(Math.abs(x-ROOM.cx)<STEP-rad+.1&&z>zv-1&&z<zv+1)return true;
+        if(z+rad<z0-.3||z-rad>zv+.05||x+rad<x0-.55||x-rad>x1+.55)return !stopped(x,z,rad)&&land.open(x-ROOM.cx,z-ROOM.cz,rad)}
       if(z>z1-.45&&z<z1+.45)return Math.abs(x-DOOR.x)<DOOR.w/2-.3;
       if(z>z1){if(x-rad<x0-.4||x+rad>x1+.4||z+rad>zv-.25)return false}
       else if(x-rad<x0+.22||x+rad>x1-.22||z-rad<z0+.22)return false;
-      return !blockers.some(b=>x+rad>b.minX&&x-rad<b.maxX&&z+rad>b.minZ&&z-rad<b.maxZ)}
+      return !stopped(x,z,rad)}
 
     // ---------- doing things ----------
     function enter(){
-      activate();move(ROOM.cx,ROOM.cz+.9,0);playSample?.('pageTurn',.35,.6);
-      showNotice('Norfolk Island, on an autumn evening: a room in one of the stone houses the convicts built at Kingston, its door open on a verandah, and beyond it the pines, the bay and its reef. The bottle you came through is on the table, to take you back.',14);
+      activate();raiseLand(true);move(ROOM.cx,ROOM.cz+.9,Math.PI);playSample?.('pageTurn',.35,.6);
+      showNotice('Norfolk Island, on an autumn evening: a stone house on Quality Row at Kingston, its door open on a verandah, and beyond the gate the whole of the convicts’ town to walk, at a third of its size: go straight ahead, and the signpost across the road shows the ways, to the pier, the gaol, Emily Bay and Bloody Bridge. The bottle you came through is on the table behind you, to take you back.',17);
       analytics?.track('Room Explored',{room:'norfolk'})}
     function leave(){const p=bottles?.standBefore?.('norfolk')||{x:1701,z:-2,yaw:-Math.PI/2};move(p.x,p.z,p.yaw);playSample?.('pageTurn',.35,.6);showNotice('The Long Corridor again, and the bottle back on its shelf.',4)}
     function lookAtReef(){
       if(!tideLow()){showNotice('The tide is in, and the surf breaks over the reef. It goes out again before long.',6);return}
       if(ship){ship.visible=true;shipShow=8}
-      if(!wasFound()){try{storage?.setItem(FOUND_KEY,'1')}catch(e){}leaveBook();analytics?.track('Secret Found',{room:'norfolk',secret:'sirius'});showNotice(`${CARDS.secret[0]}. ${CARDS.secret[1]}`,16);return}
+      if(!wasFound()){try{storage?.setItem(FOUND_KEY,'1')}catch(e){}leaveBook();analytics?.track('Secret Found',{room:'norfolk',secret:'sirius'});showNotice(`${CARDS.secret[0]}. ${landed?CARDS.secret[1].replace('on the verandah table','on the stone above the beach'):CARDS.secret[1]}`,16);return}
       showNotice(`The tide is out, and the reef lies bare where the Sirius struck: ${q('struck')}.`,10)}
     function interact(object){
-      const data=object?.userData;if(!data||typeof data.type!=='string'||!data.type.startsWith('norfolk-'))return false;
+      const data=object?.userData;if(!data||typeof data.type!=='string'||!data.type.startsWith('norfolk-'))return false;if(land?.interact(object))return true;
+      if(data.type==='norfolk-gate'){showNotice(`${data.title}: ${data.author}`,11);return true}
+      if(data.type==='norfolk-chart'){const found=land.found,left=land.names.length-found.length,text=`Kingston and the hills behind it, about two and a half kilometres from end to end, set out here at a third of their size and in their true proportions. The rest of Norfolk Island, and Nepean and Phillip Islands, are there to be looked at. ${found.length?`You have found ${found.map(k=>land.places[k][0]).join(', ')}.`:'You have not yet found any of the places on it.'} ${left?`There ${left===1?'is one':`are ${left}`} still to find: the signposts name them.`:'You have found them all.'} The great buildings, the walls and the ruins stand where they stand; the smaller houses have been thinned a little.`,credit='Heights from the Copernicus DEM: © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. Coast, reef, roads, walls, houses and names © OpenStreetMap contributors, under the Open Database License.';
+        if(openCard)openCard({kicker:'NORFOLK ISLAND',title:'A chart of Kingston',text:`${text}\n\n${credit}`,url:'https://www.openstreetmap.org/copyright'});else showNotice(`${text} ${credit}`,18);return true}
       if(data.type==='norfolk-exit'){leave();return true}
       if(data.type==='norfolk-reef'){lookAtReef();return true}
       if(data.type==='norfolk-picture'){const p=PICTURES[data.picture];if(showPicture)showPicture({kicker:'NORFOLK ISLAND',title:p.title,src:`${pictures}${p.file}.jpg`,caption:data.author,credit:p.credit});else showNotice(`${p.title}: ${data.author}`,12);return true}
@@ -484,11 +555,11 @@
       return false}
 
     // ---------- lifecycle ----------
-    function activate(){if(!root)build();while(pending.length)pending.shift()();lastNeeded=time}
+    function activate(){land?.load();if(!root)build();while(pending.length)pending.shift()();lastNeeded=time}
     // While the reader is only at the bottles' shelf the house is made a piece a frame; looking in finishes it at once.
-    function byPieces(){if(root&&!pending.length)return false;if(window.libraryMayBuild?.()!==false){if(!root)build();else pending.shift()()}lastNeeded=time;return true}
+    function byPieces(){land?.load();if(root&&!pending.length)return false;if(window.libraryMayBuild?.()!==false){if(!root)build();else pending.shift()()}lastNeeded=time;return true}
     function unload(){
-      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;pending.length=0;reefs=null;table=null;tableBook=null;lamp=null;water=null;ship=null;
+      if(!root)return;land?.end();landed=false;outside=null;chartBoard=null;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;pending.length=0;reefs=null;table=null;tableBook=null;lamp=null;water=null;ship=null;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;books.length=0;blockers.length=0}
     function update(t){
@@ -497,11 +568,13 @@
       if(!inside&&near&&byPieces())return;
       if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate();
       else if(root&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==b.userData.home.parent))unload();
-      if(!inside||!root)return;
+      if(!root)return;raiseLand();if(!inside)return;
       // The water over the reef: thin at low tide, deep at high.
-      const f=((t%TIDE)+TIDE)%TIDE/TIDE,depth=.5+.5*Math.cos(f*Math.PI*2);if(water)water.material.opacity=craft?smooth(.12,.8,depth):.15+.8*depth;if(reefs)reefs.visible=player.pos.z>z1-.6;
+      const f=((t%TIDE)+TIDE)%TIDE/TIDE,depth=.5+.5*Math.cos(f*Math.PI*2);if(water)water.material.opacity=craft?smooth(.12,.8,depth):.15+.8*depth;if(landed){land.tick(t,dt,{scene,ambient});chartBoard?.again();aimReef()}else if(reefs)reefs.visible=player.pos.z>z1-.6;
       if(ship&&shipShow>0){shipShow-=dt;ship.material.opacity=Math.min(1,shipShow>6?(8-shipShow)/2:shipShow/2);if(shipShow<=0)ship.visible=false}}
-    return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,catalogue,tideLow,room:ROOM,verandah:VER,door:DOOR,groups:GROUPS,own:OWN,quotes:QUOTES,sources:SOURCES,cards:CARDS,pictures:PICTURES,tide:TIDE,
+    // Under the open sky the camera must see to Phillip Island; the boards and flags ring, and the grass does not.
+    const sight=(x,z)=>landed&&contains(x,z)?3200:0,surfaceAt=(x,z)=>inHouse(x,z)?(z<z1?'wood':'stone'):land?.floorAt&&Math.abs(land.floorAt(x-ROOM.cx,z-ROOM.cz)-1.15)<.001?'stone':'carpet';
+    return {contains,floorAt,allowed,sight,surfaceAt,land,raiseLand,lift:LIFT,gate:GATE,get landed(){return landed},interact,update,enter,leave,activate,unload,catalogue,tideLow,room:ROOM,verandah:VER,door:DOOR,groups:GROUPS,own:OWN,quotes:QUOTES,sources:SOURCES,cards:CARDS,pictures:PICTURES,tide:TIDE,
       get built(){return !!root&&!pending.length},get books(){return books.slice()},get found(){return wasFound()},zoneAt:(x,z)=>contains(x,z)?'norfolk':null};
   };
 })();

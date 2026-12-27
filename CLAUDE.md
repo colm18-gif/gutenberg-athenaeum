@@ -632,7 +632,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   tortoise's pace (`PACE`); the first time he arrives Lawrence's Tortoises (`st-helena-jonathan`) is on the bench, found
   for good (`athenaeum-sthelena-jonathan`; `?jonathan`). Slocum slept in Plantation House's haunted west room in 1898. Over the table, between Jacob's Ladder and the island from space, hangs a drawn cutting of The Sentinel's page of letters of 3 December 2026 (Vol. 15, Issue 36), which printed the librarian's letter about the room (card `sentinel`; it names the paper, not its editor). The frame shows the letter as printed, cropped from the paper's PDF to the librarian's own letter only (`SENTINEL`, `assets/pictures/sthelena-sentinel.jpg` and `-wall.jpg`; not in `PICTURES`, which are public domain), and READ THE LETTER opens it in the picture card.
   Every quotation (`QUOTES`, `SOURCES`) is checked by a test.
-- Norfolk Island (`norfolk-island.js`, the house x 2600, z 1800, its verandah to the south; `?room=norfolk`,
+- Norfolk Island (`norfolk-island.js`, the house x 9000, z −9000, its verandah to the south; `?room=norfolk`,
   `norfolk-island`, `kingston`, `sirius`, `morayshire`): the fifth bottle, Pitcairn's sequel. A room in a stone house of
   Quality Row at Kingston on an autumn evening, its south wall a doorway between two sash windows onto a verandah (posts,
   rail, a table and a cane chair, a seat) over the lawns and pines to Slaughter Bay, its reef, and Nepean and Phillip
@@ -651,6 +651,15 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   lawn out to them is `bankY`, the same line as the script's `near`: change both. The reef used to stand 24 m off, where game.js's focus never asks, so no reader could
   find the Sirius (nor did anything's `reach` count past 6.5 m, the ray's own length, until `updateFocus` was mended that day: the hall ceiling's signs too): it now stands by the rail with its shape out in the bay (`reach`), and answers only from the verandah. The ship is drawn after Raper, sails and all.
   At the shelf it is built a piece a frame (`byPieces`). The simple shapes are kept only for the older test. No lights added.
+  Kingston round it is there to be walked (27 December 2026, the owner's wish, after Pitcairn and Tristan; `norfolk-land.js`, `norfolk-land.test.cjs`): from Arthur's
+  Vale and Flagstaff Hill over the convicts' town to Emily Bay, Point Hunter and Bloody Bridge, at a third of its size, with the reef, the rest of the island behind and Nepean and
+  Phillip Islands at sea. The house moved for it to x 9000, z −9000, lifted to `LIFT` 8, in the last plot of Quality Row; +z is the sea. `scripts/norfolk-land.py` (by hand, about 15 s; two
+  Copernicus tiles, OpenStreetMap's data and a folder for previews) makes `assets/norfolk`; bump `?v=` in norfolk-land.js after. The coast, reef, tracks, walls, great buildings and the gaol's
+  ruins are the survey's; ninety of its houses are kept; the trees' places inside their woods and rows, and the shapes of the houses (`HOUSES`, seven sorts), are the library's. Thirteen places
+  (`athenaeum-norfolk-places`), a test walks to each. The gap in the verandah, the gate (`hangGate`) and the signpost are the first things seen: keep them so. Until the ground is laid, or if it cannot
+  be fetched, the painted view, its rail across the gap (`outside`) and the old secret stand. In Kingston the town hides the reef from the house, so the Sirius is looked at from the beach
+  (`aimReef`: a pane that goes with the reader) and Tench is left on the stone there. The tide moves the sea itself (`tick`). The cattle are one sculpture (`cow.mjs`, `flock`'s `kind`).
+  For it island-land.js took `air` (thinner haze), `stone` and `masonry` (a wall's colour and drawing), a wall's own height (its fifth number), `earth` and `books`; without them it is as it was.
 - The Faroe Islands (`faroe-islands.js`, the house x 2600, z 2100, its yard to the south; `?room=faroe`, `faroes`,
   `foroyar`, `kirkjubour`, `torshavn`, `roykstova`, `sealwoman`, `kopakonan`): the sixth bottle (a ship for steep green islands
   with cloud on their tops). The roykstova, the smoke-room of an old farmhouse at Kirkjubøur, on a light night at midsummer,
@@ -1420,7 +1429,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   cones and tubes, and looked cartoony). `scripts/figures` holds the sculpture: `clio.mjs` (after her photographs) and `librarian.mjs`
   (middle-aged and not clearly a man or a woman, the owner's wish the same day, so say they, never he or she: short brown hair greying at the
   temples, spectacles, the cardigan, tweed trousers, two books) describe rounded forms tied to bones, `sculpt.mjs` finds
-  the skin, and `node scripts/figures/make.mjs [clio|librarian|kitten|crusoe|dog|goat|parrot|tortoise|sealion|iguana|frog|sheep]` writes `assets/figures/*.bin.gz` (never edit those; after a change bump
+  the skin, and `node scripts/figures/make.mjs [clio|librarian|kitten|crusoe|dog|goat|parrot|tortoise|sealion|iguana|frog|sheep|cow]` writes `assets/figures/*.bin.gz` (never edit those; after a change bump
   `?v=` in residents.js). game.js still builds and steers the old simple shapes, now unseen: they answer the reader's look, and all
   Clio's errands, the curl and the blink move them; residents.js reads them each frame and poses the figure (stand, sit, lap, curl,
   and a walk worked out from how far she has gone). If a file cannot be fetched, the simple shapes are shown. A still Clio sits down and
