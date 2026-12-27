@@ -28,3 +28,12 @@ test('the Grand Hall burns a larger one, whole within its opening, with no cones
   assert.ok(Math.abs(b.max.x-b.min.x-4.2)<.02,'as wide as the opening');assert.ok(b.max.y<2.9,'under the lintel: above it, the bare stone showed');assert.ok(b.min.z>-29.4,'inside the breast');assert.ok(b.max.z<-28.1);
   assert.match(line,/collider\(-13,-28,8,2\)/,'and nobody walks into it');assert.match(game,/mainHearth\.update\(t,reducedMotion\)/);
 });
+
+test('the Consulting Room burns coal in a grate, inside its opening, clear of the wall behind',()=>{
+  const game=fs.readFileSync('game.js','utf8'),from=game.indexOf('function doyleFireplace('),part=game.slice(from,game.indexOf('// The Chart Room furnished',from));assert.ok(from>0);
+  const call=part.match(/createHearthFire\(\{([^}]*)\}/)[1],n=k=>+call.match(new RegExp(`\\b${k}:([\\d.]+)`))[1];assert.match(call,/coal:true/);
+  const {parent}=fire({width:n('width'),height:n('height'),depth:n('depth'),scale:n('scale'),coal:true});parent.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(parent);
+  assert.ok(b.max.x-b.min.x<=1.53&&b.max.x-b.min.x>1.5,'fills the opening between the tiles');assert.ok(.862-b.max.z>.8);assert.ok(.862+b.min.z>.225,'the wall is not showing at the back');assert.ok(b.min.y>=-.001);
+  let faces=0,lights=0;parent.traverse(o=>{if(o.isLight)lights++;if(o.isMesh){faces+=o.geometry.index.count/3;for(const k of Object.keys(o.geometry.attributes))assert.ok(o.geometry.attributes[k].array.every(Number.isFinite),k)}});assert.equal(lights,0);assert.ok(faces<20000,`${faces} faces`);
+  assert.equal((part.match(/PointLight/g)||[]).length,1,'one light, as before');assert.match(part,/hearth\.update\(t,reducedMotion\)/);assert.doesNotMatch(game,/function createHearthFire\(/,'the old cones are gone');
+});
