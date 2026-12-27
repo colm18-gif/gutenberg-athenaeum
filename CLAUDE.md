@@ -2247,7 +2247,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   The Consulting Room burns coal the same day (`coal:true`: an iron basket grate in place of logs on firedogs), in a black marble chimneypiece with a slip of
   old tiles and a brass fender (`doyleFireplace` in game.js; nothing on the shelf moved but the violin case, now shaped like one).
   Watson's and Holmes's chairs beside it were four boxes each until the same day: `leather-chair.js` (`leather-chair.test.cjs`) makes a deep-buttoned
-  Victorian armchair, quilted in the geometry, `high` with wings; use it for any other leather chair. Its back must stay in front of the room's dado and rail (`depth`), or they show through the bricks.
+  Victorian armchair, quilted in the geometry, `high` with wings; use it for any other leather chair.
+  Holmes's violin and bow lie on a tripod table between them (`violin.js`, `violin.test.cjs`): made to a real violin's measurements, its belly one drawing.
+  Things under these lamps must be painted far darker than they look. Its back must stay in front of the room's dado and rail (`depth`), or they show through the bricks.
 - Five barer rooms furnished (`more-rooms.js`, `more-rooms.test.cjs`, 24 December 2026, the owner's wish): Books Within Books, the
   Australian and New Zealand Rooms, the Set Texts Room and the explorers' anteroom. `more-rooms.js` is loaded before
   `late-rooms.js` and only holds what is in them; late-rooms.js's workshop builds it (`makers`, type `late-room`), and each room's
