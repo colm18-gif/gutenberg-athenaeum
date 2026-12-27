@@ -20,7 +20,7 @@
         label:'THE FAROE ISLANDS',sub:'by way of Leith',land:0x4c7a44,island:[[.06,.035,.06],[.1,.04,.075],[.14,.03,.05]],
         author:'A ship under sail for the Faroe Islands, north of Scotland between Shetland and Iceland. For a century the ships for the Faroes sailed from Leith, and Andrew Symington, who went that way in 1859, thought the scenery round Thorshavn “not unlike that of Loch Long in Scotland”. Look in, and you are in a farmhouse at Kirkjubøur.',
         arrive:'The Burns Room, by the coal fire. The bottle on the mantel sails back to the Faroe Islands.'},
-      {place:'faroe',name:'The Faroe Islands',bottle:{x:2601.7,y:1.25,z:2102.59,yaw:Math.PI,shelf:true},stand:{x:2601.7,z:2101.4,yaw:Math.PI},
+      {place:'faroe',name:'The Faroe Islands',bottle:{x:9001.7,y:3.75,z:-14997.41,yaw:Math.PI,shelf:true},stand:{x:9001.7,y:2.5,z:-14998.6,yaw:Math.PI},
         label:'THE BURNS ROOM',sub:'south to Scotland',land:0x3f6b35,island:[[.08,.05,.04],[.12,.04,.035]],
         author:'A little ship under sail south for Scotland, whose Shetland is the Faroes’ nearest neighbour. Look in, and you are in the Burns Room, in an Ayrshire cottage by the fire.',
         arrive:'The Faroe Islands, on a light night at midsummer: the roykstova of a farmhouse at Kirkjubøur. The bottle on the little shelf by the door sails to Scotland; the one on the table, to the Long Corridor.'}]},

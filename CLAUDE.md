@@ -669,7 +669,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   be fetched, the painted view, its rail across the gap (`outside`) and the old secret stand. In Kingston the town hides the reef from the house, so the Sirius is looked at from the beach
   (`aimReef`: a pane that goes with the reader) and Tench is left on the stone there. The tide moves the sea itself (`tick`). The cattle are one sculpture (`cow.mjs`, `flock`'s `kind`).
   For it island-land.js took `air` (thinner haze), `stone` and `masonry` (a wall's colour and drawing), a wall's own height (its fifth number), `earth` and `books`; without them it is as it was.
-- The Faroe Islands (`faroe-islands.js`, the house x 2600, z 2100, its yard to the south; `?room=faroe`, `faroes`,
+- The Faroe Islands (`faroe-islands.js`, the house x 9000, z −15000, its yard to the south; `?room=faroe`, `faroes`,
   `foroyar`, `kirkjubour`, `torshavn`, `roykstova`, `sealwoman`, `kopakonan`): the sixth bottle (a ship for steep green islands
   with cloud on their tops). The roykstova, the smoke-room of an old farmhouse at Kirkjubøur, on a light night at midsummer,
   built after Johannes Klein's photograph of 1898 (which hangs there): the turf fire on a hearth boxed in planks, the kettle
@@ -695,6 +695,15 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   turf roof, turfed dry-stone walls, a slatted hjallur with what hangs in it. The view is `assets/pictures/faroe-view.jpg` (`scripts/faroe-view.py`, by hand, about a
   minute and a half); the infield out to it is `bankY`, the same line as the script's `near`: change both. The secret's book lies on the chest's own lid and is not shown until the lid is
   down again. At the shelf it is built a piece a frame (`byPieces`). The simple shapes are kept only for the older test. No lights added.
+  The south of Streymoy round it is there to be walked (27 December 2026, the owner's wish, after St Helena; `faroe-land.js`, `faroe-land.test.cjs`): Kirkjubøur, the two old
+  footpaths over the hill, the road by Velbastaður, Argir and Tórshavn, at a seventh of its size, with Hestur, Koltur, Sandoy and Nólsoy at sea. The house moved for it to x 9000, z −15000, lifted to
+  `LIFT` 2.5; −z is ten degrees east of north. The gate in the yard's wall (`hangGate`), the signpost and the chart are what is seen through the door on arriving: keep them so. Until the ground is laid, or if it
+  cannot be fetched, the painted ring and the whole wall (`outside`) stand; the gables and back (`closeHouse`) are made with the land. `scripts/faroe-land.py` (by hand, about 20 s; two Copernicus tiles for
+  N61 and N62 with their neighbours to the west, OpenStreetMap's data and a folder for previews) makes `assets/faroe`; bump `?v=` in faroe-land.js after. The coast, heights, roads, footpaths, walls and great buildings
+  are the survey's. The library's own: Kirkjubøur and old Tórshavn are drawn larger than the rest (`lens`), the farm stands two metres higher than it should, the beds of basalt are cut into the hillsides (the survey smooths
+  them), 914 of 5,467 houses are kept, their colours are chosen, the cathedral's stones are laid by faroe-land.js, and Reynsmúlalág's exact spot is a guess (its card says so). Fifteen places (`athenaeum-faroe-places`), a test
+  walks to each. The cathedral is not to be called never finished: research since says it was roofed and used for a time (Symington's own words may stay). The seal comes up in the real fjord (`SEAL`): keep the way from the yard to the sea clear.
+  Its far houses are St Helena's (`createStHelenaLand.simple`), its churches' and sheds' way of building Norfolk's; load both first. HMS Clio, which took Skansin in 1808, is on its card.
 - The Galápagos (`galapagos-island.js`, the shelter x 2600, z 2400, its beach to the south; `?room=galapagos`, `floreana`,
   `post-office-bay`, `encantadas`, `beagle`, `barrel`): the seventh bottle, the first on the shelf's lower tier (the owner's
   wish, 28 November 2026). Post Office Bay on Floreana (Darwin's Charles Island) at dusk: a shelter of driftwood planks on

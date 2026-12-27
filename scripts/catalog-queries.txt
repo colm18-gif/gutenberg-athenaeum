@@ -1,11 +1,22 @@
-# The old footpath from Tórshavn to Kirkjubøur, and what stands beside it (27 December 2026).
-page https://visitfaroeislands.com/en/whatson/hiking/hike/torshavn-kirkjubour0?lang=en
-page https://visitfaroeislands.com/en/whatson/hiking/hike/argir-kirkjubour?lang=en
-page https://visitfaroeislands.com/en/whatson/places/place/kongavardi1
-page https://visitfaroeislands.com/en/whatson/places/place/likhus1?lang=en
-page https://trap.fo/en/culture/likhus/
-page https://trap.fo/en/the-islands-towns-and-settlements/streymoy/velbastadur/
-page https://en.wikipedia.org/wiki/Velbasta%C3%B0ur
-page https://visitfaroeislands.com/en/whatson/places/place/reynsmulalag
-page https://www.visittorshavn.fo/?p=3719
-page https://www.visittorshavn.fo/?p=3716
+# St Helena: Jamestown, Plantation House, the Tomb and Longwood, their roads, buildings and place names (27 December 2026).
+page https://api.openstreetmap.org/api/0.6/map.json?bbox=-5.75,-15.97,-5.71,-15.91
+page https://api.openstreetmap.org/api/0.6/map.json?bbox=-5.71,-15.97,-5.665,-15.91
+page https://en.wikipedia.org/wiki/Jamestown,_Saint_Helena
+page https://en.wikipedia.org/wiki/Longwood_House
+page https://en.wikipedia.org/wiki/Plantation_House,_Saint_Helena
+page https://en.wikipedia.org/wiki/Plantation_House_(Saint_Helena)
+page https://en.wikipedia.org/wiki/Jacob%27s_Ladder,_Saint_Helena
+page https://en.wikipedia.org/wiki/High_Knoll_Fort
+page https://en.wikipedia.org/wiki/The_Briars,_Saint_Helena
+page https://en.wikipedia.org/wiki/Napoleon%27s_tomb,_Saint_Helena
+page https://en.wikipedia.org/wiki/Saint_Helena_plover
+page https://en.wikipedia.org/wiki/Jonathan_(tortoise)
+page http://sainthelenaisland.info/jacobsladder.htm
+page http://sainthelenaisland.info/plantationhouse.htm
+page http://sainthelenaisland.info/highknollfort.htm
+page http://sainthelenaisland.info/heartshapedwaterfall.htm
+page http://sainthelenaisland.info/briars.htm
+page http://sainthelenaisland.info/rupertsvalley.htm
+page http://sainthelenaisland.info/jamestown.htm
+page http://sainthelenaisland.info/longwoodhouse.htm
+page http://sainthelenaisland.info/napoleonstomb.htm

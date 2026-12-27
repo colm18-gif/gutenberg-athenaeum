@@ -6,9 +6,11 @@
 // kettle hung from a toothed wooden hanger over the turf fire. Its door stands open on a walled yard with a drying-shed, and beyond
 // it, painted inside a ring, the fjord, the islands of Hestur and Koltur, the ruin of the cathedral on the shore, and a sky
 // that does not get dark. Two lights: the fire, and the pale night.
+// Since 27 December 2026 the south of Streymoy itself is laid round the farm, to be walked (faroe-land.js); the painted ring is what is seen
+// until its ground has been fetched.
 //
 // The cards keep to what is attested: the Irish hermits Dicuil heard of about 825; the Norse settlement; Sigmund Brestisson
-// and Thrand of Gata in Heimskringla; Kirkjubøur, the bishop's seat, and its unfinished cathedral; Hammershaimb's
+// and Thrand of Gata in Heimskringla; Kirkjubøur, the bishop's seat, and its roofless cathedral; Hammershaimb's
 // written Faroese of 1846; the Løgting at Tinganes; the flag; the chain dance and the ballads. Every quotation (`QUOTES`)
 // is checked against the library's own texts by a test.
 //
@@ -57,7 +59,7 @@
     dicuil:['About 825',`The Irish monk Dicuil, writing about 825 at the court of the Franks, was told of islands two days’ sail north of Britain where Irish hermits had lived for about a hundred years, until the Northmen came. They are thought to have been the Faroes. ${q('dicuil')}`],
     settlement:['The Norse',`Norse settlers came to the islands in the ninth century, from Norway and by way of the Scottish islands: in Snorri’s words, when King Harald took the lands of Norway, ${q('peopled')}. Their law-meeting, the thing, met on the rocky point of Tinganes in Tórshavn, and the Løgting, which comes down from it, is counted among the oldest parliaments in the world.`],
     sigmund:['Sigmund and Thrand',`About the year 1000 Sigmund Brestisson came home from the court of Olaf Tryggvason in Norway to bring the islands to Christianity, and his great rival was Thrand of Gata, who held to the old ways. Their story is the Færeyinga saga, and Snorri tells part of it in Heimskringla, where old Thrand, at Gata, taunts his idle nephews: ${q('wool')}`],
-    kirkjubour:['Kirkjubøur',`For most of the Middle Ages the bishops of the Faroes had their seat here. The cathedral of St Magnus by the shore was begun about 1300 and never finished; its walls still stand without a roof. Beside it are the old church of St Olaf and the farmhouse of Kirkjubøargarður, among the oldest wooden houses still lived in. Symington, sailing past in 1859: ${q('kirkuboe')} ${q('lonely')}`],
+    kirkjubour:['Kirkjubøur',`For most of the Middle Ages the bishops of the Faroes had their seat here. The cathedral of St Magnus by the shore was begun about 1300. It was long thought never to have been finished; it seems now that it was roofed, and used, for a time. Its walls still stand. Beside it are the old church of St Olaf and the farmhouse of Kirkjubøargarður, among the oldest wooden houses still lived in. Symington, sailing past in 1859: ${q('kirkuboe')} ${q('lonely')}`],
     language:['Faroese','Faroese comes down from the Norse of the settlers. For centuries the church and the law used Danish, and Faroese was spoken and sung but hardly written, until V. U. Hammershaimb set down its written form in 1846.'],
     ballads:['The chain dance',`The Faroese still dance as the Middle Ages did: in a long linked ring, stepping to the singing of the kvæði, ballads of heroes and kings, some of them hundreds of verses long, with no instrument but the voices and the feet. It is danced at Ólavsøka, the national festival at the end of July. When Nora Kershaw put some of them into English in 1921, she wrote, ${q('english')}`],
     night:['A light night','At midsummer the sun goes down here for only a few hours, and it does not get dark. The sky stays pale over the fjord all night.'],
@@ -89,13 +91,14 @@
 
   window.createFaroeIslands=function(options){
     const {placeVisitorsBook=null,THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,
-      bottles=null,showPicture=null,storage=null,search='',pictures='assets/pictures/'}=options;
-    // The room (its south wall open on the yard) and the yard south of it.
-    const ROOM={cx:2600,cz:2100,w:8,d:5.5,h:3.0},YARD=3.4;
+      bottles=null,showPicture=null,storage=null,search='',pictures='assets/pictures/',camera=null,ambient=null,low=()=>false,isReducedMotion=()=>false,figure=()=>null,openCard=null,loadLand=null}=options;
+    // The room (its south wall open on the yard) and the yard south of it, `LIFT` metres above the sea. The gate to the rest of the island is in
+    // the middle of the yard's far wall, `GATE` metres to either side.
+    const ROOM={cx:9000,cz:-15000,w:8,d:5.5,h:3.0},YARD=3.4,LIFT=2.5,GATE=1.05;
     const x0=ROOM.cx-ROOM.w/2,x1=ROOM.cx+ROOM.w/2,z0=ROOM.cz-ROOM.d/2,z1=ROOM.cz+ROOM.d/2,zy=z1+YARD;
     const DOOR={x:ROOM.cx,w:1.8},CHEST={x:ROOM.cx-3.2,z:z0+.45},KEEP=25,R=26,EYE=1.72,HORIZON=.6,PANO=26;
     const wasFound=()=>{try{return storage?.getItem(FOUND_KEY)==='1'||/[?&](sealwoman|kopakonan)\b/.test(search)}catch(e){return false}};
-    let root=null,time=0,lastNeeded=-1e9,chest=null,lid=null,chestBook=null,fire=null,seal=null,sealShow=0,lidOpen=0,craft=null,pending=[];
+    let root=null,time=0,lastNeeded=-1e9,chest=null,lid=null,chestBook=null,fire=null,seal=null,sealShow=0,lidOpen=0,craft=null,pending=[],outside=null,landed=false,chartBoard=null,layDry=null,night=null;
     const owned=[],ours=[],books=[],blockers=[];
     const own=thing=>{owned.push(thing);return thing};
     const std=params=>own(new THREE.MeshStandardMaterial(params));
@@ -117,6 +120,51 @@
     // ---------- the bottle on the corridor's shelf: a ship for a cluster of steep green islands ----------
     bottles?.add({key:'faroe',title:'The Faroe Islands',label:'THE FAROE ISLANDS',author:'A ship under sail for a cluster of steep green islands in a grey sea, their tops in cloud.',
       island:[[.06,.035,.06],[.1,.04,.075],[.14,.03,.05]],land:0x4c7a44,enter});
+
+    // ---------- the island round it ----------
+    const land=window.createFaroeLand?.({THREE,player,camera,canvasTexture,at:{x:ROOM.cx,y:-LIFT,z:ROOM.cz},storage,search,showNotice,openCard,playSample,analytics,figure,low,isReducedMotion,...loadLand?{load:loadLand}:{}})||null;
+    // Once its ground has been fetched it is laid a piece a frame, and then the painted ring, and the wall across the gate, are put away.
+    function raiseLand(all=false){
+      if(!land||landed||!root||!craft||pending.length)return;if(!land.ready){land.load();return}
+      if(!land.begun)land.begin(root,craft);else land.next();while(all&&!land.built)land.next();if(!land.built)return;
+      landed=true;outside.visible=false;for(const m of land.marks){interactables.push(m);ours.push(m)}closeHouse();hangGate();hangChart();
+      // the light comes from where the island's own does, low in the north-west; and the seal goes out into the real fjord
+      const [sx,sz]=land.data.info.sun;night.position.set(ROOM.cx+sx*20,9,ROOM.cz+sz*20);root.add(seal);const a=SEAL;let d=20;while(d<70&&land.heightAt(Math.sin(a)*d,ROOM.d/2+Math.cos(a)*d)>-.35)d+=1;d+=5;seal.position.set(ROOM.cx+Math.sin(a)*d,-LIFT+.42,z1+Math.cos(a)*d);seal.rotation.y=a+Math.PI;seal.scale.setScalar(1.35);seal.position.y=-LIFT+.62}
+    const SEAL=-.09;
+    // The gate, and what is written over it on either side.
+    function hangGate(){
+      const {cx}=ROOM,g=new THREE.Group(),k=craft.kit(),W=0x5c5145;g.position.set(cx,0,zy-.2);root.add(g);
+      for(const s of [-1,1]){k.plank(s*(GATE+.1),1.4,0,.18,3.0,.18,{colour:W,wear:.008});k.plank(s*(GATE+.1),2.95,0,.26,.08,.26,{colour:0x4c4338,wear:.006})}k.plank(0,2.78,0,GATE*2+.44,.13,.13,{colour:W,wear:.007});
+      // slatted, as the drying-sheds are, and folded back against the wall outside
+      for(let i=0;i<9;i++)k.plank(GATE+.32+i*.22,.62,.42,.12,1.05,.024,{colour:[0x4e4a43,0x57524c,0x433f39][i%3],wear:.007});for(const y of [.3,.95])k.plank(GATE+1.2,y,.39,2.0,.09,.03,{colour:0x544c42,wear:.005});stand(k,g,0xa4a8b0,'gate');
+      for(const [text,sub,o,yaw] of [['TO THE ISLANDS','the cathedral · over the hill to Tórshavn',-.09,Math.PI],['THE FARMHOUSE','books, a fire, and the bottle home',.09,0]]){const b=sign(g,text,sub,1.95,.34,0,2.5,o);b.rotation.y=yaw;mark(b,{type:'faroe-gate',title:yaw?'The way to the rest of the island':'The farmhouse',author:yaw?'The road runs past this gate. The signpost beyond it names the places and how far they are. The church and the cathedral are a minute away, by the shore; behind the house two old footpaths go up over the hill to Tórshavn. The south of Streymoy is here at a seventh of its size, so the walk that takes two hours takes about ten minutes.':'The roykstova, with the library’s books about the islands, and the bottle you came through.',action:'READ'})}
+      for(const s of [-1,1])block(cx+s*(GATE+.1),zy-.2,.2,.4);block(cx+GATE+1.2,zy+.2,2.0,.14)}
+    // A chart, just outside the gate, with the places found filled in.
+    function hangChart(){
+      const {w:W,h:H,draw:drawn}=land.chart({title:'THE SOUTH OF STREYMOY',tall:108}),g=new THREE.Group();g.position.set(ROOM.cx-3.5,0,zy+1.3);g.rotation.y=Math.PI-.55;root.add(g);let ctx=null;const draw=c=>{ctx=c;drawn(c)};
+      const map=own(canvasTexture(draw,W,H)),h2=Math.min(1.75,1.6*H/W),w=h2*W/H,data={type:'faroe-chart',title:'A chart of the south of Streymoy',author:'The shore, the footpaths, and the places you have found.',action:'LOOK'},y=1.5;
+      mark(add(own(new THREE.PlaneGeometry(w,h2)),std({map,roughness:.95,color:0xb0b2b6}),0,y,.04,g),data);const k=craft.kit();for(const s of [-1,1])k.plank(s*(w/2+.07),1.15,0,.1,2.6,.1,{colour:0x4e463c,wear:.008});for(const e of [-1,1])k.plank(0,y+e*(h2/2+.04),0,w+.2,.08,.06,{colour:0x544c42});for(let i=0;i<6;i++)k.plank((i-2.5)*(w+.06)/6,y,-.012,(w+.06)/6-.006,h2+.04,.035,{colour:[0x7c705e,0x6e6353,0x857966][i%3],wear:.004});stand(k,g,0xa4a8b0,'chart-board');block(g.position.x,g.position.z,w+.2,.9);
+      chartBoard={seen:land.found.length,again(){if(!ctx||this.seen===land.found.length)return;this.seen=land.found.length;draw(ctx);map.needsUpdate=true}}}
+    // The gables and the back of the house, and the other half of its roof, which nobody could see until they could walk round it.
+    function closeHouse(){
+      const {cx,cz}=ROOM,C=craft,N=C.noise,r=chance(1550),k=C.kit(cx,1.6,cz),a=x0-.32,b=x1+.32,za=z0-.32,zb=z1+T/2,TARS=[0x242120,0x2c2826,0x1e1c1b,0x322c28],D=low()?0:1;
+      const foot=(L,at)=>{for(let c=0;c<3;c++)for(let s=0;s<L-.05;){const l=Math.min(r(.34,.62),L-s),p=at(s+l/2);k.stone(p[0],.1+c*.17,p[1],l*.54,{squash:.11/(l*.54),detail:D,jag:.3,colour:[0x5c5a55,0x6a6861,0x4e4d4a][Math.floor(r(0,3))],moss:.3});s+=l}};
+      foot(b-a,s=>[a+s,za]);for(const x of [a,b])foot(zb-za,s=>[x,za+s]);
+      const board=(m,L,top,back,x,i)=>back?k.plank(m,(.5+top)/2,za-(i%2?.012:0),L-.006,top-.5,.035,{colour:TARS[Math.floor(r(0,4))],wear:.006}):k.plank(x+(x<cx?-1:1)*(i%2?.012:0),(.5+top)/2,m,.035,top-.5,L-.006,{colour:TARS[Math.floor(r(0,4))],wear:.006});
+      for(let s=a,i=0;s<b-.02;i++){const L=Math.min(r(.16,.24),b-s);board(s+L/2,L,roofY(za)+.3,true,0,i);s+=L}for(const x of [a,b])for(let s=za,i=0;s<zb-.02;i++){const L=Math.min(r(.16,.24),zb-s);board(s+L/2,L,roofY(s+L/2)+.2,false,x,i);s+=L}
+      k.plank(cx,1.7,za+.045,b-a,2.7,.05,{colour:0x141413,wear:0});for(const x of [a,b])k.plank(x-Math.sign(x-cx)*.045,1.6,cz,.05,2.5,zb-za,{colour:0x141413,wear:0});
+      // a small window in each gable, painted round, with the evening in it
+      for(const x of [a,b]){const s=Math.sign(x-cx);k.plank(x+s*.035,1.62,cz+.2,.03,.84,.72,{colour:0xa8a498,wear:.004});k.plank(x+s*.052,1.62,cz+.2,.012,.7,.58,{colour:0x3c4448,wear:0});for(const y of [1.62])k.plank(x+s*.06,y,cz+.2,.012,.04,.58,{colour:0xa8a498,wear:0});k.plank(x+s*.06,1.62,cz+.2,.012,.7,.04,{colour:0xa8a498,wear:0})}
+      stand(k,root,0xa4a8b0,'behind');
+      const g=C.kit(cx,2.9,z0-.35),xa=a-.12,xb=b+.12,ze=z0-.62,up=z=>roofY(z)+.26,sod=p=>{const m=.74+.5*N(p[0]*1.1,2,p[2]*1.1)+.32*N(p[0]*7,1,p[2]*7),d=smooth(.1,.6,N(p[0]*.7+5,3,p[2]*.9));return [(.088+.05*d)*m,(.112+.022*d)*m,.043*m]};
+      g.grid(low()?46:92,low()?14:28,(u,v)=>{const x=xa+(xb-xa)*u,z=ze+(cz-ze)*v;return [x,up(z)+.15*smooth(.18,.03,v)+.05*N(x*.9,v*5,2)+.025*N(x*4,v*22,3)+(v>.9?.05*Math.sin((v-.9)*15.7):0),z]},(u,v,p)=>sod(p),{plain:true,uv:(u,v)=>[u*9,v*3.2]});
+      g.grid(60,3,(u,v)=>{const x=xa+(xb-xa)*u;return [x,up(ze)+.15-.42*v+.05*N(x*.9,0,2)*(1-v),ze]},(u,v,p)=>v<.3?sod(p):[.07,.05,.032],{plain:true,uv:(u,v)=>[u*20,v*.5]});
+      // the cut edge of the turf down each gable, over a board
+      for(const x of [xa,xb])for(const e of [ze,z1+.62]){g.grid(24,3,(u,v)=>{const z=e+(cz-e)*u;return [x+(x<cx?-.012:.012)*Math.sin(v*3.1),up(z)+.17*smooth(.16,.03,u)+.03-.34*v+.03*N(z*3,v*4,x),z]},(u,v,p)=>v<.45?sod(p):[.066,.047,.03],{plain:true});g.grid(1,1,(u,v)=>{const z=e+(cz-e)*u;return [x+(x<cx?-.02:.02),up(z)-.24-.2*v,z]},()=>[.055,.046,.036],{plain:true})}
+      g.pole([0,1,2,3,4,5,6,7,8].map(i=>[xa+(xb-xa)*i/8,up(ze)-.2+.012*N(i,1,1),ze-.045]),.05,{sides:7,colour:0x4c443b,wobble:.12});
+      // the smoke-hole, boxed in
+      const hx=cx+0,hz=(HOLE.z0+HOLE.z1)/2,hy=up(hz)+.2;for(const s of [-1,1]){g.plank(hx+s*.42,hy,hz,.06,.72,.86,{colour:0x3f372e,wear:.006});g.plank(hx,hy,hz+s*.42,.9,.72,.06,{colour:0x3f372e,wear:.006})}
+      looked(stand(g,root,0xa8aeb0,'roof-behind'),card('roof'))}
 
     // ---------- made by hand ----------
     // With island-camp.js's tools (27 December 2026, the owner's wish, after Pitcairn, Tristan da Cunha and Norfolk Island: the house was
@@ -144,28 +192,29 @@
       map.anisotropy=8;const top=add(own(new THREE.PlaneGeometry(W0,D0)),std({map,roughness:1,color:0x9aa0a8}),cx,.001,z1+T/2+D0/2-.1,root);top.rotation.x=-Math.PI/2;top.name='faroe-yard';top.raycast=()=>{};
       // The infield beyond the wall, unlit as the painting is, out to where the painting takes over.
       const k=C.kit(cx,0,z1),col=[0x748048,0x8a8c58,0x5c6a3e].map(h=>{const c=new THREE.Color(h);return [c.r,c.g,c.b]});k.grid(96,18,(u,v)=>{const a=u*Math.PI*2,s=Math.sin(a),c=Math.cos(a),q=Math.min(4.7/Math.max(1e-6,Math.abs(s)),(c>0?5.6:3.5)/Math.max(1e-6,Math.abs(c))),m=q+(R-.04-q)*v,x=s*m,n=c*m;return [cx+x,bankY(x,n)+(v>.02?.09*N(x*.8,1,n*.8)*(1-v):-.02),z1-n]},(u,v,p)=>{const t=.5+.7*N(p[0]*.5,2,p[2]*.5)+.3*N(p[0]*3,5,p[2]*3),w=.9+.3*N(p[0]*1.6,p[1],p[2]*1.6);return [0,1,2].map(i=>(t<.5?col[2][i]+(col[0][i]-col[2][i])*t*2:col[0][i]+(col[1][i]-col[0][i])*(Math.min(1,t)*2-1))*w)},{round:true,plain:true,uv:(u,v)=>{const a=u*Math.PI*2,m=5+21*v;return [Math.sin(a)*m*.5,Math.cos(a)*m*.5]}});
-      const bank=k.mesh(root,own(new THREE.MeshBasicMaterial({map:C.sandy.map,vertexColors:true,fog:false,side:THREE.DoubleSide,color:VIEW_DIM})));bank.name='faroe-bank';bank.raycast=()=>{}}
+      const bank=k.mesh(outside,own(new THREE.MeshBasicMaterial({map:C.sandy.map,vertexColors:true,fog:false,side:THREE.DoubleSide,color:VIEW_DIM})));bank.name='faroe-bank';bank.raycast=()=>{}}
     // Grass: over the infield, at the walls' feet, on the yard wall's turf and on the roof, where it is cut with a sickle.
     function grow(){
       const {cx,cz}=ROOM,C=craft,r=chance(1859),tones=[0x6c9078,0x5c8068,0x86986e,0x4e705a],list=[],far=[],t=()=>tones[Math.floor(r(0,4))];
       for(let i=0;i<230;i++){const a=r(1.3,4.98),m=r(5,24),x=Math.sin(a)*m,n=Math.cos(a)*m;if(Math.abs(x)<5.1&&n>-4)continue;far.push([cx+x,bankY(x,n)-.05,z1-n,r(0,6.3),0,0,r(.3,.75)*(.7+m/36),t()])}
       for(let i=0;i<150;i++)list.push([YW+r(0,1)*(YE-YW),.88,zy-.2+r(-.16,.16),r(0,6.3),0,0,r(.13,.3),t()]);
+      const atGate=list.splice(0).reduce((o,l)=>(o[Math.abs(l[0]-cx)<GATE+.12?0:1].push(l),o),[[],[]]);list.push(...atGate[1]);C.many(C.tuft(),[...far,...atGate[0]],outside,'faroe-wild-grass').raycast=()=>{};
       for(let i=0;i<70;i++){const s=i%2?1:-1;list.push([cx+s*(ROOM.w/2+.62+r(-.12,.12)),.88,z1+.3+r(0,1)*(YARD-.5),r(0,6.3),0,0,r(.13,.28),t()])}
-      for(let i=0;i<46;i++)list.push([YW+.3+r(0,1)*(YE-YW-.6),-.02,zy-.45+r(-.03,.03),r(0,6.3),0,0,r(.1,.22),t()]);
+      for(let i=0;i<46;i++){const x=YW+.3+r(0,1)*(YE-YW-.6),l=[x,-.02,zy-.45+r(-.03,.03),r(0,6.3),0,0,r(.1,.22),t()];if(Math.abs(x-cx)>GATE+.1)list.push(l)}
       for(let i=0;i<300;i++){const v=Math.pow(r(),1.4),z=z1+.5-v*(ROOM.d/2+.5);list.push([x0-.4+r(0,1)*(ROOM.w+.8),roofY(z)+.27+.13*smooth(z1+.1,z1+.45,z),z,r(0,6.3),0,0,r(.13,.34),t()])}
-      C.many(C.tuft(),[...far,...list],root,'faroe-grass').raycast=()=>{};
+      C.many(C.tuft(),list,root,'faroe-grass').raycast=()=>{};
       // marsh marigolds, the islands' flower, in the wet by the wall
-      const f=C.kit();for(let i=0;i<6;i++){const a=i*1.05;f.blade([0,0,0],[Math.cos(a),.35,Math.sin(a)],.055,.02,.2,0x8a7424,0xa08a34,1)}f.blade([0,-.2,0],[0,1,0],.2,.006,0,0x5a6a36,0x5a6a36,1);const pots=[];for(let i=0;i<34;i++){const g=i%3,x=[YE-.5,cx-.4,cx+3.0][g]+r(-.35,.35);pots.push([x,.14+r(0,.1),zy-.46+r(-.05,.03),r(0,6),0,0,r(.7,1.1)])}C.many(own(f.geometry()),pots,root,'faroe-marigolds').raycast=()=>{};
+      const f=C.kit();for(let i=0;i<6;i++){const a=i*1.05;f.blade([0,0,0],[Math.cos(a),.35,Math.sin(a)],.055,.02,.2,0x8a7424,0xa08a34,1)}f.blade([0,-.2,0],[0,1,0],.2,.006,0,0x5a6a36,0x5a6a36,1);const pots=[];for(let i=0;i<34;i++){const g=i%3,x=[YE-.5,cx-1.75,cx+3.0][g]+r(-.35,.35);pots.push([x,.14+r(0,.1),zy-.46+r(-.05,.03),r(0,6),0,0,r(.7,1.1)])}C.many(own(f.geometry()),pots,root,'faroe-marigolds').raycast=()=>{};
       C.shade([[cx,zy-.5,4.4,.3,.9],[cx,z1+.35,4.4,.35,.9],[x0+.4,z1+1.6,.9,1.0,1],[x1+.35,z1+1.8,.3,1.6,.8]],root,.012,SHADE)}
     // The yard's walls, laid dry, with turf along the top.
     function layWalls(data){
       const {cx}=ROOM,r=chance(1673),k=craft.kit();k.stone(0,0,0,1,{squash:1,detail:1,jag:.5,colour:0x56544f});const g=own(k.geometry()),mat=dim(craft.many(g,[[0,0,0]],new THREE.Group(),'').material,0xa2a6ae),dark=std({color:0x0b0b0a,roughness:1});
-      const run=(L,x,z,yaw)=>{const laid=[];for(let c=0;c<4;c++)for(let t=-L/2+.1+r(0,.2);t<L/2;t+=r(.28,.46))for(const o of [-.12,.12])laid.push([t,.09+c*.19,o+r(-.02,.02),r(.18,.26),r(.11,.13),r(.13,.17)]);
+      const run=(L,x,z,yaw,into=root)=>{const laid=[];for(let c=0;c<4;c++)for(let t=-L/2+.1+r(0,.2);t<L/2;t+=r(.28,.46))for(const o of [-.12,.12])laid.push([t,.09+c*.19,o+r(-.02,.02),r(.18,.26),r(.11,.13),r(.13,.17)]);
         const m=new THREE.InstancedMesh(g,mat,laid.length),M=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),p=new THREE.Vector3(),s=new THREE.Vector3(),c=new THREE.Color();
         laid.forEach(([a,y,b,sx,sy,sz],i)=>{e.set(Math.floor(r(0,2))*Math.PI+r(-.1,.1),Math.floor(r(0,2))*Math.PI+r(-.16,.16),r(-.07,.07));M.compose(p.set(a,y-.42,b),q.setFromEuler(e),s.set(sx,sy,sz));m.setMatrixAt(i,M);m.setColorAt(i,c.set([0xffffff,0xd2d0cc,0xb6b8bc,0xdcdac6,0xa2a4a8][Math.floor(r(0,5))]))});
-        m.position.set(x,.42,z);m.rotation.y=yaw;m.name='faroe-wall';root.add(m);mark(m,data);box(L,.72,.18,dark,0,-.06,0,m).raycast=()=>{};
+        m.position.set(x,.42,z);m.rotation.y=yaw;m.name='faroe-wall';into.add(m);mark(m,data);box(L,.72,.18,dark,0,-.06,0,m).raycast=()=>{};
         const s2=craft.kit();s2.grid(Math.round(L*9),7,(u,v)=>{const a=(u-.5)*(L+.12),w=(v-.06)*Math.PI*1.05;return [a,.76+.15*Math.sin(w)+.03*craft.noise(a*3,v*4,yaw),-.29*Math.cos(w)+.03*craft.noise(a*5,v*3,2+yaw)]},(u,v,p)=>{const m=.75+.6*craft.noise(p[0]*4,v*4,2),d=smooth(.3,0,Math.min(v,1-v));return [.084*m*(1-.4*d),.118*m*(1-.6*d),.046*m*(1-.5*d)]},{plain:true,uv:(u,v)=>[u*L,v]});const t=stand(s2,new THREE.Group(),0xaab0ae,'turf');t.position.y-=.42;m.add(t)};
-      run(YE-YW,cx,zy-.2,0);run(YARD-.5,YW,z1+.2+(YARD-.5)/2,Math.PI/2);run(YARD-.5,YE,z1+.2+(YARD-.5)/2,Math.PI/2)}
+      const side=(YE-YW)/2-GATE;for(const s of [-1,1])run(side,cx+s*(GATE+side/2),zy-.2,0);run(GATE*2,cx,zy-.2,0,outside);run(YARD-.5,YW,z1+.2+(YARD-.5)/2,Math.PI/2);run(YARD-.5,YE,z1+.2+(YARD-.5)/2,Math.PI/2)}
 
     // The house without: tarred boards on a stone foot, two leaves of a door folded back, and the turf roof.
     function raiseFront(){
@@ -282,7 +331,7 @@
       looked(stand(k,root,0xa2a8b0,'hjallur'),card('hjallur'))}
     // The bench, the flag on its pole, and by the door the creel that was carried on the back by a band across the brow, and a peat-spade.
     function craftYard(){
-      const {cx}=ROOM,C=craft,f=z1+T/2,bench=new THREE.Group();bench.position.set(cx+1.6,0,zy-.75);bench.rotation.y=Math.PI;root.add(bench);const b=C.kit(0,.44,0);for(const [z,c] of [[-.1,0x736a5d],[.1,0x7d7466]])b.plank(0,.445,z,1.3,.055,.195,{colour:c,wear:.012});for(const x of [-.48,.48])b.stone(x,.2,0,.2,{squash:1.05,sx:.72,sz:.95,detail:3,jag:.2,colour:0x5c5a55,moss:.4});const seat=stand(b,bench,0xa2a8b0,'bench');delete seat.raycast;C.shade([[0,0,.72,.32,1]],bench,.014,SHADE);block(cx+1.6,zy-.75,1.3,.5);
+      const {cx}=ROOM,C=craft,f=z1+T/2,bench=new THREE.Group();bench.position.set(cx+2.15,0,zy-.75);bench.rotation.y=Math.PI;root.add(bench);const b=C.kit(0,.44,0);for(const [z,c] of [[-.1,0x736a5d],[.1,0x7d7466]])b.plank(0,.445,z,1.3,.055,.195,{colour:c,wear:.012});for(const x of [-.48,.48])b.stone(x,.2,0,.2,{squash:1.05,sx:.72,sz:.95,detail:3,jag:.2,colour:0x5c5a55,moss:.4});const seat=stand(b,bench,0xa2a8b0,'bench');delete seat.raycast;C.shade([[0,0,.72,.32,1]],bench,.014,SHADE);block(cx+2.15,zy-.75,1.3,.5);
       registerSeat?.([seat],bench,new THREE.Vector3(0,1.18,-.05),Math.PI,{title:CARDS.bench[0],author:CARDS.bench[1],bookIds:books.map(b=>b.userData.book.id)});ours.push(seat);
       const px=x1+.1,pz=zy-.6,p=C.kit(px,1.5,pz);p.pole([0,1.1,2.2,3.3,4.3].map(y=>[px,y,pz]),v=>.042-.014*v,{sides:12,wobble:.02,colour:(u,v,q)=>{const m=.85+.15*C.noise(q[0]*20,q[1]*3,q[2]*20);return [.42*m,.43*m,.43*m]}});p.lathe(px,4.28,pz,[[0,0],[.05,.015],[.058,.045],[.045,.08],[0,.095]],0x7c6630,{sides:14,plain:true});p.pole([[px-.045,4.2,pz+.01],[px-.06,2.6,pz+.03],[px-.045,1.1,pz+.01]],.004,{sides:4,colour:0x8d8872,wobble:0});p.plank(px-.045,1.1,pz,.02,.16,.03,{colour:0x3a3027,wear:.003});for(let i=0;i<6;i++)p.stone(px+Math.cos(i)*.12,.05,pz+Math.sin(i)*.12,.09,{squash:.7,detail:2,colour:0x5a5853});looked(stand(p,root,0xa8aeb8,'pole'),card('flag'));block(px,pz,.3,.3);
       // white, with a red cross edged with blue: six, one, two, one and twelve parts long, six, one, two, one and six deep
@@ -294,7 +343,7 @@
       C.oar(k,[x0+.75,.02,f+.5],[x0+1.25,2.35,f+.1]);C.oar(k,[x0+1.0,.02,f+.52],[x0+1.42,2.3,f+.1]);stand(k,root,0x9ca2aa,'gear');block(cx+2.35,f+.25,.95,.5)}
     // The painted view, on a ring about the front of the house, a dome over it, and the seal.
     function paintedView(){
-      const {cx}=ROOM,g=new THREE.Group();g.position.set(cx,0,z1);root.add(g);
+      const {cx}=ROOM,g=new THREE.Group();g.position.set(cx,0,z1);outside.add(g);
       const air=own(new THREE.MeshBasicMaterial({map:own(canvasTexture((c,W,H)=>{const s=c.createLinearGradient(0,0,0,H);s.addColorStop(0,'#56678a');s.addColorStop(.4,'#8a98ac');s.addColorStop(HORIZON-.005,'#b4b0ae');s.addColorStop(HORIZON+.005,'#4a5c6c');s.addColorStop(.72,'#4a5a3a');s.addColorStop(1,'#56663c');c.fillStyle=s;c.fillRect(0,0,W,H)},16,512)),side:THREE.BackSide,fog:false,color:VIEW_DIM}));
       const ring=add(own(new THREE.CylinderGeometry(R,R,PANO,64,1,true,-Math.PI,Math.PI*2)),air,0,EYE+PANO*(HORIZON-.5),0,g);ring.name='faroe-view';ring.raycast=()=>{};
       const high=own(canvasTexture((c,W,H)=>{const a=c.createLinearGradient(0,0,0,H);a.addColorStop(0,'#46557a');a.addColorStop(1,'#5a6a86');c.fillStyle=a;c.fillRect(0,0,W,H)},64,64)),dome=add(own(new THREE.SphereGeometry(R+.5,32,12,0,Math.PI*2,0,Math.PI/2)),own(new THREE.MeshBasicMaterial({map:high,side:THREE.BackSide,fog:false,color:VIEW_DIM})),0,EYE+PANO*HORIZON-.4,0,g);dome.raycast=()=>{};
@@ -318,7 +367,7 @@
 
     // ---------- the room and the yard ----------
     function build(){
-      root=new THREE.Group();root.name='faroe';const {cx,cz,w,d,h}=ROOM;dims.clear();craft=window.createIslandCamp?.({THREE,canvasTexture,own,seed:1859})||null;if(craft)return planByHand();
+      root=new THREE.Group();root.name='faroe';root.position.y=LIFT;outside=new THREE.Group();outside.name='faroe-outside';root.add(outside);const {cx,cz,w,d,h}=ROOM;dims.clear();craft=window.createIslandCamp?.({THREE,canvasTexture,own,seed:1859})||null;if(craft)return planByHand();
       const boardTex=own(canvasTexture((c,W,H)=>{c.fillStyle='#6a4a2e';c.fillRect(0,0,W,H);for(let x=0;x<W;x+=32){const v=90+((x*13)%40);c.fillStyle=`rgb(${v},${v*.72|0},${v*.48|0})`;c.fillRect(x+1,0,30,H);c.fillStyle='rgba(20,10,4,.6)';c.fillRect(x,0,1.5,H)}},256,256));
       boardTex.wrapS=boardTex.wrapT=THREE.RepeatWrapping;boardTex.repeat?.set?.(3,1);
       const floorTex=own(canvasTexture((c,W,H)=>{c.fillStyle='#5a4028';c.fillRect(0,0,W,H);for(let y=0;y<H;y+=26){c.fillStyle=`rgba(${20+((y*7)%30)},12,6,.5)`;c.fillRect(0,y,W,2)}},256,256));
@@ -364,7 +413,7 @@
     function finish(){
       const {cx,cz}=ROOM;
       // The fire, and the light night through the door and the smoke-hole.
-      const night=new THREE.DirectionalLight(0xc8d0ec,.55);night.position.set(cx+6,10,cz+20);night.target.position.set(cx,0,cz);root.add(night);root.add(night.target);
+      night=new THREE.DirectionalLight(0xc8d0ec,.55);night.userData.shines=()=>contains(player.pos.x,player.pos.z);night.position.set(cx+6,10,cz+20);night.target.position.set(cx,0,cz);root.add(night);root.add(night.target);
       fire=new THREE.PointLight(0xffa860,.9,8,2);fire.position.set(cx,1.0,z0+.9);root.add(fire);
       if(wasFound())leaveBook();
       if(placeVisitorsBook){placeVisitorsBook({parent:root,x:cx+3.3,z:z1+1.1,mark,own,...craft?{wood:std({color:0x3a2c20,roughness:.8})}:{}});block(cx+3.3,z1+1.1,1.0,.7)}
@@ -450,7 +499,7 @@
     // Two signs on the inside face of the yard wall, facing the house.
     function wallSigns(){
       const {cx}=ROOM;
-      for(const [text,sub,x,key] of [['KIRKJUBØUR','A light night at midsummer',cx-1.6,'night'],['ST MAGNUS','The cathedral that was never finished',cx+.0,'kirkjubour']]){const s=sign(root,text,sub,1.5,.26,x,craft?.56:.6,zy-(craft?.52:.41));s.rotation.y=Math.PI;mark(s,card(key))}
+      for(const [text,sub,x,key] of [['KIRKJUBØUR','A light night at midsummer',craft?cx-2.05:cx-1.6,'night'],['ST MAGNUS','The cathedral without a roof',craft?cx+2.15:cx,'kirkjubour']]){const s=sign(root,text,sub,1.5,.26,x,craft?.56:.6,zy-(craft?.52:.41));s.rotation.y=Math.PI;mark(s,card(key))}
     }
     // The view: south over the infield to the fjord, with Hestur and Koltur across it to the west and Sandoy far off to
     // the south; the roofless walls of the cathedral on the shore to the east, St Olaf's church beside them; the steep
@@ -505,27 +554,38 @@
       chestBook=placeBook(book,{x:.1,y:.15,z:.25,yaw:.3,tilt:-Math.PI/2},own(new THREE.BoxGeometry(.42,.58,.08)),'secret',lid);chestBook.visible=lidOpen<=0}
 
     // ---------- walking ----------
-    function contains(x,z){return x>x0-.6&&x<x1+.6&&z>z0&&z<zy+.2}
-    function floorAt(x,z){return contains(x,z)?0:null}
+    const atHome=(x,z)=>x>x0-.6&&x<x1+.6&&z>z0&&z<zy+.2;
+    function contains(x,z){return landed?land.onLand(x-ROOM.cx,z-ROOM.cz):atHome(x,z)}
+    // (the house and yard are level, and the ground is laid a hand's breadth under them)
+    const onLevel=(x,z)=>x>x0-.7&&x<x1+.7&&z>z0-.4&&z<zy+.2;
+    function floorAt(x,z){return !contains(x,z)?null:!landed||onLevel(x,z)?LIFT:Math.max(.05,land.floorAt(x-ROOM.cx,z-ROOM.cz))}
     function allowed(x,z){
-      if(!contains(x,z))return false;const rad=player.radius||.42;
+      if(!contains(x,z))return false;const rad=player.radius||.42,clear=()=>!blockers.some(b=>x+rad>b.minX&&x-rad<b.maxX&&z+rad>b.minZ&&z-rad<b.maxZ);
+      if(landed){
+        if(z>zy-.95&&z<zy+.7&&Math.abs(x-ROOM.cx)<GATE-rad+.1)return true;
+        // Outside the wall and the house: anywhere on the island that can be walked.
+        if(!(x+rad>x0-.85&&x-rad<x1+.85&&z+rad>z0-.4&&z-rad<zy+.1))return clear()&&land.open(x-ROOM.cx,z-ROOM.cz,rad);
+        if(z<z0||z>zy)return false}
       if(z>z1-.35&&z<z1+.35)return Math.abs(x-DOOR.x)<DOOR.w/2-.3;
       if(z>z1){if(x-rad<x0-.4||x+rad>x1+.4||z+rad>zy-.4)return false}
       else if(x-rad<x0+.2||x+rad>x1-.2||z-rad<z0+.2)return false;
-      return !blockers.some(b=>x+rad>b.minX&&x-rad<b.maxX&&z+rad>b.minZ&&z-rad<b.maxZ)}
+      return clear()}
 
     // ---------- doing things ----------
     function enter(){
-      activate();move(ROOM.cx,ROOM.cz+1.6,0);playSample?.('pageTurn',.35,.6);
-      showNotice('The Faroe Islands, on a light night at midsummer: the roykstova of an old farmhouse at Kirkjubøur, its turf fire low, its door open on the yard and the fjord. The bottle you came through is on the table, to take you back.',14);
+      activate();raiseLand(true);move(ROOM.cx,ROOM.cz+1.6,Math.PI);playSample?.('pageTurn',.35,.6);
+      showNotice('The Faroe Islands, on a light night at midsummer: the roykstova of an old farmhouse at Kirkjubøur, its turf fire low, its door open on the yard. Beyond the gate straight ahead is the island itself, to walk at a seventh of its size: the cathedral by the shore, and two old footpaths over the hill to Tórshavn. The signpost shows the ways. The bottle you came through is on the table behind you, to take you back.',17);
       analytics?.track('Room Explored',{room:'faroe'})}
     function leave(){const p=bottles?.standBefore?.('faroe')||{x:1701,z:-2,yaw:-Math.PI/2};move(p.x,p.z,p.yaw);playSample?.('pageTurn',.35,.6);showNotice('The Long Corridor again, and the bottle back on its shelf.',4)}
     function openChest(){
-      lidOpen=2.5;if(seal){seal.visible=true;sealShow=9}playSample?.('pageTurn',.3,.5);
+      lidOpen=2.5;if(seal){seal.visible=true;sealShow=landed?40:9}playSample?.('pageTurn',.3,.5);
       if(!wasFound()){try{storage?.setItem(FOUND_KEY,'1')}catch(e){}leaveBook();analytics?.track('Secret Found',{room:'faroe',secret:'seal-woman'});showNotice(`${CARDS.secret[0]}. ${CARDS.secret[1]}`,20);return}
       showNotice('The chest is empty. Out in the fjord, for a moment, a seal looks back at the house.',8)}
     function interact(object){
-      const data=object?.userData;if(!data||typeof data.type!=='string'||!data.type.startsWith('faroe-'))return false;
+      const data=object?.userData;if(land?.interact(object))return true;if(!data||typeof data.type!=='string'||!data.type.startsWith('faroe-'))return false;
+      if(data.type==='faroe-gate'){showNotice(`${data.title}: ${data.author}`,14);return true}
+      if(data.type==='faroe-chart'){const found=land.found,left=land.names.length-found.length,text=`Streymoy is the largest of the eighteen Faroe Islands. This is its southern end, about ten kilometres by six, set out at a seventh of its size. ${found.length?`You have found ${found.map(k=>land.places[k][0]).join(', ')}.`:'You have not yet found any of the places on it.'} ${left?`There ${left===1?'is one':`are ${left}`} still to find: the signposts name them.`:'You have found them all.'} The coast, the hills, the roads and the footpaths are where they are. Kirkjubøur and the old town of Tórshavn are drawn larger than the rest, and there are far fewer houses than there should be.`,credit='Heights from the Copernicus DEM: © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. Coast, roads, walls, houses and names © OpenStreetMap contributors, under the Open Database License.';
+        if(openCard)openCard({kicker:'THE FAROE ISLANDS',title:'A chart of the south of Streymoy',text:`${text}\n\n${credit}`,url:'https://www.openstreetmap.org/copyright'});else showNotice(`${text} ${credit}`,18);return true}
       if(data.type==='faroe-exit'){leave();return true}
       if(data.type==='faroe-chest'){openChest();return true}
       if(data.type==='faroe-picture'){const p=PICTURES[data.picture];if(showPicture)showPicture({kicker:'THE FAROE ISLANDS',title:p.title,src:`${pictures}${p.file}.jpg`,caption:data.author,credit:p.credit});else showNotice(`${p.title}: ${data.author}`,12);return true}
@@ -533,11 +593,11 @@
       return false}
 
     // ---------- lifecycle ----------
-    function activate(){if(!root)build();while(pending.length)pending.shift()();lastNeeded=time}
+    function activate(){land?.load();if(!root)build();while(pending.length)pending.shift()();lastNeeded=time}
     // While the reader is only at the bottles' shelf the house is made a piece a frame; looking in finishes it at once.
     function byPieces(){if(root&&!pending.length)return false;if(window.libraryMayBuild?.()!==false){if(!root)build();else pending.shift()()}lastNeeded=time;return true}
     function unload(){
-      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;pending=[];craft=null;chest=null;lid=null;chestBook=null;fire=null;seal=null;sealShow=0;lidOpen=0;
+      if(!root)return;land?.end();landed=false;outside=null;chartBoard=null;night=null;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;pending=[];craft=null;chest=null;lid=null;chestBook=null;fire=null;seal=null;sealShow=0;lidOpen=0;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;books.length=0;blockers.length=0}
     function update(t){
@@ -546,13 +606,15 @@
       if(!inside&&near&&window.createIslandCamp&&byPieces())return;
       if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate();
       else if(root&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==b.userData.home.parent))unload();
-      if(!inside||!root)return;
+      if(root)raiseLand();if(!inside||!root)return;if(landed){land.tick(t,dt,{scene,ambient});chartBoard?.again()}
       // The turf fire breathes.
       if(fire)fire.intensity=.85+.15*Math.sin(t*5.3)*Math.sin(t*2.1);const embers=root.userData.embers;if(embers)embers.material.emissiveIntensity=.7+.2*Math.sin(t*4.7)*Math.sin(t*1.9);
       // The lid: up while the chest is open, down again after.
       if(lid){lidOpen=Math.max(0,lidOpen-dt);const target=lidOpen>0?(craft&&chestBook?.visible&&chestBook.parent===lid?-.3:-1.2):0;if(craft&&chestBook&&!chestBook.visible&&lidOpen<=0&&lid.rotation.x>-.03)chestBook.visible=true;lid.rotation.x+=(target-lid.rotation.x)*Math.min(1,dt*4)}
-      if(seal&&sealShow>0){sealShow-=dt;seal.material.opacity=Math.min(1,sealShow>7?(9-sealShow)/2:sealShow/2.5);if(sealShow<=0)seal.visible=false}}
-    return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,catalogue,room:ROOM,yard:YARD,door:DOOR,chestAt:CHEST,groups:GROUPS,own:OWN,quotes:QUOTES,sources:SOURCES,cards:CARDS,pictures:PICTURES,
+      if(seal&&sealShow>0){sealShow-=dt;seal.material.opacity=Math.min(1,sealShow>(landed?38:7)?((landed?40:9)-sealShow)/2:sealShow/2.5);if(sealShow<=0)seal.visible=false}}
+    // Under the open sky the camera must see to the far side of the island.
+    const sight=(x,z)=>landed&&contains(x,z)?2900:0,surfaceAt=(x,z)=>x>x0-.6&&x<x1+.6&&z>z1&&z<zy?'stone':'carpet';
+    return {contains,floorAt,allowed,sight,surfaceAt,land,raiseLand,lift:LIFT,gate:GATE,get landed(){return landed},interact,update,enter,leave,activate,unload,catalogue,room:ROOM,yard:YARD,door:DOOR,chestAt:CHEST,groups:GROUPS,own:OWN,quotes:QUOTES,sources:SOURCES,cards:CARDS,pictures:PICTURES,
       get built(){return !!root&&!pending.length},get books(){return books.slice()},get found(){return wasFound()},get sealShowing(){return !!seal?.visible},zoneAt:(x,z)=>contains(x,z)?'faroe':null};
   };
 })();
