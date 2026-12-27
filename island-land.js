@@ -1,5 +1,5 @@
 // A real island to be walked over, made from the satellites' survey of its heights and OpenStreetMap's tracks: what Pitcairn
-// (pitcairn-land.js) and Tristan da Cunha (tristan-land.js) share. Each island's own file says what grows there, what its houses look
+// (pitcairn-land.js), Tristan da Cunha (tristan-land.js) and Norfolk Island (norfolk-land.js) share. Each island's own file says what grows there, what its houses look
 // like, and what is to be found; a script by hand (scripts/<island>-land.py) makes its ground. Nothing here is lit by the library's
 // lamps: the ground carries its own light, and what stands on it is lit by `sunny`, so a phone has less to work out.
 //
@@ -21,6 +21,8 @@
 
   window.createIslandLand=function(spec,{THREE,player,camera=null,canvasTexture,at,storage=null,search='',showNotice,openCard=null,playSample=null,analytics=null,figure=null,low=()=>false,isReducedMotion=()=>false,
     load=async src=>{const r=await fetch(src);if(!r.ok)throw Error(`${src}: ${r.status}`);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}}){
+    // How thick the haze is: `air`, for an island whose neighbours are to be seen far out.
+    const AIR=spec.air||.00135,FAR=spec.air?(spec.air*.845)**2:.0000013;
     const {id,name:ISLAND,files:FILES,places:PLACES,quotes:QUOTES={},key:KEY}=spec,NAMES=Object.keys(PLACES);
     let D=null,waiting=null,failed=false,root=null,U=null,grown=null,alive=[],marks=[],owned=[],own=t=>{owned.push(t);return t},lastGrow=[1e9,1e9],lastPlace=null,C=null,time=0,deck=null;
     const solid=new Map(),found=new Set((()=>{try{return JSON.parse(storage?.getItem(KEY)||'[]').filter(k=>PLACES[k])}catch(e){return []}})());
@@ -106,7 +108,7 @@
             float fres=pow(1.-max(dot(-v,n),0.),4.);vec3 deep=mix(vec3(.022,.095,.14),vec3(.032,.115,.15),b);vec3 col=mix(deep,vec3(.055,.20,.20),exp(-max(off,0.)/5.5));
             vec3 r=reflect(v,n);float toSun=pow(max(dot(normalize(vec3(r.x,abs(r.y),r.z)),uSun),0.),1.);vec3 air=mix(uHaze*.72,uGlow,pow(toSun,5.));col=mix(col,air,clamp(fres*.85,0.,.8));col+=uGlow*(pow(toSun,260.)*2.2+pow(toSun,26.)*.2);
             float w=sin(off*1.15+uTime*.8+a*7.)*.5+.5;float foam=smoothstep(7.,0.,off)*smoothstep(.62,.95,w*.55+c*.45+.16*smoothstep(3.,0.,off))+smoothstep(1.5,.15,off+(c-.5)*1.6);foam*=step(.004,s);col=mix(col,vec3(.72,.76,.74),clamp(foam,0.,1.)*.86);
-            col*=uDim;float f=1.-exp(-d*d*.0000013);col=mix(col,mix(uHaze,uGlow,pow(max(dot(normalize(vec3(v.x,.05,v.z)),normalize(vec3(uSun.x,.05,uSun.z))),0.),6.)*.55)*uDim,clamp(f,0.,1.));
+            col*=uDim;float f=1.-exp(-d*d*${FAR.toFixed(10)});col=mix(col,mix(uHaze,uGlow,pow(max(dot(normalize(vec3(v.x,.05,v.z)),normalize(vec3(uSun.x,.05,uSun.z))),0.),6.)*.55)*uDim,clamp(f,0.,1.));
             gl_FragColor=vec4(col,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}`}));
       const g=own(new THREE.CircleGeometry(spec.horizon||1400,72));g.rotateX(-Math.PI/2);grown.sea=put(g,sea,'sea');
       // The sky goes with the reader, and a skirt of haze under it.
@@ -118,30 +120,31 @@
     // The heights beyond, too far to walk to: one mesh, with its own light and the haze gathering on it.
     function layFar(){const F=D.info.far,P=[],Q=[],R=[],X=[],s=U.sun.value,y=(i,j)=>D.far[Math.min(F.nz-1,Math.max(0,j))*F.nx+Math.min(F.nx-1,Math.max(0,i))]/32,n=C.noise;
       for(let j=0;j<F.nz;j++)for(let i=0;i<F.nx;i++){const h=y(i,j),x=F.x0+i*F.step,z=F.z0+j*F.step,flat=v=>v<-20?h:v,dx=(flat(y(i+1,j))-flat(y(i-1,j)))/2/F.step,dz=(flat(y(i,j+1))-flat(y(i,j-1)))/2/F.step,l=1/Math.hypot(dx,1,dz),lit=.62+.95*Math.max(0,(-dx*s.x+s.y-dz*s.z)*l),t=n(x*.011,h*.03,z*.011)*.6+n(x*.04,h*.05,z*.04)*.4,steep=smooth(.55,1.15,Math.hypot(dx,dz)+t*.3),bare=Math.max(steep,smooth(spec.bare?.[0]??1e4,spec.bare?.[1]??2e4,h+t*90)),c=[0,1,2].map(m=>([.105,.115,.05][m]*(.8+.5*t)*(1-bare)+[.13,.10,.082][m]*(.65+.7*t)*bare)*lit);
-        P.push(x,h,z);Q.push(...c);R.push(bare)}
+        P.push(x,h,z);Q.push(...c);R.push(spec.earth?.(x,z)?1+bare*.5+.5:bare)}
       for(let j=0;j<F.nz-1;j++)for(let i=0;i<F.nx-1;i++){const k=j*F.nx+i;if([y(i,j),y(i+1,j),y(i,j+1),y(i+1,j+1)].every(v=>v<-20))continue;X.push(k,k+F.nx,k+1,k+1,k+F.nx,k+F.nx+1)}
       const g=own(new THREE.BufferGeometry());g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(Q,3));g.setAttribute('bare',new THREE.Float32BufferAttribute(R,1));g.setIndex(X);g.computeBoundingSphere();
       // The survey is coarse there: beds of rock, gullies and patches of growth are drawn over it.
       const m=own(new THREE.MeshBasicMaterial({vertexColors:true,color:U.dim}));m.onBeforeCompile=q=>{q.uniforms.uClose={value:U.close};q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nattribute float bare;varying float vBare;varying vec3 vAt;').replace('#include <begin_vertex>','#include <begin_vertex>\nvBare=bare;vAt=position;');
         q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uClose;varying float vBare;varying vec3 vAt;').replace('#include <color_fragment>',`#include <color_fragment>
           {float a=texture2D(uClose,vAt.xz*.0031).r-.5,b=texture2D(uClose,vec2(vAt.x+vAt.z,vAt.x-vAt.z)*.0117).r-.5,bed=texture2D(uClose,vec2((vAt.x+vAt.z)*.0016,vAt.y*.021+a*.3)).r-.5,gully=texture2D(uClose,vec2((vAt.x-vAt.z)*.0105,vAt.y*.0022)).r-.5;
-          float k=smoothstep(.3,.62,vBare+a*1.3+b*.8);vec3 rock=vec3(.165,.118,.092)*(1.+bed*2.6+gully*1.5),grown=vec3(.098,.108,.05)*(1.+b*2.2+a*1.4+gully*.8);float l=dot(vColor.rgb,vec3(.33))/max(.02,dot(mix(vec3(.098,.108,.05),vec3(.14,.107,.086),vBare),vec3(.33)));diffuseColor.rgb=diffuse*mix(grown,rock,k)*clamp(l,.35,1.9)*1.05;}`)};grown.behind=put(g,m,'behind')}
+          float k=smoothstep(.3,.62,vBare+a*1.3+b*.8);vec3 rock=vec3(.165,.118,.092)*(1.+bed*2.6+gully*1.5),grown=vec3(.098,.108,.05)*(1.+b*2.2+a*1.4+gully*.8);if(vBare>1.){float e=smoothstep(.1,.5,vBare-1.+a*.9);rock=mix(grown*1.1,vec3(.235,.105,.062)*(1.+bed*1.8+gully*1.7),e);k=1.;}float l=dot(vColor.rgb,vec3(.33))/max(.02,dot(mix(vec3(.098,.108,.05),vec3(.14,.107,.086),min(vBare,1.)),vec3(.33)));diffuseColor.rgb=diffuse*mix(grown,rock,k)*clamp(l,.35,1.9)*1.05;}`)};grown.behind=put(g,m,'behind')}
     // Walls laid dry, in short lengths that follow the ground: their stones are drawn, once, and the lengths gathered by squares so that
     // only those in sight are drawn at all.
     function layWalls(){
-      const stones=own(canvasTexture((c,W,H)=>{let g=53;const r=(a=0,b=1)=>a+(b-a)*((g=g*16807%2147483647)/2147483647);c.clearRect(0,0,W,H);c.fillStyle='#24201d';c.fillRect(0,H*.13,W,H);
+      const stones=own(canvasTexture((c,W,H)=>{if(spec.masonry)return spec.masonry(c,W,H);let g=53;const r=(a=0,b=1)=>a+(b-a)*((g=g*16807%2147483647)/2147483647);c.clearRect(0,0,W,H);c.fillStyle='#24201d';c.fillRect(0,H*.13,W,H);
         const stone=(x,y,a,b)=>{const v=r(62,116),q=r(-6,10),n=7+Math.floor(r(0,3)),t=r(-.16,.16),pts=[];for(let i=0;i<n;i++){const w=i/n*6.2832,k=r(.8,1.04),X=Math.cos(w)*a*k,Y=Math.sin(w)*b*k;pts.push([X*Math.cos(t)-Y*Math.sin(t),X*Math.sin(t)+Y*Math.cos(t)])}const moss=r()>.62,flecks=Array.from({length:Math.round(a*b*.12)},()=>[r(-a,a),r(-b,b),r(1,3),r()]);
           for(const dx of [-W,0,W]){if(x+dx<-a||x+dx>W+a)continue;c.save();c.translate(x+dx,y);c.beginPath();pts.forEach((p,i)=>{const m=pts[(i+1)%n],e=[(p[0]+m[0])/2,(p[1]+m[1])/2];i?c.quadraticCurveTo(p[0],p[1],e[0],e[1]):c.moveTo(e[0],e[1])});{const p=pts[0],m=pts[1];c.quadraticCurveTo(p[0],p[1],(p[0]+m[0])/2,(p[1]+m[1])/2)}const f=c.createLinearGradient(-a*.3,-b,a*.3,b);f.addColorStop(0,`rgb(${v+16+q|0},${v+13|0},${v+5-q*.5|0})`);f.addColorStop(.55,`rgb(${v*.86+q|0},${v*.84|0},${v*.79|0})`);f.addColorStop(1,`rgb(${v*.44|0},${v*.42|0},${v*.4|0})`);c.fillStyle=f;c.fill();c.clip();for(const [X,Y,s,k] of flecks){c.fillStyle=k>.5?'rgba(22,18,14,.3)':'rgba(206,200,180,.17)';c.fillRect(X,Y,s,s*.7)}if(moss){c.fillStyle='rgba(112,116,66,.34)';c.beginPath();c.ellipse(-a*.2,-b*.5,a*.8,b*.5,.1,0,7);c.fill()}c.restore()}};
         for(let i=0;i<210;i++)stone(r(0,W),r(H*.2,H),r(9,17),r(7,12));for(let y=H;y>H*.24;y-=r(21,26))for(let x=r(-20,10);x<W-8;){const a=r(14,34),b=r(11,18);stone(x+a,y-r(6,14),a,b);x+=a*1.82}for(let x=0;x<W-10;){const a=r(16,30);stone(x+a,H*.13+r(4,14),a,r(12,20));x+=a*1.8}},512,256));stones.wrapS=THREE.RepeatWrapping;stones.anisotropy=4;
-      const mat=sunny({map:stones,alphaTest:.4,side:THREE.DoubleSide,color:U.dim},{name:'walls',grain:false}),B=96,sets=new Map(),tips=D.info.walls.flatMap(([x,z,l,t],i)=>[-1,1].map(e=>[x+e*Math.cos(t)*l/2,z+e*Math.sin(t)*l/2,i])),grid=new Map(),spot=(x,z)=>Math.round(x)+','+Math.round(z);for(const t of tips){const k=spot(t[0],t[1]);if(!grid.has(k))grid.set(k,[]);grid.get(k).push(t)}
+      const mat=sunny({map:stones,alphaTest:.4,side:THREE.DoubleSide,color:spec.stone?new THREE.Color(...spec.stone):U.dim},{name:'walls',grain:false}),B=96,sets=new Map(),tips=D.info.walls.flatMap(([x,z,l,t],i)=>[-1,1].map(e=>[x+e*Math.cos(t)*l/2,z+e*Math.sin(t)*l/2,i])),grid=new Map(),spot=(x,z)=>Math.round(x)+','+Math.round(z);for(const t of tips){const k=spot(t[0],t[1]);if(!grid.has(k))grid.set(k,[]);grid.get(k).push(t)}
       const loose=(x,z,w)=>{for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const t of grid.get(spot(x+i,z+j))||[])if(D.info.walls[t[2]]!==w&&Math.hypot(t[0]-x,t[1]-z)<.4)return false;return true};
       for(const w of D.info.walls){const k=Math.floor(w[0]/B)+','+Math.floor(w[1]/B);if(!sets.has(k))sets.set(k,[]);sets.get(k).push(w)}
       for(const [k,list] of sets){const [a,b]=k.split(',').map(Number),ox=(a+.5)*B,oz=(b+.5)*B,P=[],N=[],T=[],Q=[],X=[];
-        for(const w of list){const [x,z,l,t]=w,c=Math.cos(t),s=Math.sin(t),e=l/2+.05,u0=hash(x,z)*4,h=v=>.74+.12*hash(v[0].toFixed(1),v[1].toFixed(1)),ends=[[x-c*e,z-s*e],[x+c*e,z+s*e]],lit=.62+map(D.light,x,z)/300,tint=.86+.24*hash(z,x);
+        for(const w of list){const [x,z,l,t]=w,c=Math.cos(t),s=Math.sin(t),e=l/2+.05,u0=hash(x,z)*4,H=w[4]||.8,h=v=>H-.06+.12*hash(v[0].toFixed(1),v[1].toFixed(1)),rows=Math.max(1,Math.round(H/.85)),ends=[[x-c*e,z-s*e],[x+c*e,z+s*e]],lit=.62+map(D.light,x,z)/300,tint=.86+.24*hash(z,x);
           const quad=(p,n,v)=>{const m=P.length/3;for(let i=0;i<4;i++){P.push(p[i][0]-ox,p[i][1],p[i][2]-oz);N.push(...n);T.push(u0+(i%2)*l/2,v[i>>1]);Q.push(lit*tint,lit*tint,lit*tint)}X.push(m,m+1,m+2,m+2,m+1,m+3)};
-          const at=(v,o,y)=>[v[0]-s*o,heightAt(v[0],v[1])+y,v[1]+c*o];for(const f of [-1,1])quad([at(ends[0],f*.24,-.25),at(ends[1],f*.24,-.25),at(ends[0],f*.15,h(ends[0])),at(ends[1],f*.15,h(ends[1]))],[-s*f,.12,c*f],[.0,1]);quad([at(ends[0],-.16,h(ends[0])-.1),at(ends[1],-.16,h(ends[1])-.1),at(ends[0],.16,h(ends[0])-.1),at(ends[1],.16,h(ends[1])-.1)],[0,1,0],[.35,.62]);
+          const at=(v,o,y)=>[v[0]-s*o,heightAt(v[0],v[1])+y,v[1]+c*o];// (a high wall is laid in as many courses of the drawing as it needs)
+          const up=(v,q)=>q>=rows?h(v):q<=0?-.25:q*(h(v)+.02)/rows,o=q=>.24-.09*q/rows;for(let q=0;q<rows;q++)for(const f of [-1,1])quad([at(ends[0],f*o(q),up(ends[0],q)),at(ends[1],f*o(q),up(ends[1],q)),at(ends[0],f*o(q+1),up(ends[0],q+1)),at(ends[1],f*o(q+1),up(ends[1],q+1))],[-s*f,.12,c*f],[.0,q<rows-1?.82:1]);quad([at(ends[0],-.16,h(ends[0])-.1),at(ends[1],-.16,h(ends[1])-.1),at(ends[0],.16,h(ends[0])-.1),at(ends[1],.16,h(ends[1])-.1)],[0,1,0],[.35,.62]);
           // An end that joins nothing is closed with stones of its own.
-          for(const e of [0,1])if(loose(x+(e*2-1)*c*l/2,z+(e*2-1)*s*l/2,w))quad([at(ends[e],-.24,-.25),at(ends[e],.24,-.25),at(ends[e],-.15,h(ends[e])),at(ends[e],.15,h(ends[e]))],[(e*2-1)*c,.1,(e*2-1)*s],[.0,1])}
+          for(const e of [0,1])if(loose(x+(e*2-1)*c*l/2,z+(e*2-1)*s*l/2,w))for(let q=0;q<rows;q++)quad([at(ends[e],-o(q),up(ends[e],q)),at(ends[e],o(q),up(ends[e],q)),at(ends[e],-o(q+1),up(ends[e],q+1)),at(ends[e],o(q+1),up(ends[e],q+1))],[(e*2-1)*c,.1,(e*2-1)*s],[.0,q<rows-1?.82:1])}
         const g=own(new THREE.BufferGeometry());g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(T,2));g.setAttribute('color',new THREE.Float32BufferAttribute(Q,3));g.setIndex(X);g.computeBoundingSphere();put(g,mat,'walls',ox,0,oz)}}
 
     // ---------- what grows ----------
@@ -230,7 +233,7 @@
       grown.underfoot(x,z);
       if(Math.hypot(x-lastGrow[0],z-lastGrow[1])>2.5){lastGrow=[x,z];around(x,z);for(const [g,a,b] of grown.signs)g.visible=Math.hypot(a-x,b-z)<75}
       const eye=camera?.position||player.pos;grown.sky.position.set(eye.x-at.x,Math.max(0,eye.y-2),eye.z-at.z);grown.sea.position.set(0,0,0);
-      if(scene){scene.background?.copy?.(U.haze.value).multiplyScalar(U.dimTo);if(scene.fog){scene.fog.color.copy(U.haze.value).multiplyScalar(U.dimTo);scene.fog.density=.00135}const f=grown.far.material.uniforms;f.uFog.value.copy(scene.fog?.color||U.haze.value);f.uThick.value=.00135}
+      if(scene){scene.background?.copy?.(U.haze.value).multiplyScalar(U.dimTo);if(scene.fog){scene.fog.color.copy(U.haze.value).multiplyScalar(U.dimTo);scene.fog.density=AIR}const f=grown.far.material.uniforms;f.uFog.value.copy(scene.fog?.color||U.haze.value);f.uThick.value=AIR}
       for(const [f,g] of alive)if(Math.hypot(g.position.x-x,g.position.z-z)<45)f.tick?.(t,dt);
       spec.tick?.(t,dt,api);
       // Come to a place, and it is told and kept.
@@ -238,7 +241,7 @@
       if(here!==lastPlace){lastPlace=here;if(here&&!found.has(here)){found.add(here);try{storage?.setItem(KEY,JSON.stringify([...found]))}catch(e){}analytics?.track?.(spec.event,{place:here});playSample?.('pageTurn',.3,.7);
         showNotice(`${PLACES[here][1]} ${found.size===NAMES.length?'You have now stood in every place on the island’s signposts.':`You have found ${found.size} of the island’s ${NAMES.length} places.`}`,8)}else if(here)showNotice(PLACES[here][0],3)}}
     function interact(object){const d=object?.userData;if(!d)return false;
-      if(d.type===id+'-place'){const p=PLACES[d.place];if(openCard&&!spec.untold?.includes(d.place))openCard({kicker:spec.kicker,title:p[0],text:p[2],id:spec.book,passage:QUOTES[d.place]||null});else showNotice(`${p[0]}: ${p[2]}`,14);return true}
+      if(d.type===id+'-place'){const p=PLACES[d.place];if(openCard&&!spec.untold?.includes(d.place))openCard({kicker:spec.kicker,title:p[0],text:p[2],id:spec.books?.[d.place]||spec.book,passage:QUOTES[d.place]||null});else showNotice(`${p[0]}: ${p[2]}`,14);return true}
       if(d.type===id+'-post'||d.type===id+'-card2'){showNotice(d.type===id+'-post'?d.author:`${d.title}: ${d.author}`,d.author.length>160?13:8);return true}
       return !!spec.interact?.(d,api)}
     // What an island's own file is handed to build with.

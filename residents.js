@@ -311,9 +311,9 @@ window.createResidents=function({THREE,load,lowPower=false}){
     const {g}=read(await fetched('iguana'));g.deleteAttribute('skinIndex');g.deleteAttribute('skinWeight');const m=temper(hide(),1,.6);m.userData.u?.worn&&(m.userData.u.worn.value=0);const mesh=new THREE.InstancedMesh(g,m,list.length),o=new THREE.Object3D(),c=new THREE.Color();
     list.forEach(([x,y,z,yaw=0,size=1,tint=0xffffff,tip=0],i)=>{o.position.set(x,y,z);o.rotation.set(tip,yaw,0,'YXZ');o.scale.setScalar(size);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,c.set(tint))});mesh.name='iguanas';mesh.raycast=()=>{};mesh.userData.performanceDynamic=true;group.add(mesh);
     return {mesh,tick(){},dispose(){g.dispose();m.dispose();mesh.dispose()}}}
-  // Tristan da Cunha's sheep, one sculpture for the whole flock, under the island's own light. list: [x, y, z, yaw, size, light].
-  async function flock(group,{list=[],material}={}){
-    const {g}=read(await fetched('sheep'));for(const k of ['skinIndex','skinWeight','fur','comb'])g.deleteAttribute(k);const mesh=new THREE.InstancedMesh(g,material,list.length),o=new THREE.Object3D(),c=new THREE.Color();
+  // Tristan da Cunha's sheep, and Norfolk Island's cattle: one sculpture for the whole flock, under the island's own light. list: [x, y, z, yaw, size, light].
+  async function flock(group,{list=[],material,kind='sheep'}={}){
+    const {g}=read(await fetched(kind));for(const k of ['skinIndex','skinWeight','fur','comb'])g.deleteAttribute(k);const mesh=new THREE.InstancedMesh(g,material,list.length),o=new THREE.Object3D(),c=new THREE.Color();
     list.forEach(([x,y,z,yaw=0,size=1,light=1],i)=>{o.position.set(x,y-.02,z);o.rotation.set(0,yaw,0);o.scale.setScalar(size);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,c.setRGB(light,light,light))});mesh.computeBoundingSphere();mesh.name='flock';mesh.raycast=()=>{};mesh.userData.performanceDynamic=true;group.add(mesh);
     return {mesh,tick(){},dispose(){g.dispose();mesh.dispose()}}}
   return {flock,clio,kitten,librarian,crusoe,dog,goat,parrot,tortoise,sealion,frog,iguanas,read}};
