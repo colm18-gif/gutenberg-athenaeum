@@ -327,7 +327,8 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   `room-ambience.js` (a cowbell in the meadow, the wind rising with height). Every quotation (Whymper, Muir, Coleridge)
   is checked against the bundled texts by a test. It is made ready a piece at a time while a reader is within 12 m of the painting
   (25 December 2026: `prepare`, `PIECES`; its ground is worked out once a visit, `relief`), so stepping in is quick; it is added to the scene, and
-  counts as `built`, only when whole. The falls (`FALLS` in mountain.js; `?room=falls`, `waterfall`): at the
+  counts as `built`, only when whole. Until the reader is in it, its sky waits over the peak: left at 0,0,0, the moon's halo turned the Grand Hall white and stopped the
+  Gothic Parlour being built (27 December 2026). Anything `update` places must be given a place of its own when it is made. The falls (`FALLS` in mountain.js; `?room=falls`, `waterfall`): at the
   meadow's south-east edge a stream comes over a cliff into a pool (water, not ground: `inPool`); a ledge runs behind the
   falling water to a cave mouth, and walking into it goes into the cave behind the falls (`falls-cave.js`, x 1500, z 1000,
   built on entry and freed after; `?room=falls-cave`): a chamber with the falls a curtain across its mouth (walk into it to

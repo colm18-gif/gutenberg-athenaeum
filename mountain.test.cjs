@@ -213,3 +213,11 @@ test('the falls and the cave are places, with sounds, links and a shelf of their
   const list=fs.readFileSync('data/new-books.js','utf8');assert.ok((list.match(/,'falls-cave','/g)||[]).length>=3);assert.match(fs.readFileSync('scripts/new-books.mjs','utf8'),/'falls-cave'/);
   const order=[...html.matchAll(/startupScript\('([^']+)'\)/g)].map(m=>m[1]);assert.ok(order.indexOf('falls-cave.js')>order.indexOf('mountain.js')&&order.indexOf('falls-cave.js')<order.indexOf('game.js'));
 });
+
+test('made ready from the hall, its sky is over the mountain and not in the Grand Hall',()=>{
+  const a=mountain(),p=a.m.hallPainting;a.player.pos.set(p.x,0,p.z+4);a.camera.position.set(p.x,1.72,p.z+4);
+  for(let i=0;i<60&&!a.m.built;i++)a.m.update(i*.1,.1);assert(a.m.built,'built ahead while the reader is by the painting');
+  assert(!a.m.contains(a.player.pos.x,a.player.pos.z));
+  const {x,z}=a.m.centre,sky=[];a.scene.traverse(o=>{if(o.name==='mountain-sky'||(o.material?.fog===false&&o.visible&&o instanceof a.THREE.Sprite))sky.push(o)});assert.equal(sky.length,2,'the dome and the halo');
+  for(const o of sky){const q=world(o);assert(Math.hypot(q.x-x,q.z-z)<150&&Math.hypot(q.x,q.z)>800,'its halo once stood in the middle of the hall and turned it white')}
+});

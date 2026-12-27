@@ -360,6 +360,8 @@
       const halo=own(canvasTexture((c,Wd,H)=>{const g=c.createRadialGradient(Wd/2,H/2,0,Wd/2,H/2,Wd/2);g.addColorStop(0,'rgba(210,225,255,.5)');g.addColorStop(1,'rgba(210,225,255,0)');c.fillStyle=g;c.fillRect(0,0,Wd,H)},128,128));
       const haloSprite=new THREE.Sprite(own(new THREE.SpriteMaterial({map:halo,fog:false,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));haloSprite.scale.set(30,30,1);haloSprite.renderOrder=-9;root.add(haloSprite);
       state.moon={disc:moonDisc,halo:haloSprite};
+      // The mountain is made ready while the reader is still in the Grand Hall: until they step in, its sky waits over the peak, not at the world's middle, which is the hall's (the halo whitened it).
+      dome.position.set(CENTRE.x,46,CENTRE.z);for(const o of [moonDisc,haloSprite])o.position.set(CENTRE.x+MOON_DIR.x*110,46+MOON_DIR.y*110,CENTRE.z+MOON_DIR.z*110);
       // The sea of cloud, seen only from above.
       const cloudMap=own(canvasTexture((c,Wd,H)=>{c.clearRect(0,0,Wd,H);const rand=mulberry(5);
         for(let i=0;i<420;i++){const x=rand()*Wd,y=rand()*H,r=14+rand()*46,lit=rand(),g=c.createRadialGradient(x-r*.2,y-r*.25,0,x,y,r);
