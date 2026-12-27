@@ -222,10 +222,14 @@ def webpage(line):
     url = line[5:].strip()
     print(f'\n== {line}')
     try:
-        req = urllib.request.Request(url, headers={**UA, 'User-Agent': 'Mozilla/5.0 (compatible; LibraryAfterDark/1.0; +https://libraryafterdark.space)'})
+        req = urllib.request.Request(url, headers={**UA, 'User-Agent': 'LibraryAfterDark/1.0 (+https://libraryafterdark.space)' if 'openstreetmap' in url else 'Mozilla/5.0 (compatible; LibraryAfterDark/1.0; +https://libraryafterdark.space)'})
         res = urllib.request.urlopen(req, timeout=60); kind = res.headers.get('Content-Type', ''); body = res.read()
         print(f'  {res.status} {kind} {len(body)} bytes, from {res.geturl()}')
         if 'pdf' in kind or body[:5] == b'%PDF-': return pdf_addresses(body)
+        if 'json' in kind:  # a table of places or tracks, printed whole on lines a log will keep
+            whole = json.dumps(json.loads(body), ensure_ascii=False, separators=(',', ':'))
+            for i in range(0, min(len(whole), 400000), 4000): print(f'  {whole[i:i + 4000]}')
+            return
         if 'html' not in kind and 'text' not in kind: print('  (not a web page; not printed)'); return
         html = body.decode('utf-8', 'replace')
         html = re.sub(r'(?is)<(script|style|noscript|svg|nav|footer|header)[^>]*>.*?</\1>', ' ', html)

@@ -1,8 +1,5 @@
 # Pitcairn: its place names, tracks and buildings (27 December 2026).
-page https://overpass-api.de/api/interpreter?data=%5Bout%3Acsv%28%3A%3Atype%2C%3A%3Aid%2C%3A%3Alat%2C%3A%3Alon%2Cname%2Cnatural%2Cplace%2Chistoric%2Ctourism%2Camenity%2Cbuilding%2Cleisure%2Chighway%3Btrue%3B%22%7C%22%29%5D%5Btimeout%3A50%5D%3Bnwr%28-25.09%2C-130.13%2C-25.05%2C-130.08%29%5Bname%5D%3Bout%20center%3B
-page https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A50%5D%3Bway%28-25.09%2C-130.13%2C-25.05%2C-130.08%29%5Bhighway%5D%3Bout%20geom%3B
-page https://overpass-api.de/api/interpreter?data=%5Bout%3Acsv%28%3A%3Alat%2C%3A%3Alon%2Cbuilding%2Cname%3Bfalse%3B%22%2C%22%29%5D%5Btimeout%3A50%5D%3Bway%28-25.09%2C-130.13%2C-25.05%2C-130.08%29%5Bbuilding%5D%3Bout%20center%3B
-page https://en.wikipedia.org/wiki/Adamstown,_Pitcairn_Islands
-page https://en.wikipedia.org/wiki/Pitcairn_Island
+page https://api.openstreetmap.org/api/0.6/map.json?bbox=-130.13,-25.09,-130.08,-25.05
 page https://en.wikipedia.org/wiki/Geography_of_the_Pitcairn_Islands
-page https://www.government.pn/pitcairn
+page https://en.wikivoyage.org/wiki/Pitcairn_Islands
+page https://en.wikipedia.org/wiki/Miz_T
