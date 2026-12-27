@@ -1457,7 +1457,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   cones and tubes, and looked cartoony). `scripts/figures` holds the sculpture: `clio.mjs` (after her photographs) and `librarian.mjs`
   (middle-aged and not clearly a man or a woman, the owner's wish the same day, so say they, never he or she: short brown hair greying at the
   temples, spectacles, the cardigan, tweed trousers, two books) describe rounded forms tied to bones, `sculpt.mjs` finds
-  the skin, and `node scripts/figures/make.mjs [clio|librarian|kitten|crusoe|dog|goat|parrot|tortoise|sealion|iguana|frog|sheep|cow|rabbit|velveteen|realrabbit]` writes `assets/figures/*.bin.gz` (never edit those; after a change bump
+  the skin, and `node scripts/figures/make.mjs [clio|librarian|kitten|crusoe|dog|goat|parrot|tortoise|sealion|iguana|frog|sheep|cow|rabbit|velveteen|realrabbit|holmes]` writes `assets/figures/*.bin.gz` (never edit those; after a change bump
   `?v=` in residents.js). game.js still builds and steers the old simple shapes, now unseen: they answer the reader's look, and all
   Clio's errands, the curl and the blink move them; residents.js reads them each frame and poses the figure (stand, sit, lap, curl,
   and a walk worked out from how far she has gone). If a file cannot be fetched, the simple shapes are shown. A still Clio sits down and
@@ -2249,6 +2249,8 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Watson's and Holmes's chairs beside it were four boxes each until the same day: `leather-chair.js` (`leather-chair.test.cjs`) makes a deep-buttoned
   Victorian armchair, quilted in the geometry, `high` with wings; use it for any other leather chair.
   Holmes's violin and bow lie on a tripod table between them (`violin.js`, `violin.test.cjs`): made to a real violin's measurements, its belly one drawing.
+  The wax bust by the south window is sculpted too (`holmes.mjs`, `holmes-bust.test.cjs`; `statue` in residents.js draws any figure that never moves, as one plain mesh):
+  Holmes in profile, as the book has him (a hawk nose, a square chin), his old dressing-gown over a small round table, Moran's bullet hole in the back of the head. Look at it from inside the room, against the window.
   Things under these lamps must be painted far darker than they look. Its back must stay in front of the room's dado and rail (`depth`), or they show through the bricks.
 - Five barer rooms furnished (`more-rooms.js`, `more-rooms.test.cjs`, 24 December 2026, the owner's wish): Books Within Books, the
   Australian and New Zealand Rooms, the Set Texts Room and the explorers' anteroom. `more-rooms.js` is loaded before
