@@ -30,7 +30,7 @@
   }
 
   window.createEveningRoom=function(options){
-    const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,levels={},arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,doorKit=null,furnish=null}=options;
+    const {THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,levels={},arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,doorKit=null,furnish=null,hearthFire=null}=options;
     const DOOR={x:21.8,z:9.45,yaw:Math.PI};
     const ROOM={cx:-330,cz:20,w:14,d:12,h:4.6};
     const PRELOAD=7,KEEP=25;
@@ -83,13 +83,11 @@
       const floor=box(w,.3,d,MAT.wood,cx,-.15,cz,root),ceiling=box(w,.25,d,MAT.darkWood,cx,h+.12,cz,root),chairs=[];
       const walls=[box(w,h,.3,wall,cx,h/2,cz-d/2,root),box(w,h,.3,wall,cx,h/2,cz+d/2,root),box(.3,h,d,wall,cx-w/2,h/2,cz,root),box(.3,h,d,wall,cx+w/2,h/2,cz,root)];
       for(const [x,z,sw,sd] of [[cx,cz-d/2+.17,w-.4,.05],[cx,cz+d/2-.17,w-.4,.05],[cx-w/2+.17,cz,.05,d-.4],[cx+w/2-.17,cz,.05,d-.4]]){box(sw,1.05,sd,MAT.darkWood,x,.52,z,root);box(sw,.06,sd+.04,MAT.brass,x,1.07,z,root)}
-      // The fireplace in the middle of the far wall, with a real glow.
-      const fz=cz-d/2+.45;box(3.2,2.4,.7,stone,cx,1.2,fz,root);box(3.6,.18,.9,MAT.darkWood,cx,2.45,fz+.05,root);
-      const opening=own(new THREE.MeshBasicMaterial({color:0x160c08}));add(own(new THREE.PlaneGeometry(1.7,1.3)),opening,cx,.75,fz+.356,root);box(2.2,.08,.5,stone,cx,.04,fz+.6,root);
-      const flameMaterial=own(new THREE.MeshBasicMaterial({color:0xff8a36})),coreMaterial=own(new THREE.MeshBasicMaterial({color:0xffd27a}));
-      const flames=[];for(const [dx,s,m] of [[-.3,.8,flameMaterial],[0,1,flameMaterial],[.3,.75,flameMaterial],[0,.55,coreMaterial]]){const f=add(own(new THREE.ConeGeometry(.16*s,.6*s,7)),m,cx+dx,.38+.3*s,fz+.55,root);flames.push({mesh:f,phase:Math.random()*6})}
-      for(const a of [-.35,.35]){const log=add(own(new THREE.CylinderGeometry(.07,.07,1.2,7)),MAT.darkWood,cx,.15,fz+.55,root);log.rotation.set(0,a,Math.PI/2)}
-      fire={flames,light:lamp(root,0xff8a3a,6,10,cx,1,fz+1.5)};block(cx,fz+.2,3.8,1.4);
+      // The fireplace in the middle of the far wall: a chimney breast built round a real opening, and a log fire in it
+      // (hearth-fire.js, 27 December 2026; it was three plain cones before a flat dark pane).
+      const fz=cz-d/2+.45;for(const side of [-1,1])box(.7,2.4,.7,stone,cx+side*1.25,1.2,fz,root);box(1.8,.87,.7,stone,cx,1.965,fz,root);box(3.6,.18,.9,MAT.darkWood,cx,2.45,fz+.05,root);
+      box(2.2,.08,.5,stone,cx,.04,fz+.6,root);
+      fire={burning:hearthFire?.({THREE,own,parent:root,x:cx,y:.02,z:fz+.35,width:1.8,height:1.51,depth:.56})||null,light:lamp(root,0xff8a3a,6,10,cx,1,fz+1.5)};block(cx,fz+.2,3.8,1.4);
       const card=own(canvasTexture((c,W,H)=>{c.fillStyle='#f1e6c8';c.fillRect(0,0,W,H);c.fillStyle='#3a2a1d';c.textAlign='center';c.font='bold 30px Georgia';c.fillText('Every book in this room',W/2,52);c.fillText('can be read in one sitting.',W/2,92);c.font='italic 22px Georgia';c.fillText('Times are for an unhurried reader, about 250 words a minute.',W/2,140)},720,170));
       const mantelCard=add(own(new THREE.PlaneGeometry(1.2,.28)),own(new THREE.MeshStandardMaterial({map:card,color:0xa89f8a,roughness:1})),cx,2.72,fz+.32,root);
       mark(mantelCard,{type:'evening-card',title:'A card on the mantelpiece',author:'Every book in this room can be read in one sitting. Times are for an unhurried reader, about 250 words a minute.',action:'READ'});
@@ -174,7 +172,8 @@
       if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate();
       else if(root&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==root))unload();
       if(root&&inside)furnishing?.update(t,dt);
-      if(fire&&inside&&!reduced){for(const f of fire.flames)f.mesh.scale.y=1+Math.sin(t*9+f.phase)*.14+Math.sin(t*15+f.phase)*.06;fire.light.intensity=6+Math.sin(t*7)*.8+Math.sin(t*13.7)*.4}
+      if(fire&&inside)fire.burning?.update(t,reduced);
+      if(fire&&inside&&!reduced){fire.light.intensity=6+Math.sin(t*7)*.8+Math.sin(t*13.7)*.4}
     }
     buildDoor();
     return {contains,floorAt,allowed,interact,update,enter,activate,unload,catalogue,readingTime,door:DOOR,room:ROOM,groups:GROUPS,records:RECORDS,get built(){return !!root},get books(){return books.slice()},zoneAt:(x,z)=>contains(x,z)?'evening-room':null};

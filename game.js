@@ -3004,7 +3004,7 @@ var verneVoyages;
       const preSetSelect=selectBook;selectBook=function(bm){const result=preSetSelect(bm);const d=bm?.userData;if(d?.setText){const note=librarianNotes[d.book.id]||window.ATHENAEUM_EXTRA_NOTES?.[d.book.id];if(note)showNotice(`The librarian’s note: “${note}”`,11)}return result};
     }
     // The Evening Room (evening-room.js), off the east wing: books to finish in one sitting, each with a note.
-    const eveningRoom=window.createEveningRoom?.({doorKit:getDoorKit(),THREE,scene,MAT,player,interactables,registerSeat,furnish:furnishLate('evening'),canvasTexture,bookMaterial,showNotice,playSample,
+    const eveningRoom=window.createEveningRoom?.({doorKit:getDoorKit(),THREE,scene,MAT,player,interactables,registerSeat,furnish:furnishLate('evening'),hearthFire:window.createHearthFire,canvasTexture,bookMaterial,showNotice,playSample,
       // A book the main shelves do not list (some live only in the Room of the Day's schedule) is brought in, as the daily room does.
       findBook:(id,record)=>books.find(b=>b.id===id)||(record?.title?(()=>{const book={...record,category:'evening',fame:1,source:'Project Gutenberg',sourceUrl:`https://www.gutenberg.org/ebooks/${id}`,licence:'Public Domain',textUrl:`https://www.gutenberg.org/cache/epub/${id}/pg${id}.txt`,progress:loadSavedProgress(id),index:books.length};books.push(book);return book})():null),
       levels:learnerLevels,arrivals:{quick:arrivalIds('evening-quick'),hour:arrivalIds('evening-hour'),evening:arrivalIds('evening-evening')},analytics:window.libraryAnalytics,isHolding:()=>!!selected,
