@@ -231,7 +231,10 @@ def webpage(line):
             for e in (table.get('elements', []) if isinstance(table, dict) else []):  # OpenStreetMap: who edited it is not wanted
                 for key in ('user', 'uid', 'timestamp', 'changeset', 'version', 'visible'): e.pop(key, None)
             whole = json.dumps(table, ensure_ascii=False, separators=(',', ':'))
-            for i in range(0, min(len(whole), 1500000), 4000): print(f'  {whole[i:i + 4000]}')
+            if len(whole) > 1000000:  # a big one is packed small: gzip, then base64
+                import base64, gzip
+                whole = base64.b64encode(gzip.compress(whole.encode('utf-8'), 9)).decode('ascii'); print('  (gzip, base64)')
+            for i in range(0, min(len(whole), 3000000), 4000): print(f'  {whole[i:i + 4000]}')
             return
         if 'html' not in kind and 'text' not in kind: print('  (not a web page; not printed)'); return
         html = body.decode('utf-8', 'replace')
