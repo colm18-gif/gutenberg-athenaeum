@@ -1,16 +1,5 @@
-# The Polish Librarians' Association's six titles: which Wikisource pages hold them (25 December 2026).
-ws!@pl Dziady część II
-ws!@pl Dziady część II/Dziady (poema)
-ws!@pl Poezye Adama Mickiewicza/Dziady część II
-ws!@pl Dziady część I, II i IV
-ws!@pl Dym
-ws!@pl Na jagody
-ws!@pl Na jagody!
-ws!@pl Król Maciuś Pierwszy
-ws!@pl Król Maciuś na wyspie bezludnej
-ws-try@pl Dziady część II ; Adam Mickiewicz
-ws-try@pl Dziady część II/Dziady (poema) ; Adam Mickiewicz
-ws-try@pl Poezye Adama Mickiewicza/Dziady część II ; Adam Mickiewicz
-ws-try@pl Mendel Gdański (1893) ; Maria Konopnicka
-ws-try@pl Dym (Konopnicka) ; Maria Konopnicka
-ws-try@pl Król Maciuś na wyspie bezludnej ; Janusz Korczak
+# Pitcairn: its place names, tracks and buildings (27 December 2026).
+page https://api.openstreetmap.org/api/0.6/map.json?bbox=-130.13,-25.09,-130.08,-25.05
+page https://en.wikipedia.org/wiki/Geography_of_the_Pitcairn_Islands
+page https://en.wikivoyage.org/wiki/Pitcairn_Islands
+page https://en.wikipedia.org/wiki/Miz_T
