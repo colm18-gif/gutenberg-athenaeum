@@ -1,7 +1,7 @@
 // Written by scripts/daily-room.mjs (the nightly "Room of the Day" workflow): the checked book lists for the
 // days around today, keyed by the schedule date in data/daily-rooms.js. Do not edit by hand.
 window.ATHENAEUM_DAILY_RESOLVED={
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "days": {
   "2026-09-25": {
    "books": [
@@ -828,57 +828,57 @@ window.ATHENAEUM_DAILY_RESOLVED={
    ],
    "missing": []
   },
-  "2026-11-03": {
+  "2026-10-10": {
    "books": [
     {
-     "id": 4229,
-     "title": "The South Pole",
-     "author": "Roald Amundsen"
+     "id": 580,
+     "title": "The Pickwick Papers",
+     "author": "Charles Dickens"
     },
     {
-     "id": 14363,
-     "title": "The Worst Journey in the World",
-     "author": "Apsley Cherry-Garrard"
+     "id": 720,
+     "title": "Almayer's Folly",
+     "author": "Joseph Conrad"
     },
     {
-     "id": 30197,
-     "title": "Farthest North",
-     "author": "Fridtjof Nansen"
+     "id": 863,
+     "title": "The Mysterious Affair at Styles",
+     "author": "Agatha Christie"
     },
     {
-     "id": 18975,
-     "title": "The North Pole",
-     "author": "Robert E. Peary"
+     "id": 805,
+     "title": "This Side of Paradise",
+     "author": "F. Scott Fitzgerald"
     },
     {
-     "id": 74976,
-     "title": "Travels in the Interior of Africa",
-     "author": "Mungo Park"
+     "id": 144,
+     "title": "The Voyage Out",
+     "author": "Virginia Woolf"
     },
     {
-     "id": 8419,
-     "title": "The Journals of Lewis and Clark",
-     "author": "Meriwether Lewis"
+     "id": 3044,
+     "title": "Desperate Remedies",
+     "author": "Thomas Hardy"
     },
     {
-     "id": 15777,
-     "title": "A Voyage Towards the South Pole and Round the World",
-     "author": "James Cook"
+     "id": 161,
+     "title": "Sense and Sensibility",
+     "author": "Jane Austen"
     },
     {
-     "id": 10339,
-     "title": "An Antarctic Mystery",
-     "author": "Jules Verne"
+     "id": 5998,
+     "title": "Waverley",
+     "author": "Walter Scott"
     },
     {
-     "id": 4658,
-     "title": "Personal Narrative of a Pilgrimage to Al-Madinah and Meccah",
-     "author": "Richard F. Burton"
+     "id": 62,
+     "title": "A Princess of Mars",
+     "author": "Edgar Rice Burroughs"
     },
     {
-     "id": 215,
-     "title": "The Call of the Wild",
-     "author": "Jack London"
+     "id": 1900,
+     "title": "Typee",
+     "author": "Herman Melville"
     }
    ],
    "missing": []
