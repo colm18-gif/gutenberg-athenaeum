@@ -1456,7 +1456,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   cones and tubes, and looked cartoony). `scripts/figures` holds the sculpture: `clio.mjs` (after her photographs) and `librarian.mjs`
   (middle-aged and not clearly a man or a woman, the owner's wish the same day, so say they, never he or she: short brown hair greying at the
   temples, spectacles, the cardigan, tweed trousers, two books) describe rounded forms tied to bones, `sculpt.mjs` finds
-  the skin, and `node scripts/figures/make.mjs [clio|librarian|kitten|crusoe|dog|goat|parrot|tortoise|sealion|iguana|frog|sheep|cow]` writes `assets/figures/*.bin.gz` (never edit those; after a change bump
+  the skin, and `node scripts/figures/make.mjs [clio|librarian|kitten|crusoe|dog|goat|parrot|tortoise|sealion|iguana|frog|sheep|cow|rabbit]` writes `assets/figures/*.bin.gz` (never edit those; after a change bump
   `?v=` in residents.js). game.js still builds and steers the old simple shapes, now unseen: they answer the reader's look, and all
   Clio's errands, the curl and the blink move them; residents.js reads them each frame and poses the figure (stand, sit, lap, curl,
   and a walk worked out from how far she has gone). If a file cannot be fetched, the simple shapes are shown. A still Clio sits down and
@@ -1473,6 +1473,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   basket. crusoe-island.js still builds and steers the old shapes and hands each to `figure` (game.js's `figureOver`, which the kittens use
   as well); residents.js's `creature` gives them their coat in shells, eyes and fewer shells further off. The dog lifts his head for a reader and
   wags when patted; the goats' coats are cream, brown and pied from the one file.
+- The White Rabbit (`rabbit` in residents.js, `rabbit.mjs`; 27 December 2026, the owner's wish) is sculpted too: a real white rabbit on his four feet with
+  Carroll's pink eyes, a checked wool waistcoat (drawn in the shader, `kind` 9), a white collar, and his watch flying out on its chain. game.js still steers and hops the old
+  shapes, at midnight and when Clio chases him (`?rabbit`); his bounds keep step with those hops (`HOP`): change both. He is fetched 20 s after a reader comes in, not at startup.
 - Jonathan and the two younger tortoises on St Helena's lawn are sculpted too (26 December 2026, the owner's wish; `tortoise.mjs`, one file,
   after the photograph of about 1886 in the room). They have no fur: residents.js's `hide` draws the shell's seams and rings, on the same
   `PLATES` as the sculpture (a test checks), and the scales. `old` is Jonathan: his shell worn, his eyes a little clouded. He grazes, walks one foot at a time and
