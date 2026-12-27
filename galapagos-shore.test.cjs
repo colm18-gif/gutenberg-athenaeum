@@ -5,7 +5,7 @@ const THREE=require('./vendor/three@0.160.1/build/three.min.js');
 const read=f=>fs.readFileSync(f,'utf8');
 function island(){
   const context={window:{},Math,Object,Array,Number,String,Set,Date,Map,Float64Array,console};vm.createContext(context);for(const f of ['island-camp.js','galapagos-island.js'])vm.runInContext(read(f),context);
-  const scene=new THREE.Scene(),player={pos:new THREE.Vector3(2600,0,2400.6),radius:.42},interactables=[],seats=[],figures=[],loaded=[],m=()=>new THREE.MeshStandardMaterial();
+  const scene=new THREE.Scene(),player={pos:new THREE.Vector3(9000,0,-17999.4),radius:.42},interactables=[],seats=[],figures=[],loaded=[],m=()=>new THREE.MeshStandardMaterial();
   const three=new Proxy(THREE,{get:(t,k)=>k==='TextureLoader'?class{load(src){loaded.push(src)}}:t[k]});
   const r=context.window.createGalapagosIsland({THREE:three,scene,MAT:{darkWood:m()},player,interactables,canvasTexture:()=>new THREE.Texture(),showNotice(){},move:(x,z)=>player.pos.set(x,0,z),bookMaterial:m,findBook:id=>({id,title:'Book '+id}),
     arrivals:{beagle:[1,2,3],whalers:[4],encantadas:[15859]},registerSeat:(parts,g,at,yaw,data)=>seats.push({parts,data}),figure:(kind,group,about)=>{const f={kind,group,about,ticks:0,tick(){f.ticks++},dispose(){f.gone=true}};figures.push(f);return f}});
@@ -24,7 +24,7 @@ test('the sand lies level where the reader walks, and the lava stays beyond the 
   const m=new THREE.Matrix4(),v=new THREE.Vector3();for(const n of ['rocks','scrub','crabs']){const o=find(h.scene,'galapagos-'+n);for(let i=0;i<o.count;i++){o.getMatrixAt(i,m);v.setFromMatrixPosition(m);assert.ok(!h.r.allowed(v.x,v.z),`${n} at ${v.x-cx}, ${v.z-z1}`)}}
 });
 test('the tortoise, the sea lion and the iguanas are sculpted, the iguanas lying on the rock',()=>{
-  const h=island();assert.deepEqual(h.figures.map(f=>f.kind).sort(),['iguanas','sealion','tortoise']);const t=h.figures.find(f=>f.kind==='tortoise');assert.equal(t.about.saddle,true);assert.equal(t.about.now(),'grazing');h.player.pos.set(h.r.room.cx-3,0,h.r.room.cz+4);assert.equal(t.about.now(),'arrived');
+  const h=island();assert.deepEqual(h.figures.map(f=>f.kind).sort(),['iguanas','sealion','tortoise']);const t=h.figures.find(f=>f.kind==='tortoise');assert.equal(t.about.saddle,true);assert.equal(t.about.now(),'grazing');h.player.pos.set(h.r.tortoise.x+1.2,0,h.r.tortoise.z-2);assert.equal(t.about.now(),'arrived');
   const {list}=h.figures.find(f=>f.kind==='iguanas').about;assert.ok(list.length>=6);for(const [,y] of list)assert.ok(y>.2&&y<.42,`${y}`);
   for(const key of ['tortoise','sealion','iguanas','cactus'])assert.ok(h.interactables.some(o=>o.userData.key===key),key);
 });
