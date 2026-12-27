@@ -640,6 +640,12 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   (`faroe-seal`), is left on the lid, found for good (`athenaeum-faroe-seal`; `?sealwoman`). Every quotation (`QUOTES`,
   `SOURCES`: Symington, Nansen's Dicuil, Heimskringla, Verne, Selous, Chadwick) is checked by a test. A second bottle joins it
   to the Burns Room (see Island bottles).
+  Made again by hand on 27 December 2026 (the owner's wish; `faroe-roykstova.test.cjs`) with island-camp.js's kit, as Pitcairn, Tristan and Norfolk were,
+  after Klein's photograph: pine boards, an earth floor, a hearth of planks on stones with its ash and peats, a toothed wooden hanger for the kettle (not an
+  arm: it is a toothed hanger in the photograph), a stool from a forked bough; no ceiling, but the rafters and a smoke-hole; outside, tarred boards, a red door, a thick
+  turf roof, turfed dry-stone walls, a slatted hjallur with what hangs in it. The view is `assets/pictures/faroe-view.jpg` (`scripts/faroe-view.py`, by hand, about a
+  minute and a half); the infield out to it is `bankY`, the same line as the script's `near`: change both. The secret's book lies on the chest's own lid and is not shown until the lid is
+  down again. At the shelf it is built a piece a frame (`byPieces`). The simple shapes are kept only for the older test. No lights added.
 - The Galápagos (`galapagos-island.js`, the shelter x 2600, z 2400, its beach to the south; `?room=galapagos`, `floreana`,
   `post-office-bay`, `encantadas`, `beagle`, `barrel`): the seventh bottle, the first on the shelf's lower tier (the owner's
   wish, 28 November 2026). Post Office Bay on Floreana (Darwin's Charles Island) at dusk: a shelter of driftwood planks on
