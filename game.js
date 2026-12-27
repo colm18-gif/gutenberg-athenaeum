@@ -1942,9 +1942,10 @@ var verneVoyages;
       for(let i=0;i<8;i++){tubes.setMatrixAt(i,m4.compose(v3.set(-1.35+i*.1,1.28,-.3),q,new THREE.Vector3(1,1,1)));tubes.setColorAt(i,new THREE.Color([0xb8d0c8,0xc2903a,0x6f9f86,0xb8d0c8][i%4]))}vessels.position.set(cx,0,cz);tubes.position.set(cx,0,cz);scene.add(vessels,tubes);
       brass.push([.1,.28,.1,cx+.4,1.14,cz]);const flame=mesh(new THREE.ConeGeometry(.045,.13,8),new THREE.MeshBasicMaterial({color:0x6aa8ff}),cx+.4,1.34,cz,false);
       // Two armchairs either side of the hearth, turned to the fire: Watson’s and Holmes’s. Both are seats.
-      const armchair=(x,z,r,col,title,author)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=r;scene.add(g);const c=mergedBoxParts([[1.1,.45,1.1,0,.42,0],[.24,.95,1.1,-.5,.95,0],[1.1,.35,.2,0,.8,-.5],[1.1,.35,.2,0,.8,.5]],new THREE.MeshStandardMaterial({color:col,roughness:.7}));g.add(c);collider(x,z,1.3,1.3,'armchair');registerSeat([c],g,new THREE.Vector3(-.1,1.3,0),r-Math.PI/2,{title,author});return g};
-      armchair(fx-3.1,fz-2.4,-.85,0x4a2019,'Watson’s chair','The other side of the hearth, worn to the shape of an army doctor with a patient temper and a notebook. Sit and read one of the cases.');
-      armchair(fx-3.1,fz+2.4,.85,0x2f3a2a,'Holmes’s chair','Where he curls up with his thin knees drawn up to his hawk-like nose, thinking. Sit and read one of the cases.');
+      const grain=window.createLeatherChair&&releasedTexture(window.createLeatherChair.grain,256,256);if(grain)grain.wrapS=grain.wrapT=THREE.RepeatWrapping;
+      const armchair=(x,z,r,look,title,author)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=r;scene.add(g);const {leather,frame}=window.createLeatherChair({THREE,grain,...look});g.add(leather,frame);collider(x,z,1.3,1.3,'armchair');registerSeat([leather,frame],g,new THREE.Vector3(-.1,1.3,0),r-Math.PI/2,{title,author});return g};
+      armchair(fx-3.1,fz-2.4,-.85,{color:0x41241a,seed:3},'Watson’s chair','The other side of the hearth, worn to the shape of an army doctor with a patient temper and a notebook. Sit and read one of the cases.');
+      armchair(fx-3.1,fz+2.4,.85,{color:0x2c3228,seed:8,high:true},'Holmes’s chair','Where he curls up with his thin knees drawn up to his hawk-like nose, thinking. Sit and read one of the cases.');
       // A side table between them, with the violin and its bow.
       const tx=fx-3.5;wood.push([.7,.06,.7,tx,.72,fz],[.08,.7,.08,tx,.36,fz],[.4,.04,.4,tx,.03,fz]);collider(tx,fz,.8,.8,'side table',-1,1);
       const varnish=new THREE.MeshStandardMaterial({color:0x7a3412,roughness:.35,metalness:.05}),violin=new THREE.Group();violin.position.set(tx,.78,fz);violin.rotation.y=.6;scene.add(violin);
