@@ -1679,6 +1679,7 @@ var verneVoyages;
       photograph:[1661,'This photograph!'],
       gasogene:[1661,'a spirit case and a gasogene in the corner'],
       scuttle:[834,'keeps his cigars in the coal-scuttle'],
+      retort:[834,'A large curved retort was boiling furiously in the bluish flame of a Bunsen burner'],
       beecher:[834,'the unframed portrait of Henry Ward Beecher which stands upon the top of your books'],
       violin:[834,'his own Stradivarius, which was worth at least five hundred guineas'],
       agra:[2097,'showed him the empty box'],
@@ -1696,6 +1697,7 @@ var verneVoyages;
       photograph:['A SCANDAL IN BOHEMIA','The photograph of Irene Adler','She left it behind for the King of Bohemia, in evening dress. When the King offered an emerald snake ring as Holmes’s reward, Holmes asked instead for %. To him, Watson says, she was always the woman.','A Scandal in Bohemia, in The Adventures of Sherlock Holmes, 1892.'],
       gasogene:['A SCANDAL IN BOHEMIA','A spirit case and a gasogene','The night Watson called again after his marriage, Holmes waved him to an armchair, threw across his case of cigars, and indicated %. A gasogene made the soda-water.','A Scandal in Bohemia, in The Adventures of Sherlock Holmes, 1892.'],
       scuttle:['THE MUSGRAVE RITUAL','Cigars in the coal-scuttle','Watson’s list of his friend’s habits: a man who %, his tobacco in the toe end of a Persian slipper, and his unanswered letters fixed by a jack-knife into the middle of the mantelpiece.','The Musgrave Ritual, in The Memoirs of Sherlock Holmes, 1894.'],
+      retort:['THE NAVAL TREATY','Holmes’s chemical corner','The acid-stained, deal-topped table, with its bottles and test-tubes. Watson came in one evening and found Holmes hard at work: %. He dipped a slip of litmus-paper into a test-tube, and it turned red. That meant a man’s life.','The Naval Treaty, in The Memoirs of Sherlock Holmes, 1894.'],
       beecher:['THE CARDBOARD BOX','General Gordon, newly framed','Watson’s own pictures. One hot afternoon Holmes followed his thoughts from Gordon to %, and on to the bare space on the wall where Watson meant it to hang once it was framed.','The Adventure of the Cardboard Box, 1893.'],
       violin:['THE CARDBOARD BOX','Holmes’s violin','At lunch Holmes talked of violins, and told how he had come by %: from a broker in Tottenham Court Road, for fifty-five shillings. Watson found his playing remarkable and his idle scraping hard to bear.','The Adventure of the Cardboard Box, 1893.'],
       agra:['THE SIGN OF THE FOUR','The Agra treasure box','An iron box from India, opened at last before Miss Morstan and found empty: Jonathan Small had dropped the treasure into the Thames. Athelney Jones looked blank enough at Baker Street when Watson %. Watson did not mind: it left him free to ask her to marry him.','The Sign of the Four, 1890.'],
@@ -1936,13 +1938,9 @@ var verneVoyages;
       const waxCase=new THREE.Mesh(new THREE.BoxGeometry(.64,.85,.62),new THREE.MeshBasicMaterial({visible:false}));waxCase.position.y=.24;bust.add(waxCase);
       for(const part of [stem,waxCase])note(part,'A wax bust by the window','Made by Monsieur Oscar Meunier of Grenoble, with an old dressing-gown of Holmes’s draped round it. In The Empty House it sat in this window as a decoy, and Colonel Moran shot it through the head.');
       residents?.statue(bust,{name:'holmes',material:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.62})}).catch(error=>console.warn('The wax bust could not be fetched:',error?.message||error));
-      // Holmes’s chemical corner, along the south wall west of the door: an acid-stained bench with glassware and a burner.
-      const cx=west+2.1,cz=south+.6;wood.push([3.6,.1,1.1,cx,.95,cz]);for(const dx of [-1.7,1.7])for(const dz of [-.45,.45])wood.push([.1,.9,.1,cx+dx,.45,cz+dz]);wood.push([3.4,.06,.95,cx,.3,cz],[.9,.05,.26,cx-1.0,1.12,cz-.3],[.9,.05,.26,cx-1.0,1.3,cz-.3]);collider(cx,cz,3.8,1.3,'chemistry bench',-1,1.1);
-      const bench=box(3.5,.02,1.08,new THREE.MeshStandardMaterial({color:0x3d3024,roughness:.9}),cx,1.01,cz,false);note(bench,'Holmes’s chemical corner','Acid-scarred deal, a rack of test tubes and a retort over a blue flame. Watson rated his friend’s knowledge of chemistry “profound”, and complained of the smell.');
-      const vessels=new THREE.InstancedMesh(new THREE.SphereGeometry(.14,12,8),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.15,metalness:.1,emissive:0x0b1512}),5),tubes=new THREE.InstancedMesh(new THREE.CylinderGeometry(.025,.025,.3,8),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.2}),8);
-      [[.4,1.15,0,1,0x6f9f86],[-.3,1.13,.15,.8,0xc2903a],[.9,1.12,-.2,.7,0x5577aa],[1.4,1.2,.15,1.2,0x9fb8b0],[-1.6,1.11,.1,.6,0xa04a3a]].forEach(([dx,y,dz,s,col],i)=>{vessels.setMatrixAt(i,m4.compose(v3.set(dx,y,dz),q,new THREE.Vector3(s,s,s)));vessels.setColorAt(i,new THREE.Color(col))});
-      for(let i=0;i<8;i++){tubes.setMatrixAt(i,m4.compose(v3.set(-1.35+i*.1,1.28,-.3),q,new THREE.Vector3(1,1,1)));tubes.setColorAt(i,new THREE.Color([0xb8d0c8,0xc2903a,0x6f9f86,0xb8d0c8][i%4]))}vessels.position.set(cx,0,cz);tubes.position.set(cx,0,cz);scene.add(vessels,tubes);
-      brass.push([.1,.28,.1,cx+.4,1.14,cz]);const flame=mesh(new THREE.ConeGeometry(.045,.13,8),new THREE.MeshBasicMaterial({color:0x6aa8ff}),cx+.4,1.34,cz,false);
+      // Holmes’s chemical corner, along the south wall west of the door (chemistry-bench.js): the acid-stained table, and the retort of The Naval Treaty.
+      const cx=west+2.1,cz=south+.6,chem=window.createChemistryBench({THREE,texture:releasedTexture,still:reducedMotion});chem.group.position.set(cx,0,cz);scene.add(chem.group);collider(cx,cz,3.8,1.3,'chemistry bench',-1,1.1);collider(cx+.32,cz+.86,.4,.4,'stool',-1,1.1);
+      for(const part of chem.parts)relic(part,'retort');hiddenDoorTicks.push({group:chem.group,tick:t=>chem.tick(t)});
       // Two armchairs either side of the hearth, turned to the fire: Watson’s and Holmes’s. Both are seats.
       const grain=window.createLeatherChair&&releasedTexture(window.createLeatherChair.grain,256,256);if(grain)grain.wrapS=grain.wrapT=THREE.RepeatWrapping;
       const armchair=(x,z,r,look,title,author)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=r;scene.add(g);const {leather,frame}=window.createLeatherChair({THREE,grain,...look});g.add(leather,frame);collider(x,z,1.3,1.3,'armchair');registerSeat([leather,frame],g,new THREE.Vector3(-.1,1.3,0),r-Math.PI/2,{title,author});return g};
@@ -2011,7 +2009,7 @@ var verneVoyages;
       // Everything above, merged by material.
       scene.add(mergedBoxParts(wood,MAT.darkWood),mergedBoxParts(brass,MAT.brass),mergedBoxParts(paper,paperMat));
       const globeMesh=new THREE.InstancedMesh(new THREE.SphereGeometry(.13,10,8),new THREE.MeshStandardMaterial({color:0xfff0d0,emissive:0xffc26b,emissiveIntensity:1.5,roughness:.4}),globes.length);globes.forEach(([x,y,z],i)=>globeMesh.setMatrixAt(i,m4.compose(v3.set(x,y,z),q.identity(),new THREE.Vector3(1,1,1))));scene.add(globeMesh);
-      return {flame}}
+      }
 
     let themeRoomsBuilt=new Set();
     const themeWallMats={};   // one tinted stone wall per reading room, reused when the room is rebuilt
