@@ -83,12 +83,20 @@ for t,q in W:
 # What the map leaves off, in the island's own metres: the zigzag down the Rope, "only wide enough to afford a foothold" (Rosalind
 # Young), to the sand and the carved figures at its foot; and the way on from Tedside to the Lookout. (end height, or None to follow the land)
 ZIG=[[-156,-158],[-166,-164],[-178,-170],[-170,-177],[-184,-180],[-175,-187],[-187,-191]]
-EXTRA=[["Down Rope","path",ZIG,1.0],["To the Lookout","path",[[361,10],[345,30],[330,52],[312,70],[290,84],[272,96]],None]]
+EXTRA=[["Down Rope","path",ZIG,1.0],["To the Lookout","path",[[361,10],[345,30],[330,52],[312,70],[290,84],[272,96]],None],
+ # the way out of the square, by the gate opposite the hall, down to the road below; and the Main Road, laid past the gate instead of through the hall
+ ["To the square","track",[[0,6.8],[0,9.6],[.5,13],[1.3,18],[2.1,22.7]],None],
+ ["Main Road","residential",[[-15.5,8.2],[-7,9.4],[0,9.6],[8,9.5],[13.5,8.6],[17,5],[21.6,.2]],None]]
 for n,k,q,e in EXTRA:ways.append([n,k,np.array(q,float),e])
 def even(l,s=1.5):
     d=np.r_[0,np.cumsum(np.hypot(np.diff(l[:,0]),np.diff(l[:,1])))];n=max(2,int(d[-1]/s)+1);t=np.linspace(0,d[-1],n);return np.stack([np.interp(t,d,l[:,0]),np.interp(t,d,l[:,1])],1)
 pad=lambda p:(np.abs(p[:,0])<14.2)&(p[:,1]>-9)&(p[:,1]<8.4)
 tracks=[(w[0],w[1],even(w[2]),w[3] if len(w)>3 else None) for w in ways]
+# (what the survey has of the Main Road over the square itself is left out: the way past the gate stands for it)
+def past(n,p):
+    if n!='Main Road' or not (np.hypot(p[:,0],p[:,1])<14).any() or abs(p[0][0]+15.5)<.2:return [p]
+    return [p[p[:,0]<-14.5],p[p[:,0]>20.5]]
+tracks=[(n,k,q,e) for n,k,p,e in tracks for q in past(n,p) if len(q)>1]
 sample=lambda a,p,order=1:nd.map_coordinates(a,[(p[:,1]-z0)/STEP,(p[:,0]-x0)/STEP],order=order,mode='nearest')
 ww=np.zeros_like(h);wh=np.zeros_like(h);road=np.full(h.shape,99.)
 soft=nd.gaussian_filter(h,1.6)
@@ -174,8 +182,8 @@ for i,q in enumerate(pts):
         for b in(-1,0,1):
             for j in bins.get((c[0]+a,c[1]+b),[]):
                 if j>i+3 and math.dist(q,pts[j])<2.6:join(i,j)
-hub=[i for i in range(len(pts)) if pad(A[i:i+1])[0]]
-for i in hub[1:]:join(hub[0],i)
+# the square is reached by its gate
+hub=[int(np.hypot(A[:,0],A[:,1]-6.8).argmin())];gate=int(np.hypot(A[:,0],A[:,1]-9.6).argmin())
 def ways_to(x,z):
     s_=int(np.hypot(A[:,0]-x,A[:,1]-z).argmin());D={s_:float(np.hypot(*(A[s_]-[x,z])))};nxt={};Q=[(D[s_],s_)]
     while Q:
@@ -200,7 +208,7 @@ for i in used:
     for a in H_:
         if all(abs(math.remainder(a-b,2*math.pi))>.7 for b in n):n.append(a)
     if len(n)>=3:cand.append((len(n),i))
-posts=[];cand.sort(key=lambda c:(-c[0],routes['landing'][0].get(c[1],0)))
+posts=[[*pts[gate],gate]];cand.sort(key=lambda c:(-c[0],routes['landing'][0].get(c[1],0)))
 for n,i in cand:
     if all(math.dist(pts[i],q[:2])>30 for q in posts):posts.append([*pts[i],i])
 signs=[]
@@ -213,6 +221,7 @@ for x,z,i in posts:
             if abs(math.remainder(arm[0]-a,2*math.pi))<.5:arm[1].append([k_,round(D[i])]);break
         else:arms.append([round(a,2),[[k_,round(D[i])]]])
     a=heading(i,ways_to(0,0)[1])
+    if i==gate:a=None
     for arm in arms:arm[1].sort(key=lambda q:q[1])
     # beside the track, not on it
     best=max(((min(np.hypot(A[:,0]-(x+math.sin(t)*2.6),A[:,1]-(z+math.cos(t)*2.6))),t) for t in np.arange(0,6.28,.4)));signs.append([round(x+math.sin(best[1])*2.6,1),round(z+math.cos(best[1])*2.6,1),arms,None if a is None else round(a,2)])

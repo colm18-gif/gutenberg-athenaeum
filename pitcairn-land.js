@@ -8,7 +8,7 @@
 // east is towards -x.
 (function(){
   'use strict';
-  const FILES={land:'assets/pitcairn/land.bin.gz?v=1',ground:'assets/pitcairn/ground.jpg?v=1',sky:'assets/pitcairn/sky.jpg?v=1'};
+  const FILES={land:'assets/pitcairn/land.bin.gz?v=2',ground:'assets/pitcairn/ground.jpg?v=2',sky:'assets/pitcairn/sky.jpg?v=2'};
   // What Rosalind Amelia Young says of each (her history, 69363), checked by a test.
   const QUOTES={
     landing:'The ascent from the landing place is very steep, but is made comparatively easy by a very tolerable road leading up the few hundred feet.',
@@ -229,7 +229,7 @@
       const post=kit();post.pole([[0,-.3,0],[.01,1.2,.01],[0,2.55,0]],.055,{sides:7,colour:0x5b4a37});const postG=plain(post);
       for(const [x,z,arms,home] of I.signs){const y=heightAt(x,z),whole=new THREE.Group();root.add(whole);(grown.signs??=[]).push([whole,x,z]);put(postG,solidM,'post',x,y,z,whole);bump({x,z,r:.12});const sorted=[...arms].sort((a,b)=>a[1][0][1]-b[1][0][1]);if(home!=null&&!sorted.some(a=>{if(Math.abs(Math.atan2(Math.sin(a[0]-home),Math.cos(a[0]-home)))<.5){a[2]=true;return true}return false}))sorted.push([home,[],true]);
         sorted.forEach(([a,to,square],i)=>{const say=[...square?['Adamstown, the square']:[],...to.slice(0,square?2:3).map(([k,m])=>`${PLACES[k][0]}, ${m} m`)];const w=1.75,h=.15*say.length+.09,g=new THREE.Group();g.position.set(x,y+2.35-.02-sorted.slice(0,i).reduce((s,q)=>s+.16*(Math.min(q[1].length,q[2]?2:3)+(q[2]?1:0))+.12,0)-h/2,z);g.rotation.y=a-Math.PI/2;whole.add(g);
-          const face=placard(say.map(t=>[t,1,'bold']),512,Math.round(512*h/w),{size:34});for(const s of [1,-1]){const m=put(own(new THREE.PlaneGeometry(w,h)),face,'arm',w/2+.06,0,s*.022,g);if(s<0)m.rotation.y=Math.PI;mark(m,{type:'pitcairn-post',title:'A signpost',author:say.join('  ·  '),action:'READ'})}const b=kit();b.plank(w/2+.04,0,0,w+.12,h+.03,.036,{colour:0x4d3e2d,wear:.008});put(plain(b),solidM,'arm-back',0,0,0,g)})}
+          const face=placard(say.map(t=>[t,1,'bold']),512,Math.round(512*h/w),{size:34});for(const s of [1,-1]){const m=put(own(new THREE.PlaneGeometry(w,h)),face,'arm',w/2+.06,0,s*.034,g);if(s<0)m.rotation.y=Math.PI;mark(m,{type:'pitcairn-post',title:'A signpost',author:say.join('  ·  '),action:'READ'})}const b=kit();b.plank(w/2+.04,0,0,w+.12,h+.03,.036,{colour:0x4d3e2d,wear:.008});put(plain(b),solidM,'arm-back',0,0,0,g)})}
       const spot=k=>I.spots[k],toward=(a,b)=>Math.atan2(b[0]-a[0],b[1]-a[1]);
       yield;
       // Bounty Bay: a stone landing, two boat sheds, longboats drawn up.

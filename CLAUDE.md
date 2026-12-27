@@ -575,7 +575,10 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   sun and shade painted in) and `sky.jpg`; bump `?v=` in pitcairn-land.js after a change. Both sources must stay credited: the chart by the hall does it. The ground is fetched when the
   reader looks at the bottle or arrives; until it is here, or if it fails, the painted ring (`outside`) stands and the square alone is walked. Eleven places (`PLACES`), each with a card that
   opens Rosalind Young at the passage, are named on signposts worked out by the script and filled in on the chart (`athenaeum-pitcairn-places`); a test walks to each. Nothing there is lit: `sunny` shades
-  what stands on it, `grade` keeps every colour muted (at first it was poster-bright), and `sun.userData.shines` keeps the square's one sun over the animals. Trees, ferns and grass are
+  what stands on it, `grade` keeps every colour muted (at first it was poster-bright), and `sun.userData.shines` keeps the square's one sun over the animals.
+  The way out (27 December 2026, the owner's word: it was not obvious how to reach the rest): the reader arrives in the hall looking out through a gate in the sea wall
+  (`GATE`, `hangGate`: its board, and the stones that fill it until the land is there), along a trodden way to a signpost on the Main Road, which the script lays past the gate. Keep that view clear.
+  Trees, ferns and grass are
   set out near the reader (`around`), the rest are one mesh of small pictures; the ground under the reader is laid in small squares (`underfoot`), or a wide one is drawn blank. `sightFor` lets the camera see 1,500 m there. The real
   places' heights are the survey's, but the landing, the sand Down Rope, the zigzag to it and the way to the Lookout were shaped by the script, and the carved figures are the library's own drawing.
 - Tristan da Cunha (`tristan-island.js`, the cottage x 2600, z 1200, its yard to the north; `?room=tristan`,
