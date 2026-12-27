@@ -2243,7 +2243,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   ash (one mesh, `about` tells the shader what each part is and how hot), and three panes of flames worked out in a shader, with a few sparks. No
   files, no light added; with less motion it holds still. `createHearthFire` takes a parent, a place and an opening's size, so any other room's
   fire can use it: prefer it to cones. The Grand Hall has burnt it since the same day, in a breast of the hall's stone round a real opening with a
-  carved frame (`mainHearth` in game.js; `scale` 1.8 makes the logs and flames larger and leaves the bricks their size). Its top must stay under the lintel's underside (2.9 m). Its back must stay in front of the room's dado and rail (`depth`), or they show through the bricks.
+  carved frame (`mainHearth` in game.js; `scale` 1.8 makes the logs and flames larger and leaves the bricks their size). Its top must stay under the lintel's underside (2.9 m).
+  The Consulting Room burns coal the same day (`coal:true`: an iron basket grate in place of logs on firedogs), in a black marble chimneypiece with a slip of
+  old tiles and a brass fender (`doyleFireplace` in game.js; nothing on the shelf moved but the violin case, now shaped like one). Its back must stay in front of the room's dado and rail (`depth`), or they show through the bricks.
 - Five barer rooms furnished (`more-rooms.js`, `more-rooms.test.cjs`, 24 December 2026, the owner's wish): Books Within Books, the
   Australian and New Zealand Rooms, the Set Texts Room and the explorers' anteroom. `more-rooms.js` is loaded before
   `late-rooms.js` and only holds what is in them; late-rooms.js's workshop builds it (`makers`, type `late-room`), and each room's

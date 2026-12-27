@@ -565,7 +565,7 @@ function coverTexture(book){if(book.secretBindingTexture)return book.secretBindi
     // chandelier
     cylinder(.06,.06,3,8,MAT.brass,0,8,2);const ring=mesh(new THREE.TorusGeometry(2.1,.1,8,28),MAT.brass,0,6.55,2);ring.rotation.x=Math.PI/2;for(let i=0;i<8;i++){const a=i/8*Math.PI*2,x=Math.cos(a)*2.1,z=2+Math.sin(a)*2.1;addLamp(x,6.7,z,.35)}
     // layered logs, embers and translucent flames give both hearths depth instead of a flat orange panel
-    const realisticFlames=[];function createHearthFire(x,y,z,scale=1,parent=scene){const group=new THREE.Group();group.position.set(x,y,z);group.scale.setScalar(scale);parent.add(group);const emberMat=new THREE.MeshStandardMaterial({color:0x4a1308,emissive:0xff3b08,emissiveIntensity:2.7,roughness:.8}),flameMats=[new THREE.MeshBasicMaterial({color:0xffae35,transparent:true,opacity:.82,blending:THREE.AdditiveBlending,depthWrite:false}),new THREE.MeshBasicMaterial({color:0xff5324,transparent:true,opacity:.67,blending:THREE.AdditiveBlending,depthWrite:false})];for(const dz of [-.18,.18]){const log=new THREE.Mesh(new THREE.CylinderGeometry(.13,.17,1.75,10),MAT.darkWood);log.rotation.z=Math.PI/2;log.rotation.y=dz<0?.18:-.18;log.position.set(0,.12,dz);group.add(log)}const ember=new THREE.Mesh(new THREE.SphereGeometry(.52,14,8),emberMat);ember.scale.set(1.8,.28,.55);ember.position.y=.18;group.add(ember);for(let i=0;i<7;i++){const flame=new THREE.Mesh(new THREE.ConeGeometry(.18+(i%3)*.045,.78+(i%2)*.35,10,1,true),flameMats[i%2]);flame.position.set((i-3)*.24,.5+(i%2)*.08,(i%3-1)*.08);flame.rotation.z=(i-3)*.04;flame.userData.phase=i*.83;group.add(flame);realisticFlames.push(flame)}const light=new THREE.PointLight(0xff7430,22*scale,10*scale,2);light.position.set(0,1.5,1.6);light.castShadow=false;group.add(light);return {group,ember,light}}
+    const realisticFlames=[];
     // The fireplace: a chimney breast in the hall's own stone, built round a real opening with a carved stone frame, and a great log fire
     // in it (hearth-fire.js, 27 December 2026, the owner's wish: it was cones before a black box, in a breast of drawn brick).
     {const paleStone=refitWall([.4,.42,.54]),hearthStone=refitWall([.22,.24,.32]);for(const x of [-16.05,-9.95])box(1.9,5,1.2,hallWall,x,2.5,-28.8);box(4.2,2.1,1.2,hallWall,-13,3.95,-28.8);
@@ -1714,10 +1714,39 @@ var verneVoyages;
       const envelope=box(.42,.02,.28,paperMat,room.cx+.85,.99,room.cz-.2,false);envelope.rotation.y=.2;const pipMat=new THREE.MeshStandardMaterial({color:0xb8742a,roughness:.7}),pips=new THREE.InstancedMesh(new THREE.SphereGeometry(.035,8,6),pipMat,5),m=new THREE.Matrix4(),v=new THREE.Vector3(),q=new THREE.Quaternion(),one=new THREE.Vector3(.7,.45,1);[[.6,-.02],[.68,.06],[.56,.1],[.72,-.1],[.64,.16]].forEach(([dx,dz],i)=>pips.setMatrixAt(i,m.compose(v.set(dx,0,dz),q,one)));pips.position.set(room.cx,1.0,room.cz);scene.add(pips);relic(envelope,'pips');relic(pips,'pips');
       const bradshaw=box(.3,.07,.42,new THREE.MeshStandardMaterial({color:0x5b2a1f,roughness:.85}),room.cx-1.0,1.02,room.cz-.25,false);bradshaw.rotation.y=-.15;relic(bradshaw,'bradshaw');
       // The fireplace stands against the east wall, the fire facing into the room, a chair either side of it.
-      const fx=room.cx+room.w/2,fz=room.cz-1;box(.7,2.6,3.4,MAT.darkWood,fx-.55,1.3,fz,false);collider(fx-.6,fz,1,3.6,'fireplace',-1,3);box(.95,.14,3.9,MAT.darkWood,fx-.68,2.67,fz,false);box(1.1,.06,2.6,MAT.stone,fx-1.35,.03,fz,false);
-      const opening=mesh(new THREE.PlaneGeometry(1.7,1.25),new THREE.MeshBasicMaterial({color:0x140a06}),fx-.905,.72,fz,false);opening.rotation.y=-Math.PI/2;
-      const hearth=createHearthFire(fx-1.2,.25,fz,.72);hearth.group.rotation.y=Math.PI/2;const fire=hearth.ember;fire.userData={type:'object',title:'A fire kept ready for a late client',author:'Logs settle among the embers. The violin case lies on the mantelpiece above, closed but not dusty.',action:'EXAMINE'};interactables.push(fire);box(.5,.28,2.2,caseMat,fx-.72,2.88,fz-.5,false);
+      const fx=room.cx+room.w/2,fz=room.cz-1;doyleFireplace(fx,fz);
       doyleRoomDecor(room,{fx,fz,caseMat,paperMat,relic})}
+    // The Consulting Room's chimneypiece (27 December 2026, the owner's wish: its fire was cones on a slab of wood): black marble with
+    // pilasters and a frieze, a slip of old tiles round the opening, and a coal fire in an iron grate (hearth-fire.js, `coal`), with a brass fender.
+    function doyleFireplace(fx,fz){
+      const marble=new THREE.MeshStandardMaterial({roughness:.78,color:0x7d8288,map:releasedTexture((c,w,h)=>{c.fillStyle='#24272a';c.fillRect(0,0,w,h);let n=11;const r=()=>(n=n*16807%2147483647)/2147483647;
+        for(let i=0;i<260;i++){c.fillStyle=`rgba(${r()<.5?'10,12,14':'70,76,78'},.05)`;c.beginPath();c.ellipse(r()*w,r()*h,10+r()*50,5+r()*20,r()*3,0,7);c.fill()}
+        // veins: a few long ones all lying much the same way, soft at the edges, with threads leaving them
+        const vein=(x,y,a,n,wide,al)=>{const pts=[[x,y]];for(let k=0;k<n;k++){a+=(r()-.5)*.55;x+=Math.cos(a)*14;y+=Math.sin(a)*14;pts.push([x,y]);if(wide>1&&r()<.16)vein(x,y,a+(r()<.5?-.7:.7),5+r()*7|0,.6,al*.7)}for(const [lw,k] of [[wide*5,.12],[wide*2.2,.25],[wide*.7,1]]){c.strokeStyle=`rgba(158,152,136,${al*k})`;c.lineWidth=lw;c.lineJoin='round';c.beginPath();pts.forEach(([p,q],i)=>i?c.lineTo(p,q):c.moveTo(p,q));c.stroke()}};
+        for(let i=0;i<6;i++)vein(-20+r()*w*.7,r()*h,-.75+r()*.35,44,1.3,.17)},512,512)});
+      const tile=releasedTexture((c,w,h)=>{c.fillStyle='#b9a987';c.fillRect(0,0,w,h);c.strokeStyle='#4b4335';c.lineWidth=5;c.strokeRect(1,1,w-2,h-2);c.translate(w/2,h/2);c.fillStyle='#5b2a22';for(let i=0;i<4;i++){c.rotate(Math.PI/2);c.beginPath();c.moveTo(0,-6);c.quadraticCurveTo(26,-24,0,-50);c.quadraticCurveTo(-26,-24,0,-6);c.fill();c.beginPath();c.arc(47,-47,12,0,7);c.fill()}
+        c.strokeStyle='#39483c';c.lineWidth=4;c.beginPath();c.arc(0,0,50,0,7);c.stroke();c.fillStyle='#39483c';c.beginPath();c.arc(0,0,7,0,7);c.fill()},128,128);tile.wrapS=tile.wrapT=THREE.RepeatWrapping;
+      const tiles=new THREE.MeshStandardMaterial({map:tile,roughness:.7,color:0x565b5c}),brass=new THREE.MeshStandardMaterial({color:0x5c4726,roughness:.5,metalness:.65});
+      // out: how far a piece stands from the room's edge; a: along the wall from the fire's middle. Each is cut from the marble at its own size.
+      const add=(near,far,y0,y1,a0,a1,mat=marble)=>{const w=far-near,h=y1-y0,d=a1-a0,m=box(w,h,d,mat,fx-(near+far)/2,(y0+y1)/2,fz+(a0+a1)/2,false);if(mat===marble){const uv=m.geometry.attributes.uv,size=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];for(let i=0;i<24;i++){const [p,q]=size[i>>2];uv.setXY(i,uv.getX(i)*p*.5+a0*.37,uv.getY(i)*q*.5+y0*.31)}}return m};
+      marble.map.wrapS=marble.map.wrapT=THREE.RepeatWrapping;
+      for(const s of [-1,1]){const side=(near,far,y0,y1,a,b,mat)=>add(near,far,y0,y1,Math.min(s*a,s*b),Math.max(s*a,s*b),mat);
+        side(.2,.9,0,2.6,1,1.7);side(.9,.97,.32,2.18,1.13,1.55);side(.9,1.02,0,.32,1.07,1.61);side(.9,.99,.32,.38,1.1,1.58);side(.9,1.0,2.18,2.27,1.09,1.59);side(.97,.985,.5,2.0,1.2,1.24);side(.97,.985,.5,2.0,1.44,1.48);
+        side(.25,.86,0,1.75,.76,1);
+        const rose=mesh(new THREE.CylinderGeometry(.13,.15,.05,24),marble,fx-.985,2.42,fz+s*1.34,false);rose.rotation.z=Math.PI/2;const eye=mesh(new THREE.SphereGeometry(.05,12,8),marble,fx-1.01,2.42,fz+s*1.34,false);eye.scale.x=.6}
+      add(.2,.9,1.75,2.6,-1,1);add(.25,.86,1.51,1.75,-.76,.76);add(.9,.95,2.27,2.56,-1.66,1.66);add(.95,.985,2.31,2.52,-.5,.5);add(.9,1.05,2.54,2.6,-1.72,1.72);add(.205,1.155,2.6,2.74,-1.95,1.95);
+      for(const [w,h,y,a] of [[.25,1.75,.875,-.875],[.25,1.75,.875,.875],[1.5,.25,1.625,0]]){const g=new THREE.PlaneGeometry(w,h),uv=g.attributes.uv;for(let i=0;i<4;i++)uv.setXY(i,uv.getX(i)*w*4,uv.getY(i)*h*4);const p=mesh(g,tiles,fx-.864,y,fz+a,false);p.rotation.y=-Math.PI/2}
+      add(.8,1.9,.004,.06,-1.75,1.75);
+      // The fender: a low brass rail on little posts round the hearth.
+      const rail=[[.03,.03,3.4,fx-1.83,.2,fz],[.05,.05,3.44,fx-1.83,.085,fz]];for(const s of [-1,1])rail.push([.8,.03,.03,fx-1.43,.2,fz+s*1.69],[.8,.05,.05,fx-1.43,.085,fz+s*1.69]);for(let i=0;i<=20;i++)rail.push([.014,.12,.014,fx-1.83,.14,fz-1.69+i*.169]);scene.add(mergedBoxParts(rail,brass));
+      collider(fx-1.05,fz,1.7,3.6,'fireplace',-1,3);
+      const turned=new THREE.Group();turned.position.set(fx-.862,.02,fz);turned.rotation.y=-Math.PI/2;scene.add(turned);const hearth=window.createHearthFire({THREE,parent:turned,width:1.52,height:1.5,depth:.6,scale:1.35,coal:true});hiddenDoorTicks.push({group:turned,tick:t=>hearth.update(t,reducedMotion)});
+      const glow=new THREE.PointLight(0xff8a4c,10,8,2);glow.position.set(fx-2.1,.75,fz);scene.add(glow);
+      const fire=box(.3,1.2,1.4,new THREE.MeshBasicMaterial({visible:false}),fx-.8,.7,fz,false);fire.userData={type:'object',title:'A fire kept ready for a late client',author:'The coals settle in the grate. The violin case lies on the mantelpiece above, closed but not dusty.',action:'EXAMINE'};interactables.push(fire);
+      // The violin case: black, broad at the lower bout and narrow at the scroll, with two brass catches.
+      const line=new THREE.Shape();line.moveTo(-.8,-.12);line.bezierCurveTo(-.4,-.13,-.3,-.18,.05,-.17);line.bezierCurveTo(.3,-.17,.35,-.24,.62,-.23);line.quadraticCurveTo(.8,-.2,.8,0);line.quadraticCurveTo(.8,.2,.62,.23);line.bezierCurveTo(.35,.24,.3,.17,.05,.17);line.bezierCurveTo(-.3,.18,-.4,.13,-.8,.12);line.quadraticCurveTo(-.84,0,-.8,-.12);
+      const violin=mesh(new THREE.ExtrudeGeometry(line,{depth:.17,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:2,curveSegments:8}),new THREE.MeshStandardMaterial({color:0x1a1614,roughness:.62}),fx-.66,2.762,fz-.7,false);violin.rotation.set(-Math.PI/2,0,Math.PI/2);
+      const catches=[];for(const a of [-.35,.4])catches.push([.02,.06,.07,fx-.66-(a<0?.18:.225),2.87,fz-.7+a]);scene.add(mergedBoxParts(catches,brass))}
     // The Chart Room furnished (19 December 2026, the owner's wish: it was bare but for two cases, a chair and a compass
     // table). A second case of sea books on the west wall, a ship under glass, a chart table, the ship's wheel, portholes
     // on a moving sea, lanterns, signal flags, a net with its floats, a sea chest, a lifebuoy and a telescope. No lights:

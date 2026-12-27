@@ -12,10 +12,11 @@
     float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
     float fbm(vec2 p){return noise(p)*.54+noise(p*2.03+7.1)*.29+noise(p*4.1+3.7)*.17;}`;
   const OUT='\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}';
-  const BRICK=1,BARK=2,ASH=3,IRON=4;
+  const BRICK=1,BARK=2,ASH=3,IRON=4,COAL=6;
 
-  window.createHearthFire=function({THREE,own=v=>v,parent,x=0,y=0,z=0,width=1.8,height=1.53,depth=.6,scale=1}){
+  window.createHearthFire=function({THREE,own=v=>v,parent,x=0,y=0,z=0,width=1.8,height=1.53,depth=.6,scale=1,coal=false}){
     // `scale` makes the logs and flames larger for a great hearth; the bricks stay the size bricks are.
+    // `coal` burns coal in an iron basket grate, as a town house did, in place of logs on firedogs.
     width/=scale;height/=scale;depth/=scale;
     const group=new THREE.Group();group.name='hearth-fire';group.position.set(x,y,z);group.scale.setScalar(scale);parent.add(group);
     const time={value:3},glow={value:1};
@@ -38,7 +39,7 @@
     grid(1,1,IRON,(u,v)=>[-W+width*u,height,Z*(1-v)]);
     // A bed of ash, heaped under the logs, with the fire showing through the middle of it.
     const heap=(a,b)=>.012+.075*Math.exp(-(a*a*5+Math.pow((b+depth*.55)*4.2,2)))+.012*Math.sin(a*31+b*17)*Math.sin(b*43);
-    grid(36,14,ASH,(u,v)=>{const b=Z*.98*(1-v)+.03*v,a=(u*2-1)*(back+(W-back)*(1+b/depth))*.98;return [a,heap(a,b),b]},(u,v)=>{const a=(u*2-1)*W;return Math.max(0,1-Math.hypot(a*1.5,((1-v)*depth-depth*.55)*3.2))});
+    grid(36,14,ASH,(u,v)=>{const b=Z*.98*(1-v)+.03*v,a=(u*2-1)*(back+(W-back)*(1+b/depth))*.98;return [a,heap(a,b),b]},(u,v)=>{const a=(u*2-1)*W;return (coal?.2:1)*Math.max(0,1-Math.hypot(a*1.5,((1-v)*depth-depth*.55)*3.2))});
     // Logs, never quite round or straight, burnt thinner in the middle, their ends pale where the saw went.
     function log(a,b,r,k,heat){
       const d=[0,1,2].map(i=>b[i]-a[i]),L=Math.hypot(...d),t=d.map(q=>q/L);let s=[-t[2],0,t[0]];const sl=Math.hypot(...s);s=s.map(q=>q/sl);const n=[s[1]*t[2]-s[2]*t[1],s[2]*t[0]-s[0]*t[2],s[0]*t[1]-s[1]*t[0]];
@@ -48,6 +49,8 @@
       for(const end of [0,1])grid(22,3,IRON+1,(u,v)=>{const p=point(end?u:1-u,end),m=point(0,end),o=point(.5,end);return p.map((q,i)=>q+((m[i]+o[i])/2-q)*v)});
     }
     const mid=Z*.55;
+    if(coal)grate();else logs();
+    function logs(){
     log([-.6,.2,mid-.13],[.57,.22,mid-.1],.105,1.3,.8);
     log([-.52,.18,mid+.1],[.6,.17,mid+.07],.08,4.1,1);
     log([-.42,.3,mid+.06],[.36,.385,mid-.11],.066,2.6,.85);
@@ -61,8 +64,27 @@
       rod([X,.085,mid+.24],[X,.085,mid-.2],.014);rod([X,0,mid+.24],[X,.34,mid+.24],.016);rod([X,0,mid-.18],[X,.085,mid-.18],.014);
       grid(12,8,IRON,(u,v)=>{const g=u*TAU,h=v*Math.PI;return [X-Math.cos(g)*Math.sin(h)*.036,.37-Math.cos(h)*.036,mid+.24+Math.sin(g)*Math.sin(h)*.036]});
     }
+    }
+    // A basket of bars bowed out to the front, on four short legs, heaped with broken coal: black on top, alight between and beneath.
+    function grate(){
+      const A=.36,low=.15,top=.37,B=.14,bow=u=>mid+B*.8+.055*(1-Math.pow(u*2-1,2));
+      const bar=(p,r)=>grid(18,6,IRON,(u,v)=>{const q=p(u),g=v*TAU;return [q[0],q[1]+Math.sin(g)*r,q[2]+Math.cos(g)*r]});
+      for(let i=0;i<5;i++){const y=low+(top-low)*i/4;bar(u=>[-A+2*A*u,y,bow(u)],i===4?.0125:.009)}
+      const post=(X,y0,y1,z,r)=>grid(8,1,IRON,(u,v)=>{const g=u*TAU;return [X-Math.cos(g)*r,y0+(y1-y0)*v,z+Math.sin(g)*r]});
+      const ball=(X,y,z,r)=>grid(12,8,IRON,(u,v)=>{const g=u*TAU,h=v*Math.PI;return [X-Math.cos(g)*Math.sin(h)*r,y-Math.cos(h)*r,z+Math.sin(g)*Math.sin(h)*r]});
+      for(const s of [-1,1]){post(s*A,.01,top+.07,mid+B*.8,.017);ball(s*A,top+.1,mid+B*.8,.032);ball(s*A,.031,mid+B*.8,.03);post(s*A,.01,top+.02,mid-B,.014);
+        for(let i=0;i<3;i++){const y=low+(top-low)*i/2;grid(6,1,IRON,(u,v)=>{const g=u*TAU;return [s*A+Math.cos(g)*.009,y+Math.sin(g)*.009,mid-B+B*1.8*v]})}}
+      grid(1,1,IRON,(u,v)=>[-A+2*A*u,low-.012,mid-B+B*1.9*(1-v)]);grid(1,1,IRON,(u,v)=>[-A+2*A*u,low+(top+.05-low)*v,mid-B-.012]);
+      const lump=(cx,cy,cz,r,heat)=>{const k=rnd()*9,j=rnd()*9,w=.75+rnd()*.5,d=.75+rnd()*.5;
+        grid(7,5,COAL,(u,v)=>{const g=u*TAU,h=v*Math.PI,q=r*(1.04+.27*Math.sin(g*2+k)*Math.sin(h)+.2*Math.sin(h*3+j)+.15*Math.sin(g*3+j)*Math.sin(h));return [cx-Math.cos(g)*Math.sin(h)*q*w,cy-Math.cos(h)*q*.85,cz+Math.sin(g)*Math.sin(h)*q*d]},()=>heat)};
+      // Laid in courses from the bottom, the hottest in the middle; the last few on top have not caught yet.
+      for(let layer=0;layer<5;layer++)for(let i=0;i<11;i++)for(let j=0;j<4;j++){const a=(i+.5)/11*2-1+(rnd()-.5)*.1,b=(j+.5)/4*2-1+(rnd()-.5)*.25,rise=(1-a*a*.8)*(1-b*b*.45),y=low+.03+layer*.062*(.72+.4*rise);
+        if(layer<4||rnd()<rise*.8)lump(a*(A-.03),y+(rnd()-.5)*.02,mid+b*B*.86+.012,.032+rnd()*.017,Math.max(.08,(1-a*a*.75)*(layer>2?.28+rnd()*.45:.75+rnd()*.35)))}
+      // A few that fell through the bars, in the ash.
+      for(let i=0;i<9;i++){const a=(rnd()*2-1)*.34,z=mid+rnd()*.2;lump(a,heap(a,z)+.012,z,.012+rnd()*.012,rnd()*.7)}
+    }
     const solid=own(new THREE.BufferGeometry());solid.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));solid.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));solid.setAttribute('about',new THREE.Float32BufferAttribute(about,2));solid.setIndex(index);
-    const stuff=own(new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{uTime:time,uGlow:glow,uFire:{value:new THREE.Vector3(0,.42,mid)},uTop:{value:height},uScale:{value:scale}},
+    const stuff=own(new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{uTime:time,uGlow:glow,uFire:{value:new THREE.Vector3(0,coal?.52:.42,mid)},uTop:{value:height},uScale:{value:scale}},
       vertexShader:'attribute vec2 about;varying vec3 vP,vN;varying vec2 vA;void main(){vP=position;vN=normal;vA=about;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
       fragmentShader:`uniform float uTime,uGlow,uTop,uScale;uniform vec3 uFire;varying vec3 vP,vN;varying vec2 vA;${NOISE}
         void main(){
@@ -86,7 +108,13 @@
             col=mix(vec3(.19,.175,.16),vec3(.32,.29,.27),rough)*(.3+.2*noise(vP.xz*60.));
             float hot=heat*smoothstep(.42,.72,noise(vP.xz*30.)+heat*.3)*(.7+.5*noise(vP.xz*8.+uTime*.45));burn=vec3(.8,.12,.012)*hot;
           }else if(kind<4.5)col=vec3(.03,.028,.027)*(.7+.6*rough);
-          else col=mix(vec3(.36,.24,.14),vec3(.2,.12,.07),step(.5,fract(length(vP.yz-uFire.yz)*60.)))*(.6+.6*rough);
+          else if(kind>5.5){
+            // coal: black, with a dull shine on its broken faces, the fire showing in its cracks and where the lumps meet
+            float flaw=noise(vP.xy*41.+vP.z*37.),fine=noise(vP.zy*90.+vP.x*70.);col=vec3(.034,.032,.034)*(.6+.9*fine);col+=vec3(.05)*smoothstep(.55,.9,n.y*.6+flaw*.6);
+            col=mix(col,vec3(.24,.22,.21),smoothstep(.6,.9,rough+n.y*.2)*heat*.16);
+            float breath=.7+.5*noise(vP.xy*8.+vec2(uTime*.34,-uTime*.5)),hot=heat*breath*(smoothstep(.56,.24,flaw)*.8+.62*smoothstep(.35,-.75,n.y)+.12);
+            burn=mix(vec3(.75,.055,.006),vec3(1.2,.36,.045),smoothstep(.3,1.05,hot))*hot*1.1;
+          }else col=mix(vec3(.36,.24,.14),vec3(.2,.12,.07),step(.5,fract(length(vP.yz-uFire.yz)*60.)))*(.6+.6*rough);
           // the light of the flames, and a little of the room's on what faces it
           float facing=.35+.65*max(0.,dot(kind<1.5?(dot(n,to)<0.?-n:n):n,normalize(to)));
           vec3 lit=vec3(1.,.52,.2)*uGlow*facing*1.05/(.35+far*far*2.6)+vec3(.12,.1,.085)*smoothstep(-.6,.05,vP.z);
@@ -115,7 +143,7 @@
             gl_FragColor=vec4(col,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>
             gl_FragColor=vec4(gl_FragColor.rgb*a+vec3(1.,.55,.2)*spark,a*.72);
           }`}));
-      const f=new THREE.Mesh(pane,m);f.scale.set(w,h,1);f.position.set(i===1?.03:-.02,.1,back);f.renderOrder=3+i;f.userData.performanceDynamic=true;group.add(f);
+      const f=new THREE.Mesh(pane,m);f.scale.set(w*(coal?.72:1),h*(coal?.6:1),1);f.position.set(i===1?.03:-.02,coal?.33:.1,coal?mid+(back-mid)*.8:back);f.renderOrder=3+i;f.userData.performanceDynamic=true;group.add(f);
     });
     // Less motion: the fire holds still.
     function update(t,reduced=false){time.value=reduced?3:t%3600;glow.value=reduced?1:1+Math.sin(t*7)*.07+Math.sin(t*13.7)*.05+Math.sin(t*3.1)*.05}
