@@ -2237,6 +2237,11 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   rabbit who becomes Real the third time he is picked up, for good, and hops about the hearthrug (`LOOP` keeps clear of the chairs;
   `athenaeum-evening-love`, `athenaeum-evening-real`; `?real`). No lights added, only the rooms' own brightened. Every quotation is
   checked by the test.
+- The Evening Room's fire (`hearth-fire.js`, `hearth-fire.test.cjs`, 27 December 2026, the owner's wish: it was three plain cones): a chimney
+  breast built round a real opening, a brick firebox with splayed sides and soot, firedogs, charred logs with fire in their cracks, embers and
+  ash (one mesh, `about` tells the shader what each part is and how hot), and three panes of flames worked out in a shader, with a few sparks. No
+  files, no light added; with less motion it holds still. `createHearthFire` takes a parent, a place and an opening's size, so any other room's
+  fire can use it: prefer it to cones. Its back must stay in front of the room's dado and rail (`depth`), or they show through the bricks.
 - Five barer rooms furnished (`more-rooms.js`, `more-rooms.test.cjs`, 24 December 2026, the owner's wish): Books Within Books, the
   Australian and New Zealand Rooms, the Set Texts Room and the explorers' anteroom. `more-rooms.js` is loaded before
   `late-rooms.js` and only holds what is in them; late-rooms.js's workshop builds it (`makers`, type `late-room`), and each room's
