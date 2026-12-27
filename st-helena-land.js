@@ -61,9 +61,9 @@
     {w:5.4,d:4.1,h:4.0,up:1.05,bays:3,rows:2,hip:1.1,wall:0x9a8f8c,roof:0x59605a,stacks:[1.6],door:0x5a3a30}                      // and one of the coloured ones
   ],MANY=[0,1,2,9,10];
   // The many as they look from a hundred metres: walls, a roof, and the dark of the windows.
-  function simple({THREE,plain,kit}){
+  function simple({THREE,plain,kit},table=HOUSES,many=MANY){
     const tone=(hex,by)=>{const c=new THREE.Color(hex);return [c.r*by,c.g*by,c.b*by]},out={};
-    for(const v of MANY){const o=HOUSES[v],k=kit(),X=.5,Z=.5,h=o.h,y1=h+o.up,rx=o.hip?.5-o.hip/o.w:.53,quad=(a,b,c,d,col)=>k.grid(1,1,(u,t)=>[0,1,2].map(m=>(a[m]*(1-u)+b[m]*u)*(1-t)+(c[m]*(1-u)+d[m]*u)*t),()=>col,{plain:true});
+    for(const v of many){const o=table[v],k=kit(),X=.5,Z=.5,h=o.h,y1=h+o.up,rx=o.hip?.5-o.hip/o.w:.53,quad=(a,b,c,d,col)=>k.grid(1,1,(u,t)=>[0,1,2].map(m=>(a[m]*(1-u)+b[m]*u)*(1-t)+(c[m]*(1-u)+d[m]*u)*t),()=>col,{plain:true});
       for(const [a,b,s] of [[[-X,Z],[X,Z],1],[[X,Z],[X,-Z],.94],[[X,-Z],[-X,-Z],1],[[-X,-Z],[-X,Z],.94]])quad([a[0],-.6,a[1]],[b[0],-.6,b[1]],[a[0],h,a[1]],[b[0],h,b[1]],tone(o.wall,s));
       const e=.54;for(const s of [1,-1])quad([-e*s,h-.05,e*s],[e*s,h-.05,e*s],[-rx*s,y1,0],[rx*s,y1,0],tone(o.roof,1));for(const s of [1,-1])quad([e*s,h-.05,e*s],[e*s,h-.05,-e*s],[rx*s,y1,0],[rx*s,y1,0],o.hip?tone(o.roof,.95):tone(o.wall,.95));
       for(let r=0;r<(o.rows||1);r++)for(let i=0;i<o.bays;i++)for(const s of [1,-1]){const x=(i-(o.bays-1)/2)*.88/o.bays,st=h/(o.rows||1),y=r*st+st*.52,w=.065,g=.6;quad([x-w,y-g,s*.506],[x+w,y-g,s*.506],[x-w,y+g,s*.506],[x+w,y+g,s*.506],tone(0x23292a,1))}
@@ -157,5 +157,5 @@
         // A wirebird stands, and runs a few steps, and stands.
         const B=grown.wire;if(B){const near=Math.hypot(B.list[0]?.[0]-px,B.list[0]?.[1]-pz)<120;B.m.visible=near;if(near){B.list.forEach(([x,z,a],i)=>{const f=still?0:(t*.13+i*.37)%2,k=f<1?Math.min(1,f*5):1-Math.min(1,(f-1)*5),X=x+Math.sin(a)*k*1.5,Z=z+Math.cos(a)*k*1.5;M.makeRotationY(f<1?a:a+Math.PI);M.scale(TILT[9]??=new opts.THREE.Vector3(1.7,1.7,1.7));M.setPosition(X,heightAt(X,Z)-.02,Z);B.m.setMatrixAt(i,M)});B.m.instanceMatrix.needsUpdate=true}}
         for(const [m,where,tail] of grown.birds||[]){for(let i=0;i<m.count;i++){const s=where[i%where.length],T=still?i:t,a=T*(tail?.11:.17+.02*(i%3))*(i%2?1:-1)+i*1.7,r=(tail?13:6)+3*(i%4),x=s[0]+Math.cos(a)*r,z=s[1]+Math.sin(a)*r;M.makeRotationY(-a+(i%2?0:Math.PI));M.multiply(TILT[i%2]??=new opts.THREE.Matrix4().makeRotationZ(i%2?-.3:.3));M.setPosition(x,Math.max(1,heightAt(x,z),heightAt(...s))+5+2*(i%4)+1.2*Math.sin(T*.4+i),z);m.setMatrixAt(i,M)}m.instanceMatrix.needsUpdate=true}}},opts)};
-  window.createStHelenaLand.sources=SOURCES;window.createStHelenaLand.quotes=QUOTES;window.createStHelenaLand.sorts=HOUSES;window.createStHelenaLand.many=MANY;
+  window.createStHelenaLand.sources=SOURCES;window.createStHelenaLand.quotes=QUOTES;window.createStHelenaLand.sorts=HOUSES;window.createStHelenaLand.many=MANY;window.createStHelenaLand.simple=simple;   // the Faroes have more houses still
 })();
