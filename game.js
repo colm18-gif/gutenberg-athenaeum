@@ -243,6 +243,8 @@
     // A lamp added anywhere (a room built on approach, a door, a prop) is noticed at once and the light budget
     // runs before the next frame, so the count of lamps never rises above LIGHT_BUDGET even for a frame: one
     // frame with more lamps would compile every shader in view a second time.
+    // The library's rays have no camera, and a sprite's own raycast throws without one: one sprite in the way of a wall probe stopped a whole room being built (27 December 2026).
+    {const cast=THREE.Sprite.prototype.raycast;THREE.Sprite.prototype.raycast=function(ray,hits){if(ray.camera)cast.call(this,ray,hits)}}
     let lampsAdded=false;{const add=THREE.Object3D.prototype.add,holdsLight=object=>{const stack=[object];while(stack.length){const next=stack.pop();if(next?.isLight)return true;if(next?.children?.length)stack.push(...next.children)}return false};THREE.Object3D.prototype.add=function(...objects){if(!lampsAdded&&objects.some(holdsLight))lampsAdded=true;return add.apply(this,objects)}}
     const scene=new THREE.Scene();scene.background=new THREE.Color(0x211b16);scene.fog=new THREE.FogExp2(0x211a14,.013);
     const camera=new THREE.PerspectiveCamera(67,innerWidth/innerHeight,.08,130);camera.position.set(0,1.72,24);scene.add(camera);
@@ -887,7 +889,7 @@ box(.45,.12,.45,MAT.paper,-27,1.72,-3,false);cylinder(.22,.18,.35,16,new THREE.M
       }c.restore();c.fillStyle=ink;c.textAlign='center';c.font='bold 20px Georgia';c.fillText(kind==='parlour'?'AFTER THE CONVERSATION':kind==='inquiry'?'THE UNFINISHED QUESTION':'THE TIME LABORATORY',W/2,H-42)
     },512,640)}
     const inquiryEngraving=plateTexture('assets/plates/paget-a-man-entered.jpg',periodEngraving('inquiry')),parlourEngraving=plateTexture('assets/plates/paget-good-night.jpg',periodEngraving('parlour'));let timeEngraving=null;const getTimeEngraving=()=>timeEngraving||(timeEngraving=plateTexture('assets/plates/wright-great-orrery.jpg',periodEngraving('time')));
-    const hiddenPassages=[];function enterHiddenRoom(hp){if(themeRoomKeys.has(hp.destination))buildThemeRooms(hp.destination);player.pos.set(hp.spawn[0],hp.spawn[1],hp.spawn[2]);player.vel.set(0,0,0);player.yaw=hp.yaw;lastSafePosition.copy(player.pos);showNotice(themeArrivals[hp.destination]||'The library rearranges itself around you.',6);sound(170,.9,'triangle',.12)}
+    const hiddenPassages=[];function enterHiddenRoom(hp){/* a room that fails in the furnishing is still a room: the door shuts and the reader goes in */if(themeRoomKeys.has(hp.destination))try{buildThemeRooms(hp.destination)}catch(error){console.error('A room was not finished:',hp.destination,error)}player.pos.set(hp.spawn[0],hp.spawn[1],hp.spawn[2]);player.vel.set(0,0,0);player.yaw=hp.yaw;lastSafePosition.copy(player.pos);showNotice(themeArrivals[hp.destination]||'The library rearranges itself around you.',6);sound(170,.9,'triangle',.12)}
     function panelledDoorFace(parent,faceZ,width,height,material=MAT.gold){for(const py of [-height*.24,height*.23]){const frame=new THREE.Mesh(new THREE.BoxGeometry(width*.7,height*.32,.045),material);frame.position.set(width*.5,py,faceZ);parent.add(frame);const inset=new THREE.Mesh(new THREE.BoxGeometry(width*.58,height*.24,.055),MAT.wood2);inset.position.set(width*.5,py,faceZ+.025);parent.add(inset)}const rail=new THREE.Mesh(new THREE.BoxGeometry(width*.72,.07,.07),material);rail.position.set(width*.5,0,faceZ+.02);parent.add(rail)}
     // Two of the hidden doors dressed for where they lead (19 December 2026, the owner's wish: they were plain panels).
     // The north wall's to the Gothic Parlour is a pointed stone doorway, an oak leaf of planks with iron straps and studs,
@@ -2481,7 +2483,7 @@ var verneVoyages;
       if(weather==='STORM'&&Math.random()<dt*.012){moon.intensity=8;showNotice('Lightning turns the windows silver.',1);sound(48,1.2,'sawtooth',.22)}
       if(secretOpen>0&&secretOpen<1){secretOpen=Math.min(1,secretOpen+dt*.22);secretShelf.rotation.y=Math.PI/2-secretOpen*Math.PI*.48;secretShelf.position.z=-3-secretOpen*3.6;if(secretOpen>.55)secretShelf.userData.collider.inactive=true}
       if(portraitOpen!==portraitTargetOpen){portraitOpen=portraitTargetOpen?Math.min(1,portraitOpen+dt*.55):Math.max(0,portraitOpen-dt*.55);secretPortrait.group.rotation.y=-Math.PI/2-portraitOpen*1.42}portraitDoorCollider.inactive=portraitOpen>.1
-      for(const hp of hiddenPassages){if(hp.progress>0&&hp.progress<1){hp.progress=Math.min(1,hp.progress+dt*1.5);hp.apply(hp.progress);if(hp.progress>=1){enterHiddenRoom(hp);hp.progress=0;hp.apply(0)}}}
+      for(const hp of hiddenPassages){if(hp.progress>0&&hp.progress<1){hp.progress=Math.min(1,hp.progress+dt*1.5);hp.apply(hp.progress);if(hp.progress>=1){hp.progress=0;hp.apply(0);enterHiddenRoom(hp)}}}
       if(tunnelOpen>0&&tunnelOpen<1){tunnelOpen=Math.min(1,tunnelOpen+dt*.48);tunnelDoor.position.y=2.1+tunnelOpen*4.6;if(tunnelOpen>.5)tunnelDoorCollider.inactive=true}
       if(tunnelOpen>.5&&!discovered.has('tunnel')&&player.pos.x<-52&&player.pos.x>-62&&player.pos.z>-5&&player.pos.z<-1)discoverSecret('tunnel','Crossing the threshold records the Breathing Wall in your journal.');
       if(finalDoorOpen>0&&finalDoorOpen<1){finalDoorOpen=Math.min(1,finalDoorOpen+dt*.34);finalDoor.position.y=2+finalDoorOpen*4.5;if(finalDoorOpen>.5)finalDoorCollider.inactive=true}
