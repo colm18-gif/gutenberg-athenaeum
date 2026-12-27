@@ -6,7 +6,7 @@
 window.createResidents=function({THREE,load,lowPower=false}){
   const {MathUtils:{damp,clamp,lerp}}=THREE,PI=Math.PI;
   const kept=new Map(),fetched=name=>{if(!kept.has(name))kept.set(name,load(name).catch(e=>{kept.delete(name);throw e}));return kept.get(name)};
-  load=load||(async name=>{const r=await fetch(`assets/figures/${name}.bin.gz?v=6`);if(!r.ok)throw Error(`${name}: ${r.status}`);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()});
+  load=load||(async name=>{const r=await fetch(`assets/figures/${name}.bin.gz?v=8`);if(!r.ok)throw Error(`${name}: ${r.status}`);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()});
   function read(buffer){
     const len=new DataView(buffer).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,4,len))),n=h.n,B=new Uint8Array(buffer,4+len);let o=0;
     const words=m=>{const a=new Uint32Array(m);let v=0;for(let i=0;i<m;i++){v=(v+B[o+i]+(B[o+m+i]<<8))&65535;a[i]=v}o+=m*2;return a},bytes=()=>{const a=B.subarray(o,o+n);o+=n;return a};
@@ -302,6 +302,17 @@ window.createResidents=function({THREE,load,lowPower=false}){
     function tick(dt,t,camera){f.shed(camera);const b=Math.max(0,Math.sin(t*1.05))**1.6,dream=((t*.043)%1)<.06?Math.sin(t*9):0,itch=((t*.029+.5)%1)<.07?Math.sin(t*11):0;
       B.body.scale.set(1+b*.022,1+b*.045,1);B.chest.scale.set(1+b*.012,1+b*.02,1);B.hips.rotation.y=-.16;B.neck.rotation.set(.02,.34+dream*.012,.1);B.head.rotation.set(-.02+dream*.02,.24,.2);B.foreL.rotation.set(0,itch*.09-.1,-Math.abs(itch)*.1);B.foreR.rotation.set(0,.12,0);B.hindL.rotation.y=.12+itch*.05;B.hindR.rotation.y=-.02}
     tick(.001,0,null);return {...f,tick}}
+  // A rabbit's whiskers, from [x, y, z] at the side of the nose.
+  function whiskers(B,[x,y,z],{long=.055,color=0xf0ece2,opacity=.3}){const w=[];for(const s of [-1,1])for(let i=0;i<5;i++)for(let k=0;k<4;k++)for(const e of [k/4,(k+1)/4])w.push(s*(x+long*e),y-.004*(i%3)+(.012-.006*i)*e*1.6-.012*e*e,z-.004*i-(.012+.006*i)*e);
+    const g=new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(w,3)),m=new THREE.LineBasicMaterial({color,transparent:true,opacity}),l=new THREE.LineSegments(g,m),r=B.head.userData.rest;l.position.set(-r.x,-r.y,-r.z);l.raycast=()=>{};l.userData.performanceDynamic=true;B.head.add(l);return {line:l,/* a line is a pixel wide however far off it is: thinned out with distance, or they look like straws */far(d){m.opacity=opacity*clamp(1.3-d*.72,0,1)},dispose(){g.dispose();m.dispose()}}}
+  // A bound, for either rabbit: he lands on his forefeet, his back rounds and his hind feet come through past them; then he drives off and is stretched out in the air.
+    function bound(B,u,c,go,t){const tuck=(.5+.5*c(.02))*go,reach=(.5+.5*c(.42))*go,b=Math.sin(t*5)*(1-go);
+      B.body.rotation.x=(.1*c(.8))*go;B.loin.rotation.x=-.42*tuck+.2*reach;B.chest.rotation.x=.24*tuck-.12*reach;B.neck.rotation.x=-.05-.12*tuck+.42*reach;B.head.rotation.x=.08*tuck-.32*reach;
+      for(const [n,s] of [['L',.03],['R',-.03]]){const fore=c(.62+s)*go;
+        B['arm'+n].rotation.x=-1.0*fore-.12*go;B['fore'+n].rotation.x=(.25-.6*c(.5+s))*go;B['paw'+n].rotation.x=(.35-.5*c(.75+s))*go;
+        const back=(.5+.5*c(.4+s*.6))*go;B['thigh'+n].rotation.x=.95*back-.45*tuck;B['shin'+n].rotation.x=.4*back-.25*tuck;B['foot'+n].rotation.x=1.0*back+.3*tuck;
+        const e=(n==='L'?1:-1);B['ear'+n].rotation.set(-.62*go-.16*c(.2+s)*go+(1-go)*.05*Math.sin(t*1.3+e),0,e*(.05*go));B['tip'+n].rotation.x=-.2*go-.2*c(.38+s)*go}
+      B.tail.rotation.x=.25*c(.1)*go;B.chest.scale.setScalar(1+b*.012);B.watch?.rotation.set((1.0+.42*c(.3))*go,0,(.28+.16*c(.1))*go)}
   // The White Rabbit of the Grand Hall, who is only ever seen running. game.js moves the old shapes (facing +x) and hops them along by the
   // clock, `HOP` hops to a second and in the air between; this keeps step with it. `at(t)` is where he is in a bound: 0 as he lands.
   const HOP=11/PI;
@@ -310,20 +321,36 @@ window.createResidents=function({THREE,load,lowPower=false}){
     f.eyes((c,S)=>{const g=c.createRadialGradient(S/2,S/2,S*.05,S/2,S/2,S*.5);g.addColorStop(0,'#4a1218');g.addColorStop(.36,'#6a1c24');g.addColorStop(.46,'#d08a8c');g.addColorStop(1,'#b8686c');c.fillStyle=g;c.fillRect(0,0,S,S);c.fillStyle='rgba(255,245,240,.9)';c.beginPath();c.arc(S*.6,S*.36,S*.06,0,PI*2);c.fill()},.0092,[[-.0335,.2835,.2065],[.0335,.2835,.2065]],B.head,{turn:1.2});
     // the watch's face, to the outside
     const face=new THREE.CircleGeometry(.0165,20),dial=iris((c,S)=>{c.fillStyle='#e8dfc8';c.fillRect(0,0,S,S);c.strokeStyle=c.fillStyle='#1c1712';c.lineWidth=S*.03;for(let i=0;i<12;i++){const a=i*PI/6;c.beginPath();c.moveTo(S/2+Math.cos(a)*S*.36,S/2+Math.sin(a)*S*.36);c.lineTo(S/2+Math.cos(a)*S*.45,S/2+Math.sin(a)*S*.45);c.stroke()}c.lineWidth=S*.045;c.beginPath();c.moveTo(S*.5,S*.16);c.lineTo(S/2,S/2);c.lineTo(S*.42,S*.24);c.stroke()},64),dialM=temper(new THREE.MeshStandardMaterial({map:dial,roughness:.4}),1,.6),d=small(face,dialM,local(B.watch,[.1005,.102,.045]),B.watch);d.rotation.y=PI/2;
-    const w=[];for(const s of [-1,1])for(let i=0;i<5;i++)for(let k=0;k<4;k++)for(const e of [k/4,(k+1)/4])w.push(s*(.016+.055*e),.246-.004*(i%3)+(.012-.006*i)*e*1.6-.012*e*e,.251-.004*i-(.012+.006*i)*e);const wg=new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(w,3)),wm=new THREE.LineBasicMaterial({color:0xf0ece2,transparent:true,opacity:.3}),wl=new THREE.LineSegments(wg,wm);wl.position.set(-B.head.userData.rest.x,-B.head.userData.rest.y,-B.head.userData.rest.z);wl.raycast=()=>{};wl.userData.performanceDynamic=true;B.head.add(wl);
+    const hairs=whiskers(B,[.016,.246,.251],{});
     const last=group.position.clone();let go=0,face0=group.rotation.y,lean=0;
-    function tick(dt,t,camera){dt=Math.min(dt,.1);f.shed(camera);const moved=Math.hypot(group.position.x-last.x,group.position.z-last.z);last.copy(group.position);go=damp(go,dt>0&&moved/dt>.4?1:0,9,dt);
+    function tick(dt,t,camera){dt=Math.min(dt,.1);hairs.far(f.shed(camera));const moved=Math.hypot(group.position.x-last.x,group.position.z-last.z);last.copy(group.position);go=damp(go,dt>0&&moved/dt>.4?1:0,9,dt);
       let turned=group.rotation.y-face0;face0=group.rotation.y;turned=Math.atan2(Math.sin(turned),Math.cos(turned));lean=damp(lean,dt>0?clamp(turned/dt*.12,-.3,.3):0,6,dt);
-      const u=((t*HOP)%1+1)%1,c=k=>Math.cos((u-k)*PI*2);pose(u,c,go,t);f.mesh.rotation.z=-lean*go}
-    // A bound: he lands on his forefeet, his back rounds and his hind feet come through past them; then he drives off and is stretched out in the air.
-    function pose(u,c,go,t){const tuck=(.5+.5*c(.02))*go,reach=(.5+.5*c(.42))*go,b=Math.sin(t*5)*(1-go);
-      B.body.rotation.x=(.1*c(.8))*go;B.loin.rotation.x=-.42*tuck+.2*reach;B.chest.rotation.x=.24*tuck-.12*reach;B.neck.rotation.x=-.05-.12*tuck+.42*reach;B.head.rotation.x=.08*tuck-.32*reach;
-      for(const [n,s] of [['L',.03],['R',-.03]]){const fore=c(.62+s)*go;
-        B['arm'+n].rotation.x=-1.0*fore-.12*go;B['fore'+n].rotation.x=(.25-.6*c(.5+s))*go;B['paw'+n].rotation.x=(.35-.5*c(.75+s))*go;
-        const back=(.5+.5*c(.4+s*.6))*go;B['thigh'+n].rotation.x=.95*back-.45*tuck;B['shin'+n].rotation.x=.4*back-.25*tuck;B['foot'+n].rotation.x=1.0*back+.3*tuck;
-        const e=(n==='L'?1:-1);B['ear'+n].rotation.set(-.62*go-.16*c(.2+s)*go+(1-go)*.05*Math.sin(t*1.3+e),0,e*(.05*go));B['tip'+n].rotation.x=-.2*go-.2*c(.38+s)*go}
-      B.tail.rotation.x=.25*c(.1)*go;B.chest.scale.setScalar(1+b*.012);B.watch.rotation.set((1.0+.42*c(.3))*go,0,(.28+.16*c(.1))*go)}
-    tick(.001,0,null);return {...f,pose:(u,t=0)=>pose(u,k=>Math.cos((u-k)*PI*2),1,t),tick,dispose(){f.dispose();for(const o of [face,dial,dialM,wg,wm])o.dispose()}}}
+      const u=((t*HOP)%1+1)%1,c=k=>Math.cos((u-k)*PI*2);bound(B,u,c,go,t);f.mesh.rotation.z=-lean*go}
+    tick(.001,0,null);return {...f,pose:(u,t=0)=>bound(B,u,k=>Math.cos((u-k)*PI*2),1,t),tick,dispose(){f.dispose();hairs.dispose();for(const o of [face,dial,dialM])o.dispose()}}}
+  // The Velveteen Rabbit on his table, who faces -z like the old shape. handles.love(), 0 to 3: his spots fade, the pink of his ears
+  // goes grey, his button eyes lose their polish and his whiskers go, and his ears loll.
+  async function velveteen(group,{love=()=>0,size=1.2}={}){
+    const f=creature(read(await fetched('velveteen')),'velveteen-rabbit',group,{fur:.0038,near:1.8,most:4,sphere:[0,.2,0,.32]}),B=f.bones,c=f.mesh.geometry.attributes.color,new_=c.array.slice(),k=f.mesh.geometry.attributes.fur.array;f.mesh.scale.setScalar(size);f.mesh.rotation.y=PI;f.mesh.material.userData.u.fine.value=8;
+    const buttons=f.eyes((c,S)=>{c.fillStyle='#0b0806';c.fillRect(0,0,S,S);c.fillStyle='rgba(255,240,215,.55)';c.beginPath();c.arc(S*.6,S*.36,S*.07,0,PI*2);c.fill()},.0105,[[-.0445,.247,.0565],[.0445,.247,.0565]],B.head,{turn:.75}),hairs=whiskers(B,[.014,.219,.088],{long:.06,color:0xb8a888,opacity:.4});let worn=-1,loll=0;
+    const FADED=[[.27,.19,.125],[.44,.39,.31],[.07,.045,.035],[.3,.22,.2]];
+    function wear(n){worn=n;const u=Math.min(1,n/3);for(let i=0;i<k.length/2;i++){const to=FADED[k[i*2+1]]||FADED[0],l=.75+.5*Math.min(1,new_[i*3]);for(let a=0;a<3;a++)c.array[i*3+a]=lerp(new_[i*3+a],to[a]*l,u*.75)}c.needsUpdate=true;buttons[0].material.roughness=.2+.6*u;hairs.line.visible=n<3;f.mesh.material.userData.u.long.value=.0038*(1-.6*u)}
+    function tick(dt,t,camera){dt=Math.min(dt,.1);hairs.far(f.shed(camera));const n=love();if(n!==worn)wear(n);loll=damp(loll,n/3,4,dt);B.earL.rotation.set(-.1*loll,0,-.1-.5*loll);B.earR.rotation.set(.06*loll,0,.1+.22*loll);B.tipL.rotation.z=-.95*loll;B.tipR.rotation.z=.4*loll;B.tipL.rotation.x=.25*loll;B.head.rotation.set(.1*loll,0,-.09*loll);B.body.rotation.z=.02*loll}
+    tick(1,0,null);return {...f,tick,dispose(){f.dispose();hairs.dispose()}}}
+  // And when he is Real. handles.step(): how many hops he has gone, or null as he rests; handles.up(): he is sitting up to look at a reader.
+  async function realrabbit(group,{step=()=>null,up=()=>false,size=1.2}={}){
+    const f=creature(read(await fetched('realrabbit')),'real-rabbit',group,{fur:.021,near:2.2,most:6,sphere:[0,.24,0,.46]}),B=f.bones,v=new THREE.Vector3(),R=n=>B[n].userData.rest;f.mesh.scale.setScalar(size);f.mesh.rotation.y=PI;f.mesh.material.userData.u.fine.value=2.4;
+    f.eyes((c,S)=>{c.fillStyle='#0a0706';c.fillRect(0,0,S,S);c.fillStyle='rgba(255,246,230,.85)';c.beginPath();c.arc(S*.6,S*.36,S*.055,0,PI*2);c.fill()},.0096,[[-.0335,.2835,.2065],[.0335,.2835,.2065]],B.head,{turn:1.2});const hairs=whiskers(B,[.016,.246,.251],{long:.085,color:0xe6dcc8,opacity:.38});
+    let go=0,sat=0,hy=0,u=0;
+    function tick(dt,t,camera){dt=Math.min(dt,.1);const d=f.shed(camera),s=step();hairs.far(d);go=damp(go,s===null?0:.8,s===null?12:9,dt);if(s!==null)u=s-Math.floor(s);sat=damp(sat,s===null&&up()?1:0,3.2,dt);
+      bound(B,u,k=>Math.cos((u-k)*PI*2),go,t);
+      // up on his haunches, his forepaws hung before him, his head level; his hind feet stay flat where they were
+      const a=.98*sat;B.body.rotation.x-=a;B.loin.rotation.x-=.12*sat;for(const n of ['L','R']){B['thigh'+n].rotation.x+=.52*sat;B['shin'+n].rotation.x+=.8*sat;B['foot'+n].rotation.x+=(a+.12-1.32)*sat;B['arm'+n].rotation.x+=.5*sat;B['fore'+n].rotation.x-=.55*sat;B['paw'+n].rotation.x+=.95*sat}
+      B.neck.rotation.x+=.32*sat;B.head.rotation.x+=.55*sat;
+      let ty=Math.sin(t*.37)*.3;if(camera&&d<6&&sat>.3){v.copy(f.seen(camera));ty=clamp(Math.atan2(v.x,v.z),-.9,.9)}hy=damp(hy,ty*(1-go),2.5,dt);B.neck.rotation.y=hy*.4;B.head.rotation.y=hy*.6;
+      // his nose goes, and his ears twitch by themselves
+      const still=1-Math.min(1,go*1.3),sniff=Math.sin(t*.7)>-.2?Math.sin(t*17)*.022:0,flick=(o,w)=>((t*o)%1)<w?Math.sin(t*38)*.2:0;B.head.rotation.x+=sniff*still;B.earL.rotation.z+=flick(.17,.025)*still;B.earR.rotation.y+=(flick(.11,.03)+.35*Math.max(0,Math.sin(t*.43)))*still;
+      B.body.position.y=R('body').y;B.body.position.z=R('body').z;if(sat>.001){f.mesh.updateMatrixWorld(true);v.setFromMatrixPosition(B.footL.matrixWorld);f.mesh.worldToLocal(v);B.body.position.y+=R('footL').y-v.y;B.body.position.z+=(R('footL').z-v.z)*sat}}
+    tick(.001,0,null);return {...f,tick,dispose(){f.dispose();hairs.dispose()}}}
   // The mountain chicken on Montserrat's verandah: his throat goes as he breathes, his skin is wet, and he turns a little to whoever comes near.
   async function frog(group){
     const f=creature(read(await fetched('frog')),'mountain-chicken',group,{kind:'hide',sphere:[0,.08,0,.22]}),B=f.bones,v=new THREE.Vector3();f.mesh.material.roughness=.42;let hy=0;
@@ -341,4 +368,4 @@ window.createResidents=function({THREE,load,lowPower=false}){
     const {g}=read(await fetched(kind));for(const k of ['skinIndex','skinWeight','fur','comb'])g.deleteAttribute(k);const mesh=new THREE.InstancedMesh(g,material,list.length),o=new THREE.Object3D(),c=new THREE.Color();
     list.forEach(([x,y,z,yaw=0,size=1,light=1],i)=>{o.position.set(x,y-.02,z);o.rotation.set(0,yaw,0);o.scale.setScalar(size);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,c.setRGB(light,light,light))});mesh.computeBoundingSphere();mesh.name='flock';mesh.raycast=()=>{};mesh.userData.performanceDynamic=true;group.add(mesh);
     return {mesh,tick(){},dispose(){g.dispose();mesh.dispose()}}}
-  return {flock,clio,kitten,librarian,crusoe,dog,goat,parrot,tortoise,sealion,frog,rabbit,iguanas,read}};
+  return {flock,clio,kitten,librarian,crusoe,dog,goat,parrot,tortoise,sealion,frog,rabbit,velveteen,realrabbit,iguanas,read}};
