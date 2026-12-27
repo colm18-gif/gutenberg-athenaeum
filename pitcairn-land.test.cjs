@@ -31,6 +31,14 @@ test('every place can be walked to from the square, at a slope a reader can take
   assert.match(h.notices.at(-1),/every place/);assert.equal(JSON.parse(h.store.get('athenaeum-pitcairn-places')).length,11);
   for(const k of L.names){assert.ok(L.data.info.signs.some(s=>s[2].some(a=>a[1].some(w=>w[0]===k))),`${k} is on a signpost`)}
   assert.ok(h.r.floorAt(cx-126,cz-36)>.5)});
+test('the way out is plain: from the hall the reader looks through a gate at the road, and can walk straight to its signpost',async()=>{
+  const h=await island(),L=h.r.land,[px,pz]=[h.player.pos.x-cx,h.player.pos.z-cz];assert.equal(px,0);assert.ok(pz<-.9,'in the hall');assert.match(read('pitcairn-island.js'),/move\(SQ\.cx,SQ\.cz-1\.3,Math\.PI\)/);
+  for(let z=pz;z<22;z+=.1)for(const x of [-.6,0,.6])assert.ok(h.r.allowed(cx+x,cz+z),`${x}, ${z.toFixed(1)}`);assert.ok(!h.r.allowed(cx+3,cz+6.2)&&!h.r.allowed(cx-3,cz+6.2),'the wall either side');
+  // The road goes by outside, both ways, without a break.
+  for(const [n,to] of [['Bounty Bay',-24],['the west',21]]){let seen=new Set(['0,19']),q=[[0,19]],ok=false;while(q.length){const [i,j]=q.pop();if(Math.abs(i/2-to)<.6){ok=true;break}for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const k=(i+a)+','+(j+b);if(!seen.has(k)&&(j+b)/2>-1&&(j+b)/2<12&&h.r.allowed(cx+(i+a)/2,cz+(j+b)/2)){seen.add(k);q.push([i+a,j+b])}}}assert.ok(ok,n)}
+  const post=L.data.info.signs[0];assert.ok(Math.hypot(post[0],post[1]-9.6)<4);assert.equal(new Set(post[2].flatMap(a=>a[1].map(w=>w[0]))).size,11,'every place is one way or another from it');
+  assert.equal(h.interactables.filter(o=>o.userData.type==='pitcairn-gate').length,2);let gap=null;h.scene.traverse(o=>{if(o.name==='pitcairn-wall-gap')gap=o});assert.equal(gap.parent.visible,false,'the stones are out of it');
+  const f=await island({fail:true});assert.ok(!f.r.allowed(cx,cz+6.2));assert.ok(!f.interactables.some(o=>o.userData.type==='pitcairn-gate'),'no gate to a painting')});
 test('the ground underfoot is the ground that is drawn',async()=>{
   const h=await island();let small=null,wide=[];h.player.pos.set(cx+60,0,cz-80);h.r.update(9);h.scene.traverse(o=>{if(o.name==='pitcairn-land-underfoot')small=o;if(o.name==='pitcairn-land-ground')wide.push(o)});
   const p=small.geometry.attributes.position;for(let i=0;i<p.count;i+=7)assert.ok(Math.abs(p.getY(i)-h.r.land.heightAt(p.getX(i)+small.position.x,p.getZ(i)+small.position.z))<.02);

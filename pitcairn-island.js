@@ -68,7 +68,7 @@
   window.createPitcairnIsland=function(options){
     const {placeVisitorsBook=null,THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,
       bottles=null,showPicture=null,openCard=null,figure=null,camera=null,ambient=null,low=()=>false,isReducedMotion=()=>false,loadLand,tone=null,storage=null,search='',pictures='assets/pictures/'}=options;
-    const SQ={cx:9000,cz:-3000,w:16,d:12},LIFT=16.25,HALL={depth:5,w:10,h:3.4};
+    const SQ={cx:9000,cz:-3000,w:16,d:12},LIFT=16.25,GATE=1.5,HALL={depth:5,w:10,h:3.4};
     const x0=SQ.cx-SQ.w/2,x1=SQ.cx+SQ.w/2,z0=SQ.cz-SQ.d/2,z1=SQ.cz+SQ.d/2,hz=z0+HALL.depth,hx0=SQ.cx-HALL.w/2,hx1=SQ.cx+HALL.w/2;
     const KEEP=25,R=24,EYE=1.72,HORIZON=.6,PANO=24;
     const wasFound=()=>{try{return storage?.getItem(FOUND_KEY)==='1'||/[?&](sailho|sail-ho)\b/.test(search)}catch(e){return false}};
@@ -100,9 +100,13 @@
     function raiseLand(all=false){
       if(!land||landed||!root||pending.length||!craft)return;if(!land.ready){land.load();return}
       if(!land.begun)land.begin(root,craft);else land.next();while(all&&!land.built)land.next();if(!land.built)return;
-      landed=true;outside.visible=false;for(const m of land.marks){interactables.push(m);ours.push(m)}hangChart();
+      landed=true;outside.visible=false;for(const m of land.marks){interactables.push(m);ours.push(m)}hangChart();hangGate();
       if(sail){sail.position.set(-70,-LIFT+15,560);sail.scale.setScalar(26)}
-      block(x1+2.35,SQ.cz+1.2,4.4,7.5);block(SQ.cx,z1+.2,SQ.w,.5);block(SQ.cx,z0-.1,HALL.w+.6,.4)}
+      block(x1+2.35,SQ.cz+1.2,4.4,7.5);for(const s of [-1,1])block(SQ.cx+s*(SQ.w/4+GATE/2),z1+.2,SQ.w/2-GATE,.5);block(SQ.cx,z0-.1,HALL.w+.6,.4)}
+    // The gate in the wall, opposite the hall: two posts and a board over them, read from both sides. The road runs past it.
+    function hangGate(){
+      const g=new THREE.Group();g.position.set(SQ.cx,0,z1+.2);root.add(g);const k=craft.kit();for(const s of [-1,1]){k.plank(s*(GATE+.02),1.32,0,.2,2.9,.2,{colour:0x8b8474,wear:.012});k.plank(s*(GATE+.02),2.8,0,.28,.07,.28,{colour:0x6d6656})}k.plank(0,2.5,0,GATE*2+.1,.12,.12,{colour:0x7d7666,wear:.01});stand(k,g,0x9ba0a8,'gate');for(const s of [-1,1])block(SQ.cx+s*(GATE+.02),z1+.2,.22,.24);
+      for(const [t,sub,z,yaw] of [['TO THE ISLAND','Follow the tracks and the signposts',-.09,Math.PI],['ADAMSTOWN','The square · the public hall and its books',.09,0]]){const b=sign(g,t,sub,GATE*2-.1,.5,0,2.24,z);b.rotation.y=yaw;mark(b,{type:'pitcairn-gate',title:t==='ADAMSTOWN'?'The square at Adamstown':'The way to the rest of the island',author:t==='ADAMSTOWN'?'The hall, the church, the bell, and the bottle home.':'The road runs past this gate: right for Bounty Bay, left for the summit and the west, and straight down for John Adams’s grave.',action:'READ'})}}
     // The chart of the island by the hall: the way in to all the rest, with the places found filled in on it.
     function hangChart(){
       const I=land.data.info,H=land.data.heights,W=1024,h=Math.round(W*I.nz/I.nx),g=new THREE.Group();g.position.set(x0+1.5,0,SQ.cz-.5);g.rotation.y=1.15;root.add(g);let ctx=null;
@@ -138,7 +142,9 @@
         for(let i=0;i<9000;i++){const x=n()*W,y=n()*H;if(out(x/PX-FLAT.x,y/PX-FLAT.n)<n()*1.5-.4)continue;c.strokeStyle=['rgba(98,104,56,.5)','rgba(56,64,34,.55)','rgba(120,118,70,.4)'][i%3];c.lineWidth=1;c.beginPath();c.moveTo(x,y);c.lineTo(x+n()*6-3,y-3-n()*6);c.stroke()}
         let z=-1.15;while(z<5.75){const d=.62+n()*.34;let x=-7.7-n()*.6;while(x<7.7){const w=.7+n()*.75,v=n()*22-11,m=n()*8;if(!(Math.max(Math.abs(x+w/2)-6.6,z-4.6)>n()*1.3&&n()>.35)){const j=()=>n()*2.2;c.fillStyle=`rgb(${104+v+m},${103+v},${98+v-m*.4})`;c.beginPath();const sk=n()*7-3.5;c.moveTo(X(x)+1+j()+sk,Y(z)+1+j());c.lineTo(X(x+w)-1-j(),Y(z)+1+j());c.lineTo(X(x+w)-1-j(),Y(z+d)-1-j());c.lineTo(X(x)+1+j(),Y(z+d)-1-j());c.fill();
           c.save();c.clip();for(let i=0;i<w*d*420;i++){c.fillStyle=n()>.5?'rgba(52,44,34,.17)':'rgba(214,204,182,.13)';c.fillRect(X(x)+n()*w*PX,Y(z)+n()*d*PX,.6+n()*1.5,.6+n()*1.2)}if(n()>.72){c.strokeStyle='rgba(46,38,30,.5)';c.lineWidth=1.2;c.beginPath();const a=X(x)+n()*w*PX;c.moveTo(a,Y(z));c.lineTo(a+n()*30-15,Y(z+d*.5));c.lineTo(a+n()*50-25,Y(z+d));c.stroke()}c.restore()}x+=w}z+=d}
-        blot(70,['86,74,60','132,122,104'],40,130,(x,z)=>out(x,z)<0);blot(60,['78,82,46'],6,22,(x,z)=>out(x,z)<.2)},W0*PX,Math.round(D0*PX)));
+        blot(70,['86,74,60','132,122,104'],40,130,(x,z)=>out(x,z)<0);blot(60,['78,82,46'],6,22,(x,z)=>out(x,z)<.2);
+        // The way from the hall to the gate, trodden red.
+        const trod=(x,z)=>z>-1.1&&Math.abs(x)<.75+.16*Math.max(0,z)+.25*Math.sin(z*2.1)-n()*.55;blot(2600,['104,64,46','118,78,56','88,56,42'],14,44,trod);for(let i=0;i<9000;i++){const x=(n()-.5)*4.4,z=-1.1+n()*7.8;if(trod(x,z)){c.fillStyle=n()>.5?'rgba(70,42,32,.34)':'rgba(160,112,84,.26)';c.fillRect(X(x),Y(z),1+n()*2.4,1+n()*1.6)}}},W0*PX,Math.round(D0*PX)));
       map.anisotropy=8;const top=add(own(new THREE.PlaneGeometry(W0,D0)),std({map,roughness:1,color:0x868d96}),cx,0,cz+(FLAT.s-FLAT.n)/2,root);top.rotation.x=-Math.PI/2;top.name='pitcairn-ground';top.raycast=()=>{};
       // The bank, unlit as the painting is, out to where the painting takes over.
       const k=C.kit(cx,0,cz),col=[0x66704a,0x7c7a54,0x505a3a].map(h=>{const c=new THREE.Color(h);return [c.r,c.g,c.b]});k.grid(96,16,(u,v)=>{const a=u*Math.PI*2,s=Math.sin(a),c=Math.cos(a),q=Math.min(FLAT.x/Math.max(1e-6,Math.abs(s)),(c>0?FLAT.n:FLAT.s)/Math.max(1e-6,Math.abs(c)))-.06,m=q+(R-.04-q)*v,x=s*m,n=c*m;return [cx+x,bankY(x,n)+(v>.02?.07*N(x*.9,1,n*.9):-.01),cz-n]},(u,v,p)=>{const t=.5+.7*N(p[0]*.5,2,p[2]*.5)+.3*N(p[0]*3,5,p[2]*3),w=.88+.3*N(p[0]*1.6,p[1],p[2]*1.6);return [0,1,2].map(i=>(t<.5?col[2][i]+(col[0][i]-col[2][i])*t*2:col[0][i]+(col[1][i]-col[0][i])*(Math.min(1,t)*2-1))*w)},{round:true,plain:true,uv:(u,v)=>{const a=u*Math.PI*2,m=7+17*v;return [Math.sin(a)*m*.5,Math.cos(a)*m*.5]}});
@@ -150,7 +156,7 @@
       for(let i=0;i<150;i++){const x=r(-15,15),m=r(7.7,20);put(scrub,x,-m,r(.3,.55)*(1+.05*m)*(Math.abs(x)<7?1:1.5))}
       for(let i=0;i<44;i++){const s=i%2?1:-1;put(scrub,s*(s>0?r(13.2,19):r(9.6,19)),r(-6.4,9),r(.5,1.25))}for(let i=0;i<30;i++)put(scrub,r(-13,13),r(8,16),r(.7,1.4));
       for(let i=0;i<9;i++)put(scrub,(i%2?1:-1)*r(6.3,7.6),r(2.4,5.6),r(.45,.75),0);
-      for(let i=0;i<190;i++){const side=i%4,x=side<2?(side?1:-1)*r(side?12.2:7.3,side?12.9:9.4):r(-7.8,7.8),n=side<2?r(-6.4,1.2):-r(5.55,5.85);put(grass,x,n,r(.18,.42),0)}
+      for(let i=0;i<190;i++){const side=i%4,x=side<2?(side?1:-1)*r(side?12.2:7.3,side?12.9:9.4):r(-7.8,7.8),n=side<2?r(-6.4,1.2):-r(5.55,5.85),s=r(.18,.42);if(side<2||Math.abs(x)>GATE+.2)put(grass,x,n,s,0)}
       C.many(C.bush(),scrub.filter(s=>Math.hypot(s[0]-cx,s[2]-cz)>9),outside,'pitcairn-scrub').raycast=()=>{};C.many(C.bush(),scrub.filter(s=>Math.hypot(s[0]-cx,s[2]-cz)<=9),root,'pitcairn-scrub-near').raycast=()=>{};C.many(C.tuft(),grass,root,'pitcairn-grass').raycast=()=>{};
       // Hibiscus against the hall and the wall's ends: a bush and its red flowers.
       const flower=C.kit();for(let i=0;i<5;i++){const a=i*1.257;flower.blade([0,0,0],[Math.cos(a),.55,Math.sin(a)],.085,.034,.2,0x7a1712,0xa83226,2)}flower.pole([[0,0,0],[.012,.09,.01]],.005,{sides:3,colour:0xb8923c,wobble:0});
@@ -165,15 +171,17 @@
       // (the further trunks stand at the bank's height)
       const t=stand(far,outside,0x868a90,'palms-far'),p=t.geometry.attributes.position;for(let i=0;i<p.count;i++){let best=0,q=1e9;for(const [x,n] of [[-14,-10],[14.5,3.5],[-15,9],[-4,13],[9,12]]){const d=Math.hypot(p.getX(i)-x,p.getZ(i)+n);if(d<q){q=d;best=bankY(x,n)}}p.setY(i,p.getY(i)+best)}t.geometry.computeBoundingSphere();
       for(const [list,where,name] of [[crowns,root,'pitcairn-fronds'],[beyond,outside,'pitcairn-fronds-far']])C.many(C.frond(),list.map(f=>{f[7]=[0x6e7c78,0x5e6e68,0x747868][Math.floor(r(0,3))];return f}),where,name).raycast=()=>{};
-      C.shade([[x0+.6,z1-.6,.55,.55,1],[x1-.6,z1-.4,.55,.55,1],[x0+.4,cz-1,.55,.55,1],[cx,z1+.1,SQ.w/2,.35,.9],...hib.filter((h,i)=>i%2===0).map(h=>[h[0],h[2],.75*h[6],.7*h[6],1])],root,.012,SHADE)}
+      C.shade([[x0+.6,z1-.6,.55,.55,1],[x1-.6,z1-.4,.55,.55,1],[x0+.4,cz-1,.55,.55,1],...[-1,1].map(s=>[cx+s*(SQ.w/4+GATE/2),z1+.1,SQ.w/4-GATE/2,.35,.9]),...hib.filter((h,i)=>i%2===0).map(h=>[h[0],h[2],.75*h[6],.7*h[6],1])],root,.012,SHADE)}
     
     // The wall along the edge, laid dry of the island's black stone.
     function layWall(){
       const {cx,w}=SQ,r=chance(1814),k=craft.kit();k.stone(0,0,0,1,{squash:1,detail:1,jag:.5,colour:0x44464a});const g=own(k.geometry()),laid=[];
       for(let c=0;c<3;c++)for(let t=-w/2+.1+r(0,.2);t<w/2;t+=r(.3,.44))for(const o of [-.09,.1])laid.push([t,.1+c*.2,o+r(-.02,.02),r(.19,.25),r(.115,.14),r(.15,.19)]);for(let t=-w/2+.2;t<w/2;t+=r(.42,.56))laid.push([t,.66+r(-.012,.012),0,r(.25,.31),.075,.24]);
-      const m=new THREE.InstancedMesh(g,dim(craft.many(g,[[0,0,0]],new THREE.Group(),'').material,0xa2a8b2),laid.length),M=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),p=new THREE.Vector3(),s=new THREE.Vector3(),c=new THREE.Color();
-      laid.forEach(([x,y,z,a,b,d],i)=>{e.set(Math.floor(r(0,2))*Math.PI+r(-.1,.1),Math.floor(r(0,2))*Math.PI+r(-.16,.16),r(-.07,.07));M.compose(p.set(x,y-.35,z),q.setFromEuler(e),s.set(a,b,d));m.setMatrixAt(i,M);m.setColorAt(i,c.set([0xffffff,0xd6cfc6,0xb9b6b4,0xe6dccb,0xa8a39a][Math.floor(r(0,5))]))});
-      m.position.set(cx,.35,z1+.2);m.name='pitcairn-wall';root.add(m);return m}
+      const mat=dim(craft.many(g,[[0,0,0]],new THREE.Group(),'').material,0xa2a8b2),M=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),p=new THREE.Vector3(),s=new THREE.Vector3(),c=new THREE.Color();
+      // The gate opposite the hall; until the island is here to be walked, its stones are still in it.
+      const lay=(laid,name,parent)=>{const m=new THREE.InstancedMesh(g,mat,laid.length);laid.forEach(([x,y,z,a,b,d],i)=>{e.set(Math.floor(r(0,2))*Math.PI+r(-.1,.1),Math.floor(r(0,2))*Math.PI+r(-.16,.16),r(-.07,.07));M.compose(p.set(x,y-.35,z),q.setFromEuler(e),s.set(a,b,d));m.setMatrixAt(i,M);m.setColorAt(i,c.set([0xffffff,0xd6cfc6,0xb9b6b4,0xe6dccb,0xa8a39a][Math.floor(r(0,5))]))});
+        m.position.set(cx,.35,z1+.2);m.name=name;parent.add(m);return m};
+      lay(laid.filter(s=>Math.abs(s[0])<GATE),'pitcairn-wall-gap',outside).raycast=()=>{};return lay(laid.filter(s=>Math.abs(s[0])>=GATE),'pitcairn-wall',root)}
     // Sheets of corrugated iron, painted red once and rusting: over x from a to b, from (y0, z0) at the eaves to (y1, z1).
     function iron(k,a,b,y0,za,y1,zb){const n=Math.round((b-a)/.036);k.grid(n,6,(u,v)=>{const x=a+(b-a)*u,y=y0+(y1-y0)*v+.016*Math.sin(x*Math.PI*2/.145)+(Math.floor(v*2.01)%2?.006:0),z=za+(zb-za)*v;return [x,y,z]},(u,v,p)=>{const x=a+(b-a)*u,t=craft.noise(x*1.7,v*1.6,za)*.6+craft.noise(x*7,v*2.2,za)*.4,sheet=.9+.16*craft.noise(Math.floor(x/.82)*3.3,1,za),w=(.82+.18*Math.sin(x*Math.PI*2/.145))*sheet,q=smooth(-.05,.5,t+.22*(1-v));return [.17,.052,.034].map((c,i)=>(c+([.125,.066,.04][i]-c)*q)*w)},{uv:(u,v)=>[v*2,u*9]})}
     // A boarded gable: across along `o`, its foot at y0, `half` wide there and `rise` high, every board cut to the slope. `hole`: [y, radius].
@@ -437,8 +445,8 @@
 
     // ---------- doing things ----------
     function enter(){
-      activate();move(SQ.cx,SQ.cz+1.6,0);playSample?.('pageTurn',.35,.6);
-      showNotice('Pitcairn Island, at dawn: the square at Adamstown, high above Bounty Bay. The public hall is open in front of you, with the island’s books, the church to your right, the bell and the Bounty’s anchor to your left. The whole island is here to be walked, at a quarter of its size: tracks lead off on both sides of the square, with signposts, and the chart by the hall keeps count of the places you find. The bottle you came through is on the hall table.',17);
+      activate();move(SQ.cx,SQ.cz-1.3,Math.PI);playSample?.('pageTurn',.35,.6);
+      showNotice('Pitcairn Island, at dawn: the square at Adamstown, high above Bounty Bay. You are in the public hall, with the island’s books round you and the bottle you came through on the table behind. The whole island is here to be walked, at a quarter of its size: go straight ahead, out through the gate, and the signpost there shows the ways. The chart by the hall keeps count of the places you find.',17);
       analytics?.track('Room Explored',{room:'pitcairn'})}
     function leave(){const p=bottles?.standBefore?.('pitcairn')||{x:1701,z:-2,yaw:-Math.PI/2};move(p.x,p.z,p.yaw);playSample?.('pageTurn',.35,.6);showNotice('The Long Corridor again, and the bottle back on its shelf.',4)}
     function ring(){
