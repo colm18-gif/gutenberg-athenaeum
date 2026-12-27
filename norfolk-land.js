@@ -92,18 +92,18 @@
   // let into a square metre, since each is stood on the ground at its own width and depth.
   const HOUSES=[
     {w:6.8,d:4.9,h:2.75,up:1.25,bays:5,porch:1.25,hip:1.5,wall:0xa09a82,roof:0x54504a,stacks:[-1.9,1.9]},               // Quality Row
-    {w:4.4,d:3.0,h:2.1,up:.95,bays:3,hip:0,wall:0x938a72,roof:0x5b564e,stacks:[1.6],rough:true},                          // cottages, kitchens and stores
-    {w:7.0,d:4.6,h:2.25,up:1.0,bays:3,porch:1.1,hip:1.2,wall:0xa3a498,roof:0x5f4038,boards:true},                         // farmhouses on the hills
+    {w:4.4,d:3.0,h:2.1,up:.95,bays:3,hip:0,wall:0x938a72,roof:0x5b564e,stacks:[1.6],rough:true,small:true},                          // cottages, kitchens and stores
+    {w:7.0,d:4.6,h:2.25,up:1.0,bays:3,porch:1.1,hip:1.2,wall:0xa3a498,roof:0x5f4038,boards:true,small:true},                         // farmhouses on the hills
     {w:10,d:4.3,h:5.7,up:1.5,bays:7,rows:3,hip:1.7,wall:0x9d947a,roof:0x56524b,stacks:[-3.2,3.2],string:true},             // the two barracks
     {w:11,d:5.4,h:5.0,up:1.35,bays:7,rows:2,hip:1.7,wall:0xa59c81,roof:0x56524b,gable:3.6,string:true,steps:true,cross:true}, // the store that is All Saints
     {w:8.6,d:6.0,h:3.05,up:1.3,bays:5,porch:1.35,hip:1.8,wall:0xaaa690,roof:0x5a5750,stacks:[-2.4,-.8,.8,2.4],steps:true}, // Government House
     {w:6.8,d:3.9,h:4.0,up:1.15,bays:4,rows:2,hip:0,wall:0x978d74,roof:0x5b564e,rough:true}                                 // the Pier Store, and the Sirius Museum
   ];
-  function houses({THREE,kit,plain,smooth}){
+  function houses({THREE,kit,plain,smooth},table=HOUSES){
     const tone=(hex,by)=>{const c=new THREE.Color(hex);return [c.r*by,c.g*by,c.b*by]};
-    return HOUSES.map((o,v)=>{const k=kit(),{w,d,h,up,bays,porch=0,rows=1}=o,X=w/2,zb=-d/2,zf=d/2-porch,N=(a,b)=>.9+.2*Math.abs(Math.sin(a*37.7+b*19.3+v));
+    return table.map((o,v)=>{const k=kit(),{w,d,h,up,bays,porch=0,rows=1}=o,X=w/2,zb=-d/2,zf=d/2-porch,N=(a,b)=>.9+.2*Math.abs(Math.sin(a*37.7+b*19.3+v));
       // walls: courses of cut stone, or boards
-      const small=v===1||v===2,course=small?.55:.4,wall=(a,b)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.round(L/(small?1.4:.8)),m=Math.round((h+.5)/course);k.grid(n,m,(u,t)=>[a[0]+(b[0]-a[0])*u,-.5+t*(h+.5),a[1]+(b[1]-a[1])*u],(u,t)=>{const i=Math.round(u*n),j=Math.round(t*m),s=Math.abs(Math.sin((i+j*.5)*91.7+j*47.3+v)),f=o.boards?(j%2?1.04:.9):.84+.3*s*(o.rough?1.2:.8);return tone(o.wall,f*(t<.16?.74:1))},{plain:true})};
+      const small=!!o.small,course=small?.55:.4,wall=(a,b)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.round(L/(small?1.4:.8)),m=Math.round((h+.5)/course);k.grid(n,m,(u,t)=>[a[0]+(b[0]-a[0])*u,-.5+t*(h+.5),a[1]+(b[1]-a[1])*u],(u,t)=>{const i=Math.round(u*n),j=Math.round(t*m),s=Math.abs(Math.sin((i+j*.5)*91.7+j*47.3+v)),f=o.boards?(j%2?1.04:.9):.84+.3*s*(o.rough?1.2:.8);return tone(o.wall,f*(t<.16?.74:1))},{plain:true})};
       wall([-X,zb],[X,zb]);wall([X,zb],[X,zf]);wall([X,zf],[-X,zf]);wall([-X,zf],[-X,zb]);
       // the roof: hipped, or a ridge from end to end, and shingled in rows that show
       const e=.3,xe=X+e,z0=zb-e,z1=zf+e,zm=(zb+zf)/2,rx=o.hip?X-o.hip:xe,y0=h-.1,y1=h+up,n=9,shade=(u,t,s)=>tone(o.roof,(Math.round(t*(small?4:n))%2?.86:1.07)*(.92+.14*Math.abs(Math.sin(u*23+t*61+s))));
@@ -112,7 +112,7 @@
       k.plank(0,h-.14,zm,w+e*1.7,.1,zf-zb+e*1.7,{colour:0x8b8672,wear:0});for(const x of o.stacks||[]){k.plank(x,h+up*.85,zm,.62,1.35,.5,{colour:o.wall,wear:0});k.plank(x,h+up*.85+.7,zm,.76,.12,.62,{colour:0x857c66,wear:0})}
       // openings: sashes of twelve panes, a dark reveal and a sill of stone; the door in the middle
       const pane=(x,y,ww,hh,z,s=1)=>{k.grid(1,1,(u,t)=>[x+(u-.5)*(ww+.16),y+(t-.5)*(hh+.16),z+s*.012],()=>tone(0xaea994,1),{plain:true});k.grid(1,1,(u,t)=>[x+(u-.5)*ww,y+(t-.5)*hh,z+s*.02],(u,t)=>tone(0x232c2d,.7+.7*t),{plain:true});if(!small||s>0)for(const q of [-1/6,1/6])k.grid(1,1,(u,t)=>[x+q*ww+(u-.5)*.022,y+(t-.5)*hh,z+s*.026],()=>tone(0xa39e8b,1),{plain:true});for(const q of small?[0]:[-.25,0,.25])k.grid(1,1,(u,t)=>[x+(u-.5)*ww,y+q*hh+(t-.5)*(q?.02:.045),z+s*.026],()=>tone(0xa39e8b,1),{plain:true});k.grid(1,1,(u,t)=>[x+(u-.5)*(ww+.26),y-hh/2-.13+t*.07,z+s*(.09-.05*t)],()=>tone(0x9c937a,1),{plain:true})};
-      const st=h/rows,ww=Math.min(.78,w/bays*.46);for(let q=0;q<rows;q++)for(let i=0;i<bays;i++){const x=(i-(bays-1)/2)*(w-.7)/bays,y=q*st+st*(rows>1?.52:.5),hh=Math.min(1.45,st*.62)*(q&&q===rows-1?.8:1);if(!q&&i===(bays-1)/2|0&&true&&i===Math.floor(bays/2)){const f=o.steps?.35:0;k.grid(1,1,(u,t)=>[x+(u-.5)*1.2,f+t*2.15,zf+.012],()=>tone(0xaea994,1),{plain:true});k.grid(4,2,(u,t)=>[x+(u-.5)*.95,f+t*2.05,zf+.024],(u,t)=>tone([0x35493f,0x4b3a2c,0x4c5a5e,0x3a4a3e,0x54382c,0x2f4438,0x4a4236][v],Math.round(u*4)%2?.85:1.12),{plain:true});if(o.steps)for(let s=0;s<3;s++)k.plank(x,.3-s*.13,zf+.2+s*.3,1.8+s*.3,.14,.4,{colour:0x978e76,wear:0})}else pane(x,y,ww,hh,zf);if(i%2===0&&!small||rows>1)pane(-x,y,ww,hh*.9,zb,-1)}
+      const st=h/rows,ww=Math.min(.78,w/bays*.46);for(let q=0;q<rows;q++)for(let i=0;i<bays;i++){const x=(i-(bays-1)/2)*(w-.7)/bays,y=q*st+st*(rows>1?.52:.5),hh=Math.min(1.45,st*.62)*(q&&q===rows-1?.8:1);if(!q&&i===(bays-1)/2|0&&true&&i===Math.floor(bays/2)){const f=o.steps?.35:0;k.grid(1,1,(u,t)=>[x+(u-.5)*1.2,f+t*2.15,zf+.012],()=>tone(0xaea994,1),{plain:true});k.grid(4,2,(u,t)=>[x+(u-.5)*.95,f+t*2.05,zf+.024],(u,t)=>tone(o.door||[0x35493f,0x4b3a2c,0x4c5a5e,0x3a4a3e,0x54382c,0x2f4438,0x4a4236][v],Math.round(u*4)%2?.85:1.12),{plain:true});if(o.steps)for(let s=0;s<3;s++)k.plank(x,.3-s*.13,zf+.2+s*.3,1.8+s*.3,.14,.4,{colour:0x978e76,wear:0})}else pane(x,y,ww,hh,zf);if(i%2===0&&!small||rows>1)pane(-x,y,ww,hh*.9,zb,-1)}
       if(o.string)for(let q=1;q<rows;q++)k.plank(0,q*st-.02,zm,w+.09,.1,zf-zb+.09,{colour:0xa99f85,wear:0});
       if(o.gable){const g=o.gable,z=zf+.16;k.grid(6,8,(u,t)=>[(u-.5)*g,-.3+t*(h+.3),z],(u,t)=>tone(o.wall,N(u,t)*1.04),{plain:true});for(const s of [-1,1])k.grid(1,6,(u,t)=>[s*g/2,-.3+t*(h+.3),zf+u*.16],()=>tone(o.wall,.86),{plain:true});k.grid(6,3,(u,t)=>[(u-.5)*(g+.3)*(1-t),h-.02+t*1.15,z+.02],(u,t)=>tone(o.wall,N(u,t)*1.06),{plain:true});for(const s of [-1,1]){k.pole([[s*(g/2+.22),h-.02,z],[0,h+1.2,z]],.075,{sides:4,colour:0xaaa088,wobble:0});k.grid(4,4,(u,t)=>[s*(g/2+.25)*(1-t),h+1.18*t,z-2.2*u*(1-.0*t)],(u,t)=>shade(u,t,s),{plain:true})}for(const x of [-1.05,1.05])pane(x,st*1.5,ww,1.2,z);pane(0,st*1.5,ww,1.2,z);k.grid(4,2,(u,t)=>[(u-.5)*1.1,.35+t*2.1,z+.02],(u,t)=>tone(0x43372c,Math.round(u*4)%2?.85:1.12),{plain:true});for(const x of [-1.15,1.15])pane(x,st*.55,ww,1.2,z);for(let s=0;s<4;s++)k.plank(0,.28-s*.11,z+.25+s*.3,2.2+s*.4,.13,.42,{colour:0x978e76,wear:0})}
       if(o.cross){k.plank(0,h+up+.62,zf-.1,.09,1.0,.09,{colour:0xaaa28a,wear:0});k.plank(0,h+up+.75,zf-.1,.5,.09,.09,{colour:0xaaa28a,wear:0})}
@@ -205,5 +205,6 @@
         grown.sea.position.y=-.14+.36*(opts.tide?.()??1);
         for(const [g,x,z] of grown.flocks||[])g.visible=Math.hypot(x+R[0]-opts.player.pos.x,z+R[1]-opts.player.pos.z)<150;if(!grown.birds)return;const B=grown.birds,I=D.info.spots;for(let i=0;i<B.count;i++){const s=[I.lonepine,[-180,190],I.sirius,I.lonepine,[60,420],I.flagstaff][i%6],a=t*(.075+.012*(i%3))*(i%2?1:-1)+i*1.7,r=20+7*(i%5),x=s[0]+Math.cos(a)*r,z=s[1]+Math.sin(a)*r;M.makeRotationY(-a+(i%2?0:Math.PI));M.multiply(TILT[i%2]??=new opts.THREE.Matrix4().makeRotationZ(i%2?-.32:.32));M.setPosition(x,Math.max(0,heightAt(x,z),heightAt(s[0],s[1]))+5+3*(i%4)+1.8*Math.sin(t*.3+i),z);B.setMatrixAt(i,M)}B.instanceMatrix.needsUpdate=true}},opts);
     return Object.defineProperty(land,'wreck',{get:()=>wreck.at})};
+  window.createNorfolkLand.parts={leaves,plants,masonry,houses};   // St Helena has the same pine, the same flax and the same Georgian builders
   window.createNorfolkLand.sources=SOURCES;window.createNorfolkLand.quotes=QUOTES;
 })();
