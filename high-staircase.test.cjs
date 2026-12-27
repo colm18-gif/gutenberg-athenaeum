@@ -122,7 +122,7 @@ test('the spiral path takes priority across the landing safety boundary',()=>{
 test('the lunar outpost is walkable and holds an early science-fiction collection',()=>{
   assert.match(stair,/mx=340,mz=30,moonRadius=18/);
   assert.match(stair,/function onMoon/);
-  assert.match(stair,/if\(onMoon\(x,z\)\|\|inTransit\(x,z\)\)return 0/);
+  assert.match(stair,/if\(onMoon\(x,z\)\)return outpost\?\.heightAt\(x-mx,z-mz\)\?\?0;if\(inTransit\(x,z\)\)return 0/);
   assert.match(stair,/THE SELENITE READING OUTPOST/);
   assert.match(stair,/lunarCollection=\[4552,16457,1013,1633,46547,10430,10005,69338,66510,62779,19103\]/);
   assert.doesNotMatch(stair,/scienceFiction=\[35,36,62/);

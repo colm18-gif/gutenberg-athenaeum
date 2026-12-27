@@ -27,6 +27,13 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   sky (`moon-sky`, `SKY` 36 m from its middle, nearer than either) with the stars of hall-ceiling.js's `FIGURES`, the pole overhead. The sky is
   drawn only from the Moon and through the roof telescope (`preview`), and `sightFor` in game.js looks no further. The glass dome is all but
   clear: lit, it filled the sky with haze. No lights added.
+- The Moon made again by hand the same day (the owner's wish; `moon-outpost.js`, `moon-outpost.test.cjs`), with island-camp.js's kit and no files:
+  dust with hollows a reader walks down into (`HOLLOWS`, `heightAt`: the floor is the ground that is drawn), the crater wall, broken stones, an iron
+  glasshouse over the books (`DOME`, its door to the south), a lectern to each book, boards from the rocket, a telescope, footprints, and an Earth
+  with the library's own coasts that turns under a fixed shadow. The sun (`SUN`) is low in the south-west: `moonLight` shines from there on the
+  Moon only (`sunOn`), and the shadows are drawn on the ground to match, so a thing that is moved must move its shadow. What blocks is `clear`.
+  It is made a piece a frame from the stair (`next`), or all at once on arriving. Verne's projectile (`createLunarProjectile`: riveted plates,
+  brass bands, a hatch) stands in the Rocket Hall, on the Moon and on Mars; nothing of it reaches past 1.35 m, for the slide. No lights added.
 - The Poe Room (`poe-room.js`, x −330, z −140) is behind a chamber door in the Gothic Parlour's west wall, under a raven on a
   bust of Pallas (`?room=poe`). A heart beats under the floor, louder near the loose board (made with game.js's `sound`, no
   file); lifting the board gives up Volume 2 of the Raven Edition, which opens at The Tell-Tale Heart (`pendingStory`).
