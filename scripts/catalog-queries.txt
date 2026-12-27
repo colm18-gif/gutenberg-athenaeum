@@ -1,10 +1,11 @@
-# Tristan da Cunha: the Settlement plain, its place names, tracks and buildings (27 December 2026).
-page https://api.openstreetmap.org/api/0.6/map.json?bbox=-12.38,-37.125,-12.25,-37.03
-page https://en.wikipedia.org/wiki/Tristan_da_Cunha
-page https://www.tristandc.com/potato-patches.php
-page https://www.tristandc.com/patches.php
-page https://www.tristandc.com/thatchedhouse.php
-page https://www.tristandc.com/harbour.php
-page https://www.tristandc.com/cemeteries.php
-page https://www.tristandc.com/tristan.php
-page https://www.tristandc.com/volcano1961.php
+# Norfolk Island: Kingston and the country round it, its roads, buildings and place names (27 December 2026).
+page https://api.openstreetmap.org/api/0.6/map.json?bbox=167.93,-29.07,168.0,-29.02
+page https://en.wikipedia.org/wiki/Kingston,_Norfolk_Island
+page https://en.wikipedia.org/wiki/Kingston_and_Arthurs_Vale_Historic_Area
+page https://en.wikipedia.org/wiki/Bloody_Bridge
+page https://en.wikipedia.org/wiki/Emily_Bay
+page https://en.wikipedia.org/wiki/Norfolk_Island
+page https://en.wikipedia.org/wiki/Norfolk_Island_Golf_Course
+page https://kavha.gov.au/discover/places-visit
+page https://kavha.gov.au/
+page https://www.norfolkisland.com.au/kingston
