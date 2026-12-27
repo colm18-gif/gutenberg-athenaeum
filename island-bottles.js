@@ -57,7 +57,7 @@
         label:'TRISTAN DA CUNHA',sub:'far to the south',land:0x4a5a3a,island:[[.1,.07,.09]],
         author:'A ship under sail for Tristan da Cunha, far to the south: St Helena, Ascension and Tristan da Cunha are one British overseas territory, and women from St Helena went out to make their lives there in 1827. Look in, and you are in a cottage in the Settlement.',
         arrive:'St Helena: the lawn of Plantation House on a misty afternoon. The bottle at the front of the table sails for Tristan da Cunha; the one behind it, to the Long Corridor.'},
-      {place:'tristan',name:'Tristan da Cunha',bottle:{x:2599.55,y:.796,z:1199.96,yaw:Math.PI,table:true},stand:{x:2599.55,z:1198.8,yaw:Math.PI},
+      {place:'tristan',name:'Tristan da Cunha',bottle:{x:8999.55,y:7.296,z:-6000.04,yaw:Math.PI,table:true},stand:{x:8999.55,y:6.5,z:-6001.2,yaw:Math.PI},
         label:'ST HELENA',sub:'the nearest neighbour',land:0x3f6b35,island:[[.09,.05,.06],[.13,.04,.045]],
         author:'A ship under sail north for St Helena, the island’s nearest inhabited neighbour, about 2,400 kilometres away. Look in, and you are on the lawn of Plantation House.',
         arrive:'Tristan da Cunha: a cottage in the Settlement on an evening after a gale. The bottle at the front of the table, by the cup, sails north for St Helena; the one by the sign, to the Long Corridor.'}]},

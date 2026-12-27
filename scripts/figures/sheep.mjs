@@ -1,0 +1,14 @@
+// One of the sheep of Tristan da Cunha, grazing: a small animal in a long fleece, its face and legs bare and grey. It does not move:
+// tristan-land.js stands the whole flock from it in one mesh. Faces +z, in metres.
+import {limb,egg,squash,skinOf,mesh,noise,mix,smooth} from './sculpt.mjs';
+export const JOINTS={body:[0,.5,0]},PARENT={body:null};
+const b='body',both=fn=>[1,-1].flatMap(fn);
+const fleece=[{bone:b,f:egg([0,.5,-.05],[.2,.19,.33])},{bone:b,f:egg([0,.52,-.27],[.175,.17,.15]),k:.09},{bone:b,f:egg([0,.5,.2],[.165,.18,.16]),k:.09},{bone:b,f:limb([0,.52,.27],[0,.36,.46],.115,.075),k:.08},{bone:b,f:limb([0,.55,-.4],[0,.38,-.44],.035,.028),k:.03},...both(s=>[{bone:b,f:egg([s*.09,.38,-.27],[.075,.12,.1]),k:.05},{bone:b,f:egg([s*.085,.38,.19],[.06,.11,.075]),k:.05}])];
+const legs=both(s=>[{bone:b,f:limb([s*.095,.36,.19],[s*.09,.2,.2],.036,.024)},{bone:b,f:limb([s*.09,.2,.2],[s*.09,.03,.2],.023,.019),k:.014},{bone:b,f:limb([s*.09,.03,.2],[s*.09,.016,.216],.022,.022),k:.01},{bone:b,f:limb([s*.1,.36,-.26],[s*.1,.24,-.33],.045,.026),k:.01},{bone:b,f:limb([s*.1,.24,-.33],[s*.1,.03,-.305],.023,.019),k:.014},{bone:b,f:limb([s*.1,.03,-.305],[s*.1,.016,-.288],.022,.022),k:.01}]);
+const head=[{bone:b,f:limb([0,.33,.47],[0,.235,.555],.058,.05)},{bone:b,f:limb([0,.235,.555],[0,.1,.62],.045,.03),k:.03},{bone:b,f:egg([0,.075,.628],[.028,.024,.026]),k:.016},...both(s=>[{bone:b,f:egg([s*.04,.245,.568],[.014,.018,.017]),k:.012},{bone:b,f:squash(limb([s*.045,.315,.5],[s*.135,.3,.475],.022,.011),[s*.09,.31,.49],[0,1,.4],.4),k:.01}])];
+const curl=p=>.016*(noise(p[0]*30,p[1]*30,p[2]*30)-.5)+.02*(noise(p[0]*11,p[1]*15,p[2]*11)-.5);
+function paint(p,n,name){const w=noise(p[0]*34,p[1]*34,p[2]*34);let c;if(name==='fleece'){const under=smooth(.42,.27,p[1]),deep=smooth(.62,.3,noise(p[0]*30,p[1]*30,p[2]*30));c=[.5,.46,.38].map((v,i)=>mix(v,[.2,.17,.12][i],under*.75)*(1-.42*deep)*(.85+.3*w))}else if(name==='legs')c=p[1]<.035?[.03,.026,.022]:[.17,.15,.125].map(v=>v*(.8+.4*w));else{const e=Math.min(...[-1,1].map(s=>Math.hypot(p[0]-s*.047,p[1]-.25,p[2]-.575)));c=e<.012||p[2]>.645&&Math.abs(Math.abs(p[0])-.012)<.005?[.02,.017,.015]:[.24,.215,.18].map(v=>v*(.75+.45*w)*(p[1]<.1?.6:1))}
+  return {color:c.map(Math.sqrt),fur:0,kind:1,comb:[0,1,0]}}
+export default function make(q=1){q*=1.75;// (there are fifty of them, and they are small)
+  const parts=[],add=(name,f,lo,hi,h,forms)=>parts.push({...mesh(f,lo,hi,h*q),name,forms});add('fleece',skinOf(fleece,[],curl),[-.27,.2,-.52],[.27,.75,.58],.034,fleece);for(const s of [1,-1]){const l=legs.slice(s>0?0:6,s>0?6:12);for(const [a,z] of [[.12,.26],[-.4,-.2]])add('legs',p=>Math.max(skinOf(l)(p),.001-p[1]),[s>0?.03:-.16,-.02,a],[s>0?.16:-.03,.42,z],.019,l)}add('head',skinOf(head),[-.16,.03,.42],[.16,.4,.67],.0175,head);
+  return {parts,joints:JOINTS,parent:PARENT,paint,soft:.03,box:[[-.3,-.1,-.6],[.3,.8,.75]]}}

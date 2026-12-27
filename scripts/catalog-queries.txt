@@ -1,5 +1,10 @@
-# Pitcairn: its place names, tracks and buildings (27 December 2026).
-page https://api.openstreetmap.org/api/0.6/map.json?bbox=-130.13,-25.09,-130.08,-25.05
-page https://en.wikipedia.org/wiki/Geography_of_the_Pitcairn_Islands
-page https://en.wikivoyage.org/wiki/Pitcairn_Islands
-page https://en.wikipedia.org/wiki/Miz_T
+# Tristan da Cunha: the Settlement plain, its place names, tracks and buildings (27 December 2026).
+page https://api.openstreetmap.org/api/0.6/map.json?bbox=-12.38,-37.125,-12.25,-37.03
+page https://en.wikipedia.org/wiki/Tristan_da_Cunha
+page https://www.tristandc.com/potato-patches.php
+page https://www.tristandc.com/patches.php
+page https://www.tristandc.com/thatchedhouse.php
+page https://www.tristandc.com/harbour.php
+page https://www.tristandc.com/cemeteries.php
+page https://www.tristandc.com/tristan.php
+page https://www.tristandc.com/volcano1961.php

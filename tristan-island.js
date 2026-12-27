@@ -111,14 +111,14 @@
 
   window.createTristanIsland=function(options){
     const {placeVisitorsBook=null,THREE,scene,MAT,player,interactables,canvasTexture,bookMaterial,findBook,arrivals={},showNotice,playSample,move,analytics,isHolding=()=>false,registerSeat=null,
-      bottles=null,showPicture=null,tone=null,storage=null,search='',pictures='assets/pictures/'}=options;
-    const ROOM={cx:2600,cz:1200,w:8,d:5.5,h:2.8},YARD=4.5;
+      bottles=null,showPicture=null,tone=null,camera=null,ambient=null,openCard=null,figure=null,low=()=>false,isReducedMotion=()=>false,loadLand=null,storage=null,search='',pictures='assets/pictures/'}=options;
+    const ROOM={cx:9000,cz:-6000,w:8,d:5.5,h:2.8},YARD=4.5,LIFT=6.5,GATE=.72;
     const x0=ROOM.cx-ROOM.w/2,x1=ROOM.cx+ROOM.w/2,z0=ROOM.cz-ROOM.d/2,z1=ROOM.cz+ROOM.d/2,zy=z0-YARD;
     // The front door, in the north wall, and the window west of it where the telescope stands.
     const DOOR={x:ROOM.cx+1.45,w:1.3},WINDOW={x:ROOM.cx-1.2,w:1.3,sill:.95,top:2.05};
     const KEEP=25,R=24,EYE=1.72,HORIZON=.59,PANO=24;
     const wasFound=()=>{try{return storage?.getItem(FOUND_KEY)==='1'||/[?&](glass|asmanyasrequire|halbrane)\b/.test(search)}catch(e){return false}};
-    let root=null,time=0,lastNeeded=-1e9,sails=[],looks=0,sill=null,sillBook=null,fire=null,fireLight=null,craft=null,pending=[],flames=[],smokes=[];
+    let root=null,time=0,lastNeeded=-1e9,sails=[],looks=0,sill=null,sillBook=null,fire=null,fireLight=null,craft=null,pending=[],flames=[],smokes=[],outside=null,landed=false,chartBoard=null;
     const owned=[],ours=[],books=[],blockers=[];
     const own=thing=>{owned.push(thing);return thing};
     const std=params=>own(new THREE.MeshStandardMaterial(params));
@@ -139,6 +139,37 @@
     // ---------- the bottle on the corridor's shelf: a ship for a high, lonely cone with a cap of cloud ----------
     bottles?.add({key:'tristan',title:'Tristan da Cunha',label:'TRISTAN DA CUNHA',author:'A ship under sail for a single high island alone in a grey sea, a round volcano with a cap of cloud on its peak.',
       island:[[.1,.05,.06]],smoke:[.1,.085],land:0x4a6a44,enter});
+
+    // ---------- the plain round it ----------
+    const land=window.createTristanLand?.({THREE,player,camera,canvasTexture,at:{x:ROOM.cx,y:-LIFT,z:ROOM.cz},storage,search,showNotice,openCard,playSample,analytics,figure,low,isReducedMotion,...loadLand?{load:loadLand}:{}})||null;
+    // Once its ground has been fetched the plain is laid a piece a frame, and then the painted view is put away.
+    function raiseLand(all=false){
+      if(!land||landed||!root||pending.length||!craft)return;if(!land.ready){land.load();return}
+      if(!land.begun)land.begin(root,craft);else land.next();while(all&&!land.built)land.next();if(!land.built)return;
+      landed=true;outside.visible=false;for(const m of land.marks){interactables.push(m);ours.push(m)}closeHouse();hangGate();hangChart();
+      sails.forEach((s,i)=>{const a=s.userData.a,d=430;s.position.set(Math.sin(a)*d,-LIFT+15,-Math.cos(a)*d);s.scale.setScalar(21)})}
+    // The gate opposite the door, and what is written on it.
+    function hangGate(){
+      const g=new THREE.Group();g.position.set(DOOR.x,0,zy);root.add(g);const k=craft.kit();for(const s of [-1,1])k.pole([[s*(GATE+.06),-.25,0],[s*(GATE+.06),1.2,0],[s*(GATE+.05),2.52,0]],.075,{sides:7,colour:0x5b4c3a});k.pole([[-GATE-.3,2.42,0],[0,2.47,.01],[GATE+.3,2.43,0]],.06,{sides:7,colour:0x544636});stand(k,g,0x9ba0a8,'gate');for(const s of [-1,1])block(DOOR.x+s*(GATE+.08),zy,.2,.3);
+      for(const [t,sub,z,yaw] of [['TO THE SETTLEMENT','the volcano · the Patches · the Base',.09,0],['THE THATCHED COTTAGE','books, a telescope, and the bottle home',-.09,Math.PI]]){const b=sign(g,t,sub,1.5,.36,0,2.14,z);b.rotation.y=yaw;mark(b,{type:'tristan-gate',title:yaw?'The cottage':'The way to the rest of the plain',author:yaw?'The library’s books about the island, the telescope at the window, and the bottle you came through.':'The track runs from this gate to the signpost, and from there the ways part: the volcano and Pigbite to the right, the village, the harbour, the Patches and the path to the Base to the left.',action:'READ'})}}
+    // A chart of the plain beside the gate, with the places found filled in.
+    function hangChart(){
+      const {w:W,h:H,draw:drawn}=land.chart({title:'THE SETTLEMENT PLAIN',tall:190}),g=new THREE.Group();g.position.set(DOOR.x+3.0,0,zy-2.4);g.rotation.y=-.72;root.add(g);let ctx=null;const draw=c=>{ctx=c;drawn(c)};
+      const map=own(canvasTexture(draw,W,H)),w=1.9,h2=w*H/W,data={type:'tristan-chart',title:'A chart of the plain',author:'The north-west of Tristan da Cunha, and the places you have found on it.',action:'LOOK'};
+      mark(add(own(new THREE.PlaneGeometry(w,h2)),std({map,roughness:.95,color:0xb0b2b6}),0,1.55,.04,g),data);const k=craft.kit();for(const s of [-1,1])k.pole([[s*(w/2+.07),-.3,0],[s*(w/2+.07),2.5,0]],.05,{sides:7,colour:0x4b3c2c});for(const y of [1.55-h2/2-.04,1.55+h2/2+.04])k.plank(0,y,0,w+.2,.08,.06,{colour:0x54442f});k.plank(0,1.55,-.005,w+.06,h2+.04,.03,{colour:0x3b2f22});stand(k,g,0x9ba0a8,'chart-board');block(g.position.x,g.position.z,1.7,1.5);
+      chartBoard={seen:land.found.length,again(){if(!ctx||this.seen===land.found.length)return;this.seen=land.found.length;draw(ctx);map.needsUpdate=true}}}
+    // The cottage's other three sides, which nobody could see until they could walk round it.
+    function closeHouse(){
+      const {cx,cz,h}=ROOM,r=chance(1817),k=craft.kit(cx,h/2,cz),e=T/2+.05,xw=x0-e,xe=x1+e,zn=z0-T/2,zs=z1+e,yr=h+2.35,ze=zn-.34,zb=zs+.4,ye=h-.12;
+      blocks(k,xw,xe,-.3,h+.1,(x,y,o)=>[x,y,zs+.012+o],[[cx-.58,cx+.58,1.14,1.98]],r);for(const [x,s] of [[xw,-1],[xe,1]])blocks(k,zn,zs,-.3,h+.1,(z,y,o)=>[x+s*(.012+o),y,z],[],r);
+      const joint=()=>[.075,.07,.062];k.grid(1,1,(u,v)=>[xw+(xe-xw)*u,-.3+(h+.4)*v,zs-.02],joint,{plain:true});for(const [x,s] of [[xw,-1],[xe,1]]){k.grid(1,1,(u,v)=>[x-s*.02,-.3+(h+.4)*v,zn+(zs-zn)*u],joint,{plain:true});
+        // the gable, boarded over
+        for(let i=0;i<22;i++){const z=zn+(i+.5)*(zs-zn)/22,t=1-Math.abs((z-cz)/((zs-zn)/2+.1)),y1=h+.05+Math.max(.06,(yr-h-.12)*t);k.plank(x-s*.03,(h+.05+y1)/2,z,.045,y1-h-.05,(zs-zn)/22-.008,{colour:[0x5f5446,0x54493c,0x6a5e4e][i%3],wear:.008})}}
+      k.plank(cx,1.56,zs-.03,1.16,.84,.03,{colour:0x11171a});for(const s of [-1,1]){k.plank(cx+s*.55,1.56,zs+.02,.07,.9,.08,{colour:0x486a78});k.plank(cx,1.56+s*.42,zs+.02,1.17,.07,.08,{colour:0x486a78})}k.plank(cx,1.56,zs,.04,.8,.05,{colour:0x486a78});k.plank(cx,2.08,zs+.02,1.5,.16,.12,{colour:0x5e5142});stand(k,root,0xb0b4ba,'back');
+      // the thatch behind, down to its own eaves
+      const xa=x0-.5,xb=x1+.5,t=craft.kit(cx,h+1,cz+1.4),N=craft.noise,at=(x,v)=>[x,ye+.2+(yr-ye-.2)*v+.05*(1-((v*7)%1))+.05*N(x*.8,v*4,7)+.02*N(x*5,v*20,3),zb+(cz-zb)*v];t.grid(60,42,(u,v)=>at(xa+(xb-xa)*u,v),(u,v,p)=>{const m=N(p[0]*.7,3,v*5)*.6+N(p[0]*2.6,6,v*13)*.4,l=(.8+.4*m)*((v*7)%1<.16&&v>.03?.62:1);return [.215*l,.185*l,.118*l]},{plain:true,uv:(u,v)=>[u*7,v*2.6]});
+      t.grid(60,4,(u,v)=>{const x=xa+(xb-xa)*u,a=v*Math.PI*.62;return [x,at(x,0)[1]-.24*Math.sin(a),zb+.05*Math.sin(v*Math.PI)-.16*v*v]},(u,v,p)=>{const w=(1-.62*v)*(.75+.5*N(p[0]*22,v*2,1));return [.2*w,.165*w,.1*w]},{plain:true,uv:(u,v)=>[u*22,v*.24]});for(const s of [0,1])for(const [zf,back] of [[ze,0],[zb,1]])t.grid(1,8,(u,v)=>{const x=s?xb:xa,z=zf+(cz-zf)*v,y=ye+.2+(yr-ye-.2)*v;return [x,y-.24*u,z]},(u,v)=>{const w=.7+.3*N(v*30,u*3,s);return [.17*w,.14*w,.085*w]},{plain:true,uv:(u,v)=>[u*.3,v*9]});
+      const straw=root.children.find(o=>o.name==='tristan-thatch'),m=t.mesh(root,straw.material);m.name='tristan-thatch-back';m.raycast=()=>{}}
 
     // ---------- made by hand ----------
     // With island-camp.js's tools (27 December 2026, the owner's wish, after St Helena, the Galápagos and Pitcairn: the cottage was
@@ -168,25 +199,26 @@
       map.anisotropy=8;const top=add(own(new THREE.PlaneGeometry(W0,D0)),std({map,roughness:1,color:0xa4a8a4}),cx,0,z0-D0/2,root);top.rotation.x=-Math.PI/2;top.name='tristan-yard';top.raycast=()=>{};
       // The common beyond the wall, unlit as the painting is, out to where the painting takes over.
       const k=C.kit(cx,0,z0),col=[0x858a55,0x9a9464,0x687448].map(h=>{const c=new THREE.Color(h);return [c.r,c.g,c.b]});k.grid(96,18,(u,v)=>{const a=u*Math.PI*2,s=Math.sin(a),c=Math.cos(a),q=Math.min(4.2/Math.max(1e-6,Math.abs(s)),(c>0?4.6:5.9)/Math.max(1e-6,Math.abs(c))),m=q+(R-.04-q)*v,x=s*m,n=c*m;return [cx+x,bankY(x,n)+(v>.02?.09*N(x*.8,1,n*.8)*(1-v):-.02),z0-n]},(u,v,p)=>{const t=.5+.7*N(p[0]*.5,2,p[2]*.5)+.3*N(p[0]*3,5,p[2]*3),w=.9+.3*N(p[0]*1.6,p[1],p[2]*1.6);return [0,1,2].map(i=>(t<.5?col[2][i]+(col[0][i]-col[2][i])*t*2:col[0][i]+(col[1][i]-col[0][i])*(Math.min(1,t)*2-1))*w)},{round:true,plain:true,uv:(u,v)=>{const a=u*Math.PI*2,m=5+19*v;return [Math.sin(a)*m*.5,Math.cos(a)*m*.5]}});
-      const bank=k.mesh(root,own(new THREE.MeshBasicMaterial({map:C.sandy.map,vertexColors:true,fog:false,side:THREE.DoubleSide,color:VIEW_DIM})));bank.name='tristan-bank';bank.raycast=()=>{}}
+      const bank=k.mesh(outside,own(new THREE.MeshBasicMaterial({map:C.sandy.map,vertexColors:true,fog:false,side:THREE.DoubleSide,color:VIEW_DIM})));bank.name='tristan-bank';bank.raycast=()=>{}}
     // Tussock over the common and at the walls' feet, and New Zealand flax in the yard's corners, which came to the village from Sandy Point.
     function grow(){
       const {cx}=ROOM,C=craft,r=chance(1908),tones=[0x9aa27c,0x808a6c,0xaaa27c,0x707c62],grass=[],far=[];
       for(let i=0;i<210;i++){const a=r(0,6.283),m=r(6,22.5),x=Math.sin(a)*m,n=Math.cos(a)*m;if(Math.abs(x)<4.8&&n<5.1&&n>-7)continue;if(n<0&&Math.abs(x)<8)continue;far.push([cx+x,bankY(x,n)-.05,z0-n,r(0,6.3),0,0,r(.45,1.05)*(.7+m/40),tones[Math.floor(r(0,4))]])}
       for(let i=0;i<120;i++){const s=i%3,x=s<2?(s?1:-1)*r(3.62,3.78):r(-3.7,3.7),z=s<2?-r(.2,4.2):-r(4.1,4.26);if(Math.abs(x-1.5)<.8&&z>-1)continue;grass.push([cx+x,-.02,z0+z,r(0,6.3),0,0,r(.16,.36),tones[Math.floor(r(0,4))]])}
-      for(const m of [C.many(C.tuft(),[...far,...grass],root,'tristan-tussock')])m.raycast=()=>{};
+      C.many(C.tuft(),grass.filter(s=>Math.abs(s[0]-DOOR.x)>GATE+.2||s[2]>zy+1),root,'tristan-tussock').raycast=()=>{};C.many(C.tuft(),far,outside,'tristan-tussock-far').raycast=()=>{};
       const flax=C.kit();for(let i=0;i<30;i++){const a=i*2.4,l=1.0+.5*((i*7)%11)/10,o=.15+.5*(i/30);flax.blade([Math.cos(a)*.1*(i/30+.3),-.03,Math.sin(a)*.1*(i/30+.3)],[Math.cos(a)*o,1,Math.sin(a)*o],l,.034,.1+.34*(i/30),0x34482a,i%5?0x64784a:0x7a7a50,4)}
-      const beds=[];for(const [x,z] of [[x1-.7,zy+.7],[x1-1.5,zy+.6],[x0+.6,zy+.6]])beds.push([x,0,z,r(0,6),0,0,1,0x9aa294],[x+.18,0,z-.16,r(0,6),0,0,.78,0x868e84]);
-      for(let i=0;i<20;i++){const a=r(-1.9,1.9),m=r(8,21),x=Math.sin(a)*m,n=Math.cos(a)*m;if(n<5.4&&Math.abs(x)<5)continue;beds.push([cx+x,bankY(x,n)-.05,z0-n,r(0,6),0,0,r(.7,1.1),0x7c8474])}
-      C.many(own(flax.geometry()),beds,root,'tristan-flax').raycast=()=>{};
-      C.shade([[x1-.7,zy+.7,.5,.5,1],[x1-1.5,zy+.6,.5,.5,1],[x0+.6,zy+.6,.5,.5,1],[cx,zy+.32,3.9,.3,.9],[x0+.22,zy+2.2,.3,2.2,.9],[x1-.22,zy+2.2,.3,2.2,.9],[cx,z0-.3,4,.35,.9]],root,.012,SHADE)}
+      const beds=[],wild=[];for(const [x,z] of [[x1-.7,zy+.7],[x1-1.15,zy+.55],[x0+.6,zy+.6]])beds.push([x,0,z,r(0,6),0,0,1,0x9aa294],[x+.18,0,z-.16,r(0,6),0,0,.78,0x868e84]);
+      for(let i=0;i<20;i++){const a=r(-1.9,1.9),m=r(8,21),x=Math.sin(a)*m,n=Math.cos(a)*m;if(n<5.4&&Math.abs(x)<5)continue;wild.push([cx+x,bankY(x,n)-.05,z0-n,r(0,6),0,0,r(.7,1.1),0x7c8474])}
+      const fg=own(flax.geometry());C.many(fg,beds,root,'tristan-flax').raycast=()=>{};C.many(fg,wild,outside,'tristan-flax-far').raycast=()=>{};
+      C.shade([[x1-.7,zy+.7,.5,.5,1],[x1-1.15,zy+.55,.5,.5,1],[x0+.6,zy+.6,.5,.5,1],[cx-1.6,zy+.32,2.3,.3,.9],[x0+.22,zy+2.2,.3,2.2,.9],[x1-.22,zy+2.2,.3,2.2,.9],[cx,z0-.3,4,.35,.9]],root,.012,SHADE)}
     // The yard's walls, laid dry: two faces of beach stones and a row of flat ones along the top.
     function layWalls(data){
       const {cx}=ROOM,r=chance(1816),k=craft.kit();k.stone(0,0,0,1,{squash:1,detail:1,jag:.5,colour:0x5a564e});const g=own(k.geometry()),mat=dim(craft.many(g,[[0,0,0]],new THREE.Group(),'').material,0xa6a8ac);
       const run=(L,x,z,yaw)=>{const laid=[];for(let c=0;c<4;c++)for(let t=-L/2+.1+r(0,.2);t<L/2;t+=r(.3,.46))for(const o of [-.1,.11])laid.push([t,.09+c*.185,o+r(-.02,.02),r(.19,.26),r(.11,.13),r(.15,.19)]);for(let t=-L/2+.2;t<L/2;t+=r(.4,.56))laid.push([t,.79+r(-.012,.012),0,r(.25,.31),.07,.25]);
-        const m=new THREE.InstancedMesh(g,mat,laid.length),M=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),p=new THREE.Vector3(),s=new THREE.Vector3(),c=new THREE.Color();
+        if(yaw)return lay(L,laid,x,z,yaw,root,true);const gx=DOOR.x-cx,gap=s=>Math.abs(s[0]-gx)<GATE;lay(L,laid.filter(s=>!gap(s)),x,z,yaw,root,true);lay(L,laid.filter(gap),x,z,yaw,outside,false)};
+      const lay=(L,laid,x,z,yaw,parent,kept)=>{const m=new THREE.InstancedMesh(g,mat,laid.length),M=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),p=new THREE.Vector3(),s=new THREE.Vector3(),c=new THREE.Color();
         laid.forEach(([a,y,b,sx,sy,sz],i)=>{e.set(Math.floor(r(0,2))*Math.PI+r(-.1,.1),Math.floor(r(0,2))*Math.PI+r(-.16,.16),r(-.07,.07));M.compose(p.set(a,y-.42,b),q.setFromEuler(e),s.set(sx,sy,sz));m.setMatrixAt(i,M);m.setColorAt(i,c.set([0xffffff,0xd6cfc6,0xb9b6b4,0xe6dccb,0xa8a39a][Math.floor(r(0,5))]))});
-        m.position.set(x,.42,z);m.rotation.y=yaw;m.name='tristan-wall';root.add(m);mark(m,data);const fill=box(L,.7,.16,dark,0,-.07,0,m);fill.raycast=()=>{}},dark=std({color:0x0c0b0a,roughness:1});
+        m.position.set(x,.42,z);m.rotation.y=yaw;m.name=kept?'tristan-wall':'tristan-wall-gap';parent.add(m);if(!kept){m.raycast=()=>{};return}mark(m,data);for(const [a,b] of yaw?[[-L/2,L/2]]:[[-L/2,DOOR.x-cx-GATE-.12],[DOOR.x-cx+GATE+.12,L/2]])box(b-a,.7,.16,dark,(a+b)/2,-.07,0,m).raycast=()=>{}},dark=std({color:0x0c0b0a,roughness:1});
       run(ROOM.w+.4,cx,zy,0);run(YARD-.1,x0-.1,zy+YARD/2,Math.PI/2);run(YARD-.1,x1+.1,zy+YARD/2,Math.PI/2)}
     // Soft stone cut in blocks, courses `step` high, over a..b and y0..y1, leaving the openings: `at(a,y,out)` gives the place.
     const BU=[0,.035,.34,.66,.965,1],BV=[0,.07,.5,.93,1];
@@ -324,17 +356,17 @@
       const y=C.kit(ROOM.cx,0,zy+.4);C.creel(y,x0+.38,.01,zy+1.75,1);C.creel(y,x0+.36,.01,zy+2.3,.8);C.coil(y,x0+.4,.02,zy+2.95,.17,7,.02);C.oar(y,[x1-.3,.02,zy+2.0],[x1-.02,1.5,zy+2.5]);C.oar(y,[x1-.3,.02,zy+2.2],[x1-.02,1.45,zy+2.85]);C.cask(y,x1-.42,.0,z0-.62,.72);stand(y,root,0x8e939b,'gear')}
     // The painted view, on a ring about the front of the house, a dome over it, and the same picture in the little south window.
     function paintedView(){
-      const {cx}=ROOM,g=new THREE.Group();g.position.set(cx,0,z0);root.add(g);
+      const {cx}=ROOM,g=new THREE.Group(),far=new THREE.Group();for(const [o,p] of [[g,root],[far,outside]]){o.position.set(cx,0,z0);p.add(o)}
       const dusk=own(canvasTexture((c,W,H)=>{const s=c.createLinearGradient(0,0,0,H);s.addColorStop(0,'#54627b');s.addColorStop(.4,'#8d8e99');s.addColorStop(HORIZON-.005,'#c0a48e');s.addColorStop(HORIZON+.005,'#4d5a66');s.addColorStop(.7,'#4c5636');s.addColorStop(1,'#5a6238');c.fillStyle=s;c.fillRect(0,0,W,H)},16,512)),air=own(new THREE.MeshBasicMaterial({map:dusk,side:THREE.BackSide,fog:false,color:VIEW_DIM}));
-      const ring=add(own(new THREE.CylinderGeometry(R,R,PANO,64,1,true,-Math.PI,Math.PI*2)),air,0,EYE+PANO*(HORIZON-.5),0,g);ring.name='tristan-view';ring.raycast=()=>{};
-      const high=own(canvasTexture((c,W,H)=>{const a=c.createLinearGradient(0,0,0,H);a.addColorStop(0,'#43516d');a.addColorStop(1,'#54627b');c.fillStyle=a;c.fillRect(0,0,W,H)},64,64)),dome=add(own(new THREE.SphereGeometry(R+.5,32,12,0,Math.PI*2,0,Math.PI/2)),own(new THREE.MeshBasicMaterial({map:high,side:THREE.BackSide,fog:false,color:VIEW_DIM})),0,EYE+PANO*HORIZON-.4,0,g);dome.raycast=()=>{};
+      const ring=add(own(new THREE.CylinderGeometry(R,R,PANO,64,1,true,-Math.PI,Math.PI*2)),air,0,EYE+PANO*(HORIZON-.5),0,far);ring.name='tristan-view';ring.raycast=()=>{};
+      const high=own(canvasTexture((c,W,H)=>{const a=c.createLinearGradient(0,0,0,H);a.addColorStop(0,'#43516d');a.addColorStop(1,'#54627b');c.fillStyle=a;c.fillRect(0,0,W,H)},64,64)),dome=add(own(new THREE.SphereGeometry(R+.5,32,12,0,Math.PI*2,0,Math.PI/2)),own(new THREE.MeshBasicMaterial({map:high,side:THREE.BackSide,fog:false,color:VIEW_DIM})),0,EYE+PANO*HORIZON-.4,0,far);dome.raycast=()=>{};
       // The south window: the cliffs, through four small panes set deep in the wall.
       const w=new THREE.Group();w.position.set(cx,1.55,z1-.24);root.add(w);const pane=own(new THREE.MeshBasicMaterial({color:0x57604a,fog:false})),glass=mark(add(own(new THREE.PlaneGeometry(.92,.7)),pane,0,0,-.012,w),card('south'));glass.rotation.y=Math.PI;glass.name='tristan-south';
       const k=craft.kit(),P={wear:.003,colour:0x486a78};for(const s of [-1,1]){k.plank(s*.48,0,-.035,.06,.82,.07,P);k.plank(0,s*.38,-.035,1.02,.06,.07,P)}k.plank(0,0,-.03,.03,.72,.04,P);k.plank(0,.02,-.03,.94,.025,.04,P);k.plank(0,-.43,-.07,1.16,.04,.16,{wear:.005,colour:0x6d6150});stand(k,w,0x9ea4ac,'sash');
       // The picture runs north, east, south, west; the ring is seen from inside, so it is laid on turned about.
       try{new THREE.TextureLoader().load(`${pictures}tristan-view.jpg`,texture=>{if(!root)return texture.dispose?.();texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=THREE.RepeatWrapping;texture.repeat.x=-1;texture.anisotropy=8;own(texture);air.map=texture;air.needsUpdate=true;
         const cut=own(texture.clone());cut.repeat.set(.1,.47);cut.offset.set(.455,.37);cut.needsUpdate=true;pane.map=cut;pane.color.set(0x8c8c8c);pane.needsUpdate=true})}catch(e){}
-      sails=SHIPS.map(ship=>{const tex=own(canvasTexture((c,W,H)=>drawShip(c,W,H,ship),320,256)),a=ship.x*.05,sail=add(own(new THREE.PlaneGeometry(2.0,1.6)),own(new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,fog:false,opacity:0,color:0x8c8884})),Math.sin(a)*(R-1),EYE+.68,-Math.cos(a)*(R-1),g);sail.rotation.y=-a;sail.raycast=()=>{};sail.visible=false;sail.userData.rise=0;return sail})}
+      sails=SHIPS.map(ship=>{const tex=own(canvasTexture((c,W,H)=>drawShip(c,W,H,ship),320,256)),a=ship.x*.05,sail=add(own(new THREE.PlaneGeometry(2.0,1.6)),own(new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,fog:false,opacity:0,color:0x8c8884})),Math.sin(a)*(R-1),EYE+.68,-Math.cos(a)*(R-1),g);sail.rotation.y=-a;sail.raycast=()=>{};sail.visible=false;sail.userData.rise=0;sail.userData.a=a;return sail})}
     // A two-masted schooner under all plain sail with the low sun on her, or a steam yacht with her funnel between the masts.
     function drawShip(c,W,H,ship){
       c.clearRect(0,0,W,H);const X=x=>W*(.5+x/58),Y=y=>H*(.95-y/42),path=p=>{c.beginPath();p.forEach((q,i)=>c[i?'lineTo':'moveTo'](X(q[0]),Y(q[1])));c.closePath();c.fill()},line=(a,b,w)=>{c.lineWidth=w;c.beginPath();c.moveTo(X(a[0]),Y(a[1]));c.lineTo(X(b[0]),Y(b[1]));c.stroke()},DK='#2b2624',st=!!ship.funnel;
@@ -349,7 +381,7 @@
 
     // ---------- the cottage and its yard ----------
     function buildCottage(){
-      root=new THREE.Group();root.name='tristan';const {cx,cz,w,d,h}=ROOM;dims.clear();craft=window.createIslandCamp?.({THREE,canvasTexture,own,seed:1816})||null;if(craft)return planByHand();
+      root=new THREE.Group();root.name='tristan';root.position.y=LIFT;outside=new THREE.Group();outside.name='tristan-outside';root.add(outside);landed=false;const {cx,cz,w,d,h}=ROOM;dims.clear();craft=window.createIslandCamp?.({THREE,canvasTexture,own,seed:1816})||null;if(craft)return planByHand();
       let k=11;const r=()=>(k=(k*9301+49297)%233280)/233280;
       const stoneTex=own(canvasTexture((c,W,H)=>{c.fillStyle='#34302c';c.fillRect(0,0,W,H);let y=0;while(y<H){const sh=22+r()*18;let x=-r()*40;while(x<W){const sw=30+r()*46,v=92+r()*40,t=r()*12;c.fillStyle=`rgb(${v+t},${v},${v-8-t})`;c.fillRect(x+3,y+3,sw-6,sh-5);c.fillStyle='rgba(255,255,255,.06)';c.fillRect(x+3,y+3,sw-6,3);x+=sw}y+=sh}},256,256));
       stoneTex.wrapS=stoneTex.wrapT=THREE.RepeatWrapping;stoneTex.repeat?.set?.(3,1.2);
@@ -416,7 +448,7 @@
     function finish(){
       const {cx,cz}=ROOM;
       // The evening sun, low in the north-west (the sun is north here), and the fire's glow.
-      const sun=new THREE.DirectionalLight(0xffcf9a,1.25);sun.position.set(cx-30,9,cz-26);sun.target.position.set(cx,0,cz);root.add(sun);root.add(sun.target);
+      const sun=new THREE.DirectionalLight(0xffcf9a,1.25);sun.position.set(cx-30,9,cz-26);sun.target.position.set(cx,0,cz);sun.userData.shines=()=>contains(player.pos.x,player.pos.z);root.add(sun);root.add(sun.target);
       fireLight=new THREE.PointLight(0xff9a4a,2.2,9,2);fireLight.position.set(x1-.75,.7,cz);root.add(fireLight);
       if(wasFound())leaveBook();
       placeVisitorsBook?.({parent:root,x:cx-2.65,z:cz+1.5,mark,own,...craft?{wood:std({color:0x3a2c20,roughness:.8})}:{}});
@@ -507,7 +539,7 @@
     }
     // The yard: a stone wall round it, a longboat on trestles, flax.
     function buildYard(stone,wood){
-      const {cx}=ROOM,data=card('edge'),wh=.85;if(craft){const g=new THREE.Group();g.position.set(cx-1.3,0,zy+2.1);root.add(g);craftBoat(g,card('longboat'));block(cx-1.3,zy+2.1,4.4,1.4);for(const [fx,fz] of [[x1-.7,zy+.7],[x1-1.5,zy+.6],[x0+.6,zy+.6]])block(fx,fz,.5,.5);return}
+      const {cx}=ROOM,data=card('edge'),wh=.85;if(craft){const g=new THREE.Group();g.position.set(cx-1.3,0,zy+2.1);root.add(g);craftBoat(g,card('longboat'));block(cx-1.3,zy+2.1,4.4,1.4);for(const [fx,fz] of [[x1-.7,zy+.7],[x1-1.15,zy+.55],[x0+.6,zy+.6]])block(fx,fz,.5,.5);return}
       for(const part of [box(ROOM.w+.4,wh,.4,stone,cx,wh/2,zy,root),box(.4,wh,YARD,stone,x0-.1,wh/2,zy+YARD/2,root),box(.4,wh,YARD,stone,x1+.1,wh/2,zy+YARD/2,root)])mark(part,data);
       const g=new THREE.Group();g.position.set(cx-1.3,0,zy+2.1);root.add(g);const lb=card('longboat');
       const canvas=std({color:0xe6dfcc,roughness:.9}),blue=std({color:0x2f5a6a,roughness:.8});
@@ -571,10 +603,15 @@
       sillBook=placeBook(book,{x:0,y:.07,z:0,yaw:0,tilt:-Math.PI/2},own(new THREE.BoxGeometry(.62,.86,.12)),'secret',sill)}
 
     // ---------- walking ----------
-    function contains(x,z){return x>x0-.3&&x<x1+.3&&z>zy&&z<z1}
-    function floorAt(x,z){return contains(x,z)?0:null}
+    const inHouse=(x,z)=>x>x0-.3&&x<x1+.3&&z>zy&&z<z1,laid=(x,z)=>x>x0-.4&&x<x1+.4&&z>zy-.3&&z<z1+.4;
+    function contains(x,z){return landed?land.onLand(x-ROOM.cx,z-ROOM.cz):inHouse(x,z)}
+    function floorAt(x,z){return !contains(x,z)?null:landed&&!laid(x,z)?Math.max(.05,land.floorAt(x-ROOM.cx,z-ROOM.cz)):LIFT}
     function allowed(x,z){
       if(!contains(x,z))return false;const rad=player.radius||.42;
+      if(landed){
+        // Through the gate, or on the plain outside the cottage's walls.
+        if(Math.abs(x-DOOR.x)<GATE-rad+.06&&z>zy-1&&z<=zy+rad+.3)return true;
+        if(!inHouse(x,z)||x-rad<x0-.3||x+rad>x1+.3||z+rad>z1+.3)return (x+rad<x0-.3||x-rad>x1+.3||z+rad<zy-.2||z-rad>z1+.32)&&!blockers.some(b=>x+rad>b.minX&&x-rad<b.maxX&&z+rad>b.minZ&&z-rad<b.maxZ)&&land.open(x-ROOM.cx,z-ROOM.cz,rad)}
       // Through the front door only, between the yard and the cottage.
       // The doorway reaches in as far as the room's own floor begins: until 27 December 2026 a strip between them let nobody out.
       if(z>z0-.45&&z<z0+.24+rad)return Math.abs(x-DOOR.x)<.32;
@@ -584,8 +621,8 @@
 
     // ---------- doing things ----------
     function enter(){
-      activate();move(ROOM.cx+.4,ROOM.cz+1.6,0);playSample?.('pageTurn',.35,.6);
-      showNotice('Tristan da Cunha, on an evening after a gale: a stone cottage in the Settlement, its door open on a yard, the sea and the low sun beyond. The bottle you came through is on the table, to take you back.',13);
+      activate();raiseLand(true);move(DOOR.x,ROOM.cz+1.35,0);playSample?.('pageTurn',.35,.6);
+      showNotice('Tristan da Cunha, on an evening after a gale: a stone cottage in the Settlement, its door open on a yard, and beyond the gate the whole plain to walk, at a quarter of its size: go straight ahead, and the signpost past the gate shows the ways, to the village, the volcano of 1961, the Potato Patches and the edge of the Base. The bottle you came through is on the table, to take you back.',17);
       analytics?.track('Room Explored',{room:'tristan'})}
     function leave(){const p=bottles?.standBefore?.('tristan')||{x:1701,z:-2,yaw:-Math.PI/2};move(p.x,p.z,p.yaw);playSample?.('pageTurn',.35,.6);showNotice('The Long Corridor again, and the bottle back on its shelf.',4)}
     function look(){
@@ -596,19 +633,22 @@
         showNotice(`${ship.text} ${q('many')}, Glass replies. ${q('port')} Three ships from three books, and someone has left An Antarctic Mystery on the window sill.`,18);return}
       showNotice(`${ship.name} (${ship.book}). ${ship.text}`,ship.text.length>220?14:10)}
     function interact(object){
-      const data=object?.userData;if(!data||typeof data.type!=='string'||!data.type.startsWith('tristan-'))return false;
+      const data=object?.userData;if(!data||typeof data.type!=='string'||!data.type.startsWith('tristan-'))return false;if(land?.interact(object))return true;
       if(data.type==='tristan-exit'){leave();return true}
       if(data.type==='tristan-telescope'){look();return true}
       if(data.type==='tristan-picture'){const p=PICTURES[data.picture];if(showPicture)showPicture({kicker:'TRISTAN DA CUNHA',title:p.title,src:`${pictures}${p.file}.jpg`,caption:data.author,credit:p.credit});else showNotice(`${p.title}: ${data.author}`,12);return true}
+      if(data.type==='tristan-gate'){showNotice(`${data.title}: ${data.author}`,11);return true}
+      if(data.type==='tristan-chart'){const found=land.found,left=land.names.length-found.length,text=`The north-western corner of Tristan da Cunha, about three miles from end to end, set out here at a quarter of its size and in its true proportions. The mountain behind it is there to be looked at. ${found.length?`You have found ${found.map(k=>land.places[k][0]).join(', ')}.`:'You have not yet found any of the places on it.'} ${left?`There ${left===1?'is one':`are ${left}`} still to find: the signposts name them.`:'You have found them all.'} The village has been thinned, since at this size its houses would stand shoulder to shoulder.`,credit='Heights from the Copernicus DEM: © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. Coast, tracks, walls, houses and names © OpenStreetMap contributors, under the Open Database License.';
+        if(openCard)openCard({kicker:'TRISTAN DA CUNHA',title:'A chart of the plain',text:`${text}\n\n${credit}`,url:'https://www.openstreetmap.org/copyright'});else showNotice(`${text} ${credit}`,18);return true}
       if(data.type==='tristan-card'){showNotice(`${data.title}: ${data.author}`,data.author.length>320?18:data.author.length>160?13:9);return true}
       return false}
 
     // ---------- lifecycle ----------
-    function activate(){if(!root)buildCottage();while(pending.length)pending.shift()();lastNeeded=time}
+    function activate(){land?.load();if(!root)buildCottage();while(pending.length)pending.shift()();lastNeeded=time}
     // While the reader is only at the bottles' shelf the cottage is made a piece a frame; looking in finishes it at once.
-    function byPieces(){if(root&&!pending.length)return false;if(window.libraryMayBuild?.()!==false){if(!root)buildCottage();else pending.shift()()}lastNeeded=time;return true}
+    function byPieces(){land?.load();if(root&&!pending.length)return false;if(window.libraryMayBuild?.()!==false){if(!root)buildCottage();else pending.shift()()}lastNeeded=time;return true}
     function unload(){
-      if(!root)return;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;pending.length=0;flames=[];smokes=[];sails=[];sill=null;sillBook=null;fire=null;fireLight=null;
+      if(!root)return;land?.end();landed=false;outside=null;chartBoard=null;root.removeFromParent();root.traverse(object=>{if(object.isLight)object.userData.freed=true});root=null;pending.length=0;flames=[];smokes=[];sails=[];sill=null;sillBook=null;fire=null;fireLight=null;
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
       for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;books.length=0;blockers.length=0}
     function update(t){
@@ -617,10 +657,13 @@
       if(!inside&&near&&byPieces())return;
       if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate();
       else if(root&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==b.userData.home.parent))unload();
-      if(!inside||!root)return;
+      if(!root)return;raiseLand();if(!inside)return;
+      if(landed){land.tick(t,dt,{scene,ambient});chartBoard?.again()}
       const flick=1+.12*Math.sin(t*9)+.07*Math.sin(t*23+1);if(fire)fire.material.emissiveIntensity=(craft?.9:1.6)*flick;for(const [i,f] of flames.entries())f.scale.set(1,1+.16*Math.sin(t*8+i*2.1)+.1*Math.sin(t*19+i),1);for(const m of smokes)m.rotation.z=-.16+.05*Math.sin(t*.5+m.rotation.y);if(fireLight)fireLight.intensity=2.2*flick;
       for(const sail of sails)if(sail.visible&&sail.userData.rise<1){sail.userData.rise=Math.min(1,sail.userData.rise+dt/4);sail.material.opacity=sail.userData.rise}}
-    return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,catalogue,room:ROOM,yard:YARD,door:DOOR,window:WINDOW,groups:GROUPS,own:OWN,quotes:QUOTES,sources:SOURCES,cards:CARDS,ships:SHIPS,pictures:PICTURES,
+    // Under the open sky the camera must see to the mountain; the boards and the yard's stones ring, and the grass does not.
+    const sight=(x,z)=>landed&&contains(x,z)?2700:0,surfaceAt=(x,z)=>laid(x,z)?(z>z0?'wood':'stone'):'carpet';
+    return {contains,floorAt,allowed,sight,surfaceAt,land,raiseLand,lift:LIFT,get landed(){return landed},interact,update,enter,leave,activate,unload,catalogue,room:ROOM,yard:YARD,door:DOOR,window:WINDOW,groups:GROUPS,own:OWN,quotes:QUOTES,sources:SOURCES,cards:CARDS,ships:SHIPS,pictures:PICTURES,
       get built(){return !!root&&!pending.length},get books(){return books.slice()},get found(){return wasFound()},get looks(){return looks},zoneAt:(x,z)=>contains(x,z)?'tristan':null};
   };
 })();
