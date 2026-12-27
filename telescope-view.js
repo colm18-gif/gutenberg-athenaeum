@@ -23,7 +23,7 @@
         const camera=new THREE.PerspectiveCamera(44/zoom,1,.1,105);camera.position.fromArray(view.eye);camera.lookAt(...view.look);camera.updateMatrixWorld();
         renderTarget=new THREE.WebGLRenderTarget(size,size,{depthBuffer:true});renderTarget.texture.colorSpace=THREE.SRGBColorSpace;
         previousTarget=renderer.getRenderTarget();viewport=renderer.getViewport(new THREE.Vector4());scissor=renderer.getScissor(new THREE.Vector4());scissorTest=renderer.getScissorTest();autoClear=renderer.autoClear;
-        renderer.setRenderTarget(renderTarget);renderer.setViewport(0,0,size,size);renderer.setScissorTest(false);renderer.autoClear=true;renderer.clear();renderer.render(preview,camera);
+        renderer.setRenderTarget(renderTarget);/* The target brings its own viewport: setViewport would scale it by the screen's pixel ratio, and the picture would be cut or fall short. */renderer.autoClear=true;renderer.clear();renderer.render(preview,camera);
         const pixels=new Uint8Array(size*size*4);renderer.readRenderTargetPixels(renderTarget,0,0,size,size,pixels);const context=canvas.getContext('2d'),image=context.createImageData(size,size),stride=size*4;
         for(let row=0;row<size;row++)image.data.set(pixels.subarray(row*stride,(row+1)*stride),(size-1-row)*stride);context.putImageData(image,0,0);
       }catch(error){const context=canvas.getContext('2d');context.clearRect(0,0,size,size);caption.textContent='The lens clouds over. Choose the destination again to refocus.';console.warn('Telescope view unavailable',error)}

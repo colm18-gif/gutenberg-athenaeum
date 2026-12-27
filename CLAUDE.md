@@ -22,6 +22,11 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   interactables and lamps they registered are given back). A freed room marks its lights `userData.freed` so the light
   budget lets them go. Each gets an ambience recipe in
   `room-ambience.js` and a place in `PLACE_GROUPS` in `game.js`.
+- The Moon's sky (`moon-sky.test.cjs`, 27 December 2026): it had none, and from the outpost the impossible stair and the rocket's cabin
+  were seen hanging in the dark past its edge. `high-staircase.js` now gives it a crater wall (`moon-crater`) where the walking ends and a black
+  sky (`moon-sky`, `SKY` 36 m from its middle, nearer than either) with the stars of hall-ceiling.js's `FIGURES`, the pole overhead. The sky is
+  drawn only from the Moon and through the roof telescope (`preview`), and `sightFor` in game.js looks no further. The glass dome is all but
+  clear: lit, it filled the sky with haze. No lights added.
 - The Poe Room (`poe-room.js`, x −330, z −140) is behind a chamber door in the Gothic Parlour's west wall, under a raven on a
   bust of Pallas (`?room=poe`). A heart beats under the floor, louder near the loose board (made with game.js's `sound`, no
   file); lifting the board gives up Volume 2 of the Raven Edition, which opens at The Tell-Tale Heart (`pendingStory`).

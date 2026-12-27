@@ -214,7 +214,25 @@
     for(let i=0;i<22;i++){const a=i*2.37,r=3.5+(i*7%13),size=.35+(i%5)*.17,rock=add(new THREE.SphereGeometry(size,9,6),stone,mx+Math.cos(a)*r,size*.25,mz+Math.sin(a)*r);rock.scale.y=.34}
     for(const [dx,dz,r] of [[-8,-5,2.4],[7,-6,1.7],[-10,7,1.3],[5,8,2.1]]){const rim=add(new THREE.TorusGeometry(r,.16,7,28),stone,mx+dx,.04,mz+dz);rim.rotation.x=Math.PI/2}
     const earth=add(new THREE.SphereGeometry(2.15,24,16),new THREE.MeshStandardMaterial({color:0x326a91,emissive:0x13283a,emissiveIntensity:.5,roughness:.82}),mx-10,18,mz-22);const earthCloud=add(new THREE.TorusGeometry(1.65,.16,8,32),new THREE.MeshBasicMaterial({color:0xdce8e6,transparent:true,opacity:.62}),mx-10,18,mz-22);earthCloud.rotation.x=.72;
-    const moonDome=add(new THREE.SphereGeometry(8.2,32,16,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0x758ca0,transparent:true,opacity:.17,roughness:.12,metalness:.18,side:THREE.DoubleSide}),mx,0,mz-3);
+    // A sky and a horizon of its own (27 December 2026): with neither, the reader looked past the Moon's edge at the stair in its shaft
+    // of stars and the rocket's cabin, hanging in the dark. The outpost stands in a crater, whose wall rises where the walking ends;
+    // beyond it is a black sky, nearer than either (SKY), with the bright stars and figures of the hall's ceiling. It is drawn only
+    // from the Moon and through the telescope: from outside, its far side would be seen.
+    const SKY=36,sky=new THREE.Group();sky.name='moon-sky';root.add(sky);
+    {const black=new THREE.Mesh(new THREE.SphereGeometry(SKY,48,24),new THREE.MeshBasicMaterial({color:0x010205,side:THREE.BackSide,fog:false}));black.position.set(mx,0,mz);black.name='moon-sky-dome';sky.add(black);
+      let q=1969;const rnd=()=>(q=q*16807%2147483647)/2147483647,sets=[[],[],[],[]],put=(set,ra,dec)=>{const a=ra*Math.PI/12,d=dec*Math.PI/180,y=Math.sin(d);if(y>-.01)sets[set].push(mx+Math.cos(d)*Math.cos(a)*(SKY-1),y*(SKY-1),mz-Math.cos(d)*Math.sin(a)*(SKY-1))};
+      // The hall's catalogue is of the northern sky, so its pole stands overhead; the faint stars and the Milky Way are the library's own.
+      for(const [,stars] of window.createHallCeiling?.FIGURES||[])for(const [ra,dec,mag] of stars)put(mag<1.2?0:mag<2.4?1:2,ra,dec);
+      for(let i=0;i<900;i++)put(i%9?3:2,rnd()*24,Math.asin(rnd())*180/Math.PI);
+      for(let i=0;i<2600;i++){const l=rnd()*Math.PI*2,b=(rnd()+rnd()+rnd()-1.5)*.16,t=1.09,x=Math.cos(b)*Math.cos(l),y=Math.cos(b)*Math.sin(l)*Math.sin(t)+Math.sin(b)*Math.cos(t),z=Math.cos(b)*Math.sin(l)*Math.cos(t)-Math.sin(b)*Math.sin(t);if(y>-.01)sets[3].push(mx+x*(SKY-1),y*(SKY-1),mz+z*(SKY-1))}
+      sets.forEach((at,i)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(at,3));const p=new THREE.Points(g,new THREE.PointsMaterial({color:[0xfff6e2,0xf1f2ff,0xd9dcea,0x9ca4ba][i],size:[4,2.8,1.9,1.1][i],sizeAttenuation:false,transparent:true,opacity:[1,.95,.8,.5][i],depthWrite:false,fog:false}));p.name='moon-stars';p.raycast=()=>{};sky.add(p)})}
+    // The crater's wall, level with the floor where they meet.
+    {const round=120,rows=16,at=[],tint=[],index=[],wave=(a,k,p)=>Math.sin(a*k+p),hump=(a,n)=>{const f=n/rows,rise=Math.sin(Math.PI*Math.min(1,f*1.02))**1.5;return rise*(3.1+.7*wave(a,3,1)+.5*wave(a,7,2.4)+.3*wave(a,17,.6))+rise*.34*wave(a,29,n*1.7)*wave(a,11,n)};
+      for(let n=0;n<=rows;n++)for(let i=0;i<=round;i++){const a=i%round/round*Math.PI*2,far=17.96+n/rows*17.9;at.push(mx+Math.cos(a)*far,hump(a,n)-.004,mz+Math.sin(a)*far);const m=n<2?1:.8+.14*wave(a,23,n*2.1)*wave(a,9,n)+.06*wave(a,41,n*3);tint.push(m,m,m)}
+      for(let n=0;n<rows;n++)for(let i=0;i<round;i++){const p=n*(round+1)+i,o=p+round+1;index.push(p,p+1,o,p+1,o+1,o)}
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(at,3));g.setAttribute('color',new THREE.Float32BufferAttribute(tint,3));g.setIndex(index);g.computeVertexNormals();
+      const wall=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x8b8982,roughness:1,vertexColors:true}));wall.name='moon-crater';root.add(wall)}
+    const moonDome=add(new THREE.SphereGeometry(8.2,32,16,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0x758ca0,transparent:true,opacity:.035,roughness:.7,metalness:0,side:THREE.DoubleSide,depthWrite:false}),mx,0,mz-3);
     const moonLight=new THREE.DirectionalLight(0xc8dcff,2.8);moonLight.position.set(mx-12,22,mz-14);root.add(moonLight);const outpostLight=new THREE.PointLight(0xffcf87,12,17,2);outpostLight.position.set(mx,4,mz-3);root.add(outpostLight);
     primitiveRocket(mx,0,mz+10,'moon-rocket-return','The return projectile','Its brass plate promises to put every reader back where the staircase left them.');
     // A small riveted cabin makes launch a journey rather than a teleport. The player
@@ -344,7 +362,7 @@
       if(e>=trip.nextRumble&&burn>.05){trip.nextRumble=e+2.3;if(!playSample?.('rocketLaunch',.35+burn*.45,.82+burn*.12))sound(46,2.3,'sawtooth',.05*burn)}
     }
     function update(time,dt=.016){
-      if(slide)updateSlide(Math.min(dt,.05));const active=contains(player.pos.x,player.pos.z)||rocketTrip;if(!active)return;
+      sky.visible=onMoon(player.pos.x,player.pos.z);if(slide)updateSlide(Math.min(dt,.05));const active=contains(player.pos.x,player.pos.z)||rocketTrip;if(!active)return;
       for(const item of animatedLights)item.light.intensity=5.3+Math.sin(time*2.1+item.phase)*.8;
       summitLight.intensity=13+Math.sin(time*.7)*1.2;outpostLight.intensity=11+Math.sin(time*.8)*1.1;earth.rotation.y=time*.025;if(hallStarField)hallStarField.rotation.y=time*.004;
       if(rocketTrip){rocketTrip.elapsed+=dt;const e=rocketTrip.elapsed;cabinLight.intensity=12+(e>4&&e<20?Math.sin(e*8)*2:0);flightMotion(rocketTrip,e,time);
@@ -367,7 +385,7 @@
       const shared=new Set(Object.values(MAT));
       root.traverse(object=>{if(object.isLight)object.userData.freed=true;object.geometry?.dispose?.();for(const material of [].concat(object.material||[])){if(shared.has(material))continue;if(object.userData.type!=='book')material.map?.dispose?.();material.dispose?.()}});
       ours.clear();root=null}
-    return {floorAt,allowed,interact,update,reset,dispose,preview:()=>({root,eye:[mx,9,mz+16],look:[mx,1.4,mz-6],background:0x080d1b,fog:0x18233a,light:0xc9dbff}),board:boardRocket,noticeAllowed:()=>(!rocketTrip&&!slide)||speaking,get inFlight(){return !!rocketTrip},get sliding(){return !!slide},stairBooks:[...topBooks,...moonBooks]};
+    return {floorAt,allowed,interact,update,reset,dispose,preview:()=>{sky.visible=true;return {root,eye:[mx,9,mz+16],look:[mx,1.4,mz-6],background:0x080d1b,fog:0x18233a,light:0xc9dbff}},board:boardRocket,noticeAllowed:()=>(!rocketTrip&&!slide)||speaking,get inFlight(){return !!rocketTrip},get sliding(){return !!slide},stairBooks:[...topBooks,...moonBooks]};
     }
 
     function onMoon(x,z){return Math.hypot(x-mx,z-mz)<moonRadius+.4}
