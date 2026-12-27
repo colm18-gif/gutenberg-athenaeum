@@ -291,9 +291,16 @@ window.createResidents=function({THREE,load,lowPower=false}){
     function tick(dt,t,camera){f.shed(camera);const b=Math.max(0,Math.sin(t*1.05))**1.6,dream=((t*.043)%1)<.06?Math.sin(t*9):0,itch=((t*.029+.5)%1)<.07?Math.sin(t*11):0;
       B.body.scale.set(1+b*.022,1+b*.045,1);B.chest.scale.set(1+b*.012,1+b*.02,1);B.hips.rotation.y=-.16;B.neck.rotation.set(.02,.34+dream*.012,.1);B.head.rotation.set(-.02+dream*.02,.24,.2);B.foreL.rotation.set(0,itch*.09-.1,-Math.abs(itch)*.1);B.foreR.rotation.set(0,.12,0);B.hindL.rotation.y=.12+itch*.05;B.hindR.rotation.y=-.02}
     tick(.001,0,null);return {...f,tick}}
+  // The mountain chicken on Montserrat's verandah: his throat goes as he breathes, his skin is wet, and he turns a little to whoever comes near.
+  async function frog(group){
+    const f=creature(read(await fetched('frog')),'mountain-chicken',group,{kind:'hide',sphere:[0,.08,0,.22]}),B=f.bones,v=new THREE.Vector3();f.mesh.material.roughness=.42;let hy=0;
+    const eye=(c,S)=>{c.fillStyle='#49351a';c.fillRect(0,0,S,S);for(let i=0;i<90;i++){const a=i*2.4;c.strokeStyle=i%3?'rgba(190,146,78,.42)':'rgba(48,28,8,.5)';c.lineWidth=S*.014;c.beginPath();c.moveTo(S/2+Math.cos(a)*S*.2,S/2+Math.sin(a)*S*.17);c.lineTo(S/2+Math.cos(a)*S*(.3+.12*(i%5)/4),S/2+Math.sin(a)*S*(.3+.12*(i%5)/4));c.stroke()}c.fillStyle='#060504';c.beginPath();c.ellipse(S/2,S*.51,S*.29,S*.235,0,0,PI*2);c.fill();c.fillStyle='rgba(235,238,240,.75)';c.beginPath();c.ellipse(S*.56,S*.37,S*.045,S*.03,-.4,0,PI*2);c.fill()},balls=f.eyes(eye,.0132,[[-.0445,.1475,.088],[.0445,.1475,.088]],B.head,{turn:1.08});
+    function tick(dt,t,camera){dt=Math.min(dt,.1);const d=f.shed(camera),b=.5+.5*Math.sin(t*7.5),still=((t*.037)%1)<.2?.25:1;B.throat.scale.set(1+b*.07*still,1+b*.12*still,1+b*.05*still);B.throat.position.y=B.throat.userData.rest.y-B.head.userData.rest.y-b*.0025*still;B.body.scale.set(1+.012*Math.sin(t*1.9),1+.02*Math.sin(t*1.9),1);
+      let to=0;if(camera&&d<4){v.copy(f.seen(camera));to=clamp(Math.atan2(v.x,v.z),-.3,.3)}hy=damp(hy,to,1.2,dt);B.head.rotation.set(-.03+.015*Math.sin(t*1.9),hy,0);const shut=((t*.083)%1)<.016;for(const e of balls)e.scale.y=shut?.15:1}
+    tick(.001,0,null);return {...f,tick}}
   // The marine iguanas, all from one sculpture. list: [x, y, z, yaw, size, tint].
   async function iguanas(group,{list=[]}={}){
     const {g}=read(await fetched('iguana'));g.deleteAttribute('skinIndex');g.deleteAttribute('skinWeight');const m=temper(hide(),1,.6);m.userData.u?.worn&&(m.userData.u.worn.value=0);const mesh=new THREE.InstancedMesh(g,m,list.length),o=new THREE.Object3D(),c=new THREE.Color();
     list.forEach(([x,y,z,yaw=0,size=1,tint=0xffffff,tip=0],i)=>{o.position.set(x,y,z);o.rotation.set(tip,yaw,0,'YXZ');o.scale.setScalar(size);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,c.set(tint))});mesh.name='iguanas';mesh.raycast=()=>{};mesh.frustumCulled=false;mesh.userData.performanceDynamic=true;group.add(mesh);
     return {mesh,tick(){},dispose(){g.dispose();m.dispose();mesh.dispose()}}}
-  return {clio,kitten,librarian,crusoe,dog,goat,parrot,tortoise,sealion,iguanas,read}};
+  return {clio,kitten,librarian,crusoe,dog,goat,parrot,tortoise,sealion,frog,iguanas,read}};

@@ -534,6 +534,13 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   the potted ferns at the verandah's west end (`tone`, flute); looking there finds the mountain chicken, found for good
   (`athenaeum-montserrat-mountain-chicken`; `?mountainchicken`). Whistling frogs and the whoop are in
   `room-ambience.js` (`treefrog`, `whoop`). Built ahead while the reader stands at the shelf.
+  Made again by hand on 27 December 2026 (the owner's wish; `montserrat-house.test.cjs`) with island-camp.js's kit, the last of the islands to be: sage-green boards in a
+  painted frame, open to the rafters, turned posts, and fretwork (`fretwork`: splats, brackets and eaves cut as shapes with holes, InstancedMeshes); mahogany cases, a green
+  cloth, an iron pot on three feet, a caned rocking chair, real ferns, and bananas, hibiscus and palms beyond the rail. The view is `assets/pictures/montserrat-view.jpg`
+  (`scripts/montserrat-view.py`, by hand, several minutes), after the photograph in the room and the chart of 1869: the south only, `VIEW` degrees, as the house hides
+  the rest. `montserrat-glow.jpg` is what glows in it, laid over it again (`GLOW`) and breathing. The ground out to it is `bankY`, the same line as the script's `near`: change
+  both. The verandah's eaves are high enough that the dome shows from where a reader arrives (a test looks): keep them so. The mountain chicken is sculpted (`frog.mjs`,
+  `frog` in residents.js, after the photograph on its card). At the shelf it is built a piece a frame (`byPieces`). The simple shapes are kept only for the older test. No lights added.
 - Pitcairn Island (`pitcairn-island.js`, the square x 2600, z 900; `?room=pitcairn`, `adamstown`, `bounty`, `sailho`):
   the second bottle (the Bounty under sail for a steep green island). The square at Adamstown at dawn, open ground
   walled on its south edge above Bounty Bay: the public hall on its north side (open-fronted, white ceiling, the
@@ -1389,7 +1396,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   cones and tubes, and looked cartoony). `scripts/figures` holds the sculpture: `clio.mjs` (after her photographs) and `librarian.mjs`
   (middle-aged and not clearly a man or a woman, the owner's wish the same day, so say they, never he or she: short brown hair greying at the
   temples, spectacles, the cardigan, tweed trousers, two books) describe rounded forms tied to bones, `sculpt.mjs` finds
-  the skin, and `node scripts/figures/make.mjs [clio|librarian|kitten|crusoe|dog|goat|parrot|tortoise|sealion|iguana]` writes `assets/figures/*.bin.gz` (never edit those; after a change bump
+  the skin, and `node scripts/figures/make.mjs [clio|librarian|kitten|crusoe|dog|goat|parrot|tortoise|sealion|iguana|frog]` writes `assets/figures/*.bin.gz` (never edit those; after a change bump
   `?v=` in residents.js). game.js still builds and steers the old simple shapes, now unseen: they answer the reader's look, and all
   Clio's errands, the curl and the blink move them; residents.js reads them each frame and poses the figure (stand, sit, lap, curl,
   and a walk worked out from how far she has gone). If a file cannot be fetched, the simple shapes are shown. A still Clio sits down and

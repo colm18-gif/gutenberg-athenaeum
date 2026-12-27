@@ -3421,7 +3421,7 @@ var verneVoyages;
     // verandah on the Soufrière Hills, Equiano's freedom on the wall, and the mountain chicken among the ferns.
     var shipsInBottles=window.createShipsInBottles?.({corridor:longCorridor,THREE,scene,MAT,interactables,canvasTexture,showNotice,playSample,analytics:window.libraryAnalytics,isHolding:()=>!!selected})||null;
     if(shipsInBottles){const preBottlesInteract=interact;interact=function(){if(focus&&!selected&&shipsInBottles.interact(focus)){focus=null;ui.prompt.style.opacity=0;return}return preBottlesInteract()}}
-    var montserratRoom=window.createMontserratRoom?.({bottles:shipsInBottles,THREE,scene,MAT,player,interactables,registerSeat,canvasTexture,bookMaterial,showNotice,playSample,tone:pianoTone,showPicture:showRoomPicture,
+    var montserratRoom=window.createMontserratRoom?.({bottles:shipsInBottles,figure:isleFigure,THREE,scene,MAT,player,interactables,registerSeat,canvasTexture,bookMaterial,showNotice,playSample,tone:pianoTone,showPicture:showRoomPicture,
       findBook:id=>books.find(b=>b.id===id),arrivals:{voices:arrivalIds('montserrat-voices'),islands:arrivalIds('montserrat-islands'),travellers:arrivalIds('montserrat-travellers')},
       analytics:window.libraryAnalytics,isHolding:()=>!!selected,move:forestMove,storage:localStorage,search:location.search,placeVisitorsBook,openVisitorsBook:openRoomVisitorsBook})||null;
     if(montserratRoom){
