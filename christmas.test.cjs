@@ -83,9 +83,10 @@ function build({date,search='',stored={},callCat=null}){
 test('Clio’s stocking hangs on the chimney breast all season, and on Christmas morning there are treats in its toe, once',()=>{
   const game=fs.readFileSync('game.js','utf8'),src=fs.readFileSync('christmas.js','utf8');
   // Beside the hall's fire, on its stone face, clear of the opening, low enough for a cat.
-  assert.match(game,/addBox\(8,5,1\.2,MAT\.stone,-13,2\.5,-28\.8\);box\(4\.8,3\.1,1\.25,MAT\.black,-13,1\.65,-28\.1\)/,'the fireplace is where the stocking expects it');
+  assert.match(game,/for\(const x of \[-16\.05,-9\.95\]\)box\(1\.9,5,1\.2,hallWall,x,2\.5,-28\.8\)/,'the breast is where the stocking expects it');
+  assert.match(game,/box\(\.64,\.3,\.4,paleStone,-13\+s\*2\.35,/,'and so is the stone frame, whose foot reaches to -15.67');
   const [x,y,z]=src.match(/const STOCKING=\{x:(-?[\d.]+),y:(-?[\d.]+),z:(-?[\d.]+)\}/).slice(1).map(Number);
-  assert.ok(x<-15.4-.2&&x>-17+.2,'on the stone, west of the opening');assert.ok(Math.abs(z-(-28.2))<.08,'against the stone face');assert.ok(y<1.6,'low enough for Clio');
+  assert.ok(x<-15.67-.25&&x>-17+.2,'on the stone, west of the frame');assert.ok(Math.abs(z-(-28.2))<.08,'against the stone face');assert.ok(y<1.6,'low enough for Clio');
   const early=build({date:new Date(2026,11,5)});assert.ok(!early.c.stocking.full&&!early.c.stocking.waiting,'empty until Christmas morning');
   const part=h=>h.interactables.find(o=>o.userData.type==='christmas-stocking');assert.ok(part(early));
   early.c.interact(part(early));assert.match(early.notices.at(-1),/empty until Christmas morning/);

@@ -14,8 +14,10 @@
   const OUT='\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}';
   const BRICK=1,BARK=2,ASH=3,IRON=4;
 
-  window.createHearthFire=function({THREE,own=v=>v,parent,x=0,y=0,z=0,width=1.8,height=1.53,depth=.6}){
-    const group=new THREE.Group();group.name='hearth-fire';group.position.set(x,y,z);parent.add(group);
+  window.createHearthFire=function({THREE,own=v=>v,parent,x=0,y=0,z=0,width=1.8,height=1.53,depth=.6,scale=1}){
+    // `scale` makes the logs and flames larger for a great hearth; the bricks stay the size bricks are.
+    width/=scale;height/=scale;depth/=scale;
+    const group=new THREE.Group();group.name='hearth-fire';group.position.set(x,y,z);group.scale.setScalar(scale);parent.add(group);
     const time={value:3},glow={value:1};
     let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 
@@ -60,15 +62,15 @@
       grid(12,8,IRON,(u,v)=>{const g=u*TAU,h=v*Math.PI;return [X-Math.cos(g)*Math.sin(h)*.036,.37-Math.cos(h)*.036,mid+.24+Math.sin(g)*Math.sin(h)*.036]});
     }
     const solid=own(new THREE.BufferGeometry());solid.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));solid.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));solid.setAttribute('about',new THREE.Float32BufferAttribute(about,2));solid.setIndex(index);
-    const stuff=own(new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{uTime:time,uGlow:glow,uFire:{value:new THREE.Vector3(0,.42,mid)},uTop:{value:height}},
+    const stuff=own(new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{uTime:time,uGlow:glow,uFire:{value:new THREE.Vector3(0,.42,mid)},uTop:{value:height},uScale:{value:scale}},
       vertexShader:'attribute vec2 about;varying vec3 vP,vN;varying vec2 vA;void main(){vP=position;vN=normal;vA=about;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader:`uniform float uTime,uGlow,uTop;uniform vec3 uFire;varying vec3 vP,vN;varying vec2 vA;${NOISE}
+      fragmentShader:`uniform float uTime,uGlow,uTop,uScale;uniform vec3 uFire;varying vec3 vP,vN;varying vec2 vA;${NOISE}
         void main(){
           float kind=floor(vA.x+.5),heat=vA.y,rough=fbm(vP.xy*26.+vP.z*31.);vec3 n=normalize(vN),col,burn=vec3(0.);
           vec3 to=uFire-vP;float far=length(to);
           if(kind<1.5){
             // brick, laid in courses, blackened up the middle where the smoke goes
-            float across=abs(n.z)>.9?vP.x:vP.z*1.12;vec2 b=vec2(across/.215,vP.y/.072);b.x+=mod(floor(b.y),2.)*.5;vec2 f=fract(b),c=floor(b);
+            float across=abs(n.z)>.9?vP.x:vP.z*1.12;vec2 b=uScale*vec2(across/.215,vP.y/.072);b.x+=mod(floor(b.y),2.)*.5;vec2 f=fract(b),c=floor(b);
             float joint=smoothstep(.0,.045,min(f.x,1.-f.x)*1.)*smoothstep(.0,.13,min(f.y,1.-f.y));
             col=mix(vec3(.2,.17,.14),mix(vec3(.33,.13,.075),vec3(.44,.21,.12),hash(c)),joint)*(.7+.5*rough);
             float soot=smoothstep(.75,.1,abs(vP.x)+.16*(noise(vP.xy*5.)-.5)-vP.y*.22)*smoothstep(-.1,.7,vP.y);col*=1.-.86*soot;

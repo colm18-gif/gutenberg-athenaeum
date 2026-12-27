@@ -21,3 +21,10 @@ test('the Evening Room burns it, clear of the rail on the wall behind, and has n
   const depth=+room.match(/hearthFire\?\.\(\{[^}]*depth:([\d.]+)/)[1];/* the breast's face is .8 m from the wall's middle, the rail's .215 */assert.ok(depth<.8-.215-.01);
   assert.doesNotMatch(room.slice(room.indexOf('function buildRoom')),/ConeGeometry/);
 });
+
+test('the Grand Hall burns a larger one, whole within its opening, with no cones',()=>{
+  const game=fs.readFileSync('game.js','utf8'),line=game.split('\n').find(l=>l.includes('mainHearth=window.createHearthFire(')),n=k=>+line.match(new RegExp(`createHearthFire\\(\\{[^}]*\\b${k}:(-?[\\d.]+)`))[1];
+  const o=Object.fromEntries(['x','y','z','width','height','depth','scale'].map(k=>[k,n(k)])),{parent}=fire(o);parent.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(parent);
+  assert.ok(Math.abs(b.max.x-b.min.x-4.2)<.02,'as wide as the opening');assert.ok(b.max.y<2.9,'under the lintel: above it, the bare stone showed');assert.ok(b.min.z>-29.4,'inside the breast');assert.ok(b.max.z<-28.1);
+  assert.match(line,/collider\(-13,-28,8,2\)/,'and nobody walks into it');assert.match(game,/mainHearth\.update\(t,reducedMotion\)/);
+});
