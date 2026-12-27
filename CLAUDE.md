@@ -2053,6 +2053,15 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   spares a rebuild when it first does. And while a wing's great books are shut, what is on their far side is not drawn (`unseenFrom` in game.js,
   `unseen` in the batcher), whatever it is made of; it is back in the frame the covers start to part. Things drawn, as counted before and after:
   the hall from the rug about 770 to 440, from the fire 1,040 to 515, the Restricted Catalogue looking back through the wing 1,170 to 250.
+  Phones found slow in the hall, at the bottles' shelf and on the islands (27 December 2026, the owner's word; `light-load.test.cjs`). Four faults:
+  a sculpted figure settled its shells only while its room was awake, so the attic's kitten was drawn with its whole coat in every frame
+  everywhere (90,000 triangles): `coat` in residents.js now settles them as it is drawn, for whoever looks, and every figure is culled.
+  static-batching.js sorted still pieces by where they are measured from, and merged those of rooms kilometres apart into one that was never
+  out of the picture: it goes by the middle of their shape (`middle`). Each island's sun lit the whole library, and every shader was built again
+  as each came: there is now one sun only, the library's `moon`, lent for the frame to the sun the reader is under (`lendMoon`; a light is known
+  by its target within 45 m, or by `userData.shines`), so a new island may still have a DirectionalLight of its own. And the shelf made all
+  eight islands at once: only the one whose bottle is looked at (`wants` in ships-in-bottles.js, after `DWELL`). Triangles drawn, before and
+  after: the hall by the subway 229,000 to 53,000, the shelf 193,000 to 21,000, Pitcairn 334,000 to 182,000.
 - Taps are answered first (Cloudflare showed slow taps on phones, November 2026): for 300 ms after a tap, click or
   non-movement key (`heavyWorkWaits` in game.js) work that can wait holds off, and at most one room is built ahead of
   the reader per frame. A room that preloads near its door asks first: `if(inside||near&&(root||window.libraryMayBuild?.()!==false))activate()`

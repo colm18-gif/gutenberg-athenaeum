@@ -117,7 +117,7 @@ test('static pieces are batched per material without breaking collision rays or 
   assert.match(game,/window\.createStaticBatcher\?\.\(\{THREE,scene,exclusions:\(\)=>interactables,changeStamp:sceneStamp,shared:/);
   assert.match(batching,/if\(stamp===undefined\|\|stamp!==lastStamp\)\{lastStamp=stamp;scansLeft=3\}if\(scansLeft>0\)\{scansLeft--;startScan\(\);/,'the scene is only walked after it changes');
   assert.match(game,/if\(warmingShaders\|\|stamp===warmedStamp\)return;/,'shader warm-up also waits for a change');
-  assert.match(game,/staticBatcher\?\.update\(dt,heavyWorkWaits\(\)\);if\(detailCulling\)staticBatcher\?\.updateDetail\(camera,camera\.getWorldPosition\(detailEye\)\);if\(visual\)/,'the batch check runs right before rendering, so a moved piece is never drawn stale');
+  assert.match(game,/staticBatcher\?\.update\(dt,heavyWorkWaits\(\)\);if\(detailCulling\)staticBatcher\?\.updateDetail\(camera,camera\.getWorldPosition\(detailEye\)\);const lent=lendMoon\(\);if\(visual\)/,'the batch check runs right before rendering, so a moved piece is never drawn stale');
   // Originals must stay raycastable: hide them from the camera only, never via layers or visibility.
   assert.match(batching,/function hide\(mesh\)\{mesh\.boundingSphere=hiddenSphere;mesh\.updateMatrix\(\);mesh\.matrixAutoUpdate=false\}/);
   assert.doesNotMatch(batching,/layers\.mask=|\.visible=false/);
@@ -208,7 +208,7 @@ test('shader error checks, which stall the first frames, run only with ?debug',(
 
 test('a lamp added anywhere is budgeted before the next frame, so the lamp count never jumps',()=>{
   assert.match(game,/THREE\.Object3D\.prototype\.add=function\(\.\.\.objects\)\{if\(!lampsAdded&&objects\.some\(holdsLight\)\)lampsAdded=true;return add\.apply\(this,objects\)\}/);
-  assert.match(game,/if\(lampsAdded\)\{lampsAdded=false;refreshBudgetLights\.stamp=null;budgetRefreshTimer=0;applyLightBudget\(\)\}staticBatcher\?\.update\(dt,heavyWorkWaits\(\)\);if\(detailCulling\)staticBatcher\?\.updateDetail\(camera,camera\.getWorldPosition\(detailEye\)\);if\(visual\)/);
+  assert.match(game,/if\(lampsAdded\)\{lampsAdded=false;refreshBudgetLights\.stamp=null;budgetRefreshTimer=0;applyLightBudget\(\)\}staticBatcher\?\.update\(dt,heavyWorkWaits\(\)\);if\(detailCulling\)staticBatcher\?\.updateDetail\(camera,camera\.getWorldPosition\(detailEye\)\);const lent=lendMoon\(\);if\(visual\)/);
 });
 
 test('shared wood and leather keep one shader while their textures load',()=>{

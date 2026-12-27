@@ -11,9 +11,9 @@
   // 3.5 m and its bottles and cradles are made a little smaller (SCALE) to lie end to end without touching. A second
   // tier below (28 November 2026, for the Galápagos, the seventh) takes six more; its cradles are made only as its
   // bottles come, so it never shows an empty one.
-  const SLOTS=6,TIERS=2,SCALE=.9;
+  const SLOTS=6,TIERS=2,SCALE=.9,DWELL=300;
   window.createShipsInBottles=function(options){
-    const {THREE,scene,MAT,interactables,canvasTexture,showNotice,playSample,analytics,corridor=null,isHolding=()=>false}=options;
+    const {THREE,scene,MAT,interactables,canvasTexture,showNotice,playSample,analytics,corridor=null,isHolding=()=>false,focused=()=>null,now=()=>performance.now()}=options;
     const room=corridor?.room||{cx:1700,cz:0,w:5,d:24,h:5.2};
     const BAY={side:'east',bay:corridor?.bottleBay?.bay??3,x:room.cx+room.w/2-.32,z:corridor?.bayZ?.(corridor?.bottleBay?.bay??3)??-2,yaw:-Math.PI/2};
     const SHELF={y:1.32,length:3.5,depth:.3},LOWER={y:.72};
@@ -89,6 +89,10 @@
       // The shelf faces west, so its length runs north to south: a slot's place along it is a step in z.
       const b=bottles.find(x=>x.key===key),along=b?slotX(b.slot):0,p=corridor?.standBefore?.({x:BAY.x,z:BAY.z+along,yaw:BAY.yaw},1.6);
       return p?{...p,yaw:p.yaw+Math.PI}:{x:BAY.x-1.6,z:BAY.z+along,yaw:BAY.yaw}}
+    // Only the island whose bottle the reader is looking at is made ahead, once they have looked for a moment. Until 27 December
+    // 2026 everyone at the shelf had all eight made at once, and kept, which stalled a phone for as long as they stood there.
+    let looked=null,since=0;
+    function wants(key){const data=focused(),at=data?.type==='bottle'?data.key:null;if(at!==looked){looked=at;since=now()}return looked===key&&now()-since>DWELL}
     function interact(object){
       const data=object?.userData;if(!data||(data.type!=='bottle'&&data.type!=='bottle-card'))return false;
       if(data.type==='bottle-card'){showNotice(`${data.title}: ${data.author}`,9);return true}
@@ -97,6 +101,6 @@
       playSample?.('pageTurn',.35,.6);analytics?.track('Room Explored',{room:'ships-in-bottles',bottle:b.key});b.spec.enter();return true}
 
     build();
-    return {add:addBottle,interact,standBefore,bay:BAY,slots:SLOTS,tiers:TIERS,scale:SCALE,shelf:SHELF,lower:LOWER,slotX,slotY,get bottles(){return bottles.map(b=>({key:b.key,slot:b.slot,title:b.spec.title}))},card:CARD};
+    return {add:addBottle,interact,wants,standBefore,bay:BAY,slots:SLOTS,tiers:TIERS,scale:SCALE,shelf:SHELF,lower:LOWER,slotX,slotY,get bottles(){return bottles.map(b=>({key:b.key,slot:b.slot,title:b.spec.title}))},card:CARD};
   };
 })();
