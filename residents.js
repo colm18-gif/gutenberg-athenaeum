@@ -6,7 +6,7 @@
 window.createResidents=function({THREE,load,lowPower=false}){
   const {MathUtils:{damp,clamp,lerp}}=THREE,PI=Math.PI;
   const kept=new Map(),fetched=name=>{if(!kept.has(name))kept.set(name,load(name).catch(e=>{kept.delete(name);throw e}));return kept.get(name)};
-  load=load||(async name=>{const r=await fetch(`assets/figures/${name}.bin.gz?v=5`);if(!r.ok)throw Error(`${name}: ${r.status}`);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()});
+  load=load||(async name=>{const r=await fetch(`assets/figures/${name}.bin.gz?v=6`);if(!r.ok)throw Error(`${name}: ${r.status}`);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()});
   function read(buffer){
     const len=new DataView(buffer).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,4,len))),n=h.n,B=new Uint8Array(buffer,4+len);let o=0;
     const words=m=>{const a=new Uint32Array(m);let v=0;for(let i=0;i<m;i++){v=(v+B[o+i]+(B[o+m+i]<<8))&65535;a[i]=v}o+=m*2;return a},bytes=()=>{const a=B.subarray(o,o+n);o+=n;return a};
@@ -23,17 +23,20 @@ window.createResidents=function({THREE,load,lowPower=false}){
   const NOISE=`float hsh(vec3 p){p=fract(p*.3183099+vec3(.71,.113,.419));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
     float nse(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hsh(i),hsh(i+vec3(1,0,0)),f.x),mix(hsh(i+vec3(0,1,0)),hsh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hsh(i+vec3(0,0,1)),hsh(i+vec3(1,0,1)),f.x),mix(hsh(i+vec3(0,1,1)),hsh(i+vec3(1,1,1)),f.x),f.y),f.z);}`;
   function finish(kind,shells){
-    const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:kind==='fur'?.88:.9}),u={shells:{value:1},long:{value:.075}};m.userData.u=u;m.customProgramCacheKey=()=>'resident-'+kind;
-    m.onBeforeCompile=s=>{s.uniforms.shells=u.shells;s.uniforms.furLong=u.long;
+    const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:kind==='fur'?.88:.9}),u={shells:{value:1},long:{value:.075},fine:{value:1}/* how fine the hairs are: more for a small figure */};m.userData.u=u;m.customProgramCacheKey=()=>'resident-'+kind;
+    m.onBeforeCompile=s=>{s.uniforms.shells=u.shells;s.uniforms.furLong=u.long;s.uniforms.fine=u.fine;
       s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 fur;attribute vec3 comb;varying vec3 vRest;varying vec3 vComb;varying vec2 vFur;varying float vLay;uniform float shells;uniform float furLong;');
       s.vertexShader=s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
         vRest=position;vComb=comb;vFur=vec2(fur.x/255.,fur.y);vLay=shells>1.?float(gl_InstanceID)/(shells-1.):0.;
         ${kind==='fur'?`vec3 lie=comb-normal*dot(comb,normal);lie/=max(length(lie),.001);vec3 lift=normalize(normal*(1.-.55*vLay)+lie*(.35+.95*vLay));transformed+=lift*furLong*vFur.x*(shells>1.?vLay:.4);`:''}`);
-      s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vRest;varying vec3 vComb;varying vec2 vFur;varying float vLay;uniform float shells;\n${NOISE}`);
+      s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vRest;varying vec3 vComb;varying vec2 vFur;varying float vLay;uniform float shells;uniform float fine;\n${NOISE}`);
       s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',kind==='fur'?`#include <color_fragment>
-        vec3 cd=normalize(vComb+vec3(1e-4));vec3 q=vRest-cd*dot(vRest,cd)*.86;float strand=nse(q*vec3(190.))*.62+nse(q*vec3(390.)+7.)*.38;float lock=nse((vRest-cd*dot(vRest,cd)*.6)*24.);
+        vec3 cd=normalize(vComb+vec3(1e-4));vec3 hr=vRest*fine;vec3 q=hr-cd*dot(hr,cd)*.86;float strand=nse(q*vec3(190.))*.62+nse(q*vec3(390.)+7.)*.38;float lock=nse((hr-cd*dot(hr,cd)*.6)*24.);
         float hairy=smoothstep(.02,.12,vFur.x);if(vLay>0.&&(vFur.x<.015||strand*.86+lock*.3<vLay*.86+.12))discard;
-        float depth=shells>1.?mix(1.,mix(.36,1.18,pow(vLay,.8)),hairy):1.;float far=clamp(length(fwidth(vRest))*130.-.25,0.,1.);strand=mix(strand,.52,far);/* too far to tell the hairs apart: no speckle */diffuseColor.rgb*=mix(depth,mix(1.,.86,hairy),far*.6)*mix(1.,.62+.62*strand+.25*(lock-.5),hairy);`
+        float depth=shells>1.?mix(1.,mix(.36,1.18,pow(vLay,.8)),hairy):1.;float far=clamp(length(fwidth(hr))*130.-.25,0.,1.);strand=mix(strand,.52,far);/* too far to tell the hairs apart: no speckle */diffuseColor.rgb*=mix(depth,mix(1.,.86,hairy),far*.6)*mix(1.,.62+.62*strand+.25*(lock-.5),hairy);
+        if(vFur.y>8.5&&vFur.y<9.5){// the White Rabbit's waistcoat: a wool check
+          vec3 R=vRest;float a=atan(R.x,R.y-.165)*.078,near=clamp(1.6-length(fwidth(R))*420.,0.,1.);vec2 g=abs(fract(vec2(a,R.z)/.021)-.5)*2.,h=abs(fract(vec2(a,R.z)/.021+.5)-.5)*2.;float line=max(smoothstep(.8,.86,g.x),smoothstep(.8,.86,g.y)),fine=max(smoothstep(.93,.97,h.x),smoothstep(.93,.97,h.y));
+          diffuseColor.rgb*=mix(1.,.46,line*near)*mix(1.,.8+.4*abs(fract((a+R.z)*420.)-.5)*2.,near);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.3,.2,.09),fine*.55*near);}`
       :`#include <color_fragment>
         float k=vFur.y+.1;vec3 R=vRest;
         if(k>2.&&k<3.&&R.y<.768||k>3.&&k<4.&&R.y<.062)discard;
@@ -299,6 +302,28 @@ window.createResidents=function({THREE,load,lowPower=false}){
     function tick(dt,t,camera){f.shed(camera);const b=Math.max(0,Math.sin(t*1.05))**1.6,dream=((t*.043)%1)<.06?Math.sin(t*9):0,itch=((t*.029+.5)%1)<.07?Math.sin(t*11):0;
       B.body.scale.set(1+b*.022,1+b*.045,1);B.chest.scale.set(1+b*.012,1+b*.02,1);B.hips.rotation.y=-.16;B.neck.rotation.set(.02,.34+dream*.012,.1);B.head.rotation.set(-.02+dream*.02,.24,.2);B.foreL.rotation.set(0,itch*.09-.1,-Math.abs(itch)*.1);B.foreR.rotation.set(0,.12,0);B.hindL.rotation.y=.12+itch*.05;B.hindR.rotation.y=-.02}
     tick(.001,0,null);return {...f,tick}}
+  // The White Rabbit of the Grand Hall, who is only ever seen running. game.js moves the old shapes (facing +x) and hops them along by the
+  // clock, `HOP` hops to a second and in the air between; this keeps step with it. `at(t)` is where he is in a bound: 0 as he lands.
+  const HOP=11/PI;
+  async function rabbit(group,{size=1.8}={}){
+    const f=creature(read(await fetched('rabbit')),'white-rabbit',group,{fur:.02,near:2.6,most:6,sphere:[0,.2,0,.42]}),B=f.bones;f.mesh.scale.setScalar(size);f.mesh.rotation.y=PI/2;f.mesh.material.userData.u.fine.value=2.4;
+    f.eyes((c,S)=>{const g=c.createRadialGradient(S/2,S/2,S*.05,S/2,S/2,S*.5);g.addColorStop(0,'#4a1218');g.addColorStop(.36,'#6a1c24');g.addColorStop(.46,'#d08a8c');g.addColorStop(1,'#b8686c');c.fillStyle=g;c.fillRect(0,0,S,S);c.fillStyle='rgba(255,245,240,.9)';c.beginPath();c.arc(S*.6,S*.36,S*.06,0,PI*2);c.fill()},.0092,[[-.0335,.2835,.2065],[.0335,.2835,.2065]],B.head,{turn:1.2});
+    // the watch's face, to the outside
+    const face=new THREE.CircleGeometry(.0165,20),dial=iris((c,S)=>{c.fillStyle='#e8dfc8';c.fillRect(0,0,S,S);c.strokeStyle=c.fillStyle='#1c1712';c.lineWidth=S*.03;for(let i=0;i<12;i++){const a=i*PI/6;c.beginPath();c.moveTo(S/2+Math.cos(a)*S*.36,S/2+Math.sin(a)*S*.36);c.lineTo(S/2+Math.cos(a)*S*.45,S/2+Math.sin(a)*S*.45);c.stroke()}c.lineWidth=S*.045;c.beginPath();c.moveTo(S*.5,S*.16);c.lineTo(S/2,S/2);c.lineTo(S*.42,S*.24);c.stroke()},64),dialM=temper(new THREE.MeshStandardMaterial({map:dial,roughness:.4}),1,.6),d=small(face,dialM,local(B.watch,[.1005,.102,.045]),B.watch);d.rotation.y=PI/2;
+    const w=[];for(const s of [-1,1])for(let i=0;i<5;i++)for(let k=0;k<4;k++)for(const e of [k/4,(k+1)/4])w.push(s*(.016+.055*e),.246-.004*(i%3)+(.012-.006*i)*e*1.6-.012*e*e,.251-.004*i-(.012+.006*i)*e);const wg=new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(w,3)),wm=new THREE.LineBasicMaterial({color:0xf0ece2,transparent:true,opacity:.3}),wl=new THREE.LineSegments(wg,wm);wl.position.set(-B.head.userData.rest.x,-B.head.userData.rest.y,-B.head.userData.rest.z);wl.raycast=()=>{};wl.userData.performanceDynamic=true;B.head.add(wl);
+    const last=group.position.clone();let go=0,face0=group.rotation.y,lean=0;
+    function tick(dt,t,camera){dt=Math.min(dt,.1);f.shed(camera);const moved=Math.hypot(group.position.x-last.x,group.position.z-last.z);last.copy(group.position);go=damp(go,dt>0&&moved/dt>.4?1:0,9,dt);
+      let turned=group.rotation.y-face0;face0=group.rotation.y;turned=Math.atan2(Math.sin(turned),Math.cos(turned));lean=damp(lean,dt>0?clamp(turned/dt*.12,-.3,.3):0,6,dt);
+      const u=((t*HOP)%1+1)%1,c=k=>Math.cos((u-k)*PI*2);pose(u,c,go,t);f.mesh.rotation.z=-lean*go}
+    // A bound: he lands on his forefeet, his back rounds and his hind feet come through past them; then he drives off and is stretched out in the air.
+    function pose(u,c,go,t){const tuck=(.5+.5*c(.02))*go,reach=(.5+.5*c(.42))*go,b=Math.sin(t*5)*(1-go);
+      B.body.rotation.x=(.1*c(.8))*go;B.loin.rotation.x=-.42*tuck+.2*reach;B.chest.rotation.x=.24*tuck-.12*reach;B.neck.rotation.x=-.05-.12*tuck+.42*reach;B.head.rotation.x=.08*tuck-.32*reach;
+      for(const [n,s] of [['L',.03],['R',-.03]]){const fore=c(.62+s)*go;
+        B['arm'+n].rotation.x=-1.0*fore-.12*go;B['fore'+n].rotation.x=(.25-.6*c(.5+s))*go;B['paw'+n].rotation.x=(.35-.5*c(.75+s))*go;
+        const back=(.5+.5*c(.4+s*.6))*go;B['thigh'+n].rotation.x=.95*back-.45*tuck;B['shin'+n].rotation.x=.4*back-.25*tuck;B['foot'+n].rotation.x=1.0*back+.3*tuck;
+        const e=(n==='L'?1:-1);B['ear'+n].rotation.set(-.62*go-.16*c(.2+s)*go+(1-go)*.05*Math.sin(t*1.3+e),0,e*(.05*go));B['tip'+n].rotation.x=-.2*go-.2*c(.38+s)*go}
+      B.tail.rotation.x=.25*c(.1)*go;B.chest.scale.setScalar(1+b*.012);B.watch.rotation.set((1.0+.42*c(.3))*go,0,(.28+.16*c(.1))*go)}
+    tick(.001,0,null);return {...f,pose:(u,t=0)=>pose(u,k=>Math.cos((u-k)*PI*2),1,t),tick,dispose(){f.dispose();for(const o of [face,dial,dialM,wg,wm])o.dispose()}}}
   // The mountain chicken on Montserrat's verandah: his throat goes as he breathes, his skin is wet, and he turns a little to whoever comes near.
   async function frog(group){
     const f=creature(read(await fetched('frog')),'mountain-chicken',group,{kind:'hide',sphere:[0,.08,0,.22]}),B=f.bones,v=new THREE.Vector3();f.mesh.material.roughness=.42;let hy=0;
@@ -316,4 +341,4 @@ window.createResidents=function({THREE,load,lowPower=false}){
     const {g}=read(await fetched(kind));for(const k of ['skinIndex','skinWeight','fur','comb'])g.deleteAttribute(k);const mesh=new THREE.InstancedMesh(g,material,list.length),o=new THREE.Object3D(),c=new THREE.Color();
     list.forEach(([x,y,z,yaw=0,size=1,light=1],i)=>{o.position.set(x,y-.02,z);o.rotation.set(0,yaw,0);o.scale.setScalar(size);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,c.setRGB(light,light,light))});mesh.computeBoundingSphere();mesh.name='flock';mesh.raycast=()=>{};mesh.userData.performanceDynamic=true;group.add(mesh);
     return {mesh,tick(){},dispose(){g.dispose();mesh.dispose()}}}
-  return {flock,clio,kitten,librarian,crusoe,dog,goat,parrot,tortoise,sealion,frog,iguanas,read}};
+  return {flock,clio,kitten,librarian,crusoe,dog,goat,parrot,tortoise,sealion,frog,rabbit,iguanas,read}};
