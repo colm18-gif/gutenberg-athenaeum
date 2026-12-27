@@ -1,18 +1,11 @@
-# The Faroe Islands: the middle of Tórshavn, in smaller pieces, and more of the places' own pages (27 December 2026).
-page https://api.openstreetmap.org/api/0.6/map.json?bbox=-6.79,61.93,-6.73,61.99
-page https://api.openstreetmap.org/api/0.6/map.json?bbox=-6.79,61.985,-6.765,62.0
-page https://api.openstreetmap.org/api/0.6/map.json?bbox=-6.79,62.0,-6.765,62.01
-page https://api.openstreetmap.org/api/0.6/map.json?bbox=-6.79,62.01,-6.765,62.02
-page https://en.wikipedia.org/wiki/Magnus_Cathedral
-page https://en.wikipedia.org/wiki/Faroe_sheep
-page https://en.wikipedia.org/wiki/Eurasian_oystercatcher
-page https://en.wikipedia.org/wiki/National_symbols_of_the_Faroe_Islands
-page https://en.wikipedia.org/wiki/L%C3%B8gting
-page https://en.wikipedia.org/wiki/Nordic_House_in_the_Faroe_Islands
-page https://en.wikipedia.org/wiki/Skansin
-page https://en.wikipedia.org/wiki/N%C3%B3lsoy
-page https://en.wikipedia.org/wiki/Sverre_of_Norway
-page https://www.faroeislands.fo/arts-culture/
-page https://visittorshavn.fo/hiking/
-page https://www.visitfaroeislands.com/en/whatson/hiking
-page https://en.wikipedia.org/wiki/Hiking_in_the_Faroe_Islands
+# The old footpath from Tórshavn to Kirkjubøur, and what stands beside it (27 December 2026).
+page https://visitfaroeislands.com/en/whatson/hiking/hike/torshavn-kirkjubour0?lang=en
+page https://visitfaroeislands.com/en/whatson/hiking/hike/argir-kirkjubour?lang=en
+page https://visitfaroeislands.com/en/whatson/places/place/kongavardi1
+page https://visitfaroeislands.com/en/whatson/places/place/likhus1?lang=en
+page https://trap.fo/en/culture/likhus/
+page https://trap.fo/en/the-islands-towns-and-settlements/streymoy/velbastadur/
+page https://en.wikipedia.org/wiki/Velbasta%C3%B0ur
+page https://visitfaroeislands.com/en/whatson/places/place/reynsmulalag
+page https://www.visittorshavn.fo/?p=3719
+page https://www.visittorshavn.fo/?p=3716
