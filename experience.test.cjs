@@ -343,11 +343,11 @@ test('the number-pad arrows (8, 4, 6, 2) walk and turn, with Num Lock on or off,
 
 test('moving the mouse looks around unless the reader chooses, in Settings, to keep the arrow and drag',()=>{
   const game=fs.readFileSync('game.js','utf8'),html=fs.readFileSync('index.html','utf8');
-  assert.match(game,/function requestLookLock\(\)\{renderer\.domElement\.focus\(\);if\(touchMode\|\|!mouseLook\)return;/,'pointer lock unless the arrow is chosen');
+  assert.match(game,/function requestLookLock\(quiet=false\)\{renderer\.domElement\.focus\(\);if\(touchMode\|\|!mouseLook\)return;/,'pointer lock unless the arrow is chosen');
   assert.match(game,/mouseLook=localStorage\.getItem\('athenaeum-mouse-arrow'\)!=='1'/,'mouse-look by default');assert.match(game,/localStorage\.setItem\('athenaeum-mouse-arrow',mouseLook\?'0':'1'\)/);
   assert.match(html,/<input id="mouseLook" type="checkbox">/);
   assert.match(game,/c\.style\.cursor=gameActive\(\)&&pickAt\(e\.clientX,e\.clientY\)\?'pointer':''/,'a hand over what a click would take');
-  assert.match(game,/text:key\(mouseLook\?'Something fell\. Go and see: click the view, look with the mouse, walk with the arrow keys, and click the book\.':'Something fell\. Go and see: drag to look/,'and the first-visit tour says so');
+  assert.match(game,/text:key\(mouseLook\?'Something fell\. Go and see: look with the mouse, walk with the arrow keys, and click the book\.':'Something fell\. Go and see: drag to look/,'and the first-visit tour says so');
 });
 
 test('the space under the gallery is the hall floor for a reader on the ground, with a cupboard under the stairs in its corner',()=>{

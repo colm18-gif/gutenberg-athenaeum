@@ -1751,7 +1751,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   quickly and suddenly): the mouse's reports are gathered and `turnByMouse` in game.js turns the view by them a frame at a
   time, about 30% slower than before. A false jump while the pointer is held, the first reports as it is taken, and most of
   what was moved while a frame stalled are let go, so the view never whips round. A drag let go of outside the window ends.
-  Settings has How fast the view turns (`#lookSpeed`, 25 to 250%, `athenaeum-look-speed`), for mouse, touch and controller.
+  No click is needed first (28 December 2026, the owner's wish):
+  browsers give a page the pointer only within a few seconds of a click or key, and the click on Enter is past once the library has loaded, so until it is held the view
+  follows the arrow (`mayFollow` in game.js) and the first walking key takes it. Settings has How fast the view turns (`#lookSpeed`, 25 to 250%, `athenaeum-look-speed`), for mouse, touch and controller.
 - Every chair, sofa and bench is one of the library's seats: build it with `chair()`/`sofa()`/`bench()` in game.js, or
   pass `registerSeat` into a room module and call it (with `bookIds`, an array of that room's books' numbers, not a function; push the parts
   onto the room's list so they are freed with it). `?debug` exposes `__athenaeum.seats`.
