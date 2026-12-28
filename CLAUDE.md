@@ -1734,6 +1734,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   2026). Full screen is the pause menu's button and F (hidden where the browser cannot). Controllers use the
   Gamepad API's standard layout, polled only while one is connected: `padMoveX`/`padMoveY` walk as the touch stick
   does, the right stick looks, and when the reader is not walking the d-pad and A steer the topmost open panel (`PANELS`).
+- About the library (`#about` in `index.html`, `openAbout` in game.js, `about.test.cjs`, 28 December 2026, the owner's wish): a card in the pause menu, above
+  Support the library, says what it is, that it was made by an Irish librarian (the owner's words: no name there) and where its things come from; its number of books
+  must match the catalogue's. The sound on/off switch it took the place of is now first in Settings (`#soundOn`), the only one a phone has.
 - Looking with the mouse (`mouse-look.js`, `mouse-look.test.cjs`, 22 December 2026, the owner's wish: the view could pan
   quickly and suddenly): the mouse's reports are gathered and `turnByMouse` in game.js turns the view by them a frame at a
   time, about 30% slower than before. A false jump while the pointer is held, the first reports as it is taken, and most of
