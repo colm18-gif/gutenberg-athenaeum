@@ -302,6 +302,7 @@
       polish:{beds:[['fire',.05],['air',.03]],ticks:[[1.2,'tock',.03]],events:[['rustle',.9,.035],['creak',.5,.035]]},
       'international-wing':{beds:[['air',.03]],events:[['rustle',1.3,.04],['creak',.4,.035]]},
       boathouse:{beds:[['waves',.08],['air',.03]],events:[['creak',1.4,.06],['drip',3,.035]]},
+      'crusoe-grotto':{beds:[['air',.03],['rumble',.03]],events:[['drip',2.6,.05]]},
       'crusoe-island':{beds:[['waves',.08],['wind',.05],['pebbles',.3]],events:[['gull',1.4,.05],['bird',2.5,.04]]},
       'librarian-snug':{beds:[['air',.025]],ticks:[[1,'tick',.04]],events:[['rustle',2.2,.04]]},
       'librarian-office':{beds:[['air',.04]],ticks:[[1,'tick',.06]],events:[['scratch',2.5,.05],['rustle',1.5,.04]]},

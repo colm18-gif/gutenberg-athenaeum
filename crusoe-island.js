@@ -6,19 +6,26 @@
 // the island when the reader steps into the boathouse, and all of it is freed a while after they leave. It
 // adds no lamps of its own beyond the lanterns and the campfire, which count within the library's lamp budget,
 // and the sunrise reuses the library's own moonlight and sky light rather than adding new ones.
+//
+// Since 28 December 2026 the boat comes to a far larger island (crusoe-land.js, `BIG`), all of it to be walked, with this camp on the
+// little plain before its hill. If its ground cannot be fetched the small island below stands where it always did.
 (function(){
   'use strict';
 
   window.createCrusoeIsland=function(options){
-    const {placeVisitorsBook=null,THREE,scene,MAT,player,camera,interactables,canvasTexture,bookMaterial,findBook,showNotice,playSample,sound,noise,move,fade,renderer,ambient,moon,analytics,isReducedMotion=()=>false,isHolding=()=>false,storage=null,doorKit=null}=options;
+    const {placeVisitorsBook=null,openCard=null,low=()=>false,loadLand=null,THREE,scene,MAT,player,camera,interactables,canvasTexture,bookMaterial,findBook,showNotice,playSample,sound,noise,move,fade,renderer,ambient,moon,analytics,isReducedMotion=()=>false,isHolding=()=>false,storage=null,doorKit=null}=options;
     const DOOR={x:-4.5,z:30.45,yaw:Math.PI};
     // Where the reader stands on coming back through the door: just in front of it, facing into the hall.
     const HALL_SPOT={x:DOOR.x+Math.sin(DOOR.yaw)*1.9,z:DOOR.z+Math.cos(DOOR.yaw)*1.9,yaw:DOOR.yaw+Math.PI};
     const HOUSE={x0:-426,x1:-414,z0:325,z1:335},JETTY={x0:-421.2,x1:-418.8,z0:312,z1:325};
     const ISLE={x:-420,z:182,rx:19,rz:13},SAND={rx:23,rz:17};
     const BOAT_START={x:-420,z:309.85},LANDING={x:-420,z:193.4},SHIP={x:-326,z:180};
+    // The big island: the middle of his plain, and how high it stands over the sea; in its own metres, where the boat grounds, where the
+    // row to it is taken up out of the dark, and what of his stands about the shores and hills.
+    const BIG={x:9000,z:-21000},LIFT=8,ASHORE={x:9,z:53.4},OFFING={x:9,z:152},HALFWAY=.42,CAMP_FAR=135,WIDE_SHIP={x:-150,z:235},HOLLOW={x:9620,z:-21000};
+    const ABOUT={calendar:[11.6,44],boat:[15.6,56],chart:[15.7,45],glass:[9.6,-47.4],print:[-207,-279],dig:[366,-148],canoe:[-43,-13.4],wreck:[-30,112]};
     const SEA_Y=-.6,PRELOAD=5.5,KEEP=25,DAY_MS=86400000;
-    const SHELF_BOOKS=[1268,46597,829,159,421],CRUSOE=521,TREASURE=120,SEA_BOOKS=[2701,164,3704,103];
+    const SHELF_BOOKS=[1268,46597,829,159,421],CRUSOE=521,TREASURE=120,DAMPIER=15675,SEA_BOOKS=[2701,164,3704,103];
     const QUOTES={
       footprint:'“It happened one day, about noon, going towards my boat, I was exceedingly surprised with the print of a man’s naked foot on the shore, which was very plain to be seen on the sand.” (Robinson Crusoe)',
       poll:'Poll: “Poor Robin Crusoe! Where are you? Where have you been? How came you here?”',
@@ -122,11 +129,18 @@
     const state={night:null,dog:null,robinson:null,goats:[],footprintSeen:false,heard:0,chest:null,chestOpen:0,dug:false,fire:null,fireLit:0,poll:null,pollTalk:0,sea:null,sky:null,boat:null,bottle:null,bottleSeen:false,ship:null,calendar:null};
     const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,smooth=t=>t*t*(3-2*t);
 
+    // The ground of the big island, fetched as the reader comes near the door.
+    let wide=false,wideRoot=null,chart=null,hollow=null;
+    const land=window.createCrusoeLand?.({THREE,player,camera,canvasTexture,at:{x:BIG.x,y:0,z:BIG.z},storage,showNotice,openCard,playSample,analytics,low,isReducedMotion,figure:(...a)=>options.figure?.(...a),creepIn:()=>creepIn(),bare:[[...ABOUT.dig,5],[...ABOUT.print,4.5]],...loadLand?{load:loadLand}:{}})||null;
+    const settled=()=>!land||land.ready||land.failed,onBig=(x,z)=>wide&&land.onLand(x-BIG.x,z-BIG.z),nearBig=x=>wide&&Math.abs(x-BIG.x)<900,inHollow=(x,z)=>!!hollow&&Math.hypot(x-HOLLOW.x,z-HOLLOW.z)<9;
+    // Where a thing stands: on the small island where it always has; on the big one, on its own ground, somewhere fitting.
+    function place(key,x,z,yaw=0,sea=false){if(!wide)return {x,z,wx:x,wz:z,g:isle};const [a,b]=ABOUT[key],g=new THREE.Group();g.position.set(BIG.x+a,sea?0:land.heightAt(a,b),BIG.z+b);g.rotation.y=yaw;wideRoot.add(g);return {x:0,z:0,wx:BIG.x+a,wz:BIG.z+b,g}}
+
     // ---------- small builders ----------
     const own=thing=>{owned.push(thing);return thing};
     const std=(params)=>own(new THREE.MeshStandardMaterial(params));
     // How the things on the island are made (island-camp.js): one set of materials for as long as the place stands.
-    let made=null;const craft=()=>made||=window.createIslandCamp({THREE,canvasTexture,own});
+    let made=null,madeBig=null;const camp=()=>window.createIslandCamp({THREE,canvasTexture,own}),craft=()=>{if(!wide)return made||=camp();/* by daylight the same wood would be orange */if(!madeBig){madeBig=camp();for(const m of [madeBig.solid,madeBig.soft,madeBig.leafy,madeBig.sandy])m?.color?.setRGB(.44,.56,.72)}return madeBig};
     function add(geometry,material,x,y,z,parent){const m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);m.castShadow=m.receiveShadow=false;parent.add(m);return m}
     const box=(w,h,d,material,x,y,z,parent)=>add(new THREE.BoxGeometry(w,h,d),material,x,y,z,parent);
     const cyl=(rt,rb,h,seg,material,x,y,z,parent)=>add(new THREE.CylinderGeometry(rt,rb,h,seg),material,x,y,z,parent);
@@ -269,24 +283,27 @@
     // Made a piece a frame while the reader is in the boathouse, so that no frame has the whole island to make; whoever is
     // quicker than that to the boat has the rest of it made at once.
     let making=null;
-    function buildIsland(){if(!isle)making=makeIsland()}
-    function finishIsland(){buildIsland();while(making)nextPiece()}
+    function buildIsland(){if(!isle&&!making&&settled())making=makeIsland()}
+    function finishIsland(){if(!isle&&!making)making=makeIsland();while(making)nextPiece()}
     function nextPiece(){if(making?.next().done)making=null}
     function* makeIsland(){
-      isle=new THREE.Group();isle.name='crusoe-island';
-      const {x:ix,z:iz}=ISLE;
-      const C=craft(),shades=[],shade=(x,z,w,d,s)=>shades.push([x,z,w,d,s]),leaves=[],land=C.kit(ix,0,iz),camp=C.kit(ix,0,iz);
+      wide=!!land?.ready;isle=new THREE.Group();isle.name='crusoe-island';
+      const {x:ix,z:iz}=wide?BIG:ISLE;if(wide){isle.position.y=LIFT;isle.visible=false;wideRoot=new THREE.Group();wideRoot.name='crusoe-wide';wideRoot.visible=false}
+      const C=craft(),shades=[],shade=(x,z,w,d,s)=>shades.push([x,z,w,d,s]),leaves=[],ground0=C.kit(ix,0,iz),camp=C.kit(ix,0,iz);
+      const scrub=[],grass=[],greens=[0xffffff,0xe9e6c8,0xdfe6cc,0xf2dfb4];
+      if(!wide){
       C.shallows(isle,ix,SEA_Y+.05,iz,SAND.rx,SAND.rz);
       const ground=C.kit(ix,0,iz);C.beach(ground,ix,iz,SAND.rx,SAND.rz);ground.mesh(isle,C.sandy).name='isle-beach';
       // A hill behind the camp, to the north, where the sun comes up: rock at its foot, scrub on its sides.
-      const slope=C.hill(land,ix-2,iz-19.4,14.6,8.2,5),scrub=[],grass=[],greens=[0xffffff,0xe9e6c8,0xdfe6cc,0xf2dfb4];
+      const slope=C.hill(ground0,ix-2,iz-19.4,14.6,8.2,5);
       for(let i=0;i<96;i++){const u=C.rnd(),v=Math.sqrt(C.rnd(.02,.72)),p=slope(u,v);scrub.push([p[0],p[1]-.08,p[2],C.rnd(0,6),0,0,C.rnd(.6,1.5),greens[i%4]])}
       for(let i=0;i<70;i++){const u=C.rnd(),v=Math.sqrt(C.rnd(.2,.8)),p=slope(u,v);grass.push([p[0],p[1]-.03,p[2],C.rnd(0,6),0,0,C.rnd(.9,1.6),greens[i%4]])}
-      for(const [x,y,z,s] of [[ix-10,.35,iz-15,1.7],[ix-11.7,.2,iz-14.2,.8],[ix+8,.4,iz-16,2.1],[ix+10,.2,iz-14.6,.9],[ix+13,.2,iz-11,1.2],[ix-15,.15,iz-9,1.1],[ix-14.1,.1,iz-8.2,.5]]){land.stone(x,y,z,s,{detail:s>1?6:4,squash:.72,colour:0x827967,moss:.7,jag:.32});shade(x,z,s*1.5,s*1.4,.8)}
+      for(const [x,y,z,s] of [[ix-10,.35,iz-15,1.7],[ix-11.7,.2,iz-14.2,.8],[ix+8,.4,iz-16,2.1],[ix+10,.2,iz-14.6,.9],[ix+13,.2,iz-11,1.2],[ix-15,.15,iz-9,1.1],[ix-14.1,.1,iz-8.2,.5]]){ground0.stone(x,y,z,s,{detail:s>1?6:4,squash:.72,colour:0x827967,moss:.7,jag:.32});shade(x,z,s*1.5,s*1.4,.8)}
       // Beach grass where the sand meets the trees, clear of the paths.
       for(const [x,z] of [[-17,1],[-14,-8],[-10,9],[14.2,5.4],[15,2],[11,-10],[6,-14],[-6,-15],[-20,-4],[13,-10],[-15,-9]])for(let n=0;n<4;n++){const a=n*1.7+x;grass.push([ix+x+Math.cos(a)*C.rnd(.4,.9),0,iz+z+Math.sin(a)*C.rnd(.4,.9),a,0,0,C.rnd(.6,1.1),greens[n]])}
+      }
       placeVisitorsBook?.({parent:isle,x:ix+5.5,z:iz+3.4,mark,own,wood:std({color:0x86694a,roughness:.95})});
-      yield;buildPalms(ix,iz,land,leaves,shade);yield;
+      yield;if(!wide)buildPalms(ix,iz,ground0,leaves,shade);yield;
       // Crusoe's camp, as he says he made it: a half-circle of stakes and cable before the side of a rock, his tent under
       // the rock and a cave behind the tent. He went in by a ladder; it leans by the gap the library has left for its readers.
       const cx=ix-4,cz=iz-6,R=4.2,gap=a=>Math.abs(Math.atan2(Math.sin(a),Math.cos(a))-Math.PI/2)<.42;
@@ -300,9 +317,9 @@
       lamp(isle,0xff9a4a,5,10,fx,.9,fz);block(fx,fz,1.3,1.3);
       yield;
       // The calendar: a great cross by the shore with a notch for every day.
-      const kx=ix+1.2,kz=iz-2.5,cut=map=>std({map,transparent:true,roughness:1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),wood=C.kit(kx,1.3,kz);C.crossPost(wood,kx,kz);
-      const post=wood.mesh(isle),face=add(new THREE.PlaneGeometry(.25,.9),cut(calendarTexture()),kx,1,kz+.158,isle),words=add(new THREE.PlaneGeometry(1.66,.29),cut(inscriptionTexture()),kx,2.05,kz+.168,isle);shade(kx,kz,.6,.5);
-      const calendarData={type:'isle-calendar',title:'Crusoe’s calendar',author:'',action:'READ'};for(const part of [post,face,words])mark(part,calendarData);state.calendar={face,data:calendarData};block(kx,kz,.6,.6);
+      const at=place('calendar',ix+1.2,iz-2.5,-.12),kx=at.x,kz=at.z,cut=map=>std({map,transparent:true,roughness:1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),wood=C.kit(kx,1.3,kz);C.crossPost(wood,kx,kz);
+      const post=wood.mesh(at.g),face=add(new THREE.PlaneGeometry(.25,.9),cut(calendarTexture()),kx,1,kz+.158,at.g),words=add(new THREE.PlaneGeometry(1.66,.29),cut(inscriptionTexture()),kx,2.05,kz+.168,at.g);if(!wide)shade(kx,kz,.6,.5);
+      const calendarData={type:'isle-calendar',title:'Crusoe’s calendar',author:'',action:'READ'};for(const part of [post,face,words])mark(part,calendarData);state.calendar={face,data:calendarData};block(at.wx,at.wz,.6,.6);
       // Poll on her perch. She says nothing unless spoken to.
       const px=ix-8.8,pz=iz-1.8;C.perch(camp,px,pz);shade(px,pz,.35,.3);block(px,pz,.5,.5);
       const poll=new THREE.Group();poll.position.set(px,1.62,pz);isle.add(poll);
@@ -321,16 +338,16 @@
       // Stevenson's map, and a mark on the western shore.
       const mx=ix+5.5,mz=iz+8.5;C.post(camp,mx,mz-.04,2.15);C.board(camp,mx,1.55,mz+.02,1.32,1.02);shade(mx,mz,.35,.3);const mapBoard=add(new THREE.PlaneGeometry(1.2,.9),std({map:mapTexture(),roughness:.9}),mx,1.55,mz+.072,isle);
       mark(mapBoard,{type:'isle-map',title:'A map pinned to a post',author:'Stevenson’s island, with an X on its western shore. This island has a western shore too.',action:'READ'});block(mx,mz,.4,.4);
-      const dx=ix-12.5,dz=iz+6.5,heap=C.kit(dx,.05,dz),tool=C.kit(dx+.9,.55,dz-.3);C.dig(heap,dx,dz);C.spade(tool,dx+.9,dz-.3);const mound=heap.mesh(isle),spade=tool.mesh(isle);
+      const pit=place('dig',ix-12.5,iz+6.5),dx=pit.x,dz=pit.z,heap=C.kit(dx,.05,dz),tool=C.kit(dx+.9,.55,dz-.3);C.dig(heap,dx,dz);C.spade(tool,dx+.9,dz-.3);const mound=heap.mesh(pit.g),spade=tool.mesh(pit.g);
       const digData={type:'isle-dig',title:'A mark in the sand',author:'Someone has scratched an X here, and left a spade.',action:'DIG'};mark(mound,digData);mark(spade,digData);
-      const chest=new THREE.Group();chest.position.set(dx,-1,dz);isle.add(chest);const lid=new THREE.Group();lid.position.set(0,.37,-.26);chest.add(lid);
+      const chest=new THREE.Group();chest.position.set(dx,-1,dz);pit.g.add(chest);const lid=new THREE.Group();lid.position.set(0,.37,-.26);chest.add(lid);
       const trunk=C.kit(),top=C.kit();C.chest(trunk,0,0,0,.8,{lid:top});trunk.mesh(chest);top.mesh(lid);chest.visible=false;
-      state.chest={group:chest,lid,mound,x:dx,z:dz};block(dx,dz,1.1,1.1);
+      state.chest={group:chest,lid,mound,x:dx,z:dz};block(pit.wx,pit.wz,1.1,1.1);
       // The footprint.
-      const fpx=ix-16,fpz=iz+4;const print=add(new THREE.PlaneGeometry(.34,.52),own(new THREE.MeshBasicMaterial({map:footprintTexture(),transparent:true,depthWrite:false,color:0xd2b88a})),fpx,.012,fpz,isle);print.rotation.x=-Math.PI/2;print.rotation.z=.4;
+      const shore=place('print',ix-16,iz+4),fpx=shore.x,fpz=shore.z;if(wide){const [a,b]=ABOUT.print,e=.4,h=(u,v)=>land.heightAt(a+u,b+v);shore.g.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(h(-e,0)-h(e,0),2*e,h(0,-e)-h(0,e)).normalize())}const print=add(new THREE.PlaneGeometry(.34,.52),own(new THREE.MeshBasicMaterial({map:footprintTexture(),transparent:true,depthWrite:false,color:wide?0x5e5140:0xd2b88a})),fpx,wide?.03:.012,fpz,shore.g);print.rotation.x=-Math.PI/2;print.rotation.z=.4;
       mark(print,{type:'isle-footprint',title:'A footprint',author:'A single bare footprint, and no others near it.',action:'LOOK CLOSER'});
       // The spyglass on the eastern point, and a ship far out.
-      const gx=ix+16.5,gz=iz-1;C.tripod(camp,gx,gz);shade(gx,gz,.5,.45);const glass=C.kit(gx,1.38,gz);C.spyglass(glass,gx,1.38,gz);const glassTube=glass.mesh(isle);mark(glassTube,{type:'isle-spyglass',title:'A brass spyglass',author:'Trained on the eastern horizon.',action:'LOOK THROUGH'});block(gx,gz,.7,.7);
+      const peak=place('glass',ix+16.5,iz-1,Math.PI/2),gx=peak.x,gz=peak.z,legs=wide?C.kit():camp;C.tripod(legs,gx,gz);if(wide)legs.mesh(peak.g);else shade(gx,gz,.5,.45);const glass=C.kit(gx,1.38,gz);C.spyglass(glass,gx,1.38,gz);const glassTube=glass.mesh(peak.g);mark(glassTube,{type:'isle-spyglass',title:'A brass spyglass',author:wide?'Set up where he kept his watch, and trained on the open sea.':'Trained on the eastern horizon.',action:'LOOK THROUGH'});block(peak.wx,peak.wz,.7,.7);
       yield;state.ship=buildShip();
       yield;buildCamp(ix,iz,cx,cz,C,camp,shade);yield;
       // The signal fire, built and waiting.
@@ -338,11 +355,14 @@
       const fireData={type:'isle-fire',title:'A signal fire',author:'Dry wood and palm leaves, stacked ready. A passing ship would see its smoke.',action:'LIGHT THE SIGNAL FIRE'};mark(pile.mesh(isle),fireData);block(sfx,sfz,1.2,1.2);
       state.fire={x:sfx,z:sfz,flames:[],light:null};
       // The boat drawn up on the beach, for rowing home.
-      buildBoat(isle,ix+2.6,iz+14.4,{type:'isle-return',title:'The rowing boat',author:'Drawn up on the sand, ready for the row home.',action:'ROW BACK TO THE BOATHOUSE'},Math.PI/2,true);
-      yield;const glassware=C.kit();C.bottle(glassware);state.bottle=glassware.mesh(root||isle);state.bottle.position.set(BOAT_START.x-1.8,SEA_Y+.05,lerp(BOAT_START.z,LANDING.z,.52));state.bottle.rotation.z=1.3;
-      shade(ix+2.6,iz+14.4,2.3,1.1,.8);land.mesh(isle).name='isle-land';camp.mesh(isle).name='isle-camp';C.shade(shades,isle).name='isle-shade';
-      C.many(C.frond(),leaves,isle,'isle-fronds');C.many(C.bush(),scrub,isle,'isle-scrub');C.many(C.tuft(),grass,isle,'isle-grass');
-      scene.add(isle);
+      const haul=place('boat',ix+2.6,iz+14.4);buildBoat(haul.g,haul.x,haul.z,{type:'isle-return',title:'The rowing boat',author:'Drawn up on the sand, ready for the row home.',action:'ROW BACK TO THE BOATHOUSE'},Math.PI/2,true);
+      yield;const glassware=C.kit();C.bottle(glassware);state.bottle=glassware.mesh(root||isle);state.bottle.position.set(BOAT_START.x-1.8,SEA_Y+.05,lerp(BOAT_START.z,LANDING.z,wide?.2:.52));state.bottle.rotation.z=1.3;
+      if(!wide)shade(ix+2.6,iz+14.4,2.3,1.1,.8);if(!wide)ground0.mesh(isle).name='isle-land';camp.mesh(isle).name='isle-camp';C.shade(shades,isle).name='isle-shade';
+      C.many(C.frond(),leaves,isle,'isle-fronds');if(!wide){C.many(C.bush(),scrub,isle,'isle-scrub');C.many(C.tuft(),grass,isle,'isle-grass')}
+      scene.add(isle);if(!wide)return;
+      // The rest of the island, laid a piece at a time round the camp.
+      scene.add(wideRoot);yield;land.begin(wideRoot,C);while(!land.built){land.next();yield}
+      for(const m of land.marks){interactables.push(m);ours.push(m)}hangChart(C);
     }
     function buildPalms(ix,iz,land,leaves,shade){
       const C=craft();for(const [dx,dz] of [[-17,1],[-14,-8],[-10,9],[14.2,5.4],[15,2],[11,-10],[6,-14],[-6,-15],[-20,-4],[3,11]]){
@@ -372,8 +392,8 @@
       // The barley that came up by the rock.
       const bx=ix+3.6,bz=iz-7.2;const patch=C.kit(bx,.4,bz);C.barley(patch,bx,bz);quoteMark(patch.mesh(isle),'A patch of barley','barley');block(bx,bz,2.6,1.6);
       // The great canoe, hollowed out of a cedar and never launched, with the stump it came from.
-      const kx=ix+2,kz=iz-11.2,log=C.kit(kx,.6,kz),butt=C.kit(ix+6.6,.4,iz-11.6);C.canoe(log,kx,kz);C.stump(butt,ix+6.6,iz-11.6);
-      quoteMark(log.mesh(isle),'The great canoe','canoe');quoteMark(butt.mesh(isle),'The great canoe','canoe');block(kx,kz,6.2,1.4);block(ix+6.6,iz-11.6,1.9,1.9);shade(kx,kz,3.5,1.1);shade(ix+6.6,iz-11.6,1.5,1.4);
+      const slip=place('canoe',ix+2,iz-11.2,.42),kx=slip.x,kz=slip.z,sx=wide?4.6:ix+6.6,sz=wide?-.9:iz-11.6,log=C.kit(kx,.6,kz),butt=C.kit(sx,.4,sz);C.canoe(log,kx,kz);C.stump(butt,sx,sz);
+      quoteMark(log.mesh(slip.g),'The great canoe','canoe');quoteMark(butt.mesh(slip.g),'The great canoe','canoe');if(wide){const t=slip.g.rotation.y,[a,b]=ABOUT.canoe;for(const d of [-2.4,-1.2,0,1.2,2.4])block(slip.wx+Math.cos(t)*d,slip.wz-Math.sin(t)*d,1.3,1.3);const u=a+Math.cos(t)*sx+Math.sin(t)*sz,v=b-Math.sin(t)*sx+Math.cos(t)*sz;slip.g.children.at(-1).position.y+=land.heightAt(u,v)-land.heightAt(a,b)-.1;block(BIG.x+u,BIG.z+v,1.7,1.7)}else{block(kx,kz,6.2,1.4);block(sx,sz,1.9,1.9);shade(kx,kz,3.5,1.1);shade(sx,sz,1.5,1.4)}
       // Inside the stockade: his two earthen jars in their wicker baskets.
       for(const [x,z,s] of [[cx-2.5,cz+1.4,1],[cx-1.75,cz+1.95,.88]]){const pot=C.kit(x,.4,z);C.jar(pot,x,z,s);quoteMark(pot.mesh(isle),'Two earthen jars','pots');block(x,z,.8,.8);shade(x,z,.6,.55)}
       // On his table: the heap of coins from the wreck, and his journal.
@@ -388,8 +408,8 @@
       const bunch=new THREE.InstancedMesh(own(new THREE.SphereGeometry(.026,6,4)),std({color:0x49333d,roughness:.8}),grapes.length);grapes.forEach(([x,y,z],i)=>{m.makeTranslation(x,y,z);bunch.setMatrixAt(i,m)});bunch.instanceMatrix.needsUpdate=true;isle.add(bunch);
       quoteMark(bunch,'Raisins of the sun','raisins');for(let k=0;k<7;k++)quoteMark(box(.14,.24,.1,own(new THREE.MeshBasicMaterial({visible:false})),rx-1.2+k*.4,1.65,rz,isle),'Raisins of the sun','raisins');block(rx,rz,3.3,.4);
       // The wreck of his ship on the reef, showing at low water.
-      const wreck=new THREE.Group();wreck.position.set(ix+34,SEA_Y,iz-9);wreck.rotation.set(.12,.7,-.32);isle.add(wreck);const hulk=C.kit();C.wreck(hulk);hulk.mesh(wreck);
-      const reef=C.kit(ix+34,SEA_Y,iz-9);for(const [x,z,r] of [[-3,-2,1.4],[3.4,3,1.2],[-2.6,4,.9],[-4.4,1,.8],[1,6.2,.7]])reef.stone(ix+34+x,SEA_Y-.1,iz-9+z,r,{squash:.6,detail:4,colour:0x57524a,jag:.36});reef.mesh(isle);
+      const wreck=new THREE.Group();const rock=place('wreck',ix+34,iz-9,0,true),rx0=rock.x,rz0=rock.z,low0=wide?0:SEA_Y;wreck.position.set(rx0,low0,rz0);wreck.rotation.set(.12,.7,-.32);rock.g.add(wreck);const hulk=C.kit();C.wreck(hulk);hulk.mesh(wreck);
+      const reef=C.kit(rx0,low0,rz0);for(const [x,z,r] of [[-3,-2,1.4],[3.4,3,1.2],[-2.6,4,.9],[-4.4,1,.8],[1,6.2,.7]])reef.stone(rx0+x,low0-.1,rz0+z,r,{squash:.6,detail:4,colour:0x57524a,jag:.36});reef.mesh(rock.g);
     }
     // Robinson as he describes himself: a high shapeless goatskin cap with a flap behind, a goatskin jacket and
     // open-kneed breeches, a broad belt with a saw and a hatchet, a beard, and an umbrella of skins.
@@ -428,24 +448,41 @@
       const when=`${dd} ${['January','February','March','April','May','June','July','August','September','October','November','December'][mm-1]} ${year}`;
       showNotice(`${exact?`Crusoe’s journal, open at today’s date, ${when}`:`Crusoe’s journal has nothing for today’s date. The last entry before it, ${when}`}: “${text}”`,12);
     }
+    // A chart by the landing, with the places found filled in, and in front of everything a reader sees on stepping ashore.
+    function hangChart(C){
+      const {w:W,h:H,draw:drawn}=land.chart({title:'CRUSOE’S ISLAND',tall:56}),at=place('chart',0,0,-.62),g=at.g;let ctx=null;const draw=c=>{ctx=c;drawn(c)};
+      const map=own(canvasTexture(draw,W,H)),w=2.7,h=w*H/W,y=1.62,board=add(own(new THREE.PlaneGeometry(w,h)),std({map,roughness:.95,color:0x8790a0}),0,y,.045,g);
+      mark(board,{type:'isle-chart',title:'A chart of the island',author:'As he describes it, with the places you have found.',action:'LOOK'});const k=C.kit();for(const s of [-1,1])k.pole([[s*(w/2+.08),-.4,0],[s*(w/2+.07),y+h/2+.2,0]],.055,{sides:7,colour:0x5b4a37});for(const v of [y-h/2-.05,y+h/2+.05])k.plank(0,v,0,w+.26,.09,.06,{colour:0x65543f});k.plank(0,y,-.005,w+.06,h+.04,.03,{colour:0x3b2f22});k.mesh(g).name='isle-chart-board';for(const d of [-1,0,1])block(at.wx+d*.95*Math.cos(.62),at.wz+d*.95*Math.sin(.62),.7,.7);
+      chart={seen:land.found.length,again(){if(!ctx||this.seen===land.found.length)return;this.seen=land.found.length;draw(ctx);map.needsUpdate=true}}}
+    function readChart(){const n=land.found.length,left=land.names.length-n,text=`The library drew this from his own words, much smaller than he makes it: he walked the better part of a day from one side to the other. His directions do not always agree with one another (he goes up the valley of a creek on the north side of the island, “still due north”), so where he is of two minds the chart has had to choose. ${left?`You have found ${n} of its ${land.names.length} places. The signposts lead to the rest.`:'You have found every place on it.'}`;if(openCard)openCard({kicker:'ROBINSON CRUSOE’S ISLAND',title:'A chart of the island',text,id:CRUSOE,passage:'keeping still due north, with a ridge of hills on the south and north side of me'});else showNotice(text,14)}
+    // On hands and knees, through to the chamber he found beyond.
+    function creepIn(){
+      if(transition||travel)return;if(!hollow){hollow=window.createCrusoeGrotto({THREE,own,C:craft(),at:{x:HOLLOW.x,y:0,z:HOLLOW.z},low});scene.add(hollow.group);mark(hollow.way,{type:'isle-way-out',title:'The way out',author:'Low, and longer than it looked from the other side.',action:'CREEP OUT'});const b=hollow.place,m=placeBook(DAMPIER,hollow.group,b.x,b.y,b.z,.12,-.32);if(m){m.material.emissive?.setHex?.(0xffffff);if(m.material.map){m.material.emissiveMap=m.material.map}m.material.emissiveIntensity=.42}}
+      playSample?.('pageTurn',.2,.5);beginTransition(()=>{move(HOLLOW.x+hollow.start.x,HOLLOW.z+hollow.start.z,0)},'You go in on hands and knees, ten yards or more, with a candle in each hand. Then the roof lifts. Someone has left a book on the chest.');
+    }
+    function creepOut(){beginTransition(()=>{const [x,z]=land.data.info.spots.grotto;move(BIG.x+x,BIG.z+z,2.2)},'Daylight, and the smell of leaves.')}
     function buildShip(){
-      const g=new THREE.Group();g.position.set(SHIP.x,SEA_Y+.4,SHIP.z);isle.add(g);const k=craft().kit();craft().ship(k);k.mesh(g);
+      const g=new THREE.Group();if(wide){g.position.set(BIG.x+WIDE_SHIP.x,.3,BIG.z+WIDE_SHIP.z);g.scale.setScalar(1.9);wideRoot.add(g)}else{g.position.set(SHIP.x,SEA_Y+.4,SHIP.z);isle.add(g)}const k=craft().kit();craft().ship(k);k.mesh(g);
       return g;
     }
 
     // ---------- where the reader can walk ----------
     const inRect=(r,x,z)=>x>r.x0&&x<r.x1&&z>r.z0&&z<r.z1;
     const inEllipse=(x,z,rx,rz)=>((x-ISLE.x)/rx)**2+((z-ISLE.z)/rz)**2<1;
-    function zoneAt(x,z){if(travel)return 'boathouse';if(inRect(HOUSE,x,z)||inRect(JETTY,x,z))return 'boathouse';if(inEllipse(x,z,SAND.rx,SAND.rz))return 'crusoe-island';return null}
-    function contains(x,z){return inRect(HOUSE,x,z)||inRect(JETTY,x,z)||inEllipse(x,z,SAND.rx,SAND.rz)}
-    function floorAt(x,z){return contains(x,z)?0:null}
+    function zoneAt(x,z){if(travel)return 'boathouse';if(inHollow(x,z))return 'crusoe-grotto';if(onBig(x,z))return 'crusoe-island';if(inRect(HOUSE,x,z)||inRect(JETTY,x,z))return 'boathouse';if(!wide&&inEllipse(x,z,SAND.rx,SAND.rz))return 'crusoe-island';return null}
+    function contains(x,z){return inRect(HOUSE,x,z)||inRect(JETTY,x,z)||(wide?onBig(x,z)||inHollow(x,z):inEllipse(x,z,SAND.rx,SAND.rz))}
+    function floorAt(x,z){return !contains(x,z)?null:onBig(x,z)?Math.max(.05,land.floorAt(x-BIG.x,z-BIG.z)):0}
     function allowed(x,z){
       const r=player.radius||.42;
-      if(inEllipse(x,z,SAND.rx,SAND.rz)){if(!isle||!inEllipse(x,z,ISLE.rx-r,ISLE.rz-r))return false}
+      if(inHollow(x,z)){const a=x-HOLLOW.x,b=z-HOLLOW.z;return Math.hypot(a,b)<hollow.radius-r&&!hollow.blocks.some(([u,v,q])=>Math.hypot(a-u,b-v)<q+r)}
+      if(onBig(x,z)){if(!land.open(x-BIG.x,z-BIG.z,r))return false}
+      else if(!wide&&inEllipse(x,z,SAND.rx,SAND.rz)){if(!isle||!inEllipse(x,z,ISLE.rx-r,ISLE.rz-r))return false}
       else{const house={x0:HOUSE.x0+.4,x1:HOUSE.x1-.4,z0:HOUSE.z0,z1:HOUSE.z1-.4},fits=(px,pz)=>inRect(house,px,pz)||inRect(JETTY,px,pz);for(const [dx,dz] of [[r,0],[-r,0],[0,r],[0,-r],[r*.7,r*.7],[-r*.7,r*.7],[r*.7,-r*.7],[-r*.7,-r*.7]])if(!fits(x+dx,z+dz))return false}
       return !blockers.some(b=>x+r>b.minX&&x-r<b.maxX&&z+r>b.minZ&&z-r<b.maxZ);
     }
-    const onSand=(x,z)=>!!isle&&inEllipse(x,z,SAND.rx,SAND.rz);
+    const onSand=(x,z)=>wide?onBig(x,z):!!isle&&inEllipse(x,z,SAND.rx,SAND.rz);
+    // How far the camera looks: from end to end of the big island, and no further than the walls of the chamber.
+    const sight=(x,z)=>inHollow(x,z)?30:nearBig(x)?2300:0;
 
     // ---------- the sunrise ----------
     // Reuses the library's own moonlight and sky light: coloured and turned toward the rising sun while the
@@ -461,28 +498,36 @@
       ambient.color.copy(saved.skyColor).lerp(DAWN.skyLight,d);if(ambient.groundColor)ambient.groundColor.copy(saved.groundColor).lerp(DAWN.ground,d);ambient.intensity=lerp(1.3,1.75,d);
       renderer.toneMappingExposure=lerp(1.85,1.4,d);
     }
+    // On the big island the ground, sea and sky carry their own light; the library's moon stands where their sun does, for the camp.
+    function applyMorning(t,dt,d){
+      applyAtmosphere(0);const s=land.data.info.sun;ambient.color.copy(saved.skyColor);if(ambient.groundColor)ambient.groundColor.copy(saved.groundColor);
+      moon.color.setHex(0xffdcb8);moon.intensity=1.7;moon.position.set(s[0]*26,15,s[1]*26);land.tick(t,dt,{scene,ambient});renderer.toneMappingExposure=1.95*lerp(.34,1,d);
+      isle.visible=Math.hypot(player.pos.x-BIG.x,player.pos.z-BIG.z)<CAMP_FAR||travel;chart?.again()}
     function restoreAtmosphere(){if(!applied||!saved)return;scene.background.copy(saved.background);scene.fog.color.copy(saved.background);scene.fog.density=saved.fogDensity;moon.color.copy(saved.moonColor);moon.position.copy(saved.moonPosition);ambient.color.copy(saved.skyColor);if(ambient.groundColor)ambient.groundColor.copy(saved.groundColor);applied=false}
 
     // ---------- journeys ----------
     function boatAt(p){return {x:BOAT_START.x,z:lerp(BOAT_START.z,LANDING.z+1.4,p)}}
     function startCrossing(){
-      if(travel||transition)return;finishIsland();
-      travel={t:0,duration:isReducedMotion()?14:36,stroke:0};state.bottleSeen=false;
+      if(travel||transition)return;if(!land||isle&&!wide)finishIsland();
+      travel={t:0,duration:isReducedMotion()?14:36,stroke:0,held:0,far:false};state.bottleSeen=false;
       showNotice('You untie the boat and push off. The oars dip, and the boathouse lamps grow small behind you.',6);analytics?.track('Journey Taken',{journey:'crusoe-island'});
     }
     function finishCrossing(){
       travel=null;state.boat.position.set(BOAT_START.x,SEA_Y+.15,BOAT_START.z);landed=true;dawn=1;
       try{if(!firstLanding())storage?.setItem('athenaeum-island-first',String(Date.now()))}catch(e){}
-      refreshCalendar();move(LANDING.x,LANDING.z-.4,0);
+      refreshCalendar();if(wide){move(BIG.x+ASHORE.x,BIG.z+ASHORE.z,0);showNotice('Sunrise. The boat grounds on the sand of a large island. His cross and a chart stand ahead on the right, a signpost on the left, and the way goes up between them to his castle under the hill.',10);return}
+      move(LANDING.x,LANDING.z-.4,0);
       showNotice('Sunrise. The boat grounds on a small island. Somewhere nearby, someone has been counting the days.',7);
     }
+    // Straight ashore, without the row: for looking it over by eye (?debug).
+    async function ashore(){activate();if(land)await land.load();finishIsland();finishCrossing()}
     function refreshCalendar(){if(!state.calendar)return;const material=state.calendar.face.material,old=material.map;material.map=calendarTexture();material.needsUpdate=true;if(old){old.dispose();owned.splice(owned.indexOf(old),1)}}
     function beginTransition(action,message){if(transition)return;transition={t:0,action,message,done:false}}
     function goHome(){beginTransition(()=>{landed=false;dawn=0;move(HALL_SPOT.x,HALL_SPOT.z,HALL_SPOT.yaw)},'The Grand Hall again, lamplit and dry. Your boots still have sand on them.')}
 
     // ---------- interaction ----------
     function interact(object){
-      const data=object?.userData;if(!data||typeof data.type!=='string'||!data.type.startsWith('isle-'))return false;
+      const data=object?.userData;if(!data||typeof data.type!=='string')return false;if(wide&&data.type.startsWith('crusoe-'))return transition||travel?true:land.interact(object);if(!data.type.startsWith('isle-'))return false;
       if(transition||travel)return true;
       switch(data.type){
         case 'isle-door':through(data,enter);return true;
@@ -496,6 +541,8 @@
         case 'isle-card':showNotice(`${data.title}. ${data.author}`,7);return true;
         case 'isle-dig':dig();return true;
         case 'isle-spyglass':lookThroughSpyglass();return true;
+        case 'isle-chart':readChart();return true;
+        case 'isle-way-out':creepOut();return true;
         case 'isle-fire':lightFire();return true;
         case 'isle-robinson':speakRobinson();return true;
         case 'isle-journal':readJournal();return true;
@@ -512,7 +559,7 @@
       setTimeout(()=>{state.chestOpen=1;if(state.chest===chest)placeBook(TREASURE,chest.group,0,.62,.02,0,-1.1);showNotice(QUOTES.chest,8);analytics?.track('Secret Found',{secret:'treasure-chest'})},1900);
     }
     function lookThroughSpyglass(){
-      const dx=SHIP.x-player.pos.x,dz=state.ship.position.z-player.pos.z;player.yaw=Math.atan2(-dx,-dz);player.pitch=.01;
+      const dx=state.ship.position.x-player.pos.x,dz=state.ship.position.z-player.pos.z;player.yaw=Math.atan2(-dx,-dz);player.pitch=wide?Math.atan2(6-player.pos.y-1.7,Math.hypot(dx,dz)):.01;
       spy={t:0,x:player.pos.x,z:player.pos.z};showNotice('Through the glass: a ship under full sail, far out on the gold water, heading somewhere else.',6);
     }
     function lightFire(){
@@ -524,12 +571,12 @@
     }
 
     // ---------- lifecycle ----------
-    function activate(){if(!root)buildWorld();lastNeeded=time}
+    function activate(){land?.load();if(!root)buildWorld();lastNeeded=time}
     function unload(){
-      restoreAtmosphere();for(const group of [root,isle]){if(!group)continue;group.removeFromParent();group.traverse(o=>{o.geometry?.dispose?.()})}
+      restoreAtmosphere();land?.end();for(const group of [root,isle,wideRoot,hollow?.group]){if(!group)continue;group.removeFromParent();group.traverse(o=>{o.geometry?.dispose?.()})}
       for(let i=interactables.length-1;i>=0;i--)if(ours.includes(interactables[i]))interactables.splice(i,1);
-      for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;made=null;blockers.length=0;flames.length=0;seen.length=0;books.length=0;
-      root=isle=null;making=raising=null;Object.assign(state,{dog:null,robinson:null,goats:[],footprintSeen:false,heard:0,chest:null,chestOpen:0,dug:false,fire:null,poll:null,sea:null,seaMat:null,sky:null,night:null,boat:null,bottle:null,ship:null,calendar:null});landed=false;dawn=0;
+      for(const thing of owned.splice(0))thing.dispose?.();ours.length=0;made=madeBig=null;blockers.length=0;flames.length=0;seen.length=0;books.length=0;
+      root=isle=wideRoot=hollow=chart=null;wide=false;making=raising=null;Object.assign(state,{dog:null,robinson:null,goats:[],footprintSeen:false,heard:0,chest:null,chestOpen:0,dug:false,fire:null,poll:null,sea:null,seaMat:null,sky:null,night:null,boat:null,bottle:null,ship:null,calendar:null});landed=false;dawn=0;
     }
     function reset(){travel=null;transition=null;spy=null;if(camera.userData)camera.userData.zoom=0;fade?.(0);restoreAtmosphere()}
     function update(t,dt){
@@ -537,7 +584,7 @@
       let where=zoneAt(player.pos.x,player.pos.z);const nearDoor=Math.hypot(player.pos.x-DOOR.x,player.pos.z-DOOR.z)<PRELOAD;
       if(where||nearDoor||travel||transition)activate();
       if(raising){if(where||travel||transition)while(raising)nextTimber();else nextTimber()}
-      if(where==='boathouse'&&!isle&&!travel)buildIsland();if(making){if(where==='crusoe-island'||transition)finishIsland();else nextPiece()}
+      if(where==='boathouse'&&!isle&&!making)buildIsland();if(making){if(where==='crusoe-island'||transition)finishIsland();else nextPiece()}
       if(root&&!where&&!travel&&!transition&&!nearDoor&&t-lastNeeded>KEEP&&!isHolding()&&!books.some(b=>b.parent!==b.userData.home.parent))unload();
       if(transition){
         transition.t+=dt;const out=reduced?.15:.6;fade?.(transition.t<out?transition.t/out:clamp(1-(transition.t-out-.15)/out,0,1));
@@ -545,22 +592,25 @@
         if(transition.t>=out*2+.15){transition=null;fade?.(0)}
       }
       if(travel){
-        travel.t+=dt;const p=clamp(travel.t/travel.duration,0,1),e=smooth(p),at=boatAt(e),bob=reduced?0:Math.sin(t*1.7)*.06;
-        dawn=smooth(clamp((p-.1)/.75,0,1));state.boat.position.set(at.x,SEA_Y+.1+bob,at.z);state.boat.rotation.x=reduced?0:Math.sin(t*1.3)*.03;
-        player.pos.set(at.x,0,at.z);camera.position.set(at.x,1.25+bob,at.z+.4);camera.rotation.set(reduced?0:.02+Math.sin(t*.9)*.01,reduced?0:Math.sin(t*.4)*.05,0,'YXZ');
+        if(land&&(!isle||wide)&&(travel.t+dt)/travel.duration>=HALFWAY&&!travel.far&&(!isle||making)){/* still far out, and the island not yet there to be come to */if(!settled()&&(travel.held+=dt)<12)dt=0;else finishIsland()}
+        travel.t+=dt;const p=clamp(travel.t/travel.duration,0,1),far=wide&&p>=HALFWAY,q=clamp((p-HALFWAY)/(1-HALFWAY),0,1),e=smooth(p),at=far?{x:BIG.x+OFFING.x,z:BIG.z+lerp(OFFING.z,ASHORE.z+5.6,q*(2-q))}:boatAt(e),level=far?0:SEA_Y,bob=reduced?0:Math.sin(t*1.7)*.06;
+        dawn=wide?far?smooth(clamp(q*1.15,0,1)):p*.35:smooth(clamp((p-.1)/.75,0,1));if(wide){fade?.(clamp(1-Math.abs(p-HALFWAY)/.045,0,1));if(far&&!travel.far){travel.far=true;showNotice('A grey light grows behind the left-hand hills. That is land ahead, and a great deal of it.',7)}}state.boat.position.set(at.x,level+.1+bob,at.z);state.boat.rotation.x=reduced?0:Math.sin(t*1.3)*.03;
+        player.pos.set(at.x,0,at.z);camera.position.set(at.x,level+1.85+bob,at.z+.4);camera.rotation.set(reduced?0:.02+Math.sin(t*.9)*.01,reduced?0:Math.sin(t*.4)*.05,0,'YXZ');
         travel.stroke-=dt;if(travel.stroke<=0){travel.stroke=2.4;sound?.(95,.35,'triangle',.05);setTimeout(()=>noise?.(.45,.06,650),220)}
         if(!state.bottleSeen&&state.bottle&&Math.abs(at.z-state.bottle.position.z)<4){state.bottleSeen=true;showNotice(QUOTES.bottle,9)}
-        if(p>=1)finishCrossing();
+        if(p>=1){if(wide)fade?.(0);finishCrossing();where=zoneAt(player.pos.x,player.pos.z)}
       }
-      else if(where==='crusoe-island')dawn=1;else if(where==='boathouse'&&!transition)dawn=0;
-      if(where||travel||(transition&&!transition.done))applyAtmosphere(dawn);else restoreAtmosphere();
+      else if(where==='crusoe-island'||where==='crusoe-grotto')dawn=1;else if(where==='boathouse'&&!transition)dawn=0;
+      const out=nearBig(player.pos.x),within=inHollow(player.pos.x,player.pos.z);if(wide){wideRoot.visible=out&&!within;if(!out||within)isle.visible=false;state.sky.visible=!out;if(hollow){hollow.group.visible=within;if(within)hollow.tick(t,reduced)}}
+      if(wide&&out&&land.built){applyMorning(t,dt,travel?dawn:1);if(within){scene.background.setHex(0x020202);renderer.toneMappingExposure=1.9}}
+      else if(where||travel||(transition&&!transition.done))applyAtmosphere(dawn);else restoreAtmosphere();
       if(!root)return;
       state.sky.position.set(camera.position.x,38,camera.position.z);
       state.sea.normal.offset.set(t*.012,t*.008);
       if(!travel)state.boat.position.y=SEA_Y+.1+(reduced?0:Math.sin(t*1.4)*.04);
       if(state.bottle)state.bottle.position.y=SEA_Y+.05+(reduced?0:Math.sin(t*2.1)*.04);
       for(const f of flames)f.mesh.scale.set(1,reduced?1:1+Math.sin(t*9+f.phase)*.12+Math.sin(t*15.3+f.phase)*.06,1);
-      if(state.ship){state.ship.position.z=SHIP.z+Math.sin(t*.02)*30;state.ship.rotation.y=Math.cos(t*.02)>0?Math.PI:0}// her bow is at -z
+      if(state.ship&&wide){state.ship.position.x=BIG.x+WIDE_SHIP.x+Math.sin(t*.02)*60;state.ship.rotation.y=Math.cos(t*.02)>0?-Math.PI/2:Math.PI/2}else if(state.ship){state.ship.position.z=SHIP.z+Math.sin(t*.02)*30;state.ship.rotation.y=Math.cos(t*.02)>0?Math.PI:0}// her bow is at -z
       if(state.robinson){
         const r=state.robinson,dx=player.pos.x-r.x,dz=player.pos.z-r.z,near=Math.hypot(dx,dz)<7,want=near?Math.atan2(dx,dz):1.9;
         let turn=want-r.yaw;turn=Math.atan2(Math.sin(turn),Math.cos(turn));r.yaw+=reduced?turn:turn*Math.min(1,dt*2.5);r.group.rotation.y=r.yaw;
@@ -573,8 +623,8 @@
       if(spy){spy.t+=dt;const moved=Math.hypot(player.pos.x-spy.x,player.pos.z-spy.z)>.6;camera.userData.zoom=spy.t<5.5&&!moved?46:0;if(spy.t>6||moved){spy=null;camera.userData.zoom=0}}
     }
     buildDoor();
-    return {contains,floorAt,allowed,interact,update,reset,zoneAt,onSand,door:DOOR,enter,
-      get travelling(){return !!travel||!!transition},get built(){return !!root},get islandBuilt(){return !!isle&&!making},get dawn(){return dawn},get landed(){return landed},
+    return {contains,floorAt,allowed,sight,land,big:BIG,lift:LIFT,about:ABOUT,get wide(){return wide},get hollow(){return hollow},creepIn,ashore,interact,update,reset,zoneAt,onSand,door:DOOR,enter,
+      get travelling(){return !!travel||!!transition},get built(){return !!root},get islandBuilt(){return !!isle&&!making},get dawn(){return dawn},get landed(){return landed},get rowed(){return travel&&travel.t/travel.duration},hurry(p){if(travel)travel.t=Math.max(travel.t,Math.min(travel.far||p<HALFWAY?p:HALFWAY-.01,p)*travel.duration)},
       get books(){return books.slice()},startCrossing,unload};
   };
 })();

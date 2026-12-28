@@ -39,7 +39,7 @@ test('the island loads with the library, and its door hangs in the Grand Hall',(
   assert(order.indexOf('crusoe-island.js')>=0&&order.indexOf('crusoe-island.js')<order.indexOf('game.js'));
   assert.match(game,/const crusoeIsland=window\.createCrusoeIsland\?\.\(/);
   assert.match(game,/const isle=crusoeIsland\?\.zoneAt\(x,z\);if\(isle\)return isle;/);
-  assert.match(game,/\{title:'Across the water',places:\[\['boathouse','The boathouse'\],\['crusoe-island','Crusoe’s island'\]\]\}/);
+  assert.match(game,/\{title:'Across the water',places:\[\['boathouse','The boathouse'\],\['crusoe-island','Crusoe’s island'\],\['crusoe-grotto','The grotto'\]\]\}/);
   assert.match(game,/gameActive=function\(\)\{return !crusoeIsland\.travelling&&preIsleActive\(\)\}/);
   assert.match(game,/updateLamplight\(t\);crusoeIsland\?\.update\(t,dt\)/);
   assert.match(game,/baseFov=67-\(camera\.userData\.pressing\|\|0\)-\(camera\.userData\.zoom\|\|0\)/);
