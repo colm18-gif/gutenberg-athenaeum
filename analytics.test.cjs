@@ -119,3 +119,11 @@ assert.equal(both.appended.length, 2);
 assert.equal(both.appended[0].src, 'https://static.cloudflareinsights.com/beacon.min.js');
 assert.equal(JSON.parse(both.appended[0]['data-cf-beacon']).token, cfToken);
 console.log('Analytics guard and event tests passed');
+
+// Settings names the services that are really used, and says that book numbers are sent.
+{
+  const note = fs.readFileSync('index.html', 'utf8').match(/Visits and broad library[\s\S]*?<\/p>/)[0];
+  assert.match(note, />Umami</);assert.match(note, /Cloudflare Web Analytics/);
+  assert.doesNotMatch(note, /plausible/i);
+  assert.match(note, /catalogue number of a book/);
+}
