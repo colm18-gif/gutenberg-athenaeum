@@ -155,7 +155,7 @@
 <div id="controlsKeys"><h3>Keyboard and mouse</h3><dl class="controls-list">
 <dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or <kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Walk</dd>
 <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Turn (in a book, turn the page)</dd>
-<dt>Mouse</dt><dd>Look about (click the view first, or drag); Settings has how fast the view turns</dd>
+<dt>Mouse</dt><dd>Look about; Settings has how fast the view turns</dd>
 <dt>Hold <kbd>Shift</kbd></dt><dd>Walk faster</dd>
 <dt><kbd>E</kbd> or click</dt><dd>Use what you are looking at: take a book down, open a door, sit</dd>
 <dt><kbd>C</kbd></dt><dd>Carry the book you have taken down</dd>
@@ -208,7 +208,7 @@
     const applyEntryAppearance=()=>{document.body.classList.toggle('reduced-motion',document.getElementById('entryReducedMotion').checked);document.body.classList.toggle('high-contrast',document.getElementById('entryHighContrast').checked);document.body.classList.toggle('large-text',document.getElementById('entryLargeText').checked)};
     for(const [kind,[id,key]] of Object.entries(preferences)){const input=document.getElementById(id),saved=localStorage.getItem(key);if(kind==='volume')input.value=saved??13;else input.checked=saved==='1';input.addEventListener('input',()=>{localStorage.setItem(key,kind==='volume'?input.value:input.checked?'1':'0');applyEntryAppearance()})}applyEntryAppearance();
     const webglAvailable=()=>{try{const canvas=document.createElement('canvas');return !!(canvas.getContext('webgl2')||canvas.getContext('webgl'))}catch(error){return false}};
-    const BUILD='20261228-crusoe';
+    const BUILD='20261228-look';
     // Files the jobs rewrite without a new BUILD (new Room of the Day books, new recordings, new arrivals): their address
     // changes every hour, so a browser holding an older copy picks up the new one within the hour.
     const LIVE_DATA=new Set(['data/daily-rooms-resolved.js','data/audiobooks.js','data/visitors-book-config.js','data/new-books-resolved.js']);

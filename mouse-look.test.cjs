@@ -37,3 +37,9 @@ test('the speed is the reader’s to set, and is kept',()=>{
   assert.match(game,/dx\*\.0034\*lookSpeed/,'touch too');assert.match(game,/rx\*2\.4\*dt\*lookSpeed/,'and a controller');
 });
 test('a drag let go of outside the window is over',()=>{assert.match(game,/if\(!locked&&!\(e\.buttons&1\)\)\{dragging=false;return\}/)});
+test('nobody need click before the mouse turns the view',()=>{
+  assert.match(game,/const mayFollow=\(\)=>mouseLook&&!touchMode&&!locked&&gameActive\(\)&&!antipodes\?\.aboard/);
+  assert.match(game,/if\(!following\)\{following=true;return\}/,'the arrow coming back over the view does not whip it round');
+  assert.match(game,/!mayFollow\(\)\)return;requestLookLock\(true\)/,'the first walking key takes the pointer');
+  assert.doesNotMatch(html,/click the view first/);assert.doesNotMatch(game,/[Cc]lick the view, look/);
+});
