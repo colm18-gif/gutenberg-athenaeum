@@ -19,7 +19,8 @@ test('the journal map takes the reader back to a room already found',()=>{
 test('on phones the small buttons move into the menu, and the status lines fade',()=>{
   assert.match(css,/body\.mobile-started #mute,body\.mobile-started #settingsButton,body\.mobile-started #visitorsButton\{display:none\}/);
   assert.match(css,/#status\.quiet\{opacity:0\}/);
-  assert.match(html,/id="pauseSound"/);
+  assert.doesNotMatch(html,/id="pauseSound"/);
+  assert.match(html,/<label><input id="soundOn" type="checkbox" checked>[^<]*<\/label><label>Sound level/,'the sound switch comes first in Settings');
   assert.doesNotMatch(css,/#prompt\{top:44%\}\.prompt-key\{display:none\}/);
 });
 test('the prompt says what a press or tap will do',()=>{
