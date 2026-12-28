@@ -63,6 +63,7 @@
     brobdingnag:['Through Lilliput: the door at the far end of the Emperor’s library.','lilliput'],
     'set-texts-room':['The blue door in the English Reading Room’s east wall.','learners-room'],
     'crusoe-island':['Through the Boathouse, and out to sea.','boathouse'],
+    'crusoe-grotto':['Crusoe’s island: a low hole at the foot of a great rock, where he had been cutting wood for charcoal.','crusoe-island'],
     'explorers-anteroom':['The kit locker in the Map Room’s north-west corner. Push past the oilskins.','map-room'],
     'arctic-room':['At the end of the kit pegs in the explorers’ anteroom, a planked door with the cold coming under it.','explorers-anteroom'],
     'clio-gallery':['Low in the Grand Hall’s west wall, between Clio’s basket and the fireside armchair: a cat flap with her name over it.'],

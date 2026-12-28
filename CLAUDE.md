@@ -1423,6 +1423,16 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   reached the water, two earthen jars, raisins drying, the "O drug!" money and his journal on the table (`JOURNAL`, opened at
   today's date or the last entry before it), and the wreck on the reef. Every word given to him is checked against
   `texts/pg521.txt` by a test. His own copy of Robinson Crusoe lies on the sea chest (`ownCopy`).
+- Crusoe's whole island is there to be walked (28 December 2026, the owner's wish: bigger, and as the book has it; `crusoe-land.js`, `crusoe-land.test.cjs`): about 900 m by
+  500, at x 9000, z −21000 (`BIG` in crusoe-island.js), its sea at y 0 and his castle's plain at `LIFT` 8. There is no survey of it: `scripts/crusoe-land.py` (by hand, about 15 s; its one argument
+  is a folder for previews) shapes the ground from his own directions and paints it, with the first sun in it, into `assets/crusoe`; bump `?v=` in crusoe-land.js after. North is +z, east −x. It uses
+  `island-land.js`, so a change there changes it too. The boat still leaves the boathouse at night: at `HALFWAY` the screen goes dark for a moment and the row is taken up off the big island (`OFFING`). If its ground cannot
+  be fetched, or is not there twelve seconds after halfway, the small island stands at x −420, z 182 as it always did (`wide` false), so keep that place clear. The camp is one code for both
+  (`makeIsland`): on the big island it stands on its plain, and the cross, the return boat, a chart, the spyglass, the footprint, the canoe, the dig and the wreck go to places of their own (`ABOUT`, `place`).
+  Sixteen places (`athenaeum-crusoe-places`), each with a card that opens the book at the passage; a test walks to each. The signpost, the cross and the chart are what is seen on stepping ashore: keep them so. The
+  chart's card says that the library drew it, and that his directions do not always agree. CREEP IN at the grotto leads to its chamber (`createCrusoeGrotto`, x 9620; place `crusoe-grotto`), drawn unlit, with
+  Dampier's Voyage to New Holland (15675) on the chest. At the south-west point there is only a cold fire: show nothing more, and keep its card, and Friday's, gentle. The library's moon stands
+  where the sun is for the camp (`applyMorning`), and is put back on leaving; the camp's woods are let down (`madeBig`), or daylight turns them orange. No lights added. `?debug` has `crusoeIsland.ashore()`.
 - Clio (once Quill), the library cat, is modelled on the owner's own cat (photographs, 13 November 2026): sixteen, a
   long-haired black cat with four little white socks, a white bib and chin, pale green eyes and a black tail; fussy, very
   brave (she guards a door rather than refusing it), fond of climbing (an errand, `perch`, takes her to the top of her
