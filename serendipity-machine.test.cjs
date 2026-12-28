@@ -45,3 +45,12 @@ test('it adds no lights, and is not drawn from the far side of the bookcase',()=
 test('books on the long bookcase cannot be taken through its back',()=>{
   assert.match(game,/for\(const c of longCases\)c\.userData\.booksFace=\[0,1\]/);assert.match(game,/object\.userData\?\.facing\|\|object\.parent\?\.userData\?\.booksFace/);
 });
+
+test('a second book in the tray is found though as many things can be picked as before',()=>{
+  const game=require('node:fs').readFileSync(require('node:path').join(__dirname,'game.js'),'utf8'),src=game.match(/function collectActiveInteractables\(\)\{.*\n/)[0];
+  const run=new Function(`let built=0,indexedInteractableCount=-1,indexedLast=null;const interactables=['lever','first book'],focusCandidates=[],dynamicInteractables=[],interactableCells=new Map(),camera={position:{x:0,z:0}},SPATIAL_CELL_SIZE=10;
+    function rebuildInteractableIndex(){built++;indexedInteractableCount=interactables.length}
+    ${src}
+    collectActiveInteractables();collectActiveInteractables();const before=built;interactables.splice(1,1);interactables.push('second book');collectActiveInteractables();collectActiveInteractables();return [before,built]`);
+  assert.deepEqual(run(),[1,2]);
+});
