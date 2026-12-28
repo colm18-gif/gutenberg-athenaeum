@@ -21,7 +21,7 @@ test('the traces are loaded before the game and wired into it',()=>{
   assert(order.indexOf('other-readers.js')>=0&&order.indexOf('other-readers.js')<order.indexOf('game.js'));
   assert.match(game,/const otherReaders=window\.createOtherReaders\?\.\(/);
   assert.match(game,/otherReaders\?\.update\(dt\)/);
-  assert(!fs.existsSync('data/reader-traces.js')&&!fs.existsSync('.github/workflows/reader-traces.yml'),'nothing is fetched from Plausible');
+  assert(!fs.existsSync('data/reader-traces.js')&&!fs.existsSync('.github/workflows/reader-traces.yml'),'nothing is fetched from the analytics');
 });
 
 test('each day leaves the same few things for everyone, and a different set on other days',()=>{

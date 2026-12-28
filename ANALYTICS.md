@@ -1,4 +1,8 @@
-# First analytics layer — Library After Dark
+# Analytics — Library After Dark
+
+**Now (28 December 2026):** the library uses Umami Cloud for its events and room views, and Cloudflare Web Analytics for page views. The code, its website ID and the list of events that may be sent are in `analytics.js`; Settings tells readers so. Plausible is no longer used. Events now carry a book's catalogue number and fixed room, journey and secret names: never a title, any text or anything about the reader.
+
+The rest of this page is the record of the first set-up in September 2026, when the service was Plausible.
 
 Baseline: clean `main` at `ddc63aa` in the existing checkout. This separate copy was used for all changes. No account, payment details or credentials were changed. The analytics commits were rebased onto the newer pre-analytics site commit `6a1e1c3` and published to GitHub `main` on 15 September 2026. The live homepage and tracker file were verified as serving the new code.
 

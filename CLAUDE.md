@@ -1774,7 +1774,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   box and of Clio's path), with a thump, a breath of dust and a soft pool of light (no light of its own); Clio goes and
   sits beyond it, and the tour's first step is "Something fell. Go and see". Its cover holds a pencilled line to a room
   off this hall, shown in the tour's own box (`tour.aside`), so the first book hands the reader a first door. The
-  marginalia leave it alone (`pencilled`). Plausible counts `First Book Opened` once a reader (`when`, `how`).
+  marginalia leave it alone (`pencilled`). Umami counts `First Book Opened` once a reader (`when`, `how`).
 - The cover's line (`#tagline` in `index.html`, 5 December 2026, the owner's wish): under the title, one of `LINES` at
   random, then the next every 6.5 s, faded (no fade for a reader who asks for less motion), until the library is
   entered. Every line says only what is so of the library; keep them short enough for a phone (`taglines.test.cjs`).
