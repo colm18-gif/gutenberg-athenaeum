@@ -4019,6 +4019,8 @@ var verneVoyages;
       {title:'By carpet',places:[['nights-courtyard','The courtyard and the fountain'],['nights-room','The Thousand and One Nights']]}
     ];
     const PLACE_INFO={};for(const group of PLACE_GROUPS)for(const [id,label] of group.places)PLACE_INFO[id]={id,label,group};
+    // The Christmas parlour can only be found in its season: the rest of the year the journal and the plan leave it out.
+    if(christmasParlour&&!christmasParlour.season)for(const group of PLACE_GROUPS)group.places=group.places.filter(([id])=>id!=='christmas-parlour');
     window.libraryAnalytics?.allowRooms?.([...Object.keys(PLACE_INFO),'rocket-hall','selenite-outpost','sorting','uncatalogued-sorted','departures','antipodes-fall','antipodes-return','antarctica-expedition','balloon-flight','balloon-return','carpet-flight','carpet-return','nights-lamp','mountain-abseil','book-lift','lost-property-restock']);
     const RAIL_PLACES={platform:'railway-platform',carriage:'railway-carriage',depot:'railway-depot','fog-platform':'fog-stop','fog-room':'fog-stop','signal-platform':'signal-stop','signal-room':'signal-stop','tide-platform':'tide-stop','tide-room':'tide-stop'};
     {const baseModulePlace=placeAt;placeAt=function(x,y,z){

@@ -28,10 +28,15 @@ const NEW_BOOKS_RESOLVED=path.join(root,'data/new-books-resolved.js'),CURIOUS_BO
 // Texts the rest of the library needs for good, which this job must never remove: the new arrivals, and
 // the books of the rooms behind the curious doors (the Children's Attic and its neighbours), which are
 // listed by id in data/curious-rooms-books.js and are not among the new arrivals.
+// Books that rooms quote or lend though they came with the Room of the Day: Edwin Drood (the tray in What Was Kept),
+// The Luck of Roaring Camp (the Room of Chance's coin), and three of Poe's on the Poe Room's list. Without this the
+// texts are swept up when their day is over, and the tests that read them stop every night's publishing.
+export const LENT_TO_ROOMS=[564,6373,932,1065,32037];
 function ids(read){try{return (read()||[]).filter(Boolean)}catch(error){return []}}
 export function keptForGood(){return [
   ...ids(()=>Object.values(loadScript(NEW_BOOKS_RESOLVED,'ATHENAEUM_NEW_BOOKS_RESOLVED')?.books||{}).map(book=>book.id)),
   ...ids(()=>(loadScript(CURIOUS_BOOKS,'ATHENAEUM_CURIOUS_BOOKS')||[]).map(book=>book.id)),
+  ...LENT_TO_ROOMS,
 ]}
 export function loadScript(file,name){const context={window:{}};vm.runInNewContext(fs.readFileSync(file,'utf8'),context,{filename:file});return context.window[name]}
 const utc=key=>{const [y,m,d]=key.split('-').map(Number);return Date.UTC(y,m-1,d)};

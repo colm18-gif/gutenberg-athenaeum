@@ -1574,6 +1574,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Singers, Schumann-Heink's Stille Nacht, Prince's Orchestra 1912, and Koshyts's Ukrainian choir singing Shchedryk in New York in
   1922), played through its horn; a record and a book read aloud stop one another. Carols are decoded one at a time at 24 kHz;
   records stream. Low-bandwidth mode fetches only what the reader asks for. No lights. Recordings by `scripts/fetch-sounds.mjs`.
+- What goes after Twelfth Night, by itself (28 December 2026, the owner's wish; `season-over.test.cjs`): the tree, calendar, stocking,
+  hat, frost, sounds, records and toy cupboard, on 7 January by the reader's own clock. The journal and the plan list the Christmas parlour only
+  in its season (`season`; its link works all year), and the board's DINNER notice is up only in December. Scrooge's chambers stay: a room of Dickens's.
 - New Year in the Grand Hall (`new-year.js`, `new-year.test.cjs`, 24 December 2026, the owner's wish): at midnight on New Year's Eve, by the
   reader's own clock, the ebony clock strikes twelve (made with oscillators, no file) and the hall's three stopped clocks (`exploration.dials`)
   go for one minute: their hands run on to twelve, tick once and turn back to their books' hours (`shown`, worked out from the time alone;
@@ -2387,7 +2390,9 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   Doyle, Verne, Wells and Haggard lists held 79, all recordings of books held as text; a test keeps them out). The
   Catalogue lookup line `= 8613 8614 …` prints each number's type and the texts with the same title. An anthology is
   bundled when its title matches and the author is named in its opening pages (its header names only the editor).
-- The Room of the Day runs nightly from `data/daily-rooms.js` (`scripts/daily-room.mjs`). Its door on the Grand Hall's west wall (`daily-room.js`,
+- The Room of the Day runs nightly from `data/daily-rooms.js` (`scripts/daily-room.mjs`). Texts it bundled are swept up two weeks later: a room that quotes
+  or lends one of its books needs that number in `LENT_TO_ROOMS` there (28 December 2026: Edwin Drood was swept up, its test failed, and
+  nothing was published; `daily-room.test.cjs` now looks for others). Its door on the Grand Hall's west wall (`daily-room.js`,
   `buildDoor`; 20 December 2026, the owner's wish: it was the kit's plain walnut) changes with the room: still hung from
   the kit (plain leaf, so it swings), its face is painted each day in that day's kind's `PALETTES` colours (`leafTexture`:
   ten spines on a lit shelf in its window, the kind and title under them, OPEN TODAY · tomorrow, another room); the
