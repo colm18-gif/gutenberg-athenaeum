@@ -227,7 +227,7 @@ test('local startup files are build-versioned so room updates cannot mix with ca
 test('startup files download together, run in order, and are fetched only once',()=>{
   assert.doesNotMatch(html,/<link rel="preload" href="game\.js"/,'a bare preload of game.js misses the versioned address and downloads it twice');
   assert.doesNotMatch(html,/rel="preconnect"[^>]+crossorigin/,'scripts are fetched without CORS, so a crossorigin preconnect is never used');
-  assert.match(html,/const warm=src=>\{const href=versionedSource\(src\)/,'early downloads must use the same versioned address as the real request');
+  assert.match(html,/const warm=\(src,quiet\)=>\{const href=versionedSource\(src\)/,'early downloads must use the same versioned address as the real request');
   assert.match(html,/script\.async=false;script\.src=versionedSource\(src\)/,'ordered execution is what makes parallel download safe');
   assert.match(html,/STARTUP\.forEach\(warm\);await loadFirst\(THREE_SOURCES\);await Promise\.all\(STARTUP\.map\(src=>loadScript\(src,30000\)\)\)/);
   const order=[...html.matchAll(/startupScript\('([^']+)'\)/g)].map(match=>match[1]);

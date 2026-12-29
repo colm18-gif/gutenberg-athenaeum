@@ -299,3 +299,10 @@ test('a drawing that never changes is not kept twice, and is drawn again wheneve
   assert.match(fs.readFileSync('visual-quality.js','utf8'),/if\(texture\.userData\?\.releasable\)continue;/);
   for(const m of ['createDoorKit','createDoorLamps','createChristmas','createHallCeiling'])assert.match(game,new RegExp(`window\\.${m}\\?\\.\\(\\{[^}]*canvasTexture:releasedTexture`),m);
 });
+
+test('the library is fetched while the reader looks at the cover, unless they are saving data',()=>{
+  const page=require('node:fs').readFileSync(require('node:path').join(__dirname,'index.html'),'utf8');
+  assert.match(page,/const fetchAhead=\(\)=>\{[^\n]*loading\|\|line\?\.saveData[^\n]*athenaeum-low-bandwidth[^\n]*return;STARTUP\.forEach\(src=>warm\(src,true\)\)\}/);
+  assert.match(page,/addEventListener\('load',afterCover,\{once:true\}\)/,'only once the cover itself has loaded');
+  assert.match(page,/if\(quiet===true\)link\.fetchPriority='low'/);
+});

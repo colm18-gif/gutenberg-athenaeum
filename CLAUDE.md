@@ -2119,6 +2119,11 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   hundred times), and behind the loading bar its pieces are 16 objects. Lazy-loading the room scripts was weighed and
   not done: about 1 MB compressed and little CPU, against rewiring every room's creation in game.js. The hall holds
   about 58 megapixels of textures, 40 of them drawn canvases.
+  Opening looked into again (29 December 2026, the owner's word: slower to open). The code had grown from 2.2 to 2.7 MB compressed in five
+  days, nearly all of it only asked for on Enter, and the first frame meets about ten more kinds of shader (50 to 62). `fetchAhead` in
+  `index.html` now fetches the startup files at low priority while the reader looks at the cover (not when saving data, in low-bandwidth
+  mode or on a 2G line): on 10 Mbit, with four seconds on the cover, the doors open about 2.7 s sooner. Sharing the figures' shaders and
+  holding the figures back made no difference that could be measured, and was not kept.
   Drawn pictures are not kept twice (19 December 2026): `canvasTexture.release(t)` (or `releasedTexture(draw,w,h)`, which
   game.js passes as `canvasTexture` to the door kit, door-lamps.js, christmas.js, hall-ceiling.js, living-library.js,
   mountain.js, boullee-library.js and within-room.js, and uses for book covers, the wing doors and signs) shrinks the canvas
