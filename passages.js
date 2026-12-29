@@ -108,17 +108,17 @@
     // Burns Room's walls are shelved, the Austen Room's are its novels and windows), so the way back from them is through
     // the Irish Room's quarter door and the Grand Hall.
     {key:'quarter-britain',name:'Britain and Ireland',label:'BRITAIN & IRELAND',kind:'quarter',length:18,width:3.6,walls:0x6a5a44,
-      blurb:'The quarter of Britain and Ireland: a hall with doors to the Irish Room, the Burns Room, the Austen Room and Scrooge’s chambers, and at its end the Waterford room.',
-      ends:[{room:'corridor',label:'THE LONG CORRIDOR',spot:'britainDoor',reading:['BRITAIN &\nIRELAND','Irish, Burns, Austen, Scrooge, Waterford']},
+      blurb:'The quarter of Britain and Ireland: a hall with doors to the Irish Room, the Burns Room and the Austen Room, and at its end the Waterford room.',
+      ends:[{room:'corridor',label:'THE LONG CORRIDOR',spot:'britainDoor',reading:['BRITAIN &\nIRELAND','Irish, Burns, Austen, Waterford']},
         {room:'irish',label:'THE IRISH ROOM',wall:'west',at:5.6,side:-1,along:5},
         {room:'burns',label:'THE BURNS ROOM',enter:true,side:1,along:5},
         {room:'austen',label:'THE AUSTEN ROOM',enter:true,side:-1,along:13},
-        {room:'scrooge',label:'SCROOGE’S CHAMBERS',enter:true,side:1,along:13},
+        ...(window.createScroogeRoom?[{room:'scrooge',label:'SCROOGE’S CHAMBERS',enter:true,side:1,along:13}]:[]),// put away, 29 December 2026
         // At the end of the hall, the Waterford room (waterford-room.js, 28 November 2026): its only door, in its south wall.
         {room:'waterford',label:'THE WATERFORD ROOM',wall:'south',at:-4}],
       look:{style:'walnut',glazed:true,fanColor:0xffd59a},
       prints:[{motif:'harp',side:-1,at:9,title:'A harp',text:'The harp, Ireland’s emblem. The Irish Room is through the nearer door on this side.'},
-        {motif:'thistle',side:1,at:9,title:'A thistle',text:'A Scottish thistle, between the Burns Room’s door and Scrooge’s.'}],
+        {motif:'thistle',side:1,at:9,title:'A thistle',text:'A Scottish thistle. The Burns Room is through the door beside it.'}],
       plan:'BRITAIN & IRELAND'},
     {key:'quarter-americas',name:'The Americas',label:'THE AMERICAS',kind:'quarter',length:18,width:3.6,walls:0x4e5a4a,
       blurb:'The quarter of the Americas: a hall with doors to Emily Dickinson’s room, Walden Pond, the Canadian Room and the Poe Room.',

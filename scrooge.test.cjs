@@ -37,15 +37,20 @@ function room({stored=[],search='',date=new Date(2026,6,1)}={}){
   return {r,corridor,player,interactables,notices,seats,tones,store};
 }
 
-test('it loads before game.js and is wired into the library',()=>{
-  const order=[...index.matchAll(/startupScript\('([^']+)'\)/g)].map(m=>m[1]);assert.ok(order.indexOf('scrooge-room.js')>order.indexOf('long-corridor.js')&&order.indexOf('scrooge-room.js')<order.indexOf('game.js'));
-  for(const term of ['scroogeRoom.floorAt','scroogeRoom.allowed','scroogeRoom.interact','scroogeRoom.update',"if(scroogeRoom?.contains(x,z))return 'scrooge-room'","'scrooge-room':scroogeRoom&&(()=>scroogeRoom.enter())","scrooge:'scrooge-room'","['scrooge-room','Scrooge’s chambers']","'burns-room','scrooge-room','dickinson-room'"])
+test('it is put away, and nothing in the library offers it; its wiring waits for it to be loaded again',()=>{
+  assert.ok(!index.includes("startupScript('scrooge-room.js')"),'put away since 29 December 2026');
+  for(const term of ['scroogeRoom.floorAt','scroogeRoom.allowed','scroogeRoom.interact','scroogeRoom.update',"if(scroogeRoom?.contains(x,z))return 'scrooge-room'","'scrooge-room':scroogeRoom&&(()=>scroogeRoom.enter())","scrooge:'scrooge-room'","...(scroogeRoom?[['scrooge-room','Scrooge’s chambers']]:[])","'burns-room','scrooge-room','dickinson-room'"])
     assert.ok(game.includes(term),term);
   for(const key of ['christmas','winter','london','chimes'])assert.ok(game.includes(`arrivalIds('scrooge-${key}')`),key);
   assert.ok(ambience.includes("'scrooge-room':{beds:"),'it has an ambience');
   assert.match(source,/if\(inside\|\|near&&\(root\|\|window\.libraryMayBuild\?\.\(\)!==false\)\)activate\(\)/,'it asks before building ahead of the reader');
   assert.equal((source.match(/new THREE\.PointLight/g)||[]).length,1,'one light, the fire');
-  for(const script of ['scripts/new-books.mjs','scripts/book-pages.mjs'])for(const key of ['christmas','winter','london','chimes'])assert.ok(fs.readFileSync(script,'utf8').includes(`'scrooge-${key}'`),`${script} knows scrooge-${key}`);
+  assert.ok(fs.readFileSync('scripts/new-books.mjs','utf8').includes("'scrooge-christmas'"));assert.ok(!fs.readFileSync('scripts/book-pages.mjs','utf8').includes('Scrooge’s Chambers'),'no book page sends a reader there');
+  // Its books can still be found: each stands on another shelf too.
+  for(const e of arrivals.filter(e=>String(e[4]).startsWith('scrooge-')))assert.ok(arrivals.some(o=>o[0]===e[0]&&!String(o[4]).startsWith('scrooge-')),`${e[1]} has another shelf`);
+  // Without the room, the corridor's bay is plain, and no card or board speaks of it.
+  const bare={window:{},Math,Object,Array,Number,String,Set,Date};vm.runInNewContext(corridorSource,bare);assert.match(corridorSource,/scrooge=!!window\.createScroogeRoom/);
+  for(const text of corridorSource.matchAll(/text:'([^']+)'/g))assert.doesNotMatch(text[1],/Scrooge/);
 });
 
 test('its door is in the Long Corridor’s second east bay, on bare wall, and stays when the room is freed',()=>{

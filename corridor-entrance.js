@@ -8,6 +8,9 @@
 // Looking at one says what it is and where, and will take the reader to stand before its door. No light: the niches are painted lit.
 (function(){
   'use strict';
+  // Scrooge's chambers are put away (29 December 2026, the owner's wish): their niche is shut with a small cupboard door.
+  // To bring them back, empty this and load scrooge-room.js again (CLAUDE.md says what else).
+  const PUT_AWAY='scrooge',SHUT=PUT_AWAY?[{side:'right',slot:0}]:[];
   // key, the journal's places (any one found counts), side and place in the case, the object, its hint, its name, its card.
   const CURIOS=[
     ['food',['food-history'],'left',0,'A copper pan, still warm','SOMETHING IS COOKING','The Gastronomic Athenaeum','Four rooms of food and its history, from a Roman kitchen to a dining table laid for eight after Mrs Beeton. The first door on the left.'],
@@ -19,13 +22,13 @@
     ['boullee',['boullee-library'],'right',1,'A model of a very large room','NEVER BUILT','The library that was never built','The reading room Boullée designed for the King’s Library in 1785, which exists only as drawings. One of them hangs on the right. Step into it.'],
     ['bottles',['montserrat','pitcairn','tristan','st-helena','norfolk','faroe','galapagos','tahiti'],'right',2,'A ship in a bottle','EIGHT SMALL SHIPS','Ships in bottles','A shelf of bottles, and in each a ship bound for an island: Montserrat, Pitcairn, Tristan da Cunha and five more. Look into one, and you are there. Halfway along, on the right.'],
     ['celsus',['celsus-court','celsus-hall'],'right',3,'The top of a marble column','TWELVE THOUSAND SCROLLS','The Library of Celsus','Ephesus at dusk, and the library behind its famous front. The marble doorway on the right.'],
-    ['britain',['quarter-britain'],'right',4,'A small harp','FIVE DOORS BEHIND ONE','Britain and Ireland','One hall, and off it the Irish Room, Burns’s cottage, Jane Austen’s drawing room, Scrooge again and Waterford. The last door on the right.'],
+    ['britain',['quarter-britain'],'right',4,'A small harp','FOUR DOORS BEHIND ONE','Britain and Ireland','One hall, and off it the Irish Room, Burns’s cottage, Jane Austen’s drawing room and Waterford. The last door on the right.'],
     ['combat',['combat-room'],'top',0,'A helmet with a narrow view','DUCK','The Fighting School','A fencing master’s hall of about 1480: five lessons, and a quintain that hits back. At the far end, through the arch, then left.'],
     ['wisdom',['house-of-wisdom'],'top',1,'A sphere of brass rings','BAGHDAD, BY LAMPLIGHT','The House of Wisdom','Baghdad about the year 830, where the Greek books were put into Arabic. Straight on to the far end: the carved screen with the light behind it.'],
     ['alchemist',['alchemist-room'],'top',2,'A flask of something gold','PLEASE DO NOT LIGHT','The Alchemist’s Laboratory','A workshop of about 1600, with five things on the go. Nothing has turned to gold so far. At the far end, through the arch, then right.'],
     ['basque',['basque-room'],'top',3,'A chest that is in no hurry','LATER','The Basque Room','A farmhouse kitchen on a winter night, and a chest that will not open the first time it is asked. Through the arch, then right, past the carved screen.'],
     ['dinosaur',['dinosaur'],'top',4,'A skull, with most of its teeth','MIND THE TEETH','The Dinosaur Gallery','The great beasts as the Victorians had them, mistakes and all. Some of the mistakes can be put right. Through the arch, then right, to the last door.']
-  ].map(([key,places,side,slot,title,hint,name,text])=>({key,places,side,slot,title,hint,name,text}));
+  ].filter(([key])=>key!=='scrooge'||PUT_AWAY!=='scrooge').map(([key,places,side,slot,title,hint,name,text])=>({key,places,side,slot,title,hint,name,text}));
   const NUMBERS=['NONE','ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE','TEN','ELEVEN','TWELVE','THIRTEEN','FOURTEEN','FIFTEEN','SIXTEEN','SEVENTEEN','EIGHTEEN','NINETEEN','TWENTY'];
   // The case, in metres from the middle of the doorway: x to the reader's right, y up, z out from the wall.
   const CASE={half:2.05,inner:1.2,front:.34,side:{y:.5,pitch:.585,w:.7,h:.49},top:{y:3.5,pitch:.8,w:.72,h:.5},board:{y:4.47,w:3.7,h:.62}},GLASS={w:1.56,h:2.5,y:1.72};
@@ -91,6 +94,9 @@
     for(const c of CURIOS){const {x,y,w,h}=cell(c),z=front+.004;
       for(const [rw,rh,dx,dy] of [[w,.014,0,.007],[w,.014,0,h-.007],[.014,h,-w/2+.007,h/2],[.014,h,w/2-.007,h/2]])rims.push({g:B(rw,rh,.016),c:0xb08a44,p:[x+dx,y+dy,z],lit:.62});
       backs.push([x,y,w,h])}
+    for(const c of SHUT){const {x,y,w,h}=cell(c);box(w,h,front-.03,x,y+h/2,(front-.03)/2);box(w-.12,h-.12,.02,x,y+h/2,front-.022);
+      for(const [rw,rh,dx,dy] of [[w-.12,.01,0,.06],[w-.12,.01,0,h-.06],[.01,h-.12,-w/2+.06,h/2],[.01,h-.12,w/2-.06,h/2]])rims.push({g:B(rw,rh,.008),c:0x8a6a34,p:[x+dx,y+dy,front-.012],lit:.5});
+      rims.push({g:S(.017),c:brass,p:[x-w/2+.1,y+h/2,front+.004],lit:.6})}
     add(paint(rims),lit,0,0,0);
     // Deep green baize behind each, brightest under the lamp that is not there.
     const baize=canvasTexture((c,w,h)=>{c.fillStyle='#14221c';c.fillRect(0,0,w,h);const g=c.createRadialGradient(w/2,h*.06,2,w/2,h*.2,w*.72);g.addColorStop(0,'rgba(255,214,150,.95)');g.addColorStop(.3,'rgba(206,150,82,.5)');g.addColorStop(1,'rgba(30,40,30,0)');c.fillStyle=g;c.fillRect(0,0,w,h)},128,96);

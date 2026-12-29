@@ -15,14 +15,14 @@ function build({found=new Set(),calm=false}={}){const window={},document={create
     known:k=>found.has(k),player,door:{x:18.72,z:-24.25},loadTexture:()=>new THREE.Texture(),reducedMotion:()=>calm,drawAfterPortal(){}});
   group.updateMatrixWorld(true);return {e,group,window,marked,player}}
 
-test('fifteen curiosities, one for every way on from the corridor, each with a place, a hint and a card',()=>{
-  const {window}=build(),{CURIOS}=window.createCorridorEntrance;assert.equal(CURIOS.length,15);
+test('fourteen curiosities, one for every way on from the corridor, each with a place, a hint and a card',()=>{
+  const {window}=build(),{CURIOS}=window.createCorridorEntrance;assert.equal(CURIOS.length,14);
   const ways=[...corridor.match(/const WAYS=\{([\s\S]*?)\};/)[1].matchAll(/(\w+):/g)].map(m=>m[1]);
   for(const c of CURIOS){assert.ok(ways.includes(c.key),`${c.key} leads somewhere`);assert.ok(c.title&&c.hint&&c.name&&c.text);assert.doesNotMatch(c.text,/[“”]/,'cards quote nobody');
     assert.ok(!c.hint.toLowerCase().includes(c.name.toLowerCase()),`${c.key}'s hint gives nothing away`);
     for(const place of c.places)assert.ok(new RegExp(`['"]${place}['"]`).test(game),`${place} is a place in the journal`)}
-  assert.equal(new Set(CURIOS.map(c=>c.side+c.slot)).size,15,'each has a niche of its own');
-  assert.match(corridor,/Fifteen ways on from one door/);
+  assert.equal(new Set(CURIOS.map(c=>c.side+c.slot)).size,14,'each has a niche of its own');
+  assert.match(corridor,/Fourteen ways on from one door/);
 });
 
 test('the labels hint until a room has been found, and then give its name',()=>{

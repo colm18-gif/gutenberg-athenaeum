@@ -396,10 +396,10 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   north of the subway steps (a test keeps it clear), with Miss Havisham's stopped clock hung over it (`y` in `CLOCKS`).
   Its entrance (`corridor-entrance.js`, `corridor-entrance.test.cjs`, 25 December 2026, the owner's wish: a great deal lies behind it, and it
   was one plain door): a glass leaf that shows the corridor itself (`assets/pictures/long-corridor-glimpse.jpg`, a render from
-  inside the door: take it again if the corridor changes much), and round it a cabinet of fifteen lit niches (`CURIOS`), one for every
+  inside the door: take it again if the corridor changes much), and round it a cabinet of fifteen niches, fourteen of them lit since Scrooge's was shut (`CURIOS`), one for every
   way on. A label hints until the room is found, then names it, and the board counts them; an unfound curiosity stirs now and then.
   LOOK opens a card whose button stands the reader before that door (`WAYS`, `goBefore` in long-corridor.js). A new room off the corridor
-  needs a niche and a way, and the board's and door's Fifteen changed. No light. Inside: walnut wainscot, six bays a side between
+  needs a niche and a way, and the board's and door's Fourteen changed. No light. Inside: walnut wainscot, six bays a side between
   pilasters (`bayZ`), a runner, a painted window at the far end, a card by the door, two lamps. A new room's door goes in
   an empty bay (each is plain panelling until then: no doors that open on nothing), handed the corridor as the
   Gastronomic Athenaeum is (`foodDoor`, `standBefore`). Its way out is THE GRAND HALL.
@@ -487,6 +487,11 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   wall that drones when plucked (`tone`, game.js's `pianoTone`, tuned to D; Pa Sa Sa low Sa), a pachisi cloth with six cowries
   on a low table, a tray of chai with kulhads by the divan, a jhoola (a seat) in the north-east and a matka in the
   south-east corner. Cards keep to what is well attested.
+- Scrooge's chambers were put away on 29 December 2026 (the owner's wish). `scrooge-room.js` and its tests are kept, but `index.html` no
+  longer loads it, and what depends on it (the corridor's door and dressing, the quarter's door, the journal, links) goes by
+  `window.createScroogeRoom`; its bay in the Long Corridor is bare stone, its niche in the corridor's entrance is shut (`PUT_AWAY`), and its books are in the
+  Lost Property Office and the Christmas parlour. To bring it back: load the script after long-corridor.js, empty `PUT_AWAY`, put its shelves back in `ROOM_NAMES` in
+  `scripts/book-pages.mjs`, Fourteen back to Fifteen, and the tests with them. The room itself, as it was:
 - Scrooge's chambers (`scrooge-room.js`, x 2200, z −300; `?room=scrooge`, `marley`, `carol`, `christmas-carol`): the
   gloomy suite up a yard from A Christmas Carol, made one room (sitting-room, bedroom, closet), through a heavy door in the
   Long Corridor's second east bay (`corridor.scroogeDoor`, opposite the Gastronomic Athenaeum; SCROOGE'S CHAMBERS gilded on
@@ -1576,7 +1581,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   records stream. Low-bandwidth mode fetches only what the reader asks for. No lights. Recordings by `scripts/fetch-sounds.mjs`.
 - What goes after Twelfth Night, by itself (28 December 2026, the owner's wish; `season-over.test.cjs`): the tree, calendar, stocking,
   hat, frost, sounds, records and toy cupboard, on 7 January by the reader's own clock. The journal and the plan list the Christmas parlour only
-  in its season (`season`; its link works all year), and the board's DINNER notice is up only in December. Scrooge's chambers stay: a room of Dickens's.
+  in its season (`season`; its link works all year), and the board's DINNER notice is up only in December. Scrooge's chambers were put away for good on 29 December 2026 (below).
 - New Year in the Grand Hall (`new-year.js`, `new-year.test.cjs`, 24 December 2026, the owner's wish): at midnight on New Year's Eve, by the
   reader's own clock, the ebony clock strikes twelve (made with oscillators, no file) and the hall's three stopped clocks (`exploration.dials`)
   go for one minute: their hands run on to twelve, tick once and turn back to their books' hours (`shown`, worked out from the time alone;
@@ -1645,7 +1650,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
 - The quarters (`passages.js`, kind `quarter`; 28 November 2026, at the owner's wish): the rooms gathered by where their
   books come from, each quarter named on gilt boards over its bays in the Long Corridor (`QUARTER_SIGNS` in
   long-corridor.js). Two have halls, built like the back ways (x 1200, z −1000 and −1040): Britain and Ireland, through the
-  corridor's east sixth bay (`britainDoor`), with doors to the Irish, Burns and Austen Rooms and Scrooge's chambers, and at
+  corridor's east sixth bay (`britainDoor`), with doors to the Irish, Burns and Austen Rooms, and at
   its far end the Waterford room's; and the
   Americas, through the west third bay beside Dickinson's door (`americasDoor`), with doors to Emily Dickinson's room,
   Walden Pond (a door in the pines at `SPOTS.quarter`), the Canadian Room and the Poe Room. A side door is `side` and
@@ -2382,7 +2387,7 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   is often slow; Project Gutenberg's `cache/epub/feeds/pg_catalog.csv` (fetched in a workflow) is the reliable way
   to find a book's number in a given language.
 - `/?book=ID` opens a book in the reader; `/?room=mars` (international-wing or es, portuguese-room or pt, chinese-room or zh, french-room or fr, latin-room or la, italian-room or it, ukrainian-room or uk, evening-room, periodicals-room, learners-room, subway, boathouse,
-  daily-room, long-corridor, bindery, camera-obscura, arctic, ships-in-bottles, montserrat, pitcairn, tristan, st-helena, norfolk, faroe, galapagos, tahiti, boullee, dickinson, scrooge, poe, irish, maps, medicine, naturalist, walden, mountain, austen, burns, canada, nemo, forest, carpathians, within, set-texts, voynich, chance, uncatalogued, antipodes, australia, nz, africa, moon, rocket-hall, consulting-room, time-laboratory, lost-kingdoms, verne-rooms, kipling, forest-song, attic, waterford, christmas, christmas-parlour, railway-room, basque, house-of-wisdom, clio-gallery, cinema, dinosaur, combat, alchemy) goes to a room.
+  daily-room, long-corridor, bindery, camera-obscura, arctic, ships-in-bottles, montserrat, pitcairn, tristan, st-helena, norfolk, faroe, galapagos, tahiti, boullee, dickinson, poe, irish, maps, medicine, naturalist, walden, mountain, austen, burns, canada, nemo, forest, carpathians, within, set-texts, voynich, chance, uncatalogued, antipodes, australia, nz, africa, moon, rocket-hall, consulting-room, time-laboratory, lost-kingdoms, verne-rooms, kipling, forest-song, attic, waterford, christmas, christmas-parlour, railway-room, basque, house-of-wisdom, clio-gallery, cinema, dinosaur, combat, alchemy) goes to a room.
 - `scripts/repair-texts.mjs` (weekly Repair texts workflow) replaces any damaged bundled text, then bundles any catalogue
   book from Gutenberg that has no text of its own (`--missing` lists them). A book without one is fetched live from
   gutenberg.org in the reader's browser, and when that fails the reader gets an "offline shelf copy": keep them bundled.

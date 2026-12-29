@@ -558,6 +558,11 @@ window.ATHENAEUM_NEW_BOOKS=[
   [416,'Winesburg, Ohio','Sherwood Anderson','Stories','lost-property','Linked stories of a small Ohio town, the lonely people Anderson calls grotesques, and George Willard, the young reporter they confide in. Sherwood Anderson published it in 1919. Hemingway and Faulkner both learned from him.'],
   [2527,'The Sorrows of Young Werther','Johann Wolfgang von Goethe','Novel','lost-property','Letters from a young man who falls hopelessly in love with Lotte, who is engaged to someone else. Goethe published it in 1774, when he was twenty-four, and was famous across Europe almost at once. Young men took to dressing like Werther, in a blue coat and a yellow waistcoat.'],
   [1845,'Zuleika Dobson','Max Beerbohm','Satire','lost-property','A conjuror’s assistant of fatal beauty comes to stay with her grandfather, the Warden of Judas College, and every undergraduate in Oxford falls in love with her. Max Beerbohm’s only novel, of 1911, follows the consequences with a perfectly straight face. Even the stone emperors’ heads outside the Sheldonian break into a sweat.'],
+  // Dickens, from Scrooge's chambers (put away on 29 December 2026): their notes are on the scrooge-* shelves.
+  [678,'The Cricket on the Hearth','Charles Dickens','Novel','lost-property',''],
+  [676,'The Battle of Life','Charles Dickens','Novel','lost-property',''],
+  [653,'The Chimes','Charles Dickens','Novel','lost-property',''],
+  [882,'Sketches by Boz','Charles Dickens','Society','lost-property',''],
   [null,'The Peterkin Papers','Lucretia P. Hale','Humour','lost-property','Mrs Peterkin puts salt in her coffee instead of sugar, and the family tries the chemist and the herb-woman before the lady from Philadelphia suggests making a fresh cup. Lucretia P. Hale’s stories of a hopeless Boston family ran in magazines for years and became a book in 1880. Nearly every problem in the house is solved the same way.'],
 
   // ---------- The Unwelcome Spines (game.js, buildContestedRoom): banned, burned, prosecuted or suppressed ----------
