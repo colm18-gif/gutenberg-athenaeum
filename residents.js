@@ -215,8 +215,10 @@ window.createResidents=function({THREE,load,lowPower=false}){
       for(const [k,s] of [['L',1],['R',-1]]){const w=Math.sin(phase)*s,l=Math.max(0,Math.cos(phase)*s);B['leg'+k].rotation.x=-w*.25*go;B['shin'+k].rotation.x=(l*.55+.04)*go;B['foot'+k].rotation.x=(-l*.25+w*.12)*go}
       // the head turns to a reader who is near and more or less in front
       let ty=Math.sin(t*.23)*.1,tp=.08;if(camera){camera.getWorldPosition(eye);v.copy(eye);mesh.worldToLocal(v);const d=Math.hypot(v.x,v.z)*height;if(v.z>-.2&&d<6){ty=clamp(Math.atan2(v.x,v.z),-.85,.85);tp=clamp(-Math.atan2(v.y-1.6,Math.hypot(v.x,v.z)),-.4,.35)}}
+      // about the day's business (day-book.js): reading or looking down at something, looking up at it, or asleep on their feet
+      const pose=group.userData.pose;if(pose){ty=Math.sin(t*.37)*(pose==='nod'?.03:.16);tp=pose==='up'?-.5:pose==='nod'?.62+Math.sin(t*.9)*.05:.46;B.chest.rotation.x+=pose==='up'?-.04:.07}
       hy=damp(hy,ty,3,dt);hp=damp(hp,tp,3,dt);B.neck.rotation.set(hp*.35,hy*.4,0);B.head.rotation.set(hp*.65,hy*.6,0);
-      const shut=((t*.21)%1)<.012;for(const e of balls)e.scale.y=shut?.2:1}
+      const shut=group.userData.pose==='nod'||((t*.21)%1)<.012;for(const e of balls)e.scale.y=shut?.2:1}
     tick(.001,0,null);return {mesh,tick,bones:B,books}}
 
   // ---- Crusoe, his dog, his goats and Poll (crusoe-island.js builds and steers their old shapes, and calls tick) ----

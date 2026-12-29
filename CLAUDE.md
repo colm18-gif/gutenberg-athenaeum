@@ -1833,6 +1833,16 @@ PR, merge it once the `test` check passes, then bring the branch up to date with
   a notice that leads somewhere opens game.js's link card. Worn patches on the floor before the most-used doors, and a
   standing lamp left on between the north window seats (a lit shade and a pool), which SWITCH OFF puts out for the night
   (`athenaeum-lamp-left-on`). Traces of other readers here are invented, like the rest.
+- The library's days (`day-book.js`, `data/day-book.js`, `day-book.test.cjs`, 30 December 2026, the owner's wish: something new each day, so
+  that the hall feels lived in): sixty days that go round, a new one at six each morning by the reader's own clock (`dayOf`; `?day=N` shows one, 1 to 60),
+  in runs of three that lead into one another (the leak, the lamp, Gerald the fern, the hen). Each has the night's entries in the day book, a ledger on a
+  clerk's desk at the south end of the eastern returns table (`DESK`; it turns back a page at a time for a week); one thing left behind (`SPOTS`, made in
+  `LEFT`), whose card takes the reader to the room it came from, after which the ledger says so (`athenaeum-day-returned`); the job in hand west of
+  the rug (`WORK`, its front to the rug, made from `PROPS`); and now and then an evening just over, its chairs still out (`EVENT`), and marks on the floor.
+  The librarian goes and sees to all this between their rounds (`JOBS`, `librarian`: they walk by the porter's grid; `pose` in residents.js bends or lifts their
+  head) and from eleven at night may be asleep on their feet at the ledger. All invented, and made with island-camp.js's kit: no lights, no files. A new
+  day: no weekday, month or season, nobody he or she, a room that `roomLink` knows, and a caption that says only what `PROPS` shows. Keep the job and the
+  chairs off the rug and clear of the doors and the Christmas tree (a test checks all sixty).
 - The Grand Hall's ceiling (`hall-ceiling.js`, 11 December 2026, the owner's wish; `hall-ceiling.test.cjs`): built at
   startup, no lights. Coffers between the old beams (fifteen across, rows of 2.25 m; walnut ribs and, since 24 December 2026, the wings' own ivory plaster panel in
   each, `plaster`, InstancedMeshes, skipped over the roof stair's head), and in the middle, between the four central beams, a
