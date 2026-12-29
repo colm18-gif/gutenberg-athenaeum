@@ -204,8 +204,9 @@ window.createLivedIn=function({THREE,scene,interactables,canvasTexture,bookMater
         ...(moonstone?{go:()=>openBook(155),label:'Read The Moonstone'}:{})}},
     {key:'glove',w:.46,h:.36,at:[-.18,.36],paper:'#fbf8ef',tilt:.05,head:'LOST',lines:['One grey glove,','left hand.','Last seen in the Map Room.'],
       card:{kicker:'THE NOTICE BOARD',title:'Lost: one grey glove',text:'Left hand, grey wool. Last seen in the Map Room, probably near the Mappa Mundi. If found, please leave it on the returns table.',go:roomLink('map-room'),label:'Go to the Map Room'}},
-    {key:'dinner',w:.42,h:.54,at:[.9,.27],paper:'#ead9b0',tilt:-.05,head:'DINNER',lines:['is served in','the Iguanodon.','New Year’s Eve.','Mind the tail.'],
-      card:{kicker:'THE NOTICE BOARD',title:'Dinner in the Iguanodon',text:'On New Year’s Eve in 1853, Waterhouse Hawkins gave the men of science a dinner in the Iguanodon he was building. The Dinosaur Gallery keeps the date. It is at the far end of the Long Corridor: through the arch, turn right, and it is the last door on the left. Guests find their own way in.',go:roomLink('dinosaur'),label:'Go to the Dinosaur Gallery'}},
+    // Only in December, when New Year's Eve is still to come.
+    ...(month!==12?[]:[{key:'dinner',w:.42,h:.54,at:[.9,.27],paper:'#ead9b0',tilt:-.05,head:'DINNER',lines:['is served in','the Iguanodon.','New Year’s Eve.','Mind the tail.'],
+      card:{kicker:'THE NOTICE BOARD',title:'Dinner in the Iguanodon',text:'On New Year’s Eve in 1853, Waterhouse Hawkins gave the men of science a dinner in the Iguanodon he was building. The Dinosaur Gallery keeps the date. It is at the far end of the Long Corridor: through the arch, turn right, and it is the last door on the left. Guests find their own way in.',go:roomLink('dinosaur'),label:'Go to the Dinosaur Gallery'}}]),
     {key:'chess',w:.56,h:.62,at:[.38,.2],paper:'#f6f1e2',tilt:.02,chess:true,
       card:{kicker:'THE NOTICE BOARD',title:'White to play and mate in one',text:'White: king on g1, rook on d1. Black: king on g8, pawns on f7, g7 and h7.',
         note:'Pencilled underneath, upside down: rook to d8, mate. The black king is shut in by his own pawns, and nothing of his can come between.',go:null}},

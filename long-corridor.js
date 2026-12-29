@@ -27,7 +27,8 @@
     // The Library of Celsus (celsus-room.js): the east wall's fifth bay, opposite nothing in particular.
     const CELSUS_DOOR={x:ROOM.cx+ROOM.w/2-WALL/2-.02,z:bayZ(4),yaw:-Math.PI/2,bay:4,side:'east'};
     // Scrooge's chambers (scrooge-room.js): the east wall's second bay, opposite the Gastronomic Athenaeum.
-    const SCROOGE_DOOR={x:ROOM.cx+ROOM.w/2-WALL/2-.02,z:bayZ(1),yaw:-Math.PI/2,bay:1,side:'east'};
+    // Put away since 29 December 2026 (the owner's wish): with scrooge-room.js not loaded, the bay is bare stone.
+    const scrooge=!!window.createScroogeRoom,SCROOGE_DOOR={x:ROOM.cx+ROOM.w/2-WALL/2-.02,z:bayZ(1),yaw:-Math.PI/2,bay:1,side:'east'};
     // The east wall's fourth bay holds the shelf of ships in bottles (ships-in-bottles.js), between Boullée's drawing and Celsus.
     const BOTTLE_BAY={side:'east',bay:3};
     // The Indian room (india-room.js): the west wall's fifth bay.
@@ -41,8 +42,7 @@
     // The quarters' names, a gilt board over each bay that belongs to one: two quarters have halls (above), and two are
     // gathered here in the corridor already (Boullée's drawing and Celsus's door; the shelf of ships in bottles).
     const QUARTER_SIGNS=[
-      {side:'east',bay:5,name:'BRITAIN & IRELAND',text:'The quarter of Britain and Ireland: through this door, a hall with doors to the Irish Room, the Burns Room, the Austen Room and Scrooge’s chambers, and at its end the Waterford room.'},
-      {side:'east',bay:1,name:'BRITAIN & IRELAND',text:'Scrooge’s chambers belong to the quarter of Britain and Ireland, whose hall is through the door at the far end of this wall.'},
+      {side:'east',bay:5,name:'BRITAIN & IRELAND',text:'The quarter of Britain and Ireland: through this door, a hall with doors to the Irish Room, the Burns Room and the Austen Room, and at its end the Waterford room.'},
       {side:'west',bay:2,name:'THE AMERICAS',text:'The quarter of the Americas: through this door, a hall with doors to Emily Dickinson’s room, Walden Pond, the Canadian Room and the Poe Room.'},
       {side:'west',bay:3,name:'THE AMERICAS',text:'Emily Dickinson’s room belongs to the quarter of the Americas, whose hall is through the door beside it.'},
       {side:'east',bay:2,name:'OLD LIBRARIES',text:'The quarter of old libraries: Boullée’s drawing of the library he designed for the King in 1785 and never built, two bays along the Library of Celsus at Ephesus, and at the far end, through the carved screen beyond the arch, the House of Wisdom at Baghdad. The Restricted Catalogue, in the east wing, is the third.'},
@@ -89,7 +89,7 @@
     // ---------- the door, in the Grand Hall's east wall ----------
     function buildDoor(){
       const g=new THREE.Group();g.name='long-corridor-door';g.position.set(DOOR.x,0,DOOR.z);g.rotation.y=DOOR.yaw;scene.add(g);
-      const data={type:'corridor-door',title:'The Long Corridor',author:'Fifteen ways on from one door: a Roman kitchen, a cinema, an alchemist at work, dinosaurs, Baghdad by lamplight, a library nobody built, and eight islands in bottles. Look round the frame, or go in and see.',action:'ENTER'};
+      const data={type:'corridor-door',title:'The Long Corridor',author:'Fourteen ways on from one door: a Roman kitchen, a cinema, an alchemist at work, dinosaurs, Baghdad by lamplight, a library nobody built, and eight islands in bottles. Look round the frame, or go in and see.',action:'ENTER'};
       const kit=doorKit?.hang(g,{data,mark:markDoor,...LOOK,color:window.LIBRARY_DOOR_COLOURS?.['THE LONG\nCORRIDOR']??null,plain:true,fanlight:false,pediment:false,cornice:false});
       if(!kit)markDoor(add(new THREE.BoxGeometry(1.9,3.1,.14),MAT.darkWood,0,1.55,.08,g),data);
       // The glass in the leaf and the cabinet of curiosities round it (corridor-entrance.js).
@@ -121,7 +121,7 @@
       box(w,.2,d,MAT.wood,cx,-.1,cz,root);box(w,.2,d,ceiling,cx,h+.1,cz,root);
       box(WALL,h,d,plaster,x0,h/2,cz,root);box(WALL,h,d,plaster,x1,h/2,cz,root);box(w,h,WALL,plaster,cx,h/2,z1,root);
       // The wainscot, rail and skirting stop at each door (run across the doorways, they showed through round the leaves).
-      const doorsOn=side=>[FOOD_DOOR,AMERICAS_DOOR,DICKINSON_DOOR,INDIA_DOOR,CINEMA_DOOR,SCROOGE_DOOR,CELSUS_DOOR,BRITAIN_DOOR].filter(o=>o.side===side).map(o=>o.z).sort((p,q)=>p-q);
+      const doorsOn=side=>[FOOD_DOOR,AMERICAS_DOOR,DICKINSON_DOOR,INDIA_DOOR,CINEMA_DOOR,...(scrooge?[SCROOGE_DOOR]:[]),CELSUS_DOOR,BRITAIN_DOOR].filter(o=>o.side===side).map(o=>o.z).sort((p,q)=>p-q);
       for(const [x,s,side] of [[x0,1,'west'],[x1,-1,'east']]){let from=z0;for(const z of [...doorsOn(side),null]){const to=z==null?z1:z-1;if(to-from>.01){const len=to-from,mid=(from+to)/2;
         box(.06,1.1,len,panel,x+s*.17,.55,mid,root);box(.1,.08,len,panel,x+s*.19,1.12,mid,root);box(.08,.18,len,panel,x+s*.19,.09,mid,root)}if(z!=null)from=z+1}}
       box(w,1.1,.06,panel,cx,.55,z1-.17,root);
@@ -138,7 +138,7 @@
         if(side===CINEMA_DOOR.side&&k===CINEMA_DOOR.bay)continue;
         if(side===PICTURE_BAY.side&&k===PICTURE_BAY.bay)continue;// Boullée's drawing hangs there (boullee-library.js)
         if(side===CELSUS_DOOR.side&&k===CELSUS_DOOR.bay)continue;
-        if(side===SCROOGE_DOOR.side&&k===SCROOGE_DOOR.bay)continue;
+        if(side===SCROOGE_DOOR.side&&k===SCROOGE_DOOR.bay)continue;// bare stone while the room is put away: a pale panel here looked like an empty canvas
         if(side===BOTTLE_BAY.side&&k===BOTTLE_BAY.bay)continue;// the ships in bottles' shelf is there
         if(side===BRITAIN_DOOR.side&&k===BRITAIN_DOOR.bay||side===AMERICAS_DOOR.side&&k===AMERICAS_DOOR.bay)continue;// the quarters' doors (passages.js)
         if(side===PLAN_BAY.side&&k===PLAN_BAY.bay)continue;// the plan of the library
@@ -163,7 +163,7 @@
       const card=own(canvasTexture((c,W,H)=>{c.fillStyle='#efe4cc';c.fillRect(0,0,W,H);c.strokeStyle='#6b4d22';c.lineWidth=6;c.strokeRect(8,8,W-16,H-16);c.fillStyle='#2b1d0e';c.textAlign='center';
         c.font='bold 34px Georgia';c.fillText('THE LONG CORRIDOR',W/2,62);c.font='italic 22px Georgia';
         ['Doors on both sides, a drawing to step into','and a shelf of ships. Then through the arch:','left to the fighting school, right to the','dinosaurs, and straight on to Baghdad.'].forEach((l,i)=>c.fillText(l,W/2,112+i*34))},512,280));
-      const cardData={type:'corridor-card',title:'The Long Corridor',author:'The Grand Hall’s walls are full, so the library goes on here. On the left: food, the Americas, Emily Dickinson, India and the pictures. On the right: Scrooge, a library nobody built, ships in bottles, Ephesus, and Britain and Ireland. Through the arch at the end: left for the fighting school, right for the alchemist, the Basque kitchen and the dinosaurs, straight on for Baghdad.',action:'READ'};
+      const cardData={type:'corridor-card',title:'The Long Corridor',author:'The Grand Hall’s walls are full, so the library goes on here. On the left: food, the Americas, Emily Dickinson, India and the pictures. On the right: a library nobody built, ships in bottles, Ephesus, and Britain and Ireland. Through the arch at the end: left for the fighting school, right for the alchemist, the Basque kitchen and the dinosaurs, straight on for Baghdad.',action:'READ'};
       const cardMesh=add(own(new THREE.PlaneGeometry(1.1,.6)),own(new THREE.MeshStandardMaterial({map:card,roughness:.85})),x1-.18,1.7,bayZ(0),root);cardMesh.rotation.y=-Math.PI/2;mark(cardMesh,cardData);
       box(.05,.7,1.2,brass,x1-.16,1.7,bayZ(0),root);
       // Two lamps, a third and two thirds of the way along.
@@ -361,7 +361,7 @@
       const white=own(new THREE.MeshStandardMaterial({color:0xece6d8,roughness:.55})),wicker=own(new THREE.MeshStandardMaterial({color:0x9c7a45,roughness:.9})),cord=own(new THREE.MeshStandardMaterial({color:0xcbbf9e,roughness:.9}));
       const uvs=(geometry,[cx,cy,cw,ch],w=W,h=H)=>{const uv=geometry.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,(cx+uv.getX(i)*cw)/w,1-(cy+(1-uv.getY(i))*ch)/h);return geometry};
       // Each door's frame: n out from the wall, y up, u along it (world z), so a plane at (n,y,u) faces the corridor.
-      for(const [key,D] of Object.entries(DRESS)){
+      for(const [key,D] of Object.entries(DRESS)){if(key==='SCROOGE'&&!scrooge)continue;
         const s=D.side==='west'?1:-1,xw=D.x-s*.02,P=(n,y,u)=>[xw+s*n,y,D.z+u];
         const at=(geometry,material,n,y,u)=>{const m=add(own(geometry),material,...P(n,y,u),root);return m};
         const cube=(dn,h,du,material,n,y,u)=>at(new THREE.BoxGeometry(dn,h,du),material,n,y,u);

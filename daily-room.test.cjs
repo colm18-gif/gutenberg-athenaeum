@@ -144,3 +144,11 @@ test('the nightly job keeps the curious rooms\' own books for good',async()=>{
   const dropped=ids.filter(id=>!kept.has(id));
   assert.deepEqual(dropped,[],'a curious room\'s book must never be swept up when it leaves the Room of the Day window');
 });
+
+test('a book a room quotes or lends is not swept up with the Room of the Day',async()=>{
+  const {keptForGood}=await import('./scripts/daily-room.mjs'),kept=new Set(keptForGood());
+  const daily=new Set(JSON.parse(fs.readFileSync(path.join(__dirname,'data/daily-room-texts.json'),'utf8')).ids);
+  for(const f of fs.readdirSync(__dirname).filter(f=>f.endsWith('.js')&&f!=='game.js'))
+    for(const m of fs.readFileSync(path.join(__dirname,f),'utf8').matchAll(/\[(\d{2,6}),['’‘"“][A-Z]|\{id:(\d{2,6}),/g)){const id=Number(m[1]||m[2]);if(daily.has(id))assert.ok(kept.has(id),`${f} uses book ${id}: add it to LENT_TO_ROOMS`)}
+  assert.ok(kept.has(564));
+});

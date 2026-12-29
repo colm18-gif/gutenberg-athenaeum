@@ -194,7 +194,7 @@ test('the Homestead Stair goes down from Emily Dickinson’s room to Walden, and
 test('the quarters: a hall off the Long Corridor for Britain and Ireland and one for the Americas, a door into each of their rooms',()=>{
   const {passages,rooms,player,interactables,notices}=world(),q=key=>passages.passages.find(p=>p.key===key);
   const britain=q('quarter-britain'),americas=q('quarter-americas');
-  assert.equal(britain.ends.map(e=>e.room).join(),'corridor,irish,burns,austen,scrooge,waterford');
+  assert.equal(britain.ends.map(e=>e.room).join(),'corridor,irish,burns,austen,waterford');
   assert.equal(americas.ends.map(e=>e.room).join(),'corridor,dickinson,walden,canada,poe');
   for(const p of [britain,americas]){
     assert.equal(p.kind,'quarter');assert.equal(p.ends[0].room,'corridor');
@@ -209,10 +209,10 @@ test('the quarters: a hall off the Long Corridor for Britain and Ireland and one
     // And back from the corridor.
     passages.enterPassage(p,0);passages.leavePassage(p,0);assert(rooms.corridor.contains(player.pos.x,player.pos.z));
   }
-  assert.match(notices.find(n=>n.startsWith('Britain and Ireland')),/^Britain and Ireland, a quarter of the library: The Irish Room, The Burns Room, The Austen Room, Scrooge’s chambers, The Waterford room\.$/);
+  assert.match(notices.find(n=>n.startsWith('Britain and Ireland')),/^Britain and Ireland, a quarter of the library: The Irish Room, The Burns Room, The Austen Room, The Waterford room\.$/);
   // A door is hung only where there is a wall for it: rooms that open off the corridor, or have no wall to spare, are
   // gone into as their own doors go in.
-  assert.deepEqual([...britain.ends,...americas.ends].filter(e=>e.enter).map(e=>e.room).sort(),['austen','burns','dickinson','scrooge']);
+  assert.deepEqual([...britain.ends,...americas.ends].filter(e=>e.enter).map(e=>e.room).sort(),['austen','burns','dickinson']);
   rooms.corridor.built=true;rooms.irish.built=true;rooms.burns.built=true;passages.update(1);
   const hung=interactables.filter(o=>o.userData.type==='passage-door'&&o.userData.passage==='quarter-britain').map(o=>o.userData.end);
   assert(hung.includes(0)&&hung.includes(1)&&!hung.includes(2),'the corridor and the Irish Room have doors; the Burns Room is gone into by its own');

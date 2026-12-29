@@ -394,7 +394,7 @@
     }
     if(season)buildHallCabinet();
     if(foundNow)scratchAt=1e9;else scratchAt=8;
-    return {contains,floorAt,allowed,interact,update,enter,leave,activate,unload,room:ROOM,hall:HALL,cards:CARDS,quotes:QUOTES,
+    return {season,contains,floorAt,allowed,interact,update,enter,leave,activate,unload,room:ROOM,hall:HALL,cards:CARDS,quotes:QUOTES,
       get built(){return !!root},get found(){return foundNow},get books(){return books.slice()},get cabinet(){return hallCabinet},
       view:{x:HALL.x+1.9,z:HALL.z,yaw:HALL.yaw},zoneAt:(x,z)=>contains(x,z)?'christmas-parlour':null};
   };
