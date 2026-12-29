@@ -1,118 +1,8 @@
 // Written by scripts/daily-room.mjs (the nightly "Room of the Day" workflow): the checked book lists for the
 // days around today, keyed by the schedule date in data/daily-rooms.js. Do not edit by hand.
 window.ATHENAEUM_DAILY_RESOLVED={
- "updated": "2026-12-27",
+ "updated": "2026-12-29",
  "days": {
-  "2026-09-25": {
-   "books": [
-    {
-     "id": 583,
-     "title": "The Woman in White",
-     "author": "Wilkie Collins"
-    },
-    {
-     "id": 8486,
-     "title": "Ghost Stories of an Antiquary",
-     "author": "M. R. James"
-    },
-    {
-     "id": 2852,
-     "title": "The Hound of the Baskervilles",
-     "author": "Arthur Conan Doyle"
-    },
-    {
-     "id": 1023,
-     "title": "Bleak House",
-     "author": "Charles Dickens"
-    },
-    {
-     "id": 121,
-     "title": "Northanger Abbey",
-     "author": "Jane Austen"
-    },
-    {
-     "id": 932,
-     "title": "The Fall of the House of Usher",
-     "author": "Edgar Allan Poe"
-    },
-    {
-     "id": 564,
-     "title": "The Mystery of Edwin Drood",
-     "author": "Charles Dickens"
-    },
-    {
-     "id": 14851,
-     "title": "Uncle Silas",
-     "author": "J. Sheridan Le Fanu"
-    },
-    {
-     "id": 2014,
-     "title": "The Lodger",
-     "author": "Marie Belloc Lowndes"
-    },
-    {
-     "id": 974,
-     "title": "The Secret Agent",
-     "author": "Joseph Conrad"
-    }
-   ],
-   "missing": []
-  },
-  "2026-09-26": {
-   "books": [
-    {
-     "id": 103,
-     "title": "Around the World in Eighty Days",
-     "author": "Jules Verne"
-    },
-    {
-     "id": 46597,
-     "title": "In Search of the Castaways",
-     "author": "Jules Verne"
-    },
-    {
-     "id": 2895,
-     "title": "Following the Equator",
-     "author": "Mark Twain"
-    },
-    {
-     "id": 3176,
-     "title": "The Innocents Abroad",
-     "author": "Mark Twain"
-    },
-    {
-     "id": 944,
-     "title": "The Voyage of the Beagle",
-     "author": "Charles Darwin"
-    },
-    {
-     "id": 6317,
-     "title": "Sailing Alone Around the World",
-     "author": "Joshua Slocum"
-    },
-    {
-     "id": 282,
-     "title": "Eothen",
-     "author": "A. W. Kinglake"
-    },
-    {
-     "id": 535,
-     "title": "Travels with a Donkey in the Cevennes",
-     "author": "Robert Louis Stevenson"
-    },
-    {
-     "id": 10636,
-     "title": "The Travels of Marco Polo",
-     "author": "Marco Polo"
-    },
-    {
-     "id": 829,
-     "title": "Gulliver's Travels",
-     "author": "Jonathan Swift"
-    }
-   ],
-   "missing": []
-  },
   "2026-09-27": {
    "books": [
     {
@@ -879,6 +769,116 @@ window.ATHENAEUM_DAILY_RESOLVED={
      "id": 1900,
      "title": "Typee",
      "author": "Herman Melville"
+    }
+   ],
+   "missing": []
+  },
+  "2026-10-11": {
+   "books": [
+    {
+     "id": 139,
+     "title": "The Lost World",
+     "author": "Arthur Conan Doyle"
+    },
+    {
+     "id": 2166,
+     "title": "King Solomon's Mines",
+     "author": "H. Rider Haggard"
+    },
+    {
+     "id": 3155,
+     "title": "She",
+     "author": "H. Rider Haggard"
+    },
+    {
+     "id": 551,
+     "title": "The Land That Time Forgot",
+     "author": "Edgar Rice Burroughs"
+    },
+    {
+     "id": 18857,
+     "title": "A Journey to the Centre of the Earth",
+     "author": "Jules Verne"
+    },
+    {
+     "id": 123,
+     "title": "At the Earth's Core",
+     "author": "Edgar Rice Burroughs"
+    },
+    {
+     "id": 1906,
+     "title": "Erewhon",
+     "author": "Samuel Butler"
+    },
+    {
+     "id": 1951,
+     "title": "The Coming Race",
+     "author": "Edward Bulwer-Lytton"
+    },
+    {
+     "id": 765,
+     "title": "The Moon Pool",
+     "author": "A. Merritt"
+    },
+    {
+     "id": 14301,
+     "title": "Atlantida",
+     "author": "Pierre Benoit"
+    }
+   ],
+   "missing": []
+  },
+  "2026-10-12": {
+   "books": [
+    {
+     "id": 20203,
+     "title": "Autobiography of Benjamin Franklin",
+     "author": "Benjamin Franklin"
+    },
+    {
+     "id": 20321,
+     "title": "A Short Account of the Destruction of the Indies",
+     "author": "Bartolomé de las Casas"
+    },
+    {
+     "id": 147,
+     "title": "Common Sense",
+     "author": "Thomas Paine"
+    },
+    {
+     "id": 15399,
+     "title": "The Interesting Narrative of the Life of Olaudah Equiano",
+     "author": "Olaudah Equiano"
+    },
+    {
+     "id": 4666,
+     "title": "Letters from an American Farmer",
+     "author": "J. Hector St. John de Crèvecoeur"
+    },
+    {
+     "id": 675,
+     "title": "American Notes",
+     "author": "Charles Dickens"
+    },
+    {
+     "id": 10345,
+     "title": "Domestic Manners of the Americans",
+     "author": "Frances Milton Trollope"
+    },
+    {
+     "id": 940,
+     "title": "The Last of the Mohicans",
+     "author": "James Fenimore Cooper"
+    },
+    {
+     "id": 815,
+     "title": "Democracy in America",
+     "author": "Alexis de Tocqueville"
+    },
+    {
+     "id": 24,
+     "title": "O Pioneers!",
+     "author": "Willa Cather"
     }
    ],
    "missing": []
