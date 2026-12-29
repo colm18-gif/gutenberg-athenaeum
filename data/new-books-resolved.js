@@ -1,7 +1,7 @@
 // Written by scripts/new-books.mjs (the "New books" workflow): the checked Gutenberg number and word count of
 // each book in data/new-books.js, keyed by title. Books listed as missing could not be found. Do not edit by hand.
 window.ATHENAEUM_NEW_BOOKS_RESOLVED={
- "updated": "2026-12-25",
+ "updated": "2026-12-29",
  "books": {
   "The Moonstone": {
    "id": 155,
@@ -1375,6 +1375,22 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 1845,
    "words": 82190
   },
+  "The Cricket on the Hearth": {
+   "id": 678,
+   "words": 31932
+  },
+  "The Battle of Life": {
+   "id": 676,
+   "words": 29964
+  },
+  "The Chimes": {
+   "id": 653,
+   "words": 30982
+  },
+  "Sketches by Boz": {
+   "id": 882,
+   "words": 254491
+  },
   "The Peterkin Papers": {
    "id": 25648,
    "words": 44054
@@ -1975,14 +1991,6 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
    "id": 71779,
    "words": 51403
   },
-  "The Cricket on the Hearth": {
-   "id": 678,
-   "words": 31932
-  },
-  "The Battle of Life": {
-   "id": 676,
-   "words": 29964
-  },
   "The Haunted Man and the Ghost’s Bargain": {
    "id": 644,
    "words": 34150
@@ -1990,14 +1998,6 @@ window.ATHENAEUM_NEW_BOOKS_RESOLVED={
   "Ghost Stories of an Antiquary": {
    "id": 8486,
    "words": 45989
-  },
-  "Sketches by Boz": {
-   "id": 882,
-   "words": 254491
-  },
-  "The Chimes": {
-   "id": 653,
-   "words": 30982
   },
   "The Battle of the Books": {
    "id": 623,
